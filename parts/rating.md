@@ -46,4 +46,3 @@ Sources: sokkel-ui `packages/core/src/components/Rating.tsx`.
 ## Where each renderer stands
 
 - sokkel-egui: As of 5532f68: no such part.
-- sokkel-tui: As of b99664f its reports name no such part.
