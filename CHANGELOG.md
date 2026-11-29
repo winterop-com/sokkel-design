@@ -4,7 +4,7 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
-## Unreleased
+## 0.37.5
 
 - Every part in preview is now stable, its sizes and paints checked against sokkel-ui: the map
   compass, coordinates, follow, go-to and ruler; the track, coverage, link and zone layers, the
