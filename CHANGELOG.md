@@ -4,6 +4,18 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
+## Unreleased
+
+- Meter, rating, tags field and notification inbox: sokkel-tui builds them (as of e14b359), and each
+  says how it is drawn in cells, from sokkel-tui's reading of them.
+- Glyphs: the star, bell and bell-off icons, with their Nerd Font codicons, and the star-empty glyph.
+- Tags field: the frame's refused (critical/80 edge) and disabled (disabled-opacity) paints, and the
+  option piece: a suggestion on the hover ground while marked or under the pointer, with the hover and
+  marked states. The suggestions and their options stand on popover. `full` is a plural: Up to 1 tag.
+  A warning issue paints nothing on the frame; the issue mark says it.
+- Chip: also stands on field, as in a tags field.
+- Notification inbox: a notice stands on popover; pressing a notice leaves the inbox open.
+
 ## 0.37.5
 
 - Every part in preview is now stable, its sizes and paints checked against sokkel-ui: the map

@@ -13,6 +13,7 @@ Sources: sokkel-ui `packages/core/src/components/TagsField.tsx`, `packages/core/
 | chip | Each tag as parts/chip with its remove button, named by remove. |
 | input | 24 tall, padded 4 across, at text.sm, no frame of its own; the placeholder only while there are no tags. |
 | suggestions | While the text matches suggestions not in already: a list under the frame, 4 below it, of up to six, padded 4, on popover, edged in border, rounded by radius-control, with a pop shadow; each padded 8 across and 4 down, the marked one on hover. |
+| option | A suggestion in the list: padded 8 across and 4 down, rounded by radius-mini, on the hover ground while marked or under the pointer. |
 
 ## Options
 
@@ -33,6 +34,8 @@ Sources: sokkel-ui `packages/core/src/components/TagsField.tsx`, `packages/core/
 - rest: The tags and the input.
 - focus: The input focused: the frame edged and ringed in ring.
 - suggesting: Suggestions open under the frame.
+- hover: The pointer over a suggestion: on the hover ground.
+- marked: A suggestion marked with the arrow keys: on the hover ground, taken by Enter.
 - refused: A tag in already or past max: not added, the issue said.
 - disabled: Turned off.
 
@@ -48,10 +51,9 @@ Sources: sokkel-ui `packages/core/src/components/TagsField.tsx`, `packages/core/
 
 - `remove` (`tagsField.remove`): "Remove {tag}"
 - `duplicate` (`tagsField.duplicate`): "{tag} is in already"
-- `full` (`tagsField.full`): "Up to {count} tags"
+- `full` (`tagsField.full`): "{'one': 'Up to 1 tag', 'other': 'Up to {count} tags'}"
 - `suggestions` (`tagsField.suggestions`): "Suggestions"
 
 ## Where each renderer stands
 
 - sokkel-egui: As of 5532f68: no such part.
-- sokkel-tui: As of b99664f its reports name no such part.
