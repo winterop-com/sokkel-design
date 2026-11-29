@@ -4,7 +4,7 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
-## Unreleased
+## 0.37.6
 
 - Meter, rating, tags field and notification inbox: sokkel-tui builds them (as of e14b359), and each
   says how it is drawn in cells, from sokkel-tui's reading of them.
