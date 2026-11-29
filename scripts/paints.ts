@@ -30,7 +30,8 @@
  *
  * A piece of a part with variants whose ink is `inherit` is drawn in its variant's ink (a chip's
  * remove button): besides its `base` key it is keyed by each variant, `<part>.<variant>.<state>.<piece>`,
- * laid over that variant's rest. There `inherit` is the variant's ink, `flat` is laid over the
+ * laid over that variant in each state it paints, the variant's state joined before the piece's
+ * (`chip.good.selected+hover.remove`). There `inherit` is the variant's ink, `flat` is laid over the
  * variant's flat ground (`source.under` keeps that ground's expression), and where the piece has an
  * opacity below 1, `solid` holds every color field drawn at it over that ground, as CSS draws the
  * piece at opacity, and `solidOn` the same over each other surface.
@@ -416,42 +417,44 @@ export function paintsOf(specs: Spec[], vars: Vars, dark: boolean): Record<strin
                 }
             }
         }
-        // A piece in its variant's ink: each variant's own form, over that variant's rest.
+        // A piece in its variant's ink: each variant's own form, over each state the variant paints (a selected chip's remove is `selected+hover`).
         for (const [piece, map] of Object.entries(spec.pieces ?? {})) {
             if (spec.variants === undefined || piece === 'container') continue
             if (!Object.values(map).some((paint) => COLORS.some((field) => paint[field] === 'inherit'))) continue
             for (const variant of Object.keys(spec.variants)) {
-                const container = `${spec.id}.${variant}.rest.container`
-                if (out[container] === undefined || out[container].overlay) continue
-                const under = compose(spec, paintKeys(spec).find((one) => one.key === container)?.maps ?? [], 'rest', 'container', dark)
-                const ink = under.colors.ink
-                if (ink === undefined) throw new Error(`${spec.id}.${variant}.rest.${piece}: its variant has no ink for inherit`)
-                for (const state of ['rest', ...Object.keys(map).filter((one) => one !== 'rest')]) {
-                    const key = `${spec.id}.${variant}.${state}.${piece}`
-                    try {
-                        const laid = compose(spec, [map], state, piece, dark)
-                        for (const field of COLORS) if (laid.colors[field] === 'inherit') laid.colors[field] = ink
-                        const paint = paintOf(laid, false)
-                        const opacity = paint.opacity ?? 1
-                        for (const [on, { all, surface }] of Object.entries(flats[container])) {
-                            const beneath = all.ground ?? surface
-                            const raw: Partial<Record<keyof FlatPaint, Raw>> = {}
-                            for (const [field, ref] of Object.entries(paint.source)) raw[field as keyof FlatPaint] = rawOf(colorOf(ref))
-                            const flat = flatten(paint, raw, beneath)
-                            const solid = opacity < 1 ? fade(flat.all, beneath, opacity) : undefined
-                            if (on === '') {
-                                if (Object.keys(flat.changed).length > 0) paint.flat = flat.changed
-                                if (solid !== undefined) paint.solid = solid
-                            } else {
-                                if (Object.keys(flat.changed).length > 0) paint.flatOn = { ...paint.flatOn, [on]: flat.changed }
-                                if (solid !== undefined) paint.solidOn = { ...paint.solidOn, [on]: solid }
+                const containers = paintKeys(spec).filter((one) => one.key.startsWith(`${spec.id}.${variant}.`) && one.piece === 'container' && !one.overlay)
+                for (const { key: container, maps, state: at } of containers) {
+                    const under = compose(spec, maps, at, 'container', dark)
+                    const ink = under.colors.ink
+                    if (ink === undefined) throw new Error(`${spec.id}.${variant}.${at}.${piece}: its variant has no ink for inherit`)
+                    for (const own of ['rest', ...Object.keys(map).filter((one) => one !== 'rest')]) {
+                        const state = at === 'rest' ? own : own === 'rest' ? at : `${at}+${own}`
+                        const key = `${spec.id}.${variant}.${state}.${piece}`
+                        try {
+                            const laid = compose(spec, [map], own, piece, dark)
+                            for (const field of COLORS) if (laid.colors[field] === 'inherit') laid.colors[field] = ink
+                            const paint = paintOf(laid, false)
+                            const opacity = paint.opacity ?? 1
+                            for (const [on, { all, surface }] of Object.entries(flats[container])) {
+                                const beneath = all.ground ?? surface
+                                const raw: Partial<Record<keyof FlatPaint, Raw>> = {}
+                                for (const [field, ref] of Object.entries(paint.source)) raw[field as keyof FlatPaint] = rawOf(colorOf(ref))
+                                const flat = flatten(paint, raw, beneath)
+                                const solid = opacity < 1 ? fade(flat.all, beneath, opacity) : undefined
+                                if (on === '') {
+                                    if (Object.keys(flat.changed).length > 0) paint.flat = flat.changed
+                                    if (solid !== undefined) paint.solid = solid
+                                } else {
+                                    if (Object.keys(flat.changed).length > 0) paint.flatOn = { ...paint.flatOn, [on]: flat.changed }
+                                    if (solid !== undefined) paint.solidOn = { ...paint.solidOn, [on]: solid }
+                                }
                             }
+                            paint.source.standsOn = surfaceOf(spec, variant, 'container')
+                            if (under.colors.ground !== undefined) paint.source.under = under.colors.ground
+                            out[key] = paint
+                        } catch (error) {
+                            throw new Error(`${key}: ${error instanceof Error ? error.message : String(error)} does not resolve in these tokens`)
                         }
-                        paint.source.standsOn = surfaceOf(spec, variant, 'container')
-                        if (under.colors.ground !== undefined) paint.source.under = under.colors.ground
-                        out[key] = paint
-                    } catch (error) {
-                        throw new Error(`${key}: ${error instanceof Error ? error.message : String(error)} does not resolve in these tokens`)
                     }
                 }
             }

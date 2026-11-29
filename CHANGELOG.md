@@ -17,7 +17,7 @@ of their own (D4); a change to a part is a line here under its name.
 - Notification inbox: a notice stands on popover; pressing a notice leaves the inbox open.
 - Chip: the remove button is drawn in the chip's ink (`inherit`). Paints: a piece whose ink is
   `inherit` in a part with variants is also keyed by each variant (`chip.good.rest.remove`), laid over
-  that variant's rest, with `solid` (and `solidOn`) for its own opacity folded in, so a renderer that
+  that variant at rest and in each state it paints (`chip.good.selected+hover.remove`), with `solid` (and `solidOn`) for its own opacity folded in, so a renderer that
   cannot blend draws the remove button in each tone. No paint already resolved changes but the
   remove's base keys, which gain the ink.
 

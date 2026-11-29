@@ -241,7 +241,8 @@ A mix such as `mix(secondary, foreground 5%)` resolves to one opaque color the s
   form for the surface the piece is drawn on, else `flat`, else the field. verify-colors draws these
   too.
 - **A piece in its variant's ink:** a piece of a part with variants whose ink is `inherit` (the
-  chip's remove button) is also keyed by each variant, over that variant's rest: `chip.good.rest.remove`.
+  chip's remove button) is also keyed by each variant, over each state that variant paints, the variant's state joined first:
+  `chip.good.rest.remove`, `chip.good.selected+hover.remove`.
   Its `inherit` is the variant's ink, its `flat` is laid over the variant's flat ground (kept in
   `paintSources` as `under`), and at an opacity below 1 `solid` holds every color field drawn at it
   over that ground, `solidOn[surface]` the same over another surface. A renderer that cannot blend
