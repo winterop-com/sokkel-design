@@ -240,6 +240,12 @@ A mix such as `mix(secondary, foreground 5%)` resolves to one opaque color the s
   `fadedOn[surface]`, with `inherit` as that surface's ink. A renderer that cannot blend reads the
   form for the surface the piece is drawn on, else `flat`, else the field. verify-colors draws these
   too.
+- **A piece in its variant's ink:** a piece of a part with variants whose ink is `inherit` (the
+  chip's remove button) is also keyed by each variant, over that variant's rest: `chip.good.rest.remove`.
+  Its `inherit` is the variant's ink, its `flat` is laid over the variant's flat ground (kept in
+  `paintSources` as `under`), and at an opacity below 1 `solid` holds every color field drawn at it
+  over that ground, `solidOn[surface]` the same over another surface. A renderer that cannot blend
+  reads `solid[field]`, else `flat[field]`, else the field. verify-colors draws these too.
 - **Every combination painted:** a `+` key a piece or variant paints is resolved whether or not the
   part's `states` lists it (`page-state.base.failed+warning.frame`).
 

@@ -15,6 +15,11 @@ of their own (D4); a change to a part is a line here under its name.
   A warning issue paints nothing on the frame; the issue mark says it.
 - Chip: also stands on field, as in a tags field.
 - Notification inbox: a notice stands on popover; pressing a notice leaves the inbox open.
+- Chip: the remove button is drawn in the chip's ink (`inherit`). Paints: a piece whose ink is
+  `inherit` in a part with variants is also keyed by each variant (`chip.good.rest.remove`), laid over
+  that variant's rest, with `solid` (and `solidOn`) for its own opacity folded in, so a renderer that
+  cannot blend draws the remove button in each tone. No paint already resolved changes but the
+  remove's base keys, which gain the ink.
 
 ## 0.37.5
 
