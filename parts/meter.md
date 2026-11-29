@@ -1,7 +1,5 @@
 # Meter
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 How much of something there is on a known scale, as a bar: a disk filled, a quota used, a battery left. With bounds the bar takes a tone: good, warning or critical. The structured spec is [`meter.json`](meter.json).
 
 Sources: sokkel-ui `packages/core/src/components/ui/meter.tsx`.
@@ -11,8 +9,8 @@ Sources: sokkel-ui `packages/core/src/components/ui/meter.tsx`.
 | Piece | What it is |
 |---|---|
 | container | A row wrapping, 12 apart across and 6 down: the label and the value on the first line, the track under them across the whole width. |
-| label | At text.sm 500. |
-| value | At the line's end at text.sm in muted-foreground, tabular; in warning-ink in the warning tone, at 500 in critical-ink when critical. Without a format, the share as a whole percent. |
+| label | At text.action. |
+| value | At the line's end at text.sm in muted-foreground, tabular; in warning-ink in the warning tone, at 450 in critical-ink when critical. Without a format, the share as a whole percent. |
 | track | 6 tall, rounded full, on muted. |
 | indicator | The track filled from its start to the value over the scale, rounded full: primary without bounds, else good, warning or critical. |
 
@@ -29,7 +27,7 @@ Sources: sokkel-ui `packages/core/src/components/ui/meter.tsx`.
 ## Sizes
 
 - track: height `6`. 
-- label: text `text.sm`. 
+- label: text `text.action`. 
 
 ## States
 

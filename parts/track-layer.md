@@ -1,7 +1,5 @@
 # Track layer
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 Moving things on a map: each track a symbol for its kind turned to its heading, in its affiliation's color, ringed in the card color over a soft glow, its label beside it and its trail behind it fading into the past. A track with a speed and a heading keeps moving between reports and settles onto each new one; any other glides to where it is. The selected track is ringed in the selection color inside a halo that breathes, a new track appears in a ripple and a hostile one pulses. With motion reduced nothing moves but to where it was reported. Dense tracks may gather into counted clusters. The structured spec is [`track-layer.json`](track-layer.json).
 
 Sources: sokkel-ui `packages/maps/src/TrackLayer.tsx`, `packages/maps/src/layer.ts (useRenderedPoints)`.

@@ -1,7 +1,5 @@
 # Camera control
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 The controls of a camera that turns and zooms: a pad of eight directions around a home button, a zoom in and out beside it, and the camera's presets under them. A direction or a zoom acts for as long as it is held. The structured spec is [`camera-control.json`](camera-control.json).
 
 Sources: sokkel-ui `packages/core/src/components/CameraControl.tsx`.

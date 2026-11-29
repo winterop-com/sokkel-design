@@ -1,7 +1,5 @@
 # Coverage layer
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 What sensors cover, under the tracks: each cone a wedge from where its sensor stands, turned to its bearing and opened to its width (360 a whole disc), in its tone, fading out with distance to its range, inside a faint edge; and range rings, dashed circles at given distances round a position, each written with its distance. It answers no pointer. With sweep, a radar's beam turns round each cone: a bright leading edge with a phosphor glow fading behind it, once each period. The structured spec is [`coverage-layer.json`](coverage-layer.json).
 
 Sources: sokkel-ui `packages/maps/src/CoverageLayer.tsx`, `packages/maps/src/geodesy.ts (arc, destination)`, `packages/maps/src/tone.ts`.

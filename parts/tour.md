@@ -1,7 +1,5 @@
 # Tour
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A guided tour of a page: one step at a time, each a card beside the part of the page it is about, that part cut out of a dimmed page and outlined. The structured spec is [`tour.json`](tour.json).
 
 Sources: sokkel-ui `packages/core/src/components/Tour.tsx`, `packages/core/src/components/ui/popover.tsx`.

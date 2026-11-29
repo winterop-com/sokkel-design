@@ -1,7 +1,5 @@
 # Detection overlay
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 What a finder sees in a video, drawn over the picture: each detection's box at the moment shown, with a tag saying what it is and how sure the finder was, in its affiliation's track color, moving with the video frame by frame. The app finds the detections and hands them in as samples; the overlay never looks at the picture. The structured spec is [`detection-overlay.json`](detection-overlay.json).
 
 Sources: sokkel-ui `packages/core/src/components/DetectionOverlay.tsx`, `packages/core/src/lib/detections.ts`, `packages/core/src/components/media/video-picture.tsx`.
@@ -15,7 +13,7 @@ Sources: sokkel-ui `packages/core/src/components/DetectionOverlay.tsx`, `package
 | box | With look box: the whole outline 2 wide, rounded by radius-mini. |
 | brackets | With look brackets: only the four corners, each an L 12 long (no longer than half the box) and 2 wide, rounded by radius-mini at its corner. |
 | marker | With look marker: a dot 10 across at the box's center, ringed 2 wide in terminal; the box is not drawn. |
-| tag | At the box's top edge, outside above it (inside, at its top, when the box touches the picture's top): a dot 6 across in its color, then its label, its id with ids, and its confidence as a whole percent, 4 apart, at text.2xs 500 in terminal-foreground on terminal/80, padded 4 across, rounded by radius-mini. With look marker it stands centered under the dot. |
+| tag | At the box's top edge, outside above it (inside, at its top, when the box touches the picture's top): a dot 6 across in its color, then its label, its id with ids, and its confidence as a whole percent, 4 apart, at text.2xs 450 in terminal-foreground on terminal/80, padded 4 across, rounded by radius-mini. With look marker it stands centered under the dot. |
 | trail | With trail: a line 2 wide through the centers it passed in that many seconds, ending at where it is, in its color at 60 percent, its ends and joins round. |
 
 ## Options

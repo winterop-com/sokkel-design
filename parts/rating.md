@@ -1,7 +1,5 @@
 # Rating
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A rating in stars: chosen as a radio group, or shown, filled to the fraction an average has. The structured spec is [`rating.json`](rating.json).
 
 Sources: sokkel-ui `packages/core/src/components/Rating.tsx`.
