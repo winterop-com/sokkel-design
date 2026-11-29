@@ -4,6 +4,25 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
+## Unreleased
+
+- Every part in preview is now stable, its sizes and paints checked against sokkel-ui: the map
+  compass, coordinates, follow, go-to and ruler; the track, coverage, link and zone layers, the
+  freshness dot, track glyph, card and roster; the playback timeline, task card, message composer,
+  status wall and alert ticker; the detection overlay, video follow, camera wall, detection timeline,
+  detection gallery, picture zones and camera control; the color field, tags field, meter, rating,
+  tour and notification inbox.
+- Medium text is 450, as sokkel-ui draws it: the detection overlay's tag, the video follow's name,
+  the camera wall's state and name, the picture zones' name, the detection timeline's Alerts lane,
+  the detection gallery's confidence, the meter's critical value and the notification inbox's unread
+  title. The detection gallery's name is text.badge and the meter's label text.action.
+- Focus: the color field, rating, notification inbox, detection overlay, camera wall, detection
+  gallery, picture zones and camera control ring a focused control in ring/50 at the focus ring's
+  width.
+- Tour: the spotlight is ringed 2 in primary (it was an edge). Detection timeline: the container's
+  gap is 12 across, between a lane's name and its track, the lanes 4 apart down. Video follow: the
+  banner pads 8 at its start and 2 at its end.
+
 ## 0.37.4
 
 - Markdown view: measureAlign (start, center): centered, the prose stands in a reading column in the

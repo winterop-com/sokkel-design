@@ -1,7 +1,5 @@
 # Video follow
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 Keeps a video's view on one detection, as map-follow keeps a map on one track: the player comes in on the part of the picture around it and moves with it, and a banner in a corner says what is followed, or that the finder has lost it, with a button that lets it go. The structured spec is [`video-follow.json`](video-follow.json).
 
 Sources: sokkel-ui `packages/core/src/components/VideoFollow.tsx`, `packages/core/src/components/media/video-picture.tsx`, `packages/core/src/components/media/VideoPlayer.tsx`.
@@ -12,7 +10,7 @@ Sources: sokkel-ui `packages/core/src/components/VideoFollow.tsx`, `packages/cor
 |---|---|
 | container | The banner, in the player's top corner over the picture: a row 6 apart, padded 8 at its start, 2 at its end and 2 down, on terminal/80 with a blur behind, rounded by radius-control, in terminal-foreground at text.xs. |
 | mark | A crosshair 14 square in the detection's color (track-<affiliation>, or primary without one), at half strength while it is lost. |
-| name | Following and its name (its label and id, or its id alone) at 500, cut with an ellipsis; Lost and its name while the finder has lost it. |
+| name | Following and its name (its label and id, or its id alone) at 450, cut with an ellipsis; Lost and its name while the finder has lost it. |
 | release | An icon button (extra small) with an X that lets it go, named by its word. |
 | view | The picture, with what the picture layer draws, scaled about its corner so the region around the detection fills the player: room times the detection's larger side, never less than a fifth of the picture or more than all of it, centered on the detection and kept inside the picture; the picture never leaves bare an edge of the player it covered. Each step is eased. Let go, the whole picture again. |
 
@@ -28,7 +26,7 @@ Sources: sokkel-ui `packages/core/src/components/VideoFollow.tsx`, `packages/cor
 
 ## Sizes
 
-- container: padX `8`, gap `6`, text `text.xs`, radius `radius-control`. 
+- container: padX `8`, gap `6`, text `text.xs`, radius `radius-control`. padX is the start; the end pads 2, beside the release button.
 - mark: width `14`, height `14`. 
 
 ## States

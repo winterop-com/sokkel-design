@@ -1,7 +1,5 @@
 # Picture zones
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 The parts of a picture a finder watches, drawn over it: regions as tinted shapes and tripwires as lines, each in its tone and named; a viewer picks one, reshapes it by its corners, or draws a new one point by point. The structured spec is [`picture-zones.json`](picture-zones.json).
 
 Sources: sokkel-ui `packages/core/src/components/PictureZones.tsx`.
@@ -13,7 +11,7 @@ Sources: sokkel-ui `packages/core/src/components/PictureZones.tsx`.
 | container | A layer over the picture, taking no presses itself; inside a video player's picture it moves with the view. |
 | region | A closed shape through its points (in shares of the picture), filled in its tone at 12 percent and stroked 2 wide in it; picked, filled at 25 percent and stroked 3 wide. |
 | line | A line through its points, 2 wide in its tone, dashed 6 on and 4 off; picked, solid and 3 wide. |
-| name | The zone's name over its first point, 4 above it: text.2xs 500 in terminal-foreground on terminal/80, padded 4 across, rounded by radius-mini. |
+| name | The zone's name over its first point, 4 above it: text.2xs 450 in terminal-foreground on terminal/80, padded 4 across, rounded by radius-mini. |
 | handle | With onChange, on each corner of the picked zone: a dot 12 across in terminal-foreground ringed 2 wide in terminal, centered on the corner. |
 | draw | With draw: a layer over the whole picture taking presses, a crosshair pointer, the hint at its bottom start (as the name's chip), each point added a dot 8 across in primary, and the path so far dashed 4 on and 3 off in primary. |
 
@@ -30,7 +28,7 @@ Sources: sokkel-ui `packages/core/src/components/PictureZones.tsx`.
 ## Sizes
 
 - handle: width `12`, height `12`. 
-- name: padX `4`, text `text.2xs`, radius `radius-mini`. 
+- name: padX `4`, radius `radius-mini`. text.2xs at weight 450, as its paint says.
 
 ## States
 

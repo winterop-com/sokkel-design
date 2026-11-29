@@ -1,7 +1,5 @@
 # Color field
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A color typed (six or three hex digits after #, or rgb(r, g, b)) or picked, kept as #rrggbb: a field with a swatch of the color at its end that opens a picker of saturation and brightness, hue and swatches. The structured spec is [`color-field.json`](color-field.json).
 
 Sources: sokkel-ui `packages/core/src/components/ColorField.tsx`, `packages/core/src/lib/color-value.ts`, `packages/core/src/components/entry.tsx`.

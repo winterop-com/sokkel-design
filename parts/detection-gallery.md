@@ -1,7 +1,5 @@
 # Detection gallery
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 Each time something was seen, as a tile: a square crop of its frame around what was found, how sure the finder was, and what it is, where and when; a short preview while the pointer rests on it, and a press that takes the player there. The structured spec is [`detection-gallery.json`](detection-gallery.json).
 
 Sources: sokkel-ui `packages/core/src/components/DetectionGallery.tsx`, `packages/core/src/lib/detections.ts`.
@@ -13,9 +11,9 @@ Sources: sokkel-ui `packages/core/src/components/DetectionGallery.tsx`, `package
 | container | A grid of equal columns (parts' Columns, fill), as many as fit with no tile narrower than min, 8 apart. |
 | tile | A column 6 apart, padded 4, rounded by radius-surface: the crop, then the name line, then the place line. |
 | crop | Square, on terminal, rounded by radius-control: the frame scaled and placed so the square around the box (1.4 times its larger side, centered on it, kept inside the frame) fills it; the whole image without a box. With alert: ringed 2 wide in critical. |
-| confidence | Over the crop's top end, 4 in: the confidence at text.2xs 500 in terminal-foreground on terminal/75, padded 4 across, rounded by radius-mini. |
+| confidence | Over the crop's top end, 4 in: the confidence at text.2xs 450 in terminal-foreground on terminal/75, padded 4 across, rounded by radius-mini. |
 | preview | With a preview: its clip over the crop, covering it, shown and played muted while the pointer rests on the tile. |
-| name | A dot 6 across in its affiliation's track color (primary without one), then the label (or the id) at text.xs 500, cut with an ellipsis. |
+| name | A dot 6 across in its affiliation's track color (primary without one), then the label (or the id) at text.badge, cut with an ellipsis. |
 | place | The place and the time apart by a middle dot, at text.2xs in muted-foreground, cut with an ellipsis. |
 
 ## Options
@@ -30,7 +28,7 @@ Sources: sokkel-ui `packages/core/src/components/DetectionGallery.tsx`, `package
 
 - container: gap `8`. 
 - tile: padX `4`, padY `4`, gap `6`, radius `radius-surface`. 
-- name: text `text.xs`. 
+- name: text `text.badge`. 
 
 ## States
 
