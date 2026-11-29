@@ -13,7 +13,7 @@ Sources: sokkel-ui `packages/core/src/components/Chip.tsx`, `packages/core/src/l
 | icon | Before the words, at the chip's icon size; an icon given its own size keeps it. |
 | chevron | After the words of a menu's trigger, at 70 percent. |
 | externalMark | After the words of an external link, an arrow up and right at 70 percent, with words for a screen reader saying it opens in a new tab. |
-| remove | A button at the chip's end, its own stop in the tab order: an X, padded 2 and 2 in from the chip's end, rounded by radius-mini, at 70 percent until hovered. |
+| remove | A button at the chip's end, its own stop in the tab order: an X, padded 2 and 2 in from the chip's end, rounded by radius-mini, in the chip's ink at 70 percent until hovered. Its paints are resolved for each variant, over that variant's rest (`chip.good.rest.remove`), with `solid` for its 70 percent. |
 
 ## Options
 
@@ -83,7 +83,7 @@ Sources: sokkel-ui `packages/core/src/components/Chip.tsx`, `packages/core/src/l
 - hue-violet at selected: ground `kind-violet-ink/20`, edge `kind-violet-ink`, ink `kind-violet-ink`.
 - face at rest: underline `False`.
 - face at hover: underline `True`.
-- remove at rest: opacity `0.7`.
+- remove at rest: ink `inherit`, opacity `0.7`.
 - remove at hover: ground `hover`, opacity `1`.
 
 ## Keyboard

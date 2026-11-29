@@ -6,7 +6,9 @@
  * transparent)`, as Tailwind's `bg-primary/80` draws it). Each paint's `flat` and `faded` forms are
  * drawn too: the surface it stands on filled on a canvas, its ground and then the field laid over it,
  * and for `faded` that whole stack laid over the surface again at the state's opacity; the same
- * over each other surface a spec names in `alsoStandsOn` (`flatOn`, `fadedOn`).
+ * over each other surface a spec names in `alsoStandsOn` (`flatOn`, `fadedOn`). A piece drawn in its
+ * variant's ink has the variant's ground (`source.under`) laid over the surface first, and its
+ * `solid` form is its stack laid at the piece's opacity over that ground.
  *
  *   bun scripts/verify-colors.ts --from ../sokkel-ui
  *
@@ -75,10 +77,13 @@ const specs = new Map(
 )
 const hasToken = (token: string) => onPage.has(token) || typeof tokens.theme[`color-${token}`] === 'string'
 
-/** A stack of colors laid on a canvas in order, the first opaque; with `opacity`, the stack laid at it over its first color. */
+/** A stack of colors laid on a canvas in order, the first opaque; with `opacity`, the stack laid at it over its first `beneath` colors (1). */
 interface Stack {
     layers: string[]
     opacity?: number
+    beneath?: number
+    /** Laid on a variant's ground (`source.under`): one more translucent layer under the piece. */
+    onGround?: boolean
 }
 
 /** What a paint's flat and faded fields are drawn from: the surface, the ground, then the field. */
@@ -89,22 +94,28 @@ function stacks(key: string, paint: Record<string, unknown>, source: Record<stri
     const over = (surface: string, flat: object | undefined, faded: Record<string, object> | undefined, at: string) => {
         const expr = (ref: string) => css(ref === 'inherit' ? inkOf(surface, hasToken) : ref, named)
         const under = (field: string, ring?: { inset?: string }) => {
-            const base = [expr(surface)]
+            const base = source.under === undefined ? [expr(surface)] : [expr(surface), expr(source.under)]
             if (field === 'ground' || field === 'outline' || (field === 'ring' && ring?.inset === undefined)) return base
             return source.ground === undefined ? base : [...base, expr(source.ground)]
         }
         const stackOf = (field: string) => [...under(field, paint[field] as { inset?: string } | undefined), expr(source[field])]
-        for (const field of Object.keys(flat ?? {})) out[`flat${at} ${key}.${field}`] = { layers: stackOf(field) }
+        const onGround = source.under === undefined ? {} : { onGround: true }
+        for (const field of Object.keys(flat ?? {})) out[`flat${at} ${key}.${field}`] = { layers: stackOf(field), ...onGround }
         for (const [state, fields] of Object.entries(faded ?? {})) {
             const given = spec?.states[state]?.effect?.opacity
             const opacity = typeof given === 'number' ? given : numbers[String(given)]
             for (const field of Object.keys(fields)) out[`faded${at} ${key}.${state}.${field}`] = { layers: stackOf(field), opacity }
         }
+        const solid = (at === '' ? paint.solid : (paint.solidOn as Record<string, object> | undefined)?.[surface]) as object | undefined
+        const beneath = source.under === undefined ? 1 : 2
+        for (const field of Object.keys(solid ?? {}))
+            out[`solid${at} ${key}.${field}`] = { layers: stackOf(field), opacity: paint.opacity as number, beneath, ...onGround }
     }
     over(source.standsOn, paint.flat as object | undefined, paint.faded as Record<string, object> | undefined, '')
     const flatOn = (paint.flatOn ?? {}) as Record<string, object>
     const fadedOn = (paint.fadedOn ?? {}) as Record<string, Record<string, object>>
-    for (const surface of new Set([...Object.keys(flatOn), ...Object.keys(fadedOn)])) over(surface, flatOn[surface], fadedOn[surface], `@${surface}`)
+    const solidOn = (paint.solidOn ?? {}) as Record<string, object>
+    for (const surface of new Set([...Object.keys(flatOn), ...Object.keys(fadedOn), ...Object.keys(solidOn)])) over(surface, flatOn[surface], fadedOn[surface], `@${surface}`)
     return out
 }
 
@@ -123,7 +134,7 @@ for (const [name, theme] of Object.entries(resolved.themes)) {
         const sources = resolved.paintSources?.[scheme] ?? {}
         for (const [key, fields] of Object.entries(sources)) {
             for (const [field, expr] of Object.entries(fields)) {
-                if (expr === 'inherit' || field === 'standsOn') continue
+                if (expr === 'inherit' || field === 'standsOn' || field === 'under') continue
                 draw[`paint ${key}.${field}`] = css(expr, named)
             }
         }
@@ -190,15 +201,17 @@ for (const [name, theme] of Object.entries(resolved.themes)) {
                     return getComputedStyle(probe).backgroundColor
                 }
                 const result: Record<string, number[]> = {}
-                for (const [key, { layers, opacity }] of Object.entries(stacked)) {
+                for (const [key, { layers, opacity, beneath }] of Object.entries(stacked)) {
                     under.clearRect(0, 0, 1, 1)
                     for (const one of layers) {
                         under.fillStyle = resolvedColor(one)
                         under.fillRect(0, 0, 1, 1)
                     }
                     context.clearRect(0, 0, 1, 1)
-                    context.fillStyle = resolvedColor(layers[0])
-                    context.fillRect(0, 0, 1, 1)
+                    for (const one of layers.slice(0, beneath ?? 1)) {
+                        context.fillStyle = resolvedColor(one)
+                        context.fillRect(0, 0, 1, 1)
+                    }
                     context.globalAlpha = opacity ?? 1
                     context.drawImage(layer, 0, 0)
                     context.globalAlpha = 1
@@ -236,9 +249,16 @@ for (const [name, theme] of Object.entries(resolved.themes)) {
                 faded?: Record<string, Record<string, string>>
                 flatOn?: Record<string, Record<string, string>>
                 fadedOn?: Record<string, Record<string, Record<string, string>>>
+                solid?: Record<string, string>
+                solidOn?: Record<string, Record<string, string>>
             }
             const value =
-                kind === 'flat'
+                kind === 'solid'
+                    ? (() => {
+                          const paint = paints[path.slice(0, at)] as Opaque | undefined
+                          return (surface === undefined ? paint?.solid : paint?.solidOn?.[surface])?.[field]
+                      })()
+                    : kind === 'flat'
                     ? (() => {
                           const paint = paints[path.slice(0, at)] as Opaque | undefined
                           return (surface === undefined ? paint?.flat : paint?.flatOn?.[surface])?.[field]
@@ -250,9 +270,11 @@ for (const [name, theme] of Object.entries(resolved.themes)) {
                           return (surface === undefined ? paint?.faded : paint?.fadedOn?.[surface])?.[rest.slice(cut + 1)]?.[field]
                       })()
             const theirs = drawn.stacked[key]
+            // The canvas rounds each layer to 8 bits, so a stack on a variant's ground drifts one step more.
+            const tolerance = TOLERANCE + (stacked[key].onGround === true ? 1 : 0)
             compared++
             if (value === undefined) wrong.push(`${name} ${scheme} ${key}: not in the resolved file`)
-            else if (apart(bytes(value), theirs) > TOLERANCE) wrong.push(`${name} ${scheme} ${key}: resolved ${value}, browser rgba(${theirs.join(', ')})`)
+            else if (apart(bytes(value), theirs) > tolerance) wrong.push(`${name} ${scheme} ${key}: resolved ${value}, browser rgba(${theirs.join(', ')})`)
         }
         for (const key of elevations) {
             const ours: ResolvedLayer[] = set.elevations[key]
@@ -276,4 +298,4 @@ if (wrong.length > 0) {
     console.error(`${String(wrong.length)} of ${String(compared)} colors and elevations differ from the browser:\n${wrong.join('\n')}`)
     process.exit(1)
 }
-console.log(`all ${String(compared)} token colors, paint colors (flat and faded forms included) and elevations match the browser within ${String(TOLERANCE)}/255`)
+console.log(`all ${String(compared)} token colors, paint colors (flat and faded forms included) and elevations match the browser within ${String(TOLERANCE)}/255, ${String(TOLERANCE + 1)} on a variant's ground`)

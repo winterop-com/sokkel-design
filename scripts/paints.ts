@@ -27,6 +27,13 @@
  * other surfaces (a ghost button in a section's head, an outline one in a popover) names them in
  * `alsoStandsOn`, and each paint carries the same two forms over each of them, in `flatOn` and
  * `fadedOn` by surface.
+ *
+ * A piece of a part with variants whose ink is `inherit` is drawn in its variant's ink (a chip's
+ * remove button): besides its `base` key it is keyed by each variant, `<part>.<variant>.<state>.<piece>`,
+ * laid over that variant's rest. There `inherit` is the variant's ink, `flat` is laid over the
+ * variant's flat ground (`source.under` keeps that ground's expression), and where the piece has an
+ * opacity below 1, `solid` holds every color field drawn at it over that ground, as CSS draws the
+ * piece at opacity, and `solidOn` the same over each other surface.
  */
 import { Evaluator, hex, px, type Color, type Vars } from './resolve-tokens.ts'
 
@@ -92,6 +99,10 @@ export interface ResolvedPaint {
     flatOn?: Record<string, FlatPaint>
     /** By another surface, then by state: `faded` drawn over it. */
     fadedOn?: Record<string, Record<string, FlatPaint>>
+    /** A piece in its variant's ink at an opacity below 1: every color field drawn at it over the variant's flat ground. */
+    solid?: FlatPaint
+    /** By another surface the piece may stand on: `solid` over it. */
+    solidOn?: Record<string, FlatPaint>
     source: Record<string, string>
 }
 
@@ -402,6 +413,46 @@ export function paintsOf(specs: Spec[], vars: Vars, dark: boolean): Record<strin
                     const faded = fade(all, surface, number(opacity))
                     if (on === '') out[target].faded = { ...out[target].faded, [state]: faded }
                     else out[target].fadedOn = { ...out[target].fadedOn, [on]: { ...out[target].fadedOn?.[on], [state]: faded } }
+                }
+            }
+        }
+        // A piece in its variant's ink: each variant's own form, over that variant's rest.
+        for (const [piece, map] of Object.entries(spec.pieces ?? {})) {
+            if (spec.variants === undefined || piece === 'container') continue
+            if (!Object.values(map).some((paint) => COLORS.some((field) => paint[field] === 'inherit'))) continue
+            for (const variant of Object.keys(spec.variants)) {
+                const container = `${spec.id}.${variant}.rest.container`
+                if (out[container] === undefined || out[container].overlay) continue
+                const under = compose(spec, paintKeys(spec).find((one) => one.key === container)?.maps ?? [], 'rest', 'container', dark)
+                const ink = under.colors.ink
+                if (ink === undefined) throw new Error(`${spec.id}.${variant}.rest.${piece}: its variant has no ink for inherit`)
+                for (const state of ['rest', ...Object.keys(map).filter((one) => one !== 'rest')]) {
+                    const key = `${spec.id}.${variant}.${state}.${piece}`
+                    try {
+                        const laid = compose(spec, [map], state, piece, dark)
+                        for (const field of COLORS) if (laid.colors[field] === 'inherit') laid.colors[field] = ink
+                        const paint = paintOf(laid, false)
+                        const opacity = paint.opacity ?? 1
+                        for (const [on, { all, surface }] of Object.entries(flats[container])) {
+                            const beneath = all.ground ?? surface
+                            const raw: Partial<Record<keyof FlatPaint, Raw>> = {}
+                            for (const [field, ref] of Object.entries(paint.source)) raw[field as keyof FlatPaint] = rawOf(colorOf(ref))
+                            const flat = flatten(paint, raw, beneath)
+                            const solid = opacity < 1 ? fade(flat.all, beneath, opacity) : undefined
+                            if (on === '') {
+                                if (Object.keys(flat.changed).length > 0) paint.flat = flat.changed
+                                if (solid !== undefined) paint.solid = solid
+                            } else {
+                                if (Object.keys(flat.changed).length > 0) paint.flatOn = { ...paint.flatOn, [on]: flat.changed }
+                                if (solid !== undefined) paint.solidOn = { ...paint.solidOn, [on]: solid }
+                            }
+                        }
+                        paint.source.standsOn = surfaceOf(spec, variant, 'container')
+                        if (under.colors.ground !== undefined) paint.source.under = under.colors.ground
+                        out[key] = paint
+                    } catch (error) {
+                        throw new Error(`${key}: ${error instanceof Error ? error.message : String(error)} does not resolve in these tokens`)
+                    }
                 }
             }
         }
