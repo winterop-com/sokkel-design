@@ -8,6 +8,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 - Call stage, new in preview: a call's tiles in two, three or four columns by how many are on the
   call, on its dark ground wearing the dark scheme in either, the call bar floating over its foot.
+- Status line: a fact with no room left drops out of sight whole, from the end, rather than the last
+  being cut at the strip's edge.
 
 ## 0.38.0
 

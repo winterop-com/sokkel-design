@@ -18,7 +18,7 @@ sokkel-egui: `crates/core/src/widgets/frame.rs` (`StatusLine`, `StatusTone`).
 | strip | Drawn by the status line itself: `spacing-shell-foot` tall, `page-foot-ground` under a `page-foot-line` rule, 12 across, under the content and the panel, beside the rail's foot cell. The shell gives it the room and draws no strip of its own |
 | note | The short note at the start, in its tone's ink, on one line; cut short first |
 | live dot | With `live`: an 8 dot before the note in its ink, a second one pulsing out from it |
-| facts | `StatusItem`s at the end, 12 apart, kept to at most 70 percent of the row. Each keeps its whole width but the last, which alone gives way, its value cut short inside its own box, so no fact runs over the next |
+| facts | `StatusItem`s at the end, 12 apart, kept to at most 70 percent of the row. Each keeps its whole width; one with no room left drops out of sight whole, from the end, so only whole facts show, and a fact alone in a strip too narrow for it has its value cut short inside its own box |
 | item | An optional `label` in `faint`, then the value; with `code`, an identifier in the code face |
 
 ## Options
