@@ -4,6 +4,11 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
+## 0.37.7
+
+- No change to the contract: sokkel-ui's tour draws a step without a target in the middle of the page,
+  as the tour's spec already says, and its examples gain the camera watch.
+
 ## 0.37.6
 
 - Meter, rating, tags field and notification inbox: sokkel-tui builds them (as of e14b359), and each
