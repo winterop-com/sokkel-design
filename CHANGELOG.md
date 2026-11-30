@@ -4,6 +4,11 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
+## Unreleased
+
+- Call stage, new in preview: a call's tiles in two, three or four columns by how many are on the
+  call, on its dark ground wearing the dark scheme in either, the call bar floating over its foot.
+
 ## 0.38.0
 
 - Breaking: the camera wall's states gain asleep, so a renderer or app that names every state names
