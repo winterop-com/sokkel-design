@@ -4,8 +4,10 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
-## Unreleased
+## 0.38.0
 
+- Breaking: the camera wall's states gain asleep, so a renderer or app that names every state names
+  it too.
 - Line badge, departure board and service notice, new in preview: a transit line's code in its color
   (a theme's hue, or the line's own color and ink);
   a station's departures with their times, lines, statuses, tracks and stops under a head with the
