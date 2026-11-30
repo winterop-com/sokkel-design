@@ -11,6 +11,9 @@ of their own (D4); a change to a part is a line here under its name.
   a station's departures with their times, lines, statuses, tracks and stops under a head with the
   clock; and a notice of an incident, work under way or planned work, unfolding into the lines and
   stations it may touch.
+- Camera wall: each camera's facts (its battery, signal, how far behind live) as chips at its tile's
+  foot, and the asleep state: a camera resting its battery shows its last picture under a button that
+  wakes it (onWake, words.asleep and words.wake).
 
 ## 0.37.7
 
