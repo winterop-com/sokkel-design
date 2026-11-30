@@ -14,10 +14,13 @@ Sources: sokkel-ui `packages/core/src/components/CameraWall.tsx`, `packages/core
 | state | At the top start, 8 in: a chip on terminal/70, padded 6 across and 2 down, rounded by radius-mini, at text.2xs 450: a dot 6 across (live good; recording critical, breathing; offline faint; connecting a spinner 12 square in its place) then the state's word. |
 | detections | At the top end with more than none and not offline: a chip like the state's with an eye-scan icon 12 square and the count's phrase. |
 | enlarge | With onFocusChange on a tile that draws the app's picture: an icon button (extra small) at the top end on terminal/70 with an enlarge or shrink icon, named by enlarge. |
+| fact | After the name at the tile's foot, the camera's facts (its battery, signal, how far behind live): each a chip on terminal/70 padded 6 across and 2 down, rounded by radius-mini, at text.2xs 450 in tabular figures, its icon 12 square before the value and its label said to a screen reader and shown on hover. They take the room the name leaves, clipped from the end. |
+| wake | Asleep, the camera's poster at 60 percent with, in the middle, a button on terminal/75 rounded by radius-control, padded 12 across and 6 down, at text.sm: a moon 16 square and words.wake; without onWake, a moon 24 square in terminal-foreground at 60 percent alone. |
 | name | At the foot: the camera's name at text.xs 450, cut with an ellipsis, padded 8 across, 16 above and 6 below, on a fade from terminal/85 up to nothing. |
 
 ## Options
 
+- `onWake`: Wakes an asleep camera, by its id: its tile shows a button for it over its last picture.
 - `cameras`: Each camera: its id, name, state, and its src, poster or picture, with a detection count and alert.
 - `focused`: The camera taken large.
 - `onFocusChange`: Makes each tile a button that takes it large, or puts the large one back.
@@ -32,6 +35,7 @@ Sources: sokkel-ui `packages/core/src/components/CameraWall.tsx`, `packages/core
 
 ## States
 
+- asleep: A camera on a battery resting until someone asks to see it: its last picture dimmed, the state chip's dot faint, and a button that wakes it.
 - rest: Each camera's tile in its state.
 - hover: The pointer over a tile that is a button: washed in terminal-foreground at 5 percent.
 - focused: The camera taken large: first, two tiles across and two down where there is the room.
@@ -51,6 +55,8 @@ Sources: sokkel-ui `packages/core/src/components/CameraWall.tsx`, `packages/core
 - `connecting` (`cameraWall.connecting`): "Connecting"
 - `detections` (`cameraWall.detections`): "{'one': '{count} detection', 'other': '{count} detections'}"
 - `enlarge` (`cameraWall.enlarge`): "Show {name} large"
+- `asleep` (`cameraWall.asleep`): "Asleep"
+- `wake` (`cameraWall.wake`): "View {name} live"
 
 ## Where each renderer stands
 
