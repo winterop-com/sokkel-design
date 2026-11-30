@@ -4,6 +4,14 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
+## Unreleased
+
+- Line badge, departure board and service notice, new in preview: a transit line's code in its color
+  (a theme's hue, or the line's own color and ink);
+  a station's departures with their times, lines, statuses, tracks and stops under a head with the
+  clock; and a notice of an incident, work under way or planned work, unfolding into the lines and
+  stations it may touch.
+
 ## 0.37.7
 
 - No change to the contract: sokkel-ui's tour draws a step without a target in the middle of the page,

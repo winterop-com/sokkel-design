@@ -1,0 +1,52 @@
+# Line badge
+
+Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
+
+A transit line's code in its color: a small solid block, as a departure board, a timetable or a notice names a line. The structured spec is [`line-badge.json`](line-badge.json).
+
+Sources: sokkel-ui `packages/core/src/components/LineBadge.tsx`.
+
+## Anatomy
+
+| Piece | What it is |
+|---|---|
+| container | A block in the line's color, rounded by radius-mini, its code centered in semibold tabular figures in the page's own ground, which stands out on the color in either scheme. Without a hue, the block is the foreground. A line's own color fills it instead, its code in on-fill or the ink the app gives, the same in either scheme. |
+
+## Options
+
+- `code`: The line's code, such as R10 or H1.
+- `hue` (`1`, `2`, `3`, `4`, `5`, `blue`, `green`, `jade`, `pink`, `teal`, `violet`): The line's color: one of the chart palette's five, or a kind color by name, as a chip's hue. None draws it in the foreground.
+- `color`: The line's own color, any CSS color, such as the one its operator gives it: it takes the place of hue and stays the same in either scheme.
+- `ink`: The code's color on the line's own color; the light ink drawn on a fill (on-fill) by default.
+- `name`: What the line is called, such as where it runs: said to a screen reader after the code, and shown on hover.
+- `size` (`sm`, `md`, `lg`): Small in a dense list, medium in a page, large on a board read across a hall.
+
+## Sizes
+
+- sm: height `16`, padX `4`, text `text.2xs`.
+- md: height `20`, padX `6`, text `text.badge`.
+- lg: height `32`, padX `8`, text `text.base`.
+
+## States
+
+- rest: The code in its color.
+
+## Paints
+
+- 1 at rest: ground `chart-1`, ink `background`.
+- 2 at rest: ground `chart-2`, ink `background`.
+- 3 at rest: ground `chart-3`, ink `background`.
+- 4 at rest: ground `chart-4`, ink `background`.
+- 5 at rest: ground `chart-5`, ink `background`.
+- blue at rest: ground `kind-blue`, ink `background`.
+- green at rest: ground `kind-green`, ink `background`.
+- jade at rest: ground `kind-jade`, ink `background`.
+- pink at rest: ground `kind-pink`, ink `background`.
+- teal at rest: ground `kind-teal`, ink `background`.
+- violet at rest: ground `kind-violet`, ink `background`.
+- none at rest: ground `foreground`, ink `background`.
+
+## Where each renderer stands
+
+- sokkel-egui: As of 5532f68: no such part.
+- sokkel-tui: As of b99664f its reports name no such part.
