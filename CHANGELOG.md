@@ -14,6 +14,8 @@ of their own (D4); a change to a part is a line here under its name.
 - Camera wall: each camera's facts (its battery, signal, how far behind live) as chips at its tile's
   foot, and the asleep state: a camera resting its battery shows its last picture under a button that
   wakes it (onWake, words.asleep and words.wake).
+- Camera wall: a player in a tile's picture leaves out its own controls, since the tile names and
+  states the feed itself.
 
 ## 0.37.7
 
