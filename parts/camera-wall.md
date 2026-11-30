@@ -10,7 +10,7 @@ Sources: sokkel-ui `packages/core/src/components/CameraWall.tsx`, `packages/core
 |---|---|
 | container | A grid of equal columns (parts' Columns, fill), as many as fit with no tile narrower than min, 8 apart, rows packed dense. |
 | tile | 16:9, on terminal, rounded by radius-surface, its picture clipped to it, in terminal-foreground. With alert: ringed 2 wide in critical. Focused: first in the grid, and two columns wide and two rows tall once the wall is 42rem wide. |
-| picture | The feed contained in the tile: the camera's src played muted and looping (playing on by default), its poster without one, or the app's picture. Offline: no picture, a camera-off icon 24 square in terminal-foreground at 50 percent in the middle. |
+| picture | The feed contained in the tile: the camera's src played muted and looping (playing on by default), its poster without one, or the app's picture, a player in which leaves out its own controls, since the tile names and states the feed itself. Offline: no picture, a camera-off icon 24 square in terminal-foreground at 50 percent in the middle. |
 | state | At the top start, 8 in: a chip on terminal/70, padded 6 across and 2 down, rounded by radius-mini, at text.2xs 450: a dot 6 across (live good; recording critical, breathing; offline faint; connecting a spinner 12 square in its place) then the state's word. |
 | detections | At the top end with more than none and not offline: a chip like the state's with an eye-scan icon 12 square and the count's phrase. |
 | enlarge | With onFocusChange on a tile that draws the app's picture: an icon button (extra small) at the top end on terminal/70 with an enlarge or shrink icon, named by enlarge. |
