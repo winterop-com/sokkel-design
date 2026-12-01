@@ -87,7 +87,7 @@
         "until": "Last day",
         "count": "Times",
         "describe": "Every 2 weeks on Monday and Thursday",
-        "endsCount": {"one": "once", "other": "2 times"},
+        "endsCount": {"one": "once", "other": "3 times"},
         "endsUntil": "until 3 March 2027",
         "lastDay": "3 March 2027",
         "withEnd": "Every 2 weeks on Monday and Thursday, 10 times"

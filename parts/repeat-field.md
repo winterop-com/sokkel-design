@@ -73,7 +73,7 @@ Sources: sokkel-ui `packages/core/src/components/calendar/RepeatField.tsx`, `pac
 - `until`: "Last day" (`repeatField.until`)
 - `count`: "Times" (`repeatField.count`)
 - `describe`: "Every 2 weeks on Monday and Thursday" (formats; no catalog message)
-- `endsCount`: one: "once", other: "2 times" (`repeatField.endsCount`)
+- `endsCount`: one: "once", other: "3 times" (`repeatField.endsCount`)
 - `endsUntil`: "until 3 March 2027" (`repeatField.endsUntil`)
 - `lastDay`: "3 March 2027" (formats; no catalog message)
 - `withEnd`: "Every 2 weeks on Monday and Thursday, 10 times" (`repeatField.withEnd`)
