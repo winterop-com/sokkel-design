@@ -162,27 +162,14 @@ The app gives every group's and command's words, and a rejection's own words.
 
 ## Where sokkel-egui differs today
 
-As of 26b411f (`menu.rs` unchanged since 5dd7c34), `CommandPalette` draws the box 384 wide a third
-of the way down over a `shade/10` backdrop, padded by `palette-inset`, the search a control tall on
-`input/30`, group titles 32 tall at `text.badge`, rows 34 tall with an icon and keys or a hint, the
-active row on `muted`, rules between groups, and the placeholder and empty words, with ArrowDown,
-ArrowUp, Enter and Escape. Its 384 and 34 match sokkel-ui's. The differences:
-1. **Ends:** the arrows wrap around; the spec stops at the first and the last row.
-2. **Rows:** `radius-md`, `popover-foreground` ink, the active row on `muted` with its icon left
-   muted; the spec has `radius-lg`, the group's `foreground`, and the active row on `accent` with
-   its ink and icon `accent-foreground`.
-3. **Search icon:** `popover-foreground` at half strength; the spec has `muted-foreground`.
-4. **Empty:** in `muted-foreground`; the spec has the box's ink, `popover-foreground`.
-5. **Edge and shadow:** the menu's popover frame (a `foreground/10` stroke inside, a shadow 0 4 blur
-   12); the spec has parts/dialog's `border-strong` edge and `elevation-dialog`.
-6. **List:** at most 384 and at least 384 once it scrolls, 4 under the last group; the spec has 384
-   or 60 percent of the window and 6.
-7. **Matching:** a label or keyword holding the query; the spec has fuzzy, terms, or the app's score.
-8. **Not built:** a command's promise (busy and held open, refused, "Running" and "The command did
-   not run."), `meta` and `metaTone`, hint tones, `code`, `mono`, sequences, `kind`, verbs and the
-   foot, two-line rows, disabled commands, the app's search, `width`, `description`, `wrap`, ranks,
-   the touch screen's Close, finger rows below 768, Home, End, Mod+K closing the open palette, and
-   the words `title` and `close`.
+As of 5a45415, `CommandPalette` matches the spec's ends (Home and End too), rows, search icon, empty,
+edge and shadow, list, and matching: fuzzy is cmdk 1.1.1's `commandScore`, ported and checked
+against sokkel-ui's to 1e-9, beside terms and the app's own score. A command's promise (busy and
+held open, the Running row, Stop waiting after busy-release), the app's search, `width`, and Mod+K
+closing the open palette are built. Not built yet: `meta` and `metaTone`, hint tones, `code`,
+`mono`, sequences, `kind`, verbs and the foot, two-line rows, disabled commands, `description`,
+`wrap`, ranks, the touch screen's Close, finger rows below 768, and the words `title` and `close`;
+a refused command's line is not reported.
 
 ## Where sokkel-tui differs today
 

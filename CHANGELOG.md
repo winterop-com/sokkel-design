@@ -10,6 +10,9 @@ of their own (D4); a change to a part is a line here under its name.
   drop out whole, the rail unfolds a parent the active entry reaches, the camera wall's asleep state,
   facts and controls (with no poster: an asleep tile dims the app's picture), and the markdown
   view's mentions.
+- Renderers: sokkel-egui's rail and command palette (5a45415) close every drift but what is not
+  built yet: the rail's inset, corners, collapsed groups, focus and tooltip; the palette's ends,
+  rows, search icon, empty, edge, list and matching.
 
 ## 0.38.3
 
