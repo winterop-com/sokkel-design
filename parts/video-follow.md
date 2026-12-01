@@ -48,5 +48,5 @@ Sources: sokkel-ui `packages/core/src/components/VideoFollow.tsx`, `packages/cor
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 5532f68: no such part.
+- sokkel-egui: built as of f75a8a6.
 - sokkel-tui: As of b99664f its reports name no such part.

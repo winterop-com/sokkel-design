@@ -7,8 +7,8 @@
         "sokkel-ui": {"state": "built", "as_of": "b9f9db6"},
         "sokkel-egui": {
             "state": "partial",
-            "as_of": "fc9d27e",
-            "note": "A markdown widget of its own, built before this spec: no tables, math, images, footnotes or frontmatter."
+            "as_of": "f75a8a6",
+            "note": "A markdown widget of its own: tables drawn after this spec, as of f75a8a6; the earlier gaps (math, images, footnotes, frontmatter) not yet reported closed."
         },
         "sokkel-tui": {"state": "missing", "as_of": "b99664f", "note": "No markdown view yet."}
     },
@@ -263,7 +263,7 @@
             "renderer": "sokkel-egui",
             "what": "gaps",
             "spec": "This spec.",
-            "today": "As of fc9d27e a hand-written markdown widget with no tables, math, images, footnotes or frontmatter, built before this spec and not yet compared against it."
+            "today": "As of f75a8a6 a hand-written markdown widget built before this spec; it draws tables after the spec, and math, images, footnotes and frontmatter are not yet reported."
         },
         {
             "renderer": "sokkel-tui",
