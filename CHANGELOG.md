@@ -18,7 +18,7 @@ of their own (D4); a change to a part is a line here under its name.
   terminal's drop is a paste of paths; the agenda's All day is the calendar's word.
 - Repeat field: the rule's end in catalog words of its own (endsCount, endsUntil over lastDay,
   withEnd), describe saying the rule without its end.
-- Series scope dialog: Enter on the choices confirms.
+- Series scope dialog: Enter on the choices confirms a change; a delete takes a press on Delete.
 - Renderers: sokkel-egui (f75a8a6) has built the meter, rating, tags field, color field,
   notification inbox, tour, detection overlay, video follow, camera wall, detection timeline,
   detection gallery, picture zones and camera control; the emoji picker and reaction bar without

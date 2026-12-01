@@ -40,7 +40,7 @@
             "does": "Chooses the next or the previous scope.",
             "when": "the choices have focus"
         },
-        {"keys": ["Enter"], "does": "Confirms the choice, as the verb does.", "when": "the choices have focus"},
+        {"keys": ["Enter"], "does": "Confirms a change, as Save does; a delete takes a press on Delete.", "when": "the choices have focus, in a change"},
         {"keys": ["Escape"], "does": "Closes it, making no change."}
     ],
     "words": {
