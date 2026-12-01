@@ -7,8 +7,8 @@
         "sokkel-ui": {"state": "built", "as_of": "b9f9db6"},
         "sokkel-egui": {
             "state": "partial",
-            "as_of": "f75a8a6",
-            "note": "A markdown widget of its own: tables drawn after this spec, as of f75a8a6; math, images, footnotes and frontmatter are not read, their text shown as written."
+            "as_of": "88cc214",
+            "note": "A markdown widget of its own: tables drawn after this spec, and mentions as of 88cc214 (lib/mentions ported as sokkel_egui::mentions); math, images, footnotes and frontmatter are not read, their text shown as written."
         },
         "sokkel-tui": {"state": "missing", "as_of": "b99664f", "note": "No markdown view yet."}
     },

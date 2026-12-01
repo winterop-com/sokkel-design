@@ -4,6 +4,13 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
+## Unreleased
+
+- Renderers: sokkel-egui meets 0.38.2 for every part it draws (88cc214): the status line's facts
+  drop out whole, the rail unfolds a parent the active entry reaches, the camera wall's asleep state,
+  facts and controls (with no poster: an asleep tile dims the app's picture), and the markdown
+  view's mentions.
+
 ## 0.38.3
 
 - Sixteen colors: terminal takes ansi-black and terminal-foreground ansi-white, so the call stage

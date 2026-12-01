@@ -126,7 +126,9 @@ every group title, label, description and keyword, and a body's title.
   `RailDrops`. A body stays mounted while hidden. In a desktop window the head is a drag region.
 - **sokkel-egui:** there are no URLs, so a press sets the app's active place. The rail fills the
   rect the `Shell` gives it, and a width the reader drags is app state the `Shell` is told. A
-  collapsed entry's name shows in the library's tooltip.
+  collapsed entry's name shows in the library's tooltip. As of ec82cfe a parent that is or holds
+  the active entry starts unfolded, and one the active entry later moves to or into unfolds; the
+  unfolded set is kept inside the widget, with no `expanded` held from outside.
 
 ## Where sokkel-egui differs today
 
