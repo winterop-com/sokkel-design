@@ -76,4 +76,4 @@ Emoji groups, `label` Emoji. The emoji's names come from the data set.
 
 ## Where sokkel-egui differs today
 
-As of 1a87987 there is no emoji picker.
+As of f75a8a6 it is built without emoji sequences: egui lays text out a character at a time and shapes no sequences, so the picker offers no skin tones or country flags. Its group heads do not stick while the grid scrolls, and the popover form is not built yet.

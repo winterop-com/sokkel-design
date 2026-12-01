@@ -44,4 +44,4 @@ Sources: sokkel-ui `packages/core/src/components/ui/meter.tsx`.
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 5532f68: no such part.
+- sokkel-egui: built as of f75a8a6.

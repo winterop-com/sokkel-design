@@ -4,6 +4,13 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
+## Unreleased
+
+- Renderers: sokkel-egui (f75a8a6) has built the meter, rating, tags field, color field,
+  notification inbox, tour, detection overlay, video follow, camera wall, detection timeline,
+  detection gallery, picture zones and camera control; the emoji picker and reaction bar without
+  emoji sequences (no skin tones or flags); and the markdown view's tables.
+
 ## 0.38.2
 
 - Call stage: it wears the dark scheme in either scheme as a field the resolver reads (scheme dark),
