@@ -132,21 +132,11 @@ every group title, label, description and keyword, and a body's title.
 
 ## Where sokkel-egui differs today
 
-As of 9038006, `Rail` has titled groups, entries with an icon, a description and a count, the active
-bar and wash, the hover wash, collapse at 240 / 57 with hover names, the mark, and the drawer on a
-phone. Its head, entry rows and group titles match sokkel-ui within a point. The differences:
-1. **Entry inset:** the icon at 10 and the label at 38, where the spec's 2 wide bar inside a 12 pad
-   puts them at 12 and 40.
-2. **Corners:** the active row's start corners are 2, and the hover wash is `radius-md` all round.
-   The spec has `radius-sm` (3.5, floored to 3) at the start and `radius-md` at the end in every
-   state.
-3. **Collapsed groups:** 26 from one group's last entry to the next one's first, with the rule 20
-   down. The spec keeps the title's room, 46, with the rule 26 down.
-4. **Keyboard focus:** entries paint none, where the spec draws the button's focus look.
-5. **Collapsed entry tooltip:** egui's own `on_hover_text` (`frame.rs:202`), where the spec has the
-   library's one tooltip (`parts/tooltip`), 8 away.
-6. **Not built:** parents (fold, chevron, flyout), the unread and color dots, resizing and expanding
-   by the edge, the strip, a body, reordering, and finger-tall rows below 768.
+As of 5a45415, `Rail` matches the spec's entry inset (icon at 12, label at 40), corners, collapsed
+groups, keyboard focus and collapsed entry tooltip. Parents fold with their chevron and unfold as
+the active entry reaches them; the color dot, the body and finger-tall rows below 768 are drawn.
+Not built yet: a collapsed parent's flyout, the unread dot, resizing by the edge, the strip, and
+reordering.
 
 ## Where sokkel-tui differs today
 
