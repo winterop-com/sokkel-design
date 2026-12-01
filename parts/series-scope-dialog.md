@@ -29,7 +29,7 @@ Sources: sokkel-ui `packages/core/src/components/calendar/SeriesScopeDialog.tsx`
 ## Keyboard
 
 - ArrowDown, ArrowUp (the choices have focus): Chooses the next or the previous scope.
-- Enter (the choices have focus): Confirms the choice, as the verb does.
+- Enter (the choices have focus, in a change): Confirms a change, as Save does; a delete takes a press on Delete.
 - Escape: Closes it, making no change.
 
 ## Words
