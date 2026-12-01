@@ -4,6 +4,17 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
+## Unreleased
+
+- Message composer: attach, with files and onFilesChange: add opens the file picker, and the files
+  picked, pasted or dropped on the composer are held as an attachment list between the text and the
+  row until Send hands them to onSend, which now hears them; Send is open with files alone, and files
+  dragged over the box ring its edge.
+- Call tile: color, the tile's ground in the person's kind color at 25 percent, and speaking, a ring
+  3 wide in good inside its edge (words.speaking, callTile.speaking).
+- Markdown view: mentions, each @handle of the people given drawn as a chip on primary/12, the
+  reader's own on warning/20, a button with onOpen.
+
 ## 0.38.1
 
 - Call stage, new in preview: a call's tiles in two, three or four columns by how many are on the
