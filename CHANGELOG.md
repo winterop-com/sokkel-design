@@ -22,6 +22,10 @@ of their own (D4); a change to a part is a line here under its name.
   reader's own on warning/20, a button with onOpen.
 - Rail: a parent the active entry moves to or into after the rail is drawn unfolds, and a parent
   that is itself the active entry starts unfolded.
+- Agenda, repeat field and series scope dialog, new in preview: several days' events as one list under
+  heads that stay at the top; how an event repeats, as a ready rule named from its first day or a
+  custom one, with its end and the rule said under it; and the question a change to a repeating
+  event asks, this event, this and the following ones, or all of them.
 
 ## 0.38.1
 
