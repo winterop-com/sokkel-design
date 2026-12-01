@@ -6,6 +6,12 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Call stage: it wears the dark scheme in either scheme as a field the resolver reads (scheme dark),
+  so its paints resolve in dark under both and a renderer draws its tiles and bar with dark's paints;
+  a column's least width is a size (160); the bar keeps its own height and 12 under the last row
+  rather than 80; its corners are square in cells, which round only an edge; a filled stage takes
+  focus and the keys scroll it (words.label, callStage.label).
+- Schema: a part may wear a scheme (scheme), which its paints resolve in under both schemes.
 - Message composer: attach, with files and onFilesChange: add opens the file picker, and the files
   picked, pasted or dropped on the composer are held as an attachment list between the text and the
   row until Send hands them to onSend, which now hears them; Send is open with files alone, and files

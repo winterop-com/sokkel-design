@@ -56,7 +56,14 @@ try {
     result.paints = Object.fromEntries(
         Object.entries(schemes(tokens)).map(([theme, vars]) => [
             theme,
-            { light: withoutSource('light', paintsOf(specs, vars.light, false)), dark: withoutSource('dark', paintsOf(specs, vars.dark, true)) },
+            {
+                // A part that wears the dark scheme in either resolves in dark under both.
+                light: withoutSource('light', {
+                    ...paintsOf(specs.filter((spec) => spec.scheme !== 'dark'), vars.light, false),
+                    ...paintsOf(specs.filter((spec) => spec.scheme === 'dark'), vars.dark, true),
+                }),
+                dark: withoutSource('dark', paintsOf(specs, vars.dark, true)),
+            },
         ]),
     )
 } catch (error) {
