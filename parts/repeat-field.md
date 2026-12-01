@@ -1,0 +1,80 @@
+# Repeat field
+
+How an event repeats, as an event's form asks it: a choice named from the event's first day (does not repeat, every day, every weekday, every week on its weekday, every month on its date, every year on its day, or custom); a custom rule's every so many days, weeks, months or years and, weekly, the weekdays toggled; then when it ends (never, on a last day, or after a number of times), and the rule said in a line under it. Its value is a rule, which the calendar's repeat module turns into the times it falls on. The structured spec is [`repeat-field.json`](repeat-field.json).
+
+Sources: sokkel-ui `packages/core/src/components/calendar/RepeatField.tsx`, `packages/core/src/components/calendar/repeat.ts`.
+
+## Anatomy
+
+| Piece | What it is |
+|---|---|
+| choice | A select field (parts/select) under the label, its options the ready rules named from the first day, and Custom. |
+| every | With Custom: a number field (parts/text-field) of how many, 1 to 99, with its stepper, beside a select of the period (days, weeks, months, years, said in the count chosen), two columns from the small width and one under it. |
+| weekdays | With Custom and weeks: On, then a toggle for each weekday from the week's first, round, 32 across, 6 apart, its short name in it; a toggle pressed is filled in primary, one not pressed is a field with its edge. The last weekday pressed stays pressed. |
+| ends | Once it repeats: a select of how it ends beside, for On a day, a date field of the last day, no earlier than the first day, or, for After, a number field of the times, 1 to 999. |
+| summary | Once it repeats: the rule in one line in muted-foreground, said again to a screen reader as it changes. |
+
+## Options
+
+- `value`: The rule (its frequency, interval, weekdays, last day or count), or null for an event that does not repeat; held from outside with onValueChange.
+- `first`: The event's first start, which the ready rules are named from.
+- `weekStartsOn` (`0` or `1`; `"1"` by default): The weekday the toggles and the last day's calendar start on: 1 for Monday, 0 for Sunday.
+- `today`: The day the last day's calendar marks as today.
+- `disabled` (`false` by default): Turns every field and toggle off.
+
+## Layout
+
+- gap: `12`
+- toggle: `32`
+- toggleGap: `6`
+
+## States
+
+- rest: The choice alone: it does not repeat.
+- repeating: A ready rule chosen: the ends and the summary under the choice. Reached by a ready rule chosen, or value.
+- custom: Custom chosen: every and the period, and the weekdays for weeks. Reached by Custom chosen, or a value no ready rule is.
+- pressed: A weekday toggled on: filled in primary. Reached by pressing a weekday.
+- disabled: Turned off. Reached by disabled.
+
+## Paints
+
+- weekdays at rest: ground `field`, edge `input`, ink `foreground`.
+- weekdays at pressed: ground `primary`, edge `primary`, ink `primary-foreground`.
+- summary at rest: ink `muted-foreground`.
+
+## Keyboard
+
+- Tab: Reaches the choice, then each field and weekday toggle in turn.
+- Enter, Space (a weekday toggle has focus): Toggles the weekday.
+
+## Words
+
+- `label`: "Repeats" (`repeatField.label`)
+- `never`: "Does not repeat" (`repeatField.never`)
+- `daily`: "Every day" (`repeatField.daily`)
+- `weekdays`: "Every weekday" (`repeatField.weekdays`)
+- `weekly`: "Every week on Thursday" (formats; no catalog message)
+- `monthly`: "Every month on the 3rd" (`repeatField.monthly`)
+- `yearly`: "Every year on 3 December" (formats; no catalog message)
+- `custom`: "Custom" (`repeatField.custom`)
+- `every`: "Every" (`repeatField.every`)
+- `period`: "Period" (`repeatField.period`)
+- `days`: one: "day", other: "days" (`repeatField.days`)
+- `weeks`: one: "week", other: "weeks" (`repeatField.weeks`)
+- `months`: one: "month", other: "months" (`repeatField.months`)
+- `years`: one: "year", other: "years" (`repeatField.years`)
+- `on`: "On" (`repeatField.on`)
+- `weekday`: "Mo" (formats; no catalog message)
+- `weekdayName`: "Monday" (formats; no catalog message)
+- `ends`: "Ends" (`repeatField.ends`)
+- `endsNever`: "Never" (`repeatField.endsNever`)
+- `endsOn`: "On a day" (`repeatField.endsOn`)
+- `endsAfter`: "After a number of times" (`repeatField.endsAfter`)
+- `until`: "Last day" (`repeatField.until`)
+- `count`: "Times" (`repeatField.count`)
+- `describe`: "Every 2 weeks on Monday and Thursday, 10 times" (formats; no catalog message)
+
+## Where each renderer stands
+
+- sokkel-egui: As of 5532f68: no such part.
+- sokkel-tui: As of b99664f its reports name no such part.
