@@ -21,12 +21,14 @@ Sources: sokkel-ui `packages/core/src/components/MessageComposer.tsx` (`MessageC
 | preview | The message as a sent one draws it, scrolling past 384 |
 | alsoSend | A checkbox, Also send to and the channel, `text.help` in `muted-foreground` |
 | row | 8 in and 6 under, 2 apart |
-| add | A 28 round button on `secondary`, a plus in `muted-foreground` |
-| send | 28 round; `primary` with something written, `faint` and shut when empty; with a schedule, the left of a pair with the chevron, ruled in `primary-foreground/25` |
+| add | A 28 round button on `secondary`, a plus in `muted-foreground`; with `attach` it opens the file picker |
+| attachments | With `attach`, the files held to send, between the text and the row, as the attachment list draws them at `xs`: a thumbnail or a file's mark, the name, the type and size, and a remove button. Files picked, pasted or dropped on the composer join them; files dragged over it ring its edge on `primary/5` |
+| send | 28 round; `primary` with something written or files held, `faint` and shut when empty; with a schedule, the left of a pair with the chevron, ruled in `primary-foreground/25` |
 
 ## Options
 
-`value`, `onChange`, `onSend`; `onAttach`; `emojiPicker` or `onEmoji`; `mentions` or `onMention`;
+`value`, `onChange`, `onSend` (hearing the files held); `onAttach`, or `attach` with `files` and
+`onFilesChange`; `emojiPicker` or `onEmoji`; `mentions` or `onMention`;
 `actions`, `onMore`; `schedule`, `onSchedule`, `onSendLater`; `alsoSendTo`, `alsoSend`,
 `onAlsoSendChange`; `defaultFormatting` (on), `preview` (on), `math` (on); `mode` (`write` or
 `preview`); `codeLanguages`; `disabled`.

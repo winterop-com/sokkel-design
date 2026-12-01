@@ -37,6 +37,7 @@ once for every renderer, exactly as the text would draw: sokkel-ui's tests hold 
 | link | `primary-ink`, underlined; in-page links stay, `onLink` keeps the app's own, others open a new tab; a scheme not allowed draws the words |
 | `[[link]]` | With `links`: followed through `onOpen`, the heading after a chevron, a missing note at 60 percent |
 | `#tag` | With `onTag`: a chip on `primary/12` |
+| `@handle` | With `mentions`, naming one of its people: a chip on `primary/12` in `primary-ink`, on `warning/20` when it names the reader (`me`); a button with `onOpen`. Never inside code, links or math |
 | image | Its own size, at most the view's width; with `images` off its alt text and address, nothing fetched |
 | `![[...]]` | A note through `links.embed`, set off by a 2 wide `border-strong` rule, else its link in a 1px `border` frame; an image file as an image (`|300` a width, `|300x200` both, other words its alt); any other file a link. Never a stray `!` |
 | callout | `[!kind]` on its first line: the kind's wash, edge, icon and title. The title is the rest of the marker's line, or the kind's word. `-` folds it closed and `+` open, the title then the fold's control with a chevron |
@@ -80,7 +81,7 @@ marker leaves a quote. Each box is 12 across and 10 down, its icon 16 and 10 fro
 
 `content` or `tree`, `scale` (`message`, `document`), `inlineCode` (`chip`, `plain`, `wash`), `frontmatter` (`hide`,
 `show`, `markdown`), `streaming`, `caret`, `allowHtml`, `images`, `linkSchemes`, `resolveUrl`,
-`inline`, `headingOffset`, `anchors`, `math`, `measure`, `measureAlign`, `parts`, `partMarker`, `links`, `live`,
+`inline`, `headingOffset`, `anchors`, `math`, `measure`, `measureAlign`, `parts`, `partMarker`, `links`, `mentions`, `live`,
 `highlight`, `onLink` and `words`, as the JSON says. `live={false}` draws every link as its words,
 and `highlight` marks a search's words: together they draw a backlink's line in the row that opens
 its note.
