@@ -14,6 +14,8 @@ of their own (D4); a change to a part is a line here under its name.
   3 wide in good inside its edge (words.speaking, callTile.speaking).
 - Markdown view: mentions, each @handle of the people given drawn as a chip on primary/12, the
   reader's own on warning/20, a button with onOpen.
+- Rail: a parent the active entry moves to or into after the rail is drawn unfolds, and a parent
+  that is itself the active entry starts unfolded.
 
 ## 0.38.1
 

@@ -42,8 +42,10 @@ the same on every target. The command palette lists them too (`placeCommands`).
 - `mark`, `name`, `markHref`, `foot`.
 - `collapseWith`: `button` (the default), the control at the head's end; or `mark`, the mark's tile
   as the toggle in both states.
-- `expanded` with `onExpandedChange`, or `defaultExpanded`. A parent holding the active entry starts
-  unfolded. `defaultFlyout` names a flyout open at the start.
+- `expanded` with `onExpandedChange`, or `defaultExpanded`. A parent that is or holds the active
+  entry starts unfolded, and one the active entry moves to or into later unfolds however it was
+  reached, the others staying as the reader left them; held from outside, `onExpandedChange` hears
+  it. `defaultFlyout` names a flyout open at the start.
 - `body` with `view` (`places` or `body`) and `onViewChange`.
 - Context made explicit (rule 2):
   - `narrowed`: the shell's `railMode="collapsed"`, `useRailMode`, or an open panel on a window
