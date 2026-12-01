@@ -96,4 +96,4 @@ says `codeBlock.copy` and `codeBlock.copied`; a diagram's frame says `mermaidDia
 
 sokkel-ui draws it with react-markdown, KaTeX and Mermaid (`rendererSpecific`). sokkel-egui has a
 markdown widget of its own, built before this spec; it draws tables as of f75a8a6, and math,
-images, footnotes and frontmatter are not yet reported; sokkel-tui has none yet (`drift`).
+images, footnotes and frontmatter are not read, their text shown as written; sokkel-tui has none yet (`drift`).
