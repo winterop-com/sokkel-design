@@ -7,8 +7,8 @@
         "sokkel-ui": {"state": "built", "as_of": "c5ed2df"},
         "sokkel-egui": {
             "state": "partial",
-            "as_of": "5a45415",
-            "note": "collapseWith as Rail::collapse_with(RailCollapse::Mark): the mark toggles in both states, the drawer and a rail with no mark keep the head's control. No markHref, so the head has no link home. A parent that is or holds the active entry starts unfolded, and one the active entry later moves to or into unfolds; the unfolded set is kept inside the widget, so there is no expanded held from outside nor onExpandedChange."
+            "as_of": "d1e9f35",
+            "note": "collapseWith as Rail::collapse_with(RailCollapse::Mark): the mark toggles in both states, the drawer and a rail with no mark keep the head's control. No markHref, so the head has no link home. A parent that is or holds the active entry starts unfolded, and one the active entry later moves to or into unfolds; the unfolded set is kept inside the widget, so there is no expanded held from outside nor onExpandedChange. A described entry takes its label and description line heights from the tokens (body and text.help), as describedEntry says."
         },
         "sokkel-tui": {"state": "partial", "as_of": "64f4b19"}
     },
