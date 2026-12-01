@@ -10,7 +10,7 @@ Sources: sokkel-ui `packages/core/src/components/calendar/Agenda.tsx`, `packages
 |---|---|
 | container | The days in order, one section each, as wide as its container; the app scrolls it. |
 | head | A day's head: the date in the action text, with Today or Tomorrow after it in muted-foreground, over a rule in border; it sticks to the top of the scrolling container on the background while its day's events pass under it. Today's date is in primary-ink. |
-| events | The day's events as a day's list draws them: each row its times in a column, its calendar's color as a bar, its title and its detail, pressable when the app gives details. |
+| events | The day's events as a day's list draws them: each row its times in a column, its calendar's color as a bar, its title and its detail, pressable when the app gives details. Each day's events are the calendar's day list, with its words (calendar.allDay for All day), not a part of their own. |
 | now | On today, a line in critical at the place of now among the events, the time in critical-ink before it. |
 | empty | A line in muted-foreground, centered: the empty word for the whole list, or for a day listed with nothing on it. |
 
@@ -46,6 +46,10 @@ Sources: sokkel-ui `packages/core/src/components/calendar/Agenda.tsx`, `packages
 - `today`: "Today" (`agenda.today`)
 - `tomorrow`: "Tomorrow" (`agenda.tomorrow`)
 - `empty`: "Nothing scheduled" (`agenda.empty`)
+
+## Cells
+
+A head is a row, its rule the row under it, days a blank row apart at regular. An event is a row: the focus mark's column, the times (24-hour, or All day), rule-start in the calendar's color as the bar, the title, two columns, the detail. The line at now is a row: the time in critical-ink, then rule in critical. The heads stay at the top as two rows drawn over the list; the container's scroll keys move it.
 
 ## Where each renderer stands
 

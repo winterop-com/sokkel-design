@@ -12,7 +12,7 @@ Sources: sokkel-ui `packages/core/src/components/calendar/RepeatField.tsx`, `pac
 | every | With Custom: a number field (parts/text-field) of how many, 1 to 99, with its stepper, beside a select of the period (days, weeks, months, years, said in the count chosen), two columns from the small width and one under it. |
 | weekdays | With Custom and weeks: On, then a toggle for each weekday from the week's first, round, 32 across, 6 apart, its short name in it; a toggle pressed is filled in primary, one not pressed is a field with its edge. The last weekday pressed stays pressed. |
 | ends | Once it repeats: a select of how it ends beside, for On a day, a date field of the last day, no earlier than the first day, or, for After, a number field of the times, 1 to 999. |
-| summary | Once it repeats: the rule in one line in muted-foreground, said again to a screen reader as it changes. |
+| summary | Once it repeats: the rule in one line in muted-foreground (words.describe), its end after it in words.withEnd (words.endsCount, or words.endsUntil over words.lastDay), said again to a screen reader as it changes. |
 
 ## Options
 
@@ -72,7 +72,15 @@ Sources: sokkel-ui `packages/core/src/components/calendar/RepeatField.tsx`, `pac
 - `endsAfter`: "After a number of times" (`repeatField.endsAfter`)
 - `until`: "Last day" (`repeatField.until`)
 - `count`: "Times" (`repeatField.count`)
-- `describe`: "Every 2 weeks on Monday and Thursday, 10 times" (formats; no catalog message)
+- `describe`: "Every 2 weeks on Monday and Thursday" (formats; no catalog message)
+- `endsCount`: one: "once", other: "3 times" (`repeatField.endsCount`)
+- `endsUntil`: "until 3 March 2027" (`repeatField.endsUntil`)
+- `lastDay`: "3 March 2027" (formats; no catalog message)
+- `withEnd`: "Every 2 weeks on Monday and Thursday, 10 times" (`repeatField.withEnd`)
+
+## Cells
+
+Its select, number and date fields are those parts' cells. The number field's stepper has no cell form: Up and Down step it. A weekday toggle is a one-row control 4 columns wide between edge glyphs, a column apart; round has no cell form. Two columns of fields from the small width.
 
 ## Where each renderer stands
 
