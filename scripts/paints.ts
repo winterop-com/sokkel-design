@@ -72,6 +72,8 @@ export interface Spec {
     standsOn?: Record<string, string>
     /** The other surfaces a piece (or variant) may stand on, by piece, with a `default`. */
     alsoStandsOn?: Record<string, string[]>
+    /** The scheme the part wears in either scheme: its paints resolve in it under both. */
+    scheme?: 'dark'
 }
 
 export interface ResolvedRing {
