@@ -8,7 +8,7 @@ Sources: sokkel-ui `packages/core/src/components/CallTile.tsx`, `packages/core/s
 
 | Piece | What it is |
 |---|---|
-| container | The tile: 16:9, rounded by radius-surface, its content clipped to it, on terminal-foreground at 10 percent; with color, on the person's kind color at 25 percent instead, the color their initials wear too. Nothing in it is selectable: a press, a double press or a drag on a tile never highlights its name. |
+| container | The tile: 16:9, rounded by radius-surface, its content clipped to it, on terminal-foreground at 10 percent; with color, on the person's kind color at 25 percent instead (variants: plain without color, else by color), the color their initials wear too. Nothing in it is selectable: a press, a double press or a drag on a tile never highlights its name. |
 | picture | Without video: the person's picture (or their initials on their color, as PersonAvatar draws them), round, centered, 16 percent of the tile's width (28 of its height), never under 64 nor over 160; the initials grow with it, from text.page to text.display. |
 | video | With video (children): it fills the tile, cropped to it, in place of the picture. |
 | speaking | While speaking: a ring 3 wide in good inside the tile's edge, following its corners, over the video too, named words.speaking. |
@@ -34,7 +34,8 @@ Sources: sokkel-ui `packages/core/src/components/CallTile.tsx`, `packages/core/s
 
 ## Paints
 
-- container at rest: ground `terminal-foreground/10`; with color, `kind-<color>/25`.
+- plain at rest (no color): ground `terminal-foreground/10`.
+- blue, green, jade, pink, teal, violet at rest: ground `kind-<color>/25`, such as `kind-violet/25`.
 - speaking while speaking: a ring `good`, 3 wide, inside the edge.
 - name at rest: ground `terminal/70`, ink `terminal-foreground`, text `text.help`.
 
@@ -47,6 +48,10 @@ None: a tile takes no focus.
 - `muted` (`callTile.muted`): "Muted"
 - `handRaised` (`callTile.handRaised`): "Hand raised"
 - `speaking` (`callTile.speaking`): "Speaking"
+
+## Cells
+
+The speaking ring is a box in good round the tile's outermost cells, the picture and the name chip inside it, the chip a row up while it shows. With color, the tile's ground is its variant's flat on terminal; in sixteen colors, the initials take the kind their name picks.
 
 ## sokkel-ui only
 

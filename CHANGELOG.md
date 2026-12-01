@@ -6,6 +6,19 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Sixteen colors: terminal takes ansi-black and terminal-foreground ansi-white, so the call stage
+  stays dark in a light terminal.
+- Cells: an inset focus ring is a box in the ring's color round the piece's outermost cells, as a
+  region that scrolls and takes focus draws it.
+- Call tile: its grounds are variants, resolved per color (plain without one; the plain tile's key
+  is now call-tile.plain.rest.container, no longer base); the speaking ring in cells.
+- Markdown view: the mention naming the reader is a piece of its own, mentionMe, on warning/20 in
+  foreground.
+- Message composer, agenda, repeat field and series scope dialog: how each lays out in cells; a
+  terminal's drop is a paste of paths; the agenda's All day is the calendar's word.
+- Repeat field: the rule's end in catalog words of its own (endsCount, endsUntil over lastDay,
+  withEnd), describe saying the rule without its end.
+- Series scope dialog: Enter on the choices confirms.
 - Renderers: sokkel-egui (f75a8a6) has built the meter, rating, tags field, color field,
   notification inbox, tour, detection overlay, video follow, camera wall, detection timeline,
   detection gallery, picture zones and camera control; the emoji picker and reaction bar without

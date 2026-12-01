@@ -29,6 +29,7 @@ Sources: sokkel-ui `packages/core/src/components/calendar/SeriesScopeDialog.tsx`
 ## Keyboard
 
 - ArrowDown, ArrowUp (the choices have focus): Chooses the next or the previous scope.
+- Enter (the choices have focus): Confirms the choice, as the verb does.
 - Escape: Closes it, making no change.
 
 ## Words
@@ -41,6 +42,10 @@ Sources: sokkel-ui `packages/core/src/components/calendar/SeriesScopeDialog.tsx`
 - `all`: "All events" (`seriesScopeDialog.all`)
 - `change`: "Save" (`seriesScopeDialog.change`)
 - `delete`: "Delete" (`seriesScopeDialog.delete`)
+
+## Cells
+
+The dialog at sm, a box at every width; the choices a choice list without descriptions, a row each, on the popover's ground.
 
 ## Where each renderer stands
 

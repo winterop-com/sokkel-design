@@ -49,6 +49,10 @@ Sources: sokkel-ui `packages/core/src/components/MessageComposer.tsx` (`MessageC
 `write` Write, `preview` Preview, `nothingToPreview` Nothing to preview, `codeLanguage` Language,
 `plainText` Plain text, `format.*` the formats' names, `mentions.*` the suggestions' words.
 
+## Cells
+
+A terminal has no file picker: add asks the app for files, which may offer a path prompt or a file tree. Files dragged onto a terminal arrive as a paste of their paths (escaped, quoted, or file://); a paste of nothing but paths to files that exist is the drop, held as files. A terminal reports no drag over, so over is not drawn. A held file is a row: its name, its type and size in muted-foreground at text.help, and its remove; no mark or picture.
+
 ## Where sokkel-egui differs today
 
 As of 1a87987 there is no message composer.
