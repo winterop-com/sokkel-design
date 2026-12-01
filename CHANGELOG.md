@@ -4,7 +4,7 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
-## Unreleased
+## 0.38.2
 
 - Call stage: it wears the dark scheme in either scheme as a field the resolver reads (scheme dark),
   so its paints resolve in dark under both and a renderer draws its tiles and bar with dark's paints;
