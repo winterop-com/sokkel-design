@@ -4,6 +4,11 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
+## Unreleased
+
+- code-editor: in variant line, Tab and Shift+Tab move focus as from a field, and no leave hint is
+  said; the other variants indent (the terminal's reading).
+
 ## 0.38.8
 
 - code-editor: words.leave (codeEditor.leave), read to a screen reader on an editable editor's
