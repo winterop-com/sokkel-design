@@ -4,6 +4,11 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
+## Unreleased
+
+- Renderers: sokkel-tui v0.11.0 builds contract 0.38.5 (c927669): the sixteen-color legibility rule
+  and app colors, and the line badge, departure board and service notice in cells.
+
 ## 0.38.6
 
 - rail: a pressed press entry (onSelect, active) is its own state, pressed: the accent on its icon
