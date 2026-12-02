@@ -4,6 +4,11 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
+## Unreleased
+
+- code-editor: words.leave (codeEditor.leave), read to a screen reader on an editable editor's
+  text: Tab indents, and Escape then Tab moves on.
+
 ## 0.38.7
 
 - Renderers: sokkel-tui v0.12.0 builds contract 0.38.6 (44e535d): the rail's pressed state.

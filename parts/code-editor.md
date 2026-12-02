@@ -137,6 +137,10 @@ characters, Must match {pattern}, Expected the {format} format, Needs at least o
 {count} items, Each item only once, the deprecated sentence, The schema cannot be checked:
 {reason}, and the checker's own message with its first letter raised. `syntax(language)` says Not
 valid JSON or Not valid YAML; `deprecated` stands beside a deprecated key offered in completion.
+The editor's own word, `CODE_EDITOR_WORDS` (`codeEditor.leave`), also merged with `words`: `leave`,
+Tab indents. Press Escape, then Tab, to move on., read to a screen reader on the editable text
+(its `aria-describedby`) while the editor is editable, so a keyboard user learns how to leave an
+editor whose Tab indents.
 CodeMirror's own words (the find bar, the fold marks) are passed through `phrases`.
 
 ## Renderer notes
