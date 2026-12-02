@@ -4,6 +4,16 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
+## Unreleased
+
+- Sixteen colors (c18): after a frame is drawn, an ink under 3:1 on its ground takes whichever of
+  the terminal's own two colors reads farther from it, block glyphs and inks on ansi-black kept; an
+  app's own color (a line's) has no index and draws a ground in reverse video.
+- line-badge: least widths 28, 36 and 56 (minWidth, new in a size), semibold at every size, and its
+  cells.
+- departure-board, service-notice: cells, as the terminal reads them (c19).
+- Glyphs: middle-dot, replacement-bus and arrow-up-right.
+
 ## 0.38.4
 
 - Sixteen colors: inside a dark-scheme part a `default` paint takes terminal's index for a ground
