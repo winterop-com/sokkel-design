@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Renderers: sokkel-tui v0.13.0 builds contract 0.38.8 (e960423): rail's entryIcon, and the code
+  editor's leave word in the status line.
 - code-editor: in variant line, Tab and Shift+Tab move focus as from a field, and no leave hint is
   said; the other variants indent (the terminal's reading).
 
