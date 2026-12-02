@@ -4,7 +4,7 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
-## Unreleased
+## 0.38.9
 
 - Renderers: sokkel-tui v0.13.0 builds contract 0.38.8 (e960423): rail's entryIcon, and the code
   editor's leave word in the status line.
