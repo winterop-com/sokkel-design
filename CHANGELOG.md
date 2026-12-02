@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- command-palette: under fuzzy matching the groups go by their best command too, as under terms
+  and an app's score; each group lists its best first.
 - Renderers: sokkel-egui meets 0.38.2 for every part it draws (88cc214): the status line's facts
   drop out whole, the rail unfolds a parent the active entry reaches, the camera wall's asleep state,
   facts and controls (with no poster: an asleep tile dims the app's picture), and the markdown
