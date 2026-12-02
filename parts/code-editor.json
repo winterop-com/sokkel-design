@@ -8,7 +8,7 @@
         "sokkel-egui": {"state": "missing", "as_of": "1a87987"},
         "sokkel-tui": {
             "state": "partial",
-            "as_of": "e960423",
+            "as_of": "262e8cf",
             "note": "Built: the field, pane and line variants (line: one row, no gutter, Enter runs, Tab moves focus); JSON, YAML, SQL and shell colored into the code-* colors by a small scanner, other languages in the text's ink; the line-number gutter (at least 5 columns) and activeLine; line and range marks in their tones, a lint gutter with a status dot, the message in the status line; invalid, placeholder, readOnly and onRun (Ctrl+Enter); scrolling that keeps the caret in view; Tab and Shift+Tab indenting by two spaces, undo and redo, Escape then Tab leaving, words.leave in the status line. Not built: selection and bracket matching, the schema checks and their words, completion and hover, find and replace, folding, and wiki links."
         }
     },
