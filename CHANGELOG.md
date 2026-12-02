@@ -4,7 +4,7 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
-## Unreleased
+## 0.38.4
 
 - Sixteen colors: inside a dark-scheme part a `default` paint takes terminal's index for a ground
   and terminal-foreground's for an ink, so the call bar stays dark in a light terminal; an ink on
