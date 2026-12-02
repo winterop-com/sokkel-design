@@ -6,6 +6,11 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Sixteen colors: inside a dark-scheme part a `default` paint takes terminal's index for a ground
+  and terminal-foreground's for an ink, so the call bar stays dark in a light terminal; an ink on
+  ansi-black keeps its index, whatever a legibility pass measures against the theme's gray.
+- call-tile: in sixteen colors a variant's ground takes no index; the tile stands on the stage's
+  ground and the initials alone carry the color.
 - command-palette: under fuzzy matching the groups go by their best command too, as under terms
   and an app's score; each group lists its best first.
 - Renderers: sokkel-egui meets 0.38.2 for every part it draws (88cc214): the status line's facts

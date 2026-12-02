@@ -106,6 +106,6 @@
         "violet": {"rest": {"ground": "kind-violet/25"}}
     },
     "cells": {
-        "note": "The speaking ring is a box in good round the tile's outermost cells, the picture and the name chip inside it, the chip a row up while it shows. With color, the tile's ground is its variant's flat on terminal; in sixteen colors, the initials take the kind their name picks."
+        "note": "The speaking ring is a box in good round the tile's outermost cells, the picture and the name chip inside it, the chip a row up while it shows. With color, the tile's ground is its variant's flat on terminal. In sixteen colors a variant's ground (a wash) takes no index of its own: the tile stands on the stage's terminal (ansi-black), and the initials alone carry the color, in their kind's index; without color, the initials take the kind their name picks."
     }
 }
