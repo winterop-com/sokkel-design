@@ -4,10 +4,12 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
-## Unreleased
+## 0.38.8
 
 - code-editor: words.leave (codeEditor.leave), read to a screen reader on an editable editor's
   text: Tab indents, and Escape then Tab moves on.
+- Renderers: sokkel-egui's command palette rows and group titles sized from the tokens, the rule
+  between groups only while nothing is typed.
 
 ## 0.38.7
 
