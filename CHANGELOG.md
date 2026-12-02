@@ -4,7 +4,7 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
-## Unreleased
+## 0.38.5
 
 - Sixteen colors (c18): after a frame is drawn, an ink under 3:1 on its ground takes whichever of
   the terminal's own two colors reads farther from it, block glyphs and inks on ansi-black kept; an
