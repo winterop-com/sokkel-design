@@ -6,6 +6,7 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Renderers: sokkel-tui v0.12.0 builds contract 0.38.6 (44e535d): the rail's pressed state.
 - rail: entryIcon, an expanded entry's icon, a piece of its own: the row's ink, and sidebar-primary
   while pressed (a field where a note said it; the terminal's c22).
 - Renderers: sokkel-tui v0.11.0 builds contract 0.38.5 (c927669): the sixteen-color legibility rule
