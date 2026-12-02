@@ -7,6 +7,8 @@ of their own (D4); a change to a part is a line here under its name.
 ## Unreleased
 
 - Renderers: sokkel-tui v0.13.1 builds contract 0.38.9 (262e8cf).
+- Renderers: sokkel-tui v0.13.2 (93baacb), still on contract 0.38.9: the map's middle dot from
+  glyphs.json, and four parts' own sixteen-color answers dropped for `colorDepth.ansi16.legibility`.
 - Renderers: sokkel-egui's command palette rows carry code and meta (098a4d1), and its code editor
   is listed (00f78b4), Escape then Tab leaving it; two-line palette rows are not built.
 
