@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- rail: a pressed press entry (onSelect, active) is its own state, pressed: the accent on its icon
+  alone and no wash, so it never reads as a second place shown; active is the place alone.
 - Renderers: sokkel-egui meets contract 0.38.4; its settings dialog's section list sized from the
   text roles (425190c).
 
