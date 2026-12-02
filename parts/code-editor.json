@@ -5,7 +5,11 @@
     "status": "stable",
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "8567f05"},
-        "sokkel-egui": {"state": "missing", "as_of": "1a87987"},
+        "sokkel-egui": {
+            "state": "partial",
+            "as_of": "c569020",
+            "note": "Built (00f78b4): the field, pane and line variants; JSON, YAML, jq, markdown, SQL, shell and Jinja colored into the code-* colors; line numbers, the active line and bracket matching; undo, redo and Tab indenting, Escape then Tab leaving an editable editor, words.leave describing the text to a screen reader; marks, the lint gutter and the message on hover; JSON Schema checks on JSON and YAML with completion of keys and values; completions, hover, wiki links followed with Mod held, find and replace, folding, bracket colors, indent guides, reveal, invalid, placeholder and readOnly; run on Enter in the line variant and Mod-Enter otherwise. Not yet reported: keys, languageWords, resolveSchema, yamlVersion and phrases."
+        },
         "sokkel-tui": {
             "state": "partial",
             "as_of": "262e8cf",
