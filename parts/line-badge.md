@@ -23,9 +23,9 @@ Sources: sokkel-ui `packages/core/src/components/LineBadge.tsx`.
 
 ## Sizes
 
-- sm: height `16`, padX `4`, text `text.2xs`.
-- md: height `20`, padX `6`, text `text.badge`.
-- lg: height `32`, padX `8`, text `text.base`.
+- sm: height `16`, minWidth `28`, padX `4`, text `text.2xs`.
+- md: height `20`, minWidth `36`, padX `6`, text `text.badge`.
+- lg: height `32`, minWidth `56`, padX `8`, text `text.base`.
 
 ## States
 
@@ -45,6 +45,10 @@ Sources: sokkel-ui `packages/core/src/components/LineBadge.tsx`.
 - teal at rest: ground `kind-teal`, ink `background`.
 - violet at rest: ground `kind-violet`, ink `background`.
 - none at rest: ground `foreground`, ink `background`.
+
+## Cells
+
+Side padding 1 column. One row at every size, the code centered in semibold at every size; the sizes differ only in their least width (minWidth). A board or a notice sets every badge in a column as wide as the widest. radius-mini draws no corner in a one-row block. A line's own color is drawn as given, and in sixteen colors as colorDepth.ansi16.appColor says (reverse video), as is the foreground of a badge without a hue. Without color, typed brackets mark the ends. The line's name is the status line's tip while the pointer is over it.
 
 ## Where each renderer stands
 
