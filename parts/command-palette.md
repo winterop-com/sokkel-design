@@ -145,9 +145,9 @@ The app gives every group's and command's words, and a rejection's own words.
 - **sokkel-ui:** the library's own list (`ui/cmdk`, taken from cmdk 1.1.1 without its dialog and
   Radix helpers, with the same keys, filtering, `cmdk-*` attributes and props) inside the library's
   dialog; the palette no longer depends on cmdk, and what this spec says of it holds as before. The
-  dialog's title and description are read to a screen reader only. `fuzzy` is the list's own
-  matching (cmdk's `commandScore`); `terms` and an app's function
-  score the commands themselves. In a `Shell` the palette takes the app's groups and each screen's
+  dialog's title and description are read to a screen reader only. `fuzzy` scores with the list's
+  own `commandScore` (cmdk's); every way of matching goes through `filterCommands`, which sorts each
+  group's rows and the groups by their best. In a `Shell` the palette takes the app's groups and each screen's
   (`useCommands`), ranked. The active row is the list's value, so the foot can say its verb. The
   list's own vim keys are off (`vimBindings`). The open palette binds Mod+K itself, before the shell's own,
   and closes through the hold a running command keeps. `pointer-coarse` decides the touch screen's

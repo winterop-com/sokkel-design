@@ -97,7 +97,7 @@
         "filter": {
             "values": ["fuzzy", "terms"],
             "default": "fuzzy",
-            "does": "How the commands are matched: fuzzy by the letters typed in their order, best first; terms by every word typed, a label starting with it first; or the app's own score for each command.",
+            "does": "How the commands are matched: fuzzy by the letters typed in their order; terms by every word typed, a label starting with it first; or the app's own score for each command. Whichever way, each group lists its best first and the groups go by their best command, ties in the order given.",
             "sokkel-ui": "PaletteFilter"
         },
         "foot": {"type": "node", "does": "The strip at the foot: { mark?, name?, keys? }.", "sokkel-ui": "PaletteFoot"},
@@ -413,7 +413,7 @@
         "sokkel-ui": [
             "The library's own list (ui/cmdk, taken from cmdk 1.1.1 without its dialog and Radix helpers, with cmdk's keys, filtering, cmdk-* attributes and props) inside the library's dialog (ui/command): the box is Base UI's Dialog, a portal over the page it makes inert; its title and description are read to a screen reader only. Since sokkel-ui af7eaf5 the palette no longer depends on cmdk; what this spec says of its keys, matching and rows holds as before.",
             "The list's own Ctrl+N (cmdk's), Ctrl+J, Ctrl+P and Ctrl+K are off (vimBindings false, the Command primitive's default), so Ctrl+K is the palette's key alone. The open palette binds Mod+K itself (useShortcuts, before the shell's own), closing through the same hold a running command keeps.",
-            "fuzzy is the list's own matching (cmdk's commandScore); terms and an app's function score the commands themselves (filterCommands), the order then theirs.",
+            "fuzzy scores with the list's own commandScore (cmdk's), over a row's label and id, its keywords and second line; every way of matching goes through filterCommands, which sorts the rows and the groups.",
             "In a Shell the palette takes the app's groups and each screen's (useCommands), ranked, a screen's first at equal rank.",
             "The active row is held as the list's value, so the foot can say its verb.",
             "A command that settles after the palette closed, or opened again, is let go.",
