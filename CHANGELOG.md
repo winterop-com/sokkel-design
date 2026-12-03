@@ -4,7 +4,7 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
-## Unreleased
+## 0.38.10
 
 - colorDepth.ansi16: `stateWash`, a reverse wash is left out under marks that carry a state, an edge
   carrying the choice; `mapWash`, a map layer lays no ground over the map. run-timeline, zone-layer,
