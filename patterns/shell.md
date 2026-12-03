@@ -124,7 +124,8 @@ route is app state with a back stack, and "settings open" keeps the page under i
 dialog. Escape closes the layer on top and gives focus back. A sequence such as G then D goes to a
 place, its second key within a second. Keys are named by the character they type, so `?` and `/`
 work on a Norwegian keyboard. Keys are quiet in a field and under an overlay unless a binding asks.
-A route change moves focus to the new page's heading. How long sokkel-ui waits for a page still
+A route change moves focus to the new page's heading, unless a part of the page moves it into the
+page first, as markdown-view opened at a `line` does. How long sokkel-ui waits for a page still
 loading (3 s) is its own detail. The rail's keys (its parents, its edge, reordering) and the top
 bar's (`/` for its search) are in their parts.
 

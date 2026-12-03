@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- shell: a route change leaves the focus where a part of the new page put it, as markdown-view
+  opened at a `line` does, rather than moving it to the page's heading.
 - Renderers: sokkel-tui v0.14.0 (0b43cef) builds contract 0.38.10: markdown-view `line`, and the
   run timeline and map layers cite `stateWash` and `mapWash` (c23 settled).
 
