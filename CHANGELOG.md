@@ -6,6 +6,10 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Renderers: sokkel-tui v0.15.0 (f137bfe) builds contract 0.38.12 with the legibility wording of
+  #222: sixteen colors by each paint's source token, faintWash, reverse, dim faint block fills, and
+  words in a hue on the plain ground falling back to the terminal's foreground, quiet words and
+  marks keeping their index.
 - Renderers: sokkel-egui (ebf2a56) builds contract 0.38.12: command-palette, message-composer and
   line-badge built; code-editor built, with keys, languageWords, yamlVersion and resolveSchema (no
   meta-schema for the 2020-12 dialect); rail's pressed look, strip, flyout, resizing and reordering;
