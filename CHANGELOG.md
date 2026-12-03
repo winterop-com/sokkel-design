@@ -12,6 +12,10 @@ of their own (D4); a change to a part is a line here under its name.
   `default` at rest and reverse video where it tells a state, and a mark on a run of text draws in
   reverse video. `reverse`: a reverse ground draws in reverse video only where it differs from the
   piece's rest ground, so a resting secondary button or chip stays plain.
+- colorDepth.ansi16, c24 settled with sokkel-tui: a toned state (toneCritical, warning, down)
+  is the piece at rest in its tone and stays plain; `reverse` lists the states a reader acts in; an
+  ink or an edge on a `reverse` token takes `default`; code-editor's lineMark draws in reverse video
+  with the text marks; a faint block fill takes ansi-bright-black.
 - Renderers: sokkel-tui v0.14.2 (87a5672) builds contract 0.38.11: a selected table row in
   sixteen colors goes by its paint's source and draws in reverse video.
 - Renderers: sokkel-tui v0.14.1 (2e82af6) builds contract 0.38.11: a route change leaves the focus
