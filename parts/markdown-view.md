@@ -19,6 +19,11 @@ with the nodes linked notes add, [`markdown/README.md`](../markdown/README.md));
 is held as it is drawn. `tree` draws a tree read elsewhere, such as on a server that reads each note
 once for every renderer, exactly as the text would draw: sokkel-ui's tests hold the two the same.
 
+`line` opens the text at a line of its source, as a check that names `notes/x.md:174` does: the
+innermost block written across it, or the first after it, is scrolled into view, marked on
+`warning/10` for 2 seconds and given the focus. A tree carries the lines in its nodes' `position`
+(mdast's, 1-based); a text is read with them while `line` is set.
+
 ## What is drawn for each kind of node
 
 | Node | Drawn as |
@@ -82,7 +87,7 @@ marker leaves a quote. Each box is 12 across and 10 down, its icon 16 and 10 fro
 `content` or `tree`, `scale` (`message`, `document`), `inlineCode` (`chip`, `plain`, `wash`), `frontmatter` (`hide`,
 `show`, `markdown`), `streaming`, `caret`, `allowHtml`, `images`, `linkSchemes`, `resolveUrl`,
 `inline`, `headingOffset`, `anchors`, `math`, `measure`, `measureAlign`, `parts`, `partMarker`, `links`, `mentions`, `live`,
-`highlight`, `onLink` and `words`, as the JSON says. `live={false}` draws every link as its words,
+`highlight`, `line`, `onLink` and `words`, as the JSON says. `live={false}` draws every link as its words,
 and `highlight` marks a search's words: together they draw a backlink's line in the row that opens
 its note.
 
