@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+## 0.38.12
+
 - colorDepth.ansi16 (c24): `paints` names every color token, the charts, the code colors,
   `invalid-ring`, the map and track colors and the sidebar, table-head and page-foot tokens
   among them, and check.py fails one left out. `faintWash`: a ground under half its token takes
