@@ -39,3 +39,8 @@ Sources: sokkel-ui `packages/maps/src/ZoneLayer.tsx`, `packages/maps/src/tone.ts
 
 - sokkel-egui: As of 5532f68: no such part.
 - sokkel-tui: As of b99664f its reports name no such part.
+
+## Cells
+
+In sixteen colors a zone draws no fill: its edge and hatching carry it, and the map under it stays
+read (colorDepth.ansi16.mapWash).

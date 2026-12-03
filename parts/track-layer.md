@@ -64,3 +64,8 @@ Sources: sokkel-ui `packages/maps/src/TrackLayer.tsx`, `packages/maps/src/layer.
 
 - sokkel-egui: As of 5532f68: no such part.
 - sokkel-tui: As of b99664f its reports name no such part.
+
+## Cells
+
+In sixteen colors a selected track's ring draws no ground: its edge carries the choice, and the map
+under it stays read (colorDepth.ansi16.mapWash).
