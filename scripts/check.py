@@ -64,6 +64,8 @@ for token, index16 in index.get('colorDepth', {}).get('ansi16', {}).get('paints'
     if token.startswith('$'): continue
     if token not in colors: problems.append(f'index.json: colorDepth.ansi16.paints {token} is not a color in every resolved theme and scheme')
     if index16 not in ('default', 'reverse') and index16 not in ansi: problems.append(f'index.json: colorDepth.ansi16.paints.{token} {index16} is neither default, reverse nor an ansi-* token')
+ansi_paints = index.get('colorDepth', {}).get('ansi16', {}).get('paints', {})
+for token in sorted(colors - set(ansi) - set(ansi_paints)): problems.append(f'index.json: colorDepth.ansi16.paints leaves out {token}')
 if set(index.get('colorDepth', {}).get('underLayer', {})) - {'$description'} != {'truecolor', 'ansi256', 'ansi16', 'none'}:
     problems.append('index.json: colorDepth.underLayer does not say each depth')
 
