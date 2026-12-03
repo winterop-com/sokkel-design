@@ -5,7 +5,7 @@
     "status": "preview",
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "5642edf"},
-        "sokkel-egui": {"state": "missing", "as_of": "5532f68", "note": "Not built yet."},
+        "sokkel-egui": {"state": "built", "as_of": "44257e1"},
         "sokkel-tui": {
             "state": "built",
             "as_of": "c927669",
