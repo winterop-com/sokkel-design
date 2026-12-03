@@ -6,6 +6,10 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Renderers: sokkel-egui (ebf2a56) builds contract 0.38.12: command-palette, message-composer and
+  line-badge built; code-editor built, with keys, languageWords, yamlVersion and resolveSchema (no
+  meta-schema for the 2020-12 dialect); rail's pressed look, strip, flyout, resizing and reordering;
+  markdown-view `line`.
 - colorDepth.ansi16.legibility: words in ansi-bright-black (muted-foreground, faint) keep their
   index on the terminal's own ground; only words in a hue fall back to the terminal's foreground, so
   quiet text stays quiet in a light terminal.

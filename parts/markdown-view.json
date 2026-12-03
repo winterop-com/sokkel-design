@@ -7,8 +7,8 @@
         "sokkel-ui": {"state": "built", "as_of": "b9f9db6"},
         "sokkel-egui": {
             "state": "partial",
-            "as_of": "88cc214",
-            "note": "A markdown widget of its own: tables drawn after this spec, and mentions as of 88cc214 (lib/mentions ported as sokkel_egui::mentions); math, images, footnotes and frontmatter are not read, their text shown as written."
+            "as_of": "ebf2a56",
+            "note": "A markdown widget of its own: tables drawn after this spec, and mentions as of 88cc214 (lib/mentions ported as sokkel_egui::mentions); math, images, footnotes and frontmatter are not read, their text shown as written. line (6826dfb): the innermost block across the line, else the next, scrolled into view, marked on warning/10 for 2 s and focused, once per line and text."
         },
         "sokkel-tui": {
             "state": "built",
