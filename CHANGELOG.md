@@ -6,6 +6,9 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- markdown-view: `line` opens the text at a line of its source, the block written there scrolled
+  into view, marked on `warning/10` (the `reached` piece) and focused; a tree carries the lines in
+  its nodes' `position`.
 - Renderers: sokkel-tui v0.13.1 builds contract 0.38.9 (262e8cf).
 - Renderers: sokkel-tui v0.13.2 (93baacb), still on contract 0.38.9: the map's middle dot from
   glyphs.json, and four parts' own sixteen-color answers dropped for `colorDepth.ansi16.legibility`.
