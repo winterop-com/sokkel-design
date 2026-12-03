@@ -6,6 +6,9 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- colorDepth.ansi16.legibility: words in ansi-bright-black (muted-foreground, faint) keep their
+  index on the terminal's own ground; only words in a hue fall back to the terminal's foreground, so
+  quiet text stays quiet in a light terminal.
 ## 0.38.12
 
 - colorDepth.ansi16 (c24): `paints` names every color token, the charts, the code colors,
