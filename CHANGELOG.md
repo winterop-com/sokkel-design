@@ -16,6 +16,9 @@ of their own (D4); a change to a part is a line here under its name.
   is the piece at rest in its tone and stays plain; `reverse` lists the states a reader acts in; an
   ink or an edge on a `reverse` token takes `default`; code-editor's lineMark draws in reverse video
   with the text marks; a faint block fill takes ansi-bright-black.
+- colorDepth.ansi16.legibility: words on the terminal's own ground are read against the theme's
+  background and take the terminal's foreground under 3:1; marks (glyphs, edges, block fills) keep
+  their index, so a tone at rest stays shown (c24, light schemes).
 - Renderers: sokkel-tui v0.14.2 (87a5672) builds contract 0.38.11: a selected table row in
   sixteen colors goes by its paint's source and draws in reverse video.
 - Renderers: sokkel-tui v0.14.1 (2e82af6) builds contract 0.38.11: a route change leaves the focus
