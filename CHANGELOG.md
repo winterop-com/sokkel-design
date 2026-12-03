@@ -4,7 +4,7 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
-## Unreleased
+## 0.38.11
 
 - shell: a route change leaves the focus where a part of the new page put it, as markdown-view
   opened at a `line` does, rather than moving it to the page's heading.
