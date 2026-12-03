@@ -6,6 +6,14 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- colorDepth.ansi16 (c24): `paints` names every color token, the charts, the code colors,
+  `invalid-ring`, the map and track colors and the sidebar, table-head and page-foot tokens
+  among them, and check.py fails one left out. `faintWash`: a ground under half its token takes
+  `default` at rest and reverse video where it tells a state, and a mark on a run of text draws in
+  reverse video. `reverse`: a reverse ground draws in reverse video only where it differs from the
+  piece's rest ground, so a resting secondary button or chip stays plain.
+- Renderers: sokkel-tui v0.14.2 (87a5672) builds contract 0.38.11: a selected table row in
+  sixteen colors goes by its paint's source and draws in reverse video.
 - Renderers: sokkel-tui v0.14.1 (2e82af6) builds contract 0.38.11: a route change leaves the focus
   where the new page put it, and otherwise moves it to the page's first stop.
 
