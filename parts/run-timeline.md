@@ -95,3 +95,8 @@ app's `StatusProvider` may change at run time; it is not a spec paint (principle
 As of 1a87987, `RunTimeline` is built from this spec, but for the handle's keys and touch: Left and
 Right do not shift a pending run's handle, and a touch drags at once rather than after its 300 ms
 hold.
+
+## Cells
+
+In sixteen colors the chosen lane draws no wash, its start edge carrying the choice, so its runs
+keep their states' colors (colorDepth.ansi16.stateWash).

@@ -6,6 +6,9 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- colorDepth.ansi16: `stateWash`, a reverse wash is left out under marks that carry a state, an edge
+  carrying the choice; `mapWash`, a map layer lays no ground over the map. run-timeline, zone-layer,
+  coverage-layer and track-layer say so in their cells notes (c23).
 - markdown-view: `line` opens the text at a line of its source, the block written there scrolled
   into view, marked on `warning/10` (the `reached` piece) and focused; a tree carries the lines in
   its nodes' `position`.
