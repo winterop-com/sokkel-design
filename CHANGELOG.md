@@ -4,6 +4,11 @@ The contract's version moves in lockstep with sokkel-ui before 1.0 (open questio
 is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
 of their own (D4); a change to a part is a line here under its name.
 
+## Unreleased
+
+- Renderers: sokkel-tui v0.14.0 (0b43cef) builds contract 0.38.10: markdown-view `line`, and the
+  run timeline and map layers cite `stateWash` and `mapWash` (c23 settled).
+
 ## 0.38.10
 
 - colorDepth.ansi16: `stateWash`, a reverse wash is left out under marks that carry a state, an edge
