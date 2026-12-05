@@ -53,4 +53,5 @@ Side padding 1 column. One row at every size, the code centered in semibold at e
 ## Where each renderer stands
 
 - sokkel-egui: As of 5532f68: no such part.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of c927669: built. As its cells note says; a line's own color through
+  colorDepth.ansi16.appColor (reverse video).

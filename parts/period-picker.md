@@ -87,4 +87,5 @@ that answers with its issue. Not there: `count`, `disabled`, `onIssueChange`, th
 typed input's end (the issue is handed back to the app), the code face on the typed input, and words
 beyond `other`, `typed` and `placeholder` (the labels and sentences are fixed in `periods.rs`).
 
-sokkel-tui has no period picker yet (b99664f).
+sokkel-tui, as of f137bfe: built. As its cells note says; the typed input's issue is said once the
+text is not empty (c12).

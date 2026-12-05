@@ -80,4 +80,6 @@ Sources: sokkel-ui `packages/core/src/components/StatusWall.tsx`, `packages/core
 ## Where each renderer stands
 
 - sokkel-egui: As of 5532f68: no such part.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of f137bfe: built. As proposal c15 reads it: the glow under the head's rows, the
+  series one row of spark-levels, unknown a plain box in border-strong (no dashed side), the flag an
+  outline chip; the down pulse drawn still.

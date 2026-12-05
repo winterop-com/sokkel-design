@@ -63,7 +63,9 @@ Sources: sokkel-ui `packages/maps/src/TrackLayer.tsx`, `packages/maps/src/layer.
 ## Where each renderer stands
 
 - sokkel-egui: As of 5532f68: no such part.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of f137bfe: partial. As proposal c17 reads it and its cells note says: a track one
+  cell with a leader for its heading, the trail in grid-dot, labels and clusters as chips. Not yet:
+  motion between reports (coasting, gliding); glow, halo, ripple and pulse are blends, not drawn.
 
 ## Cells
 

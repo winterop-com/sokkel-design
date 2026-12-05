@@ -117,4 +117,6 @@ rows, the `accent` highlight under the pointer, and start or end alignment. The 
 
 ## Where sokkel-tui differs today
 
-As of 64f4b19, drawn from the spec in cells, with radio rows; one submenu level.
+As of f137bfe, built: Radio rows by status-dot, inset rows and labels, align, scrolling past the
+window, one level of submenu opened by the pointer too (c14). side is not read: as its cells note
+says, a menu opens under its trigger, else over it.

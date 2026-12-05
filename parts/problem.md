@@ -61,4 +61,5 @@ one-row buttons after one blank row.
 ## Where the other renderers differ today
 
 - sokkel-egui (1a87987): Problem was built before this spec and has not been compared against it.
-- sokkel-tui (b99664f): no problem yet.
+- sokkel-tui, as of f137bfe: partial. As its cells note says. Not drawn: the technical row's hover,
+  which has no paint over the problem's box (c11).

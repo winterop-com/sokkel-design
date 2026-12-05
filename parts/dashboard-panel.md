@@ -76,7 +76,6 @@ As of 1a87987 there is no dashboard panel frame.
 
 ## Where sokkel-tui differs today
 
-As of b99664f, drawn in cells as proposal c4 reads it (and the cells notes here say): the grid by its
-own width, the head with the subtitle, the stale mark (from `glyphs.json`) and the tools, the body
-padded or flush, the foot; loading, empty, failed with Retry, and stale. Not yet: the expanded dialog,
-the panel menu's own menu, and its words keyed by their message ids.
+As of f137bfe, partial: As proposal c4 reads it, with the app's actions, the panel menu's own items,
+the expanded dialog, the tool keys and stops, and its words by message id (c14). Not yet: an arranged
+grid's grip, size and remove.

@@ -32,4 +32,5 @@ None: every word is the app's.
 - sokkel-ui only: `as` picks the element it is drawn as (`p` by default; `h2`, `h3`, `h4`, `span`, `div`) by where it sits in the page's outline. A renderer with no elements of its own marks a heading its own way, if at all.
 
 - sokkel-egui: As of fc9d27e, drawn from this spec.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of f137bfe: built. As proposal c11 reads it: one row in capitals, the tracking not
+  drawn.

@@ -63,4 +63,6 @@ Sources: sokkel-ui `packages/core/src/components/IssueMark.tsx (IssueCount, ISSU
 ## Where each renderer stands
 
 - sokkel-egui: As of fc9d27e: no count without a list (the count is the list's length, with no critical or warning options), so a count with nothing to open cannot be shown; no warnings tone or rule; the accessible name is English in code and says no counts together; no focus ring; no keys (focus to the first issue, the arrows, Escape back); entries a fixed 40 tall and not cut; the list a fixed 352 wide, not layout.listWidth. The face's paints match.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of f137bfe: built. As proposal c11 reads it: between the figures the box's upright
+  line in the face's edge (the warnings' 25 percent rule has no paint); the list a box on popover
+  above the face.

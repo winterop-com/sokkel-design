@@ -49,4 +49,5 @@ None: every word is the app's.
 ## Where each renderer stands
 
 - sokkel-egui: As of fc9d27e: Stacked by default (spec: side, terms 96 wide); no row layout, size sm, termWidth auto, numeric, wide or the missing value's dash; columns only when stacked and kept below md; side has no 12 gap and a long term runs over its value; the value's line is 22, not 20.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of f137bfe: built. As proposal c11 reads it: every line one row; columns 2 from 90
+  columns of the list's own width.

@@ -47,4 +47,5 @@ Sources: sokkel-ui `packages/core/src/components/TrackGlyph.tsx`, `packages/core
 ## Where each renderer stands
 
 - sokkel-egui: As of 5532f68: no such part.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of f137bfe: built. As proposal c17 reads it: one cell at every size, an aircraft's
+  triangle turned in eight ways.

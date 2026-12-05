@@ -66,4 +66,5 @@ Sources: sokkel-ui `packages/core/src/components/TaskCard.tsx`, `packages/core/s
 ## Where each renderer stands
 
 - sokkel-egui: As of 5532f68: no such part.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of f137bfe: partial. As proposal c13 reads it, with the actions and the confirm
+  (Keep). Not yet: the state as a status chip; it is drawn as its dot and word.

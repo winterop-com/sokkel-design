@@ -77,4 +77,5 @@ Pieces 1 column apart. Glyphs: `status-dot`, `arrow-up-right`. An unfoldable who
 ## Where each renderer stands
 
 - sokkel-egui: As of 5532f68: no such part.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of c927669: built. As its cells note says: times two columns apart, a focused link's
+  ring in ring, arrow-up-right.

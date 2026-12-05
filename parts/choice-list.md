@@ -58,4 +58,5 @@ None: every word is the app's.
 - sokkel-ui only: `labelledBy` names the list by the id of a visible heading (`aria-labelledby`), where `label` is not given.
 
 - sokkel-egui: As of fc9d27e: Each row is a Tab stop of its own (no roving focus, no arrows) and Enter also chooses; no dark input/30 ground; the radio is centered on a wrapped label rather than level with its first line; not a radio group to assistive technology. Paints and sizes match.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of f137bfe: built. As proposal c11 reads it: one stop, the arrows choosing; the radio
+  is status-dot chosen and grid-dot not, glyphs.json having no radio.

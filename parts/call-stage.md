@@ -54,4 +54,5 @@ Side padding 1 column, tiles 1 column apart. Its corners square: a cell grid rou
 ## Where each renderer stands
 
 - sokkel-egui: As of 5532f68: no call stage.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of 7a57efe: built. In sixteen colors the stage and the call bar wear the dark scheme
+  (colorDepth.ansi16.darkScheme), so the bar stays dark in a light terminal.
