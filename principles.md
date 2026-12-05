@@ -204,8 +204,10 @@ for the focus outline either: keyboard focus on a one-row control is a bar (`foc
 `focus-ring-end`, `┃`; `>` and `<` in ASCII) in `ring` in the cell beside each end, outside its width,
 in the one-column gap kept between controls, as `focus-ring-offset` keeps the outline off the box;
 without color, the control in reverse video. A row of a table or a list takes `focus-mark` in `ring`
-at its start, so a focused row and a selected one stay apart, as they do on the web. **Why.** A
-terminal has one type size and whole cells; a part divided by px would land on half rows. Without
+at its start, so a focused row and a selected one stay apart, as they do on the web. A pulse (the
+live pulse a status dot or a glow breathes with) is drawn still, as where motion is reduced, never
+stepped between inks, and a part drawn so is built. **Why.** A terminal has one type size and whole
+cells; a part divided by px would land on half rows, and a cell cannot breathe without a blend. Without
 its edge an outline button reads as a ghost one, and a ring drawn in the control's own cells would
 hide it where the ring and the ground are one color. **Renderer.** Read `index.json`'s `cells` and
 each part's `cells`; draw glyphs from `glyphs.json` in the form the terminal can show.

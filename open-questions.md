@@ -91,6 +91,7 @@ These were found while writing the specs. Nothing was changed.
 | sokkel-ui `ThemePicker` | A theme's swatch was the theme picker's own lead, not an option of `Select` or `SelectField`; egui's `Select` takes `swatches` | **Decided:** a swatch is a general option lead of `SelectField` (`swatch`), drawn by the theme picker's part (`ThemeSwatch`). Done in sokkel-ui (`parts/select`) |
 | sokkel-ui tooltip | Two looks: the inverted primitive, and the rail's collapsed entries and `SwitchField`'s reason on `popover` with `elevation-pop` (8 by 4, no arrow) | **Decided:** one tooltip, the inverted one: `foreground` ground, `background` ink, 12 by 6, `radius-md`, a 10 arrow, no edge or shadow. Done in sokkel-ui, the rail's and `SwitchField`'s moved to it (`parts/tooltip`, `parts/rail`) |
 | sokkel-ui tooltip | A tooltip waited Base UI's 600 ms unless a `TooltipProvider` set 0; `Shell` holds no provider; egui waits 0.5 s | **Decided:** 500 ms under the pointer, the primitive's own default, with or without a provider; at once on keyboard focus. Done in sokkel-ui (`parts/tooltip`) |
+| sokkel-ui tooltip | The box stood 4 from its trigger, where the 10 arrow reaches about 5 out past the box's edge; sokkel-egui moved its gap to 6 in c82bd69 so the arrow fits | **Decided** by the owner (2026-12-05): 6 between the trigger and the box (`sideOffset`, `layout.gap`). Done in sokkel-ui; sokkel-egui follows as of c82bd69, its drift entry gone (`parts/tooltip`) |
 | sokkel-ui `Select`, `DropdownMenu` | The popups wore Tailwind's `shadow-md` (a submenu `shadow-lg`) and a `foreground/10` ring, while `AccountMenu`'s and `NavBar`'s menus restyled the popup with a `border-strong` edge and `elevation-pop` | **Decided:** every popup wears `popover` and `popover-foreground`, `radius-surface`, a 1px `border-strong` edge and `elevation-pop`, no Tailwind shadow and no look of its own. Done in sokkel-ui (`lib/popup`), for the select list, the menus and submenus, the account and NavBar menus, and the combobox, popover and hover card besides (`parts/select`, `parts/dropdown-menu`, `parts/text-field`) |
 | sokkel-ui `DialogShell`, `SettingsDialog` | A dialog became a full-screen sheet below 640, while the frame's phone line is 768; from 640 to 767 a dialog was a box | **Decided:** one line, 768: below it a dialog is a full-screen sheet and settings a list of sections to go into; a ConfirmDialog stays a box sized to its words. Done in sokkel-ui (`parts/dialog`, `parts/settings-dialog`, `patterns/shell`) |
 | sokkel-ui dialogs | The backdrop blurred what was under it (`backdrop-blur-xs`), which egui cannot draw | **Decided:** no blur; every renderer draws the same backdrop, the dim alone. Done in sokkel-ui, the `rendererSpecific` entry gone (`parts/dialog`) |
@@ -165,6 +166,20 @@ From the proposal's sections c4 to c7, answered in this round:
   `fail` and `error` share critical, told apart by their words; should `error` (the check could not
   run) take a color of its own? Recommendation: no until an app asks: a check that cannot run needs
   the same attention.
+
+### C15. The live pulse in cells
+
+From the proposal's section c15 (ops parts in cells): critical alerts, a down tile, a live reading
+and a server being asked breathe with the live pulse, and a cell cannot breathe without a blend.
+
+- **a.** Drawn still, as where motion is reduced.
+- **b.** Stepped between two opaque inks (the dot and `faint`) on a motion token.
+
+**Decided a** by the owner (2026-12-05): in cells the live pulse is drawn still, as where motion is
+reduced, and never stepped between inks; the state it marks is said by its color, glyph and words as
+at rest. A part that draws its pulse still is built in a terminal, not partial: alert-ticker,
+freshness, status-wall and server-menu stand built as c15 reads them. Written into principle 21 and
+`index.json`'s cell rules. Done.
 
 ### T1. The sixteen-color paints
 

@@ -9,7 +9,7 @@
         "sokkel-tui": {
             "state": "built",
             "as_of": "f137bfe",
-            "note": "As proposal c15 reads it (no cells note): one row on card in its border-strong edge glyphs; the slide stepped in a column at a time on the app's clock; the critical pulse drawn still."
+            "note": "As proposal c15 reads it (no cells note): one row on card in its border-strong edge glyphs; the slide stepped in a column at a time on the app's clock; the critical pulse drawn still (principle 21)."
         }
     },
     "summary": "The latest alerts in one strip, one row tall, one at a time: a dot in the alert's tone, its words cut with an ellipsis, when it happened, and its place among the alerts at the end. It moves to the next alert every interval, the new one sliding in, and starts over after the last. It holds still while paused, under the pointer, with focus in it, where motion is reduced, and with one alert or none.",

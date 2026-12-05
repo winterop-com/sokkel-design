@@ -6,6 +6,14 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- tooltip: the box stands 6 from its trigger (`sideOffset`, `layout.gap`), up from 4, so the 10
+  arrow clears the trigger, as the owner decided (open questions). sokkel-egui has drawn 6 since
+  c82bd69 and follows; its drift entry for the gap is gone. sokkel-tui says a tooltip in the status
+  line and has no gap in cells.
+- Cells: a pulse is drawn still, as where motion is reduced, never stepped between inks, and a part
+  drawn so is built, as the owner decided on proposal c15's reading (open questions, C15): principle
+  21 and `index.json`'s cell rules. alert-ticker, freshness, status-wall and server-menu stay built
+  in sokkel-tui, their notes citing the rule.
 - Renderers: sokkel-egui's state as of ebf2a56, read from its code, plan and parity docs, for
   every part and pattern whose record was older (rail and top-bar aside). clip-timeline is built
   (4686236, c9d6add) and status-line built (its drift fixed by dfb6079); chart, composer,
