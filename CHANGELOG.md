@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- message-composer: sokkel-tui built as of 50f5be4, with the markdown preview; what it does not
+  draw (the over state, a held file's mark) is as the cells note says.
 - rail: `labels` (default true) on the strip; `false` draws the strip at the collapsed rail's size
   (57 wide, a 32 tile, each entry an icon entry with its label in the tooltip, the collapsed rail's
   flyout and group rules), keeping its foot and its tile's link home. sokkel-ui builds it; sokkel-egui
