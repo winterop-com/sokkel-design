@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- status-wall, service-notice: sokkel-egui built as of fbe73ef (`StatusWall`, `StatusTile`,
+  `ServiceNotice`).
 - freshness, alert-ticker: sokkel-egui built as of e5bcd38 (`Freshness`, `AlertTicker`), with its
   drift recorded: no shared clock and a UTC en-US tooltip time; reduced motion only from the app's
   Motion setting.

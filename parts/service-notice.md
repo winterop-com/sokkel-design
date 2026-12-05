@@ -76,6 +76,8 @@ Pieces 1 column apart. Glyphs: `status-dot`, `arrow-up-right`. An unfoldable who
 
 ## Where each renderer stands
 
-- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-egui, as of fbe73ef: built. Built on Unfoldable, with the kind's name said before the
+  stretch and the times as its summary. What happens is plain text, and a link's tooltip gives its
+  address.
 - sokkel-tui, as of c927669: built. As its cells note says: times two columns apart, a focused link's
   ring in ring, arrow-up-right.
