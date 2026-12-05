@@ -48,6 +48,6 @@ Sources: sokkel-ui `packages/core/src/components/DetectionTimeline.tsx`, `packag
 ## Where each renderer stands
 
 - sokkel-egui: built as of f75a8a6.
-- sokkel-tui, as of ec843a9 (built): Drawn as its cells note says: lanes row on row with the alerts
+- sokkel-tui, as of d7948e8 (built): Drawn as its cells note says: lanes row on row with the alerts
   first, spans rounded outward, the playhead as scroll-track, the axis; Tab and Enter seek, a press
   on a lane seeks. Every span at full strength, its hover form, as C10 decides for cells.
