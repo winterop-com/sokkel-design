@@ -6,6 +6,9 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- freshness, alert-ticker: sokkel-egui built as of e5bcd38 (`Freshness`, `AlertTicker`), with its
+  drift recorded: no shared clock and a UTC en-US tooltip time; reduced motion only from the app's
+  Motion setting.
 - camera-wall, detection-gallery, detection-timeline: sokkel-tui as of d7948e8, which draws both
   hover washes (the wall's over terminal, as #245 put it); detection-gallery is now built.
 - camera-wall: the tile stands on terminal (`standsOn.tile`), its own ground, as sokkel-ui draws the
