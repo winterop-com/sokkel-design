@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- message-composer: sokkel-tui partial as of f137bfe, not built: its plan lists the mention list and
+  the markdown preview as not yet drawn.
 - tooltip: the box stands 6 from its trigger (`sideOffset`, `layout.gap`), up from 4, so the 10
   arrow clears the trigger, as the owner decided (open questions). sokkel-egui has drawn 6 since
   c82bd69 and follows; its drift entry for the gap is gone. sokkel-tui says a tooltip in the status
