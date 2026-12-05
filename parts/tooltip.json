@@ -8,7 +8,7 @@
         "sokkel-egui": {
             "state": "partial",
             "as_of": "ebf2a56",
-            "note": "Drawn: the inverted box (12 by 6, radius-md, text.help, at most 320), its arrow, 500 ms under the pointer, at once on keyboard focus, and tap with tip-hold. Not yet: side and align (always under), the 4 gap, key caps, a delay group, Escape and the finger hit area."
+            "note": "Drawn: the inverted box (12 by 6, radius-md, text.help, at most 320) 6 from its trigger, its arrow, 500 ms under the pointer, at once on keyboard focus, and tap with tip-hold. Not yet: side and align (always under), key caps, a delay group, Escape and the finger hit area."
         },
         "sokkel-tui": {
             "state": "built",
@@ -31,7 +31,7 @@
     },
     "anatomy": {
         "trigger": "The control the tooltip speaks for. Below 768 it takes a finger's hit area, centered on it, and keeps its drawn size.",
-        "box": "The line on the foreground ground in the background's ink: one line as wide as its words up to 320, then wrapping. Beside the trigger, above it by default, 4 away, centered on it.",
+        "box": "The line on the foreground ground in the background's ink: one line as wide as its words up to 320, then wrapping. Beside the trigger, above it by default, 6 away, centered on it, so the arrow clears the trigger.",
         "arrow": "A 10 square turned 45 degrees at the box's edge toward the trigger, in the box's ground.",
         "keys": "The key that does the same, after the words: a small key cap on a wash of the background over the box's ground."
     },
@@ -49,7 +49,7 @@
             "does": "Where along that side the box lines up with the trigger.",
             "sokkel-ui": "TooltipContent align"
         },
-        "sideOffset": {"type": "length", "default": 4, "does": "How far the box stands from the trigger."},
+        "sideOffset": {"type": "length", "default": 6, "does": "How far the box stands from the trigger."},
         "delay": {
             "type": "number",
             "default": 500,
@@ -94,7 +94,10 @@
     },
     "layout": {
         "maxWidth": 320,
-        "gap": {"value": 4, "note": "Between the trigger and the box."},
+        "gap": {
+            "value": 6,
+            "note": "Between the trigger and the box: the arrow, half of it out past the box's edge, clears the trigger."
+        },
         "keysPadEnd": {"value": 6, "note": "The box's end pad when it holds keys."},
         "openDelay": {
             "value": 500,
@@ -172,8 +175,8 @@
         {
             "renderer": "sokkel-egui",
             "what": "side",
-            "spec": "Above the trigger by default, 4 away, centered; side and align as options.",
-            "today": "As of ebf2a56, tooltip() always draws under the trigger (RectAlign::BOTTOM), 6 away (moved from 4 in c82bd69 so the arrow fits); no side or align option."
+            "spec": "Above the trigger by default, centered; side and align as options.",
+            "today": "As of ebf2a56, tooltip() always draws under the trigger (RectAlign::BOTTOM); no side or align option. Its 6 gap (since c82bd69) is the spec's."
         },
         {
             "renderer": "sokkel-egui",

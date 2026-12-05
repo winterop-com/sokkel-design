@@ -17,7 +17,7 @@ Sources: sokkel-ui `packages/core/src/components/ui/tooltip.tsx` (`Tooltip`, `To
 | Piece | What it is |
 |---|---|
 | trigger | The control it speaks for; below 768 it takes a finger's hit area, centered, keeping its drawn size |
-| box | The line on the `foreground` ground in the `background` ink, as wide as its words up to 320, then wrapping; above the trigger by default, 4 away, centered |
+| box | The line on the `foreground` ground in the `background` ink, as wide as its words up to 320, then wrapping; above the trigger by default, 6 away, centered, so the arrow clears the trigger |
 | arrow | A 10 square turned 45 degrees at the box's edge toward the trigger, in the box's ground |
 | keys | A key cap after the words, on a wash of the background over the box |
 
@@ -25,7 +25,7 @@ Sources: sokkel-ui `packages/core/src/components/ui/tooltip.tsx` (`Tooltip`, `To
 
 - `side` (`top` by default, then `bottom`, `left`, `right`, `inline-start`, `inline-end`) and `align`
   (`center` by default, `start`, `end`); the box moves to the other side when there is no room.
-- `sideOffset` (4), `delay`, `open`, and keys (`Kbd`) after the words.
+- `sideOffset` (6), `delay`, `open`, and keys (`Kbd`) after the words.
 - `tap`: a tap by touch or pen on the trigger shows the box too, for a trigger a tap does nothing
   else with, such as a shut button saying why. It stays up for `tip-hold` (4000 ms), until the next
   press anywhere, or until a tap on the trigger again. A mouse press does nothing more; hover and
@@ -81,12 +81,12 @@ which never say anything said nowhere else.
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. Drawn: the inverted box (12 by 6, radius-md, text.help, at most 320), its
-arrow, 500 ms under the pointer, at once on keyboard focus, and tap with tip-hold. Not yet: side and
-align (always under), the 4 gap, key caps, a delay group, Escape and the finger hit area.
+As of ebf2a56, partial. Drawn: the inverted box (12 by 6, radius-md, text.help, at most 320) 6 from
+its trigger, its arrow, 500 ms under the pointer, at once on keyboard focus, and tap with tip-hold.
+Not yet: side and align (always under), key caps, a delay group, Escape and the finger hit area.
 
-- **Side:** Tooltip() always draws under the trigger (RectAlign::BOTTOM), 6 away (moved from 4 in
-  c82bd69 so the arrow fits); no side or align option.
+- **Side:** Tooltip() always draws under the trigger (RectAlign::BOTTOM); no side or align option.
+  Its 6 gap, since c82bd69, is the spec's.
 - **Arrow:** A triangle 10 wide at the box's edge, 5 out toward the trigger.
 - **Not built yet:** The tooltip draws the box on the foreground ground in the background's ink,
   radius-md, padded 12 by 6, text.help, at most 320 wide, with its arrow, after 500 ms under the

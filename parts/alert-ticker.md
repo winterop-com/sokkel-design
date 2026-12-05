@@ -63,4 +63,4 @@ Sources: sokkel-ui `packages/core/src/components/AlertTicker.tsx`, `packages/cor
 - sokkel-egui, as of ebf2a56: no such part.
 - sokkel-tui, as of f137bfe: built. As proposal c15 reads it (no cells note): one row on card in its
   border-strong edge glyphs; the slide stepped in a column at a time on the app's clock; the critical
-  pulse drawn still.
+  pulse drawn still (principle 21).
