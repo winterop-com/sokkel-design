@@ -14,6 +14,10 @@ of their own (D4); a change to a part is a line here under its name.
   avatar alone on a `density.control-lg` tile (`density.control` without labels), its name in the
   tooltip, its menu beside the strip; hover and open on `hover`. sokkel-ui builds it; sokkel-egui and
   sokkel-tui not yet.
+- composer, message-composer: sokkel-tui as of 2f7ea4b draws the mention list (its proposal c16,
+  item 9, which asks for a `cells` note on `mentionList` and settles Home and End on it).
+- emoji-picker: sokkel-egui as of 5c4599d: the group heads stick as the grid scrolls and the
+  popover form is built (`EmojiPickerPopover`); left are the emoji sequences and its height.
 - Video parts: sokkel-tui as of ec843a9 draws all six as C10 reads them. detection-timeline,
   camera-control, detection-overlay and video-follow built (the forms C10 left unresolved drawn at
   full strength); camera-wall partial (the asleep wake, the facts, the hover wash) and
