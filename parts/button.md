@@ -114,16 +114,17 @@ the `reason`, the `tooltip` and the `shortcut` (as `shortcutLabel` writes it).
 
 ## Where sokkel-egui differs today
 
-As read on 2026-11-13. The hover now replaces the ground, busy and reasoned buttons keep their
-focus, and the heights read the density's control sizes, so those are off this list.
-1. **Secondary hover** blends in gamma space (`lerp_to_gamma`). It goes away once the widget reads
-   the resolved paint.
-2. **The focus ring shows on any focus**, not only keyboard focus. Keyboard-only means tracking the
-   last input kind.
-3. `sm` with an icon pads 8 where the spec says 6.
-4. Not built yet: the icon sizes and IconButton, `destructiveHover`, `opensMenu` with `open`,
-   `inGroup`, an icon at the end, `invalid`, the finger heights below 768, the xs hit area, and a
-   reason's tooltip on a tap.
+As of ebf2a56, partial. The six variants at xs, sm, default and lg, icon and trailing icon, busy,
+reason (hover, focus, tap), pressed, phone heights, and IconButton (xs, sm, md; label as name and
+tooltip). Not yet: icon-lg, destructiveHover, opensMenu, inGroup, invalid, keyboard-only focus ring.
+
+- **Focus ring trigger:** Drawn on any focus (focus_ring checks has_focus); keyboard-only needs the
+  last input kind tracked.
+- **`sm` with an icon:** 8 (pad - 2 from sm's 10).
+- **Missing options and states:** Not built: no icon-lg; IconButton's tooltip is its label alone, with
+  no longer sentence and no shortcut; no destructiveHover, opensMenu or open, inGroup or invalid;
+  Button at xs takes no finger hit area on a phone (IconButton's xs does). Built since: pressed,
+  IconButton with its label, finger heights below 768, a trailing icon, a reason's tooltip on a tap.
 
 ## Where sokkel-tui differs today
 

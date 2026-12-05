@@ -50,4 +50,7 @@ Sources: sokkel-ui `packages/core/src/components/DetectionGallery.tsx`, `package
 ## Where each renderer stands
 
 - sokkel-egui: built as of f75a8a6.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of ec843a9 (partial): Drawn as its cells note says: square crops handed to the app,
+  the confidence, the name and place rows, selected with focus-mark in primary, alert rules.
+  Keyboard focus is focus-ring-start and focus-ring-end beside the name and place rows (sokkel-tui's
+  reading; the note names none). Not yet: the hover wash.

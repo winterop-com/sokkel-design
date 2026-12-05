@@ -97,24 +97,25 @@ the trigger's name.
 
 ## Where sokkel-egui differs today
 
-As of 26b411f (`menu.rs` unchanged since 5dd7c34), `DropdownMenu` draws actions 30 tall, 6 in, a 16
-icon and 22 to the label, keys or a hint at the end, labels, separators, destructive and disabled
-rows, the `accent` highlight under the pointer, and start or end alignment. The differences:
-1. **Width:** at least 220 as well (the `width` default), with no most; the spec has the widest row,
-   at least the trigger and 128, at most the window less 32.
-2. **Row height:** 30 at every density; the spec has `density.control` (32 / 28).
-3. **Edge and shadow:** a `foreground/10` stroke inside the box and one shadow (0 4, blur 12); the
-   spec has every popup's `border-strong` edge and `elevation-pop`.
-4. **Icons:** `muted-foreground` unless the row is lit, destructive or tinted; the spec has them in
-   the row's ink.
-5. **Keys at a row's end:** 1 of extra letter spacing and `muted-foreground` in every row; the spec
-   tracks them 0.1em and turns them `accent-foreground` in a highlighted row.
-6. **Destructive highlight:** `destructive/10` in dark too; the spec has `destructive/20` there.
-7. **Story path:** the egui story is at `Primitives/Menus/Dropdown menu`; specimens pair by
-   sokkel-ui's `Primitives/Menus/DropdownMenu`.
-8. **Not built:** check and radio rows, the gutter, `inset`, submenus, `side`, finger rows and the
-   trigger's hit area below 768, and the keys (the arrows stopping at the ends among them).
+As of ebf2a56, partial. Drawn: action rows a control tall (a finger on a phone), 6 in, icon and label,
+keys or a hint at the end, labels, separators, destructive and disabled rows, the accent highlight,
+the popup look, and start, center or end alignment. Not yet: check and radio rows, the gutter,
+submenus, side, the window cap and keys.
+
+- **Width:** At least 220 too (width's default), with no most.
+- **Icon ink:** Muted-foreground unless the row is lit, destructive or tinted.
+- **Keys at a row's end:** Text.help with 1 of extra letter spacing; the ink is right.
+- **Destructive highlight in dark:** Destructive/10 in both schemes.
+- **Story path:** The egui story is at Primitives/Menus/Dropdown menu.
+- **Not built yet:** DropdownMenu draws actions a control tall (a finger below 768), 6 in, with a 16
+  icon and 8 to the label, keys or a hint at the end, labels in text.badge, separators, destructive
+  and disabled rows, the accent highlight with accent-foreground ink, the popup's border-strong edge
+  on elevation-pop, and start, center or end alignment. Not yet: check and radio rows, the gutter,
+  inset, submenus, side, the trigger's finger hit area, and the keys (opening from the keyboard, the
+  arrows stopping at the ends, Home, End, typing, Enter, Space, ArrowRight, ArrowLeft, Escape).
 
 ## Where sokkel-tui differs today
 
-As of 64f4b19, drawn from the spec in cells, with radio rows; one submenu level.
+As of f137bfe, built: Radio rows by status-dot, inset rows and labels, align, scrolling past the
+window, one level of submenu opened by the pointer too (c14). side is not read: as its cells note
+says, a menu opens under its trigger, else over it.

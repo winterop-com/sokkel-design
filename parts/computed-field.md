@@ -51,6 +51,7 @@ The why follows under it after the calculator icon, the formula on a line of its
 
 ## Where sokkel-egui and sokkel-tui differ today
 
-- sokkel-egui, as of d163191: `ComputedField` was built before this spec and has not been compared
-  with it. It has no `numeric` option.
-- sokkel-tui, as of b99664f: no computed field.
+- sokkel-egui, as of ebf2a56: partial. Drawn from the spec: worked out as the label's hint, the value
+  with its unit read only on muted and out of the tab order, the pending placeholder, the calculator
+  and why, the formula in the code face. numeric not drawn yet.
+- sokkel-tui, as of f137bfe: built. As its cells note says.

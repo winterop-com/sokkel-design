@@ -81,10 +81,17 @@ beside the trigger. A row is its label, then its id 2 columns after it.
 
 ## Where sokkel-egui differs today
 
-As of d163191, `PeriodPicker` was built before this spec and has not been compared with it. Read
-from its source: the recent periods in a select with their ids, Other period, and the typed input
-that answers with its issue. Not there: `count`, `disabled`, `onIssueChange`, the issue mark at the
-typed input's end (the issue is handed back to the app), the code face on the typed input, and words
-beyond `other`, `typed` and `placeholder` (the labels and sentences are fixed in `periods.rs`).
+As of ebf2a56, partial. The recent periods of the type in a Select with their ids, Other period, and
+the typed input whose issue goes back to the app. count, disabled, the issue mark, the code face on
+the typed input and the separator not drawn yet.
 
-sokkel-tui has no period picker yet (b99664f).
+- **Not built yet:** PeriodPicker draws the type's recent periods (its own fixed count) in a Select
+  with their ids, Other period last, and under it, 6 apart, the typed input that sets the value once
+  the id reads and gives its issue back to the app. Not yet: count, disabled, onIssueChange as a
+  callback (the issue is returned each frame), the issue mark and the critical edge at the typed
+  input's end with its 36 of room, the code face on the typed input, the separator before Other
+  period, and words beyond other, typed and placeholder (the period labels and issue sentences are
+  fixed in periods.rs).
+
+sokkel-tui, as of f137bfe: built. As its cells note says; the typed input's issue is said once the
+text is not empty (c12).

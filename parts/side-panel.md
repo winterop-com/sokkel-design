@@ -86,9 +86,11 @@ with its actions at the row's end.
 
 ## Where the other renderers differ today
 
-- sokkel-egui, as of 1a87987: SidePanel and the Shell's panel, PanelSection and GroupLabel are
-  built, from before this spec, and not yet compared with it.
-- sokkel-tui, as of b99664f: a side panel (`Shell::panel`) sits at the content's end on
-  `side-panel.base.rest.panel` behind an edge. It covers the page below md (90 columns), where this
-  spec covers it below lg. The detail pane for it is built (`DetailPane`, `PaneSection`). Not yet:
-  its tabs and its head; its close, resize and words are not reported.
+- sokkel-egui, as of ebf2a56: partial. SidePanel's head at the top bar's height with its rule, a title
+  for one tab or tabs 28 tall that stand as icons when they do not fit; the content scrolling;
+  PanelSection and GroupLabel; the shell's column, start edge, drag and double press. Not yet:
+  soleTab, tab keys, the edge's line and keys, the sheet.
+- sokkel-tui, as of f137bfe: partial. The head with its tabs or title, the resize edge with its keys
+  and drag, the sheet over the page below lg, its words by message id (c14). Not as its cells note
+  says: the head keeps 1 column at its end, not 6 for the panel toggle (sokkel-tui's shell draws
+  none), and stands under the top bar rather than level with it.

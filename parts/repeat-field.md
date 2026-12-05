@@ -84,5 +84,5 @@ Its select, number and date fields are those parts' cells. The number field's st
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 5532f68: no such part.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-tui, as of edd2ec6: built. The end words: endsCount, endsUntil, lastDay and withEnd.

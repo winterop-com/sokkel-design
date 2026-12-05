@@ -41,6 +41,7 @@ Sources: sokkel-ui `packages/core/src/components/DetectionOverlay.tsx`, `package
 
 - rest: Each detection shown where it is at the moment.
 - selected: The selected detection: its outline or corners 3 wide on a wash of its color at 15 percent, its dot 14 across ringed in its color at 50 percent; the rest step back to 45 percent, their trails to 25.
+- steppedBack: A detection while another is selected: its mark at 45 percent, its trail at 25.
 - focus: Keyboard focus on a mark: the focus ring around its box.
 
 ## Keyboard
@@ -56,4 +57,7 @@ Sources: sokkel-ui `packages/core/src/components/DetectionOverlay.tsx`, `package
 ## Where each renderer stands
 
 - sokkel-egui: built as of f75a8a6.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of ec843a9 (built): Drawn as its cells note says over the app's picture: box,
+  brackets, marker, one-row tags, the selected in box.heavy with its wash where no picture is drawn,
+  the rest in steppedBack; focus is the tag in reverse video. The trail is left out. A track color's
+  stepped-back and selected forms are not resolved (C10): drawn in full color, no wash.

@@ -149,21 +149,13 @@ sections. Actions follow their context: on Runs the button is "New", not "New ru
 
 ## Where the renderers differ from the spec today
 
-- **sokkel-egui:** as of 1a87987, `Shell` lays out the `Rail`, the `TopBar` and the `StatusLine`
-  (each with its own spec and drift) with the rail's foot cell level with the status line, and it
-  has `PageHeader`, `PageState` and `Section` (each with its own spec and drift), `SettingsDialog`
-  with the appearance settings and setting rows, `Dialog`, `Select` and the tooltip,
-  `DropdownMenu`, `CommandPalette` on Mod+K, and the drawer on a phone; since egui 0.37 (24af75f)
-  every widget names itself to a screen reader. `examples/runs` and `examples/tasks` are working
-  apps on it, with settings over the page on Mod+comma and from the rail. The side panel
-  (`Shell::panel`, parts/side-panel) and the banner in its slot (parts/banner) are built, and the
-  account menu offers Appearance with no scheme rows (5a0158e). Still to build: the panel's toggle
-  in the corner. Settings is not a route: egui has no URL, so the dialog is open
-  state the app holds.
-  The page's scroll gutter is 11, where the spec says `scrollbar-width` (10).
-- **sokkel-tui:** as of b99664f, the frame drawn from the spec in cells, with the side panel (on
-  `side-panel.base.rest.panel`) and the banner's slot (on the banner's paints). Not yet: the shell's
-  rule of 0.31.0 (light and dark chosen only in Settings › Appearance and the command palette,
-  principle 9), the status vocabulary (`index.json` `statuses`), words keyed by their message ids,
-  what lies under the drawer flattened under its scrim (T2), and the panel's toggle as this spec
-  draws it.
+- **sokkel-egui:** as of ebf2a56, partial. The frame: the rail, the top bar, the status line level
+  with the rail's foot cell, the banner slot, the bottom strip, the side panel as a column with its
+  toggles, the drawer below 768, the desktop title bar, the palette on Mod+K, settings over the page.
+  Not yet: the panel's sheet and strip, ? and G sequences. The side panel's and the top bar's own gaps
+  are in parts/side-panel and parts/top-bar.
+- **sokkel-tui:** as of ab44f08, the frame on its runtime, with the side panel (a column, a sheet
+  below lg), the banner's slot, the drawer under its scrim (T2), full screen, words by message id
+  and the status vocabulary. The account menu keeps principle 9 (9d2862c), and below md the menu
+  button opens the drawer by keys, which keeps Tab inside it with the account a stop (7d37124,
+  ab44f08). Not yet: the panel toggle (none is drawn; parts/side-panel).

@@ -57,4 +57,7 @@ count grouped: `thumbs up, 1,200`). The full list's words are parts/emoji-picker
 
 ## Where sokkel-egui differs today
 
-As of f75a8a6 it is built without emoji sequences: egui shapes none, so a reaction drawn from a sequence (a skin tone, a flag) is not offered.
+As of ebf2a56, partial. Built without emoji sequences: egui shapes none, so a reaction drawn from a
+sequence (a skin tone, a flag) is not offered.
+
+- **Emoji sequences:** No reactions drawn from emoji sequences.

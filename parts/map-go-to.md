@@ -41,5 +41,6 @@ Sources: sokkel-ui `packages/maps/src/MapGoTo.tsx`, `packages/maps/src/geodesy.t
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 5532f68: no such part.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-tui, as of f137bfe: built. As proposal c17 reads it: one row, the card's 1 px ring left out
+  beside the field's own edge, the issue a second row in critical-ink.

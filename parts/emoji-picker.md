@@ -76,4 +76,10 @@ Emoji groups, `label` Emoji. The emoji's names come from the data set.
 
 ## Where sokkel-egui differs today
 
-As of f75a8a6 it is built without emoji sequences: egui lays text out a character at a time and shapes no sequences, so the picker offers no skin tones or country flags. Its group heads do not stick while the grid scrolls, and the popover form is not built yet.
+As of ebf2a56, partial. Built without emoji sequences: egui lays text out a character at a time and
+shapes no sequences, so there are no skin tones or country flags; the group heads do not stick while
+the grid scrolls; no popover form yet.
+
+- **Emoji sequences:** No skin tones or flags, no sticking group heads (each heading scrolls with its
+  grid), no popover (no trigger, side, align, closeOnPick or storeKey; an app wraps it in a popup
+  itself).

@@ -72,11 +72,17 @@ not load., `retry` Retry, `stale` Not up to date. The panel's own words object i
 
 ## Where sokkel-egui differs today
 
-As of 1a87987 there is no dashboard panel frame.
+As of ebf2a56, partial. DashboardPanel draws the frame, the head with title and subtitle, actions,
+expand and the panel menu (PanelMenu, PanelWindow), an arranged grid's tools, a padded or flush body,
+the foot and the spans. Loading, empty, failed with Retry, and the stale mark are not drawn yet.
+
+- **Gaps:** DashboardPanel has no loading (no bar after 300 ms, no body at half strength), no empty
+  (only the chart panels write words.empty in their own body), no error with technical and Retry, and
+  no stale mark. PanelWords holds expand, menu, close and away but not empty, failed, retry or stale.
+  The head, its rules, the foot, the spans by grid width and the 176-wide menu match.
 
 ## Where sokkel-tui differs today
 
-As of b99664f, drawn in cells as proposal c4 reads it (and the cells notes here say): the grid by its
-own width, the head with the subtitle, the stale mark (from `glyphs.json`) and the tools, the body
-padded or flush, the foot; loading, empty, failed with Retry, and stale. Not yet: the expanded dialog,
-the panel menu's own menu, and its words keyed by their message ids.
+As of f137bfe, partial: As proposal c4 reads it, with the app's actions, the panel menu's own items,
+the expanded dialog, the tool keys and stops, and its words by message id (c14). Not yet: an arranged
+grid's grip, size and remove.

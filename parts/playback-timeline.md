@@ -59,5 +59,7 @@ Sources: sokkel-ui `packages/core/src/components/PlaybackTimeline.tsx`, `package
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 5532f68: no such part.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-tui, as of f137bfe: built. As proposal c17 reads it: seven rows in a box, the strip two rows
+  of spark-levels; the zone is an offset from UTC, and a tick's step (Shift with an arrow) cannot
+  reach a terminal part.

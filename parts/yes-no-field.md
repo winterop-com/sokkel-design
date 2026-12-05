@@ -56,6 +56,8 @@ before its word) follow after a gap of 1.
 
 ## Where sokkel-egui and sokkel-tui differ today
 
-- sokkel-egui, as of d163191: `YesNoField` was built before this spec and has not been compared with
-  it. It takes one error, said under the field, and no issues or disabled.
-- sokkel-tui, as of b99664f: no yes-no field.
+- sokkel-egui, as of ebf2a56: partial. Yes and No as a Segmented (a finger tall on a phone), Not
+  answered, Clear as a ghost sm button with the eraser, yesOnly, required, error and issues on the
+  issue mark. disabled not drawn yet.
+- sokkel-tui, as of f137bfe: built. As its cells note says; disabled, the answer is told by its bold
+  alone, the chosen option having no faded form (c12).

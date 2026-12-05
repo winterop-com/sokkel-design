@@ -34,5 +34,6 @@ Sources: sokkel-ui `packages/maps/src/MapCompass.tsx`, `packages/maps/src/contro
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 5532f68: no such part.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-tui, as of f137bfe: built. As proposal c17 reads it: a one-row button three columns wide, the
+  needle one of eight arrows in critical.

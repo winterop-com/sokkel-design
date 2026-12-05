@@ -61,4 +61,9 @@ Sources: sokkel-ui `packages/core/src/components/CameraWall.tsx`, `packages/core
 ## Where each renderer stands
 
 - sokkel-egui: built as of 345b863, the asleep state, facts and controls included. It has no poster: an asleep tile dims the picture the app draws to 60 percent.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of ec843a9 (partial): Drawn as its cells note says: 16:9 tiles at min, the focused
+  two by two from 80 columns, the state and detections chips (the count alone where the phrase has
+  no room), enlarge, the name row, the alert and focus rings, offline's video-off; each picture
+  handed to the app. Not yet: the asleep wake and the facts (not read for cells), and the hover
+  wash, whose flat form (base.hover.tile) is resolved over background rather than terminal, a
+  near-white wash in light.

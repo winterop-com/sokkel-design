@@ -105,23 +105,22 @@ reason, and the body.
 
 ## Where sokkel-egui differs today
 
-As of 26b411f (`overlay.rs` unchanged since bee2a97), `Dialog` draws the box padded 16, the title
-and description 8 apart, the body 16 under them and the footer band on `muted/50` under a rule, over
-a `shade/10` backdrop; `ConfirmDialog` draws the question, the detail, Cancel and a default or
-destructive answer, busy. The differences:
-1. **Width:** 384 unless set, not held to the window. The spec has `md` (512) by default and the
-   named widths, at most the window less 32.
-2. **Edge and shadow:** a `foreground/10` stroke inside the box and a shadow (0 14, blur 44, black at
-   18 percent, 47 in dark). The spec has a `border-strong` edge and `elevation-dialog`, and neither
-   on a full-screen sheet.
-3. **Footer:** 64 tall at every density, its rule inside. The spec has 16 over and under the verbs
-   and the rule above: 65 at regular, 61 at compact.
-4. **Verbs:** the app's closure, laid out from the end in one row. The spec places Cancel, Back, the
-   actions and the confirm itself, wrapping to a line each.
-5. **Story path:** `Primitives/Overlays/Dialog`; specimens pair by sokkel-ui's `Patterns/Dialogs`.
-6. **Not built:** the corner close, the header bar, status, the footer's note and count, a shut
-   confirm with its reason, back, actions, the nested shade, the phone sheet and `fit`, initial and
-   final focus, a body that scrolls inside the window, `dismissible` and `closeOnOutsidePress`.
+As of ebf2a56, partial. Drawn: the box at sm to xl widths held to the window, the edge and
+elevation-dialog, title and description, a body that scrolls, the status line, the footer band, the
+phone sheet, DialogShell (Cancel, an other answer, a shut confirm with why) and ConfirmDialog with
+busy-release. Not yet: corner close, header bar, footer note and count, Back, dismissible, focus.
+
+- **Verbs:** The app's footer closure, laid out from the end in one row; DialogShell places Cancel,
+  one other answer and the confirm, and never wraps them.
+- **Story path:** The egui story is at Primitives/Overlays/Dialog.
+- **Not built yet:** Dialog draws the box (512 by default, at most the window less 32 across and 64
+  down, a border-strong edge on elevation-dialog), the title and description 8 apart, a body that
+  scrolls, the status line, the footer band 65 tall (61 compact) under its rule, and below 768 a
+  full-screen sheet; DialogShell gives Cancel, an other answer and a confirm shut with its reason;
+  ConfirmDialog stays a 384 box with busy and Stop waiting after busy-release. Not yet: the corner
+  close, the header bar, the footer's note and count, back, more than one action, busy on DialogShell,
+  the phone option fit for Dialog, the nested shade, initial and final focus, dismissible false and
+  closeOnOutsidePress.
 
 ## Where sokkel-tui differs today
 

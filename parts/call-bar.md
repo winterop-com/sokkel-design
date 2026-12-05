@@ -79,4 +79,4 @@ parts/reaction-bar's, passed through `words.reactionBar`.
 
 ## Where sokkel-egui differs today
 
-As of 1a87987 there is no call bar.
+As of ebf2a56, there is no call bar.

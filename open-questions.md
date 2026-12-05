@@ -79,7 +79,7 @@ These were found while writing the specs. Nothing was changed.
 | sokkel-ui `Rail` | Its expanded and collapsed entries had no focus ring of their own, the home link and the strip's entries a 2px `ring/50` ring, the collapse control a 2px `ring` outline 2 off | **Decided:** one keyboard focus look for the frame's controls, the button's own: a 2px `ring` outline 2 off, on keyboard focus only. Done in sokkel-ui for the rail, the top bar, the panel toggle and the account control (`patterns/shell`) |
 | sokkel-ui `Shell` top bar | The menu button had no hover ink and no focus ring of its own | **Decided:** it looks like the rail's collapse control: `hover` ground and `foreground` ink under the pointer, the frame's focus look, a finger square below 768. Done in sokkel-ui (`parts/top-bar`) |
 | sokkel-ui `StatusLine` | It drew only the strip's contents; `Shell` drew the strip, and the `Patterns/Status line` story rebuilt it by hand | **Decided:** `StatusLine` owns its strip (`spacing-shell-foot` tall, `page-foot-ground`, a 1px `page-foot-line` rule over it, 12 across); `Shell` gives it the room and draws no strip of its own. Done in sokkel-ui, the story drawing the part alone (`parts/status-line`) |
-| sokkel-ui `TopBar` | The palette's button stands before the screen's actions, which end the bar; egui puts the palette's button last | **Decided:** actions last: the search, the trail, the palette's button, then the screen's actions, 12 between those groups and 6 between actions. sokkel-ui already drew it so; egui's drift stays until it follows (`parts/top-bar`) |
+| sokkel-ui `TopBar` | The palette's button stands before the screen's actions, which end the bar; egui puts the palette's button last | **Decided:** actions last: the search, the trail, the palette's button, then the screen's actions, 12 between those groups and 6 between actions. sokkel-ui already drew it so, and sokkel-egui follows as of dfb6079 (`parts/top-bar`) |
 | sokkel-ui `Shell` | Its doc comment said the rail's head and the top bar share one rule, though the head draws none | **Decided:** no rule under the rail's head, in the frame or the drawer. Done in sokkel-ui: `Shell`'s doc comment is corrected (`parts/rail`) |
 | sokkel-ui `PageHeader` | It drew `trail` over the title inside a `Shell` too unless `trailInTop` was set, against principle 8 | **Decided:** inside a `Shell` the page header draws no trail (`trailInTop` by default); outside one it keeps it. Done in sokkel-ui (`parts/page-header`) |
 | sokkel-ui `PageState` | With `frame={false}` a warning kept its `warning/8` wash, where egui drew none | **Decided:** unframed means no ground and no edge, in every tone. Done in sokkel-ui (`parts/page-state`) |
@@ -91,6 +91,7 @@ These were found while writing the specs. Nothing was changed.
 | sokkel-ui `ThemePicker` | A theme's swatch was the theme picker's own lead, not an option of `Select` or `SelectField`; egui's `Select` takes `swatches` | **Decided:** a swatch is a general option lead of `SelectField` (`swatch`), drawn by the theme picker's part (`ThemeSwatch`). Done in sokkel-ui (`parts/select`) |
 | sokkel-ui tooltip | Two looks: the inverted primitive, and the rail's collapsed entries and `SwitchField`'s reason on `popover` with `elevation-pop` (8 by 4, no arrow) | **Decided:** one tooltip, the inverted one: `foreground` ground, `background` ink, 12 by 6, `radius-md`, a 10 arrow, no edge or shadow. Done in sokkel-ui, the rail's and `SwitchField`'s moved to it (`parts/tooltip`, `parts/rail`) |
 | sokkel-ui tooltip | A tooltip waited Base UI's 600 ms unless a `TooltipProvider` set 0; `Shell` holds no provider; egui waits 0.5 s | **Decided:** 500 ms under the pointer, the primitive's own default, with or without a provider; at once on keyboard focus. Done in sokkel-ui (`parts/tooltip`) |
+| sokkel-ui tooltip | The box stood 4 from its trigger, where the 10 arrow reaches about 5 out past the box's edge; sokkel-egui moved its gap to 6 in c82bd69 so the arrow fits | **Decided** by the owner (2026-12-05): 6 between the trigger and the box (`sideOffset`, `layout.gap`). Done in sokkel-ui; sokkel-egui follows as of c82bd69, its drift entry gone (`parts/tooltip`) |
 | sokkel-ui `Select`, `DropdownMenu` | The popups wore Tailwind's `shadow-md` (a submenu `shadow-lg`) and a `foreground/10` ring, while `AccountMenu`'s and `NavBar`'s menus restyled the popup with a `border-strong` edge and `elevation-pop` | **Decided:** every popup wears `popover` and `popover-foreground`, `radius-surface`, a 1px `border-strong` edge and `elevation-pop`, no Tailwind shadow and no look of its own. Done in sokkel-ui (`lib/popup`), for the select list, the menus and submenus, the account and NavBar menus, and the combobox, popover and hover card besides (`parts/select`, `parts/dropdown-menu`, `parts/text-field`) |
 | sokkel-ui `DialogShell`, `SettingsDialog` | A dialog became a full-screen sheet below 640, while the frame's phone line is 768; from 640 to 767 a dialog was a box | **Decided:** one line, 768: below it a dialog is a full-screen sheet and settings a list of sections to go into; a ConfirmDialog stays a box sized to its words. Done in sokkel-ui (`parts/dialog`, `parts/settings-dialog`, `patterns/shell`) |
 | sokkel-ui dialogs | The backdrop blurred what was under it (`backdrop-blur-xs`), which egui cannot draw | **Decided:** no blur; every renderer draws the same backdrop, the dim alone. Done in sokkel-ui, the `rendererSpecific` entry gone (`parts/dialog`) |
@@ -165,6 +166,52 @@ From the proposal's sections c4 to c7, answered in this round:
   `fail` and `error` share critical, told apart by their words; should `error` (the check could not
   run) take a color of its own? Recommendation: no until an app asks: a check that cannot run needs
   the same attention.
+
+### C15. The live pulse in cells
+
+From the proposal's section c15 (ops parts in cells): critical alerts, a down tile, a live reading
+and a server being asked breathe with the live pulse, and a cell cannot breathe without a blend.
+
+- **a.** Drawn still, as where motion is reduced.
+- **b.** Stepped between two opaque inks (the dot and `faint`) on a motion token.
+
+**Decided a** by the owner (2026-12-05): in cells the live pulse is drawn still, as where motion is
+reduced, and never stepped between inks; the state it marks is said by its color, glyph and words as
+at rest. A part that draws its pulse still is built in a terminal, not partial: alert-ticker,
+freshness, status-wall and server-menu stand built as c15 reads them. Written into principle 21 and
+`index.json`'s cell rules. Done.
+
+### C10. The video parts in cells
+
+From the proposal's section c10: detection-timeline, camera-control, detection-overlay,
+video-follow, camera-wall and detection-gallery, stable and built in sokkel-ui, had no `cells`, and a
+cell holds no picture.
+
+**Decided a** by the owner (2026-12-05), sokkel-tui's reading as it stands: a picture (a feed, a
+poster, a crop, a preview clip, the followed view) is the app's; a renderer that cannot draw it
+leaves the picture's cells to the app and draws the rest around and over them, the area on terminal's
+ground with no picture. A picture of a fixed shape takes its rows by the cell's shape, a row two
+columns tall (`cells.pxPerRow`, 16.8 beside `pxPerColumn` 8.4): a 16:9 picture w columns wide is
+round(w * 9 / 32) rows, a square round(w / 2). A control that acts while held, where the terminal
+reports no key's release, acts while presses keep coming and stops 500 ms after the last; at the
+release where the kitty keyboard protocol reports it. A renderer in cells may leave the overlay's
+trail out. Written into principle 21, `index.json`'s cell rules, each of the six parts' `cells`, and
+`glyphs.json` (arrow-left, arrow-right, house, zoom-in, zoom-out, crosshair, scan-eye, maximize-2
+and minimize-2 with their Nerd Font codicons; the four diagonals and video-off, which no codicon
+draws; the heavy box for a selected outline). The paints: camera-wall's chips and wake stand on
+terminal, detection-gallery's confidence is painted on terminal, and detection-overlay's
+`steppedBack` state fades a mark to 45 percent, so their opaque forms over terminal resolve; the
+tag's, the selected wash's, the banner's and the selected tile's were already there. Done, with two
+forms not yet resolved, since the resolver lays a paint over an opaque token only and a part's
+paints name one color for every affiliation:
+
+- the detection timeline's span at 85 percent over the lane's flat ground (the lane is `muted/60`,
+  not a token);
+- each track color's own forms (`track-<affiliation>` at 85 percent over the lane, at 15 percent and
+  at 45 percent over terminal): the paints resolve them for `primary`, a detection without an
+  affiliation. **Question:** a resolver key for a paint's family of colors (the five track colors
+  and critical), or a variant per affiliation? Until then a renderer in cells has them only for
+  `primary`.
 
 ### T1. The sixteen-color paints
 

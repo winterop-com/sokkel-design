@@ -38,8 +38,10 @@ Sources: sokkel-ui `packages/maps/src/CoverageLayer.tsx`, `packages/maps/src/geo
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 5532f68: no such part.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-tui, as of f137bfe: partial. As proposal c17 reads it, over the app's cells: cones and range
+  rings stepped through cells, the sweep's beam, a plain cone's fill in 24-bit and 256 colors. Not
+  drawn: a toned cone's fill (no resolved color), the fade by distance and the sweep's glow.
 
 ## Cells
 

@@ -84,7 +84,8 @@ it has focus. Sealed, the row is `key-round`, eight `mask` glyphs and the set wo
 
 ## Where sokkel-egui and sokkel-tui differ today
 
-- sokkel-egui, as of 1a87987: no secret field.
-- sokkel-tui, as of b99664f: parts/text-field's `masked` option draws each character as the
-  `mask` glyph; there is no Show and Hide reveal, no sealed state, no Replace or Cancel, and no set
-  note, and its words are not keyed by their message ids yet.
+- sokkel-egui, as of ebf2a56: partial. SecretField draws the open field (masked, code face, reveal),
+  the sealed field (key, eight dots, set note, Replace), Cancel, Escape, read-only, disabled and bare.
+  Issues and warnings, a description, the required word and now are not drawn yet.
+- sokkel-tui, as of f137bfe: built. As its cells note says: the mask, the reveal, sealed with Replace
+  and Cancel; Replace stands a column before the control's end, and setAt is the app's words (c12).

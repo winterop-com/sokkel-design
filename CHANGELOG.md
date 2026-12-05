@@ -14,6 +14,82 @@ of their own (D4); a change to a part is a line here under its name.
   avatar alone on a `density.control-lg` tile (`density.control` without labels), its name in the
   tooltip, its menu beside the strip; hover and open on `hover`. sokkel-ui builds it; sokkel-egui and
   sokkel-tui not yet.
+- Video parts: sokkel-tui as of ec843a9 draws all six as C10 reads them. detection-timeline,
+  camera-control, detection-overlay and video-follow built (the forms C10 left unresolved drawn at
+  full strength); camera-wall partial (the asleep wake, the facts, the hover wash) and
+  detection-gallery partial (the hover wash). Finding: camera-wall's `base.hover.tile` flat form is
+  resolved over background, not terminal.
+- renderers.py, run by `.github/workflows/renderers.yaml` each day, on main and on a pull request:
+  a part or pattern recorded missing for a renderer whose code has its symbol (the id in
+  PascalCase, or the name `scripts/renderer-symbols.json` gives) fails, and one recorded built or
+  partial with no symbol is a warning. A pull request fails only on the parts it changes.
+- Cells: proposal c10 decided by the owner (open questions, C10). A picture is the app's: a renderer
+  that cannot draw it leaves the picture's cells to the app and draws the rest. `cells.pxPerRow`
+  (16.8) beside `pxPerColumn`: a 16:9 picture w columns wide is round(w * 9 / 32) rows, a square
+  round(w / 2). A control held where the terminal reports no key's release stops 500 ms after the
+  last press. Principle 21 and `index.json`'s cell rules; `check.py` holds both lengths.
+- detection-timeline, camera-control, detection-overlay, video-follow, camera-wall and
+  detection-gallery: each says how it is drawn in cells, from sokkel-tui's reading (c10). sokkel-tui
+  has not drawn them yet. A renderer in cells may leave detection-overlay's trail out.
+- detection-overlay: the `steppedBack` state, the rest while one is selected, its mark at 45
+  percent, so the mark's faded form over terminal resolves.
+- camera-wall: the state and fact chips and the wake stand on terminal, their opaque forms laid over
+  it. detection-gallery: the confidence painted (terminal/75, terminal-foreground, text.2xs 450,
+  radius-mini) on terminal; sokkel-ui's parts test finds the piece once it moves its pin.
+- Glyphs: arrow-left, arrow-right, house, zoom-in, zoom-out, crosshair, scan-eye, maximize-2 and
+  minimize-2, with their Nerd Font codicons; the camera pad's four diagonals and video-off, which no
+  codicon draws; the heavy box for a chosen outline.
+- Not resolved yet (open questions, C10): the span's 85 percent over the lane, and each track
+  color's forms (the paints carry them for primary).
+
+||||||| parent of 125da19 (ci: check renderer records against the renderers' code)
+- shell: sokkel-tui as of ab44f08: its account menu keeps principle 9 (no Light and Dark of its own;
+  9d2862c), and below md the drawer opens by keys and keeps Tab inside it, the account a stop
+  (7d37124, ab44f08). Only the panel toggle is left.
+- top-bar: sokkel-egui as of 7313257: the palette's button wears the frame's keyboard focus look
+  (d888007) and below 768 the search field gives way to it (7313257); both drift entries are gone.
+- Patterns: sokkel-tui as of f137bfe. shell partial: on its runtime with words by message id and the
+  status vocabulary, not yet principle 9 (its account menu offers Light and Dark) or the panel
+  toggle. prompt partial: a secret has no reveal, being a masked text field. kiosk missing: full
+  screen and the status wall, not this frame.
+- message-composer: sokkel-tui partial as of f137bfe, not built: its plan lists the mention list and
+  the markdown preview as not yet drawn.
+- tooltip: the box stands 6 from its trigger (`sideOffset`, `layout.gap`), up from 4, so the 10
+  arrow clears the trigger, as the owner decided (open questions). sokkel-egui has drawn 6 since
+  c82bd69 and follows; its drift entry for the gap is gone. sokkel-tui says a tooltip in the status
+  line and has no gap in cells.
+  sokkel-ui draws it so as of de9aaf0, which the contract now pins.
+- Cells: a pulse is drawn still, as where motion is reduced, never stepped between inks, and a part
+  drawn so is built, as the owner decided on proposal c15's reading (open questions, C15): principle
+  21 and `index.json`'s cell rules. alert-ticker, freshness, status-wall and server-menu stay built
+  in sokkel-tui, their notes citing the rule.
+- Renderers: sokkel-egui's state as of ebf2a56, read from its code, plan and parity docs, for
+  every part and pattern whose record was older (rail and top-bar aside). clip-timeline is built
+  (4686236, c9d6add) and status-line built (its drift fixed by dfb6079); chart, composer,
+  dashboard-panel and secret-field are drawn, partial; the 27 partial parts keep partial with
+  their drift re-read: fixed entries dropped (button's secondary hover, page-header's lines and
+  count, page-state's code chip and retry icon, section's insets, the dialogs' widths, edges,
+  shadows and footers, the menus' rows and popups, yes-no-field's issues, text-field's mono, the
+  shell's panel toggle), the rest re-dated and new gaps recorded. 28 parts and kiosk stay missing,
+  as of ebf2a56.
+- verify-colors draws a part that wears `scheme: dark` (call-stage) under the dark class in both
+  schemes, as the resolver resolves it, so its light-scheme paints are compared with what they are.
+- Renderers: sokkel-tui's state as of f137bfe (v0.15.0), read from its plan and proposals c11 to
+  c17. Of the parts that said missing, 35 are built (alert-ticker, api-link, badge,
+  board-item-panel, call-bar, choice-list, color-field, computed-field, date-field,
+  description-list, emoji-picker, freshness, group-label, issue-count, item-card, json-tree, letter,
+  the five map controls, period-picker, playback-timeline, reaction-bar, server-menu, stat,
+  status-wall, time-field, tour, track-card, track-glyph, tree-select, unfoldable, yes-no-field) and
+  12 partial (chip, composer, coverage-layer, link-layer, problem, repeated-group, run-timeline,
+  sortable-grid, task-card, track-layer, track-roster, zone-layer); the six video parts,
+  clip-timeline and picture-zones stay missing. banner, command-palette, detail-pane, dropdown-menu
+  and secret-field are built (c14); chart, dashboard-panel, side-panel and table stay partial, each
+  note naming what is not drawn. Stale sokkel-tui drift entries are gone from the parts it builds.
+- top-bar: sokkel-egui as of ebf2a56 draws the end in the contract's order since dfb6079 (the
+  actions last, 6 apart, the palette's button 12 before them), chevrons 14 and crumbs 4 apart,
+  linked and code crumbs and the phone layout (1f7fa7f); those drift entries are gone. Still drift:
+  `trailEnds: ancestor` and the back chevron, the palette's button ringed on any focus, and the
+  search field drawn below 768. Open questions: egui follows the decided order.
 - Renderers: sokkel-tui v0.15.0 (f137bfe) builds contract 0.38.12 with the legibility wording of
   #222: sixteen colors by each paint's source token, faintWash, reverse, dim faint block fills, and
   words in a hue on the plain ground falling back to the terminal's foreground, quiet words and

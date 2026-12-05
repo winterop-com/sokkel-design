@@ -63,5 +63,7 @@ and `focus-ring-end` in `ring` beside a node or the step. Density changes nothin
 
 ## Where the other renderers differ today
 
-- sokkel-egui, as of 1a87987: JsonTree is built, from before this spec, and not yet compared with it.
-- sokkel-tui, as of b99664f: there is no JSON tree.
+- sokkel-egui, as of ebf2a56: partial. The tree in the code face on 20 tall lines, folding under a 14
+  chevron, counts when folded, the guide line, scalars inked by type, open and limit with the step.
+  Not yet: focus rings, the step's hover and name, grouped counts, the key 16 in.
+- sokkel-tui, as of f137bfe: built. As its cells note says.

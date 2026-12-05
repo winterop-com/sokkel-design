@@ -80,10 +80,17 @@ toggle 2 columns (`chevron-right`, `chevron-down`), the checkbox (`checkbox-off`
 
 ## Where sokkel-egui differs today
 
-As of d163191, `TreeSelect` was built before this spec and has not been compared with it, and holds
-one choice only. Read from its source: the trigger with the label and its path, a popup with a
-search, a clear button and a `Tree`; choosing closes it. Not there: multiple choice with checkboxes,
-the count and the dash; `loadChildren`, `search` and `trails`; `unavailable`; `optional`;
-`defaultQuery` and `open` held from outside; and the words beyond `placeholder`, `search` and `clear`.
+As of ebf2a56, partial. Single choice only, from given nodes: the trigger with the label and path, a
+popup with a search, a clear button and a Tree; a cut-short row label gives its whole text on hover.
+Multiple choice, loadChildren, trails, unavailable and optional not drawn yet.
 
-sokkel-tui has no tree select yet (b99664f).
+- **Not built yet:** TreeSelect draws one choice from given nodes: the trigger with the label and the
+  path, a popup with a search filtering the tree in place, a clear button and a Tree; choosing closes
+  it; invalid edges the trigger. Not yet: multiple choice with checkboxes, the count and the dash on a
+  branch holding choices; loadChildren, search over the whole hierarchy and trails; unavailable;
+  optional with its Clear row; defaultQuery and open held from outside; and the words empty,
+  emptyBranch, selected, loading, failed, retry, searching and searchFailed (only placeholder, search
+  and clear).
+
+sokkel-tui, as of f137bfe: built. As its cells note says; without the app's search the matches are
+listed flat with their path (c12), and Down moves from the search to the tree.

@@ -63,4 +63,13 @@ name, Searching. The players' words are the media players'.
 
 ## Where sokkel-egui differs today
 
-As of 1a87987 there is no composer.
+As of ebf2a56, partial. Composer (chat.rs) draws the stacked box and the inline pill that opens into
+it, attach, the tools, Send and Stop, file and image chips, Enter and Shift+Enter, and disabled.
+Dictation, mentions, dropped files, and audio and video attachments are not drawn yet.
+
+- **Gaps:** There is no dictation (no microphone, strip, failure line or Escape to cancel), no
+  mentions list, and no files dragged over (no over state, primary ring or drop words). Attachments
+  are image or file only, drawn as chips: no image squares, recordings or videos, no accept, onRefuse
+  or onCancel. The within ring shows only while the text has focus, not a control. The corners do not
+  ease between pill and box. On a touch screen Enter still sends. Below 768 the buttons are not finger
+  squares. ComposerWords lacks drop, cancel, close and the dictation and mention words.

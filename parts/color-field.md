@@ -56,4 +56,6 @@ Sources: sokkel-ui `packages/core/src/components/ColorField.tsx`, `packages/core
 ## Where each renderer stands
 
 - sokkel-egui: built as of f75a8a6.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of f137bfe: built. As proposal c12 reads it: the area and the hue as rows of words
+  the arrows change (a gradient is a mix), the swatches eight to a row; Down opens the picker, PageUp
+  and PageDown step a tenth.
