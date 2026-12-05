@@ -46,7 +46,7 @@ Sources: sokkel-ui `packages/maps/src/LinkLayer.tsx`, `packages/maps/src/geodesy
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 5532f68: no such part.
+- sokkel-egui, as of ebf2a56: no such part.
 - sokkel-tui, as of f137bfe: partial. As proposal c17 reads it: links stepped through cells, dashed,
   with their measures and arcs, heavier under the pointer or selected. Not drawn: the flow; casings
   and glows are blends.

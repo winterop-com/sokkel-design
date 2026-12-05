@@ -34,6 +34,6 @@ Sources: sokkel-ui `packages/maps/src/MapFollow.tsx`.
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 5532f68: no such part.
+- sokkel-egui, as of ebf2a56: no such part.
 - sokkel-tui, as of f137bfe: built. As proposal c17 reads it: one row, the crosshair in map-selection,
   the release x; the view itself is the app's.

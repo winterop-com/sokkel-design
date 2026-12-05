@@ -37,7 +37,7 @@ Sources: sokkel-ui `packages/maps/src/ZoneLayer.tsx`, `packages/maps/src/tone.ts
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 5532f68: no such part.
+- sokkel-egui, as of ebf2a56: no such part.
 - sokkel-tui, as of f137bfe: partial. As proposal c17 reads it and its cells note says: the edge
   stepped through cells, hatched in any tone, a plain zone's fill in 24-bit and 256 colors, its label
   kept whole under later layers' lines. Not drawn: a toned zone's solid fill (no resolved color) and

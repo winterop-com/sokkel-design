@@ -6,6 +6,15 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Renderers: sokkel-egui's state as of ebf2a56, read from its code, plan and parity docs, for
+  every part and pattern whose record was older (rail and top-bar aside). clip-timeline is built
+  (4686236, c9d6add) and status-line built (its drift fixed by dfb6079); chart, composer,
+  dashboard-panel and secret-field are drawn, partial; the 27 partial parts keep partial with
+  their drift re-read: fixed entries dropped (button's secondary hover, page-header's lines and
+  count, page-state's code chip and retry icon, section's insets, the dialogs' widths, edges,
+  shadows and footers, the menus' rows and popups, yes-no-field's issues, text-field's mono, the
+  shell's panel toggle), the rest re-dated and new gaps recorded. 28 parts and kiosk stay missing,
+  as of ebf2a56.
 - verify-colors draws a part that wears `scheme: dark` (call-stage) under the dark class in both
   schemes, as the resolver resolves it, so its light-scheme paints are compared with what they are.
 - Renderers: sokkel-tui's state as of f137bfe (v0.15.0), read from its plan and proposals c11 to

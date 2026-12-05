@@ -59,7 +59,7 @@ The speaking ring is a box in good round the tile's outermost cells, the picture
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 5532f68: no call tile.
+- sokkel-egui, as of ebf2a56: there is no call tile.
 - sokkel-tui, as of 7a57efe: built. The six color variants and plain. In sixteen colors the tile
   stands on terminal and the initials alone carry the color; inks on ansi-black keep their index
   (onBlack).

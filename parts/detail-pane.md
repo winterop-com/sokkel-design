@@ -41,7 +41,7 @@ None: every word is the app's (the titles, the terms and values, the verbs).
 
 ## Where sokkel-egui differs today
 
-As of 1a87987 there is no detail pane.
+As of ebf2a56, there is no detail pane.
 
 ## Where sokkel-tui differs today
 

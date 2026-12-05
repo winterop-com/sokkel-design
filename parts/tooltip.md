@@ -81,9 +81,14 @@ which never say anything said nowhere else.
 
 ## Where sokkel-egui differs today
 
-As of 26b411f (`overlay.rs` unchanged since bee2a97), the tooltip draws the box on `foreground` in
-the `background` ink, `radius-md`, padded 12 by 6, `text.help`, at most 320 wide, on hover and on
-keyboard focus. The differences:
-1. **Side:** always under the trigger; the spec puts it above by default, with `side` and `align`.
-2. **Not built:** the arrow, keys, `side` and `align`, a delay group, Escape, the finger hit area
-   below 768, and `tap`.
+As of ebf2a56, partial. Drawn: the inverted box (12 by 6, radius-md, text.help, at most 320), its
+arrow, 500 ms under the pointer, at once on keyboard focus, and tap with tip-hold. Not yet: side and
+align (always under), the 4 gap, key caps, a delay group, Escape and the finger hit area.
+
+- **Side:** Tooltip() always draws under the trigger (RectAlign::BOTTOM), 6 away (moved from 4 in
+  c82bd69 so the arrow fits); no side or align option.
+- **Arrow:** A triangle 10 wide at the box's edge, 5 out toward the trigger.
+- **Not built yet:** The tooltip draws the box on the foreground ground in the background's ink,
+  radius-md, padded 12 by 6, text.help, at most 320 wide, with its arrow, after 500 ms under the
+  pointer or at once on keyboard focus, and held tip-hold after a tap. Not yet: keys, side and align,
+  a delay group, Escape, and the finger hit area below 768.

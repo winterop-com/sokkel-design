@@ -78,10 +78,16 @@ has focus (principle 23).
 
 ## Where sokkel-egui differs today
 
-As of d163191, `RepeatedGroup` was built before this spec and has not been compared with it. Read
-from its source: the title with a star, the description, Add, and each row's box with its name and
-Remove, which goes at `min`. Not there: `requiredMark` word, `error` and `issues` with the issue
-mark, `onMove` with Move up, Move down and the grip, `max`, `readOnly`, Add left out without
-`onAdd`, and the words `moveUp`, `moveDown`, `required` and the issue words.
+As of ebf2a56, partial. The title with a star, the description, Add, and each row's box with its name
+and Remove, which goes at min. Move, the grip, max, readOnly, the group's issue mark and the word mark
+not drawn yet.
+
+- **Not built yet:** RepeatedGroup draws the head (control-sm tall, the title and a star, Add as a
+  ghost sm button at its end), the description 4 under it, and each row in a 1px border box
+  (radius-surface, padded 12, 12 apart) headed by its name with Remove (muted ghost sm) while there
+  are more rows than min. Not yet: requiredMark word, error and issues with the issue mark, issueOpen,
+  onMove with Move up, Move down and the grip, max, readOnly, Add left out without onAdd, the title in
+  text.action (it is text.label) and focusable, the row head pulled 4 into the padding, and the words
+  moveUp, moveDown, itemAction, first, last, required and the issue words.
 
 sokkel-tui, as of f137bfe: partial. As its cells note says. Not yet: the drag grip (RepeatedDrag).

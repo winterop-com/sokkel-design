@@ -7,8 +7,8 @@
         "sokkel-ui": {"state": "built", "as_of": "b1cf984"},
         "sokkel-egui": {
             "state": "partial",
-            "as_of": "1a87987",
-            "note": "Banner with its actions and the shell's banner slot, built before this spec and not yet compared against it."
+            "as_of": "ebf2a56",
+            "note": "The four tones on their wash with the rule under, the mark, the words wrapping and the actions at the end, and the shell's banner slot. Not yet: the icon option, the dismiss, the actions wrapping under the words, the alert and status announcement."
         },
         "sokkel-tui": {
             "state": "built",
@@ -170,9 +170,9 @@
     "drift": [
         {
             "renderer": "sokkel-egui",
-            "what": "not compared",
+            "what": "not built yet",
             "spec": "This spec.",
-            "today": "As of 1a87987, Banner with its actions and the shell's banner slot were built before this spec and have not been compared against it."
+            "today": "As of ebf2a56, Banner draws the tone's wash at 12 and its rule at 35 under it, the tone's mark (16) and the words in text.body in the tone's ink, padded 12 by 6, with the app's actions at the end 8 apart; the shell's banner slot holds it. Not yet: icon (the app's own mark), onDismiss with its dismiss button and words.dismiss, the actions and the dismiss wrapping under the words below 256 of room (the words narrow beside them instead), and the announcement (it names itself a Label, not an alert in critical or a status otherwise)."
         }
     ]
 }

@@ -49,9 +49,10 @@ private `WORDS`.
 
 ## Where the renderers differ from the spec today
 
-- **sokkel-egui:** as of 1a87987 it draws the mark, a target line across the chart; the fills,
-  stacking, steps, dashed references, the legend and its table, `ThresholdLegend` and the frame are
-  not built.
+- **sokkel-egui:** as of ebf2a56, partial. The chart frame (title, subtitle, info, actions, empty),
+  lines over gradient or solid fills, stacking, dashed references, threshold lines, marks, the legend
+  as list, table or none. Not yet: step, min and max, mark labels, threshold figures, ThresholdLegend,
+  the frame's menu and loading.
 - **sokkel-tui:** built as of 64f4b19: lines in braille, one series' area in blocks, stacked and
   stepped series, dashed references, the legend as a row or a table, as the cells notes here say.
 

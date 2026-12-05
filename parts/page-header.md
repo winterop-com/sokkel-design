@@ -110,17 +110,20 @@ the button is "New", not "New job"; an item's face may be shorter than the label
 
 ## Where sokkel-egui differs today
 
-As of 9038006, `PageHeader` draws the title in `text.page-title` and `page-title-ink` (else
-`foreground`), a count in `text.help`, chips as its meta, the code under the title in the code
-face, a description in `text.body`, the back button, the title edited in place, and actions from the
-row's end. The differences:
-1. **Lines:** every line 4 apart. The spec has the code right under the title, the description 4
-   down and the meta 6 down.
-2. **Count:** centered on the title's line, where the spec sets it on the baseline.
-3. **Description:** at most 640 wide, where the spec says a reading measure (65ch).
-4. **Actions** never wrap under the title.
-5. **Not built:** the trail, the aside, the lead, items folding into More with the primary and
-   `wordsOnly`, `actionsFill`, `singleLine`, and the words trail, more and moreWays.
+As of ebf2a56, partial. The title in text.page-title, the count on its baseline, the code right under
+it, the description 4 down at 65ch, chips and meta, a MetaLine, back, title and description edited in
+place, actions wrapping 12 under. Not yet: trail, aside, lead, items and More, actionsFill,
+singleLine.
+
+- **Meta line:** Chips and meta words stand 8 under what is above, on one row that never wraps; a
+  MetaLine stands 6 under.
+- **Back size:** 28 square at every density and on a phone.
+- **Not built yet:** PageHeader draws the title in text.page-title and page-title-ink, the count in
+  text.help on its baseline 8 after it, the code right under it, the description 4 under at most 65ch,
+  chips and meta, a MetaLine 6 under, the back button, the title and description edited in place, and
+  actions from the row's end that wrap under the words 12 down. Not yet: the trail, trailInTop and
+  inShell, the aside, the lead, items folding into More with primary and wordsOnly, actionsFill and
+  fillFrom, singleLine, and the words trail, more and moreWays.
 
 ## Where sokkel-tui differs today
 

@@ -70,8 +70,16 @@ value is written by `format`, else by `formatValue` in en-US (`3,526`, `99.3`).
 
 ## Where sokkel-egui differs today
 
-As of 1a87987 `StatPanel` draws the target meter: `target(value, range)`, a 6 tall track, a tick at
-the target, Target and its value under it, and the tile 144 tall; stat tiles at size lg keep one
-height in a row. The rest of the tile is not built.
+As of ebf2a56, partial. The tile 112 (144 with a target), thresholds and color, colorMode, the
+sparkline, delta with its arrow, info, the value with format or decimals, unit, note, no data, and the
+target meter. Not yet: compared, the menu, href or onSelect, loading, error, stale.
+
+- **Not built yet:** StatPanel draws the tile (112, 144 with a target meter), thresholds and color
+  with colorMode value, background and none, the sparkline across the foot, the delta with its arrow
+  in its tone, info, the value with format or decimals and grouped thousands, the unit, the note, no
+  data, and the target meter. Not yet: compared after the delta, the menu, href and onSelect (the tile
+  as one link or button), loading, error with Retry, stale; the title on one line cut short (spec up
+  to two, its whole text on hover); the sparkline at 45 percent with a target too (spec a quarter);
+  and words.target (Target is fixed).
 
 sokkel-tui draws it in cells as of 64f4b19, as the cells notes here say (proposal c4).

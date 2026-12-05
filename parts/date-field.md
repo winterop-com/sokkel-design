@@ -68,7 +68,18 @@ Enter {min} or later, `over` Enter {max} or earlier, `use` Use {bound}, `pick` C
 
 ## Where sokkel-egui differs today
 
-As of d163191, `DateField` draws the date-only form (`YYYY-MM-DD` typed or picked from a calendar)
-through `Field`: the required mark, the description, the help and the issue mark at the control's
-end. Not built: other formats, `min` and `max` with their issue and its action, the clear button,
-`today` and `weekStartsOn`, and Alt+ArrowDown. Its input is 32 tall with its edge since 68c156c.
+As of ebf2a56, partial. The date-only form (YYYY-MM-DD typed or picked from a calendar) in Field's
+frame; other formats, min and max, the clear button, weekStartsOn, readOnly, disabled, issues and the
+calendar's keys not drawn yet.
+
+- **Not built yet:** DateField draws the date-only form (YYYY-MM-DD typed, or picked from a calendar
+  lined up with the input's start, closing on a pick, Escape or a press outside) through Field: the
+  required star, the description, the help and an error mark at the control's end that says it on
+  hover. Today is given to it. Not yet: other formats, min and max with their issue and its action,
+  the clear button, weekStartsOn (Calendar has week_start, DateField does not pass it), open held from
+  outside, readOnly, disabled, issues, onIssueChange, mono, Alt+ArrowDown, and the calendar's keys
+  (arrows, PageUp, PageDown, Home, End, Enter, Space; Escape closes without putting focus back on the
+  pick button).
+- **Issue mark and pick button:** The pick button is 28 square, 18 from the end, and Field's error
+  mark is drawn in the same spot over it. Unreadable text is said as it is typed, not once the field
+  is left.

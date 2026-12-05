@@ -7,8 +7,8 @@
         "sokkel-ui": {"state": "built", "as_of": "b1cf984"},
         "sokkel-egui": {
             "state": "partial",
-            "as_of": "1a87987",
-            "note": "Problem built before this spec, not yet compared against it."
+            "as_of": "ebf2a56",
+            "note": "Both tones on the tone's 6 percent wash with the 2px rule, the end corners rounded, the mark and title, the detail 24 in with backticks in the code face, the technical details unfolding, actions 24 in. Not yet: the mark's ink, code chips, announcements."
         },
         "sokkel-tui": {
             "state": "partial",
@@ -186,9 +186,9 @@
     "drift": [
         {
             "renderer": "sokkel-egui",
-            "what": "not compared",
+            "what": "gaps",
             "spec": "This spec.",
-            "today": "As of 1a87987, Problem was built before this spec and has not been compared against it."
+            "today": "As of ebf2a56, Problem draws the box, the head, the detail, the technical details and the actions as specified. Not yet: the mark in the tone itself (critical, warning) where the spec says critical-ink and warning-ink; a detail's backticked parts in the code face with no muted chip (radius-sm, padded 4); and the announcement (no alert for an error, no status for a warning)."
         },
         {
             "renderer": "sokkel-tui",

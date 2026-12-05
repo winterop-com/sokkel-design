@@ -7,7 +7,7 @@
         "sokkel-ui": {"state": "built", "as_of": "97f92d8"},
         "sokkel-egui": {
             "state": "partial",
-            "as_of": "f75a8a6",
+            "as_of": "ebf2a56",
             "note": "Built without emoji sequences: egui shapes none, so a reaction drawn from a sequence (a skin tone, a flag) is not offered."
         },
         "sokkel-tui": {
@@ -240,7 +240,7 @@
             "renderer": "sokkel-egui",
             "what": "emoji sequences",
             "spec": "This spec.",
-            "today": "As of f75a8a6: no reactions drawn from emoji sequences."
+            "today": "As of ebf2a56: no reactions drawn from emoji sequences."
         }
     ]
 }

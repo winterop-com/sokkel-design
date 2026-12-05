@@ -5,7 +5,11 @@
     "status": "stable",
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "8567f05"},
-        "sokkel-egui": {"state": "missing", "as_of": "1a87987"},
+        "sokkel-egui": {
+            "state": "partial",
+            "as_of": "ebf2a56",
+            "note": "DashboardPanel draws the frame, the head with title and subtitle, actions, expand and the panel menu (PanelMenu, PanelWindow), an arranged grid's tools, a padded or flush body, the foot and the spans. Loading, empty, failed with Retry, and the stale mark are not drawn yet."
+        },
         "sokkel-tui": {
             "state": "partial",
             "as_of": "f137bfe",
@@ -249,9 +253,9 @@
     "drift": [
         {
             "renderer": "sokkel-egui",
-            "what": "not built yet",
+            "what": "gaps",
             "spec": "This spec.",
-            "today": "As of 1a87987 there is no dashboard panel frame."
+            "today": "As of ebf2a56, DashboardPanel has no loading (no bar after 300 ms, no body at half strength), no empty (only the chart panels write words.empty in their own body), no error with technical and Retry, and no stale mark. PanelWords holds expand, menu, close and away but not empty, failed, retry or stale. The head, its rules, the foot, the spans by grid width and the 176-wide menu match."
         },
         {
             "renderer": "sokkel-tui",

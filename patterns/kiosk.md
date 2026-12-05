@@ -53,5 +53,5 @@ Sources: sokkel-ui `packages/core/src/components/Kiosk.tsx`.
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 5532f68: no such pattern.
+- sokkel-egui, as of ebf2a56: no such pattern.
 - sokkel-tui: As of b99664f its reports name no such pattern.

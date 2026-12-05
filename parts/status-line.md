@@ -63,12 +63,8 @@ puts there is a button, which wears the frame's one focus look (`patterns/shell`
 
 ## Where sokkel-egui differs today
 
-As of 9038006, `StatusLine` draws the strip at `spacing-shell-foot` with its ground, rule and
-tones, and the live dot. The differences:
-1. **Padding and gaps:** 16 at each end and 16 between facts. The spec says 12.
-2. **Item values** are in `foreground` in the body face. The spec keeps a plain value in the foot's
-   ink and draws only a `code` value in `foreground`, in the code face.
-3. **Room:** the note takes up to half the row. The spec keeps up to 70 percent for the facts and
-   cuts the note first.
+As of ebf2a56, built. Drawn from the spec: the note in its tone, the live dot pulsing 8 before it,
+facts and labelled items 12 apart at the end in at most 70 percent of the row, dropping whole from the
+end, a lone fact cut short, a code value in foreground's code face.
 
 sokkel-tui draws it from the spec in cells, as of 64f4b19.
