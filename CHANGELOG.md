@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- composer, message-composer: sokkel-tui as of 2f7ea4b draws the mention list (its proposal c16,
+  item 9, which asks for a `cells` note on `mentionList` and settles Home and End on it).
 - emoji-picker: sokkel-egui as of 5c4599d: the group heads stick as the grid scrolls and the
   popover form is built (`EmojiPickerPopover`); left are the emoji sequences and its height.
 - Video parts: sokkel-tui as of ec843a9 draws all six as C10 reads them. detection-timeline,
