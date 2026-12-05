@@ -87,5 +87,30 @@
             "spec": "This spec.",
             "today": "As of f137bfe it is not drawn."
         }
-    ]
+    ],
+    "cells": {
+        "gap": 1,
+        "width": "The width it is given: the lanes' names as wide as the widest, at most 16 columns, then a column (12 px), then the tracks across the rest.",
+        "density": "Nothing changes: the 4 px between lanes is no blank row, so the lanes stand row on row and the axis is the row under the last.",
+        "pieces": {
+            "lane": {
+                "rows": 1,
+                "note": "Its name in muted-foreground, cut with an ellipsis (Alerts in critical-ink, its 450 the body weight in a cell), then its track: the lane's flat ground across the track's columns. The track's 20 px is the row."
+            },
+            "span": {
+                "rows": 1,
+                "note": "The columns from its start to its end, rounded outward so a span never vanishes (no narrower than a column, as 4 px is), filling its row: the 4 px inset top and bottom is no cell. In critical on the alerts' lane, else track-<affiliation>, or primary, at 85 percent over the lane's flat ground; under the pointer at full strength, the span's ground."
+            },
+            "playhead": {
+                "width": "1 column",
+                "note": "With time: the column at the moment, scroll-track's glyph in foreground over the lane's and the span's ground in each lane's row; the 2 px past the track is no cell."
+            },
+            "axis": {
+                "rows": 1,
+                "note": "One row under the tracks: each tick's time in muted-foreground at its column, the last held inside the end; fewer ticks where the times would touch (a tick's words and a column apart)."
+            }
+        },
+        "glyphs": ["ellipsis", "scroll-track", "focus-ring-start", "focus-ring-end"],
+        "note": "Tab reaches each span and Enter seeks to its start; a press on a lane seeks to that column's moment. Keyboard focus on a span is focus-ring-start and focus-ring-end in ring in the columns beside it where the lane has them, else the span in reverse video, and reverse video without color. The span's 85 percent over the lane is not among the resolved paints yet (open questions, C10)."
+    }
 }

@@ -25,7 +25,7 @@
         "name": "A dot 6 across in its affiliation's track color (primary without one), then the label (or the id) at text.badge, cut with an ellipsis.",
         "place": "The place and the time apart by a middle dot, at text.2xs in muted-foreground, cut with an ellipsis."
     },
-    "standsOn": {"default": "background"},
+    "standsOn": {"default": "background", "confidence": "terminal"},
     "options": {
         "sightings": {
             "type": "rows",
@@ -72,6 +72,15 @@
             "rest": {"ground": "terminal", "radius": "radius-control"},
             "alert": {"ring": {"color": "critical", "width": 2}}
         },
+        "confidence": {
+            "rest": {
+                "ground": "terminal/75",
+                "ink": "terminal-foreground",
+                "text": "text.2xs",
+                "weight": 450,
+                "radius": "radius-mini"
+            }
+        },
         "place": {"rest": {"ink": "muted-foreground", "text": "text.2xs"}}
     },
     "keyboard": [
@@ -89,5 +98,35 @@
             "spec": "This spec.",
             "today": "As of f137bfe it is not drawn."
         }
-    ]
+    ],
+    "cells": {
+        "gap": 1,
+        "width": "As many tiles across as fit at min, xs, sm and md read as 16, 24 and 32 columns, a column apart (8 px).",
+        "density": "Nothing changes: the 6 px between the crop, the name row and the place row is no blank row.",
+        "pieces": {
+            "tile": {
+                "note": "A column: the crop, then the name row, then the place row. Selected: the tile on its selected flat ground (primary at 10 percent over the page), its name row's first column focus-mark in primary."
+            },
+            "crop": {
+                "note": "Square by the cell's shape: w columns wide, round(w / 2) rows. Alert: its top and bottom rows in critical box rules."
+            },
+            "confidence": {
+                "rows": 1,
+                "padX": 1,
+                "note": "On the crop's top row, a column in from its end, on its flat ground over terminal."
+            },
+            "name": {
+                "rows": 1,
+                "gap": 1,
+                "note": "status-dot in its track color (primary without one), then the label at the badge role, cut with an ellipsis."
+            },
+            "place": {
+                "rows": 1,
+                "note": "The place and the time apart by middle-dot, in muted-foreground, cut with an ellipsis."
+            },
+            "preview": {"note": "The app's, as the crop is."}
+        },
+        "glyphs": ["status-dot", "middle-dot", "ellipsis", "focus-mark", "box"],
+        "note": "Its picture is the app's (index.json's cell rules): a renderer that cannot draw the crop or the preview leaves their cells to the app and draws the confidence over them and the rows under them; with no picture the crop is terminal's ground."
+    }
 }

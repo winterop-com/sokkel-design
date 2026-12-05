@@ -33,6 +33,7 @@ type Index = {
     cells: Json & {
         $description: string
         pxPerColumn: number
+        pxPerRow: number
         breakpoints: Record<string, { token: string; columns: number; means: string }>
         checkSizes: { columns: number; rows: number; means: string }[]
         rules: string[]
@@ -607,7 +608,7 @@ function cellsPage() {
 <p class="lede">${prose(cells.$description)}</p>
 </header>
 <section class="block" id="grid"><h2>The grid</h2>
-<p>A column stands for <strong>${esc(cells.pxPerColumn)}</strong> px.</p>
+<p>A column stands for <strong>${esc(cells.pxPerColumn)}</strong> px and a row for <strong>${esc(cells.pxPerRow)}</strong>.</p>
 ${table(['Breakpoint', 'Token', 'Columns', 'Means'], Object.entries(cells.breakpoints).map(([k, b]) => [`<code>${esc(k)}</code>`, `<code>${esc(b.token)}</code>`, String(b.columns), prose(b.means)]), 'stack')}
 <h3>Check sizes</h3>
 ${table(['Columns by rows', 'Means'], cells.checkSizes.map((c) => [`<code>${c.columns}x${c.rows}</code>`, prose(c.means)]), 'stack')}

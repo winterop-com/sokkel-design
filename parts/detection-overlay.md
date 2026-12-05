@@ -41,6 +41,7 @@ Sources: sokkel-ui `packages/core/src/components/DetectionOverlay.tsx`, `package
 
 - rest: Each detection shown where it is at the moment.
 - selected: The selected detection: its outline or corners 3 wide on a wash of its color at 15 percent, its dot 14 across ringed in its color at 50 percent; the rest step back to 45 percent, their trails to 25.
+- steppedBack: A detection while another is selected: its mark at 45 percent, its trail at 25.
 - focus: Keyboard focus on a mark: the focus ring around its box.
 
 ## Keyboard

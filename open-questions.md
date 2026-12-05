@@ -181,6 +181,38 @@ at rest. A part that draws its pulse still is built in a terminal, not partial: 
 freshness, status-wall and server-menu stand built as c15 reads them. Written into principle 21 and
 `index.json`'s cell rules. Done.
 
+### C10. The video parts in cells
+
+From the proposal's section c10: detection-timeline, camera-control, detection-overlay,
+video-follow, camera-wall and detection-gallery, stable and built in sokkel-ui, had no `cells`, and a
+cell holds no picture.
+
+**Decided a** by the owner (2026-12-05), sokkel-tui's reading as it stands: a picture (a feed, a
+poster, a crop, a preview clip, the followed view) is the app's; a renderer that cannot draw it
+leaves the picture's cells to the app and draws the rest around and over them, the area on terminal's
+ground with no picture. A picture of a fixed shape takes its rows by the cell's shape, a row two
+columns tall (`cells.pxPerRow`, 16.8 beside `pxPerColumn` 8.4): a 16:9 picture w columns wide is
+round(w * 9 / 32) rows, a square round(w / 2). A control that acts while held, where the terminal
+reports no key's release, acts while presses keep coming and stops 500 ms after the last; at the
+release where the kitty keyboard protocol reports it. A renderer in cells may leave the overlay's
+trail out. Written into principle 21, `index.json`'s cell rules, each of the six parts' `cells`, and
+`glyphs.json` (arrow-left, arrow-right, house, zoom-in, zoom-out, crosshair, scan-eye, maximize-2
+and minimize-2 with their Nerd Font codicons; the four diagonals and video-off, which no codicon
+draws; the heavy box for a selected outline). The paints: camera-wall's chips and wake stand on
+terminal, detection-gallery's confidence is painted on terminal, and detection-overlay's
+`steppedBack` state fades a mark to 45 percent, so their opaque forms over terminal resolve; the
+tag's, the selected wash's, the banner's and the selected tile's were already there. Done, with two
+forms not yet resolved, since the resolver lays a paint over an opaque token only and a part's
+paints name one color for every affiliation:
+
+- the detection timeline's span at 85 percent over the lane's flat ground (the lane is `muted/60`,
+  not a token);
+- each track color's own forms (`track-<affiliation>` at 85 percent over the lane, at 15 percent and
+  at 45 percent over terminal): the paints resolve them for `primary`, a detection without an
+  affiliation. **Question:** a resolver key for a paint's family of colors (the five track colors
+  and critical), or a variant per affiliation? Until then a renderer in cells has them only for
+  `primary`.
+
 ### T1. The sixteen-color paints
 
 The `ansi-*` tokens say what each of the sixteen indices looks like in a sokkel terminal. They do not
