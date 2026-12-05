@@ -6,6 +6,10 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- rail: `labels` (default true) on the strip; `false` draws the strip at the collapsed rail's size
+  (57 wide, a 32 tile, each entry an icon entry with its label in the tooltip, the collapsed rail's
+  flyout and group rules), keeping its foot and its tile's link home. sokkel-ui builds it; sokkel-egui
+  and sokkel-tui not yet.
 - Renderers: sokkel-tui v0.15.0 (f137bfe) builds contract 0.38.12 with the legibility wording of
   #222: sixteen colors by each paint's source token, faintWash, reverse, dim faint block fills, and
   words in a hue on the plain ground falling back to the terminal's foreground, quiet words and
