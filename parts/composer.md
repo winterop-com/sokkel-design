@@ -50,7 +50,8 @@ the two over `motion-base`.
   the line. On a touch screen (a coarse pointer and no hover) Enter breaks the line and only Send
   sends.
 - With the suggestions open: Down and Up move, stopping at the ends; Enter or Tab puts the person in
-  as `@handle` (Enter does not send); Escape closes them.
+  as `@handle` (Enter does not send); Home and End reach the first and the last, the caret staying
+  where it is; Escape closes them.
 - Escape cancels a dictation that hears or transcribes, or clears its failure.
 
 ## Words
@@ -60,6 +61,16 @@ Drop files to attach them, `cancel` Cancel upload, `uploading` Uploading, `waiti
 to upload, `close` Close; `dictation.*`: Dictate, Finish dictating, Cancel dictation, Listening,
 Transcribing, Voice level, and the three failures; `mentions.*`: People to mention, No one by that
 name, Searching. The players' words are the media players'.
+
+## Cells
+
+The mention list is a popup in the dropdown menu's paints, the chosen row on `accent`, 30 columns
+wide (or the composer's width less two) and at most 15 rows with its box, scrolling to keep the
+chosen row in view. It stands over the caret's line, or under it where the window has no room
+above, its words starting under the `@`. A person is a row: the name, the detail in the quiet ink,
+and `@handle` at the row's end in the help role; no avatar. With no one to show, one row of
+`mentions.empty`, or the spinner and `mentions.searching`. The status line says the list's label
+and the person chosen. From sokkel-tui's proposal, section c16, item 9.
 
 ## Where sokkel-egui differs today
 

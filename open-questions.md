@@ -162,10 +162,11 @@ From the proposal's sections c4 to c7, answered in this round:
 - **c7, health states:** sokkel-ui #687 added `ok` (good), `warn` (warning), `fail` and `error`
   (critical) beside the run states, known to every status part without a map; `index.json`'s
   `statuses` holds the vocabulary (each state's color and ink, the run and health states, which are
-  live), and `colorDepth.ansi16.paints` maps the run states' own tokens by hue. Done. **Question:**
-  `fail` and `error` share critical, told apart by their words; should `error` (the check could not
-  run) take a color of its own? Recommendation: no until an app asks: a check that cannot run needs
-  the same attention.
+  live), and `colorDepth.ansi16.paints` maps the run states' own tokens by hue. Done. The question
+  whether `error` (the check could not run) takes a color of its own beside `fail`: **decided** by
+  the owner (2026-12-05), as recommended: `error` keeps critical's color, told apart from `fail` by
+  its words, until an app asks otherwise, since a check that cannot run needs the same attention.
+  Done.
 
 ### C15. The live pulse in cells
 
@@ -218,8 +219,28 @@ a lost follow's crosshair, are not resolved per affiliation, with no resolver ke
 renderer in cells draws them in `primary`'s resolved forms (detection-overlay's `faded.steppedBack`
 and its selected mark's flat ground). A track color keeps its full strength where it is drawn so (a
 mark at rest, its outline, a tag's dot, a followed crosshair). Written into detection-overlay's and
-video-follow's `cells`. The first, the span at 85 percent over the lane (in a track color or not),
-stays open.
+video-follow's `cells`.
+
+**Decided** by the owner (2026-12-05) on the first: in cells a detection timeline's span is drawn
+at its full-strength form, its hover form (critical on the alerts' lane, else its track color, or
+`primary`), at rest and under the pointer alike, never at 85 percent over the lane: the lane under
+it is `muted/60`, translucent, so the span's form over it cannot be resolved. Written into
+detection-timeline's `cells`. C10 is done.
+
+### C16, item 9. The mention list's Home and End
+
+From the proposal's section c16, item 9: both composers' mention list in cells, asked for as a
+`cells` note on the composer's `mentionList`, and whether Home and End belong to the open list or to
+the caret (sokkel-ui leaves them to the caret).
+
+**Decided** by the owner (2026-12-05): Home and End belong to the open mention list and reach its
+first and last person, as every list of choices stops at its ends and Home and End reach them (the
+menus, the palette, the top bar's search and the mentions, decided above); the caret stays where it
+is. Written into the `keyboard` of `parts/composer` and `parts/message-composer`, and the list's
+`cells` as sokkel-tui reads it (`parts/composer`'s `cells.pieces.mentionList`: a popup in the
+dropdown menu's paints over the caret's line, 30 columns, at most 15 rows, a row each with the
+name, the detail and `@handle`, the chosen row on `accent`, the empty and searching words). Done in
+the contract; sokkel-ui does not give Home and End to the list yet.
 
 ### T1. The sixteen-color paints
 
