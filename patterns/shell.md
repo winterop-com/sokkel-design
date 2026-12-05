@@ -154,9 +154,7 @@ sections. Actions follow their context: on Runs the button is "New", not "New ru
   toggles, the drawer below 768, the desktop title bar, the palette on Mod+K, settings over the page.
   Not yet: the panel's sheet and strip, ? and G sequences. The side panel's and the top bar's own gaps
   are in parts/side-panel and parts/top-bar.
-- **sokkel-tui:** as of b99664f, the frame drawn from the spec in cells, with the side panel (on
-  `side-panel.base.rest.panel`) and the banner's slot (on the banner's paints). Not yet: the shell's
-  rule of 0.31.0 (light and dark chosen only in Settings › Appearance and the command palette,
-  principle 9), the status vocabulary (`index.json` `statuses`), words keyed by their message ids,
-  what lies under the drawer flattened under its scrim (T2), and the panel's toggle as this spec
-  draws it.
+- **sokkel-tui:** as of f137bfe, the frame on its runtime, with the side panel (a column, a sheet
+  below lg), the banner's slot, the drawer under its scrim (T2), full screen, words by message id
+  and the status vocabulary. Not yet: principle 9 (its account menu still offers Light and Dark as
+  radio rows), and the panel toggle (none is drawn; parts/side-panel).

@@ -54,4 +54,4 @@ Sources: sokkel-ui `packages/core/src/components/Kiosk.tsx`.
 ## Where each renderer stands
 
 - sokkel-egui, as of ebf2a56: no such pattern.
-- sokkel-tui: As of b99664f its reports name no such pattern.
+- sokkel-tui, as of f137bfe: not drawn. Its shell has a full screen (no rail and no top bar) and the status wall part, but not this frame's head, counters, stage, aside or strip.
