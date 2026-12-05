@@ -7,7 +7,7 @@
         "sokkel-ui": {"state": "built", "as_of": "97f92d8"},
         "sokkel-egui": {
             "state": "partial",
-            "as_of": "1a87987",
+            "as_of": "ebf2a56",
             "note": "Built from this spec, but for the handle's arrow keys and its 300 ms touch hold."
         },
         "sokkel-tui": {
@@ -298,7 +298,7 @@
             "renderer": "sokkel-egui",
             "what": "the handle's keys and touch",
             "spec": "Left and Right shift a pending run's handle by a step, and a touch holds 300 ms before it drags.",
-            "today": "As of 1a87987 the handle moves by the pointer only: no arrow-key shift and no touch hold."
+            "today": "As of ebf2a56, the handle moves by the pointer only (Sense::drag): no arrow-key shift and no touch hold."
         },
         {
             "renderer": "sokkel-tui",

@@ -53,6 +53,6 @@ A head is a row, its rule the row under it, days a blank row apart at regular. A
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 5532f68: no such part.
+- sokkel-egui, as of ebf2a56: no such part.
 - sokkel-tui, as of edd2ec6: built. All day from calendar.allDay; the details popover is the app's,
   anchored by Agenda::event_area.

@@ -77,11 +77,8 @@ start.
 
 ## Where sokkel-egui and sokkel-tui differ today
 
-- sokkel-egui, as of d163191: `TimeField` was built before this spec and has not been compared with
-  it. It draws the 24-hour clock alone, `hh:mm` read with a colon: no `clock` option (the 12-hour
-  form and its period words), no `seconds`, `zone`, `min` and `max` with their issue and action,
-  clear button, `readOnly` or `disabled`, Alt+ArrowDown or list keys, and it does not read `930`,
-  `9.30` or a period word. Its unreadable word is one sentence with the example, its error is said
-  under the field, and its list rows are control tall with the chosen one on `primary`.
+- sokkel-egui, as of ebf2a56: partial. The 24-hour clock alone, hh:mm with a colon, and a list of
+  times every step minutes. The 12-hour clock, seconds, zone, min and max, clear, readOnly, disabled
+  and the list's keys not drawn yet.
 - sokkel-tui, as of f137bfe: built. As its cells note says, the zone a column before the buttons; Down
   opens the list (c12).

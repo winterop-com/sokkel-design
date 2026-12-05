@@ -102,10 +102,21 @@ hint, description, help, fallback, placeholder and every issue's text.
 
 ## Where the renderers differ from the spec today
 
-sokkel-egui, as of 1a87987:
-1. Width 280 unless set; the spec fills the room given.
-2. Not built: `keyHint`, the fallback, the warning tone, issue actions, multiline, mono, numeric,
-   read only, the phone sizes.
+sokkel-egui, as of ebf2a56, partial: Label, input (control tall, finger tall on a phone), placeholder,
+help, error and a growing text area; mono, readOnly and disabled only on Input; hint, description,
+required and issues only through Field. keyHint, fallback, the word mark, numeric, rows and maxRows
+not drawn yet.
+
+- **Width:** It fills the room down a column, but in a horizontal row it is 280 unless set.
+- **Missing:** TextField itself takes only a label, a placeholder, help, an error, a width and
+  multiline (at least 112 tall, growing). mono, read_only and enabled are on Input alone. Hint,
+  description, the required star and issues (tone and text) are on Field, which an app wraps round an
+  Input. Not built: keyHint, monoLabel, fallback, requiredMark word, an issue's detail and actions,
+  issueOpen held from outside, numeric, rows and maxRows, readOnly that stays focusable (Input's
+  read_only is not interactive and sits on muted), and the warning+focus ring (warning/25, 1px).
+- **Error and issue mark:** TextField says its error under the input in place of the help. Field with
+  an error alone draws a 20 mark 18 from the end that says it on hover; only with issues does it draw
+  the button and popover. Input keeps no room at its end for the mark.
 
 Since d163191 the field draws through `Field`: the required mark, the hint, the description, the
 help and the issue mark at the control's end, and fields line up across a `Columns` row. Inputs are

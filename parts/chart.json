@@ -5,7 +5,11 @@
     "status": "stable",
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "8567f05"},
-        "sokkel-egui": {"state": "missing", "as_of": "1a87987"},
+        "sokkel-egui": {
+            "state": "partial",
+            "as_of": "ebf2a56",
+            "note": "The look drawn with the painter: the series order, grid lines, axes, tooltips, and 7 kinds from rows (bar, line, area, pie, donut, heatmap, scatter). The other kinds, statuses, steps, marks, and a legend that hides and emphasizes series are not drawn yet."
+        },
         "sokkel-tui": {
             "state": "partial",
             "as_of": "f137bfe",
@@ -449,9 +453,9 @@
     "drift": [
         {
             "renderer": "sokkel-egui",
-            "what": "not built yet",
+            "what": "gaps",
             "spec": "This spec.",
-            "today": "As of b7e1763 the chart look is not built as a whole; StatPanel and TimeSeriesPanel draw their own (parts/time-series-panel)."
+            "today": "As of ebf2a56, Chart draws 7 of the 28 kinds from rows (bar, line, area, pie, donut, heatmap, scatter); there is no candlestick. ChartSpec has no statuses, steps, marks, targets, hidden or hovered; only LineChart draws a target line. The legend shows swatches and names but is not made of buttons: no hiding, no emphasis, no keyboard, and no hidden or blurred states. The tooltip writes figures in the help role, not the code face at 450, and its swatch is an 8 dot (spec 10). SERIES_ORDER and the grid line (border 65 percent into card, oklab) match."
         },
         {
             "renderer": "sokkel-tui",

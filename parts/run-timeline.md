@@ -92,9 +92,11 @@ app's `StatusProvider` may change at run time; it is not a spec paint (principle
 
 ## Where sokkel-egui differs today
 
-As of 1a87987, `RunTimeline` is built from this spec, but for the handle's keys and touch: Left and
-Right do not shift a pending run's handle, and a touch drags at once rather than after its 300 ms
+As of ebf2a56, partial. Built from this spec, but for the handle's arrow keys and its 300 ms touch
 hold.
+
+- **The handle's keys and touch:** The handle moves by the pointer only (Sense::drag): no arrow-key
+  shift and no touch hold.
 
 ## Cells
 

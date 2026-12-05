@@ -10,8 +10,8 @@ critical. The structured spec is [`section.json`](section.json).
 
 Sources: sokkel-ui `packages/core/src/components/Section.tsx` (`Section`, `SectionProps`,
 `SectionTone`, `GRAPH`) and `PaneHeader.tsx`, which draws the head (`variant="panel"` in the box,
-`plain` with `inset={false}` over a flat section). sokkel-egui has no Section yet:
-`crates/core/src/widgets/display.rs` (`Card` with `bar(true)`) draws the boxed head.
+`plain` with `inset={false}` over a flat section). sokkel-egui:
+`crates/core/src/widgets/section.rs` (`Section`).
 
 ## Anatomy
 
@@ -74,15 +74,22 @@ actions, which follow their context.
   its content (`overflow-hidden`). The head's pieces wrap by flex basis. `className` and
   `bodyClassName` lay it out in its container. `Surface`, beside it in the module, is the bordered
   surface with no heading, for content that is a surface under a flat heading.
-- **sokkel-egui:** no Section yet; `Card` with `bar(true)` is the nearest.
+- **sokkel-egui:** `Section` in `crates/core/src/widgets/section.rs`, padded `density.panel-pad`.
 
 ## Where sokkel-egui differs today
 
-As of 1a87987, `Section` is built (`crates/core/src/widgets/section.rs`), with the meta, the
-actions, a description the head grows to hold, `flush` and the flat variant. The differences:
-1. **Insets:** 16 across the head and round the body at both densities, as `Card` padded them. The
-   spec says `density.panel-pad` (12 / 8).
-2. **Not built:** the tones critical and graph, and `fill`.
+As of ebf2a56, partial. Boxed and flat: the head at panel-head on its ground with its rule, the title,
+the meta 8 after it, a description the head grows to hold, actions at the end, the body padded
+panel-pad or flush. Not yet: tones critical and graph, fill, the actions and meta wrapping under the
+title.
+
+- **Head row:** A boxed section's actions are 8 apart (a flat one's 4); actions and meta always stay
+  on the title's line, the description narrowing to half the head at most.
+- **Not built yet:** Section draws the boxed and flat variants with the meta, the actions, a
+  description the head grows to hold, and flush, padded density.panel-pad. Not yet: the tones critical
+  (its mark and 2px rule) and graph (the dot grid on canvas), fill, and headingId.
+- **Not compared yet:** As of 1a87987, built from the spec (partial) but not yet compared side by side
+  with sokkel-ui's specimens.
 
 ## Where sokkel-tui differs today
 

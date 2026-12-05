@@ -110,8 +110,10 @@ the first `unit`, each average, and the volume with the second `unit`.
 - **sokkel-ui:** ECharts on its canvas renderer, its parts loaded as an option first uses them;
   colors resolved from the theme to hex by `useChartLook`, again when the theme changes; a server
   draws the box alone.
-- **sokkel-egui:** draws charts with its painter. As of 1a87987 the chart look is not built as a
-  whole; StatPanel and TimeSeriesPanel draw their own.
+- **sokkel-egui:** draws charts with its painter. As of ebf2a56, partial: The look drawn with the
+  painter: the series order, grid lines, axes, tooltips, and 7 kinds from rows (bar, line, area, pie,
+  donut, heatmap, scatter). The other kinds, statuses, steps, marks, and a legend that hides and
+  emphasizes series are not drawn yet.
 - **sokkel-tui:** as of f137bfe: partial. The time series panel's lines and areas, stacked and stepped
   series, the legend hiding series, marks and targets, the tooltip said in the status line, on the
   chart paints (c14). Not drawn: the other kinds, for which its cells note has no reading yet.

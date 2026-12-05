@@ -112,25 +112,27 @@ option's label and detail, the groups' labels and the placeholder.
 
 ## Where sokkel-egui differs today
 
-As of 26b411f (`overlay.rs` unchanged since bee2a97), `Select` draws the field trigger at
-`density.control` with the value, the chevron and an optional swatch, and a list of rows with a
-check on the chosen one. The differences:
-1. **Trigger width:** 220 unless set, where the spec has it as wide as what it shows or the room
-   given.
-2. **Trigger edge:** `ring` while open or focused, with the shared 2px focus ring 2 off; the spec has
-   the ring edge and a 1px ring on keyboard focus only.
-3. **Trigger hover:** `hover` in both schemes; the spec has nothing in light and `input/50` in dark.
-4. **List:** always under the trigger with no least width; a `foreground/10` stroke and one shadow
-   (0 4, blur 12). The spec lays it over the trigger for a pointer, at least 144 wide, with every
-   popup's `border-strong` edge and `elevation-pop`.
-5. **Rows:** `density.control` less 4 tall, the label 8 in, the check centered 14 from the end,
-   highlighted in `hover`. The spec has `density.control` (32 / 28), 6 in, the check 8 from the
-   end, and the `accent` highlight.
-6. **Swatch:** its corners half of `radius-control` rather than half of `--radius`; in a row 8 in
-   rather than 6. In the trigger it matches (10 in, the label 36 in).
-7. **Not built:** `sm`, `quiet`, the placeholder, `widest`, invalid, disabled and `readOnly`, option
-   icons and details, disabled options, groups, labels and separators, scroll arrows, `mono`, finger
-   rows below 768, and the keys.
+As of ebf2a56, partial. Drawn: the field trigger (sizes default and sm, plus quiet and bare), the
+value or placeholder, the chevron, swatches, dots and codes, and the list on the popup look with
+control-tall rows lit in the accent and a check. Not yet: widest, list placement over the trigger,
+invalid, disabled, readOnly, option icons and details, groups, scroll arrows, mono, keys.
+
+- **Trigger width:** 220 unless set with width(), or the whole row where the row justifies (a
+  setting's control under its words).
+- **Trigger edge and ring:** The ring edge while open or focused, and the shared 2px focus ring 2 off
+  on any focus.
+- **Trigger hover:** The hover ground in both schemes, while closed.
+- **List placement:** Always under, 4 away, as wide as the trigger with no least width.
+- **Rows:** The label 8 in, the check centered 14 from the end.
+- **Swatch:** Corners half of radius-control; in a row 8 in. In the trigger it matches: 10 in, the
+  label 46 in.
+- **Not built yet:** Select draws the field trigger at density.control (control-sm with small, a
+  finger on a phone) with the value or the placeholder, the chevron, an optional swatch, dot or code;
+  the quiet and bare forms; and a list on the popup look, padded 4, of control-tall rows lit in accent
+  with accent-foreground ink and a check on the chosen one. Not yet: widest, invalid, disabled and
+  readOnly, option icons and details (end and below, chosenDetail), disabled options, groups with
+  labels and separators, scroll arrows, mono, and the keys (opening from the keyboard, the arrows,
+  Home, End, typing, Enter, Space, Escape).
 
 ## Where sokkel-tui differs today
 

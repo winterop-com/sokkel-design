@@ -60,8 +60,9 @@ the top bar while it shows, and no row while there is none.
 
 ## Where the other renderers differ today
 
-- sokkel-egui (1a87987): Banner with its actions and the shell's banner slot were built before this
-  spec and have not been compared against it.
+- sokkel-egui, as of ebf2a56: partial. The four tones on their wash with the rule under, the mark, the
+  words wrapping and the actions at the end, and the shell's banner slot. Not yet: the icon option,
+  the dismiss, the actions wrapping under the words, the alert and status announcement.
 - sokkel-tui, as of f137bfe: built. One row as its cells note says: the tone's mark or the app's icon,
   the app's actions as sm outline buttons and the dismiss at the row's end, stops after the top bar's;
   its words by message id. Below 256 px the words are cut, not wrapped.

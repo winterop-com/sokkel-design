@@ -7,8 +7,8 @@
         "sokkel-ui": {"state": "built", "as_of": "eef59f4"},
         "sokkel-egui": {
             "state": "partial",
-            "as_of": "2959f94",
-            "note": "TreeSelect was built before this spec and has not been compared with it; single choice only. A row's label cut short gives its whole text on hover; it has no trail, its search filtering the tree in place."
+            "as_of": "ebf2a56",
+            "note": "Single choice only, from given nodes: the trigger with the label and path, a popup with a search, a clear button and a Tree; a cut-short row label gives its whole text on hover. Multiple choice, loadChildren, trails, unavailable and optional not drawn yet."
         },
         "sokkel-tui": {
             "state": "built",
@@ -469,9 +469,9 @@
     "drift": [
         {
             "renderer": "sokkel-egui",
-            "what": "not compared",
+            "what": "not built yet",
             "spec": "This spec.",
-            "today": "As of d163191, TreeSelect was built before this spec and has not been compared with it. Read from its source: one choice (Option<String>) from given nodes, the trigger with the label and the path, a popup with a search, a clear button and a Tree; choosing closes it. Not there: multiple choice with checkboxes, the count and the dash on a branch holding choices; loadChildren, search over the whole hierarchy and trails; unavailable; optional with its Clear row; defaultQuery and open held from outside; and the words empty, selected, loading, failed, retry, searching and searchFailed."
+            "today": "As of ebf2a56, TreeSelect draws one choice from given nodes: the trigger with the label and the path, a popup with a search filtering the tree in place, a clear button and a Tree; choosing closes it; invalid edges the trigger. Not yet: multiple choice with checkboxes, the count and the dash on a branch holding choices; loadChildren, search over the whole hierarchy and trails; unavailable; optional with its Clear row; defaultQuery and open held from outside; and the words empty, emptyBranch, selected, loading, failed, retry, searching and searchFailed (only placeholder, search and clear)."
         }
     ]
 }

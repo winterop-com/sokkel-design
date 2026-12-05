@@ -92,14 +92,15 @@ line or its own empty state.
 
 ## Where sokkel-egui differs today
 
-As of dfb6079 (`page.rs` unchanged since b73200b), `PageState` draws loading, refused, missing, not
-answering, a part refused and empty, framed or not, in both tones, with the diagnostic, the
-problems, Try again, and the words as fields. Its frame, padding, gaps and paints match. The
-differences:
-1. **Problems:** each a label of its own after a bullet, 4 apart, a wrapped line running under the
-   bullet. The spec draws a list padded 16, its lines close, a wrapped line under its own text.
-2. **Code in the diagnostic:** plain text with the backticks shown.
-3. **Try again** has no icon.
-4. **The mark** is centered in a 22 tall slot (center 11). The spec puts it 2 down (center 10).
-5. **Not built:** `headingLevel` and the announcements (polite while loading and for a warning, an
-   alert for a failure).
+As of ebf2a56, partial. Loading, refused, missing, not answering, a part refused and empty, framed or
+not, both tones, the diagnostic with code chips, the problems, Try again with its arrow, words. Not
+yet: the problems' hanging indent, the mark at 10, headingLevel, announcements.
+
+- **Problems:** Each problem a line of its own after a bullet and two spaces, 4 apart; a wrapped line
+  runs under the bullet.
+- **Mark's place:** Centered in a 22 tall slot, its center at 11.
+- **Not built yet:** PageState draws loading, refused, missing, not answering, a part refused and
+  empty, framed or not, in both tones, with the diagnostic (code on a muted chip), the problems and
+  Try again with its turning arrow, and words as fields. Not yet: headingLevel (the heading as the
+  page's h1 or a part's h2 for AccessKit), and the announcements (polite while loading and for a
+  warning, an alert for a failure).

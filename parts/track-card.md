@@ -56,6 +56,6 @@ Sources: sokkel-ui `packages/core/src/components/TrackCard.tsx`, `packages/core/
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 5532f68: no such part.
+- sokkel-egui, as of ebf2a56: no such part.
 - sokkel-tui, as of f137bfe: built. As proposal c17 reads it: two rows, framed or not, the thumbnail
   the app's picture, the affiliation menu a dropdown of the five.

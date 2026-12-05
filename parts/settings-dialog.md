@@ -115,26 +115,24 @@ and in egui, which has no URL, settings is open state the app holds with a back 
 
 ## Where sokkel-egui differs today
 
-As of 26b411f (`settings.rs` unchanged since bee2a97), `SettingsDialog` draws the box at 896 by 704,
-the head (48, the title, a 28 close 16 from the end), the column (224, padded 12, the search, group
-titles, entries 34 tall and 2 apart, the shown one on `secondary` at `text.action`), the pane padded
-32 by 20 with the section's title and its rows, and the footer (65, `muted/50` under a rule, Reset to
-defaults unless the section says `reset(false)`, the note, Done). The differences:
-1. **Column ground:** `muted` at 30 percent; the spec has none of its own.
-2. **Edge and shadow:** a `foreground/10` stroke inside and a shadow (0 14, blur 44); the spec has
-   parts/dialog's `border-strong` edge and `elevation-dialog`.
-3. **Height:** at most the window less 96; the spec has less 64.
-4. **Search:** the column keeps every section, none marked, and the pane lists every section's
-   matching rows. The spec narrows the column and shows one section.
-5. **Group titles:** 12 under the search and 14 under the last entry, 10 to the first entry; the spec
-   has 16, then 4 and 2. The titles stand 4 higher, later groups 2 lower.
-6. **Entries:** the ink stays muted under the pointer, and keyboard focus draws no ring.
-7. **Rows:** the control always at the end, no note, a rule under every row; the spec places the
-   control by the row's width, adds the note, and rules only between rows.
-8. **Reset** reports at once (`SettingsOutcome.reset`); the spec asks once more.
-9. **Words:** `no_match` is "No setting matches"; `searchLabel`, `clear`, the reset's questions,
-   `resetConfirm`, `cancel` and `back` are missing.
-10. **Story path:** `Patterns/Settings dialog`; specimens pair by sokkel-ui's `Apps/Settings`.
-11. **Not built:** the phone (the sheet below 768, the list and the section with Back,
-    `phoneStart`), `resetScope="all"`, the app's footer note, a section's heading, lead and foot, the
-    nested shade under the reset's question, Enter and Space on an entry, and the route.
+As of ebf2a56, partial. Drawn: the 896 by 704 box held to the window, the head, the column with
+search, group titles and entries, the pane with headings and rows (trailing from 512, else below;
+notes; rules between), the footer, and the phone list and section with Back. Not yet: search
+narrowing, entry focus, reset's question, phoneStart, resetScope, lead and foot.
+
+- **Search:** The column keeps every section, none marked; the pane lists every section's matching
+  rows under their headings.
+- **Entry hover and focus:** The hover ground with the ink left muted; no focus ring.
+- **Close size:** 28 at every density, a finger on a phone.
+- **Reset:** SettingsOutcome.reset at once; an app that asks draws its own ConfirmDialog.
+- **Words:** No_match "No setting matches"; title, close, reset, done, saved, search and back are
+  there, the others missing.
+- **Story path:** The egui story is at Patterns/Settings dialog.
+- **Not built yet:** SettingsDialog draws the box at 896 by 704 (at most the window less 32 and 64)
+  with the border-strong edge on elevation-dialog; the head (48, the title, a close 16 from the end);
+  the column (224, no ground, the search, group titles 16 apart, entries a line and 12 tall, 2 apart,
+  the shown one on secondary at text.action); the pane padded 32 by 20 with the section's heading and
+  its rows (the control trailing from 512, else 12 under the words, a note, rules only between rows);
+  the footer (65, muted/50 under a rule, Reset to defaults while the section has reset, words.saved,
+  Done); and below 768 a sheet with the list of sections and Back. Not yet: phoneStart, resetScope
+  all, a section's lead and foot, the nested shade under the reset's question, and the route.

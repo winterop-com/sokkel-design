@@ -96,4 +96,6 @@ its own so a renderer with templates needs no condition.
 
 ## Where sokkel-egui differs today
 
-As of 1a87987 there is no clip timeline.
+As of ebf2a56, built. ClipTimeline (4686236, c9d6add): tracks with the kind icon and toggles, the
+ruler with minor ticks, the knob and corner timecode, clips in kind colors with waveforms, moves,
+trims and snap with the card and landing, drops, zoom and fit, narrow headers and the keys.

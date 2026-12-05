@@ -40,6 +40,6 @@ Sources: sokkel-ui `packages/core/src/components/Freshness.tsx`, `packages/core/
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 5532f68: no such part.
+- sokkel-egui, as of ebf2a56: no such part.
 - sokkel-tui, as of f137bfe: built. As proposal c15 reads it: one row, stale's dot hollow
   (sokkel-tui's own glyph), the live pulse drawn still; the tooltip said in the status line.

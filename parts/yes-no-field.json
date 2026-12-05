@@ -7,8 +7,8 @@
         "sokkel-ui": {"state": "built", "as_of": "b1cf984"},
         "sokkel-egui": {
             "state": "partial",
-            "as_of": "d163191",
-            "note": "YesNoField built before this spec, not yet compared."
+            "as_of": "ebf2a56",
+            "note": "Yes and No as a Segmented (a finger tall on a phone), Not answered, Clear as a ghost sm button with the eraser, yesOnly, required, error and issues on the issue mark. disabled not drawn yet."
         },
         "sokkel-tui": {
             "state": "built",
@@ -243,9 +243,9 @@
     "drift": [
         {
             "renderer": "sokkel-egui",
-            "what": "not compared yet",
-            "spec": "This spec.",
-            "today": "As of d163191, YesNoField was built before this spec and has not been compared with it: Yes and No as a Segmented, Not answered, and Clear as a ghost sm button with the eraser. It takes one error, said under the field (parts/text-field's drift), and no issues or disabled."
+            "what": "disabled",
+            "spec": "disabled: the choice faded and out of the tab order, Clear disabled.",
+            "today": "As of ebf2a56, YesNoField has no disabled option; the choice and Clear are always live."
         }
     ]
 }

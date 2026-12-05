@@ -7,8 +7,8 @@
         "sokkel-ui": {"state": "built", "as_of": "2e58070"},
         "sokkel-egui": {
             "state": "partial",
-            "as_of": "ebeb584",
-            "note": "SidePanel and the Shell's panel, PanelSection and GroupLabel built before this spec, not yet compared with it. The tabs follow it: when the labels do not fit beside the toggle and every tab has an icon, each stands as its 32 wide icon with its label in a tooltip; tabs without icons scroll."
+            "as_of": "ebf2a56",
+            "note": "SidePanel's head at the top bar's height with its rule, a title for one tab or tabs 28 tall that stand as icons when they do not fit; the content scrolling; PanelSection and GroupLabel; the shell's column, start edge, drag and double press. Not yet: soleTab, tab keys, the edge's line and keys, the sheet."
         },
         "sokkel-tui": {
             "state": "partial",
@@ -255,9 +255,27 @@
     "drift": [
         {
             "renderer": "sokkel-egui",
-            "what": "not yet compared",
-            "spec": "This spec.",
-            "today": "As of 1a87987 SidePanel and the Shell's panel, PanelSection and GroupLabel are built, from before this spec; not yet compared with it."
+            "what": "tabs",
+            "spec": "soleTab title or tab; ArrowLeft, ArrowRight, Home and End move between the tabs, and a focused tab wears the 2px ring.",
+            "today": "As of ebf2a56, one tab is always a title (no soleTab tab); the tabs take no arrow, Home or End keys and draw no focus ring."
+        },
+        {
+            "renderer": "sokkel-egui",
+            "what": "edge",
+            "spec": "A 2 wide primary line in its 8 wide hit area while hovered, focused or dragged; the arrows move it by 16, Home, End and Enter; between minSize 280 and maxSize 640.",
+            "today": "As of ebf2a56, the 8 wide hit area changes the cursor and drags, a double press puts back the width; no line is drawn, it takes no keys, and its widest is the column less 320, with no minSize or maxSize option."
+        },
+        {
+            "renderer": "sokkel-egui",
+            "what": "sheet",
+            "spec": "Below breakpoint-lg a sheet from the window's end, 48 short of it, on the scrim, with no edges.",
+            "today": "As of ebf2a56, the panel stays a column from 768 up, and below 768 the shell draws no panel at all."
+        },
+        {
+            "renderer": "sokkel-egui",
+            "what": "panel section",
+            "spec": "The heading row at least 28 tall with actions; a rule under each section but the last.",
+            "today": "As of ebf2a56, the heading row is 20 tall with or without actions, and a rule is drawn under every section, the last too."
         },
         {
             "renderer": "sokkel-tui",

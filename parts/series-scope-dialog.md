@@ -49,5 +49,5 @@ The dialog at sm, a box at every width; the choices a choice list without descri
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 5532f68: no such part.
+- sokkel-egui, as of ebf2a56: no such part.
 - sokkel-tui, as of edd2ec6: built. Enter on a choice confirms a change, never a delete.
