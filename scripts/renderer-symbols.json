@@ -1,0 +1,18 @@
+{
+    "$description": "The symbols scripts/renderers.py looks for where a renderer does not draw a part or pattern under its id in PascalCase (command-palette, CommandPalette). symbols lists the names, any one of which counts; null means the renderer draws it with no symbol of its own, so its record is not checked. Keep it to what the code needs, each with its reason.",
+    "sokkel-ui": {"prompt": {"symbols": ["PromptDialog"], "reason": "The pattern is drawn by PromptDialog."}},
+    "sokkel-egui": {
+        "group-label": {"symbols": ["group_label"], "reason": "A function the rail shares, not a widget type."},
+        "markdown-view": {"symbols": ["Markdown"], "reason": "The widget is Markdown."},
+        "prompt": {"symbols": ["PromptDialog"], "reason": "The pattern is drawn by PromptDialog, as in sokkel-ui."},
+        "table": {"symbols": ["DataTable"], "reason": "The widget is DataTable."},
+        "tooltip": {"symbols": ["tooltip"], "reason": "A function on a Response, egui's own idiom for a tooltip."}
+    },
+    "sokkel-tui": {
+        "chart": {"symbols": ["TimeSeriesPanel"], "reason": "The time series panel is the chart it draws so far."},
+        "tooltip": {
+            "symbols": null,
+            "reason": "Said in the status line while its trigger has focus (principle 23), with no type of its own."
+        }
+    }
+}

@@ -36,6 +36,19 @@ pins (open questions, D1). The TypeScript scripts run with bun and need no insta
   they name, `index.json`'s `renderers`, `cells` and `colorDepth`, and `glyphs.json`'s forms, and
   that the resolved file was made from
   the pinned commit. Run it as `uv run --with jsonschema python scripts/check.py`.
+- `renderers.py --egui <sokkel-egui> --tui <sokkel-tui> --ui <sokkel-ui>` (or `SOKKEL_EGUI`,
+  `SOKKEL_TUI`, `SOKKEL_UI`): holds each part's and pattern's `renderers` records to the renderers'
+  code. For each id it looks for the public symbol a renderer draws it with, the id in PascalCase
+  (`command-palette`, `CommandPalette`): `pub struct`, `enum`, `fn` or `type` under `crates/` in
+  sokkel-egui and sokkel-tui, an exported component under `packages/` in sokkel-ui.
+  `renderer-symbols.json` gives the names where a renderer uses another (sokkel-egui's `DataTable`),
+  or `null` where it draws a part with no symbol of its own (sokkel-tui's tooltip, said in the status
+  line), each with its reason. A part recorded missing whose symbol exists fails, naming the file and
+  the renderer's commit; one recorded built or partial whose symbol is not found is a warning (a name
+  to add, or removed code). It prints a count per renderer. With `--changed <path>...` (a pull
+  request's files) only the parts those paths name fail and the rest are warnings, unless the paths
+  include the script, its exceptions or its workflow. Run it as
+  `uv run python scripts/renderers.py`; it needs nothing beyond the standard library.
 - `site.ts`: builds the documentation site into `_site/` (ignored) from the files here: the home
   page, principles, specimens, open questions and changelog from their Markdown (bun's own renderer),
   every theme's tokens, the cells page (the grid, color depths, text roles and glyphs), and a page per
@@ -53,3 +66,8 @@ pins (open questions, D1). The TypeScript scripts run with bun and need no insta
 `build/sokkel-ui`, installs it, generates its CSS, and runs `resolve.ts --check`, `check.py`,
 `fmt.py` (failing on any change) and `verify-colors.ts`. Locally the same steps run against any
 checkout with `--from`.
+
+`.github/workflows/renderers.yaml` runs `renderers.py` against sokkel-egui, sokkel-tui and sokkel-ui
+at their default branch's head, one commit deep: each day, on a push to main and by hand it fails on
+any record behind its code; on a pull request it passes the files the pull request changes, so a
+renderer moving ahead does not block an unrelated change.

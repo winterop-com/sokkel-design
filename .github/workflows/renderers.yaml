@@ -1,0 +1,66 @@
+name: renderers
+
+# Each part's and pattern's renderer records against the renderers' code at their default branch's
+# head: a part recorded missing whose symbol a renderer has fails (scripts/renderers.py). On a pull
+# request only the parts it changes fail, the rest are warnings, so a renderer moving ahead does not
+# block an unrelated change; on main, by hand and each day, any record behind its code fails.
+on:
+    workflow_dispatch:
+    push:
+        branches: [main]
+    pull_request:
+    schedule:
+        - cron: '41 4 * * *'
+
+# Read only: the renderers are only read, never built or run.
+permissions:
+    contents: read
+
+concurrency:
+    group: renderers-${{ github.head_ref || github.run_id }}
+    cancel-in-progress: true
+
+jobs:
+    check:
+        if: github.event_name != 'schedule' || github.repository == 'winterop-com/sokkel-design'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        steps:
+            # Two commits deep: on a pull request HEAD is the merge commit and HEAD^1 the base.
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  fetch-depth: 2
+                  persist-credentials: false
+            # The renderers are public: each at its default branch's head, one commit deep.
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  repository: winterop-com/sokkel-egui
+                  path: build/sokkel-egui
+                  persist-credentials: false
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  repository: winterop-com/sokkel-tui
+                  path: build/sokkel-tui
+                  persist-credentials: false
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  repository: winterop-com/sokkel-ui
+                  path: build/sokkel-ui
+                  persist-credentials: false
+            - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+              with:
+                  enable-cache: false
+            - name: check
+              env:
+                  SOKKEL_EGUI: build/sokkel-egui
+                  SOKKEL_TUI: build/sokkel-tui
+                  SOKKEL_UI: build/sokkel-ui
+                  EVENT: ${{ github.event_name }}
+              run: |
+                  if [ "$EVENT" = pull_request ]; then
+                      mapfile -t changed < <(git diff --name-only HEAD^1 HEAD)
+                      uv run python scripts/renderers.py --changed "${changed[@]}"
+                  else
+                      uv run python scripts/renderers.py
+                  fi
