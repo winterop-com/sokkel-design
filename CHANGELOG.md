@@ -6,6 +6,10 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Patterns: sokkel-tui as of f137bfe. shell partial: on its runtime with words by message id and the
+  status vocabulary, not yet principle 9 (its account menu offers Light and Dark) or the panel
+  toggle. prompt partial: a secret has no reveal, being a masked text field. kiosk missing: full
+  screen and the status wall, not this frame.
 - message-composer: sokkel-tui partial as of f137bfe, not built: its plan lists the mention list and
   the markdown preview as not yet drawn.
 - tooltip: the box stands 6 from its trigger (`sideOffset`, `layout.gap`), up from 4, so the 10
