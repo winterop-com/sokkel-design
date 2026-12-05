@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- camera-wall, detection-gallery, detection-timeline: sokkel-tui as of d7948e8, which draws both
+  hover washes (the wall's over terminal, as #245 put it); detection-gallery is now built.
 - camera-wall: the tile stands on terminal (`standsOn.tile`), its own ground, as sokkel-ui draws the
   hover wash and the inset focus ring on the tile's press button over the tile's `bg-terminal`. Its
   hover's flat form (`base.hover.tile`, terminal-foreground at 5 percent) is now laid over terminal,

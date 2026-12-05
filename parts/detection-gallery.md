@@ -50,7 +50,9 @@ Sources: sokkel-ui `packages/core/src/components/DetectionGallery.tsx`, `package
 ## Where each renderer stands
 
 - sokkel-egui: built as of f75a8a6.
-- sokkel-tui, as of ec843a9 (partial): Drawn as its cells note says: square crops handed to the app,
-  the confidence, the name and place rows, selected with focus-mark in primary, alert rules.
-  Keyboard focus is focus-ring-start and focus-ring-end beside the name and place rows (sokkel-tui's
-  reading; the note names none). Not yet: the hover wash.
+- sokkel-tui, as of d7948e8 (built): Drawn as its cells note says: square crops handed to the app,
+  the confidence, the name and place rows, selected on its flat ground with focus-mark, alert's
+  critical rules, keyboard focus as focus-ring-start and focus-ring-end beside the name and place
+  rows (sokkel-tui's reading; the note names none), and the hover wash under the rows beneath the
+  crop, selected keeping its own, reverse video in sixteen colors. The crop and its playing preview
+  are the app's.
