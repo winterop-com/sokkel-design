@@ -41,7 +41,10 @@ None: every word is the app's (the titles, the terms and values, the verbs).
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, there is no detail pane.
+As of 89cbb0d, built: `DetailPane` and `DetailSection`, the sections drawn as panel sections with
+their actions, the facts as a side-by-side description list with a term column per section (its
+longest term at most 40 percent, or a set width), the app's content, then the verbs. No rule under
+the last section unless the verbs follow it, as the web's last-child rule draws it.
 
 ## Where sokkel-tui differs today
 

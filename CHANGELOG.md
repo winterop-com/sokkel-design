@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- detail-pane: sokkel-egui built as of 89cbb0d (`DetailPane`, `DetailSection`). side-panel: its
+  panel section's heading row is 28 tall with actions; only the rule under the last section is left.
 - message-composer: sokkel-tui built as of 50f5be4, with the markdown preview; what it does not
   draw (the over state, a held file's mark) is as the cells note says.
 - rail: `labels` (default true) on the strip; `false` draws the strip at the collapsed rail's size
