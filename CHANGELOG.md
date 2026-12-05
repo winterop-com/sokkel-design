@@ -6,6 +6,25 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- camera-wall: the tile stands on terminal (`standsOn.tile`), its own ground, as sokkel-ui draws the
+  hover wash and the inset focus ring on the tile's press button over the tile's `bg-terminal`. Its
+  hover's flat form (`base.hover.tile`, terminal-foreground at 5 percent) is now laid over terminal,
+  a step lighter than the tile in light and dark, where it was laid over background and came out
+  near-white on a dark tile in light; the focus ring's flat form moves over terminal with it. The
+  tile's cells note draws the hover wash on that flat ground. detection-gallery's hover wash stands
+  right: its tile has no ground and sits on the page.
+- detection-timeline: in cells a span is drawn at its full-strength form, its hover form, at rest
+  and under the pointer alike, never at 85 percent over the lane, which is translucent and cannot be
+  resolved, as the owner decided on C10's first point (open questions, C10). C10 is done.
+- composer, message-composer: Home and End reach the first and last person in the open mention
+  list, as every list of choices does, as the owner decided on sokkel-tui's proposal c16, item 9
+  (open questions, C16 item 9). The mention list's `cells` (`parts/composer`,
+  `cells.pieces.mentionList`) as sokkel-tui reads it: a popup in the dropdown menu's paints over the
+  caret's line, 30 columns, at most 15 rows, a row each with the name, the detail and `@handle`, the
+  chosen row on accent, the empty and searching words; message-composer's points to it. sokkel-ui
+  leaves Home and End to the caret for now.
+- Health states: `error` keeps critical's color, told apart from `fail` by its words, until an app
+  asks otherwise, as the owner decided (open questions, C4 to C7).
 - detail-pane: sokkel-egui built as of 89cbb0d (`DetailPane`, `DetailSection`). side-panel: its
   panel section's heading row is 28 tall with actions; only the rule under the last section is left.
 - message-composer: sokkel-tui built as of 50f5be4, with the markdown preview; what it does not
