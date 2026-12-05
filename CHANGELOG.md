@@ -19,6 +19,11 @@ of their own (D4); a change to a part is a line here under its name.
   clip-timeline and picture-zones stay missing. banner, command-palette, detail-pane, dropdown-menu
   and secret-field are built (c14); chart, dashboard-panel, side-panel and table stay partial, each
   note naming what is not drawn. Stale sokkel-tui drift entries are gone from the parts it builds.
+- top-bar: sokkel-egui as of ebf2a56 draws the end in the contract's order since dfb6079 (the
+  actions last, 6 apart, the palette's button 12 before them), chevrons 14 and crumbs 4 apart,
+  linked and code crumbs and the phone layout (1f7fa7f); those drift entries are gone. Still drift:
+  `trailEnds: ancestor` and the back chevron, the palette's button ringed on any focus, and the
+  search field drawn below 768. Open questions: egui follows the decided order.
 - Renderers: sokkel-tui v0.15.0 (f137bfe) builds contract 0.38.12 with the legibility wording of
   #222: sixteen colors by each paint's source token, faintWash, reverse, dim faint block fills, and
   words in a hue on the plain ground falling back to the terminal's foreground, quiet words and
