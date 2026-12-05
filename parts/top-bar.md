@@ -93,16 +93,17 @@ follow their context: on Runs the button is "New", not "New run".
 
 ## Where sokkel-egui differs today
 
-As of 9038006, `TopBar` draws the bar, a trail of plain words (the last in the action weight), the
-mark, the search field with its keys (Mod drawn as the command glyph), the palette's button with its
-word and a key cap, the actions, and room for the window's buttons on desktop. The bar and the
-button match sokkel-ui within a point. The differences:
-1. **Order at the end:** the actions, then the palette's button last, 6 apart. The spec puts the
-   palette's button first and the actions last, 12 apart.
-2. **Chevrons** 12, where the spec says 14. **Crumbs** 6 apart, where the spec says 4.
-3. **The palette's focus** is the shared 2 wide ring, 2 off, on any focus. The spec draws it on
-   keyboard focus only.
-4. **Not built:** crumbs as links, code crumbs, `trailEnds: ancestor` and the back chevron, and the
-   phone layout.
+As of ebf2a56, `TopBar` draws the bar, the mark, the search field with its keys (Mod drawn as the
+command glyph), the trail with chevrons 14 and crumbs 4 apart, crumbs as links with a hover
+(`TopBar::linked`) and code crumbs (`TopBar::code`), the palette's button with its word and a key
+cap, the actions, room for the window's buttons on desktop, and the phone layout below 768 (the
+last crumb alone, the palette's button an icon on a finger square; 1f7fa7f). Since dfb6079 the end
+is in the contract's order: the actions last, 6 apart, the palette's button 12 before them. The
+differences:
+1. **The palette's focus:** its edge turns `ring`, with a 1px ring outside it, on any focus, a
+   press included. The spec draws it on keyboard focus only.
+2. **The search field below 768:** `TopBar` draws the start it is given at every width; an app
+   leaves the field out itself.
+3. **Not built:** `trailEnds: ancestor` and the back chevron.
 
 sokkel-tui draws it from the spec in cells, as of 64f4b19.
