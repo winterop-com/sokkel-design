@@ -48,5 +48,7 @@ Sources: sokkel-ui `packages/core/src/components/DetectionTimeline.tsx`, `packag
 ## Where each renderer stands
 
 - sokkel-egui: built as of f75a8a6.
-- sokkel-tui, as of f137bfe: Not drawn; proposal c10 is its reading in cells, asked before it draws
-  the video parts.
+- sokkel-tui, as of ec843a9 (built): Drawn as its cells note says: lanes row on row with the alerts
+  first, spans rounded outward, the playhead as scroll-track, the axis; Tab and Enter seek, a press
+  on a lane seeks. The span's 85 percent over the lane is not resolved (C10): every span is drawn at
+  full strength, its hover form.

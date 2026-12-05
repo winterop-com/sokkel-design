@@ -59,5 +59,7 @@ Sources: sokkel-ui `packages/core/src/components/CameraControl.tsx`.
 ## Where each renderer stands
 
 - sokkel-egui: built as of f75a8a6.
-- sokkel-tui, as of f137bfe: Not drawn; proposal c10 is its reading in cells, asked before it draws
-  the video parts.
+- sokkel-tui, as of ec843a9 (built): Drawn as its cells note says: the pad, the zoom and the
+  wrapping presets. Held from the keyboard until 500 ms after the last press, or at a reported
+  release (kitty); by the pointer until its release. A held button is drawn in its hover paint;
+  without color the held state does not show.

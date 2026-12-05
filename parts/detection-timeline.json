@@ -7,9 +7,9 @@
         "sokkel-ui": {"state": "built", "as_of": "628dfb9"},
         "sokkel-egui": {"state": "built", "as_of": "f75a8a6"},
         "sokkel-tui": {
-            "state": "missing",
-            "as_of": "f137bfe",
-            "note": "Not drawn; proposal c10 is its reading in cells, asked before it draws the video parts."
+            "state": "built",
+            "as_of": "ec843a9",
+            "note": "Drawn as its cells note says: lanes row on row with the alerts first, spans rounded outward, the playhead as scroll-track, the axis; Tab and Enter seek, a press on a lane seeks. The span's 85 percent over the lane is not resolved (C10): every span is drawn at full strength, its hover form."
         }
     },
     "summary": "Where things were seen over a video, as a playback bar marked with them: the spans that call for a look on a lane of their own, a lane per kind of thing, a playhead at the moment shown and the time along the foot; presses seek the player.",
@@ -80,14 +80,6 @@
         "seek": {"id": "detectionTimeline.seek", "en": "Go to {name} at {time}"}
     },
     "samples": {"seek": [{"with": {"name": "person p-23", "time": "0:04"}, "says": "Go to person p-23 at 0:04"}]},
-    "drift": [
-        {
-            "renderer": "sokkel-tui",
-            "what": "not built yet",
-            "spec": "This spec.",
-            "today": "As of f137bfe it is not drawn."
-        }
-    ],
     "cells": {
         "gap": 1,
         "width": "The width it is given: the lanes' names as wide as the widest, at most 16 columns, then a column (12 px), then the tracks across the rest.",

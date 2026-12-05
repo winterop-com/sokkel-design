@@ -6,6 +6,11 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Video parts: sokkel-tui as of ec843a9 draws all six as C10 reads them. detection-timeline,
+  camera-control, detection-overlay and video-follow built (the forms C10 left unresolved drawn at
+  full strength); camera-wall partial (the asleep wake, the facts, the hover wash) and
+  detection-gallery partial (the hover wash). Finding: camera-wall's `base.hover.tile` flat form is
+  resolved over background, not terminal.
 - renderers.py, run by `.github/workflows/renderers.yaml` each day, on main and on a pull request:
   a part or pattern recorded missing for a renderer whose code has its symbol (the id in
   PascalCase, or the name `scripts/renderer-symbols.json` gives) fails, and one recorded built or
