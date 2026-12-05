@@ -6,6 +6,9 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- detection-overlay, video-follow: sokkel-tui as of 31a6c59 draws a track color's stepped-back
+  form, selected wash and lost crosshair in primary's forms, as C10 decides; the C10 gap is gone
+  from both records.
 - detection-overlay, video-follow: in cells a track color's stepped-back form and selected wash
   are primary's, as the owner decided on C10's second point (open questions, C10): a mark of any
   affiliation steps back to primary's faded steppedBack form, a selected one's inner cells take

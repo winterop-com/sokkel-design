@@ -49,6 +49,7 @@ Sources: sokkel-ui `packages/core/src/components/VideoFollow.tsx`, `packages/cor
 ## Where each renderer stands
 
 - sokkel-egui: built as of f75a8a6.
-- sokkel-tui, as of ec843a9 (built): Drawn as its cells note says: the banner on the container's
+- sokkel-tui, as of 31a6c59 (built): Drawn as its cells note says: the banner on the container's
   flat ground; the region handed to the app in the picture's shares, eased over motion-base, the
-  overlay's marks scaled to it. Lost with an affiliation keeps its full track color (C10).
+  overlay's marks scaled to it. Lost, the crosshair takes primary's stepped-back form whatever the
+  affiliation, as C10 decides.
