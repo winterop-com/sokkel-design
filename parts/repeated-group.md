@@ -84,4 +84,4 @@ Remove, which goes at `min`. Not there: `requiredMark` word, `error` and `issues
 mark, `onMove` with Move up, Move down and the grip, `max`, `readOnly`, Add left out without
 `onAdd`, and the words `moveUp`, `moveDown`, `required` and the issue words.
 
-sokkel-tui has no repeated group yet (b99664f).
+sokkel-tui, as of f137bfe: partial. As its cells note says. Not yet: the drag grip (RepeatedDrag).

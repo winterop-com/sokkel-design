@@ -56,4 +56,5 @@ Sources: sokkel-ui `packages/core/src/components/DetectionOverlay.tsx`, `package
 ## Where each renderer stands
 
 - sokkel-egui: built as of f75a8a6.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of f137bfe: Not drawn; proposal c10 is its reading in cells, asked before it draws
+  the video parts.

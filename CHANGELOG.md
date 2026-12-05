@@ -8,6 +8,17 @@ of their own (D4); a change to a part is a line here under its name.
 
 - verify-colors draws a part that wears `scheme: dark` (call-stage) under the dark class in both
   schemes, as the resolver resolves it, so its light-scheme paints are compared with what they are.
+- Renderers: sokkel-tui's state as of f137bfe (v0.15.0), read from its plan and proposals c11 to
+  c17. Of the parts that said missing, 35 are built (alert-ticker, api-link, badge,
+  board-item-panel, call-bar, choice-list, color-field, computed-field, date-field,
+  description-list, emoji-picker, freshness, group-label, issue-count, item-card, json-tree, letter,
+  the five map controls, period-picker, playback-timeline, reaction-bar, server-menu, stat,
+  status-wall, time-field, tour, track-card, track-glyph, tree-select, unfoldable, yes-no-field) and
+  12 partial (chip, composer, coverage-layer, link-layer, problem, repeated-group, run-timeline,
+  sortable-grid, task-card, track-layer, track-roster, zone-layer); the six video parts,
+  clip-timeline and picture-zones stay missing. banner, command-palette, detail-pane, dropdown-menu
+  and secret-field are built (c14); chart, dashboard-panel, side-panel and table stay partial, each
+  note naming what is not drawn. Stale sokkel-tui drift entries are gone from the parts it builds.
 - Renderers: sokkel-tui v0.15.0 (f137bfe) builds contract 0.38.12 with the legibility wording of
   #222: sixteen colors by each paint's source token, faintWash, reverse, dim faint block fills, and
   words in a hue on the plain ground falling back to the terminal's foreground, quiet words and

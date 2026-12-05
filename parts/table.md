@@ -176,10 +176,9 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
   opens it, Tab saves, Escape drops), but there is no `cellFocus` (always a 2 ring plus a row wash),
   no number editor, and no band heads or aggregates. `EntryGrid` stays a widget of its own (inputs
   always open, a Tab stop per cell, a save per keystroke) until those land, then becomes this table.
-- **sokkel-tui:** as of 555b9ae: the table and list variants, the bar, groups, trees, details, row
-  actions, paging, editing (text only), column resize, and heads that wrap to two rows where they
-  must (`layout.headLines`). Not yet: date and select editors, reordering, the grid, and its words
-  keyed by their message ids.
+- **sokkel-tui:** as of f137bfe: partial. A select editor and words by message id (c14); a head wraps
+  to two rows where it must (layout.headLines); in sixteen colors the selected row in reverse video.
+  Not yet: the date editor, row and column reordering, the columns menu, the grid view and F2.
 - **sokkel-ui, counts:** formatted with `en-US` in `WORDS`.
 
 ## Group heads

@@ -49,4 +49,6 @@ Sources: sokkel-ui `packages/core/src/components/TrackRoster.tsx`, `packages/cor
 ## Where each renderer stands
 
 - sokkel-egui: As of 5532f68: no such part.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of f137bfe: partial. As proposal c17 reads it: its own list in the table's look (a
+  card is two rows), the bar with search, count and sort, the group heads folding. Not yet: the filter
+  bar (the filters are held in the roster's state).

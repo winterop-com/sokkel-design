@@ -61,4 +61,6 @@ Sources: sokkel-ui `packages/core/src/components/AlertTicker.tsx`, `packages/cor
 ## Where each renderer stands
 
 - sokkel-egui: As of 5532f68: no such part.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of f137bfe: built. As proposal c15 reads it (no cells note): one row on card in its
+  border-strong edge glyphs; the slide stepped in a column at a time on the app's clock; the critical
+  pulse drawn still.

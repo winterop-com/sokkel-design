@@ -270,12 +270,6 @@
             "what": "gaps",
             "spec": "This spec.",
             "today": "As of f75a8a6 a hand-written markdown widget built before this spec; it draws tables after the spec, and math, images, footnotes and frontmatter are not read, their text shown as written."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "not built yet",
-            "spec": "This spec.",
-            "today": "As of b99664f there is no markdown view."
         }
     ],
     "cells": {"note": "A mention's 2 of padding across is a column each side; its 500 weight is not drawn bold."}

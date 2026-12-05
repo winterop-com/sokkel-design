@@ -61,4 +61,6 @@ Sources: sokkel-ui `packages/core/src/components/ApiLink.tsx`, `packages/core/sr
 ## Where each renderer stands
 
 - sokkel-egui: As of fc9d27e: The method at weight 400 (spec 500); the path is never cut and has no hover text; no href, open or opens; the copy button is a drawn 24 square, not button icon-xs. Ground, edge, radius, gaps and the verbs' inks match.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of f137bfe: built. As proposal c11 reads it: one row on muted/50 flattened, the edge
+  in its end cells; the copy button is sokkel-tui's own glyph (no copy icon in glyphs.json); copying
+  and opening are the app's.

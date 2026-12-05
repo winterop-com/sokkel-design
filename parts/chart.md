@@ -112,5 +112,6 @@ the first `unit`, each average, and the volume with the second `unit`.
   draws the box alone.
 - **sokkel-egui:** draws charts with its painter. As of 1a87987 the chart look is not built as a
   whole; StatPanel and TimeSeriesPanel draw their own.
-- **sokkel-tui:** as of b99664f the look is drawn for the time series panel only (axes, grid, labels,
-  the legend), its glyphs read from `glyphs.json`; the other kinds are not built.
+- **sokkel-tui:** as of f137bfe: partial. The time series panel's lines and areas, stacked and stepped
+  series, the legend hiding series, marks and targets, the tooltip said in the status line, on the
+  chart paints (c14). Not drawn: the other kinds, for which its cells note has no reading yet.

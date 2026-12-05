@@ -87,12 +87,6 @@
             "what": "not built yet",
             "spec": "This spec.",
             "today": "As of 5532f68: no call stage."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "not built yet",
-            "spec": "This spec.",
-            "today": "As of b99664f its reports name no such part."
         }
     ]
 }

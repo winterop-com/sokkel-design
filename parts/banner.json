@@ -11,9 +11,9 @@
             "note": "Banner with its actions and the shell's banner slot, built before this spec and not yet compared against it."
         },
         "sokkel-tui": {
-            "state": "partial",
-            "as_of": "b99664f",
-            "note": "Banner in four tones on banner.{tone}.rest.container, one row in the shell's slot under the top bar; its words are not keyed by their message ids yet."
+            "state": "built",
+            "as_of": "f137bfe",
+            "note": "One row as its cells note says: the tone's mark or the app's icon, the app's actions as sm outline buttons and the dismiss at the row's end, stops after the top bar's; its words by message id. Below 256 px the words are cut, not wrapped."
         }
     },
     "summary": "A strip across the top of a screen or the app for a state that holds until it changes: the server is not answering, a read-only instance, a pending upgrade. The tone's mark, the words, the app's actions at the end and a dismiss, on the tone's wash with a rule in the tone under it. One line where it fits; where the strip is narrow the words wrap rather than lose what is needed to act, and the actions move under them. In the shell it stands in the banner slot between the top bar and the content, and does not scroll with the content.",
@@ -173,18 +173,6 @@
             "what": "not compared",
             "spec": "This spec.",
             "today": "As of 1a87987, Banner with its actions and the shell's banner slot were built before this spec and have not been compared against it."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "actions and dismiss",
-            "spec": "The app's actions as one-row buttons at the row's end and, with onDismiss, the x dismiss last.",
-            "today": "Not reported as of b99664f: its reports say one row in four tones, now on the contract's paints (banner.{tone}.rest.container), the page a row lower while it shows, and the words in the status line when cut, but not whether it draws actions or a dismiss."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "message ids",
-            "spec": "This spec.",
-            "today": "As of b99664f its words are not keyed by their message ids yet."
         }
     ]
 }

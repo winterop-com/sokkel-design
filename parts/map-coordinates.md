@@ -41,4 +41,5 @@ Sources: sokkel-ui `packages/maps/src/MapCoordinates.tsx`, `packages/maps/src/ge
 ## Where each renderer stands
 
 - sokkel-egui: As of 5532f68: no such part.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of f137bfe: built. As proposal c17 reads it: one row, the scale bar in box glyphs
+  with its words after it, the position at least 21 columns.

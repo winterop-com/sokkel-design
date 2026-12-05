@@ -54,4 +54,6 @@ Sources: sokkel-ui `packages/core/src/components/Sortable.tsx (SortableGrid, Sor
 ## Where each renderer stands
 
 - sokkel-egui: As of fc9d27e: The placeholder at 0.5 (spec 0.4); no lifted copy, and the others do not move aside (a bar marks where it lands); Escape does not put it back; no keys, no move and moved words, no handle, kind or disabled. The columns match.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of f137bfe: partial. As proposal c13 reads it: a picked-up card moves through the
+  grid itself, its ring in grip-vertical; the screen reader's words in the status line. Not drawn:
+  handle grip (the app's SortableGrip) and kind (a drop on a target outside the grid).

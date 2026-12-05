@@ -62,7 +62,6 @@ the top bar while it shows, and no row while there is none.
 
 - sokkel-egui (1a87987): Banner with its actions and the shell's banner slot were built before this
   spec and have not been compared against it.
-- sokkel-tui (b99664f): four tones on the banner's own paints (`banner.{tone}.rest.container`), one
-  row in the shell's slot under the top bar, the page a row lower while it shows, the words in the
-  status line when cut. Whether it draws actions and a dismiss is not reported, and its words are
-  not keyed by their message ids yet.
+- sokkel-tui, as of f137bfe: built. One row as its cells note says: the tone's mark or the app's icon,
+  the app's actions as sm outline buttons and the dismiss at the row's end, stops after the top bar's;
+  its words by message id. Below 256 px the words are cut, not wrapped.

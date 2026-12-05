@@ -86,4 +86,5 @@ search, a clear button and a `Tree`; choosing closes it. Not there: multiple cho
 the count and the dash; `loadChildren`, `search` and `trails`; `unavailable`; `optional`;
 `defaultQuery` and `open` held from outside; and the words beyond `placeholder`, `search` and `clear`.
 
-sokkel-tui has no tree select yet (b99664f).
+sokkel-tui, as of f137bfe: built. As its cells note says; without the app's search the matches are
+listed flat with their path (c12), and Down moves from the search to the tree.

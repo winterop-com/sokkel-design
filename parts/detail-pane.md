@@ -45,5 +45,6 @@ As of 1a87987 there is no detail pane.
 
 ## Where sokkel-tui differs today
 
-As of b99664f, `DetailPane` and `PaneSection` are drawn in the side panel on
-`side-panel.base.rest.panel`, not yet compared against this spec.
+As of f137bfe, built: Section actions, wide facts and termWidth on the detail-pane paints (c14); no
+ground of its own, so it stands on the side panel's or a dialog's (c8); code and numeric change
+nothing in a cell.

@@ -58,4 +58,5 @@ before its word) follow after a gap of 1.
 
 - sokkel-egui, as of d163191: `YesNoField` was built before this spec and has not been compared with
   it. It takes one error, said under the field, and no issues or disabled.
-- sokkel-tui, as of b99664f: no yes-no field.
+- sokkel-tui, as of f137bfe: built. As its cells note says; disabled, the answer is told by its bold
+  alone, the chosen option having no faded form (c12).

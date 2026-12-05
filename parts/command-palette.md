@@ -173,5 +173,7 @@ a refused command's line is not reported.
 
 ## Where sokkel-tui differs today
 
-As of 64f4b19, drawn from the spec in cells, with the app's search and results, two-line rows and the
-foot. Not yet: See all, and `minQuery` and `debounce` as the app's options.
+As of f137bfe, built: Groups go by their best command under fuzzy and terms, ties by rank, the app's
+results last; a chooser's description, tones, ranks, kinds and verbs, See all, minQuery and debounce
+(c14). Every row is one row as its cells note says, so wrap is not drawn; a two-line row's artwork is
+its icon.

@@ -45,4 +45,5 @@ Sources: sokkel-ui `packages/maps/src/MapRuler.tsx`, `packages/maps/src/control.
 ## Where each renderer stands
 
 - sokkel-egui: As of 5532f68: no such part.
-- sokkel-tui: As of b99664f its reports name no such part.
+- sokkel-tui, as of f137bfe: built. As proposal c17 reads it: the great circle dashed through cells,
+  its ends status-dot, its measure a chip on the row above the middle.
