@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- emoji-picker: sokkel-egui as of 5c4599d: the group heads stick as the grid scrolls and the
+  popover form is built (`EmojiPickerPopover`); left are the emoji sequences and its height.
 - Video parts: sokkel-tui as of ec843a9 draws all six as C10 reads them. detection-timeline,
   camera-control, detection-overlay and video-follow built (the forms C10 left unresolved drawn at
   full strength); camera-wall partial (the asleep wake, the facts, the hover wash) and
