@@ -21,6 +21,7 @@ of their own (D4); a change to a part is a line here under its name.
   arrow clears the trigger, as the owner decided (open questions). sokkel-egui has drawn 6 since
   c82bd69 and follows; its drift entry for the gap is gone. sokkel-tui says a tooltip in the status
   line and has no gap in cells.
+  sokkel-ui draws it so as of de9aaf0, which the contract now pins.
 - Cells: a pulse is drawn still, as where motion is reduced, never stepped between inks, and a part
   drawn so is built, as the owner decided on proposal c15's reading (open questions, C15): principle
   21 and `index.json`'s cell rules. alert-ticker, freshness, status-wall and server-menu stay built
