@@ -31,6 +31,7 @@ icon), `RailDrops.tsx` (reordering), `shell-context.ts` (`ShellDrawer`, `ShellRa
 | foot cell | The account control's cell, `spacing-shell-foot` tall, level with the status line. In a shell with a foot it is drawn in the shell's foot row on the foot's ground (`ShellFootCell`) |
 | body | With `body`, app content in place of the groups (a tree with its search), under a row back to the places ("All places"); with `places: 'above'`, under the places, both shown at once and no row back |
 | strip | `variant="strip"`: 72 wide, the workspace's tile at the top, each entry a 36 tile over its 11px label, the foot's items stacked at the bottom. It neither collapses nor resizes. With `labels={false}` it is the collapsed rail's size, for an icon strip beside a sidebar of the app's own: 57 wide, its tile the head's 32, each entry an icon entry named in a tooltip, a parent's flyout and the groups' rules as the collapsed rail draws them (a rule before each group after the first), and still its tile a link to `markHref` and its foot's items stacked at the bottom, 4 apart |
+| strip account | The account (`AccountMenu`) in a strip's foot, with or without labels: its compact face, the avatar alone centered on a square tile as large as the strip's other foot controls, the person's name in the library's tooltip, its menu opening beside the strip, level with its foot. It takes this from the strip (`RailStripFoot`), whatever `collapsed` says |
 
 The places are data (`RailGroup`: `{ id, title?, entries, onReorder? }`; `RailEntry`: `{ id,
 label, description?, icon?, href?, active?, count?, unread?, dot?, keywords?, entries?, drop? }`),
@@ -72,6 +73,8 @@ the same on every target. The command palette lists them too (`placeCommands`).
 | Entry | 40 | 34 | `density.row`; a finger (44) tall below 768. Pad 12 both ends, the 2 wide bar inside the start pad; gap 12; icon 16; `text.body` |
 | Described entry | at least 40 | at least 34 | grows with its description (`text.help`); pad 6 down; the icon and the end level with the label |
 | Icon entry | 40 x 36 | 34 x 36 | collapsed, and a strip's without labels; icon 16 |
+| Strip account | 36 | 32 | `density.control-lg` square, `radius-md`; the avatar 32, round |
+| Strip account without labels | 32 | 28 | `density.control` square, `radius-md`; the avatar 24, round |
 | Foot cell | 46 | 46 | `spacing-shell-foot` |
 
 Fixed at both densities: the rail 240 wide (200 to 360), 57 collapsed (3.5rem and its edge), 72 as
@@ -91,12 +94,12 @@ eases over `motion-base` (200 ms) as far as motion allows.
 | State | Piece: paint |
 |---|---|
 | rest | frame: `sidebar`, ink `sidebar-foreground`, edge `border-strong`. mark: `primary` / `primary-foreground`. name: `text.detail-title` tracked -0.025em. group title: `faint`, `text.badge`. entry: ink `muted-foreground`, no ground. description: `muted-foreground`, `text.help`. count: `foreground` at 500. unread dot: `foreground`. chevron: `muted-foreground`. corner count: `critical` / `critical-foreground` at 500, ringed 2 in `sidebar` |
-| hover | entry, icon entry, collapse control: ground `hover`, ink `foreground`. chevron button: ground `hover`. strip entry: ink `foreground`, its tile `hover` |
+| hover | entry, icon entry, collapse control: ground `hover`, ink `foreground`. chevron button: ground `hover`. strip entry: ink `foreground`, its tile `hover`. strip account: ground `hover` |
 | focus (keyboard) | every control of the rail (the home link, the collapse control, the collapsed mark, an expanded, icon or strip entry, a parent's chevron button): the button's own focus look, a 2px `ring` outline 2 off. edge: its line shows |
 | active | entry: ground `sidebar-accent`, ink `sidebar-accent-foreground` at 450, a 2 wide `sidebar-primary` bar at its start; hover leaves it as it is. Its description: `sidebar-accent-foreground/75`. icon entry and strip tile: `sidebar-accent` / `sidebar-accent-foreground` |
 | pressed | a press entry while active, beside the place shown: no wash and no bar. entry and strip entry: ink `foreground` at 450. entry icon: `sidebar-primary`. icon entry and strip tile: ink `sidebar-primary`, no ground |
 | holding | a parent unfolded over the active entry: ink `foreground` at 450 |
-| open | a collapsed parent or a strip parent while its flyout is open: ground `hover`. An unfolded parent's chevron turns 90 degrees |
+| open | a collapsed parent or a strip parent while its flyout is open, and the strip's account while its menu is open: ground `hover`. An unfolded parent's chevron turns 90 degrees |
 | collapsed | icons alone; `border-strong` rules in the titles' places |
 | dragging | the edge's line shows |
 | docked | foot cell: `page-foot-ground` under a `page-foot-line` rule, ink `sidebar-foreground`, its end edge `border-strong` |

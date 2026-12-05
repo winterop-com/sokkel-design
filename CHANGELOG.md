@@ -10,6 +10,10 @@ of their own (D4); a change to a part is a line here under its name.
   (57 wide, a 32 tile, each entry an icon entry with its label in the tooltip, the collapsed rail's
   flyout and group rules), keeping its foot and its tile's link home. sokkel-ui builds it; sokkel-egui
   and sokkel-tui not yet.
+- rail: `stripAccount`, the account's compact face in a strip's foot, with or without labels: the
+  avatar alone on a `density.control-lg` tile (`density.control` without labels), its name in the
+  tooltip, its menu beside the strip; hover and open on `hover`. sokkel-ui builds it; sokkel-egui and
+  sokkel-tui not yet.
 - Renderers: sokkel-tui v0.15.0 (f137bfe) builds contract 0.38.12 with the legibility wording of
   #222: sixteen colors by each paint's source token, faintWash, reverse, dim faint block fills, and
   words in a hue on the plain ground falling back to the terminal's foreground, quiet words and
