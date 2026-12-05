@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- verify-colors draws a part that wears `scheme: dark` (call-stage) under the dark class in both
+  schemes, as the resolver resolves it, so its light-scheme paints are compared with what they are.
 - Renderers: sokkel-tui v0.15.0 (f137bfe) builds contract 0.38.12 with the legibility wording of
   #222: sixteen colors by each paint's source token, faintWash, reverse, dim faint block fills, and
   words in a hue on the plain ground falling back to the terminal's foreground, quiet words and

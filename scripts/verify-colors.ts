@@ -9,6 +9,8 @@
  * over each other surface a spec names in `alsoStandsOn` (`flatOn`, `fadedOn`). A piece drawn in its
  * variant's ink has the variant's ground (`source.under`) laid over the surface first, and its
  * `solid` form is its stack laid at the piece's opacity over that ground.
+ * A part that wears the dark scheme in either (`scheme: dark`, the call stage) is drawn under the
+ * dark class in both schemes, as the resolver resolves it in dark under both.
  *
  *   bun scripts/verify-colors.ts --from ../sokkel-ui
  *
@@ -144,9 +146,16 @@ for (const [name, theme] of Object.entries(resolved.themes)) {
             if (source !== undefined) Object.assign(stacked, stacks(key, paint as Record<string, unknown>, source, set.numbers))
         }
         const elevations = Object.keys(set.elevations ?? {})
+        // A part that wears the dark scheme in either (its spec's `scheme`) resolves in dark under both,
+        // so its paints are drawn under the dark class in both, as the resolver lays them.
+        const worn = [...Object.keys(draw), ...Object.keys(stacked)].filter(
+            (key) => !key.startsWith('token ') && specs.get(key.split(' ')[1].split('.')[0])?.scheme === 'dark',
+        )
         const drawn: Drawn & { stacked: Record<string, number[]> } = await page.evaluate(
-            ({ name, scheme, draw, elevations, stacked }) => {
+            ({ name, scheme, draw, elevations, stacked, worn }) => {
                 const html = document.documentElement
+                const wearsDark = new Set(worn)
+                const schemeOf = (key: string) => html.classList.toggle('dark', scheme === 'dark' || wearsDark.has(key))
                 html.classList.toggle('dark', scheme === 'dark')
                 if (name === 'tidevann') html.removeAttribute('data-theme')
                 else html.setAttribute('data-theme', name)
@@ -161,12 +170,14 @@ for (const [name, theme] of Object.entries(resolved.themes)) {
                 }
                 const colors: Record<string, number[]> = {}
                 for (const [key, value] of Object.entries(draw)) {
+                    schemeOf(key)
                     probe.style.backgroundColor = ''
                     probe.style.backgroundColor = value
                     colors[key] = probe.style.backgroundColor === '' ? [-1, -1, -1, -1] : paint(getComputedStyle(probe).backgroundColor)
                 }
                 // A computed box-shadow, layer by layer: its color, then x, y, blur and spread in px.
                 const shadows: Record<string, { color: number[]; lengths: number[] }[]> = {}
+                html.classList.toggle('dark', scheme === 'dark')
                 for (const key of elevations) {
                     probe.style.boxShadow = `var(--${key})`
                     const text = getComputedStyle(probe).boxShadow
@@ -202,6 +213,7 @@ for (const [name, theme] of Object.entries(resolved.themes)) {
                 }
                 const result: Record<string, number[]> = {}
                 for (const [key, { layers, opacity, beneath }] of Object.entries(stacked)) {
+                    schemeOf(key)
                     under.clearRect(0, 0, 1, 1)
                     for (const one of layers) {
                         under.fillStyle = resolvedColor(one)
@@ -219,7 +231,7 @@ for (const [name, theme] of Object.entries(resolved.themes)) {
                 }
                 return { colors, shadows, stacked: result }
             },
-            { name, scheme, draw, elevations, stacked },
+            { name, scheme, draw, elevations, stacked, worn },
         )
         for (const key of Object.keys(draw)) {
             const [kind, path] = key.split(' ')
