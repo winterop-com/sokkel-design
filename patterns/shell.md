@@ -154,7 +154,8 @@ sections. Actions follow their context: on Runs the button is "New", not "New ru
   toggles, the drawer below 768, the desktop title bar, the palette on Mod+K, settings over the page.
   Not yet: the panel's sheet and strip, ? and G sequences. The side panel's and the top bar's own gaps
   are in parts/side-panel and parts/top-bar.
-- **sokkel-tui:** as of f137bfe, the frame on its runtime, with the side panel (a column, a sheet
+- **sokkel-tui:** as of ab44f08, the frame on its runtime, with the side panel (a column, a sheet
   below lg), the banner's slot, the drawer under its scrim (T2), full screen, words by message id
-  and the status vocabulary. Not yet: principle 9 (its account menu still offers Light and Dark as
-  radio rows), and the panel toggle (none is drawn; parts/side-panel).
+  and the status vocabulary. The account menu keeps principle 9 (9d2862c), and below md the menu
+  button opens the drawer by keys, which keeps Tab inside it with the account a stop (7d37124,
+  ab44f08). Not yet: the panel toggle (none is drawn; parts/side-panel).
