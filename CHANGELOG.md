@@ -6,6 +6,14 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- rail: `labels` (default true) on the strip; `false` draws the strip at the collapsed rail's size
+  (57 wide, a 32 tile, each entry an icon entry with its label in the tooltip, the collapsed rail's
+  flyout and group rules), keeping its foot and its tile's link home. sokkel-ui builds it; sokkel-egui
+  and sokkel-tui not yet.
+- rail: `stripAccount`, the account's compact face in a strip's foot, with or without labels: the
+  avatar alone on a `density.control-lg` tile (`density.control` without labels), its name in the
+  tooltip, its menu beside the strip; hover and open on `hover`. sokkel-ui builds it; sokkel-egui and
+  sokkel-tui not yet.
 - detection-overlay, video-follow: sokkel-tui as of 31a6c59 draws a track color's stepped-back
   form, selected wash and lost crosshair in primary's forms, as C10 decides; the C10 gap is gone
   from both records.

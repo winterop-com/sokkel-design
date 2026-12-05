@@ -3,11 +3,13 @@
 The app's places down the window's start. A head with the mark and the name, groups of entries,
 and a foot cell for the account. Expanded, an entry is its icon and label, with a description
 under it when it has one. Collapsed, the rail is its icons alone, each named in a tooltip. As a
-strip, it is a narrow column of icons over short labels. Its end edge resizes it, and pulled
+strip, it is a narrow column of icons over short labels, or with `labels={false}` icons alone at
+the collapsed rail's size. Its end edge resizes it, and pulled
 outward expands a collapsed rail. The structured spec is [`rail.json`](rail.json).
 
 Sources: sokkel-ui `packages/core/src/components/Rail.tsx` (`Rail`, `RailProps`, `RailGroup`,
-`RailEntry`, `RailWords`/`RAIL_WORDS`, `rowClass`, `iconClass`, `HEAD_BUTTON`, `Strip`),
+`RailEntry`, `RailWords`/`RAIL_WORDS`, `rowClass`, `iconClass`, `HEAD_BUTTON`, `Strip`,
+`GroupRule`, `COLLAPSED_WIDTH`),
 `ResizeHandle.tsx` (the edge), `GroupLabel.tsx` (the group title), `Count.tsx` (a count over an
 icon), `RailDrops.tsx` (reordering), `shell-context.ts` (`ShellDrawer`, `ShellRailMode`,
 `ShellFootCell`, `ShellDesktop`), `Shell.tsx` (the drawer and the foot row),
@@ -24,11 +26,12 @@ icon), `RailDrops.tsx` (reordering), `shell-context.ts` (`ShellDrawer`, `ShellRa
 | entry | Mark (an icon, a color `dot`, or nothing in a rail of text), label, optional `description` under the label, and at its end a count, an unread dot or a parent's chevron. The active one wears a 2 wide bar at its start over a wash. An entry with `onSelect` in place of `href` is a press: the same face as a button, pressed while active, changing no address, and marked more quietly than the place shown (pressed) |
 | entryIcon | An expanded entry's mark: its icon, color dot or nothing, in the row's ink; in the accent alone while the entry is a press that is on |
 | parent | An entry with `entries`. Expanded, a chevron at its end folds them under it, lined up under its label. A parent with a page of its own has its own chevron button; one without folds on a press anywhere on its row. Collapsed or in a strip, it opens them in a flyout beside the rail |
-| icon entry | Collapsed: a tile 36 wide and `density.row` tall, its icon alone, a count or dot at its corner, named in a tooltip beside it |
+| icon entry | Collapsed, and in a strip without labels: a tile 36 wide and `density.row` tall, its icon alone, a count or dot at its corner, named in a tooltip beside it |
 | edge | `ResizeHandle` along the end edge: an 8 wide hit area, a 2 wide `primary` line while hovered, focused or dragged |
 | foot cell | The account control's cell, `spacing-shell-foot` tall, level with the status line. In a shell with a foot it is drawn in the shell's foot row on the foot's ground (`ShellFootCell`) |
 | body | With `body`, app content in place of the groups (a tree with its search), under a row back to the places ("All places"); with `places: 'above'`, under the places, both shown at once and no row back |
-| strip | `variant="strip"`: 72 wide, the workspace's tile at the top, each entry a 36 tile over its 11px label, the foot's items stacked at the bottom. It neither collapses nor resizes |
+| strip | `variant="strip"`: 72 wide, the workspace's tile at the top, each entry a 36 tile over its 11px label, the foot's items stacked at the bottom. It neither collapses nor resizes. With `labels={false}` it is the collapsed rail's size, for an icon strip beside a sidebar of the app's own: 57 wide, its tile the head's 32, each entry an icon entry named in a tooltip, a parent's flyout and the groups' rules as the collapsed rail draws them (a rule before each group after the first), and still its tile a link to `markHref` and its foot's items stacked at the bottom, 4 apart |
+| strip account | The account (`AccountMenu`) in a strip's foot, with or without labels: its compact face, the avatar alone centered on a square tile as large as the strip's other foot controls, the person's name in the library's tooltip, its menu opening beside the strip, level with its foot. It takes this from the strip (`RailStripFoot`), whatever `collapsed` says |
 
 The places are data (`RailGroup`: `{ id, title?, entries, onReorder? }`; `RailEntry`: `{ id,
 label, description?, icon?, href?, active?, count?, unread?, dot?, keywords?, entries?, drop? }`),
@@ -37,6 +40,9 @@ the same on every target. The command palette lists them too (`placeCommands`).
 ## Options
 
 - `variant`: `nav` (default) or `strip`.
+- `labels`: in a strip, whether each entry draws its short label (default `true`). `false` draws
+  the strip at the collapsed rail's size, keeping its foot and its tile's link home; a `nav` rail
+  ignores it.
 - `collapsed` with `onCollapsedChange`. Without the handler there is no collapse control.
 - `size` with `onSizeChange`, else the rail holds its own from `defaultSize` (240), between
   `minSize` 200 and `maxSize` 360. `resizable={false}` keeps it fixed.
@@ -66,11 +72,13 @@ the same on every target. The command palette lists them too (`placeCommands`).
 | Head | 46 | 46 | `spacing-shell-top`; pad 12, gap 8; mark tile 32 square, `radius-md` |
 | Entry | 40 | 34 | `density.row`; a finger (44) tall below 768. Pad 12 both ends, the 2 wide bar inside the start pad; gap 12; icon 16; `text.body` |
 | Described entry | at least 40 | at least 34 | grows with its description (`text.help`); pad 6 down; the icon and the end level with the label |
-| Icon entry | 40 x 36 | 34 x 36 | collapsed; icon 16 |
+| Icon entry | 40 x 36 | 34 x 36 | collapsed, and a strip's without labels; icon 16 |
+| Strip account | 36 | 32 | `density.control-lg` square, `radius-md`; the avatar 32, round |
+| Strip account without labels | 32 | 28 | `density.control` square, `radius-md`; the avatar 24, round |
 | Foot cell | 46 | 46 | `spacing-shell-foot` |
 
 Fixed at both densities: the rail 240 wide (200 to 360), 57 collapsed (3.5rem and its edge), 72 as
-a strip. Groups pad 8 across, entries 4 apart. A group title has 16 above it, a 20 line and 6 below,
+a strip, 57 as a strip without labels (its tile 32, as the head's). Groups pad 8 across, entries 4 apart. A group title has 16 above it, a 20 line and 6 below,
 8 in (16 from the rail's start), in `text.badge`, upper case and tracked 0.025em. A collapsed rail
 keeps the same room and centers its 1px rule in that 20 line. A group without a title at the top
 keeps 4 above its first entry, room for the entry's focus look. Expanded entries have `radius-sm` at
@@ -78,7 +86,7 @@ the start corners and `radius-md` at the end. A child row pads its start 38 unde
 icon, so its label stands under the parent's, and 22 in a rail of text. The chevron button is 28,
 4 from the row's end. A count over an icon is 16 tall, fully round, 11 text at 500, and 99+ above
 99. The unread dot is 8. The edge moves 16 a press. A flyout is at least 176 wide, 12 beside a
-collapsed rail (8 beside a strip). A tooltip is the library's one (`parts/tooltip`), 8 away. The width
+collapsed rail or a strip without labels (8 beside a labeled strip). A tooltip is the library's one (`parts/tooltip`), 8 away. The width
 eases over `motion-base` (200 ms) as far as motion allows.
 
 ## States and tokens
@@ -86,12 +94,12 @@ eases over `motion-base` (200 ms) as far as motion allows.
 | State | Piece: paint |
 |---|---|
 | rest | frame: `sidebar`, ink `sidebar-foreground`, edge `border-strong`. mark: `primary` / `primary-foreground`. name: `text.detail-title` tracked -0.025em. group title: `faint`, `text.badge`. entry: ink `muted-foreground`, no ground. description: `muted-foreground`, `text.help`. count: `foreground` at 500. unread dot: `foreground`. chevron: `muted-foreground`. corner count: `critical` / `critical-foreground` at 500, ringed 2 in `sidebar` |
-| hover | entry, icon entry, collapse control: ground `hover`, ink `foreground`. chevron button: ground `hover`. strip entry: ink `foreground`, its tile `hover` |
+| hover | entry, icon entry, collapse control: ground `hover`, ink `foreground`. chevron button: ground `hover`. strip entry: ink `foreground`, its tile `hover`. strip account: ground `hover` |
 | focus (keyboard) | every control of the rail (the home link, the collapse control, the collapsed mark, an expanded, icon or strip entry, a parent's chevron button): the button's own focus look, a 2px `ring` outline 2 off. edge: its line shows |
 | active | entry: ground `sidebar-accent`, ink `sidebar-accent-foreground` at 450, a 2 wide `sidebar-primary` bar at its start; hover leaves it as it is. Its description: `sidebar-accent-foreground/75`. icon entry and strip tile: `sidebar-accent` / `sidebar-accent-foreground` |
 | pressed | a press entry while active, beside the place shown: no wash and no bar. entry and strip entry: ink `foreground` at 450. entry icon: `sidebar-primary`. icon entry and strip tile: ink `sidebar-primary`, no ground |
 | holding | a parent unfolded over the active entry: ink `foreground` at 450 |
-| open | a collapsed parent or a strip parent while its flyout is open: ground `hover`. An unfolded parent's chevron turns 90 degrees |
+| open | a collapsed parent or a strip parent while its flyout is open, and the strip's account while its menu is open: ground `hover`. An unfolded parent's chevron turns 90 degrees |
 | collapsed | icons alone; `border-strong` rules in the titles' places |
 | dragging | the edge's line shows |
 | docked | foot cell: `page-foot-ground` under a `page-foot-line` rule, ink `sidebar-foreground`, its end edge `border-strong` |
@@ -138,9 +146,10 @@ As of 5a45415, `Rail` matches the spec's entry inset (icon at 12, label at 40), 
 groups, keyboard focus and collapsed entry tooltip. Parents fold with their chevron and unfold as
 the active entry reaches them; the color dot, the body and finger-tall rows below 768 are drawn.
 Not built yet: a collapsed parent's flyout, the unread dot, resizing by the edge, the strip, and
-reordering.
+reordering. Built since (to ebf2a56), all but the strip without labels (`labels={false}`).
 
 ## Where sokkel-tui differs today
 
 As of 64f4b19, drawn from the spec in cells, with parents and their flyouts, descriptions, status
-dots, the strip and resizing by the edge. Not yet: the body and reordering.
+dots, the strip and resizing by the edge. Not yet: the body, reordering, and the strip without
+labels (`labels={false}`).
