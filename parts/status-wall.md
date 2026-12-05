@@ -79,7 +79,10 @@ Sources: sokkel-ui `packages/core/src/components/StatusWall.tsx`, `packages/core
 
 ## Where each renderer stands
 
-- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-egui, as of fbe73ef: built. StatusWall with StatusTile, as sokkel-ui draws them. The down
+  dot and glow breathe with the shared live pulse and are held still when motion is off. A tile is a
+  button with selectable/selected or a link with href; Enter and Space press a button, Enter alone
+  follows a link.
 - sokkel-tui, as of f137bfe: built. As proposal c15 reads it: the glow under the head's rows, the
   series one row of spark-levels, unknown a plain box in border-strong (no dashed side), the flag an
   outline chip; the down pulse drawn still (principle 21).
