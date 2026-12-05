@@ -29,7 +29,7 @@
         "wake": "Asleep, the camera's poster at 60 percent with, in the middle, a button on terminal/75 rounded by radius-control, padded 12 across and 6 down, at text.sm: a moon 16 square and words.wake; without onWake, a moon 24 square in terminal-foreground at 60 percent alone.",
         "fact": "After the name at the tile's foot, the camera's facts (its battery, signal, how far behind live): each a chip on terminal/70 padded 6 across and 2 down, rounded by radius-mini, at text.2xs 450 in tabular figures, its icon 12 square before the value and its label said to a screen reader and shown on hover. They take the room the name leaves, clipped from the end."
     },
-    "standsOn": {"default": "background"},
+    "standsOn": {"default": "background", "state": "terminal", "fact": "terminal", "wake": "terminal"},
     "options": {
         "cameras": {
             "type": "rows",
@@ -145,5 +145,38 @@
             "spec": "An asleep camera shows its poster at 60 percent under the wake.",
             "today": "As of 345b863 egui has no poster image: it dims the picture the app draws to 60 percent."
         }
-    ]
+    ],
+    "cells": {
+        "gap": 1,
+        "width": "As many tiles across as fit at min, xs, sm, md and lg read as 24, 32, 40 and 48 columns, a column apart (8 px); no blank row between rows of tiles (8 px).",
+        "pieces": {
+            "tile": {
+                "note": "Its picture at 16:9 by the cell's shape: w columns wide, round(w * 9 / 32) rows. Alert: the tile drawn inside a box in critical, its first and last row and column given to the ring, the picture inside it. Focused: first and two tiles across and two down from 42 rem (about 80 columns)."
+            },
+            "state": {
+                "rows": 1,
+                "padX": 1,
+                "gap": 1,
+                "note": "On the tile's top row, a column in: status-dot (live good, recording critical, offline terminal-faint) or, connecting, the spinner, then the state's word, on the chip's flat ground. Recording's breath is a steady dot, as every pulse in cells."
+            },
+            "detections": {
+                "rows": 1,
+                "padX": 1,
+                "gap": 1,
+                "note": "At the same row's end: scan-eye and the count's phrase, on the chip's flat ground."
+            },
+            "enlarge": {
+                "width": "3 columns",
+                "note": "An icon button after the detections at the top row's end: maximize-2, or minimize-2 on the focused tile."
+            },
+            "name": {
+                "rows": 1,
+                "padX": 1,
+                "note": "The tile's foot row, a column in, cut with an ellipsis, on terminal as one solid row: the fade from 85 percent to nothing has no cell form, so the foot row is the fade's start (terminal/85 over the tile's terminal)."
+            },
+            "picture": {"note": "Offline: no picture, video-off in the middle in terminal-faint."}
+        },
+        "glyphs": ["status-dot", "spinner", "scan-eye", "maximize-2", "minimize-2", "video-off", "ellipsis", "box"],
+        "note": "Its picture is the app's (index.json's cell rules): a renderer that cannot draw it leaves the tile's picture cells to the app and draws the chips, the name row and the ring over and around them; with no picture the tile is terminal's ground. Keyboard focus on a tile is the inset ring's box in ring round it, and the name row in reverse video without color. The asleep state, its wake and the facts are not yet read for cells."
+    }
 }

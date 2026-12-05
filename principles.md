@@ -206,8 +206,14 @@ in the one-column gap kept between controls, as `focus-ring-offset` keeps the ou
 without color, the control in reverse video. A row of a table or a list takes `focus-mark` in `ring`
 at its start, so a focused row and a selected one stay apart, as they do on the web. A pulse (the
 live pulse a status dot or a glow breathes with) is drawn still, as where motion is reduced, never
-stepped between inks, and a part drawn so is built. **Why.** A terminal has one type size and whole
-cells; a part divided by px would land on half rows, and a cell cannot breathe without a blend. Without
+stepped between inks, and a part drawn so is built. A picture (a video's frame, a poster, a crop) has
+no cell form: a renderer that cannot draw it leaves the picture's cells to the app and draws the rest
+of the part around and over them, and a picture of a fixed shape takes its rows from its columns by
+the cell's shape, a row two columns tall (`pxPerRow`). A control that acts while held, where the
+terminal reports no key's release, acts while presses keep coming and stops 500 ms after the last.
+**Why.** A terminal has one type size and whole cells; a part divided by px would land on half rows,
+and a cell cannot breathe without a blend. A terminal shows a picture only through a graphics
+protocol many lack, and most report a key's press and its repeats but never its release. Without
 its edge an outline button reads as a ghost one, and a ring drawn in the control's own cells would
 hide it where the ring and the ground are one color. **Renderer.** Read `index.json`'s `cells` and
 each part's `cells`; draw glyphs from `glyphs.json` in the form the terminal can show.

@@ -6,6 +6,25 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Cells: proposal c10 decided by the owner (open questions, C10). A picture is the app's: a renderer
+  that cannot draw it leaves the picture's cells to the app and draws the rest. `cells.pxPerRow`
+  (16.8) beside `pxPerColumn`: a 16:9 picture w columns wide is round(w * 9 / 32) rows, a square
+  round(w / 2). A control held where the terminal reports no key's release stops 500 ms after the
+  last press. Principle 21 and `index.json`'s cell rules; `check.py` holds both lengths.
+- detection-timeline, camera-control, detection-overlay, video-follow, camera-wall and
+  detection-gallery: each says how it is drawn in cells, from sokkel-tui's reading (c10). sokkel-tui
+  has not drawn them yet. A renderer in cells may leave detection-overlay's trail out.
+- detection-overlay: the `steppedBack` state, the rest while one is selected, its mark at 45
+  percent, so the mark's faded form over terminal resolves.
+- camera-wall: the state and fact chips and the wake stand on terminal, their opaque forms laid over
+  it. detection-gallery: the confidence painted (terminal/75, terminal-foreground, text.2xs 450,
+  radius-mini) on terminal; sokkel-ui's parts test finds the piece once it moves its pin.
+- Glyphs: arrow-left, arrow-right, house, zoom-in, zoom-out, crosshair, scan-eye, maximize-2 and
+  minimize-2, with their Nerd Font codicons; the camera pad's four diagonals and video-off, which no
+  codicon draws; the heavy box for a chosen outline.
+- Not resolved yet (open questions, C10): the span's 85 percent over the lane, and each track
+  color's forms (the paints carry them for primary).
+
 - shell: sokkel-tui as of ab44f08: its account menu keeps principle 9 (no Light and Dark of its own;
   9d2862c), and below md the drawer opens by keys and keeps Tab inside it, the account a stop
   (7d37124, ab44f08). Only the panel toggle is left.

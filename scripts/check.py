@@ -38,6 +38,8 @@ if renderer_ids != ['sokkel-ui', 'sokkel-egui', 'sokkel-tui']:
     problems.append(f'index.json: renderers {renderer_ids} are not sokkel-ui, sokkel-egui and sokkel-tui, the keys every part\'s renderers holds')
 cells = index.get('cells', {})
 cb = cells.get('breakpoints', {})
+for key in ('pxPerColumn', 'pxPerRow'):
+    if not isinstance(cells.get(key), (int, float)) or isinstance(cells.get(key), bool) or cells[key] <= 0: problems.append(f'index.json: cells.{key} is not a length in px')
 for name, at in cb.items():
     if at.get('token') not in lengths: problems.append(f"index.json: cells.breakpoints.{name}.token {at.get('token')} is not a length token")
     if not isinstance(at.get('columns'), int) or at['columns'] <= 0: problems.append(f'index.json: cells.breakpoints.{name}.columns is not a count of columns')

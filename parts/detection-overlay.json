@@ -72,6 +72,11 @@
             "means": "The selected detection: its outline or corners 3 wide on a wash of its color at 15 percent, its dot 14 across ringed in its color at 50 percent; the rest step back to 45 percent, their trails to 25.",
             "reached": "selected"
         },
+        "steppedBack": {
+            "means": "A detection while another is selected: its mark at 45 percent, its trail at 25.",
+            "reached": "selected, naming another detection",
+            "effect": {"piece": "mark", "opacity": 0.45}
+        },
         "focus": {
             "means": "Keyboard focus on a mark: the focus ring around its box.",
             "reached": "Tab, with onSelect",
@@ -121,5 +126,30 @@
             "spec": "This spec.",
             "today": "As of f137bfe it is not drawn."
         }
-    ]
+    ],
+    "cells": {
+        "width": "The picture's cells.",
+        "pieces": {
+            "mark": {
+                "note": "Its box in shares of the picture's cells, snapped outward to whole cells; a box narrower than 2 columns or shorter than 2 rows is drawn as the marker."
+            },
+            "box": {
+                "note": "The box glyphs' outline (rounded, as radius-mini draws) in the detection's color, over the picture's cells, keeping their grounds."
+            },
+            "brackets": {"note": "Only the four corner glyphs and one cell of each arm, in its color."},
+            "marker": {"note": "status-dot in its color at the box's center."},
+            "tag": {
+                "rows": 1,
+                "padX": 1,
+                "gap": 1,
+                "note": "One row on the row above the box (inside its top row when the box touches the picture's top): status-dot in its color, then its label, its id with ids, and its confidence, a column apart, in terminal-foreground on the tag's flat ground, padded a column. 450 is not bold in a cell. A tag wider than the room left is cut with an ellipsis; tags that would overlap keep the one drawn last (the selected, then the later in detections)."
+            },
+            "trail": {
+                "rows": 0,
+                "note": "A renderer in cells may leave it out: a 2 px line through centers has no cell form short of braille dots, which few fonts draw evenly."
+            }
+        },
+        "glyphs": ["box", "status-dot", "ellipsis"],
+        "note": "Its picture is the app's (index.json's cell rules): the overlay draws over the picture's cells and leaves their grounds to the app. Selected: its outline in heavy box glyphs, its box's inner cells on its color's wash flattened over terminal (the selected mark's flat ground) where no picture is drawn in them; the rest step back to their color laid at 45 percent over terminal (the mark's faded steppedBack form), opaque. Keyboard focus is the tag in reverse video. The paints resolve these forms for primary, a detection without an affiliation; a track color's are not resolved yet (open questions, C10)."
+    }
 }
