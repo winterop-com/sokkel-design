@@ -6,6 +6,11 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- detection-overlay, video-follow: in cells a track color's stepped-back form and selected wash
+  are primary's, as the owner decided on C10's second point (open questions, C10): a mark of any
+  affiliation steps back to primary's faded steppedBack form, a selected one's inner cells take
+  primary's selected flat ground, and a lost follow's crosshair takes primary's stepped-back form.
+  The span's 85 percent over the lane stays open.
 - composer, message-composer: sokkel-tui as of 2f7ea4b draws the mention list (its proposal c16,
   item 9, which asks for a `cells` note on `mentionList` and settles Home and End on it).
 - emoji-picker: sokkel-egui as of 5c4599d: the group heads stick as the grid scrolls and the
@@ -38,7 +43,6 @@ of their own (D4); a change to a part is a line here under its name.
 - Not resolved yet (open questions, C10): the span's 85 percent over the lane, and each track
   color's forms (the paints carry them for primary).
 
-||||||| parent of 125da19 (ci: check renderer records against the renderers' code)
 - shell: sokkel-tui as of ab44f08: its account menu keeps principle 9 (no Light and Dark of its own;
   9d2862c), and below md the drawer opens by keys and keeps Tab inside it, the account a stop
   (7d37124, ab44f08). Only the panel toggle is left.
