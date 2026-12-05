@@ -65,5 +65,4 @@ Sources: sokkel-ui `packages/core/src/components/CameraWall.tsx`, `packages/core
   two by two from 80 columns, the state and detections chips (the count alone where the phrase has
   no room), enlarge, the name row, the alert and focus rings, offline's video-off; each picture
   handed to the app. Not yet: the asleep wake and the facts (not read for cells), and the hover
-  wash, whose flat form (base.hover.tile) is resolved over background rather than terminal, a
-  near-white wash in light.
+  wash (base.hover.tile, whose flat form now stands on terminal).
