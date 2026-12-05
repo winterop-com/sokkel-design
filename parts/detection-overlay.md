@@ -57,5 +57,7 @@ Sources: sokkel-ui `packages/core/src/components/DetectionOverlay.tsx`, `package
 ## Where each renderer stands
 
 - sokkel-egui: built as of f75a8a6.
-- sokkel-tui, as of f137bfe: Not drawn; proposal c10 is its reading in cells, asked before it draws
-  the video parts.
+- sokkel-tui, as of ec843a9 (built): Drawn as its cells note says over the app's picture: box,
+  brackets, marker, one-row tags, the selected in box.heavy with its wash where no picture is drawn,
+  the rest in steppedBack; focus is the tag in reverse video. The trail is left out. A track color's
+  stepped-back and selected forms are not resolved (C10): drawn in full color, no wash.

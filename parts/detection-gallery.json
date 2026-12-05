@@ -7,9 +7,9 @@
         "sokkel-ui": {"state": "built", "as_of": "c5e377c"},
         "sokkel-egui": {"state": "built", "as_of": "f75a8a6"},
         "sokkel-tui": {
-            "state": "missing",
-            "as_of": "f137bfe",
-            "note": "Not drawn; proposal c10 is its reading in cells, asked before it draws the video parts."
+            "state": "partial",
+            "as_of": "ec843a9",
+            "note": "Drawn as its cells note says: square crops handed to the app, the confidence, the name and place rows, selected with focus-mark in primary, alert rules. Keyboard focus is focus-ring-start and focus-ring-end beside the name and place rows (sokkel-tui's reading; the note names none). Not yet: the hover wash."
         }
     },
     "summary": "Each time something was seen, as a tile: a square crop of its frame around what was found, how sure the finder was, and what it is, where and when; a short preview while the pointer rests on it, and a press that takes the player there.",
@@ -91,14 +91,6 @@
     "messages": {"open": {"id": "detectionGallery.open", "en": "Go to {name} at {when}"}},
     "samples": {"open": [{"with": {"name": "person", "when": "14:02:04"}, "says": "Go to person at 14:02:04"}]},
     "appText": {"place": "Where it was seen.", "when": "When it was seen, as the app writes it."},
-    "drift": [
-        {
-            "renderer": "sokkel-tui",
-            "what": "not built yet",
-            "spec": "This spec.",
-            "today": "As of f137bfe it is not drawn."
-        }
-    ],
     "cells": {
         "gap": 1,
         "width": "As many tiles across as fit at min, xs, sm and md read as 16, 24 and 32 columns, a column apart (8 px).",
