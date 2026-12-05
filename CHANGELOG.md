@@ -6,6 +6,10 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- renderers.py, run by `.github/workflows/renderers.yaml` each day, on main and on a pull request:
+  a part or pattern recorded missing for a renderer whose code has its symbol (the id in
+  PascalCase, or the name `scripts/renderer-symbols.json` gives) fails, and one recorded built or
+  partial with no symbol is a warning. A pull request fails only on the parts it changes.
 - Cells: proposal c10 decided by the owner (open questions, C10). A picture is the app's: a renderer
   that cannot draw it leaves the picture's cells to the app and draws the rest. `cells.pxPerRow`
   (16.8) beside `pxPerColumn`: a 16:9 picture w columns wide is round(w * 9 / 32) rows, a square
@@ -25,6 +29,7 @@ of their own (D4); a change to a part is a line here under its name.
 - Not resolved yet (open questions, C10): the span's 85 percent over the lane, and each track
   color's forms (the paints carry them for primary).
 
+||||||| parent of 125da19 (ci: check renderer records against the renderers' code)
 - shell: sokkel-tui as of ab44f08: its account menu keeps principle 9 (no Light and Dark of its own;
   9d2862c), and below md the drawer opens by keys and keeps Tab inside it, the account a stop
   (7d37124, ab44f08). Only the panel toggle is left.
