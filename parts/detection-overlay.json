@@ -142,6 +142,6 @@
             }
         },
         "glyphs": ["box", "status-dot", "ellipsis"],
-        "note": "Its picture is the app's (index.json's cell rules): the overlay draws over the picture's cells and leaves their grounds to the app. Selected: its outline in heavy box glyphs, its box's inner cells on its color's wash flattened over terminal (the selected mark's flat ground) where no picture is drawn in them; the rest step back to their color laid at 45 percent over terminal (the mark's faded steppedBack form), opaque. Keyboard focus is the tag in reverse video. The paints resolve these forms for primary, a detection without an affiliation; a track color's are not resolved yet (open questions, C10)."
+        "note": "Its picture is the app's (index.json's cell rules): the overlay draws over the picture's cells and leaves their grounds to the app. Selected: its outline in heavy box glyphs, its box's inner cells on its color's wash flattened over terminal (the selected mark's flat ground) where no picture is drawn in them; the rest step back to their color laid at 45 percent over terminal (the mark's faded steppedBack form), opaque. Keyboard focus is the tag in reverse video. The paints resolve these forms for primary, a detection without an affiliation, and in cells a track color's stepped-back form and selected wash are primary's (open questions, C10): a mark of any affiliation steps back to primary's faded steppedBack form, and a selected one's inner cells take primary's selected flat ground; its outline and a mark at rest keep its track color."
     }
 }

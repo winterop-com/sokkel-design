@@ -210,8 +210,16 @@ paints name one color for every affiliation:
 - each track color's own forms (`track-<affiliation>` at 85 percent over the lane, at 15 percent and
   at 45 percent over terminal): the paints resolve them for `primary`, a detection without an
   affiliation. **Question:** a resolver key for a paint's family of colors (the five track colors
-  and critical), or a variant per affiliation? Until then a renderer in cells has them only for
-  `primary`.
+  and critical), or a variant per affiliation?
+
+**Decided** by the owner (2026-12-05) on the second: a track color's own forms in cells, its
+stepped-back form (`track-<affiliation>` at 45 percent over terminal), its selected wash (at 15) and
+a lost follow's crosshair, are not resolved per affiliation, with no resolver key and no variant: a
+renderer in cells draws them in `primary`'s resolved forms (detection-overlay's `faded.steppedBack`
+and its selected mark's flat ground). A track color keeps its full strength where it is drawn so (a
+mark at rest, its outline, a tag's dot, a followed crosshair). Written into detection-overlay's and
+video-follow's `cells`. The first, the span at 85 percent over the lane (in a track color or not),
+stays open.
 
 ### T1. The sixteen-color paints
 

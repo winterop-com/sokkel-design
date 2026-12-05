@@ -120,7 +120,7 @@
             },
             "mark": {
                 "width": "1 column",
-                "note": "The crosshair glyph in the detection's color; while lost its color's stepped-back form, as detection-overlay steps a mark back."
+                "note": "The crosshair glyph in the detection's color; while lost the stepped-back form detection-overlay steps a mark back to, which in cells is primary's for every affiliation (open questions, C10)."
             },
             "name": {
                 "note": "Following and its name, or Lost and its name, cut with an ellipsis; 450 is the body weight in a cell."
