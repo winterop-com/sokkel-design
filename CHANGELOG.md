@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- top-bar: sokkel-egui as of 7313257: the palette's button wears the frame's keyboard focus look
+  (d888007) and below 768 the search field gives way to it (7313257); both drift entries are gone.
 - Patterns: sokkel-tui as of f137bfe. shell partial: on its runtime with words by message id and the
   status vocabulary, not yet principle 9 (its account menu offers Light and Dark) or the panel
   toggle. prompt partial: a secret has no reveal, being a masked text field. kiosk missing: full
