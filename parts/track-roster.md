@@ -48,7 +48,19 @@ Sources: sokkel-ui `packages/core/src/components/TrackRoster.tsx`, `packages/cor
 
 ## Where each renderer stands
 
-- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-egui, as of 27a4934: built. TrackRoster after sokkel-ui's: a DataTable in its list look
+  with no column heads, its rows unframed TrackCards as tall as their cards (6 over and under each,
+  inside the row's 8), under the affiliations' heads friend, hostile, neutral, unknown, pending,
+  each head a dot 8 across in track-<affiliation>, its name and its count, a press folding the
+  group. The bar holds the search over names and ids (placeholder Search, reached by /), the count
+  and the sort menu (Name, Affiliation, Kind, Last heard: the freshest first, from three hidden
+  columns only the sort reads), and under them the FilterBar on the affiliation (each option with
+  its dot), the kinds there are (each with its glyph) and the states (track_filter_fields).
+  selected() is drawn as the table's chosen row and said as selected; a press or Enter reports
+  another; one changed from outside unfolds its group and scrolls into view, the focus staying where
+  it was. affiliation_menu() makes each card's affiliation a menu. TrackRosterState holds the
+  search, filters, sort and folded groups. Once a row is pressed or reached by Tab, ArrowUp and
+  ArrowDown move the active row past the heads and folded rows, the keyboard focus following it.
 - sokkel-tui, as of f137bfe: partial. As proposal c17 reads it: its own list in the table's look (a
   card is two rows), the bar with search, count and sort, the group heads folding. Not yet: the filter
   bar (the filters are held in the roster's state).

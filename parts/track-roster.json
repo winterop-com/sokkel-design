@@ -5,7 +5,11 @@
     "status": "stable",
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "b05ad7e"},
-        "sokkel-egui": {"state": "missing", "as_of": "ebf2a56", "note": "Not built yet."},
+        "sokkel-egui": {
+            "state": "built",
+            "as_of": "27a4934",
+            "note": "TrackRoster after sokkel-ui's: a DataTable in its list look with no column heads, its rows unframed TrackCards as tall as their cards (6 over and under each, inside the row's 8), under the affiliations' heads friend, hostile, neutral, unknown, pending, each head a dot 8 across in track-<affiliation>, its name and its count, a press folding the group. The bar holds the search over names and ids (placeholder Search, reached by /), the count and the sort menu (Name, Affiliation, Kind, Last heard: the freshest first, from three hidden columns only the sort reads), and under them the FilterBar on the affiliation (each option with its dot), the kinds there are (each with its glyph) and the states (track_filter_fields). selected() is drawn as the table's chosen row and said as selected; a press or Enter reports another; one changed from outside unfolds its group and scrolls into view, the focus staying where it was. affiliation_menu() makes each card's affiliation a menu. TrackRosterState holds the search, filters, sort and folded groups. Once a row is pressed or reached by Tab, ArrowUp and ArrowDown move the active row past the heads and folded rows, the keyboard focus following it."
+        },
         "sokkel-tui": {
             "state": "partial",
             "as_of": "f137bfe",
@@ -77,16 +81,34 @@
     },
     "drift": [
         {
-            "renderer": "sokkel-egui",
-            "what": "not built yet",
-            "spec": "This spec.",
-            "today": "As of ebf2a56, no such part."
-        },
-        {
             "renderer": "sokkel-tui",
             "what": "not built yet",
             "spec": "This spec.",
             "today": "As of f137bfe, as proposal c17 reads it: its own list in the table's look (a card is two rows), the bar with search, count and sort, the group heads folding. Not yet: the filter bar (the filters are held in the roster's state)."
+        },
+        {
+            "renderer": "sokkel-egui",
+            "what": "sort menu is a plain list",
+            "spec": "bar: the sort menu (Name, Affiliation, Kind, Last heard: the freshest first).",
+            "today": "As of 27a4934, DataTable's bar menu: one item per column; choosing the sorted column flips its direction and another starts ascending, with no checked choice or direction items as the web's SortChoices has."
+        },
+        {
+            "renderer": "sokkel-egui",
+            "what": "name sort keeps case",
+            "spec": "rest: sorted by name.",
+            "today": "As of 27a4934, the name sorts by the name as written, case-sensitive, where the web lowercases it."
+        },
+        {
+            "renderer": "sokkel-egui",
+            "what": "count with filters and search",
+            "spec": "bar: the count.",
+            "today": "As of 27a4934, the count is the rows left after both the filters and the search; the web counts the filtered tracks, before its own search, when a filter is set."
+        },
+        {
+            "renderer": "sokkel-egui",
+            "what": "rows measured a frame late",
+            "spec": "container: rows as tall as their cards.",
+            "today": "As of 27a4934, each row's height is its card's as drawn the frame before, so a new row settles on the next frame; a reveal waits for the heights to settle."
         }
     ]
 }

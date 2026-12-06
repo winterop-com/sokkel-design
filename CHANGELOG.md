@@ -6,6 +6,7 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- track-roster: sokkel-egui draws it (27a4934); four drift entries record where it differs.
 - shell: sokkel-tui draws the panel toggle from glyphs.json's panel-right and reads
   cells.breakpoints.xl as of 9c46e67; its panel toggle glyph drift is gone.
 - Glyphs: panel-right, the shell's panel toggle (lucide PanelRight; nf-cod-layout_sidebar_right,
