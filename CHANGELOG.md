@@ -6,6 +6,7 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- repeat-field: sokkel-egui draws it (e5f7b5b); three drift entries record where it differs.
 - picture-zones: its cells note, as sokkel-tui's proposal c28 asks (open questions, C28): outlines
   stepped through cells, a cell as the arrow's least step, the larger step on Shift with an arrow
   where reported and on PageUp, PageDown, Home and End, and a press on the last point's cell

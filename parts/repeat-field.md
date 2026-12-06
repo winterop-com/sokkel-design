@@ -84,5 +84,23 @@ Its select, number and date fields are those parts' cells. The number field's st
 
 ## Where each renderer stands
 
-- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-egui, as of e5f7b5b: built. RepeatField after sokkel-ui's, its parts 12 apart: the choice,
+  a Select in a Field under Repeats, its options the ready rules named from the first day (Does not
+  repeat, Every day, Every weekday, Every week on Thursday, Every month on the 3rd, Every year on 3
+  December) and Custom. With Custom, two Columns from 160 (min sm) as a fields grid: Every, a
+  NumberField of 1 to 99 with its stepper (Minus and Plus, control-xs, 4 apart and 4 from the end,
+  off at a bound, never taking the focus), beside a Select of the period said in the count chosen;
+  for weeks, On (label role) 8 over a round toggle 32 across for each weekday from week_start, 6
+  apart, its short name in the head role, painted from repeat-field.base.rest.weekdays and
+  .pressed.weekdays (hover on the hover ground), focus ring around it, Enter and Space pressing it,
+  said as a button with its full name and its pressed state; the last weekday pressed stays pressed.
+  Once it repeats: Ends, a Select of Never, On a day and After a number of times, beside a DateField
+  of the last day (min the first day, the calendar fading and shutting the days before it, weeks
+  from week_start) or a NumberField of 1 to 999 times with its stepper; a ready rule keeps the end
+  it had, On a day starts a month after the first day and After at 10. Under them the rule in one
+  line in the body role, ink from repeat-field.base.rest.summary, words.describe then words.withEnd
+  with endsCount or endsUntil over lastDay, a Status node with a polite live region. disabled fades
+  the whole at disabled-opacity and takes no input. Every word is a field of RepeatFieldWords (the
+  phrases as closures), with the number and date fields' own words inside. The repeat module comes
+  with it: RepeatRule, repeat_line, describe_repeat, repeat_days and ordinal.
 - sokkel-tui, as of edd2ec6: built. The end words: endsCount, endsUntil, lastDay and withEnd.
