@@ -102,11 +102,6 @@ trims and snap with the card and landing, drops, zoom and fit, narrow headers an
 
 ## Where sokkel-tui differs today
 
-As of cda703e, built, drawn as proposal c27 reads it, which the cells note now holds (open
-questions, C27), with four differences. A faded clip drops its wash and draws in its flat edge,
-where the cells take its color's faded forms, and the waveform is in the flat edge, where it takes
-its color's waveform form, a silent column at the lowest level where the cells leave it blank. No
-key steps the playhead a second (PageDown and PageUp, or Shift with an arrow) and nothing ripples
-(Shift with Delete or Backspace), since its key presses carry no Shift. Its icons, knob, crossings
-and dashed box are drawn by hand in glyphs.json's forms, not read from it, so the icons have no Nerd
-Font form. The playhead's column takes a label's letter, where the cells keep the letter in primary.
+As of ad6784e, built, as the cells note says (open questions, C27), with no differences. The icons
+are drawn in their Unicode or ASCII forms, as every sokkel-tui icon is, since it has no Nerd Font
+set yet.
