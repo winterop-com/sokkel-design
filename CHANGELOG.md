@@ -6,6 +6,7 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- agenda: sokkel-egui draws it (7f715f8), with no drift.
 - rail: its cells note, as sokkel-tui's proposal c29 asks (open questions, C29): a strip without
   labels at the collapsed width (7 columns), a labeled strip 9, the account's compact face, the
   foot's items stacked up from the foot row, and the link home as the first stop. Its sokkel-tui
