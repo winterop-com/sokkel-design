@@ -242,6 +242,28 @@ dropdown menu's paints over the caret's line, 30 columns, at most 15 rows, a row
 name, the detail and `@handle`, the chosen row on `accent`, the empty and searching words). Done in
 the contract; sokkel-ui does not give Home and End to the list yet.
 
+### C25 and C26. The shell's panel toggle, the panel's strip and xl in cells
+
+From the proposal's sections c25 and c26, answered as sokkel-tui reads them, sokkel-ui's shell
+agreeing:
+
+- **c25, the toggle's glyph:** `glyphs.json` names `panel-right`, the icon sokkel-ui's toggle draws
+  (lucide `PanelRight` at 16): Nerd Font `nf-cod-layout_sidebar_right` (U+EBF4), `◨`, ASCII `]`, the
+  same open or shut, its ink saying which. The toggle's cells (three columns, its ring in the column
+  before it and the window's last) are the shell's `cells.pieces.panelToggle`. Done in the contract;
+  sokkel-tui still draws its own `◨` by hand (the shell's drift).
+- **c26, xl in columns:** `index.json`'s `breakpoints.xl` is 1280 px, what sokkel-ui's `Shell` asks
+  (`(min-width: 80rem)`, Tailwind's xl) to stop narrowing the rail beside an open panel, and
+  `cells.breakpoints.xl` 150 columns, read down from about 152 as md (91 to 90) and lg (122 to 120)
+  are. The tokens have no `breakpoint-xl`, so xl is a value with no token until sokkel-ui adds one;
+  `check.py` takes a breakpoint that gives its px where it has no token. Done.
+- **c26, the strip's cells and paints:** the shell's `cells.pieces.panelStrip`, as sokkel-tui reads
+  it. sokkel-ui's `PanelTabStrip` wears side-panel's paints (the strip `bg-sidebar` with a
+  `border-strong` rule on top; a tab `muted-foreground` at rest, `hover` and `foreground` under the
+  pointer, the open tab `secondary` and `foreground`, the focus ring), so the strip names them by
+  reference, `side-panel.base.rest.panel` and `side-panel.base.<state>.tab`, and needs no paints of
+  its own. Done.
+
 ### T1. The sixteen-color paints
 
 The `ansi-*` tokens say what each of the sixteen indices looks like in a sokkel terminal. They do not

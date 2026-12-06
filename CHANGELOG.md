@@ -6,6 +6,17 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Glyphs: panel-right, the shell's panel toggle (lucide PanelRight; nf-cod-layout_sidebar_right,
+  ◨, ASCII ]), as sokkel-tui's proposal c25 asks (open questions, C25 and C26).
+- Breakpoints: xl, 1280 px (sokkel-ui's Shell asks (min-width: 80rem)), from which the rail keeps
+  its width beside an open side panel; a value with no token until the tokens have breakpoint-xl.
+  `cells.breakpoints.xl` is 150 columns, read down as md and lg are (c26). `check.py` takes a
+  breakpoint that gives its px where it has no token, and holds the columns rising with the px.
+- shell: its cells note says xl, the panel toggle (`cells.pieces.panelToggle`, three columns drawing
+  panel-right) and the panel's strip below md (`cells.pieces.panelStrip`, a rule row and the tabs
+  under the status line), the strip in side-panel's paints by reference
+  (`side-panel.base.rest.panel`, `side-panel.base.<state>.tab`), as sokkel-ui's PanelTabStrip wears
+  them (c26). The panel toggle glyph drift stays until sokkel-tui reads panel-right.
 - track-card: sokkel-egui built as of 9ef4ec4 (`TrackCard`), with its drift recorded: a painted
   thumbnail, the detail as text, and the hover wash only over the card's cover.
 - shell: sokkel-tui built as of 2236436: the panel's strip below md and the rail narrowed to its

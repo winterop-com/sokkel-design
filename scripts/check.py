@@ -40,11 +40,20 @@ cells = index.get('cells', {})
 cb = cells.get('breakpoints', {})
 for key in ('pxPerColumn', 'pxPerRow'):
     if not isinstance(cells.get(key), (int, float)) or isinstance(cells.get(key), bool) or cells[key] <= 0: problems.append(f'index.json: cells.{key} is not a length in px')
+for name, at in index['breakpoints'].items():
+    # A breakpoint names its length token, or, where the tokens have none yet (xl), gives its px.
+    if 'token' in at:
+        if at['token'] not in lengths: problems.append(f"index.json: breakpoints.{name}.token {at['token']} is not a length token")
+    elif not isinstance(at.get('px'), int) or at['px'] <= 0: problems.append(f'index.json: breakpoints.{name} has neither a token nor its px')
 for name, at in cb.items():
-    if at.get('token') not in lengths: problems.append(f"index.json: cells.breakpoints.{name}.token {at.get('token')} is not a length token")
+    want = index['breakpoints'].get(name, {}).get('token')
+    if at.get('token') != want: problems.append(f"index.json: cells.breakpoints.{name}.token {at.get('token')} is not the breakpoint's token {want}")
     if not isinstance(at.get('columns'), int) or at['columns'] <= 0: problems.append(f'index.json: cells.breakpoints.{name}.columns is not a count of columns')
 if set(cb) != set(index['breakpoints']): problems.append('index.json: cells.breakpoints does not hold every breakpoint')
-elif not cb['md']['columns'] < cb['lg']['columns']: problems.append('index.json: cells.breakpoints: md is not below lg')
+else:
+    by_px = sorted(index['breakpoints'], key=lambda n: index['breakpoints'][n].get('px', 0))
+    cols = [cb[n]['columns'] for n in by_px]
+    if cols != sorted(cols) or len(set(cols)) != len(cols): problems.append(f'index.json: cells.breakpoints: columns do not rise with the breakpoints ({", ".join(by_px)})')
 for i, size in enumerate(cells.get('checkSizes', [])):
     if not (isinstance(size.get('columns'), int) and isinstance(size.get('rows'), int)): problems.append(f'index.json: cells.checkSizes[{i}] is not columns by rows')
 role_names = set.intersection(*[set(d['text']) for _, _, d in every_set])
