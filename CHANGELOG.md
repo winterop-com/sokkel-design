@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- table: sokkel-tui follows C30 (b410be2): the grip's place and inks, the Columns button as columns-3 and
+  a Tab stop of its own, a column that cannot be hidden ticked in muted-foreground.
 - table: its cells note, as sokkel-tui's proposal c30 asks (open questions, C30): the row grip two
   columns leading the first cell and a card's title line, the Columns button the columns-3 icon
   alone and a Tab stop of its own, its menu read as a dropdown menu's with , and . moving a column,

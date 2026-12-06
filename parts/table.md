@@ -177,15 +177,17 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
   opens it, Tab saves, Escape drops), but there is no `cellFocus` (always a 2 ring plus a row wash),
   no number editor, and no band heads or aggregates. `EntryGrid` stays a widget of its own (inputs
   always open, a Tab stop per cell, a save per keystroke) until those land, then becomes this table.
-- **sokkel-tui:** as of 9d7f886: partial. Rows reorder on , and . and by a grip's press and drag
+- **sokkel-tui:** as of b410be2: partial. Rows reorder on , and . and by a grip's press and drag
   (onReorder), F2 and any character but , and . opening a cell where the rows reorder (C29); the
-  columns menu shows, hides and moves columns; a select editor and words by message id (c14); a head
-  wraps to two rows where it must (layout.headLines); in sixteen colors the selected row in reverse
-  video. Where it differs from the cells note (open questions, C30): the grip stands after a
-  detail's chevron, and after the box in a card, in `ring` while held; the Columns button is its
-  words, reached by Up from the head row (or the first row where no head sorts) rather than by Tab;
-  a column that does not hide is an inset row, unticked. Not yet: the date editor and the grid
-  view, with the bar over stacked cards and its sort menu.
+  grip leads the first cell after the select column and before a detail's chevron, and a card's
+  title line before its box, muted-foreground at rest and foreground on the hover ground under the
+  pointer or while held (C30); the Columns button is columns-3 alone, three columns, its name in the
+  status line on focus, a Tab stop of its own before the table's, Escape from its menu returning to
+  it; the menu shows, hides and moves columns, a column that does not hide a ticked check row in
+  muted-foreground, the move chevrons at the row's end, , and . moving the highlighted column; no
+  Columns button over stacked cards; a select editor and words by message id (c14); a head wraps to
+  two rows where it must (layout.headLines); in sixteen colors the selected row in reverse video.
+  Not yet: the date editor and the grid view, with the bar over stacked cards and its sort menu.
 - **sokkel-ui, counts:** formatted with `en-US` in `WORDS`.
 
 ## Group heads
