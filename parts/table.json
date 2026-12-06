@@ -16,8 +16,8 @@
         },
         "sokkel-tui": {
             "state": "partial",
-            "as_of": "f137bfe",
-            "note": "A select editor and words by message id (c14); a head wraps to two rows where it must (layout.headLines); in sixteen colors the selected row in reverse video. Not yet: the date editor, row and column reordering, the columns menu, the grid view and F2."
+            "as_of": "9d7f886",
+            "note": "Rows reorder on , and . and by a grip's press and drag (onReorder), F2 and any character but , and . opening a cell where the rows reorder (C29); the columns menu from the bar's Columns button (shown, hidden and moved columns, Up from the head row reaching it); a select editor and words by message id (c14); a head wraps to two rows where it must (layout.headLines); in sixteen colors the selected row in reverse video. Not yet: the date editor and the grid view."
         }
     },
     "summary": "The one table: every listing and table, five rows or fifty thousand, flat, grouped or a tree. Rows at the density's row height, drawing only those in view; heads that sort and resize; selection with a bar; one row picked for a detail beside it; rows stacked as cards when its own box is narrow.",
@@ -656,7 +656,7 @@
             "renderer": "sokkel-tui",
             "what": "not built yet",
             "spec": "This spec.",
-            "today": "As of f137bfe, a select editor and words by message id (c14); a head wraps to two rows where it must (layout.headLines); in sixteen colors the selected row in reverse video. Not yet: the date editor, row and column reordering, the columns menu, the grid view and F2."
+            "today": "As of 9d7f886, rows reorder on , and . and by a grip's press and drag (onReorder), F2 and any character but , and . opening a cell where the rows reorder (C29); the columns menu from the bar's Columns button (shown, hidden and moved columns, Up from the head row reaching it); a select editor and words by message id (c14); a head wraps to two rows where it must (layout.headLines); in sixteen colors the selected row in reverse video. Not yet: the date editor and the grid view."
         }
     ]
 }

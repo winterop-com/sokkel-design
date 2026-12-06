@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- table: sokkel-tui reorders rows on , and . (C29), opens a cell on F2 and draws the columns menu
+  (9d7f886, proposal c30); the date editor and the grid view remain.
 - rail: sokkel-tui follows C29 (5341188): reordering on , and . and its foot items; no drift left.
 - agenda: sokkel-egui draws it (7f715f8), with no drift.
 - rail: its cells note, as sokkel-tui's proposal c29 asks (open questions, C29): a strip without
