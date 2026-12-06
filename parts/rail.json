@@ -12,8 +12,8 @@
         },
         "sokkel-tui": {
             "state": "partial",
-            "as_of": "e960423",
-            "note": "The pressed state (RailEntry::press) expanded, collapsed and in the strip: the expanded icon from entryIcon.pressed, the collapsed and strip icons in sidebar-primary, the label in foreground at 450, no wash or bar; folds never follow a pressed entry. The strip's active label takes the label role. Not yet: the strip without labels (labels false), and the account's compact face in a strip's foot (stripAccount)."
+            "as_of": "60ed0dc",
+            "note": "The pressed state (RailEntry::press) expanded, collapsed and in the strip: the expanded icon from entryIcon.pressed, the collapsed and strip icons in sidebar-primary, the label in foreground at 450, no wash or bar; folds never follow a pressed entry. The strip's active label takes the label role. Built since (to 60ed0dc): the strip without labels (Rail::labels(false)) as the collapsed rail's form at its 7 columns, a rule before each group after the first and in a titled group's place; the account's compact face in either strip's foot (stripAccount: its tile alone, centered, its name in the status line on focus, its menu beside the strip level with the foot); and the link home (Rail::home, markHref) on a strip's tile and the expanded head's mark and name, the rail's first stop. Read in cells as proposal c29. The foot holds the account alone (RailFoot). Not yet: reordering, whose keys are Alt chords that no part answers in a terminal."
         }
     },
     "summary": "The app's places down the window's start: a head with the mark and the name, groups of entries, and a foot cell for the account. Expanded, collapsed to its icons, or a strip of labeled icons; its end edge resizes it, and pulled outward expands a collapsed rail.",
@@ -604,9 +604,9 @@
         },
         {
             "renderer": "sokkel-tui",
-            "what": "not built yet",
+            "what": "reordering",
             "spec": "This spec.",
-            "today": "As of 64f4b19, drawn from the spec in cells, with parents and their flyouts, descriptions, status dots, the strip and resizing by the edge. Not yet: the body and reordering, and the strip without labels (labels false) and the account's compact face in a strip's foot."
+            "today": "As of 60ed0dc, drawn from the spec in cells, with parents and their flyouts, descriptions, status dots, the body, the strip with and without labels, the account's compact face, the link home and resizing by the edge. Not yet: reordering (its keys are Alt chords, which no part answers in a terminal)."
         }
     ]
 }
