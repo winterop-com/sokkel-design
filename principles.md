@@ -194,8 +194,8 @@ reads `paints`, and a check fails a widget that mixes on a painted path.
 **Rule.** A renderer with a cell grid (a terminal) lays parts out in rows and columns, never px. A
 control, a row, a bar and a head is one row whatever its px height. A horizontal length is
 `round(px / 8.4)` columns, at least 1 where it is not 0. Room between stacked pieces is whole blank
-rows, and density changes blank rows and side padding, never a row's height. The breakpoints are 90
-and 120 columns, and specimens are drawn at 60x20, 80x24, 120x40 and 200x50. Text keeps of its role
+rows, and density changes blank rows and side padding, never a row's height. The breakpoints are 90, 120
+and 150 columns, and specimens are drawn at 60x20, 80x24, 120x40 and 200x50. Text keeps of its role
 what the cell table gives it: bold or not, italic or not, the piece's ink. Corners are rounded where
 the corner role is above 0, square at 0. A one-row control has no room for an edge above and below
 it: it draws its edge as one-eighth blocks at its ends (`edge-start` and `edge-end`, `▏` and `▕`),

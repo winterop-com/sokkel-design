@@ -34,7 +34,7 @@ type Index = {
         $description: string
         pxPerColumn: number
         pxPerRow: number
-        breakpoints: Record<string, { token: string; columns: number; means: string }>
+        breakpoints: Record<string, { token?: string; columns: number; means: string }>
         checkSizes: { columns: number; rows: number; means: string }[]
         rules: string[]
         textRoles: Record<string, { bold: boolean; italic: boolean; ink: string } | string>
@@ -46,7 +46,7 @@ type Index = {
     parts: Entry[]
     patterns: Entry[]
     checkWidths?: Record<string, number | number[]>
-    breakpoints?: Record<string, { token: string; px: number; means: string }>
+    breakpoints?: Record<string, { token?: string; px: number; means: string }>
 }
 type Theme = {
     label: string
@@ -502,7 +502,7 @@ function tokensPage() {
     const breakpoints = index.breakpoints
         ? table(
               ['Breakpoint', 'Token', 'Width', 'Means'],
-              Object.entries(index.breakpoints).map(([k, b]) => [`<code>${esc(k)}</code>`, `<code>${esc(b.token)}</code>`, `${b.px}`, prose(b.means)]),
+              Object.entries(index.breakpoints).map(([k, b]) => [`<code>${esc(k)}</code>`, b.token ? `<code>${esc(b.token)}</code>` : 'none yet', `${b.px}`, prose(b.means)]),
           )
         : ''
 
@@ -609,7 +609,7 @@ function cellsPage() {
 </header>
 <section class="block" id="grid"><h2>The grid</h2>
 <p>A column stands for <strong>${esc(cells.pxPerColumn)}</strong> px and a row for <strong>${esc(cells.pxPerRow)}</strong>.</p>
-${table(['Breakpoint', 'Token', 'Columns', 'Means'], Object.entries(cells.breakpoints).map(([k, b]) => [`<code>${esc(k)}</code>`, `<code>${esc(b.token)}</code>`, String(b.columns), prose(b.means)]), 'stack')}
+${table(['Breakpoint', 'Token', 'Columns', 'Means'], Object.entries(cells.breakpoints).map(([k, b]) => [`<code>${esc(k)}</code>`, b.token ? `<code>${esc(b.token)}</code>` : 'none yet', String(b.columns), prose(b.means)]), 'stack')}
 <h3>Check sizes</h3>
 ${table(['Columns by rows', 'Means'], cells.checkSizes.map((c) => [`<code>${c.columns}x${c.rows}</code>`, prose(c.means)]), 'stack')}
 <h3>Rules</h3><ul>${cells.rules.map((r) => `<li>${prose(r)}</li>`).join('')}</ul>

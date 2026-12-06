@@ -177,9 +177,10 @@ says; `open-questions.md` lists them.
 4. **Focus says how it was reached.** Each focus state says `on: "keyboard"` (`:focus-visible`) or
    `on: "any"`. A browser shows the ring of a text input on any focus. Keyboard-only focus requires a
    renderer to track the last input kind, a key or a pointer, as a browser does.
-5. **Breakpoints as values.** `md` is `breakpoint-md` (768) and `lg` is `breakpoint-lg` (1024), and the finger size is `spacing-finger`
-   (44). A part's layout by its own box (the table) is stated as px of that box, never as window
-   width.
+5. **Breakpoints as values.** `md` is `breakpoint-md` (768) and `lg` is `breakpoint-lg` (1024);
+   `xl` is 1280, a value until the tokens have `breakpoint-xl`; and the finger size is
+   `spacing-finger` (44). A part's layout by its own box (the table) is stated as px of that box,
+   never as window width.
 
 ## Resolved paints: renderers never mix colors
 
