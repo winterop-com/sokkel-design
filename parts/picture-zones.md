@@ -54,8 +54,8 @@ Sources: sokkel-ui `packages/core/src/components/PictureZones.tsx`.
 
 - sokkel-egui: built as of f75a8a6.
 - sokkel-tui, as of 8de9263: built. As its cells note says (c28): regions and lines over the app's
-  picture stepped through cells in the box's across and down and glyphs.json's line-rising and line-
-  falling, in the tone's edge (picture-zones.<tone>.rest.container), picked in the heavy box's
+  picture stepped through cells in the box's across and down and glyphs.json's line-rising and
+  line-falling, in the tone's edge (picture-zones.<tone>.rest.container), picked in the heavy box's
   across and down, a line dashed two cells of three; a region's fill its tone's flat ground,
   rest.container at rest and selected.container picked, only where no picture is drawn and not in
   sixteen colors; each name a one-row chip above its first point that no line crosses; the picked

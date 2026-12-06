@@ -72,10 +72,10 @@ A head is a row, its rule the row under it, days a blank row apart at regular. A
   at now before the first timed event starting after now, or after the last: a row 26 tall, the time
   in the help role at medium weight in critical-ink, then from 8 after the times' column to 12 from
   the end a 2 line in critical with an 8 dot at its start; said as calendar_words.now. A day listed
-  with nothing on it (EmptyDays::Show) says calendar_words.empty in the body role in muted-
-  foreground, centered, 12 over and under; with EmptyDays::Hide (the default) and nothing on any
-  day, words.empty alone, 32 over and under. Tab reaches each event in turn and scrolls it clear of
-  the stuck head; Enter, Space or a press reports it (AgendaResponse::pressed, as onSelectEvent)
+  with nothing on it (EmptyDays::Show) says calendar_words.empty in the body role in
+  muted-foreground, centered, 12 over and under; with EmptyDays::Hide (the default) and nothing on
+  any day, words.empty alone, 32 over and under. Tab reaches each event in turn and scrolls it clear
+  of the stuck head; Enter, Space or a press reports it (AgendaResponse::pressed, as onSelectEvent)
   and, with detail given (the app's closure, as renderDetail), opens its details in a popover under
   the row: the popup's look (popover ground, border-strong edge, radius-surface, elevation-pop), 320
   wide or the window less overlay-inset each side on a phone, 14 padded, its children 12 apart, 6

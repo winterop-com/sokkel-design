@@ -6,6 +6,7 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- board-item-panel: sokkel-egui draws it (e774c88); two drift entries record where it differs.
 - table: sokkel-tui follows C30 (b410be2): the grip's place and inks, the Columns button as columns-3 and
   a Tab stop of its own, a column that cannot be hidden ticked in muted-foreground.
 - table: its cells note, as sokkel-tui's proposal c30 asks (open questions, C30): the row grip two
