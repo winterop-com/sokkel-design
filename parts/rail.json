@@ -11,9 +11,9 @@
             "note": "collapseWith as Rail::collapse_with(RailCollapse::Mark): the mark toggles in both states, the drawer and a rail with no mark keep the head's control. No markHref, so the head has no link home. A parent that is or holds the active entry starts unfolded, and one the active entry later moves to or into unfolds; the unfolded set is kept inside the widget, so there is no expanded held from outside nor onExpandedChange. A described entry takes its label and description line heights from the tokens (body and text.help), as describedEntry says, and a group's title line takes text-xs's line height; the collapsed rail centers its rule in that line. The tasks and analytics rails match web shots at 0.38.3 to the pixel. Built since (to ebf2a56): unread dots, a collapsed parent's flyout, resizing by the end edge, the strip, reordering by drag and Alt+arrows, and a pressed entry wearing the accent on its icon alone in the expanded and collapsed rail, the strip and the flyout. Not yet: the strip without labels (labels false), and the account's compact face in a strip's foot (stripAccount)."
         },
         "sokkel-tui": {
-            "state": "partial",
-            "as_of": "60ed0dc",
-            "note": "The pressed state (RailEntry::press) expanded, collapsed and in the strip: the expanded icon from entryIcon.pressed, the collapsed and strip icons in sidebar-primary, the label in foreground at 450, no wash or bar; folds never follow a pressed entry. The strip's active label takes the label role. Built since (to 60ed0dc), as its proposal c29 reads them and the cells note now holds (open questions, C29): the strip without labels (Rail::labels(false)) as the collapsed rail at its 7 columns, a rule before each group after the first and in a titled group's place; the account's compact face in either strip's foot (its tile alone, centered, its name in the status line on focus, its menu beside the strip level with the foot); and the link home (Rail::home, markHref) on a strip's tile and the expanded head's mark and name, the rail's first stop. Its drift: reordering, and a foot holding more than the account."
+            "state": "built",
+            "as_of": "5341188",
+            "note": "The pressed state (RailEntry::press) expanded, collapsed and in the strip: the expanded icon from entryIcon.pressed, the collapsed and strip icons in sidebar-primary, the label in foreground at 450, no wash or bar; folds never follow a pressed entry. The strip's active label takes the label role. The strip without labels (Rail::labels(false)) at the collapsed rail's 7 columns and the labeled strip at 9, two rows an entry, the last column the edge taking no focus, the tile three columns; the account's compact face in either strip's foot; the link home (Rail::home, markHref), the rail's first stop: all as the cells note holds them (open questions, C29). Built with the pin at 2d7584f: reordering (RailGroup::reorder, onReorder), , and . moving the focused entry a place up and down in its group, a parent with its children, focus staying on it, the app applying the RailMove and the status line saying sortable-grid's moved until the next key; and the foot's items besides the account (Rail::foot_items), one row each stacked up from the foot row under the foot cell's rule, an icon alone centered collapsed and in a strip, named in the status line, focused as an icon entry, each a stop before the account."
         }
     },
     "summary": "The app's places down the window's start: a head with the mark and the name, groups of entries, and a foot cell for the account. Expanded, collapsed to its icons, or a strip of labeled icons; its end edge resizes it, and pulled outward expands a collapsed rail.",
@@ -630,12 +630,6 @@
             "what": "not built yet",
             "spec": "This spec.",
             "today": "As of 5a45415, Rail matches the spec's entry inset, corners, collapsed groups, keyboard focus and collapsed tooltip, and has parents that fold with their chevron (unfolding as the active entry reaches them), the color dot, the body and finger-tall rows below 768. Not yet: a collapsed parent's flyout, the unread dot, resizing by the edge, the strip, and reordering. Built since (to ebf2a56), all but the strip without labels (labels false) and the account's compact face in a strip's foot."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "reordering, and the foot's other items",
-            "spec": "In cells , and . move the focused entry a place up and down in a group with onReorder, focus staying on it (index.json's cell rules); in a strip the foot's items stand one row each, stacked up from the foot row (cells, open questions C29).",
-            "today": "As of 60ed0dc, drawn from the spec in cells, with parents and their flyouts, descriptions, status dots, the body, the strip with and without labels, the account's compact face, the link home and resizing by the edge. Not yet: reordering (onReorder), and a foot of more than the account (RailFoot holds it alone)."
         }
     ]
 }
