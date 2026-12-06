@@ -150,8 +150,6 @@ reordering. Built since (to ebf2a56), all but the strip without labels (`labels=
 
 ## Where sokkel-tui differs today
 
-As of 60ed0dc, drawn from the spec in cells, with parents and their flyouts, descriptions, status
-dots, the body, the strip with and without labels, the account's compact face in a strip's foot,
-the link home and resizing by the edge, as the cells note reads them (open questions, C29). Not
-yet: reordering (`,` and `.` in cells), and a foot of more than the account (`RailFoot` holds it
-alone).
+As of 5341188, built, as the cells note says (open questions, C29), with no differences: the strip
+with and without labels, the account's compact face, foot items stacked up from the foot row, the
+link home, and reordering on , and . in a group that reorders.
