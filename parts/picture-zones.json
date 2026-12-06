@@ -6,7 +6,11 @@
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "5539aa9"},
         "sokkel-egui": {"state": "built", "as_of": "f75a8a6"},
-        "sokkel-tui": {"state": "missing", "as_of": "f137bfe", "note": "Not in sokkel-tui's plan or proposals."}
+        "sokkel-tui": {
+            "state": "built",
+            "as_of": "ba9edff",
+            "note": "Drawn as sokkel-tui's proposal c28 reads it in cells (the spec has no cells note): regions and lines over the app's picture stepped through cells as the map's lines, picked in the heavier glyphs, a line dashed two cells of three; each name a one-row chip above its first point that no line crosses; the picked zone's handles (one cell, status-dot on terminal), Tab, an arrow to the next cell, a press and a drag; drawing point by point with the hint and the ring round the layer; presses picking a zone. On the video sheet."
+        }
     },
     "summary": "The parts of a picture a finder watches, drawn over it: regions as tinted shapes and tripwires as lines, each in its tone and named; a viewer picks one, reshapes it by its corners, or draws a new one point by point.",
     "sources": {"sokkel-ui": ["packages/core/src/components/PictureZones.tsx"]},
@@ -94,9 +98,21 @@
     "drift": [
         {
             "renderer": "sokkel-tui",
-            "what": "not built yet",
-            "spec": "This spec.",
-            "today": "As of f137bfe its plan and proposals name no such part."
+            "what": "region fill",
+            "spec": "A region is filled in its tone at 12 percent; picked, at 25 percent.",
+            "today": "As of ba9edff, a fill is laid only where it has a flat form and no picture is drawn, and not in sixteen colors: only primary's rest fill (region.rest's flat) exists, so a warning or critical region has no fill and a picked one keeps the rest fill, its heavier edge carrying the choice. Proposal c28 asks for a flat of each tone's fill at rest and picked."
+        },
+        {
+            "renderer": "sokkel-tui",
+            "what": "arrow step and Shift",
+            "spec": "An arrow moves the corner a hundredth of the picture; with Shift, five.",
+            "today": "As of ba9edff, an arrow moves the corner to the next cell's middle, or a hundredth where that is farther (a hundredth is under a cell below 100 columns); Shift with an arrow never reaches a terminal part, so the five-hundredths step is not reached (proposal c28, 6)."
+        },
+        {
+            "renderer": "sokkel-tui",
+            "what": "crosshair pointer",
+            "spec": "The drawing layer shows a crosshair pointer.",
+            "today": "As of ba9edff, not drawn: a terminal sets no pointer shape."
         }
     ]
 }

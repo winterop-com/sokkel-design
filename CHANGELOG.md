@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- picture-zones: sokkel-tui draws it (ba9edff) as its proposal c28 reads it in cells; three drift
+  entries record the region fill, the arrow's step and the crosshair pointer.
 - clip-timeline: its cells note, as sokkel-tui's proposal c27 asks (open questions, C27): narrow by
   the timeline's own width (76 columns), tickRoom as the timecode's width and two, the waveform in
   spark-levels, `,` and `.` for the nudge, PageDown and PageUp for a second, ripple only with Shift,
