@@ -9,7 +9,7 @@ Sources: sokkel-ui `packages/core/src/components/TrackRoster.tsx`, `packages/cor
 | Piece | What it is |
 |---|---|
 | container | A table in its list look (parts/table), rows as tall as their cards, never stacking. |
-| bar | The search (placeholder Search), the count, the sort menu (Name, Affiliation, Kind, Last heard: the freshest first) and, under them, the filter bar. |
+| bar | The search (placeholder Search), the count, the sort menu (Name, Affiliation, Kind, Last heard: the freshest first) and, under them, the filter bar (parts/filter-bar) on the affiliation (each value with its dot), the kinds there are (each with its shape) and, when a track has one, the states, labeled words.affiliation, words.kind and words.state. |
 | groupHead | A dot in the affiliation's color and its name, the count after it; a press folds the group. Order: friend, hostile, neutral, unknown, pending. |
 | row | A track card unframed (parts/track-card), padded 6 across the row's own inset; the picked track's row drawn as the table's chosen row. |
 
@@ -70,4 +70,5 @@ Sources: sokkel-ui `packages/core/src/components/TrackRoster.tsx`, `packages/cor
   filter) and Clear all, wrapping onto more rows; the fields menu and each filter's editor (is any
   of, is none of, then the values ticked) are dropdown menus over the list. Tab goes the search, the
   sort, the bar's stops, the list. The group heads fold. RosterState holds the search, the filters,
-  the sort and the folded groups.
+  the sort and the folded groups. Where its filter bar differs from parts/filter-bar is that part's
+  drift.

@@ -451,6 +451,71 @@ box, in `ring` while held; the Columns button drawn as its words and reached by 
 a column that does not hide an inset row; and, as before, the date editor and the grid view. Done
 in the contract.
 
+### C31. The filter bar in cells
+
+From the proposal's section c31: sokkel-ui's `FilterBar` and `FilterChip` had no part here, only
+their words in the catalog (`filterBar.*`, `filterChip.*`), and sokkel-tui drew the track roster's
+filter bar by its own reading. **Decided** (2026-12-06), on the owner's delegation, point by point;
+written into two new parts, `parts/filter-chip` and `parts/filter-bar` (each stable, as sokkel-ui
+draws it, with its `cells`), their resolved paints and `glyphs.json`:
+
+- **Two parts, not one:** `FilterChip` is a component of its own, used outside the bar (a toolbar's
+  chip with its own options and menu), with words of its own (`filterChip.*`), so it is a part, as
+  the dropdown menu is a part a select and a chip open. The bar is the other, its chips
+  parts/filter-chip by reference, as the track roster names parts/track-card for its rows.
+  `parts/track-roster`'s bar now names parts/filter-bar.
+- **1, the bar in cells:** sokkel-tui's reading, with one change (filter-bar's `cells`): one row of
+  pieces a column apart (8 px), flowing onto more rows with no blank row between; the chips, then
+  Add and Clear all as one piece for the flow, as the web's span keeps them together, so Clear all
+  never starts a row alone. The bar draws no rule; the roster's bar has its own under it, and the
+  container's padding gives the first piece's focus ring its column.
+- **2, the chip's paints:** resolved, as C27 and C28 resolved theirs rather than drop them.
+  `parts/filter-chip` paints its two looks as variants, `unset` (`field`, `input`, `foreground`, the
+  text field's rest control as the web's classes say) and `set` (`accent`, `primary/40`,
+  `foreground`), so `filter-chip.set.rest.container` holds the set edge's opaque form, primary at 40
+  percent laid over accent (`#85b9d7` in tidevann light, `#345f7c` dark), over card, a popover and
+  the sidebar too. The face's hover and open wash (`hover` over each look) is keyed by look
+  (`filter-chip.set.open.face`), as a chip's remove is; the remove's rule, `primary/30`, has its
+  flat form but no cell. No renderer draws the edge as `primary` itself.
+- **3, Add and Clear all:** ghost buttons at the web's default size (in cells `sm` and `default` are
+  the same cells), and the quiet ink is the bar's paint: sokkel-ui sets `text-muted-foreground` on
+  both, so `filter-bar.base.<state>.add` and `.clear` are `muted-foreground` at rest and the ghost's
+  `hover` ground and `foreground` on hover and, for Add, while its menu is open. `glyphs.json` names
+  `list-filter` (Nerd Font `nf-cod-list_filter`, U+EB83; `▽`; ASCII `Y`): with no filter Add draws
+  it, a column and `Filter`, the icon left out in ASCII as an icon beside its own word is; with
+  filters Add is `plus` alone, three columns, `addMore` in the status line.
+- **4, the menus:** the fields menu and an editor are each read as one dropdown menu's popup, 30
+  and 38 columns (256 and 320 px), under Add or the chip and lined up with its start. An editor's
+  operators are radio rows (the segmented Compare's choices) where the field offers more than one,
+  a separator, then a set's values as check rows with their icons, or a text, number or date
+  field's value as a text field's control row. Space or Enter picks or ticks with the menu staying
+  open; Escape closes it onto the chip, Tab closes it and moves on, and one closed with nothing
+  filled in takes its filter away, focus going to Add. The search is kept where a list is long: a
+  list of more than eight rows (FilterChip's own threshold for its search) leads with a search row,
+  what is typed narrowing it and Enter picking (Space then types); eight or fewer have none, the
+  menu's typeahead reaching a row. ArrowDown on a chip's face or Add opens its menu in cells, as a
+  dropdown menu's trigger, though the web's popover does not.
+- **5, focus:** sokkel-tui's reading. Tab goes each chip's face, its remove, then Add and Clear all,
+  the web's order; a chip's ring is `focus-ring-start` and `focus-ring-end` beside its ends (T4), a
+  remove's in the column before its X and the chip's end column. Removing a filter puts focus on the
+  chip now in its place, else Add; Clear all on Add. Finding for sokkel-ui: its chip's face and
+  remove set no focus style, and the browser's outline (`ring/50`) is clipped by the chip's
+  `overflow-hidden`; the spec records it (`filter-chip`'s focus state) and asks sokkel-ui for the
+  button's focus outline, which would then be a paint here.
+- **6, the words:** sokkel-tui's reading, as sokkel-ui's `saidFilter`: one value with `is` or `is
+  not`, more with `is any of` or `is none of`; one or two labels, or the first and `more` (`Friend
+  +2`); a number or a date formatted in the locale (`number`, `date`, no catalog message), a range
+  with `range`, an open end with `since`, `until`, `at least` or `at most`. The status line says a
+  chip's facet, operator and value whole, and `remove` on its remove (`Remove Kind`): in the bar a
+  chip's remove is `filterBar.remove`, not the chip's own `filterChip.clear`. The roster's fields
+  are its `affiliation`, `kind` and `state` words.
+
+sokkel-tui differs where the two parts' `drift` says: set fields only and no search row; Add and
+Clear all in the ghost's own ink, Add without `list-filter`, and each wrapping alone; the set edge
+`primary` itself, the unset chip read from the text field's paint, and no wash on an open chip's
+face. sokkel-egui draws both (`FilterBar`, `FilterChip`), partially: no search, colors from
+`color_at`, fixed English words, no focus outline on a chip. Done in the contract.
+
 ### T1. The sixteen-color paints
 
 The `ansi-*` tokens say what each of the sixteen indices looks like in a sokkel terminal. They do not
@@ -551,7 +616,7 @@ contract.
 | `CheckboxField`'s `dot` and `quiet` | No checkbox or field-family part beyond `text-field` | Should `text-field`'s frame grow a checkbox and switch field (their label, help, `dot` and `quiet`), or should they be a part of their own? `board-item-panel` names `quiet` through its checklist meanwhile |
 | `TimeRangePicker`'s `times` and `clock` | No range part yet; `parts/date-field` (stable) now holds the date field it opens | Specify the range picker with the dashboard's time range (charts, stage 3 below)? |
 | `CodeEditor`'s `onFollowLink`, `activeLine: 'always'` and required-key snippets | `parts/code-editor` (stable) | Done |
-| `Chip` (its tones, hues, sizes, toggles, removal and menu), with `StatusChip`, `FilterChip` and `TagChips` on it | No chip part; `parts/badge` is a badge, which shares only the kind hues (`KIND_CHIP`) with a chip. sokkel-egui's `Chip` is sokkel-ui's `Chip`, and its `Badge` the badge | Specify `chip` as a part of its own, and when? |
+| `Chip` (its tones, hues, sizes, toggles, removal and menu), with `StatusChip`, `FilterChip` and `TagChips` | **Specified:** `parts/chip`; `FilterChip` and `FilterBar` are `parts/filter-chip` and `parts/filter-bar` (C31) | Done |
 | `Tree`'s `openOnChoose`; `TrackList`'s `href` and windowing | None of these is specified | Leave them out until an egui or terminal app needs one? |
 | `Markdown`'s `live` and `highlight` | **Decided:** specified in `parts/markdown-view` with the rest of the markdown view | Done |
 

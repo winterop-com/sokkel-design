@@ -27,7 +27,7 @@
     },
     "anatomy": {
         "container": "A table in its list look (parts/table), rows as tall as their cards, never stacking.",
-        "bar": "The search (placeholder Search), the count, the sort menu (Name, Affiliation, Kind, Last heard: the freshest first) and, under them, the filter bar.",
+        "bar": "The search (placeholder Search), the count, the sort menu (Name, Affiliation, Kind, Last heard: the freshest first) and, under them, the filter bar (parts/filter-bar) on the affiliation (each value with its dot), the kinds there are (each with its shape) and, when a track has one, the states, labeled words.affiliation, words.kind and words.state.",
         "groupHead": "A dot in the affiliation's color and its name, the count after it; a press folds the group. Order: friend, hostile, neutral, unknown, pending.",
         "row": "A track card unframed (parts/track-card), padded 6 across the row's own inset; the picked track's row drawn as the table's chosen row."
     },
@@ -103,12 +103,6 @@
             "what": "rows measured a frame late",
             "spec": "container: rows as tall as their cards.",
             "today": "As of 27a4934, each row's height is its card's as drawn the frame before, so a new row settles on the next frame; a reveal waits for the heights to settle."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "filter menus without a search",
-            "spec": "bar: the filter bar.",
-            "today": "As of 08d710e, the fields menu and a filter's editor have no search over their rows (the web's Filter by and its search over a long set); Up, Down and a typed letter reach a row. A filter's editor is one dropdown menu (the operators as radio rows over the values) where the web has a popover with a segmented Compare."
         }
     ]
 }
