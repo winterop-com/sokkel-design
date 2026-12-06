@@ -12,6 +12,7 @@ of their own (D4); a change to a part is a line here under its name.
   and no columns menu over stacked cards. Its sokkel-tui drift is the grip's place and held ink,
   the button's face and how it is reached, and a column that does not hide.
 - Glyphs: columns-3 (c30). Cell rules and principle 17: a menu row's move buttons are , and . too.
+- letter: sokkel-egui draws it (8cfcd03), with no drift.
 - table: sokkel-tui reorders rows on , and . (C29), opens a cell on F2 and draws the columns menu
   (9d7f886, proposal c30); the date editor and the grid view remain.
 - rail: sokkel-tui follows C29 (5341188): reordering on , and . and its foot items; no drift left.
