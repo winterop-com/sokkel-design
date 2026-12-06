@@ -90,4 +90,10 @@ not drawn yet.
   text.action (it is text.label) and focusable, the row head pulled 4 into the padding, and the words
   moveUp, moveDown, itemAction, first, last, required and the issue words.
 
-sokkel-tui, as of f137bfe: partial. As its cells note says. Not yet: the drag grip (RepeatedDrag).
+sokkel-tui, as of 10fea67: built. As its cells note says. Inside a RepeatedDrag
+(RepeatedGroup::drags) each moving row has its grip, grip-vertical a column before a gap of one
+before its box, level with its head, a stop before Move up: Up and Down move the row with focus
+following, Space or Enter picks it up and puts it down, Escape puts it back; a press on the grip
+picks it up and a drag over another row's box moves it there. As proposal c13 reads the sortable
+grid: no 40 percent lift, the held row moving through the group with its box edged in ring; the
+grip's name and each move (Item 2 moved to 1 of 3) said in the status line.
