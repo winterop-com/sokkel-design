@@ -6,6 +6,12 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- table: its cells note, as sokkel-tui's proposal c30 asks (open questions, C30): the row grip two
+  columns leading the first cell and a card's title line, the Columns button the columns-3 icon
+  alone and a Tab stop of its own, its menu read as a dropdown menu's with , and . moving a column,
+  and no columns menu over stacked cards. Its sokkel-tui drift is the grip's place and held ink,
+  the button's face and how it is reached, and a column that does not hide.
+- Glyphs: columns-3 (c30). Cell rules and principle 17: a menu row's move buttons are , and . too.
 - table: sokkel-tui reorders rows on , and . (C29), opens a cell on F2 and draws the columns menu
   (9d7f886, proposal c30); the date editor and the grid view remain.
 - rail: sokkel-tui follows C29 (5341188): reordering on , and . and its foot items; no drift left.
