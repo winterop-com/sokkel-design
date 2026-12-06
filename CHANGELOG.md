@@ -6,6 +6,9 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- shell, side-panel: sokkel-tui draws the panel toggle and the side panel's head level with the top
+  bar as of e8bdfc9; side-panel is built, the shell stays partial (the panel's strip and the
+  narrowed rail), with the toggle's glyph and the sheet recorded as drift.
 - track-glyph, task-card: sokkel-egui built TrackGlyph as of 137b0f5, and the task card's line ends
   take one, so its line glyphs drift is gone.
 - task-card, repeated-group: sokkel-tui built as of 876c158 (the state as a status chip, with
