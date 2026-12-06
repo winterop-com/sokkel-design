@@ -8,8 +8,8 @@
         "sokkel-egui": {"state": "built", "as_of": "f75a8a6"},
         "sokkel-tui": {
             "state": "built",
-            "as_of": "ba9edff",
-            "note": "Drawn as sokkel-tui's proposal c28 reads it, which the cells note now holds (open questions, C28): regions and lines over the app's picture stepped through cells as the map's lines, picked in the heavier glyphs, a line dashed two cells of three; each name a one-row chip above its first point that no line crosses; the picked zone's handles (one cell, status-dot on terminal), Tab, an arrow to the next cell, a press and a drag; drawing point by point with the hint and the ring round the layer; presses picking a zone. On the video sheet. Its drift: the fill by tone, the larger step, and the line glyphs drawn by hand."
+            "as_of": "8de9263",
+            "note": "As its cells note says (c28): regions and lines over the app's picture stepped through cells in the box's across and down and glyphs.json's line-rising and line-falling, in the tone's edge (picture-zones.<tone>.rest.container), picked in the heavy box's across and down, a line dashed two cells of three; a region's fill its tone's flat ground, rest.container at rest and selected.container picked, only where no picture is drawn and not in sixteen colors; each name a one-row chip above its first point that no line crosses; the picked zone's handles (one cell, status-dot on terminal), Tab, an arrow to the next cell's middle or a hundredth, the larger step (five hundredths or the fifth cell's middle) on Shift with an arrow where the terminal reports it and on PageUp, PageDown, Home and End, a press and a drag; drawing point by point with the hint and the ring round the layer, a press on the last point's cell or Enter finishing; presses picking a zone. The crosshair pointer is not asked for (no OSC 22). On the video sheet."
         }
     },
     "summary": "The parts of a picture a finder watches, drawn over it: regions as tinted shapes and tripwires as lines, each in its tone and named; a viewer picks one, reshapes it by its corners, or draws a new one point by point.",
@@ -107,26 +107,7 @@
     },
     "samples": {"point": [{"with": {"zone": "Quay", "place": 2}, "says": "Point 2 of Quay"}]},
     "appText": {"name": "The zone's name."},
-    "drift": [
-        {
-            "renderer": "sokkel-tui",
-            "what": "region fill by tone",
-            "spec": "In cells a region's inside cells take its tone's flat ground where no picture is drawn, picture-zones.<tone>.rest.container at rest and picture-zones.<tone>.selected.container picked, and its edge that key's edge (cells, open questions C28).",
-            "today": "As of ba9edff, the fill is read from picture-zones.base.rest.region, which the paints no longer hold: only primary had a fill, a warning or critical region had none, and a picked one kept the rest fill."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "the larger step",
-            "spec": "In cells the larger step (five hundredths, or the fifth cell where that is farther) is Shift with an arrow where the terminal reports it, and PageUp, PageDown, Home and End up, down, left and right (cells, open questions C28).",
-            "today": "As of ba9edff, an arrow moves to the next cell as the cells say, but no key takes the larger step: the part reads no Shift on an arrow, which sokkel-tui's key presses carry since ad6784e, and PageUp, PageDown, Home and End are not bound."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "line glyphs drawn by hand",
-            "spec": "A segment's glyphs are the box's across and down and glyphs.json's line-rising and line-falling, the heavy box's across and down picked (open questions C28).",
-            "today": "As of ba9edff, the same forms drawn by hand, not read from glyphs.json."
-        }
-    ],
+    "drift": [],
     "cells": {
         "width": "The picture's cells: the zones draw over the cells the app's picture takes and keep their grounds (index.json's cell rules). A point in shares of the picture is the cell it falls in, columns across and rows down; inside a followed view the points move with the view, as detection-overlay's marks do. With no picture the area is terminal's ground.",
         "density": "Nothing changes.",

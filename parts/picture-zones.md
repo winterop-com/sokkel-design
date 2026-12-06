@@ -53,10 +53,15 @@ Sources: sokkel-ui `packages/core/src/components/PictureZones.tsx`.
 ## Where each renderer stands
 
 - sokkel-egui: built as of f75a8a6.
-- sokkel-tui, as of ba9edff: built, drawn as proposal c28 reads it, which the cells note now holds
-  (open questions, C28), with three differences. A region's fill is read from the key the paints
-  no longer hold, so a warning or critical region has none and a picked one keeps the rest fill,
-  where the cells take its tone's flat ground at rest and picked. No key takes the larger step
-  (Shift with an arrow, PageUp, PageDown, Home and End), since the part reads no Shift on an arrow
-  and binds none of the four. Its diagonals and heavier lines are drawn by hand in glyphs.json's
-  forms, not read from it.
+- sokkel-tui, as of 8de9263: built. As its cells note says (c28): regions and lines over the app's
+  picture stepped through cells in the box's across and down and glyphs.json's line-rising and line-
+  falling, in the tone's edge (picture-zones.<tone>.rest.container), picked in the heavy box's
+  across and down, a line dashed two cells of three; a region's fill its tone's flat ground,
+  rest.container at rest and selected.container picked, only where no picture is drawn and not in
+  sixteen colors; each name a one-row chip above its first point that no line crosses; the picked
+  zone's handles (one cell, status-dot on terminal), Tab, an arrow to the next cell's middle or a
+  hundredth, the larger step (five hundredths or the fifth cell's middle) on Shift with an arrow
+  where the terminal reports it and on PageUp, PageDown, Home and End, a press and a drag; drawing
+  point by point with the hint and the ring round the layer, a press on the last point's cell or
+  Enter finishing; presses picking a zone. The crosshair pointer is not asked for (no OSC 22). On
+  the video sheet.

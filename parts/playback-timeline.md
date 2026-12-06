@@ -80,6 +80,7 @@ Sources: sokkel-ui `packages/core/src/components/PlaybackTimeline.tsx`, `package
   rate and stops at the live edge, returning to live. The time is the app's (value, None while live)
   and the response says where it moved and whether playing changed; playing is held by the timeline
   unless the app gives it.
-- sokkel-tui, as of f137bfe: built. As proposal c17 reads it: seven rows in a box, the strip two rows
-  of spark-levels; the zone is an offset from UTC, and a tick's step (Shift with an arrow) cannot
-  reach a terminal part.
+- sokkel-tui, as of 8de9263: built. As proposal c17 reads it: seven rows in a box, the strip two
+  rows of spark-levels; the zone is an offset from UTC. Shift with an arrow moves the playhead a
+  tick's step where the terminal reports it; PageUp, PageDown, Home and End are the spec's own (ten
+  steps, the start, live), so by the cell rule the tick is Shift with the arrow alone.

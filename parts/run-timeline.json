@@ -12,8 +12,8 @@
         },
         "sokkel-tui": {
             "state": "partial",
-            "as_of": "f137bfe",
-            "note": "As proposal c15 reads it and its cells note says: the legend and ruler ruled under, runs on the name's row, the handle and its drag by whole columns. Not yet: the legend's wrap (entries that do not fit are dropped, the hint first) and timeZone by name (a fixed offset from UTC); Shift with the arrows cannot reach a terminal part."
+            "as_of": "8de9263",
+            "note": "As proposal c15 reads it and its cells note says: the legend and ruler ruled under, runs on the name's row, the handle and its drag by whole columns; Left and Right shift a snap, and a tick's step on Shift with an arrow where the terminal reports it and on PageDown and PageUp (the cell rule). Not yet: the legend's wrap (entries that do not fit are dropped, the hint first) and timeZone by name (a fixed offset from UTC)."
         }
     },
     "summary": "Jobs and their runs along one time axis, in a box on the card: a legend of the states the runs show, a ruler of ticks that fit the width on the time zone's clock, and a lane per job, its name and a detail line at the start and its runs where they fell, each a mark in its state's color (a bar as long as it took when it has an end), runs still to come hollow, a line at the current time across every lane. A lane is chosen by a press on its name or anywhere in its track, drawn raised; with onShift the chosen lane's upcoming runs drag sideways as one, snapped, a card at the pointer saying how far, and the arrow keys move them from the keyboard. The runs stay where they are until the app moves them. A total lane, such as how many run at once, closes the list.",
@@ -304,7 +304,7 @@
             "renderer": "sokkel-tui",
             "what": "not built yet",
             "spec": "This spec.",
-            "today": "As of f137bfe, as proposal c15 reads it and its cells note says: the legend and ruler ruled under, runs on the name's row, the handle and its drag by whole columns. Not yet: the legend's wrap (entries that do not fit are dropped, the hint first) and timeZone by name (a fixed offset from UTC); Shift with the arrows cannot reach a terminal part."
+            "today": "As of 8de9263, as proposal c15 reads it and its cells note says: the legend and ruler ruled under, runs on the name's row, the handle and its drag by whole columns; a tick's step on Shift with an arrow where the terminal reports it and on PageDown and PageUp. Not yet: the legend's wrap (entries that do not fit are dropped, the hint first) and timeZone by name (a fixed offset from UTC)."
         }
     ],
     "cells": {
