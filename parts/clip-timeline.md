@@ -61,7 +61,7 @@ ends or a neighbor. A locked track's clips stay put, and it takes nothing from o
 | clip colors | `kind-<color>/25` wash, `kind-<color>/60` edge, `kind-<color>-ink` ink |
 | focus (keyboard) | a clip or the knob: the frame's focus outline in `ring`, `focus-ring-width`, `focus-ring-offset` outside |
 | chosen | a 2 wide `primary` ring, over its neighbors |
-| faded | a carried clip, or one on a hidden or muted track: half strength |
+| faded | a carried clip, or one on a hidden or muted track: half strength (each color's `faded` forms, for cells) |
 | locked | the lane on `muted/50` |
 | dragging, blocked, arriving | the landing in `primary`, in `destructive` when blocked, washed `primary/10` for a thing from outside; the snap line in `ring` |
 | narrow | below 640 the headers are 112 wide |
@@ -102,11 +102,11 @@ trims and snap with the card and landing, drops, zoom and fit, narrow headers an
 
 ## Where sokkel-tui differs today
 
-As of cda703e, built. As proposal c27 reads it (no cells note yet): a box with the headers' column
-(13 columns under 640 px of its own width), a one-row ruler of timecode over a rule row, two rows a
-track with rule rows between; clips in their color's flat wash, edge and ink, a title dashed with T,
-the waveform in spark-levels, faded without a wash, chosen in the heavy box; the playhead's column
-and knob. , and . nudge in place of Alt with an arrow; Shift with an arrow (a second) or Delete
-(ripple) and Ctrl with the wheel (zoom) cannot reach a terminal part, so the zoom is the app's
-buttons; a thing from another part lands through the app's arrival. Its icons, knob, crossings and
-dashed box are sokkel-tui's own until glyphs.json holds them.
+As of cda703e, built, drawn as proposal c27 reads it, which the cells note now holds (open
+questions, C27), with four differences. A faded clip drops its wash and draws in its flat edge,
+where the cells take its color's faded forms, and the waveform is in the flat edge, where it takes
+its color's waveform form, a silent column at the lowest level where the cells leave it blank. No
+key steps the playhead a second (PageDown and PageUp, or Shift with an arrow) and nothing ripples
+(Shift with Delete or Backspace), since its key presses carry no Shift. Its icons, knob, crossings
+and dashed box are drawn by hand in glyphs.json's forms, not read from it, so the icons have no Nerd
+Font form. The playhead's column takes a label's letter, where the cells keep the letter in primary.

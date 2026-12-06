@@ -232,7 +232,9 @@ A mix such as `mix(secondary, foreground 5%)` resolves to one opaque color the s
   the ground over the surface; the edge, ink, rule, mark, placeholder and an inset ring over that
   flat ground; a ring or outline outside the box over the surface. `inherit` is the surface's own
   ink. `faded` holds, by state, every color field drawn at the opacity a state's effect sets
-  (`disabled` at `disabled-opacity`), on that state's key where the spec paints it, else on rest.
+  (`disabled` at `disabled-opacity`), on that state's key where the spec paints it, else on rest;
+  an effect on `container` in a part with variants fades each variant's own paint (clip-timeline's
+  faded clips).
   `button.default.hover.container` in tidevann light: `"flat": {"ground": "#3287b2", "edge":
   "#3287b2"}`. verify-colors draws both in Chromium, the surface filled on a canvas and the layers
   over it.

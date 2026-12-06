@@ -204,7 +204,9 @@ for f in sorted(list((ROOT / 'parts').glob('*.json')) + list((ROOT / 'patterns')
         if effect.get('ring'): ring_ok(effect['ring'], f'{name}: states.{k}.effect.ring')
         if 'opacity' in effect: opacity_ok(effect['opacity'], f'{name}: states.{k}.effect.opacity')
         piece = effect.get('piece')
-        if piece and piece not in d['anatomy']: problems.append(f'{name}: states.{k}.effect.piece {piece} not in anatomy')
+        # container, in a part with variants, is each variant's own paint (paints.ts keys it so).
+        if piece and piece not in d['anatomy'] and not (piece == 'container' and 'variants' in d):
+            problems.append(f'{name}: states.{k}.effect.piece {piece} not in anatomy')
     for group in ('variants', 'pieces'):
         for piece, pmap in d.get(group, {}).items():
             if group == 'pieces' and piece not in d['anatomy'] and not (piece == 'container' and 'container' in d['anatomy']):
