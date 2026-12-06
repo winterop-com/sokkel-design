@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- track-card: sokkel-egui built as of 9ef4ec4 (`TrackCard`), with its drift recorded: a painted
+  thumbnail, the detail as text, and the hover wash only over the card's cover.
 - shell: sokkel-tui built as of 2236436: the panel's strip below md and the rail narrowed to its
   icons from lg up to xl while the panel is open (sokkel-tui's proposal c26 asks for
   cells.breakpoints.xl and the strip's cells and paints).

@@ -56,6 +56,13 @@ Sources: sokkel-ui `packages/core/src/components/TrackCard.tsx`, `packages/core/
 
 ## Where each renderer stands
 
-- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-egui, as of 9ef4ec4: built. TrackCard after sokkel-ui's layout, from track-card.base.*
+  paints: a row 10 apart of the optional 40 square thumbnail and two lines 4 apart, the head the
+  TrackGlyph (md, named), the name and the id 8 apart (the id left out where it is the name) with
+  Freshness at the line's end, under it the affiliation Chip with its dot, the state chips and the
+  detail, 6 apart and wrapping. onSelect is selectable() and onAffiliationChange is
+  affiliation_menu(), a DropdownMenu of the five with their dots (MenuItem::dot), reporting the new
+  affiliation in its response. The card is an article named by its track; Tab reaches the card, then
+  the affiliation chip.
 - sokkel-tui, as of f137bfe: built. As proposal c17 reads it: two rows, framed or not, the thumbnail
   the app's picture, the affiliation menu a dropdown of the five.
