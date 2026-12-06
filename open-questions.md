@@ -359,6 +359,49 @@ sokkel-tui differs where picture-zones' `drift` says: the fill still read from t
 no longer hold (so warning and critical regions have none and a picked one keeps the rest fill),
 no key taking the larger step, and the line glyphs drawn by hand. Done in the contract.
 
+### C29. The rail's strip without labels, its compact account and reordering in cells
+
+From the proposal's section c29: the rail's strip without labels (`labels={false}`) and the
+account's compact face in a strip's foot (`stripAccount`), which sokkel-tui drew by its own reading,
+since the rail's `cells` said nothing of a strip, its foot or a link home; and the rail's reordering,
+whose keys are Alt chords. **Decided** (2026-12-06), on the owner's delegation, point by point;
+written into rail's `cells`, `index.json`'s cell rules and principle 17:
+
+- **The strip's width:** without labels it is the collapsed width, 7 columns, drawn as the collapsed
+  rail is (`layout.collapsedWidth` says the web's is as wide); with labels its 72 px are 9 columns
+  by the rule, each entry two rows, its icon over its short label cut to the columns between the
+  padding, no blank row between entries. The last column of either is the edge, drawn and taking no
+  focus, since a strip does not resize. Its tile is the mark's three columns, 32 and 36 px being one
+  tile in cells. sokkel-tui's reading.
+- **The account's compact face:** sokkel-tui's reading, as rail's `cells.pieces.stripAccount`: the
+  tile alone (its letter on its color, three columns) centered on the foot row, never the name;
+  the name in the status line while it has focus (principle 23), with `focus-mark` in `ring` at the
+  row's start as on an entry; Enter, Space or a press opens the same account menu beside the strip,
+  from the column after its edge as a flyout opens, its last row level with the foot row (`align`
+  end). The 8 px `sideOffset` is no column.
+- **The foot's other items:** a reading, so a renderer that takes them has one: one row each,
+  stacked up from the foot row in the order given, the last on it, no blank row between (4 px is
+  none, the cell rule), the foot cell's rule over the topmost at regular; an icon alone centered,
+  named in the status line, focused as an icon entry. sokkel-tui's foot holds the account alone
+  (`RailFoot`), which its drift records.
+- **The link home:** named in the note, as rail's `cells.pieces.home`: a strip's tile and the
+  expanded head's mark and name, a collapsed rail's mark staying the control that expands it; the
+  rail's first Tab stop, `focus-mark` in `ring` at the head row's start; in a strip its name in the
+  status line while the tile has focus. sokkel-tui's reading.
+- **Reordering:** `,` and `.`, as C27 chose for the clip timeline's nudge, now one cell rule for every
+  move a spec gives Alt with an arrow: `,` a place earlier (up), `.` a place later (down), focus
+  staying on the entry. Both are typed unshifted and side by side on a Norwegian and an American
+  keyboard. Shift with an arrow is not taken: it would need a fallback anyway where the terminal
+  does not report it, and on the clip timeline it is already the second's step. Ctrl with an arrow
+  is often the system's (macOS moves between spaces with it). The table's row reordering
+  (`Alt+ArrowUp` and `Alt+ArrowDown`) is the same pattern and falls under the rule; where a table
+  also opens an editor on a typed character, `,` and `.` stay the move's and any other character,
+  Enter or F2 opens it. The date and time fields' Alt with ArrowDown opens their list and is no
+  move: in cells their pick button, a Tab stop, opens it, and no rule is needed.
+
+sokkel-tui differs where rail's `drift` says: no reordering, and a foot of the account alone. Done
+in the contract.
+
 ### T1. The sixteen-color paints
 
 The `ansi-*` tokens say what each of the sixteen indices looks like in a sokkel terminal. They do not
