@@ -59,7 +59,27 @@ Sources: sokkel-ui `packages/core/src/components/PlaybackTimeline.tsx`, `package
 
 ## Where each renderer stands
 
-- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-egui, as of 2a1cd53: built. PlaybackTimeline after sokkel-ui's: a box on card edged in
+  border, rounded by radius-surface; the bar over a border rule, padded 8 across and 4 down, holds
+  Step back, Play or Pause and Step forward as ghost icon-sm IconButtons 4 apart (Play and Step
+  forward shut while live), the readout in the code face at text.help (Live in good-ink, else the
+  time shown as Nov 20, 12:30:00 in foreground) and at its end the small Live button with a 6 dot
+  before it (good and breathing with the live pulse while live, faint otherwise), ghost and pressed
+  while live, outline with the Back to live tooltip otherwise. Under it, 12 in and 8 down, the run
+  timeline's axis from the shared time_axis module: a 32 strip on muted/50 rounded by radius-mini
+  with the ticks' lines in border, one bar per bin 80 percent of its width as tall as its count of
+  the tallest (primary/55 up to the time shown, muted-foreground/30 after), a hatch in border past
+  the live edge and its line in primary; then a 32 row of the ticks' labels in the code face at
+  text.2xs in muted-foreground (the day at the clock's midnight, else HH:MM) and the LIVE chip on
+  primary, pinned inside the axis at either end. The playhead is a 2 line down the strip with a 10
+  knob at its top edged 2 in card, foreground or good while live; it is a slider named by label (or
+  Time shown) in the tab order, and a press or drag on the axis moves it and focuses it, letting go
+  within 8 of the live edge returns to live. With focus: ArrowLeft/ArrowDown and ArrowRight/ArrowUp
+  a step (a tick with Shift), PageDown/PageUp ten steps, Home the start, End live; the focus outline
+  in ring shows under the keyboard, not after a press. Playing moves the time on every 250 ms at
+  rate and stops at the live edge, returning to live. The time is the app's (value, None while live)
+  and the response says where it moved and whether playing changed; playing is held by the timeline
+  unless the app gives it.
 - sokkel-tui, as of f137bfe: built. As proposal c17 reads it: seven rows in a box, the strip two rows
   of spark-levels; the zone is an offset from UTC, and a tick's step (Shift with an arrow) cannot
   reach a terminal part.
