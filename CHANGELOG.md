@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- departure-board: sokkel-egui built as of f03adfa (`DepartureBoard`), with its drift recorded:
+  digits in tabular slots, one name per row, and the line badge without a node of its own.
 - status-wall, service-notice: sokkel-egui built as of fbe73ef (`StatusWall`, `StatusTile`,
   `ServiceNotice`).
 - freshness, alert-ticker: sokkel-egui built as of e5bcd38 (`Freshness`, `AlertTicker`), with its
