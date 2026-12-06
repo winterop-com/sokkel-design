@@ -14,6 +14,7 @@ of their own (D4); a change to a part is a line here under its name.
   `picture-zones.base.rest.region`. Its sokkel-tui drift says where sokkel-tui differs from the note.
 - Glyphs: line-rising and line-falling (c28). Cell rules and principle 17: a larger step on Shift
   with an arrow is also PageUp and PageDown, with Home and End across for a point moving both ways.
+- clip-timeline: sokkel-tui follows its cells note (ad6784e); its four drift entries are gone.
 - picture-zones: sokkel-tui draws it (ba9edff) as its proposal c28 reads it in cells; three drift
   entries record the region fill, the arrow's step and the crosshair pointer.
 - clip-timeline: its cells note, as sokkel-tui's proposal c27 asks (open questions, C27): narrow by
