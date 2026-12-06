@@ -49,5 +49,18 @@ The dialog at sm, a box at every width; the choices a choice list without descri
 
 ## Where each renderer stands
 
-- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-egui, as of eb82f0a: built. SeriesScopeDialog after sokkel-ui's, on DialogShell at sm (384,
+  at most the window less 32) and a box on a phone too (fit_on_phone, the web's phone="fit"): the
+  title in the detail-title role naming the event (words.title, a closure of the action and the
+  event: Change Planning?, Delete Planning?), the question under it in the body role in muted-
+  foreground, 8 over the choices: a ChoiceList named by the question, a row for each scope offered
+  (This event, This and the following events, All events; all three by default) with its radio and
+  its name, the chosen one on the secondary ground, default_scope chosen or the first offered when
+  it is not. The chosen choice takes the focus as it opens, and the arrows choose the next or the
+  one before, wrapping. The footer band holds Cancel (ghost) and the verb at its end: Save, or
+  Delete in the destructive variant for a delete. Save or Delete answers Choose(scope); Enter on a
+  choice answers Choose(scope) in a change and nothing in a delete; Cancel, Escape and the shade
+  answer Cancel. Open is held from outside: the app draws it while open and closes it on an answer;
+  every opening starts over from default_scope. Every word is a field of SeriesScopeDialogWords,
+  Cancel's among them.
 - sokkel-tui, as of edd2ec6: built. Enter on a choice confirms a change, never a delete.
