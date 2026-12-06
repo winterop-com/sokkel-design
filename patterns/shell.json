@@ -11,9 +11,9 @@
             "note": "The frame: the rail, the top bar, the status line level with the rail's foot cell, the banner slot, the bottom strip, the side panel as a column with its toggles, the drawer below 768, the desktop title bar, the palette on Mod+K, settings over the page. Not yet: the panel's sheet and strip, ? and G sequences."
         },
         "sokkel-tui": {
-            "state": "partial",
-            "as_of": "e8bdfc9",
-            "note": "The frame on its runtime (app::run_shell): the rail with its drawer below md under the scrim, the top bar, the status line, the banner's slot, the side panel as a column level with the top bar from lg and a sheet below it, the panel toggle in the window's top-right corner (over the top bar's end while the panel is closed or a sheet, in the panel head's corner while it is an open column; a stop after the top bar's, Enter or Space; its name by message id in ShellWords; its glyph sokkel-tui's own until glyphs.json has panel-right, proposal c25), full screen, the palette on Ctrl+K, settings over the page with its back stack, the account menu as principle 9 has it (Appearance opens Settings there, no scheme of its own; 9d2862c), the shortcuts dialog (?), the search (/), one focus through the frame and the page, a route change moving the focus to the page's first stop, a page taller than its view scrolling; below md the menu button a stop that opens the drawer, Tab kept inside the open drawer with the account a stop in it, Escape back to the menu button (7d37124, ab44f08); words by message id and the status vocabulary. Not yet: the panel's strip at its foot, and the rail narrowing to its icons between lg and xl while the panel is open."
+            "state": "built",
+            "as_of": "2236436",
+            "note": "The frame on its runtime (app::run_shell): the rail with its drawer below md under the scrim, the top bar, the status line, the banner's slot, the side panel as a column level with the top bar from lg and a sheet below it, the panel toggle in the window's top-right corner (over the top bar's end while the panel is closed or a sheet, in the panel head's corner while it is an open column; a stop after the top bar's, Enter or Space; its name by message id in ShellWords; its glyph sokkel-tui's own until glyphs.json has panel-right, proposal c25), below md with panelStrip the panel's tabs in a strip at the window's foot under the status line in the toggle's place (each its icon over its label, the open tab on secondary; a tab raising the panel as a sheet across the window from the strip, switching it, or lowering it; one stop, the arrows along the tabs; side-panel's tab paints, proposal c26), the rail narrowed to its collapsed icons from lg up to xl (150 columns) while the panel is open as a column, its mark widening it again until the narrowing ends (proposal c26), full screen, the palette on Ctrl+K, settings over the page with its back stack, the account menu as principle 9 has it (Appearance opens Settings there, no scheme of its own; 9d2862c), the shortcuts dialog (?), the search (/), one focus through the frame and the page, a route change moving the focus to the page's first stop, a page taller than its view scrolling; below md the menu button a stop that opens the drawer, Tab kept inside the open drawer with the account a stop in it, Escape back to the menu button (7d37124, ab44f08); words by message id and the status vocabulary."
         }
     },
     "summary": "The frame every sokkel app has, on every target: the rail of places on the left, a thin top bar with the trail, search and palette, the page with its header as the one thing that scrolls, the settings dialog on its own route over the page, the status foot, and the states a page's read lands in.",
@@ -292,19 +292,13 @@
             "renderer": "sokkel-tui",
             "what": "panel toggle glyph",
             "spec": "PanelRight, 16.",
-            "today": "As of e8bdfc9, sokkel-tui's own ◨ (ASCII ]): glyphs.json has no panel-right (proposal c25)."
+            "today": "As of 2236436, sokkel-tui's own ◨ (ASCII ]): glyphs.json has no panel-right (proposal c25)."
         },
         {
             "renderer": "sokkel-tui",
             "what": "the sheet",
             "spec": "Below 1024 a sheet from the window's end, full height, the toggle over it.",
-            "today": "As of e8bdfc9, the sheet stands under the top bar, the toggle over the bar's end above the scrim."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "the panel's strip and the rail",
-            "spec": "The panel's strip at its foot, and the rail narrowed to its icons between 1024 and 1280 while the panel is open.",
-            "today": "As of e8bdfc9, neither is drawn."
+            "today": "As of 2236436, the sheet the toggle raises below lg stands under the top bar, the toggle over the bar's end above the scrim; the sheet the panel strip raises below md runs across the window from under the top bar to the strip."
         }
     ]
 }

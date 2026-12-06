@@ -154,10 +154,11 @@ sections. Actions follow their context: on Runs the button is "New", not "New ru
   toggles, the drawer below 768, the desktop title bar, the palette on Mod+K, settings over the page.
   Not yet: the panel's sheet and strip, ? and G sequences. The side panel's and the top bar's own gaps
   are in parts/side-panel and parts/top-bar.
-- **sokkel-tui:** as of e8bdfc9, the frame on its runtime, with the side panel (a column level with
+- **sokkel-tui:** as of 2236436, the frame on its runtime, with the side panel (a column level with
   the top bar from lg, a sheet below it) and its toggle in the window's top-right corner (its glyph
-  sokkel-tui's own until glyphs.json has panel-right, c25), the banner's slot, the drawer under its
-  scrim (T2), full screen, words by message id and the status vocabulary. The account menu keeps
-  principle 9 (9d2862c), and below md the menu button opens the drawer by keys, which keeps Tab
-  inside it with the account a stop (7d37124, ab44f08). Not yet: the panel's strip, and the rail
-  narrowing to its icons while the panel is open.
+  sokkel-tui's own until glyphs.json has panel-right, c25), below md the panel's strip at the
+  window's foot raising the panel as a sheet, the rail narrowed to its icons from lg up to xl (150
+  columns) while the panel is open (c26), the banner's slot, the drawer under its scrim (T2), full
+  screen, words by message id and the status vocabulary. The account menu keeps principle 9
+  (9d2862c), and below md the menu button opens the drawer by keys, which keeps Tab inside it with
+  the account a stop (7d37124, ab44f08).
