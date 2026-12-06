@@ -6,6 +6,15 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- clip-timeline: its cells note, as sokkel-tui's proposal c27 asks (open questions, C27): narrow by
+  the timeline's own width (76 columns), tickRoom as the timecode's width and two, the waveform in
+  spark-levels, `,` and `.` for the nudge, PageDown and PageUp for a second, ripple only with Shift,
+  and the playhead keeping a label's letter in primary. Its paints resolve each color's waveform
+  (`clip-timeline.<color>.rest.waveform`, its solid ink) and faded forms (`states.faded` fades each
+  color's own paint); `check.py` takes `container` as an effect's piece in a part with variants. Its
+  sokkel-tui drift says where sokkel-tui differs from the note.
+- Glyphs: film, audio-lines, type, volume-2, volume-x, lock and lock-open icons with their codicons;
+  playhead-knob, dashed-across and dashed-down; the box's teeTop, teeBottom and cross (c27).
 - clip-timeline: sokkel-tui draws it (cda703e) as its proposal c27 reads it in cells; four drift
   entries record what a terminal cannot carry yet.
 - playback-timeline: sokkel-egui draws it (2a1cd53); its drift is the time zone read as an offset.

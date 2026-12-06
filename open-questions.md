@@ -264,6 +264,60 @@ agreeing:
   reference, `side-panel.base.rest.panel` and `side-panel.base.<state>.tab`, and needs no paints of
   its own. Done.
 
+### C27. The clip timeline in cells
+
+From the proposal's section c27: clip-timeline, stable and built in sokkel-ui and sokkel-egui, had
+no `cells`, and sokkel-tui drew it by its own reading. **Decided** (2026-12-06), on the owner's
+delegation, point by point; written into clip-timeline's `cells`, its paints and `glyphs.json`:
+
+- **The note:** clip-timeline's `cells`, sokkel-tui's reading where it holds: the box with the
+  headers' column ruled at its end, a one-row ruler over a rule row, a track two rows with rule rows
+  between, a clip the columns from round(start) to round(end), chosen in the heavy box, the drag's
+  landing, snap line and card.
+- **640:** in cells the timeline's own width, under 76 columns, not the window's. sokkel-ui and
+  sokkel-egui read the window, but a part drawn in cells is not given it, and its own width is the
+  room the headers take from, as the dashboard's grid reads its own (C4).
+- **tickRoom:** in cells, the larger of 10 columns (88 px) and the timecode's width and two (the
+  tick's column and a blank one; 13 for HH:MM:SS:FF), since 10 cannot hold a timecode of 11 and its
+  tick.
+- **The waveform:** spark-levels stand for it in one row, a bar rising from the row's foot for the
+  wave mirrored about the middle, the loudest sample a column in eighths rounded up, a silent column
+  blank. Its 60 percent has an opaque form now: the waveform's ink is `inherit` (sokkel-ui fills it
+  `fill-current`), so the paints key it by color (`clip-timeline.<color>.rest.waveform`) with its
+  `solid` ink over the clip's flat ground, as a chip's remove button is keyed.
+- **The grip's 25 percent:** no form. It is a wash of the clip's own ink (`bg-current/25`), which
+  the paints' grammar cannot key by color without a new resolver rule, for a one-column hover hint
+  that nothing in cells relies on (section e, 1). The hovered grip is on the clip's flat edge,
+  sokkel-tui's reading.
+- **Faded:** resolved, not dropped. `states.faded` fades each color's own paint
+  (`effect: {piece: container, opacity: 0.5}`), so `clip-timeline.<color>.rest.container` holds
+  `faded.faded`, the wash, edge and ink at half strength over card, which is what the web's
+  `opacity-50` composites to. `check.py` takes `container` as an effect's piece in a part with
+  variants, as paints.ts already keys a variant's own paint. A faded clip's waveform takes the
+  faded edge, the nearest form resolved.
+- **Keys:** `,` and `.` nudge the chosen clips a frame in cells, in place of Alt with the arrows
+  (principle 17), typed alike on a Norwegian and an American keyboard. A second's step is PageDown
+  and PageUp, a slider's larger step that reaches every terminal unmodified, and Shift with an
+  arrow where the terminal reports it, as most do. Ripple delete stays Shift with Delete or
+  Backspace where the terminal reports the Shift, with no typed key: a single character typed by
+  mistake must not close gaps across a track, and plain Delete still removes; where Shift does not
+  arrive the app offers the ripple among its commands. The zoom is the app's, the wheel scrolls.
+- **Glyphs:** `glyphs.json` names the icons sokkel-ui draws, `film` (nf-cod-device_camera_video,
+  `▤`, `V`), `audio-lines` (nf-cod-pulse, `∿`, `~`), `type` (nf-cod-text_size, `T`), `volume-2`
+  (nf-cod-unmute, `♪`, `s`), `volume-x` (nf-cod-mute, `⊘`, `x`), `lock` (nf-cod-lock, `▣`, `L`) and
+  `lock-open` (nf-cod-unlock, `□`, `l`); `playhead-knob` (`▼`, `v`); `dashed-across` (`┄`, `-`) and
+  `dashed-down` (`┆`, `:`); and the box's `teeTop`, `teeBottom` and `cross` in each form (`┬` `┴`
+  `┼`, heavy `┳` `┻` `╋`, ASCII `+`). The Unicode and ASCII forms are sokkel-tui's own.
+- **The playhead over a label:** where the playhead's column crosses a cell holding a clip's label
+  letter or a waveform level, the cell keeps its glyph and takes the playhead's primary as its ink
+  on the clip's ground. The label keeps its letter and the column still reads through it, as the
+  web's 1 px line leaves the letter under it legible; reverse video is ruled out, since it is the
+  focus fallback on a clip's label row.
+
+sokkel-tui differs where clip-timeline's `drift` says: the faded and waveform forms, the second's
+step and ripple delete (its key presses carry no Shift), glyphs drawn by hand, and the playhead
+over a label. Done in the contract.
+
 ### T1. The sixteen-color paints
 
 The `ansi-*` tokens say what each of the sixteen indices looks like in a sokkel terminal. They do not
