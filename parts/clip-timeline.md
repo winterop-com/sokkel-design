@@ -99,3 +99,14 @@ its own so a renderer with templates needs no condition.
 As of ebf2a56, built. ClipTimeline (4686236, c9d6add): tracks with the kind icon and toggles, the
 ruler with minor ticks, the knob and corner timecode, clips in kind colors with waveforms, moves,
 trims and snap with the card and landing, drops, zoom and fit, narrow headers and the keys.
+
+## Where sokkel-tui differs today
+
+As of cda703e, built. As proposal c27 reads it (no cells note yet): a box with the headers' column
+(13 columns under 640 px of its own width), a one-row ruler of timecode over a rule row, two rows a
+track with rule rows between; clips in their color's flat wash, edge and ink, a title dashed with T,
+the waveform in spark-levels, faded without a wash, chosen in the heavy box; the playhead's column
+and knob. , and . nudge in place of Alt with an arrow; Shift with an arrow (a second) or Delete
+(ripple) and Ctrl with the wheel (zoom) cannot reach a terminal part, so the zoom is the app's
+buttons; a thing from another part lands through the app's arrival. Its icons, knob, crossings and
+dashed box are sokkel-tui's own until glyphs.json holds them.
