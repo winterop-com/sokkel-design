@@ -150,6 +150,7 @@ reordering. Built since (to ebf2a56), all but the strip without labels (`labels=
 
 ## Where sokkel-tui differs today
 
-As of 64f4b19, drawn from the spec in cells, with parents and their flyouts, descriptions, status
-dots, the strip and resizing by the edge. Not yet: the body, reordering, and the strip without
-labels (`labels={false}`).
+As of 60ed0dc, drawn from the spec in cells, with parents and their flyouts, descriptions, status
+dots, the body, the strip with and without labels (`labels={false}`, read as proposal c29), the
+account's compact face in a strip's foot, the link home and resizing by the edge. Not yet:
+reordering, whose keys (Alt with an arrow) no part answers in a terminal.

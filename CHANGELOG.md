@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- rail: sokkel-tui draws the strip without labels, the account's compact face and the link home
+  (60ed0dc, proposal c29); reordering is its one gap.
 - run-timeline: sokkel-tui draws it whole (1b687af): the legend wraps and timeZone is read by name.
 - series-scope-dialog: sokkel-egui draws it (eb82f0a), with no drift.
 - picture-zones, playback-timeline, run-timeline: sokkel-tui follows C28 (8de9263): each tone's fill
