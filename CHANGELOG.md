@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- track-roster: sokkel-tui draws its filter bar (08d710e, proposal c31); the menus have no search
+  yet.
 - board-item-panel: sokkel-egui draws it (e774c88); two drift entries record where it differs.
 - table: sokkel-tui follows C30 (b410be2): the grip's place and inks, the Columns button as columns-3 and
   a Tab stop of its own, a column that cannot be hidden ticked in muted-foreground.
