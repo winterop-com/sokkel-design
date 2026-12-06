@@ -6,6 +6,9 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- shell: sokkel-tui built as of 2236436: the panel's strip below md and the rail narrowed to its
+  icons from lg up to xl while the panel is open (sokkel-tui's proposal c26 asks for
+  cells.breakpoints.xl and the strip's cells and paints).
 - shell, side-panel: sokkel-tui draws the panel toggle and the side panel's head level with the top
   bar as of e8bdfc9; side-panel is built, the shell stays partial (the panel's strip and the
   narrowed rail), with the toggle's glyph and the sheet recorded as drift.
