@@ -318,6 +318,47 @@ sokkel-tui differs where clip-timeline's `drift` says: the faded and waveform fo
 step and ripple delete (its key presses carry no Shift), glyphs drawn by hand, and the playhead
 over a label. Done in the contract.
 
+### C28. Picture zones in cells
+
+From the proposal's section c28: picture-zones, stable and built in sokkel-ui and sokkel-egui, had
+no `cells`, and sokkel-tui drew it by its own reading. **Decided** (2026-12-06), on the owner's
+delegation, point by point; written into picture-zones' `cells`, its paints, `glyphs.json` and
+`index.json`'s cell rules:
+
+- **The note:** picture-zones' `cells`, sokkel-tui's reading where it holds: the zones over the
+  app's picture keeping its grounds (C10), outlines stepped through cells with a row twice as tall
+  as a column, picked in the heavy box, a line dashed two cells of three, the name a one-row chip
+  above its first point that no line crosses, a handle one cell, drawing point by point with the
+  hint and the inset ring. The diagonals are named in `glyphs.json`, `line-rising` (`╱`, `/`) and
+  `line-falling` (`╲`, `\`), with no heavier form; the across and down are the box's.
+- **Each tone's fill:** resolved. sokkel-ui fills a region in its tone (`primary`, `warning` or
+  `critical`) at 12 percent, 25 picked, so the paints key each tone as a variant,
+  `picture-zones.<tone>.rest.container` and `picture-zones.<tone>.selected.container`, with the
+  tone as edge and their flat grounds over terminal; `picture-zones.base.rest.region` no longer
+  holds them. Unlike a track color (C10), a tone is one of three tokens with no app override, as a
+  banner's tones are (C5). The fill is laid only where no picture is drawn, since over the app's
+  picture it would be a blend, and not in sixteen colors (`mapWash`'s reading), the edge carrying
+  the region in both.
+- **The arrow's least step:** a cell. An arrow moves a corner to the middle of the next cell, or a
+  hundredth of the picture where that is farther, since below 100 columns, or in a picture a few
+  rows tall, a hundredth often moves nothing a reader sees.
+- **Shift's larger step:** not "never reached", as C27 decided for the clip timeline. Shift with an
+  arrow takes it where the terminal reports it, as most do (sokkel-tui's key presses carry it
+  now), and keys that reach every terminal unmodified take it too: a point moves both ways, so
+  PageUp and PageDown up and down and Home and End left and right, none of them bound by the part.
+  The step is five hundredths, or the middle of the fifth cell where that is farther. This holds
+  beyond one part, so it is a cell rule in `index.json` and principle 17: one axis takes PageUp and
+  PageDown, two take Home and End across as well, and a part whose spec binds those keys to
+  something else keeps Shift with the arrow alone.
+- **The crosshair pointer:** no cell form a renderer must draw. Where the terminal takes a pointer
+  shape (OSC 22) a renderer may ask for the crosshair; otherwise the hint says the layer draws.
+- **The double press:** a press on the last point's cell finishes, standing for the web's two
+  presses at one point, and Enter finishes too; points in one cell are one.
+
+sokkel-tui differs where picture-zones' `drift` says: the fill still read from the key the paints
+no longer hold (so warning and critical regions have none and a picked one keeps the rest fill),
+no key taking the larger step, and the line glyphs drawn by hand. Done in the contract.
+
 ### T1. The sixteen-color paints
 
 The `ansi-*` tokens say what each of the sixteen indices looks like in a sokkel terminal. They do not
