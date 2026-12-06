@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- track-glyph, task-card: sokkel-egui built TrackGlyph as of 137b0f5, and the task card's line ends
+  take one, so its line glyphs drift is gone.
 - task-card, repeated-group: sokkel-tui built as of 876c158 (the state as a status chip, with
   pending's chip recorded as drift) and 10fea67 (the drag grip).
 - task-card: sokkel-egui built as of 7b1be9c (`TaskCard`), with its drift recorded: Lucide icons in

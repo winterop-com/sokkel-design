@@ -46,6 +46,13 @@ Sources: sokkel-ui `packages/core/src/components/TrackGlyph.tsx`, `packages/core
 
 ## Where each renderer stands
 
-- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-egui, as of 137b0f5: built. TrackGlyph after sokkel-ui's TrackGlyph: the outlines of
+  TRACK_OUTLINES in a 48 square drawn at 14, 16 or 20 (sm, md, lg), filled by ear clipping with a
+  feathered edge; a sensor a ring 5 wide of radius 14 round a dot of 4.5 that never turns; turned
+  clockwise by heading about its center. Friend from track-glyph.base.rest.shape, the others from
+  track-<affiliation>, the ink around it without one. With label it is an image of that name,
+  named() says its affiliation and kind (Hostile vessel) from TrackNameWords (trackNames.*); without
+  one it is decoration with no node. TaskEnd::track draws one at an end of a task card's line. Its
+  story is Patterns/Track card/Glyphs, as sokkel-ui groups it.
 - sokkel-tui, as of f137bfe: built. As proposal c17 reads it: one cell at every size, an aircraft's
   triangle turned in eight ways.
