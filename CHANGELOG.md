@@ -6,6 +6,7 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- run-timeline: sokkel-tui draws it whole (1b687af): the legend wraps and timeZone is read by name.
 - picture-zones, playback-timeline, run-timeline: sokkel-tui follows C28 (8de9263): each tone's fill
   and edge, the larger step, the line glyphs; picture-zones and playback-timeline have no drift left.
 - repeat-field: sokkel-egui draws it (e5f7b5b); three drift entries record where it differs.
