@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- task-card: sokkel-egui built as of 7b1be9c (`TaskCard`), with its drift recorded: Lucide icons in
+  place of track glyphs, times as milliseconds, and the facts not yet reached by a screen reader.
 - departure-board: sokkel-egui built as of f03adfa (`DepartureBoard`), with its drift recorded:
   digits in tabular slots, one name per row, and the line badge without a node of its own.
 - status-wall, service-notice: sokkel-egui built as of fbe73ef (`StatusWall`, `StatusTile`,

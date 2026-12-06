@@ -65,6 +65,13 @@ Sources: sokkel-ui `packages/core/src/components/TaskCard.tsx`, `packages/core/s
 
 ## Where each renderer stands
 
-- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-egui, as of 7b1be9c: built. TaskCard after sokkel-ui's layout, from task-card.base.*
+  paints: the head (title, id, a status Chip with its dot, the elapsed clock at the end), the line,
+  the facts as a DescriptionList in its row layout at sm, small Buttons in a wrapping row, and a
+  ConfirmDialog whose Cancel says Keep. The executing dot breathes with the shared live pulse, held
+  still when motion is off; without now the clock ticks each second on the system clock.
+  TaskCardResponse::chosen says the action run. The card is an article named by its title, the title
+  a heading; the line is said as one label (Patrol 7 to Contact 14) and the elapsed time with its
+  word (Elapsed 18:00).
 - sokkel-tui, as of f137bfe: partial. As proposal c13 reads it, with the actions and the confirm
   (Keep). Not yet: the state as a status chip; it is drawn as its dot and word.
