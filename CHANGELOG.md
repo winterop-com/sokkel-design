@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- picture-zones, playback-timeline, run-timeline: sokkel-tui follows C28 (8de9263): each tone's fill
+  and edge, the larger step, the line glyphs; picture-zones and playback-timeline have no drift left.
 - repeat-field: sokkel-egui draws it (e5f7b5b); three drift entries record where it differs.
 - picture-zones: its cells note, as sokkel-tui's proposal c28 asks (open questions, C28): outlines
   stepped through cells, a cell as the arrow's least step, the larger step on Shift with an arrow
