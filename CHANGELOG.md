@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- clip-timeline: sokkel-tui draws it (cda703e) as its proposal c27 reads it in cells; four drift
+  entries record what a terminal cannot carry yet.
 - playback-timeline: sokkel-egui draws it (2a1cd53); its drift is the time zone read as an offset.
 - track-roster: sokkel-egui draws it (27a4934); four drift entries record where it differs.
 - shell: sokkel-tui draws the panel toggle from glyphs.json's panel-right and reads

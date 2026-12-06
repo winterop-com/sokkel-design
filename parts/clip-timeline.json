@@ -10,7 +10,11 @@
             "as_of": "ebf2a56",
             "note": "ClipTimeline (4686236, c9d6add): tracks with the kind icon and toggles, the ruler with minor ticks, the knob and corner timecode, clips in kind colors with waveforms, moves, trims and snap with the card and landing, drops, zoom and fit, narrow headers and the keys."
         },
-        "sokkel-tui": {"state": "missing", "as_of": "f137bfe", "note": "Not in sokkel-tui's plan or proposals."}
+        "sokkel-tui": {
+            "state": "built",
+            "as_of": "cda703e",
+            "note": "As proposal c27 reads it (no cells note yet): a box with the headers' column (13 columns under 640 px of its own width), a one-row ruler of timecode over a rule row, two rows a track with rule rows between; clips in their color's flat wash, edge and ink, a title dashed with T, the waveform in spark-levels, faded without a wash, chosen in the heavy box; the playhead's column and knob. , and . nudge in place of Alt with an arrow; Shift with an arrow (a second) or Delete (ripple) and Ctrl with the wheel (zoom) cannot reach a terminal part, so the zoom is the app's buttons; a thing from another part lands through the app's arrival. Its icons, knob, crossings and dashed box are sokkel-tui's own until glyphs.json holds them."
+        }
     },
     "summary": "The multi-track timeline of a video editor, in a box on the card: a row per track, its header at the start (its kind's icon, its name, and with onTrackChange toggles to mute or hide it and to lock it), and its lane after it, under a ruler of timecode that fits the zoom. Clips are blocks in their color with their label, an audio clip drawing its waveform and a title dashed; the chosen ones are outlined. A press or a drag on the ruler moves the playhead, a line across every track. With onClipsChange a clip drags along its track or onto another of the same kind and either end trims it, snapped to the playhead, other clips' edges and 0, a card at the pointer saying the new start or length, never landing on another clip. With onDrop a thing dragged from another part of the same drag area lands on a track that takes it, an outline showing where. The lanes scroll sideways and down while the ruler stays at the top, the headers at the start and the playhead's timecode over both. The clips stay where they are until the app moves them.",
     "sources": {
@@ -457,9 +461,27 @@
     "drift": [
         {
             "renderer": "sokkel-tui",
-            "what": "not built yet",
-            "spec": "This spec.",
-            "today": "As of f137bfe its plan and proposals name no such part."
+            "what": "no cells note",
+            "spec": "The spec has no cells note.",
+            "today": "As of cda703e, drawn by proposal c27's reading: lanes as two rows, the ruler as one row over a rule row, tickRoom read as the timecode's width plus two columns, the faded state as no wash, the chosen ring as the heavy box glyphs."
+        },
+        {
+            "renderer": "sokkel-tui",
+            "what": "keys a terminal cannot carry",
+            "spec": "Alt+ArrowLeft and Alt+ArrowRight move the chosen clips; Shift with an arrow steps a second; Shift with Delete ripples; Cmd or Ctrl with the wheel zooms.",
+            "today": "As of cda703e, , and . move the chosen clips a frame; Shift with an arrow or with Delete, and Ctrl with the wheel, do not reach the part (the zoom comes from the app's buttons through zoom and zoom_step)."
+        },
+        {
+            "renderer": "sokkel-tui",
+            "what": "glyphs not in glyphs.json",
+            "spec": "film, audio-lines and type kind icons; volume, volume-x, lock and lock-open toggles; the knob; a title's dashed edge and the dashed landing.",
+            "today": "As of cda703e, sokkel-tui's own (proposal c27, 11): ▤ ∿ T ♪ ⊘ ▣ □ ▼ ┼ ┬ ┴ ┄ ┆, ASCII V ~ T s x L l v + - :."
+        },
+        {
+            "renderer": "sokkel-tui",
+            "what": "playhead hides a label's letter",
+            "spec": "playhead: a line down every lane over the clips.",
+            "today": "As of cda703e, the playhead's column takes the cell it crosses, so a clip label under it loses that letter (gate-|loseup); a cell cannot draw the line over the letter."
         }
     ]
 }
