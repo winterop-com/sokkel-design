@@ -90,7 +90,6 @@ with its actions at the row's end.
   for one tab or tabs 28 tall that stand as icons when they do not fit; the content scrolling;
   PanelSection and GroupLabel; the shell's column, start edge, drag and double press. Not yet:
   soleTab, tab keys, the edge's line and keys, the sheet.
-- sokkel-tui, as of f137bfe: partial. The head with its tabs or title, the resize edge with its keys
-  and drag, the sheet over the page below lg, its words by message id (c14). Not as its cells note
-  says: the head keeps 1 column at its end, not 6 for the panel toggle (sokkel-tui's shell draws
-  none), and stands under the top bar rather than level with it.
+- sokkel-tui, as of e8bdfc9: built. The head with its tabs or title, level with the top bar from lg,
+  its end keeping 6 columns for the shell's panel toggle (1 in the sheet); the resize edge with its
+  keys and drag, the sheet over the page below lg, its words by message id (c14, c25).

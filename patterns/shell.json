@@ -12,8 +12,8 @@
         },
         "sokkel-tui": {
             "state": "partial",
-            "as_of": "ab44f08",
-            "note": "The frame on its runtime (app::run_shell): the rail with its drawer below md under the scrim, the top bar, the status line, the banner's slot, the side panel as a column and a sheet below lg, full screen, the palette on Ctrl+K, settings over the page with its back stack, the account menu as principle 9 has it (Appearance opens Settings there, no scheme of its own; 9d2862c), the shortcuts dialog (?), the search (/), one focus through the frame and the page, a route change moving the focus to the page's first stop, a page taller than its view scrolling; below md the menu button a stop that opens the drawer, Tab kept inside the open drawer with the account a stop in it, Escape back to the menu button (7d37124, ab44f08); words by message id and the status vocabulary. Not yet: the panel toggle (none is drawn; parts/side-panel)."
+            "as_of": "e8bdfc9",
+            "note": "The frame on its runtime (app::run_shell): the rail with its drawer below md under the scrim, the top bar, the status line, the banner's slot, the side panel as a column level with the top bar from lg and a sheet below it, the panel toggle in the window's top-right corner (over the top bar's end while the panel is closed or a sheet, in the panel head's corner while it is an open column; a stop after the top bar's, Enter or Space; its name by message id in ShellWords; its glyph sokkel-tui's own until glyphs.json has panel-right, proposal c25), full screen, the palette on Ctrl+K, settings over the page with its back stack, the account menu as principle 9 has it (Appearance opens Settings there, no scheme of its own; 9d2862c), the shortcuts dialog (?), the search (/), one focus through the frame and the page, a route change moving the focus to the page's first stop, a page taller than its view scrolling; below md the menu button a stop that opens the drawer, Tab kept inside the open drawer with the account a stop in it, Escape back to the menu button (7d37124, ab44f08); words by message id and the status vocabulary. Not yet: the panel's strip at its foot, and the rail narrowing to its icons between lg and xl while the panel is open."
         }
     },
     "summary": "The frame every sokkel app has, on every target: the rail of places on the left, a thin top bar with the trail, search and palette, the page with its header as the one thing that scrolls, the settings dialog on its own route over the page, the status foot, and the states a page's read lands in.",
@@ -290,9 +290,21 @@
         },
         {
             "renderer": "sokkel-tui",
-            "what": "not built yet",
-            "spec": "This spec.",
-            "today": "As of ab44f08, drawn on its runtime with the side panel, the banner's slot, the drawer under its scrim (T2) and kept by the keyboard, the account menu as principle 9 has it, words by message id and the status vocabulary. Not yet: the panel toggle (none is drawn)."
+            "what": "panel toggle glyph",
+            "spec": "PanelRight, 16.",
+            "today": "As of e8bdfc9, sokkel-tui's own ◨ (ASCII ]): glyphs.json has no panel-right (proposal c25)."
+        },
+        {
+            "renderer": "sokkel-tui",
+            "what": "the sheet",
+            "spec": "Below 1024 a sheet from the window's end, full height, the toggle over it.",
+            "today": "As of e8bdfc9, the sheet stands under the top bar, the toggle over the bar's end above the scrim."
+        },
+        {
+            "renderer": "sokkel-tui",
+            "what": "the panel's strip and the rail",
+            "spec": "The panel's strip at its foot, and the rail narrowed to its icons between 1024 and 1280 while the panel is open.",
+            "today": "As of e8bdfc9, neither is drawn."
         }
     ]
 }
