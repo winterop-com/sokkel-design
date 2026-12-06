@@ -13,9 +13,10 @@ Sources: sokkel-ui `packages/core/src/components/DataTable.tsx` (`DataTableProps
 ## Anatomy
 
 **frame**, then the **bar** (search, tools, count, sort menu in the grid view, Table/Grid switch,
-columns menu), which becomes the **selection bar** while rows are selected. Under it the **head**
-row, which stays put while the rows scroll. Then the **rows**: a select box, the cells (the first
-stays put while rows scroll sideways) and a menu button at the end. **Group heads**, a row's
+**columns button**, which opens the **columns menu**), which becomes the **selection bar** while
+rows are selected. Under it the **head** row, which stays put while the rows scroll. Then the
+**rows**: a select box, the cells (the first stays put while rows scroll sideways, led by a row's
+**grip** while the rows reorder) and a menu button at the end. **Group heads**, a row's
 **detail**, **placeholder** rows, the **empty** line or the **failure**, and the **foot** (count,
 pager, Load more). Stacked, each row is a **card**: leads, the title, a labeled line per column, and
 the secondary facts on its last line.
@@ -178,10 +179,13 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
   always open, a Tab stop per cell, a save per keystroke) until those land, then becomes this table.
 - **sokkel-tui:** as of 9d7f886: partial. Rows reorder on , and . and by a grip's press and drag
   (onReorder), F2 and any character but , and . opening a cell where the rows reorder (C29); the
-  columns menu from the bar's Columns button (shown, hidden and moved columns, Up from the head row
-  reaching it); a select editor and words by message id (c14); a head wraps to two rows where it
-  must (layout.headLines); in sixteen colors the selected row in reverse video. Not yet: the date
-  editor and the grid view.
+  columns menu shows, hides and moves columns; a select editor and words by message id (c14); a head
+  wraps to two rows where it must (layout.headLines); in sixteen colors the selected row in reverse
+  video. Where it differs from the cells note (open questions, C30): the grip stands after a
+  detail's chevron, and after the box in a card, in `ring` while held; the Columns button is its
+  words, reached by Up from the head row (or the first row where no head sorts) rather than by Tab;
+  a column that does not hide is an inset row, unticked. Not yet: the date editor and the grid
+  view, with the bar over stacked cards and its sort menu.
 - **sokkel-ui, counts:** formatted with `en-US` in `WORDS`.
 
 ## Group heads

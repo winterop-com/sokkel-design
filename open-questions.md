@@ -402,6 +402,55 @@ written into rail's `cells`, `index.json`'s cell rules and principle 17:
 sokkel-tui differs where rail's `drift` says: no reordering, and a foot of the account alone. Done
 in the contract.
 
+### C30. The table's row grip, its Columns button and menu in cells
+
+From the proposal's section c30: table's `cells` named `grip-vertical` but said nothing of where a
+grip stands, and nothing of the bar's Columns button or its menu, which sokkel-tui drew by its own
+reading. **Decided** (2026-12-06), on the owner's delegation, point by point; written into table's
+`cells`, `glyphs.json`, `index.json`'s cell rules and principle 17:
+
+- **The grip:** two columns, the glyph and a gap, as sokkel-tui reads it and as the select column is
+  read (`cells.pieces.grip`). Its place is the web's: it leads the row's first cell, after the
+  select column and before a detail's chevron, and leads a card's title line before its box
+  (sokkel-ui draws grip, box, chevron in a card, and the grip before the tree control in a cell);
+  the head's first label stands two columns in to match. `muted-foreground` at rest, `foreground` on
+  hover under the pointer and while a press holds it, as the web's held grip keeps its hover look;
+  not `ring`, which in cells is keyboard focus's ink (T4), two columns from the row's own
+  `focus-mark`. No stop, `,` and `.` its keys (C29). A drag moves the held row a place each time
+  the pointer passes another row, so the row stands where it will land and no drop line is drawn.
+- **The Columns button's glyph:** `glyphs.json` names `columns-3`, the icon sokkel-ui draws (lucide
+  `Columns3` in an `icon-sm` button): Nerd Font `nf-cod-split_horizontal` (U+EB56), since no codicon
+  draws three columns and the box split side by side stands for them, `▥`, ASCII `|`. The button is
+  that icon alone, three columns with its glyph a column in from each end as the top bar's menu
+  button, its name (`columns`) in the status line on focus (the glyphs' rule for an icon alone), as
+  C25 gave the panel toggle its icon. The words would draw a button nine columns wide that the web
+  does not have, on a bar that also holds the search and the count.
+- **Reaching it:** a Tab stop of its own, as every control in the bar is on the web; the table stays
+  one stop for its head and rows, which the keyboard list already says. Up from the head row (or
+  from the first row where no head sorts) does not reach it: on the web it does nothing there, a
+  path only one renderer offers is one a reader cannot learn from another, and Escape closing the
+  menu onto its button wants the button to hold focus as a stop anyway. The keyboard list needs no
+  line, the bar's controls being ordinary stops.
+- **The menu:** sokkel-tui's reading, with one change (`cells.pieces.columnsMenu`). sokkel-ui draws
+  a popover of check boxes and two move buttons a row, each a Tab stop; in cells it is read as a
+  dropdown menu's popup, 30 columns (256 px), under the button and lined up with its end, its title a
+  label row, a check row a column, Up, Down, Home and End moving the highlight, Space or Enter
+  showing or hiding, Escape closing it onto the button. A column that does not hide keeps its tick
+  in `muted-foreground`, the web's disabled box, rather than an inset row, which would read as a
+  hidden column. The move chevrons stand at the row's end, the ends' missing ones blank. `,` and `.`
+  move the highlighted column a place up and down in place of its two buttons: the C29 rule names a
+  move a spec gives Alt with an arrow, so it now names a menu row's move buttons too, in
+  `index.json`'s cell rules and principle 17. The status line names the moves with their keys.
+- **Stacked cards:** no columns menu, as the web: sokkel-ui offers it in the table view only, and
+  stacked cards are its grid, every column a line of the card. The web keeps the bar over stacked
+  cards (the search, the count and the grid's sort menu), which sokkel-tui does not draw yet; that
+  stays with the grid view in the drift.
+
+sokkel-tui differs where table's `drift` says: the grip after a detail's chevron and after a card's
+box, in `ring` while held; the Columns button drawn as its words and reached by Up rather than Tab;
+a column that does not hide an inset row; and, as before, the date editor and the grid view. Done
+in the contract.
+
 ### T1. The sixteen-color paints
 
 The `ansi-*` tokens say what each of the sixteen indices looks like in a sokkel terminal. They do not
