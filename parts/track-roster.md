@@ -61,6 +61,13 @@ Sources: sokkel-ui `packages/core/src/components/TrackRoster.tsx`, `packages/cor
   it was. affiliation_menu() makes each card's affiliation a menu. TrackRosterState holds the
   search, filters, sort and folded groups. Once a row is pressed or reached by Tab, ArrowUp and
   ArrowDown move the active row past the heads and folded rows, the keyboard focus following it.
-- sokkel-tui, as of f137bfe: partial. As proposal c17 reads it: its own list in the table's look (a
-  card is two rows), the bar with search, count and sort, the group heads folding. Not yet: the filter
-  bar (the filters are held in the roster's state).
+- sokkel-tui, as of 08d710e: built. As proposals c17 and c31 read it: its own list in the table's
+  look (a card is two rows), the bar with search, count and sort, and under them the filter bar
+  (FilterBar, after sokkel-ui's FilterBar and FilterChip) on the affiliation (each value with its
+  dot), the kinds there are (each with its shape) and, when a track has one, the states: a chip a
+  filter (the field's control while nothing is ticked; set, the facet and operator in
+  muted-foreground and the value on accent, its edge primary, with a remove), Filter or plus (Add
+  filter) and Clear all, wrapping onto more rows; the fields menu and each filter's editor (is any
+  of, is none of, then the values ticked) are dropdown menus over the list. Tab goes the search, the
+  sort, the bar's stops, the list. The group heads fold. RosterState holds the search, the filters,
+  the sort and the folded groups.
