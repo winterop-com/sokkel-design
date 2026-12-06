@@ -6,6 +6,7 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- letter: sokkel-egui draws it (8cfcd03), with no drift.
 - table: sokkel-tui reorders rows on , and . (C29), opens a cell on F2 and draws the columns menu
   (9d7f886, proposal c30); the date editor and the grid view remain.
 - rail: sokkel-tui follows C29 (5341188): reordering on , and . and its foot items; no drift left.
