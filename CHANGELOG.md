@@ -6,6 +6,14 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- filter-chip, filter-bar: new parts, stable, as sokkel-ui's FilterChip and FilterBar draw them,
+  each with its cells note, as sokkel-tui's proposal c31 asks (open questions, C31): the chip's
+  unset and set looks as variants, so the set edge (primary/40 over accent) and the face's wash have
+  opaque forms; Add and Clear all in muted-foreground as the bar's own paints; the fields menu and a
+  filter's editor read as dropdown menus in cells, with a search row past eight rows. sokkel-ui
+  built; sokkel-egui and sokkel-tui partial, their drift recorded.
+- Glyphs: list-filter (c31).
+- track-roster: its bar names parts/filter-bar; sokkel-tui's filter-menu drift moves there.
 - track-roster: sokkel-tui draws its filter bar (08d710e, proposal c31); the menus have no search
   yet.
 - board-item-panel: sokkel-egui draws it (e774c88); two drift entries record where it differs.
