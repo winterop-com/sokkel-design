@@ -68,6 +68,9 @@ Side padding 1 column, pieces 1 column apart. Glyphs: `box`, `triangle-alert`, `
 
 ## Where each renderer stands
 
-- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-egui, as of f03adfa: built. DepartureBoard after sokkel-ui's layout: one grid for the head
+  and rows, 7 columns from 672 of its own width and 4 below it, sides 12 widening to 16 from 768.
+  The board is a region, its rows a list, and each row one list item that says the whole departure:
+  time, line, destination, Track and its number, stops or note, operator, then the status.
 - sokkel-tui, as of c927669: built. As its cells note says, with the replacement-bus and middle-dot
   glyphs.
