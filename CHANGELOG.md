@@ -6,6 +6,7 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- track-roster: sokkel-egui draws it (27a4934); four drift entries record where it differs.
 - Glyphs: panel-right, the shell's panel toggle (lucide PanelRight; nf-cod-layout_sidebar_right,
   ◨, ASCII ]), as sokkel-tui's proposal c25 asks (open questions, C25 and C26).
 - Breakpoints: xl, 1280 px (sokkel-ui's Shell asks (min-width: 80rem)), from which the rail keeps
