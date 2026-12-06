@@ -53,9 +53,10 @@ Sources: sokkel-ui `packages/core/src/components/PictureZones.tsx`.
 ## Where each renderer stands
 
 - sokkel-egui: built as of f75a8a6.
-- sokkel-tui, as of ba9edff: built. Drawn as sokkel-tui's proposal c28 reads it in cells (the spec
-  has no cells note): regions and lines over the app's picture stepped through cells as the map's
-  lines, picked in the heavier glyphs, a line dashed two cells of three; each name a one-row chip
-  above its first point that no line crosses; the picked zone's handles (one cell, status-dot on
-  terminal), Tab, an arrow to the next cell, a press and a drag; drawing point by point with the
-  hint and the ring round the layer; presses picking a zone. On the video sheet.
+- sokkel-tui, as of ba9edff: built, drawn as proposal c28 reads it, which the cells note now holds
+  (open questions, C28), with three differences. A region's fill is read from the key the paints
+  no longer hold, so a warning or critical region has none and a picked one keeps the rest fill,
+  where the cells take its tone's flat ground at rest and picked. No key takes the larger step
+  (Shift with an arrow, PageUp, PageDown, Home and End), since the part reads no Shift on an arrow
+  and binds none of the four. Its diagonals and heavier lines are drawn by hand in glyphs.json's
+  forms, not read from it.

@@ -6,6 +6,14 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- picture-zones: its cells note, as sokkel-tui's proposal c28 asks (open questions, C28): outlines
+  stepped through cells, a cell as the arrow's least step, the larger step on Shift with an arrow
+  where reported and on PageUp, PageDown, Home and End, and a press on the last point's cell
+  finishing. Each tone (primary, warning, critical) is a variant whose paints resolve its fill at
+  rest and picked (`picture-zones.<tone>.rest.container`, `.selected.container`), in place of
+  `picture-zones.base.rest.region`. Its sokkel-tui drift says where sokkel-tui differs from the note.
+- Glyphs: line-rising and line-falling (c28). Cell rules and principle 17: a larger step on Shift
+  with an arrow is also PageUp and PageDown, with Home and End across for a point moving both ways.
 - clip-timeline: sokkel-tui follows its cells note (ad6784e); its four drift entries are gone.
 - picture-zones: sokkel-tui draws it (ba9edff) as its proposal c28 reads it in cells; three drift
   entries record the region fill, the arrow's step and the crosshair pointer.
