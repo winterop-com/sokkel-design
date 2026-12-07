@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+Pinned sokkel-ui at a70f093, its main after #982 (the filter chip's focus ring, the dictation word
+  and the pin catch-up), in place of that PR's branch commit.
 sokkel-tui's follow-ups to C32, C33, C35 to C38 recorded as drift on table, dashboard panel, code editor,
   chart, composer and camera wall; stale "not built yet" drift dropped from chip and problem.
 sokkel-tui's composer takes a drop, dictation and a video's dialog.
