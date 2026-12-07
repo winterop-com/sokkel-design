@@ -6,6 +6,14 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- agenda, repeat-field, secret-field: the phrases that formatted have catalog messages (sokkel-ui's
+  locale round): `agenda.day`, `repeatField.weekly`, `yearly`, `weekday`, `weekdayName`, `describe`
+  and `lastDay`, and `secretField.setWhen`, its relative time a node the message puts in its place.
+  A date in their English is written as the messages write it in en-US: "Thursday, December 3",
+  "Every year on December 3", "March 3, 2027". `describe` takes the rule worked out (its frequency,
+  every so many, the weekdays listed in the locale, the first day and its day of the month), sampled
+  for each frequency. sokkel-egui and sokkel-tui carry it as drift until they read the messages.
+- Pin: sokkel-ui at 15667af, the branch carrying it.
 - text-field: busy is no longer proposed: sokkel-ui's TextField takes `busy`, the value held read
   only with a spinner at the control's end, before the issue mark, and Enter and Escape calling
   nothing until it is done. The spec gains the `busy` option, the spinner piece (muted-foreground,

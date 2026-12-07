@@ -122,8 +122,14 @@ argument is written in the locale, a year with `::group-off`; the specs' samples
 words that had no catalog message have one: `letter.to` (the recipients listed in the locale),
 `secretField.replaceLabel` (given the label as it reads mid-sentence), `repeatedGroup.item` (the
 place from 1) with `itemAction`, `first` and `last`, every schema issue (`schema.*`, `sayIssue`),
-and the panel's column names (`panel.*`). `secretField.setWhen` takes the live relative time (a
-node) and `schemaForm.say` an issue and a schema, so they still format, `null` in their specs.
+and the panel's column names (`panel.*`). `secretField.setWhen` takes the live relative time as a
+node, which the message puts in its place (`Set {when}`), and `schemaForm.say` says through
+`schemaIssue.*` (sokkel-ui's locale round, 2026-12-07). In the same round the agenda's `day` and the
+repeat field's `weekly`, `yearly`, `weekday`, `weekdayName`, `describe` and `lastDay` gained
+messages: a phrase that formatted now takes its values worked out (the weekdays listed in the locale,
+the frequency and count chosen) and writes its dates as date arguments, and the English writes a date
+as the messages do in en-US ("Thursday, December 3"). `filterBar.number` and `date` stay `null`: they
+only write a value in the locale, with no word to translate.
 SecretField wears the issue edge and the invalid ring in a field; YesNoField draws the issue's edge
 on its choice and PeriodPicker on its trigger (`data-field-edge="own"`); RepeatedGroup's shut Moves
 stay reachable and say why; TreeSelect drops `actions` and its Clear has the focus outline;

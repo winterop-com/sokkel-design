@@ -66,10 +66,10 @@ other typed fields do (parts/date-field).
 
 ## Words
 
-parts/text-field's words, then `set` Set, `setWhen` Set {when} (`when` is the relative time, a
-node, so the catalog holds no message for it), `replace` Replace, `replaceLabel` Replace {label}
-(a label that opens on a capitalized word is lowercased there, as mid-sentence: "Replace
-password"; "API token" stays: "Replace API token"; no catalog message either), `cancel` Cancel,
+parts/text-field's words, then `set` Set, `setWhen` Set {when} (`secretField.setWhen`; `when` is the relative time, a
+node, which the message puts in its place), `replace` Replace, `replaceLabel` Replace {label}
+(`secretField.replaceLabel`; a label that opens on a capitalized word is lowercased there, as
+mid-sentence: "Replace password"; "API token" stays: "Replace API token"), `cancel` Cancel,
 `show` Show, `hide` Hide.
 
 ## In cells
