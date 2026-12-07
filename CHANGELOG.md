@@ -6,6 +6,7 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Pin: sokkel-ui at 9cb709f, its main after #986 (the locale round), which also carries #984 and #985.
 - agenda, repeat-field, secret-field: the phrases that formatted have catalog messages (sokkel-ui's
   locale round): `agenda.day`, `repeatField.weekly`, `yearly`, `weekday`, `weekdayName`, `describe`
   and `lastDay`, and `secretField.setWhen`, its relative time a node the message puts in its place.
