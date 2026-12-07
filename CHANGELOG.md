@@ -6,6 +6,32 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+sokkel-tui's follow-ups to C32, C33, C35 to C38 recorded as drift on table, dashboard panel, code editor,
+  chart, composer and camera wall; stale "not built yet" drift dropped from chip and problem.
+sokkel-tui's composer takes a drop, dictation and a video's dialog.
+sokkel-tui's code editor selects, matches brackets and finds.
+sokkel-tui draws the kiosk pattern.
+sokkel-tui draws the camera wall's wake and facts.
+sokkel-tui draws bars, gauges, a heatmap, a donut and a funnel.
+sokkel-tui's filter bar follows C31.
+sokkel-tui's filter chips follow C31.
+sokkel-tui draws an arranged grid's tools.
+sokkel-tui draws the table's date editor and grid view.
+sokkel-egui draws the kiosk pattern.
+sokkel-egui's filter bar follows its spec.
+sokkel-egui's filter chip follows its spec.
+sokkel-egui draws the map ruler.
+sokkel-egui draws map coordinates.
+sokkel-egui draws the map compass.
+sokkel-egui draws the zone layer.
+sokkel-egui draws the track layer.
+sokkel-egui draws the link layer.
+sokkel-egui draws the coverage layer.
+sokkel-egui draws map go-to.
+sokkel-egui draws map follow.
+sokkel-egui draws the call bar.
+sokkel-egui draws the call stage.
+sokkel-egui draws the call tile.
 - composer: `dictation.refused` reads "The microphone is not allowed. Allow it to dictate.", as
   sokkel-ui now words it for any renderer (open questions, C37); the id is unchanged.
 - filter-chip: sokkel-ui rings keyboard focus (open questions, C31): on the face the whole chip

@@ -107,6 +107,8 @@ the foot and the spans. Loading, empty, failed with Retry, and the stale mark ar
 
 ## Where sokkel-tui differs today
 
-As of f137bfe, partial: As proposal c4 reads it, with the app's actions, the panel menu's own items,
-the expanded dialog, the tool keys and stops, and its words by message id (c14). Not yet: an arranged
-grid's grip, size and remove.
+As of c092eec, built. As proposal c4 reads it, with the app's actions, the panel menu's own items,
+the expanded dialog, the tool keys and stops, and its words by message id (c14); an arranged grid's
+grip, size and remove as proposal c35 reads sokkel-ui's DashboardArrange: , and . (and the arrows)
+on the grip, a drag moving the panel live, the size menu's six widths, a second head row in a narrow
+panel. The size glyph is sokkel-tui's own (no stretch-horizontal in glyphs.json).

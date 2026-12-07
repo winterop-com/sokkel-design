@@ -110,3 +110,18 @@ Dictation, mentions, dropped files, and audio and video attachments are not draw
   or onCancel. The within ring shows only while the text has focus, not a control. The corners do not
   ease between pill and box. On a touch screen Enter still sends. Below 768 the buttons are not finger
   squares. ComposerWords lacks drop, cancel, close and the dictation and mention words.
+
+## Where sokkel-tui differs today
+
+As of a8f6518, built. As proposal c16 reads it, stacked and inline, files as one-row chips; the line
+feed (Ctrl+J) breaks a line where Shift+Enter is not reported. The mention list (c16, 9), as the
+cells note says. As proposal c37 reads the rest: with attach, a paste of nothing but paths to files
+that exist is the drop (accept read by the file's name, the taken files to onAttach and the rest to
+onRefuse), never typed; no over state or drop overlay, since a terminal reports no drag over, and
+words.drop said in the status line after attach's name. Dictation is the app's (the renderer has no
+microphone): the microphone a three-column ghost before Send, a secondary check while it hears, shut
+while it transcribes; attach its cancel; the strip in the tools' place (status-dot in critical, the
+level in spark-levels or the words heard pinned to the end, the time in muted-foreground;
+transcribing, the spinner); a failure's rows over the controls in critical-ink at the help role;
+Escape cancels; Send waits. A video's chip carries the play mark and opens an lg dialog titled by
+the file, its 16:9 body handed back for the app's video.

@@ -151,6 +151,11 @@ flat in both modes.
   painter: the series order, grid lines, axes, tooltips, and 7 kinds from rows (bar, line, area, pie,
   donut, heatmap, scatter). The other kinds, statuses, steps, marks, and a legend that hides and
   emphasizes series are not drawn yet.
-- **sokkel-tui:** as of f137bfe: partial. The time series panel's lines and areas, stacked and stepped
+- sokkel-tui, as of a8f6518: partial. The time series panel's lines and areas, stacked and stepped
   series, the legend hiding series, marks and targets, the tooltip said in the status line, on the
-  chart paints (c14). Not drawn: the other kinds, for which its cells note has no reading yet.
+  chart paints (c14); and, by proposal c36, bars up and along (grouped and stacked, in eighth
+  blocks), a waterfall, a gauge on the meter's track, a bar gauge, a heatmap in the scale's flat
+  colors (one color in four shades), a donut as a bar of its slices and a funnel, each saying its
+  tooltip in the status line and hiding what its legend names. Not drawn: pie (the donut's bar),
+  scatter, histogram, boxplot, bullet, radar, rose, rings, dual, treemap, sunburst, sankey,
+  calendar, parallel, stream, range, fan, linked and the candlestick.

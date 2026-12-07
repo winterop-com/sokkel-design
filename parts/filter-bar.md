@@ -167,15 +167,23 @@ focus-ring-end in ring in the column beside its ends (T4); on a remove, inside t
 ## Where each renderer stands
 
 - sokkel-ui, as of 2035b63: built.
-- sokkel-egui, as of e774c88: partial. FilterBar with FilterField and Filter (text, set, number and
-  date fields, every operator, saidFilter's wording), drawing its own chips, Filter with list-filter
-  or plus, Clear all muted, the fields menu and each filter's editor (Segmented over the value) as
-  popups; the track roster's bar holds it. No search over the fields or a set's values, colors from
-  color_at rather than the paints, words fixed English, and no focus outline on a chip or its clear.
-- sokkel-tui, as of 08d710e: partial. FilterBar as proposal c31 reads it, set fields only: the
-  chips, Filter or plus and Clear all wrapping, the fields menu and a set's editor as one dropdown
-  menu (the operators as radio rows over the values), each chip, remove and button a Tab stop with
-  its ring, the chip's words said in the status line. The track roster's bar holds it.
+- sokkel-egui, as of c1d312d: built. FilterBar with FilterField (text, set, number with its unit,
+  date) and Filter, each filter a FilterChip whose editor is the field's operators as a segmented
+  Compare over the value; Filter with list-filter or plus alone, and Clear all, one piece wrapping
+  together, in filter-bar.base.<state>.add and .clear; the fields menu and a set's values with a
+  search past eight rows (words.noField, words.empty); Enter in a value's field closes the editor,
+  an editor closed empty takes its filter away; words from filterBar.* in the app's Catalog (remove,
+  label and operator said); keyboard focus rings each chip's face and remove, Add and Clear all. The
+  track roster's bar holds it.
+- sokkel-tui, as of a8f6518: built. FilterBar on text, set, number and date fields with each type's
+  operators (or the field's own): the chips (parts/filter-chip), Add (list-filter and Filter, the
+  icon left out in ASCII; plus alone with filters, addMore in the status line) and Clear all in
+  filter-bar.base.<state>.<add|clear>, one piece for the flow; the fields menu (30 columns) and each
+  editor (38) as dropdown menus, the operators as radio rows, a set's values as check rows, a
+  value's field as a text field's control row (a range's From and To with an en dash, a number's
+  unit after it, a date typed as YYYY-MM-DD); a search row past eight rows. Each chip, remove and
+  button a Tab stop with its ring, the chip's words in the status line. A value's format is
+  FilterBarWords' number and date, not a per-field format. The track roster's bar holds it.
 
 ## Where the renderers differ today
 

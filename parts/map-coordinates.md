@@ -40,6 +40,19 @@ Sources: sokkel-ui `packages/maps/src/MapCoordinates.tsx`, `packages/maps/src/ge
 
 ## Where each renderer stands
 
-- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-egui, as of d9bd396: built. MapCoordinates after sokkel-ui-maps', drawn after MapView::show
+  in the map's layer and the scheme the map wears, in its corner (MapCorner, the bottom left by
+  default; 12 in, over the credits when the basemap has them): a chip of card at 95% with a 1 ring
+  of foreground at 10% outside it and elevation-surface under it, radius-control, padded 8 across
+  and 4 down, its parts 12 apart. The scale bar first: the round length (1, 2 or 5 times a power of
+  ten, round_scale) that fits in 96, measured across 100 at the map's middle along the great circle
+  each frame, its words in text.2xs set solid in muted-foreground, 2 over a 1 rule in foreground at
+  70% as wide, its ends turned up 4; then the pointer's position in text.xs in tabular figures in
+  card-foreground, latitude first to four places (60.3913° N, 5.3221° E) or CoordinateFormat::Dms
+  (60° 23′ 29″ N, 5° 19′ 20″ E), or format_position's own writing, at least 176 wide;
+  words.offscreen in muted-foreground while the pointer is off the map. Said as a group named
+  words.label, its position as a label. DistanceUnit km (meters below a kilometer), mi or nmi (NM);
+  scale(false) leaves the bar out. MapCoordinatesWords holds label, offscreen and the hemispheres'
+  letters (Hemispheres: north, south, east, west).
 - sokkel-tui, as of f137bfe: built. As proposal c17 reads it: one row, the scale bar in box glyphs
   with its words after it, the position at least 21 columns.

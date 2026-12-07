@@ -9,10 +9,17 @@
         "tooltip": {"symbols": ["tooltip"], "reason": "A function on a Response, egui's own idiom for a tooltip."}
     },
     "sokkel-tui": {
-        "chart": {"symbols": ["TimeSeriesPanel"], "reason": "The time series panel is the chart it draws so far."},
+        "chart": {
+            "symbols": ["TimeSeriesPanel", "ChartPanel"],
+            "reason": "The time series panel and the chart panel together draw its kinds."
+        },
         "tooltip": {
             "symbols": null,
             "reason": "Said in the status line while its trigger has focus (principle 23), with no type of its own."
+        },
+        "filter-chip": {
+            "symbols": ["FilterBar"],
+            "reason": "Drawn by the filter bar, which owns its chips' state; there is no chip type of its own."
         }
     }
 }
