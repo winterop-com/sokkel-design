@@ -6,6 +6,13 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- text-field: busy is no longer proposed: sokkel-ui's TextField takes `busy`, the value held read
+  only with a spinner at the control's end, before the issue mark, and Enter and Escape calling
+  nothing until it is done. The spec gains the `busy` option, the spinner piece (muted-foreground,
+  standing on the field), its layout and the end padding while both show (64); sokkel-ui built.
+- table: counts in sokkel-ui's English words follow the app's locale where the catalog does not say
+  the word; its drift is gone and sokkel-ui is built.
+- Pin: sokkel-ui at ce337be, the branch carrying both.
 sokkel-tui follows the contract's answer for the camera-wall.
 sokkel-tui follows the contract's answer for the composer.
 sokkel-tui follows the contract's answer for the chart.
