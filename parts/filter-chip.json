@@ -128,7 +128,11 @@
             "means": "Keyboard focus on the face or the remove button.",
             "reached": "Tab",
             "on": "keyboard",
-            "sokkel-ui": "No focus style of its own: the browser's outline in ring/50 (base.css), which the chip's overflow-hidden clips (open questions, C31)."
+            "effect": {
+                "piece": "container",
+                "ring": {"color": "ring", "width": "focus-ring-width", "offset": "focus-ring-offset"}
+            },
+            "sokkel-ui": "Under :focus-visible only. Focus on the face rings the whole chip outside its edge, as a button's ring, drawn by the chip (has-[>:first-child:focus-visible]:outline-focus outline-offset-focus outline-ring) so its overflow-hidden cannot clip it; focus on the remove button rings the button inside itself (focus-visible:outline-focus outline-offset-focus-inset outline-ring), its remove focus paint (open questions, C31)."
         }
     },
     "variants": {
@@ -161,7 +165,10 @@
         "chevron": {"rest": {"ink": "muted-foreground"}},
         "remove": {
             "rest": {"rule": "primary/30", "ink": "muted-foreground", "note": "The rule is its start edge (border-l)."},
-            "hover": {"ground": "hover", "ink": "foreground"}
+            "hover": {"ground": "hover", "ink": "foreground"},
+            "focus": {
+                "ring": {"color": "ring", "width": "focus-ring-width", "offset": "focus-ring-offset", "inset": "all"}
+            }
         }
     },
     "keyboard": [

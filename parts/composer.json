@@ -333,7 +333,7 @@
         "dictation.recording": "Listening",
         "dictation.transcribing": "Transcribing",
         "dictation.level": "Voice level",
-        "dictation.refused": "The microphone is not allowed. Allow it for this site to dictate.",
+        "dictation.refused": "The microphone is not allowed. Allow it to dictate.",
         "dictation.missing": "No microphone was found.",
         "dictation.failed": "What was said could not be turned into text. Try again.",
         "mentions.label": "People to mention",
@@ -360,7 +360,7 @@
         "dictation.level": {"id": "composerDictation.level", "en": "Voice level"},
         "dictation.refused": {
             "id": "composerDictation.refused",
-            "en": "The microphone is not allowed. Allow it for this site to dictate."
+            "en": "The microphone is not allowed. Allow it to dictate."
         },
         "dictation.missing": {"id": "composerDictation.missing", "en": "No microphone was found."},
         "dictation.failed": {

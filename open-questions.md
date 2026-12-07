@@ -111,7 +111,8 @@ These were found while writing the specs. Nothing was changed.
 | sokkel-ui chart legend | A hidden series' entry fades to a literal 60 percent (`opacity-60`), where a faded control uses `disabled-opacity` | **Decided:** `disabled-opacity`. Done in sokkel-ui (`parts/chart`) |
 | sokkel-ui `DashboardPanel`, `StatPanel` | The panel's tools keep their focus outline `focus-ring-offset` off, the stat tile's tools none; the panel's edge is `border-strong`, the tile's `border` | **Decided:** one: the panel's `border-strong` edge and its tools' focus outline, `focus-ring-offset` off. Done in sokkel-ui (`parts/stat-panel`) |
 | sokkel-ui `StatPanel` | The target meter's track and fill are `bg-current` (the reading's run-time tone) at 15 percent and in full, with no token | **Decided:** the track is `muted` (`on-fill` at 25 percent on a filled tile); the fill keeps the reading's run-time color. Done in sokkel-ui (`parts/stat-panel`, `track`) |
-| sokkel-ui `Composer` | `composerDictation.refused` says "Allow it for this site to dictate.": a site is a browser's, and every renderer reads this catalog (principle 24), so a terminal or desktop app says a site it has none of (C37) | **Open** for sokkel-ui: word it for any renderer, for example "The microphone is not allowed. Allow it to dictate." Meanwhile an app outside a browser passes its own word; the contract follows the catalog at its next pin (`parts/composer`) |
+| sokkel-ui `FilterChip` | The chip's face and its remove button set no focus style, and the browser's outline (`ring/50`) was clipped by the chip's `overflow-hidden` (C31) | **Done** in sokkel-ui, under `:focus-visible` only: focus on the face rings the whole chip outside its edge, as a button's ring (`ring`, `focus-ring-width`, `focus-ring-offset`), drawn by the chip so its `overflow-hidden` cannot clip it; focus on the remove rings the button inside itself. Now the focus state's effect and the remove's `focus` paint (`parts/filter-chip`) |
+| sokkel-ui `Composer` | `composerDictation.refused` said "Allow it for this site to dictate.": a site is a browser's, and every renderer reads this catalog (principle 24), so a terminal or desktop app said a site it has none of (C37) | **Done** in sokkel-ui: "The microphone is not allowed. Allow it to dictate.", the id unchanged (`parts/composer`). `videoPlayer.unsupported` ("in this browser") and `map.unavailable` ("This browser cannot draw the map") name a browser too, but they are browser-only wording: only the web's video player and its WebGL map say them, neither is a part of the contract, and a renderer without a browser has no such failure, so they stay |
 
 ### Words and their message ids, and this round's findings
 
@@ -501,8 +502,9 @@ draws it, with its `cells`), their resolved paints and `glyphs.json`:
   remove's in the column before its X and the chip's end column. Removing a filter puts focus on the
   chip now in its place, else Add; Clear all on Add. Finding for sokkel-ui: its chip's face and
   remove set no focus style, and the browser's outline (`ring/50`) is clipped by the chip's
-  `overflow-hidden`; the spec records it (`filter-chip`'s focus state) and asks sokkel-ui for the
-  button's focus outline, which would then be a paint here.
+  `overflow-hidden`. **Resolved** in sokkel-ui: under `:focus-visible` the face rings the whole chip
+  outside its edge, as a button's ring, and the remove rings itself inside; `filter-chip`'s focus
+  state carries the ring as its effect and the remove's `focus` paint.
 - **6, the words:** sokkel-tui's reading, as sokkel-ui's `saidFilter`: one value with `is` or `is
   not`, more with `is any of` or `is none of`; one or two labels, or the first and `more` (`Friend
   +2`); a number or a date formatted in the locale (`number`, `date`, no catalog message), a range
@@ -838,9 +840,9 @@ point by point; written into composer's `cells` (its note and the `attach`, `dic
   words heard in `muted-foreground`, as the web's. **`dictation.refused`:** the word is sokkel-ui's
   (`composerDictation.refused` in its catalog, "Allow it for this site to dictate."), and every
   renderer reads that catalog (principle 24), so the contract does not change it and allows no
-  renderer phrase of its own. It is a finding for sokkel-ui (Findings that need a call): word it
-  for any renderer. Until it does, an app outside a browser passes its own `dictation.refused`, as
-  every word is the app's (principle 16).
+  renderer phrase of its own. It was a finding for sokkel-ui (Findings that need a call): word it
+  for any renderer. **Resolved** in sokkel-ui: "The microphone is not allowed. Allow it to
+  dictate.", which the contract carries from its pin.
 - **4, the video:** sokkel-tui's reading. A file's row with `play` before its name, one stop as
   every file: Enter and Space play it, Delete and Backspace remove it; played, parts/dialog at `lg`
   titled by the file, closed by `close`, its 16:9 body (C10) on `terminal` handed to the app for

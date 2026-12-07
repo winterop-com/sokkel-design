@@ -63,7 +63,9 @@ Sources: sokkel-ui `packages/core/src/components/FilterChip.tsx`, `packages/core
 - hover: The pointer is over the face (washed in hover) or the remove button (washed, its X in
   foreground).
 - open: Its menu or editor is open: the face washed as on hover.
-- focus: Keyboard focus on the face or the remove button.
+- focus: Keyboard focus on the face or the remove button. On the face, the whole chip is ringed
+  outside its edge, as a button: `ring`, `focus-ring-width` wide, `focus-ring-offset` off; on the
+  remove button, the same ring inside the button. Keyboard focus only.
 - unset at rest: ground `field`, edge `input`, ink `foreground`. Nothing chosen and no value: the
   field's ground and edge (bg-field, border-input), the facet in foreground.
 - set at rest: ground `accent`, edge `primary/40`, ink `foreground`. A value said: the accent's wash
@@ -77,6 +79,7 @@ Sources: sokkel-ui `packages/core/src/components/FilterChip.tsx`, `packages/core
 - chevron at rest: ink `muted-foreground`.
 - remove at rest: rule `primary/30`, ink `muted-foreground`. The rule is its start edge (border-l).
 - remove at hover: ground `hover`, ink `foreground`.
+- remove at focus: ring `ring`, `focus-ring-width` wide, `focus-ring-offset` in, inside the button.
 
 ## Keyboard
 

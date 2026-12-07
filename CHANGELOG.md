@@ -6,6 +6,12 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- composer: `dictation.refused` reads "The microphone is not allowed. Allow it to dictate.", as
+  sokkel-ui now words it for any renderer (open questions, C37); the id is unchanged.
+- filter-chip: sokkel-ui rings keyboard focus (open questions, C31): on the face the whole chip
+  outside its edge, as a button's ring, now the focus state's effect; on the remove the same ring
+  inside the button, its `focus` paint.
+- Pin: sokkel-ui at 4cc91c3, which carries both.
 - kiosk: its cells note and keyboard list, as sokkel-tui's proposal c39 asks (open questions,
   C39): md's 90 columns of the frame's own width as its breakpoint, the padding 2 columns from it
   and 1 below with a blank row down at regular, the head's ends wrapping onto a second row (the

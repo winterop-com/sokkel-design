@@ -90,9 +90,8 @@ The drop, dictation and the files' chips, from sokkel-tui's proposal c37 (open q
   and the time in `muted-foreground`; transcribing, the spinner and its word. A failure is rows of
   its own over the controls, `circle-alert` and the words in `critical-ink`. Escape cancels or
   clears after the mention list has had its Escape.
-- **`dictation.refused`** names a site; sokkel-ui is asked to word it for any renderer (open
-  questions, findings). Until then an app outside a browser passes its own, and a renderer adds no
-  phrase of its own.
+- **`dictation.refused`** names no site: sokkel-ui words it for any renderer (open questions,
+  findings), and a renderer adds no phrase of its own.
 - **Files.** A file is a row and one Tab stop: Delete and Backspace remove it (or cancel its
   upload). A video's row has `play` before its name; Enter and Space play it in parts/dialog at lg
   (80 columns), titled by the file, its 16:9 body (round(w * 9 / 32) rows) on `terminal` handed to
