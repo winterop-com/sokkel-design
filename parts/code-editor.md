@@ -192,6 +192,28 @@ The cells note in `code-editor.json`, from sokkel-tui's proposal c33 (open quest
 
 As of 1a87987 there is no code editor.
 
+## Where sokkel-tui differs today
+
+As of f3bb518, partial. Built: the field, pane and line variants (line: one row, no gutter, Enter
+runs, Tab moves focus); JSON, YAML, SQL and shell colored into the code-* colors by a small scanner,
+other languages in the text's ink; the line-number gutter (at least 5 columns) and activeLine; line
+and range marks in their tones, a lint gutter with a status dot, the message in the status line;
+invalid, placeholder, readOnly and onRun (Ctrl+Enter); scrolling that keeps the caret in view; Tab
+and Shift+Tab indenting the line or every selected line by two spaces, undo and redo, Escape then
+Tab leaving, words.leave in the status line. The selection (Shift with the arrows, Home, End,
+PageUp, PageDown, Ctrl+Home and Ctrl+End; Ctrl+A and Ctrl+L, CodeMirror's selectLine, where the
+terminal does not report Shift; Ctrl+Left and Ctrl+Right by words; typing, Enter, Backspace, Delete
+and a paste replacing it; Ctrl+C, Ctrl+X and Ctrl+V within the editor), on selection's flat ground,
+a selected line break the cell after its line, reverse video in sixteen colors and plain on a line
+already reversed; bracket matching, the bracket beside the caret and its partner on
+focus.selection's ground underlined in its ring while the text has focus; search: the find and
+replace bar (Ctrl+F, F3 or Ctrl+G, Shift+F3 or Ctrl+Shift+G, the query and replace fields, next,
+previous, match case, by word, replace, replace all, close) in the box's top rows over a rule,
+wrapping, its words as CodeEditorWords with CodeMirror's English phrases, matches underlined in
+warning and the current one selected (proposal c33). Not built: the schema checks and their words,
+completion and hover, folding, wiki links, bracket colors, indent guides, reveal, a regexp query,
+and selecting every match (all, Mod+D, Mod+Shift+L: a selection is one range).
+
 ## Folding's keys
 
 Mod+. folds the block at the caret and Mod+Shift+. unfolds it; Mod+Alt+. folds every block and

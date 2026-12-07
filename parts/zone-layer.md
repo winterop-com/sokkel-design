@@ -37,7 +37,20 @@ Sources: sokkel-ui `packages/maps/src/ZoneLayer.tsx`, `packages/maps/src/tone.ts
 
 ## Where each renderer stands
 
-- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-egui, as of bf83556: built. ZoneLayer (sokkel-egui-maps), a MapLayer holding its zones,
+  handed to MapView::show_with before the layers drawn over it: each Zone (an outline, polygons or a
+  GeoJSON polygon or multipolygon, holes included, a ring it cannot read leaving its polygon out) in
+  its MapTone (track-<affiliation> or muted-foreground for plain; colors override). Solid: the tone
+  at 0.18, 0.24 under the pointer, 0.3 selected, filled even-odd so holes stay open; hatched: lines
+  1 wide every 6 rising to the right at 0.7, 0.95, 1; none: nothing, the inside still answering. The
+  edge round the zone and its holes 1.5 in the tone, 2 under the pointer, 2.5 selected in
+  map-selection over a 5 wide halo in card, dashed 3 on 2 line widths when dashed. With glow, a soft
+  line in the tone just outside the edge (offset 5, into the holes). The label at the middle of the
+  largest part's area in text.2xs at medium weight on card/80, padded 4, radius-mini, left out where
+  it would cover another zone's, the selected one's first on card ringed 1 in map-selection. opacity
+  fades the whole layer; a press (or within 2 of an edge) selects the zone as the map's selected.
+  Drawn under the map's routes and markers, labels over them, each zone placed at its label so a
+  MapPopup finds it by point_of.
 - sokkel-tui, as of f137bfe: partial. As proposal c17 reads it and its cells note says: the edge
   stepped through cells, hatched in any tone, a plain zone's fill in 24-bit and 256 colors, its label
   kept whole under later layers' lines. Not drawn: a toned zone's solid fill (no resolved color) and

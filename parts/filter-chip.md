@@ -135,13 +135,21 @@ search, a search row leading the menu (parts/filter-bar's cells say how it is re
 ## Where each renderer stands
 
 - sokkel-ui, as of 2035b63: built.
-- sokkel-egui, as of e774c88: partial. FilterChip with options and multiple only: a control-tall
-  chip naming the facet, a menu of check rows, set on accent with an edge and a clear button; the
-  bar's chips are drawn by FilterBar itself. Its colors come from color_at, not the resolved paints,
-  and its words are fixed English.
-- sokkel-tui, as of 08d710e: partial. Drawn only as the filter bar's chips (FilterBar, proposal
-  c31), set or unset, with the remove; no chip of its own with options, Any or a menu. The set edge
-  is primary rather than the resolved primary/40.
+- sokkel-egui, as of c1d312d: built. FilterChip as the spec draws it: unset on the field's ground
+  with a chevron, set saying its operator and value (192 at most, an ellipsis, the whole on hover)
+  on accent with the remove button, an icon before the facet; options with a single choice headed by
+  Any (radio rows, a pick closing it) or multiple (check rows), a popover with a search past eight
+  values (the ticked leading, the arrows and Enter moving and picking, words.empty when none is
+  left), an editor in a 320 popover, or a press reported for the app (onOpen); open held by the app
+  or at first. Colors from filter-chip.<unset|set>.<state>.<piece>, words from filterChip.* in the
+  app's Catalog; Tab reaches the face and the remove, each ringed under keyboard focus, ArrowDown
+  opens a menu, Escape closes it onto the face. The filter bar draws its chips with it.
+- sokkel-tui, as of a8f6518: partial. Drawn as the filter bar's chips (FilterBar): unset or set in
+  filter-chip.<unset|set>.rest.container's flat paints (the set edge primary/40 laid over accent),
+  the facet and operator quiet, the value cut at 23 columns, the remove in
+  filter-chip.base.<rest|hover>.remove; the face washed in filter-chip.<v>.open.face while its
+  editor is open and hover.face under the pointer; focus rings as the cells note says. No chip of
+  its own with options, Any, its own menu or onOpen.
 
 ## Where the renderers differ today
 

@@ -53,6 +53,23 @@ Side padding 1 column, tiles 1 column apart. Its corners square: a cell grid rou
 
 ## Where each renderer stands
 
-- sokkel-egui, as of ebf2a56: there is no call stage.
+- sokkel-egui, as of e7c2d1e: built. CallStage after sokkel-ui's: CallStage::new(id, tiles) takes
+  the call tiles (CallTile each, in the order given) and lays them with Columns in equal columns 8
+  apart with 12 around them: call_stage_columns(people) asks two for up to four, three for up to
+  nine and four past that, and Columns takes a column away while one would be narrower than
+  CALL_STAGE_COLUMN (160), down to one. The whole stage is drawn in scope(ui, theme, Some(true),
+  ..), so its own paints (call-stage.base.rest.container: terminal ground, terminal-foreground ink)
+  and those of the tiles and the bar in it are the dark scheme's in either scheme; each tile is
+  given .ground(terminal) for its video's corners. show(ui) draws it without a bar;
+  show_with_bar(ui, |ui| ..) draws the bar (a CallBar) in a room 12 in from the stage's sides and
+  foot, its height (as drawn the frame before) and 12 more kept under the last row, so it never
+  covers a name; overlay(|ui| ..) draws over the tiles and under the bar in a ui over the whole
+  stage. The stage is as tall as its tiles and the bar and rounded by radius-surface, its content
+  clipped to it. With fill(true) it is as tall as its room, square, its tiles in a vertical
+  ScrollArea under the bar, which stays 12 above the foot; it takes the focus before its tiles' and
+  the bar's controls (Tab), said as words.label (People on the call), drawing the
+  call-stage.base.focus.container ring (ring/50, focus-ring-width, inside its edge) under keyboard
+  focus only; ArrowUp and ArrowDown scroll 40, PageUp, PageDown and Space a view, Home and End to
+  the first or the last row. Every word is a field of CallStageWords.
 - sokkel-tui, as of 7a57efe: built. In sixteen colors the stage and the call bar wear the dark scheme
   (colorDepth.ansi16.darkScheme), so the bar stays dark in a light terminal.

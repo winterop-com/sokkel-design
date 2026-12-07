@@ -86,9 +86,18 @@ state, its wake and the facts from sokkel-tui's proposal c38 (open questions, C3
 ## Where each renderer stands
 
 - sokkel-egui: built as of 345b863, the asleep state, facts and controls included. It has no poster: an asleep tile dims the picture the app draws to 60 percent.
-- sokkel-tui, as of d7948e8 (partial): Drawn as its cells note says: 16:9 tiles at min, the focused
-  two by two from 80 columns, the state and detections chips (the count alone where the phrase has
-  no room), enlarge, the name row, the alert and focus rings, offline's video-off, and the hover
-  wash (base.hover.tile's flat form over terminal) under the pointer on the tile's cells where no
-  picture is drawn, reverse video in sixteen colors; each picture handed to the app. Not yet: the
-  asleep wake and the facts (not read for cells).
+- sokkel-tui, as of a8f6518: built. Drawn as its cells note says: 16:9 tiles at min, the focused two
+  by two from 80 columns, the state and detections chips (the count alone where the phrase has no
+  room), enlarge, the name row, the alert and focus rings, offline's video-off, and the hover wash
+  (base.hover.tile's flat form over terminal) under the pointer on the tile's cells where no picture
+  is drawn, reverse video in sixteen colors; each picture handed to the app. The asleep state and
+  the facts as proposal c38 reads them (the note leaves them unread): the asleep picture handed back
+  as any other, its dimming the app's, the state's dot terminal-faint; with onWake the wake one row
+  in the middle of the picture (a pad column, the moon, a column, words.wake cut with an ellipsis, a
+  pad column, at most nine tenths of the tile) on wake's flat ground, the tile's one Tab stop, Enter
+  or a press waking it, its focus the ring beside each end (reverse video without color); without
+  onWake the moon alone in terminal-faint; the moon sokkel-tui's own (U+263E, ASCII z) until
+  glyphs.json has one. The facts as chips after the name on the foot row, a column apart, on fact's
+  flat ground, the app's icon before the value; the name keeps its width, the facts take the room it
+  leaves at the row's end, whole chips only, the last going first; the pointer over one says its
+  label in the status line.

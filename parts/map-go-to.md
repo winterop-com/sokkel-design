@@ -41,6 +41,18 @@ Sources: sokkel-ui `packages/maps/src/MapGoTo.tsx`, `packages/maps/src/geodesy.t
 
 ## Where each renderer stands
 
-- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-egui, as of f150db6: built. MapGoTo after sokkel-ui's, shown each frame after MapView::show
+  over a MapGoToState the app keeps (the text, and whether it was marked): a card in its corner (top
+  left by default) 12 in from the map's edges and stacked as the map's other overlays, 224 wide at
+  most, card at 95% with the elevation-surface shadow and a 1 ring of foreground at 10% outside it,
+  padded 4, rounded by radius-surface; the text field's input in tabular figures (Input::tabular,
+  added for it), named words.label, words.placeholder while empty, beside a ghost icon button
+  (words.go, a return arrow) control-sm square, 4 apart. Enter in the field, or the button, reads
+  the text with parse_coordinates (60.39, 5.32; -33.9 18.4; 60.39 N, 5.32 E; 60.39° N; 5.32° E; past
+  90 or 180 is no position) or the app's parse, flies there over 900 ms, slow at both ends and
+  straight (not out and back in as maplibre's flyTo arcs), to zoom (10) unless the map is in closer
+  already, holds the camera, keeps the keyboard in the field and returns the position as (lat, lon).
+  What is no position takes the field's invalid edge and words.invalid under it in the help role in
+  critical-ink, 4 in and 4 down, wrapping; typing clears it.
 - sokkel-tui, as of f137bfe: built. As proposal c17 reads it: one row, the card's 1 px ring left out
   beside the field's own edge, the issue a second row in critical-ink.

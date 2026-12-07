@@ -34,6 +34,16 @@ Sources: sokkel-ui `packages/maps/src/MapCompass.tsx`, `packages/maps/src/contro
 
 ## Where each renderer stands
 
-- sokkel-egui, as of ebf2a56: no such part.
+- sokkel-egui, as of d9bd396: built. MapCompass after sokkel-ui-maps', drawn after MapView::show in
+  the map's layer and the scheme the map wears: an IconButton on_card (control-sm square, a finger
+  tall on a phone; card ground, a 1 edge in border, input in dark, the hover ground under the
+  pointer, elevation-surface under it, radius-control at most 12), in its corner (MapCorner, the top
+  right by default) 12 in from the map's edge and 8 under the map's own buttons
+  (MapView::corner_place), its name in the library's tooltip opening away from the corner (to the
+  left in the right corners, to the right in the left ones). The needle is Lucide's navigation-2
+  painted in place of the icon, filled and stroked in critical, turned against MapView::bearing.
+  Named words.reset_north with the bearing as format_bearing writes it (Reset to north (bearing
+  000°)); Enter, Space or a press reports it as the button's Response. MapCompassWords holds
+  reset_north as a closure of the bearing.
 - sokkel-tui, as of f137bfe: built. As proposal c17 reads it: a one-row button three columns wide, the
   needle one of eight arrows in critical.

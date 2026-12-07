@@ -59,7 +59,23 @@ The speaking ring is a box in good round the tile's outermost cells, the picture
 
 ## Where each renderer stands
 
-- sokkel-egui, as of ebf2a56: there is no call tile.
+- sokkel-egui, as of e7c2d1e: built. CallTile after sokkel-ui's, as wide as its room and 16:9
+  (call_tile_height), rounded by radius-surface, on terminal-foreground/10, or with color
+  (KindColor) on kind-<color>/25. Without video, the person's PersonAvatar round in the middle,
+  call_tile_picture(width): 16 percent of the tile's width clamped to 64..160, its two initials at 5
+  percent of the width clamped to text.page..text.display, on the kind's wash (color, else the one
+  the name picks), the image over them once loaded (PersonAvatar gains fit(side, letters) for this).
+  With video (the app's closure painting into the tile's rect, as VideoPlayer::picture), it fills
+  the tile in place of the picture, its square corners cut back to the ground under the tile
+  (CallTile::ground, background by default; a stage passes terminal). While speaking a ring 3 wide
+  in good inside the tile's edge, following its corners, over the video too, said as words.speaking.
+  At the foot, 8 in from its start and foot, a chip on terminal/70 rounded by radius-control, padded
+  6 across, as tall as a line of text.help: a struck microphone (MicOff, words.muted) while muted
+  and a hand (words.hand_raised) while hand_raised, 14 square, 4 apart, then the name in text.help
+  in terminal-foreground, cut with an ellipsis before the tile's edge. Said to a screen reader: the
+  name, the picture by the name, each mark and the ring by its word. It takes no press or focus and
+  nothing in it is selectable. Every word is a field of CallTileWords. Paints read from tokens(ctx),
+  so the call stage can draw it in the dark scheme with scope(ui, theme, Some(true), ..).
 - sokkel-tui, as of 7a57efe: built. The six color variants and plain. In sixteen colors the tile
   stands on terminal and the initials alone carry the color; inks on ansi-black keep their index
   (onBlack).
