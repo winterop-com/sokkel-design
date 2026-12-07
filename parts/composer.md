@@ -113,15 +113,20 @@ Dictation, mentions, dropped files, and audio and video attachments are not draw
 
 ## Where sokkel-tui differs today
 
-As of a8f6518, built. As proposal c16 reads it, stacked and inline, files as one-row chips; the line
-feed (Ctrl+J) breaks a line where Shift+Enter is not reported. The mention list (c16, 9), as the
-cells note says. As proposal c37 reads the rest: with attach, a paste of nothing but paths to files
-that exist is the drop (accept read by the file's name, the taken files to onAttach and the rest to
-onRefuse), never typed; no over state or drop overlay, since a terminal reports no drag over, and
-words.drop said in the status line after attach's name. Dictation is the app's (the renderer has no
-microphone): the microphone a three-column ghost before Send, a secondary check while it hears, shut
-while it transcribes; attach its cancel; the strip in the tools' place (status-dot in critical, the
-level in spark-levels or the words heard pinned to the end, the time in muted-foreground;
-transcribing, the spinner); a failure's rows over the controls in critical-ink at the help role;
-Escape cancels; Send waits. A video's chip carries the play mark and opens an lg dialog titled by
-the file, its 16:9 body handed back for the app's video.
+As of 83a2c31, built. As proposal c16 reads it, stacked and inline, files as one-row chips; the line
+feed (Ctrl+J) breaks a line where Shift+Enter is not reported. The mention list (c16, 9): the people
+suggested at the caret from the app's list or its search, a popup over the caret's line in the
+dropdown menu's paints with the chosen row on accent, a row each (name, detail, @handle), the empty
+and searching words, Up and Down stopping at the ends with Home and End, Enter or Tab putting
+@handle and a space in (never sending, waiting while the search answers), Escape until the next @,
+the pointer; no avatar, its picture being the app's, as the cells note reads. As its cells note
+reads the rest (C37): a paste of nothing but paths to files that exist is the drop, accept read by
+the name, taken files to onAttach and the rest to onRefuse; no over state or drop overlay,
+words.drop said in attach's tip; the app's dictation: the mic glyph before Send, the secondary check
+while it hears, the faded stop while it transcribes (still a stop), the cancel in attach's place,
+the strip with the critical mark, the level in spark-levels in primary or the words heard in
+muted-foreground cut at their start, and m:ss; the failure rows in critical-ink with the catalog's
+words (composerDictation.refused, missing, failed) or the app's; Escape after the mention list's; a
+file one Tab stop with Delete and Backspace; a video's row with play before its name, named
+player.play and the file, Enter or Space opening the lg dialog titled by the file with its 16:9 body
+handed to the app; a recording's row a file's with its duration as m:ss and no waveform.

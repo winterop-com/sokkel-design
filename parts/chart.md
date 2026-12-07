@@ -151,11 +151,16 @@ flat in both modes.
   painter: the series order, grid lines, axes, tooltips, and 7 kinds from rows (bar, line, area, pie,
   donut, heatmap, scatter). The other kinds, statuses, steps, marks, and a legend that hides and
   emphasizes series are not drawn yet.
-- sokkel-tui, as of a8f6518: partial. The time series panel's lines and areas, stacked and stepped
+- sokkel-tui, as of 83a2c31: partial. The time series panel's lines and areas, stacked and stepped
   series, the legend hiding series, marks and targets, the tooltip said in the status line, on the
-  chart paints (c14); and, by proposal c36, bars up and along (grouped and stacked, in eighth
-  blocks), a waterfall, a gauge on the meter's track, a bar gauge, a heatmap in the scale's flat
-  colors (one color in four shades), a donut as a bar of its slices and a funnel, each saying its
-  tooltip in the status line and hiding what its legend names. Not drawn: pie (the donut's bar),
-  scatter, histogram, boxplot, bullet, radar, rose, rings, dual, treemap, sunburst, sankey,
-  calendar, parallel, stream, range, fan, linked and the candlestick.
+  chart paints (c14). The other kinds as the cells note reads them (C36), in ChartPanel: bars up and
+  along, grouped and stacked, in spark-levels and bar-levels eighths (ASCII whole cells, # from
+  half), a bar starting inside a cell in the ground's block over its color and in sixteen colors
+  reverse video with the bar's index as ink; without color each series a shade by its order from the
+  darkest, the first keeping its eighths at a free end; a waterfall at most 5 columns, rises good,
+  falls critical, the total chart-2, its steps joined by dashed-across; a gauge on the stat tile's
+  meter; a heatmap in shades' four glyphs on one token, the first token's two shades then whole
+  blocks on several, showScale, missing cells; a donut and a pie as a bar of their slices (the
+  donut's total over it); a funnel in chart-2; BarGauge a row a reading. A hidden legend entry in
+  chart.base.hidden.legendItem's faded.hidden ink with swatch-hollow, its name struck. Not drawn:
+  the kinds the cells note leaves for a later round or does not read in cells.

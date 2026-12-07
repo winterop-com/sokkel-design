@@ -12,8 +12,8 @@
         },
         "sokkel-tui": {
             "state": "partial",
-            "as_of": "f3bb518",
-            "note": "Built: the field, pane and line variants (line: one row, no gutter, Enter runs, Tab moves focus); JSON, YAML, SQL and shell colored into the code-* colors by a small scanner, other languages in the text's ink; the line-number gutter (at least 5 columns) and activeLine; line and range marks in their tones, a lint gutter with a status dot, the message in the status line; invalid, placeholder, readOnly and onRun (Ctrl+Enter); scrolling that keeps the caret in view; Tab and Shift+Tab indenting the line or every selected line by two spaces, undo and redo, Escape then Tab leaving, words.leave in the status line. The selection (Shift with the arrows, Home, End, PageUp, PageDown, Ctrl+Home and Ctrl+End; Ctrl+A and Ctrl+L, CodeMirror's selectLine, where the terminal does not report Shift; Ctrl+Left and Ctrl+Right by words; typing, Enter, Backspace, Delete and a paste replacing it; Ctrl+C, Ctrl+X and Ctrl+V within the editor), on selection's flat ground, a selected line break the cell after its line, reverse video in sixteen colors and plain on a line already reversed; bracket matching, the bracket beside the caret and its partner on focus.selection's ground underlined in its ring while the text has focus; search: the find and replace bar (Ctrl+F, F3 or Ctrl+G, Shift+F3 or Ctrl+Shift+G, the query and replace fields, next, previous, match case, by word, replace, replace all, close) in the box's top rows over a rule, wrapping, its words as CodeEditorWords with CodeMirror's English phrases, matches underlined in warning and the current one selected (proposal c33). Not built: the schema checks and their words, completion and hover, folding, wiki links, bracket colors, indent guides, reveal, a regexp query, and selecting every match (all, Mod+D, Mod+Shift+L: a selection is one range)."
+            "as_of": "83a2c31",
+            "note": "Built: the field, pane and line variants (line: one row, no gutter, Enter runs, Tab moves focus); JSON, YAML, SQL and shell colored into the code-* colors by a small scanner, other languages in the text's ink; the line-number gutter (at least 5 columns) and activeLine; line and range marks in their tones, a lint gutter with a status dot, the message in the status line; invalid, placeholder, readOnly and onRun (Ctrl+Enter); scrolling that keeps the caret in view; Tab and Shift+Tab indenting by two spaces, undo and redo, Escape then Tab leaving, words.leave in the status line. As its cells note reads them (C33): the selection on its flat ground, a selected line break the cell after the line, reverse video in sixteen colors and plain on a line already reversed; Shift with the moving keys, Ctrl+A, Ctrl+L and Ctrl+C, Ctrl+X, Ctrl+V within the editor; the bracket pair on focus.matchingBracket's flat ground underlined in its flat ring, reverse video and underlined in sixteen colors; the find and replace bar over the text on searchPanel's ground with its rule, its fields in searchField's rest and focus paints and its buttons in searchButton's, the switches match case and by word, the close as x in muted-foreground named in the status line; matches on searchMatch's rest ground and the current one on its selected ground, underlined in warning only in sixteen colors and without color; Ctrl+F, F3, Ctrl+G, Enter and Shift+Enter in the query, Enter in the replace field, replaced $ matches in the status line, Tab through the bar's controls and from the close into the text, Shift+Tab from the query leaving the editor. Left out as the cells note allows: all, with one selection range. Not built: the regexp switch, a find bar button's hover, the schema checks and their words, completion and hover, folding, and wiki links."
         }
     },
     "summary": "The code editor: a document in a language, colored by its tokens in the code-* colors, with line numbers, the caret's line shaded, bracket matching, undo and Tab indenting. Marks wash a line or underline a range (in JSON or YAML the value at a path) in a tone, a message on hover and a dot in the gutter; a JSON Schema checks a JSON or YAML document as it is typed and completes its keys and values, a key whose object requires keys going in whole as a snippet; the app's words are offered while typing and described on hover. A find and replace bar, a fold gutter, brackets colored by depth and indent guides are options, dropped past a megabyte. Boxed like a field, filling a pane, or one line at a control's height as a query bar. In markdown it completes [[links]] to other notes and follows one clicked with Mod held.",
@@ -753,33 +753,15 @@
         },
         {
             "renderer": "sokkel-tui",
-            "what": "search matches",
-            "spec": "pieces.searchPanel.selected: matches washed warning/24, the current warning/48 (no resolved paint).",
-            "today": "A match is underlined in warning (an opaque token; a renderer may not mix, principle 20); the current match is the selection, on selection's ground. Proposal c33 asks for searchMatch paints."
+            "what": "the find bar's regexp switch",
+            "spec": "cells.pieces.searchPanel: the bar's stops include regexp after match case; a renderer without a pattern engine leaves it out and says so in its drift.",
+            "today": "As of 83a2c31: sokkel-tui has no pattern engine: the bar draws match case and by word, no regexp switch, and a query is always plain text."
         },
         {
             "renderer": "sokkel-tui",
-            "what": "matching bracket outline",
-            "spec": "pieces.selection.focus: the matching bracket on primary/22 with a 1px primary/50 outline.",
-            "today": "Both brackets on focus.selection's flat ground, underlined in its ring's flat color: a cell has no outline (proposal c33)."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "find bar's all and regexp",
-            "spec": "CodeMirror's search panel: all (select every match) and the regexp switch; Mod+D and Mod+Shift+L.",
-            "today": "Not drawn: a selection here is one range, and sokkel-tui carries no pattern engine (proposal c33)."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "selection keys",
-            "spec": "keyboard: CodeMirror's selection keys by their browser bindings; Mod+C, Mod+X, Mod+V the browser's clipboard.",
-            "today": "Shift with the moving keys where the terminal reports it, Ctrl+A and Ctrl+L (selectLine) where it does not; Ctrl+C, Ctrl+X and Ctrl+V copy, cut and paste within the editor (EditorState::clipboard for the app to hand on), Ctrl+C copying rather than quitting while a selection is held (app::Program::copies)."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "C33 paints and find field",
-            "spec": "matchingBracket and searchMatch paints (underline only in 16 colors); searchField and searchButton; close as x; Tab from the close into the text (C33).",
-            "today": "Reads the removed focus selection paint; its own find field."
+            "what": "a find bar button's hover",
+            "spec": "cells.pieces.searchButton: accent under the pointer (code-editor.base.hover.searchButton).",
+            "today": "As of 83a2c31: The editor tracks no pointer, so the bar's buttons are always drawn at rest."
         }
     ],
     "cells": {

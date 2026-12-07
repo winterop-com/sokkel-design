@@ -6,6 +6,12 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+sokkel-tui follows the contract's answer for the camera-wall.
+sokkel-tui follows the contract's answer for the composer.
+sokkel-tui follows the contract's answer for the chart.
+sokkel-tui follows the contract's answer for the code-editor.
+sokkel-tui follows the contract's answer for the dashboard-panel.
+sokkel-tui follows the contract's answer for the table.
 Pinned sokkel-ui at a70f093, its main after #982 (the filter chip's focus ring, the dictation word
   and the pin catch-up), in place of that PR's branch commit.
 sokkel-tui's follow-ups to C32, C33, C35 to C38 recorded as drift on table, dashboard panel, code editor,

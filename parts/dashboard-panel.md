@@ -107,8 +107,15 @@ the foot and the spans. Loading, empty, failed with Retry, and the stale mark ar
 
 ## Where sokkel-tui differs today
 
-As of c092eec, built. As proposal c4 reads it, with the app's actions, the panel menu's own items,
-the expanded dialog, the tool keys and stops, and its words by message id (c14); an arranged grid's
-grip, size and remove as proposal c35 reads sokkel-ui's DashboardArrange: , and . (and the arrows)
-on the grip, a drag moving the panel live, the size menu's six widths, a second head row in a narrow
-panel. The size glyph is sokkel-tui's own (no stretch-horizontal in glyphs.json).
+As of 83a2c31, built. As proposal c4 reads it, with the app's actions, the panel menu's own items,
+the expanded dialog, the tool keys and stops, and its words by message id (c14). An arranged grid's
+tools as its cells note reads them (C35): after expand and the menu's button the grip
+(grip-vertical), configure where the app gives onConfigure (settings), the size tool
+(stretch-horizontal, ASCII =) and remove (x), each three columns, a Tab stop and named in the status
+line on focus, muted-foreground at rest, the tool's hover paint under the pointer and remove on
+button's destructive-hover paint there; the grip moving the panel a place on the arrows and on , and
+., dashboardArrange.moved said until the next key, Enter and Space doing nothing on it, a press and
+drag carrying the panel live over the others; the size menu a dropdown of the widths the grid
+offers, the panel's own chosen, lined up at the tool's end; a narrow head giving the stale mark, the
+actions and the tools a second row, the panel's own tools left out first; none of them in the
+expanded dialog.

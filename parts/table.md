@@ -202,20 +202,30 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
   opens it, Tab saves, Escape drops), but there is no `cellFocus` (always a 2 ring plus a row wash),
   no number editor, and no band heads or aggregates. `EntryGrid` stays a widget of its own (inputs
   always open, a Tab stop per cell, a save per keystroke) until those land, then becomes this table.
-- sokkel-tui, as of 0eb5cc3: built. Rows reorder on , and . and by a grip's press and drag
+- sokkel-tui, as of 83a2c31: built. Rows reorder on , and . and by a grip's press and drag
   (onReorder), F2 and any character but , and . opening a cell where the rows reorder (C29); the
   grip leads the first cell after the select column and before a detail's chevron, and a card's
-  title line before its box (C30); the Columns button is columns-3 alone, a Tab stop of its own, its
-  menu showing, hiding and moving columns; a select editor and words by message id (c14); a head
-  wraps to two rows where it must (layout.headLines); in sixteen colors the selected row in reverse
-  video. The date editor (Column::date): the date field's input in the cell with its pick, Enter,
-  F2, a press, Backspace or Delete opening it, Down its calendar under the cell. The grid view
-  (Table::grid): the bar's Table and Grid buttons, cards as many a line as are cardWidth (23
-  columns) wide, Up and Down a line, Left and Right a card. Cards, stacked or in the grid, stand in
-  the frame under the bar with its search, count and sort menu (As given and the columns that sort,
-  then the order); the bar's controls are Tab stops of their own, as sokkel-tui's proposal c32 reads
-  them (the cells note has no reading for the grid, the sort menu, the view switch or the date
-  editor).
+  title line before its box, muted-foreground at rest and foreground on the hover ground under the
+  pointer or while held (C30); the Columns button is columns-3 alone, three columns, its name in the
+  status line on focus, a Tab stop of its own before the table's, Escape from its menu returning to
+  it; the menu shows, hides and moves columns, a column that does not hide a ticked check row in
+  muted-foreground, the move chevrons at the row's end, , and . moving the highlighted column; no
+  Columns button over stacked cards; a select editor and words by message id (c14); a head wraps to
+  two rows where it must (layout.headLines); in sixteen colors the selected row in reverse video.
+  The grid view and the bar over cards (C32): cards stacked or in the grid in the frame under the
+  bar, a blank row under it at regular and a column in; grid cards as many a line as are at least 23
+  columns, 2 columns and a blank row apart, one height, names at most half a card; the active card's
+  focus-mark in ring at its title line's start; where groups are given a group head across the grid
+  before its cards; placeholder cards filling the view while loading; the view switch as table and
+  layout-grid alone, three columns a column apart, tableView and gridView in the status line on
+  focus, the view shown on secondary (reverse video in sixteen colors and without color), the other
+  in muted-foreground and in foreground on the hover ground under the pointer; the sort button (the
+  order's arrow and the sorted column's header or Sort) and its menu over cards and in a table drawn
+  without heads (columnHeads false); the bar's controls Tab stops in their order before the table's,
+  Down opening the sort menu. The date editor: the date field's input bare in the cell with its
+  pick, critical while it does not read, Enter, F2, a press, Backspace or Delete opening it, Down
+  its calendar as the date field's popup under the cell lined up with its start, past the frame
+  where it must and above the cell where the window has no room below.
 - **sokkel-ui, counts:** formatted with `en-US` in `WORDS`.
 
 ## Group heads
