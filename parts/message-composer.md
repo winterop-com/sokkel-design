@@ -6,8 +6,9 @@ actions and a round Send, in a box on the field's ground rounded by `radius-comp
 structured spec is [`message-composer.json`](message-composer.json).
 
 Sources: sokkel-ui `packages/core/src/components/MessageComposer.tsx` (`MessageComposer`,
-`MessageComposerAction`, `CODE_LANGUAGES`), `Mentions.tsx`, `EmojiPicker.tsx`, `Segmented.tsx`,
-`Markdown.tsx`, `TagChips.tsx` (`fitCount`) and `ui/dropdown-menu.tsx`.
+`MessageComposerAction`, `CODE_LANGUAGES`), `composer-core.tsx` (shared with parts/composer),
+`Mentions.tsx`, `EmojiPicker.tsx`, `Segmented.tsx`, `Markdown.tsx`, `TagChips.tsx` (`fitCount`) and
+`ui/dropdown-menu.tsx`.
 
 ## Anatomy
 
@@ -27,7 +28,7 @@ Sources: sokkel-ui `packages/core/src/components/MessageComposer.tsx` (`MessageC
 
 ## Options
 
-`value`, `onChange`, `onSend` (hearing the files held); `onAttach`, or `attach` with `files` and
+`value`, `onValueChange`, `onSend` (hearing the files held); `onAttach`, or `attach` with `files` and
 `onFilesChange`; `emojiPicker` or `onEmoji`; `mentions` or `onMention`;
 `actions`, `onMore`; `schedule`, `onSchedule`, `onSendLater`; `alsoSendTo`, `alsoSend`,
 `onAlsoSendChange`; `defaultFormatting` (on), `preview` (on), `math` (on); `mode` (`write` or

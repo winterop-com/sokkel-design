@@ -8,7 +8,8 @@ under it; inline, it is one line, a pill, until the text needs a line of its own
 spec is [`composer.json`](composer.json).
 
 Sources: sokkel-ui `packages/core/src/components/Composer.tsx` (`Composer`, `ComposerLayout`),
-`Mentions.tsx` (`useMentions`, `MentionList`, `MENTION_WORDS`), `IconButton.tsx`, `ui/textarea.tsx`,
+`Mentions.tsx` (`useMentions`, `MentionList`, `MENTION_WORDS`), `composer-core.tsx` (the text,
+sending, mentions and files both composers share), `IconButton.tsx`, `ui/textarea.tsx`,
 `lib/keys.ts` (`touchTyping`, `composing`), `hooks/use-dictation.ts` and `hooks/use-file-drop.ts`.
 
 ## Anatomy
@@ -18,7 +19,7 @@ Sources: sokkel-ui `packages/core/src/components/Composer.tsx` (`Composer`, `Com
 | box | `field` ground, a 1px `border-strong` edge, `elevation-surface`, `radius-composer`; with focus inside, edge and a 1 wide ring in `ring`; files dragged over it, `primary` and a 2 wide `primary/30` ring |
 | text | No frame of its own; grows to 240, then scrolls; the placeholder in `muted-foreground`. Stacked: at least 48 tall, 12 in, 12 over, 4 under. Inline: 6 by 4 on a 24 line |
 | row | Stacked: 8 in at the sides and foot, 4 apart: attach, the tools, a gap, the microphone, Send |
-| attach | Round: a ghost paper clip at `icon-sm` stacked, a secondary plus at `icon` inline; a dictation's cancel while it hears |
+| attach | Round: a ghost paper clip square at `sm` stacked, a secondary plus square at `md` inline; a dictation's cancel while it hears |
 | tools | The app's controls, their buttons, toggles and selects drawn round |
 | dictate | A round microphone before Send; a check while it hears; shut while it transcribes |
 | send, stop | Round; Send filled (`primary`), shut at `disabled-opacity` while not ready; Stop in its place while busy |
@@ -40,7 +41,7 @@ the two over `motion-base`.
 
 ## Options
 
-`value`, `onChange`, `onSend`, `onStop`, `busy`; `attachments` (kind `image`, `file`, `audio`,
+`value`, `onValueChange`, `onSend`, `onStop`, `busy`; `attachments` (kind `image`, `file`, `audio`,
 `video`), `onAttach`, `onRemove`, `onCancel`, `accept`, `onRefuse`; `tools`; `dictation`;
 `mentions`; `layout` (`stacked` by default, or `inline`); `disabled`.
 

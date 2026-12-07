@@ -75,12 +75,12 @@ its own still meets this spec, not another.
 | List head row (`density.panel-head`) | 36 | 32 |
 | Cell padding x | 12 | 12 |
 | List row padding x (`density.panel-pad`), column gap | 12, 12 | 8, 12 |
-| Row menu button, inline row actions, view switch (`icon-xs`, `density.control-xs`) | 24 | 20 |
-| Sort and columns menus, pager, rows per page, Load more (`sm`, `icon-sm`, `density.control-sm`) | 28 | 24 |
+| Row menu button, inline row actions, view switch (square `xs`, `density.control-xs`) | 24 | 20 |
+| Sort and columns menus, pager, rows per page, Load more (`sm`, square `sm`, `density.control-sm`) | 28 | 24 |
 | A stacked card's edit field (`density.control`) | 32 | 28 |
 
 The table's controls are buttons and inputs at their sizes, so they follow the density's control
-heights; below 768 the `icon-xs` ones keep their size and take a finger's hit area, and a stacked
+heights; below 768 the square `xs` ones keep their size and take a finger's hit area, and a stacked
 card's edit field and its open editor stand at least a finger tall. Fixed at both:
 select column 40, sort arrow 14, a resized column at least 64, row grip 22. Cards pad 12 x and 8 y,
 with a title line 24 and lines 20 (primary 22, facts 24); a line that edits is 36, a finger and 4

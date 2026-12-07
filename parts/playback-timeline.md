@@ -9,7 +9,7 @@ Sources: sokkel-ui `packages/core/src/components/PlaybackTimeline.tsx`, `package
 | Piece | What it is |
 |---|---|
 | container | A column on card with a border edge, rounded by radius-surface, in card-foreground. |
-| bar | Over a border rule, padded 8 across and 4 down: Step back, Play or Pause, Step forward as ghost icon buttons (icon-sm), 4 apart; the readout in the code face at text.help, Live in good-ink while live, the time shown (Nov 20, 12:30:00) otherwise; the Live button at the end, small, a dot before it (good and pulsing while live, faint otherwise), ghost and pressed while live, outline otherwise. |
+| bar | Over a border rule, padded 8 across and 4 down: Step back, Play or Pause, Step forward as ghost icon buttons (sm), 4 apart; the readout in the code face at text.help, Live in good-ink while live, the time shown (Nov 20, 12:30:00) otherwise; the Live button at the end, small, a dot before it (good and pulsing while live, faint otherwise), ghost and pressed while live, outline otherwise. |
 | strip | 32 tall, on muted at half strength, rounded by radius-mini, padded 12 across inside the box, 8 below the bar: the ticks' lines in border, the live edge's line in primary, the activity as one bar per bin 80 percent of its width, as tall as its count of the tallest, in primary at 55 percent up to the time shown and muted-foreground at 30 after it; past the live edge a hatch in border. |
 | ticks | Under the strip, 32 tall, as the run timeline's axis: labels in the code face at text.2xs in muted-foreground, a day's name at the zone's midnight and the time otherwise; the live edge's chip, Live, on primary. |
 | playhead | A line 2 wide down the strip at the time shown, with a knob 10 across at its top edged 2 in card: foreground while playing back, good while live. |
@@ -61,7 +61,7 @@ Sources: sokkel-ui `packages/core/src/components/PlaybackTimeline.tsx`, `package
 
 - sokkel-egui, as of 2a1cd53: built. PlaybackTimeline after sokkel-ui's: a box on card edged in
   border, rounded by radius-surface; the bar over a border rule, padded 8 across and 4 down, holds
-  Step back, Play or Pause and Step forward as ghost icon-sm IconButtons 4 apart (Play and Step
+  Step back, Play or Pause and Step forward as ghost IconButtons at sm 4 apart (Play and Step
   forward shut while live), the readout in the code face at text.help (Live in good-ink, else the
   time shown as Nov 20, 12:30:00 in foreground) and at its end the small Live button with a 6 dot
   before it (good and breathing with the live pulse while live, faint otherwise), ghost and pressed

@@ -19,7 +19,7 @@ Sources: sokkel-ui `packages/core/src/components/Chip.tsx`, `packages/core/src/l
 
 - `tone` (`neutral`, `good`, `critical`, `warning`, `info`, `outline`, `absent`; `neutral` by default): How it reads: neutral on a faint wash; good, critical, warning and info on their color's wash at 15 percent with its ink; outline only edged; absent, dashed in border-strong around muted words, for a value that is not there.
 - `hue` (`1`, `2`, `3`, `4`, `5`, `blue`, `green`, `jade`, `pink`, `teal`, `violet`): A category's color, worn in place of the tone, for chips that tell kinds apart: one of the chart palette's five, set by a theme with the charts', or a kind color, the same paints as a badge's kind. Its wash at 12 percent, its edge at 30, its ink.
-- `size` (`default`, `control`; `default` by default): default sits in a line of text or a table cell; control stands alone as a control does, as tall as a field or a button, and a finger tall below md.
+- `size` (`sm`, `md`; `sm` by default): sm sits in a line of text or a table cell; md stands alone as a control does, as tall as a field or a button, and a finger tall below md.
 - `mono` (`false` by default): The words in the code face, for an id, a tag or a key.
 - `icon`: Drawn before the words.
 - `title`: Said on hover: the whole value when the chip cuts it short, or what it means.
@@ -36,8 +36,8 @@ Sources: sokkel-ui `packages/core/src/components/Chip.tsx`, `packages/core/src/l
 
 ## Sizes
 
-- default: height `20`, padX `6`, gap `4`, icon `12`, text `text.badge`, radius `radius-chip`. padX is the face's; with a remove button the face keeps only its start pad.
-- control: height `density.control`, padX `10`, gap `4`, icon `14`, text `text.xs`, radius `radius-chip`, phoneMinHeight `spacing-finger`.
+- sm: height `20`, padX `6`, gap `4`, icon `12`, text `text.badge`, radius `radius-chip`. padX is the face's; with a remove button the face keeps only its start pad.
+- md: height `density.control`, padX `10`, gap `4`, icon `14`, text `text.xs`, radius `radius-chip`, phoneMinHeight `spacing-finger`.
 - remove: padX `2`, padY `2`, radius `radius-mini`. 2 in from the chip's end on each side (mx 2).
 
 ## States and tokens
@@ -108,4 +108,7 @@ Sources: sokkel-ui `packages/core/src/components/Chip.tsx`, `packages/core/src/l
 
 - sokkel-tui, as of f137bfe: partial. As proposal c11 reads it, with the remove and the selected chip;
   absent's dashed edge drawn whole in border-strong. Not drawn by the part: the menu (the app opens a
-  DropdownMenu under the chip).
+  DropdownMenu under the chip). Size names: as of 0288491, `ChipSize::Default` and `Control` where
+  the one size scale says `sm` and `md`.
+- sokkel-egui, as of c1d312d: size names: `ChipSize::Default` and `Control` where the one size
+  scale says `sm` and `md`.

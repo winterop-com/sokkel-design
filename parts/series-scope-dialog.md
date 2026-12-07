@@ -19,7 +19,7 @@ Sources: sokkel-ui `packages/core/src/components/calendar/SeriesScopeDialog.tsx`
 - `event`: The event's title, named in the title.
 - `scopes`: The scopes offered, in order, of this, following and all; all three by default.
 - `defaultScope` (`this` or `following` or `all`): The scope chosen when it opens; the first offered by default.
-- `onChoose`: Hears the scope chosen once the verb is pressed.
+- `onSelect`: Hears the scope chosen once the verb is pressed.
 
 ## States
 

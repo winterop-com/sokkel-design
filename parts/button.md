@@ -21,11 +21,12 @@ Sources: sokkel-ui `packages/core/src/components/ui/button.tsx` (`Button`, `butt
 
 - `variant`: `default` (filled), `outline`, `secondary`, `ghost`, `destructive`, `link`. One filled
   button per group, the main action, last.
-- `size`: `xs` `sm` `default` `lg`, and the square `icon-xs` `icon-sm` `icon` `icon-lg`.
+- `size`: `xs` `sm` `md` `lg`, the one size scale, `md` the default; `square` draws any of them
+  square at its height, for an icon alone (`square-xs` to `square-lg` below).
 - `busy`, `reason`, `disabled`, `destructiveHover` (the `Button` prop; `IconButton`'s `destructive`).
 - Icon button (`IconButton`): `label` (required: the accessible name and the tooltip, one string so
   they never drift), `tooltip`, `shortcut`, `pressed` for a toggle. It defaults to `ghost` and
-  `icon-sm`, with its icon in `muted-foreground` until hovered.
+  `sm`, always square, with its icon in `muted-foreground` until hovered.
 - Context made explicit (rule 2): `iconPlace` stands for `has-data-[icon=inline-start|end]`,
   `opensMenu` for `aria-haspopup` and `aria-expanded`, and `inGroup` for
   `in-data-[slot=button-group]`.
@@ -34,7 +35,7 @@ Sources: sokkel-ui `packages/core/src/components/ui/button.tsx` (`Button`, `butt
 
 Heights come from the control-height density tokens: `density.control-xs`, `-sm`,
 `density.control`, `-lg`, 24/28/32/36 at regular and one step smaller at compact (`button.tsx`
-reads them as `h-(--density-control-*)`, and the icon sizes as squares). Input, the select
+reads them as `h-(--density-control-*)`, and the square ones as squares). Input, the select
 triggers, the input group and the other controls read the same tokens, so a button beside a field
 beside a select stands level at either density.
 
@@ -42,14 +43,14 @@ beside a select stands level at either density.
 |---|---|---|---|---|---|---|---|
 | xs | `density.control-xs` 24 / 20 | 8 (6) | 4 | 12 | `text.badge` 13/20/500 | `radius-control`, at most 10 | drawn size kept; a 44 hit area |
 | sm | `density.control-sm` 28 / 24 | 10 (6) | 4 | 14 | `text.badge` | `radius-control`, at most 12 | min height `spacing-finger` (44) |
-| default | `density.control` 32 / 28 | 10 (8) | 6 | 16 | `text.action` 15/22/500 | `radius-control` | min height 44 |
+| md | `density.control` 32 / 28 | 10 (8) | 6 | 16 | `text.action` 15/22/500 | `radius-control` | min height 44 |
 | lg | `density.control-lg` 36 / 32 | 10 (8) | 6 | 16 | `text.action` | `radius-control` | min height 44 |
-| icon-xs | square at `control-xs` | | | 12 | | at most 10 | drawn size kept; a 44 hit area |
-| icon-sm | square at `control-sm` | | | 16 | | at most 12 | 44 x 44 |
-| icon | square at `control` | | | 16 | | `radius-control` | 44 x 44 |
-| icon-lg | square at `control-lg` | | | 16 | | `radius-control` | 44 x 44 |
+| square-xs | square at `control-xs` | | | 12 | | at most 10 | drawn size kept; a 44 hit area |
+| square-sm | square at `control-sm` | | | 16 | | at most 12 | 44 x 44 |
+| square-md | square at `control` | | | 16 | | `radius-control` | 44 x 44 |
+| square-lg | square at `control-lg` | | | 16 | | `radius-control` | 44 x 44 |
 
-Below 768, xs and icon-xs keep their drawn size and take a hit area a finger square
+Below 768, xs, square or not, keeps its drawn size and takes a hit area a finger square
 (`phoneHitArea: spacing-finger`), centered on them, so a row around them keeps its height. sokkel-ui
 draws it as an invisible `::after` (`FINGER_HIT` in `lib/finger.ts`), and leaves it off a button
 placed by its own position (`takesFinger`). Inside a group (`inGroup`), xs and sm take the full
@@ -114,18 +115,23 @@ the `reason`, the `tooltip` and the `shortcut` (as `shortcutLabel` writes it).
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. The six variants at xs, sm, default and lg, icon and trailing icon, busy,
+As of ebf2a56, partial. The six variants at xs, sm, md and lg, icon and trailing icon, busy,
 reason (hover, focus, tap), pressed, phone heights, and IconButton (xs, sm, md; label as name and
-tooltip). Not yet: icon-lg, destructiveHover, opensMenu, inGroup, invalid, keyboard-only focus ring.
+tooltip). Not yet: square at lg, destructiveHover, opensMenu, inGroup, invalid, keyboard-only focus ring.
 
 - **Focus ring trigger:** Drawn on any focus (focus_ring checks has_focus); keyboard-only needs the
   last input kind tracked.
 - **`sm` with an icon:** 8 (pad - 2 from sm's 10).
-- **Missing options and states:** Not built: no icon-lg; IconButton's tooltip is its label alone, with
+- **Missing options and states:** Not built: no square lg; IconButton's tooltip is its label alone, with
   no longer sentence and no shortcut; no destructiveHover, opensMenu or open, inGroup or invalid;
   Button at xs takes no finger hit area on a phone (IconButton's xs does). Built since: pressed,
   IconButton with its label, finger heights below 768, a trailing icon, a reason's tooltip on a tap.
+- **Size names:** As of c1d312d, `ButtonSize::Default` where the one size scale says `md`; the
+  icon sizes are IconButton's own where the spec now says `square`.
 
 ## Where sokkel-tui differs today
 
-Built as of 64f4b19: every variant and state, icon buttons, and `inGroup`.
+Partial as of 64f4b19: every variant and state, icon buttons, and `inGroup`.
+
+- **Size names:** As of 0288491, `ButtonSize::Default` where the one size scale says `md` (and
+  `square` for an icon alone, in place of the icon sizes).
