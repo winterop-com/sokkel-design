@@ -53,9 +53,9 @@ Sources: sokkel-ui `packages/core/src/components/calendar/RepeatField.tsx`, `pac
 - `never`: "Does not repeat" (`repeatField.never`)
 - `daily`: "Every day" (`repeatField.daily`)
 - `weekdays`: "Every weekday" (`repeatField.weekdays`)
-- `weekly`: "Every week on Thursday" (formats; no catalog message)
+- `weekly`: "Every week on Thursday" (`repeatField.weekly`)
 - `monthly`: "Every month on the 3rd" (`repeatField.monthly`)
-- `yearly`: "Every year on 3 December" (formats; no catalog message)
+- `yearly`: "Every year on December 3" (`repeatField.yearly`)
 - `custom`: "Custom" (`repeatField.custom`)
 - `every`: "Every" (`repeatField.every`)
 - `period`: "Period" (`repeatField.period`)
@@ -64,18 +64,20 @@ Sources: sokkel-ui `packages/core/src/components/calendar/RepeatField.tsx`, `pac
 - `months`: one: "month", other: "months" (`repeatField.months`)
 - `years`: one: "year", other: "years" (`repeatField.years`)
 - `on`: "On" (`repeatField.on`)
-- `weekday`: "Mo" (formats; no catalog message)
-- `weekdayName`: "Monday" (formats; no catalog message)
+- `weekday`: "Mo" (`repeatField.weekday`)
+- `weekdayName`: "Monday" (`repeatField.weekdayName`)
 - `ends`: "Ends" (`repeatField.ends`)
 - `endsNever`: "Never" (`repeatField.endsNever`)
 - `endsOn`: "On a day" (`repeatField.endsOn`)
 - `endsAfter`: "After a number of times" (`repeatField.endsAfter`)
 - `until`: "Last day" (`repeatField.until`)
 - `count`: "Times" (`repeatField.count`)
-- `describe`: "Every 2 weeks on Monday and Thursday" (formats; no catalog message)
+- `describe`: "Every 2 weeks on Monday and Thursday" (`repeatField.describe`): given the rule worked out, its
+  frequency (or `weekdays`), every so many, its weekdays already listed in the locale's conjunction list,
+  the first day and its day of the month; sokkel-ui's `sayRepeat` works them out from a rule
 - `endsCount`: one: "once", other: "3 times" (`repeatField.endsCount`)
-- `endsUntil`: "until 3 March 2027" (`repeatField.endsUntil`)
-- `lastDay`: "3 March 2027" (formats; no catalog message)
+- `endsUntil`: "until March 3, 2027" (`repeatField.endsUntil`)
+- `lastDay`: "March 3, 2027" (`repeatField.lastDay`)
 - `withEnd`: "Every 2 weeks on Monday and Thursday, 10 times" (`repeatField.withEnd`)
 
 ## Cells

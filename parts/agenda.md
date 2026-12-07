@@ -42,7 +42,7 @@ Sources: sokkel-ui `packages/core/src/components/calendar/Agenda.tsx`, `packages
 
 ## Words
 
-- `day`: "Thursday 3 December" (formats; no catalog message)
+- `day`: "Thursday, December 3" (`agenda.day`)
 - `today`: "Today" (`agenda.today`)
 - `tomorrow`: "Tomorrow" (`agenda.tomorrow`)
 - `empty`: "Nothing scheduled" (`agenda.empty`)

@@ -6,6 +6,14 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- agenda, repeat-field, secret-field: the phrases that formatted have catalog messages (sokkel-ui's
+  locale round): `agenda.day`, `repeatField.weekly`, `yearly`, `weekday`, `weekdayName`, `describe`
+  and `lastDay`, and `secretField.setWhen`, its relative time a node the message puts in its place.
+  A date in their English is written as the messages write it in en-US: "Thursday, December 3",
+  "Every year on December 3", "March 3, 2027". `describe` takes the rule worked out (its frequency,
+  every so many, the weekdays listed in the locale, the first day and its day of the month), sampled
+  for each frequency. sokkel-egui and sokkel-tui carry it as drift until they read the messages.
+- Pin: sokkel-ui at 15667af, the branch carrying it.
 - One naming (sokkel-ui's 1.0 rule; breaking): every part names a held state `x`, `defaultX` and
   `onXChange`, a pick `onSelect(item)`, a selection the part keeps `selected` and
   `onSelectedChange`, and a close `onOpenChange(false)`; sizes run on one scale, `2xs` to `2xl`,
