@@ -194,25 +194,25 @@ As of 1a87987 there is no code editor.
 
 ## Where sokkel-tui differs today
 
-As of f3bb518, partial. Built: the field, pane and line variants (line: one row, no gutter, Enter
+As of 83a2c31, partial. Built: the field, pane and line variants (line: one row, no gutter, Enter
 runs, Tab moves focus); JSON, YAML, SQL and shell colored into the code-* colors by a small scanner,
 other languages in the text's ink; the line-number gutter (at least 5 columns) and activeLine; line
 and range marks in their tones, a lint gutter with a status dot, the message in the status line;
 invalid, placeholder, readOnly and onRun (Ctrl+Enter); scrolling that keeps the caret in view; Tab
-and Shift+Tab indenting the line or every selected line by two spaces, undo and redo, Escape then
-Tab leaving, words.leave in the status line. The selection (Shift with the arrows, Home, End,
-PageUp, PageDown, Ctrl+Home and Ctrl+End; Ctrl+A and Ctrl+L, CodeMirror's selectLine, where the
-terminal does not report Shift; Ctrl+Left and Ctrl+Right by words; typing, Enter, Backspace, Delete
-and a paste replacing it; Ctrl+C, Ctrl+X and Ctrl+V within the editor), on selection's flat ground,
-a selected line break the cell after its line, reverse video in sixteen colors and plain on a line
-already reversed; bracket matching, the bracket beside the caret and its partner on
-focus.selection's ground underlined in its ring while the text has focus; search: the find and
-replace bar (Ctrl+F, F3 or Ctrl+G, Shift+F3 or Ctrl+Shift+G, the query and replace fields, next,
-previous, match case, by word, replace, replace all, close) in the box's top rows over a rule,
-wrapping, its words as CodeEditorWords with CodeMirror's English phrases, matches underlined in
-warning and the current one selected (proposal c33). Not built: the schema checks and their words,
-completion and hover, folding, wiki links, bracket colors, indent guides, reveal, a regexp query,
-and selecting every match (all, Mod+D, Mod+Shift+L: a selection is one range).
+and Shift+Tab indenting by two spaces, undo and redo, Escape then Tab leaving, words.leave in the
+status line. As its cells note reads them (C33): the selection on its flat ground, a selected line
+break the cell after the line, reverse video in sixteen colors and plain on a line already reversed;
+Shift with the moving keys, Ctrl+A, Ctrl+L and Ctrl+C, Ctrl+X, Ctrl+V within the editor; the bracket
+pair on focus.matchingBracket's flat ground underlined in its flat ring, reverse video and
+underlined in sixteen colors; the find and replace bar over the text on searchPanel's ground with
+its rule, its fields in searchField's rest and focus paints and its buttons in searchButton's, the
+switches match case and by word, the close as x in muted-foreground named in the status line;
+matches on searchMatch's rest ground and the current one on its selected ground, underlined in
+warning only in sixteen colors and without color; Ctrl+F, F3, Ctrl+G, Enter and Shift+Enter in the
+query, Enter in the replace field, replaced $ matches in the status line, Tab through the bar's
+controls and from the close into the text, Shift+Tab from the query leaving the editor. Left out as
+the cells note allows: all, with one selection range. Not built: the regexp switch, a find bar
+button's hover, the schema checks and their words, completion and hover, folding, and wiki links.
 
 ## Folding's keys
 
