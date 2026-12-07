@@ -68,7 +68,7 @@ the linked kind `zoom` (`[from, to]` in percent or the first and last category i
 | hover | the axis pointer and the tooltip; a series emphasized, its points shown; a legend entry on `hover` in `foreground` |
 | blurred | the other series: a line at 20 percent, an area at 4, a bar or point at 25 |
 | focus (keyboard) | a legend entry: the focus outline in `ring`, drawn inside it |
-| hidden | the series not drawn; its entry at `disabled-opacity`, label struck through, swatch hollow; ECharts' own legend in `faint` |
+| hidden | the series not drawn; its entry at `disabled-opacity` (resolved as `legendItem`'s `faded.hidden`), label struck through, swatch hollow; ECharts' own legend in `faint` |
 
 ## Keyboard
 
@@ -104,6 +104,43 @@ line per span, named `Average 5`, in the palette's order. `zoom` adds the linked
 slider under the last panel, a drag or a pinch, moving both panels. The legend lists Rise, Fall and
 each average, each hiding its series. The tooltip writes Open, High, Low and Close by `format` and
 the first `unit`, each average, and the volume with the second `unit`.
+
+## In cells
+
+The cells note in `chart.json` reads each kind a cell can hold, from sokkel-tui's proposals c4, c14
+and c36 (open questions, C36):
+
+- **Lines, areas and steps:** braille, as parts/time-series-panel's cells.
+- **Bars up:** a band of columns a category, a fifth left between, bars at most 3 columns in
+  `spark-levels`' eighths from the zero line, grouped a column apart, stacked sharing the bar.
+- **Bars along:** the categories at the start, right-aligned in `muted-foreground`, the axis line
+  down after them, a row a bar in `bar-levels`' left eighths, the value figures under the plot,
+  `grid-dot` and steps down.
+- **A part cell:** the part-block over the ground beyond it; where a bar starts inside a cell, the
+  ground below as the block's ink over the bar's color. In sixteen colors that cell is reverse video
+  with the bar's index as ink, so the eighths stay; in ASCII ends are whole cells.
+- **Without color:** each series a shade by its order (`shades`, darkest first), its legend swatch
+  too; the first, `█`, keeps its eighths at a free end, the others end on whole cells.
+- **Waterfall:** bars at most 5 columns, rises `good`, falls `critical`, the total `chart-2`, joined
+  by `dashed-across` in `muted-foreground`.
+- **Gauge:** the figure in its step's color, the name, the stat tile's meter with the steps as a band
+  of `rule` and the scale's ends, for every dial shape.
+- **Heatmap:** a row a series, a band of columns a category; one token in `shades`' four glyphs, several
+  tokens the first's two shades then a whole block each; `showScale` a row under the axis.
+- **Donut and pie:** a bar of the slices in `bar-levels`, the donut's total over it, the legend with
+  figures under it.
+- **Funnel:** a row a stage, a centered bar of whole blocks, its figure and share of the first after;
+  every stage in `chart-2` or its own.
+- **The legend:** a hidden entry in `legendItem`'s faded ink with `swatch-hollow`.
+- **Said in the status line:** a waterfall's change and total, a heatmap's cell, a slice's share, a
+  stage's share of the first.
+- **Left out:** scatter, histogram, boxplot, bullet, range, fan, stream, dual, linked and the
+  candlestick for a later round; radar, rose, rings, sunburst, treemap, sankey and parallel at a
+  panel's size; calendar follows the heatmap.
+
+sokkel-ui's `BarGauge`, a stage-2 panel with no spec yet, reads in cells as a row a reading: the name,
+the track in the meter's track paint, the bar in `bar-levels` in its step color, the figure after it,
+flat in both modes.
 
 ## Where the renderers differ from the spec today
 

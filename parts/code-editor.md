@@ -38,14 +38,18 @@ Two places, and the parts test reads each from its own:
 | text | Mono (`typeface-mono`), `foreground`, 8 over and under, lines 12 in at the sides; on the `editor-ground` wash |
 | gutter | Line numbers in `editor-gutter-ink` on the `editor-gutter` wash, opaque; 12 before and 8 after, at least 40 wide |
 | activeLine | `foreground/5` while focused (or always with `activeLine: 'always'`); the caret's number in `foreground` |
-| selection | `primary/28`; the matching bracket `primary/22` with a 1px `primary/50` outline |
+| selection | `primary/28`, focused or not; one range |
+| matchingBracket | While the text has focus, the bracket beside the caret and its partner on `primary/22` with a 1px `primary/50` outline |
 | lineMark | A whole line in its tone: `critical/14`, `warning/14`, `info/12` |
 | rangeMark | A wavy underline in the tone, 0.2em under; the problem at the caret on `warning/18` |
 | lintDot | An 8 dot in the tone, in a 16 wide gutter |
 | tooltip | `popover`, 1px `border` edge, `radius-control`, `elevation-pop`, `text.xs`, padded 10 by 6; a problem's message with a 3 wide start rule in its tone |
 | completion | Mono rows 8 by 2, icon and detail in `muted-foreground`, matched letters at 500; the chosen row `accent` in `accent-foreground`; a deprecated word struck through |
 | foldGutter, foldPlaceholder | Fold marks padded 4, `foreground` under the pointer; a folded block on `muted` in `muted-foreground`, 6 across |
-| searchPanel | On `muted`, a 1px `border` rule under it, `text.xs`; fields on `field` with an `input` edge (`ring` on focus), buttons on `background` with a `border` edge (`accent` under the pointer); matches `warning/24`, the current `warning/48` |
+| searchPanel | On `muted`, a 1px `border` rule under it, `text.xs`, its pieces 8 apart and wrapping; the close in `muted-foreground` |
+| searchField | The query and replace fields: `field`, an `input` edge (`ring` on focus), the placeholder in `muted-foreground` |
+| searchButton | `background` with a `border` edge, `accent` under the pointer |
+| searchMatch | Each match `warning/24`, the current one `warning/48` |
 | bracket | By depth in `code-bracket-1`, `-2`, `-3` |
 | indentGuide | 1px `border` rule per indent step |
 | wikiLink | Underlined, pointer a hand, while Mod is held |
@@ -115,10 +119,15 @@ show on hover.
 - Mod+Enter runs (`onRun`); in the `line` variant Enter runs too, and never breaks the line.
 - Tab and Shift+Tab indent; Escape then Tab leaves the editor. Mod+Z, Mod+Y and Mod+Shift+Z undo
   and redo, one history across a shared document's editors.
+- Shift with an arrow, Home, End, PageUp, PageDown, Mod+Home or Mod+End extends the selection;
+  Mod+A selects everything, Alt+L (Ctrl+L on a Mac and in cells) the caret's line, again the next.
+  Mod+C, Mod+X and Mod+V copy, cut and paste.
 - Ctrl+Space opens the completion list; the arrows and Page keys move in it, Enter puts the word in,
   Escape closes it; Tab and Shift+Tab move between a snippet's fields.
 - With `search`: Mod+F opens the bar, F3 or Mod+G and Shift+F3 or Mod+Shift+G move between
-  matches, Escape closes it; Mod+D, Mod+Shift+L and Mod+Alt+G select the next occurrence, every
+  matches, Escape closes it, keeping its query; in the query field Enter and Shift+Enter move
+  between matches, in the replace field Enter replaces; Tab goes through the bar's controls and from
+  the close into the text. Mod+D, Mod+Shift+L and Mod+Alt+G select the next occurrence, every
   occurrence, or go to a line.
 - With `folding`: Ctrl+Shift+[ and Ctrl+Shift+] (Cmd+Alt+[ and ] on a Mac) fold and unfold the
   block, Ctrl+Alt+[ and ] every block. These are CodeMirror's own keys on `[` and `]`, which
@@ -141,7 +150,34 @@ The editor's own word, `CODE_EDITOR_WORDS` (`codeEditor.leave`), also merged wit
 Tab indents. Press Escape, then Tab, to move on., read to a screen reader on the editable text
 (its `aria-describedby`) while the editor is editable and not one line (whose Tab moves on, as a field's), so a keyboard user learns how to leave an
 editor whose Tab indents.
-CodeMirror's own words (the find bar, the fold marks) are passed through `phrases`.
+CodeMirror's own words (the find bar, the fold marks) are passed through `phrases`, keyed by their
+English: the find bar's Find, Replace, next, previous, all, match case, regexp, by word, replace,
+replace all and close, and current match, on line, replaced $ matches and replaced match on line $
+said to a screen reader. sokkel-ui's catalog has no message for them, so they are not this spec's
+words (`appText.phrases` lists them all); a renderer that carries them as words keys them so.
+
+## In cells
+
+The cells note in `code-editor.json`, from sokkel-tui's proposal c33 (open questions, C33):
+
+- **The selection:** each selected cell on the selection's flat ground, keeping its syntax ink; a
+  selected line break is the one cell after the line's last character. In sixteen colors reverse
+  video, turned back to plain on a line already reversed (the focused active line, a line mark).
+- **The matching bracket:** both brackets on `matchingBracket`'s flat ground, underlined in its
+  ring's flat color, the outline's reading; in sixteen colors reverse video and underlined. None in
+  a string or a comment, none for a bracket with no partner.
+- **The find bar:** the top rows inside the box, across the gutters, on `searchPanel`'s flat ground,
+  its pieces a column in and a column apart and wrapping, a rule row under it. Its stops: the query
+  field, next, previous, match case, regexp, by word, then where editable the replace field,
+  replace and replace all, and the close (the `x` icon in `muted-foreground` at the first row's
+  end). A field is a one-row control in `searchField`'s paints, 24 columns down to a third of the
+  bar and at least 12; a button one in `searchButton`'s; a switch `checkbox-off` or `checkbox-on`
+  and its phrase. `all` is left out where a renderer holds one range, as sokkel-ui's editor does.
+- **Matches:** on `searchMatch`'s flat grounds, the current one on its `selected` ground. In sixteen
+  colors a match is underlined in warning's index on the plain ground, the current one reverse video
+  and underlined.
+- **Focus:** with focus in the bar the box keeps its focus edge; the active line, its number and the
+  matching bracket wait for the text's focus. Escape closes the bar into the text.
 
 ## Renderer notes
 

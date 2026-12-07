@@ -33,6 +33,9 @@
     "anatomy": {
         "frame": "The table's own box: edge and corners; off when the table sits in a panel that frames it.",
         "bar": "Over the head: search, the toolbar's tools, the count, the sort menu (grid view), the view switch and the columns menu. Replaced by the selection bar while rows are selected.",
+        "sortButton": "Over cards, and in the table view where rows have no heads, with a column that sorts: a ghost sm button of the order's arrow (arrow-up-down, arrow-up, arrow-down) and the sorted column's header, else words.sort, that opens the sort menu.",
+        "sortMenu": "A dropdown menu lined up with the button's end, 192 wide: its title, then As given and each column that sorts as radio items, and while one sorts Ascending and Descending as radio items after a separator.",
+        "viewSwitch": "With card, while the rows are not stacked: Table and Grid as icon-xs buttons (table, layout-grid) in a muted group, the view shown pressed on background.",
         "columnsButton": "The bar's last control while nothing is selected, in the table view: a ghost icon button (columns-3, icon-sm) that opens the columns menu.",
         "columnsMenu": "A popover lined up with the button's end: its title, then a box to show or hide each column but the first (a column that does not hide ticked and disabled), and where they move a button each to move it a place up and down.",
         "selectionBar": "How many are selected, Clear, the app's bulk actions, and the offer to select every row on every page.",
@@ -42,12 +45,14 @@
         "groupHead": "A row over each group: fold control, select box, label, count, each column's aggregate.",
         "detail": "A row's own detail, under it across the table's width.",
         "card": "A row stacked as a card on a narrow box: leads, the title, a labeled line per column, the secondary facts on its last line, its box and its menu. A press anywhere on it opens the row (onOpen), the leads included, unless it lands on a control in them. A card whose primary value may take more than one line (stackLines), or whose title is free (stackTitle free), is as tall as its values take.",
+        "gridCard": "In the grid view: the app's card for each row, at least cardWidth wide and cardHeight tall, as many a line as fit, 16 apart, 16 in from the box's sides and top.",
         "cardDetail": "A stacked card's detail, under its card.",
         "dropLine": "The line where a dragged row lands, 2 tall.",
         "placeholder": "A skeleton row while rows load.",
         "empty": "The line said when there are no rows.",
         "failure": "The failed read, in the table's place.",
-        "foot": "A line at the foot: how many are loaded, the pager, Load more."
+        "foot": "A line at the foot: how many are loaded, the pager, Load more.",
+        "dateEditor": "A date column's open cell: the date field (parts/date-field) in the cell, its pick at its end, its calendar a popover under the cell."
     },
     "standsOn": {"default": "card", "frame": "background"},
     "options": {
@@ -270,16 +275,38 @@
             "card": {
                 "padX": 1,
                 "padY": {"regular": 1, "compact": 0},
-                "note": "A stacked card: its title line, then each field as a line of its name and value; cards 1 blank row apart at regular."
+                "note": "A stacked card: its title line, then each field as a line of its name and value; cards 1 blank row apart at regular. Stacked or in the grid, cards stand in the table's frame under its bar, as the web's (its grid view is the chosen grid or the stacked rows): a blank row under the bar at regular and none at compact (the web's 16 px pt-4, gone at compact as a card's blank row goes), a column in from the frame (the table's padX: the web's px-4 would be 2, but the cards' own edges already set them apart), and the foot's range and pager on the frame's bottom line. Unframed and without a bar the cards start at the box's top (open questions, C32)."
+            },
+            "gridCard": {
+                "width": "At least cardWidth (12rem, 23 columns): as many a line as fit at that width with 2 columns between (16 px), sharing what is left over, at least one.",
+                "padX": 1,
+                "padY": {"regular": 1, "compact": 0},
+                "note": "In the grid view (card, the bar's Grid) a card draws the row as a stacked card draws it, its title line then a line of each column's name and value: a terminal app hands the table no node to draw, so the card is the table's own. Lines of cards are a blank row apart at regular and none at compact (16 px, as the stacked cards' gap). Every card is one height, the stacked card's lines with each value on its one line (cut with an ellipsis): cardHeight's 16rem is no row count, and one height keeps a line of cards a step. A narrow card gives its names at most half its width. No head row, no detail and no cell editing in the grid, as the web's; where groups are given, a group head is a row across the grid's width before its cards, groups a blank row apart at regular. While loading, placeholder cards (a card's box, a placeholder bar a line) fill a line, or the view where nothing is drawn yet; empty and failed draw as the table's. Up and Down move a line of cards, Left and Right a card (the spec's keyboard list); the active card takes focus-mark in ring at its title line's start (open questions, C32)."
             },
             "foot": {"rows": 1, "note": "The range and the paging at the end."},
             "columnsButton": {
                 "width": "3 columns: an icon-sm button, its glyph a column in from each end, as the top bar's menu button.",
-                "note": "columns-3, a ghost icon button at the bar's end, inside its padding, a column after the count so its focus ring's start has its cell. Its name (columns) is said in the status line while it has focus. A Tab stop of its own, as the bar's controls are on the web: Tab reaches it before the table's own stop and Shift+Tab after it; no key in the head row or the rows reaches it. Enter, Space or a press opens the columns menu. Drawn while the bar shows and nothing is selected, in the table view only: stacked cards are the web's grid and have no columns menu (open questions, C30)."
+                "note": "columns-3, a ghost icon button at the bar's end, inside its padding, a column after the count so its focus ring's start has its cell. Its name (columns) is said in the status line while it has focus. A Tab stop of its own, as the bar's controls are on the web, the bar's last: Tab reaches it before the table's own stop and Shift+Tab from the table reaches it first; no key in the head row or the rows reaches it. Enter, Space or a press opens the columns menu. Drawn while the bar shows and nothing is selected, in the table view only: stacked cards are the web's grid and have no columns menu (open questions, C30)."
             },
             "columnsMenu": {
                 "width": "256 px, 30 columns, at most the table's width.",
                 "note": "Read as a dropdown menu's popup (dropdown-menu's cells), under the button and lined up with its end (align end): its title a label row (columns), then a check row a column, every column but the first where they move (reorderable, more than one to move), else the hideable ones. A shown column is ticked and a hidden one not; a column that does not hide keeps its tick in muted-foreground, the web's disabled box, and Space or Enter leaves it shown. Where the columns move, chevron-up and chevron-down stand at the row's end a column apart (moveUp, moveDown), each a press target; the first row's up and the last row's down are blank. Up, Down, Home and End move the highlight; Space or Enter shows or hides the highlighted column; , moves it a place up and . a place down, the highlight following it, in place of the row's two buttons (index.json's cell rules); Escape closes it onto the button, Tab closes it and moves on. While a row is highlighted the status line names its moves with their keys (open questions, C30)."
+            },
+            "sortButton": {
+                "width": "The arrow, a column, then the sorted column's header or words.sort, between padX 1: an sm ghost button.",
+                "note": "Over cards (stacked or in the grid), and in the table view where the rows are drawn without their heads (columnHeads false), as the web's sortMenu: with a column that sorts, the bar's first control after the count, a column apart. Its arrow is arrow-up-down while nothing sorts, else arrow-up or arrow-down by the order; the arrow says the order, so it is kept in ASCII (^, v, ~), unlike an icon beside its own word. Drawn while nothing is selected. Enter, Space, a press or Down opens the sort menu, as a dropdown menu's trigger (open questions, C32)."
+            },
+            "sortMenu": {
+                "width": "192 px, 23 columns at least (w-48), at most the table's width.",
+                "note": "Read as a dropdown menu's popup (dropdown-menu's cells), under the button and lined up with its end (align end): its title a label row (words.sort), then words.unsorted and each column that sorts as radio rows; while one sorts, a separator, then words.ascending and words.descending as radio rows. Space or Enter chooses the highlighted row with the menu staying open, as the web's radio items keep it open; a new column keeps the order (ascending where nothing sorted). Escape closes it onto the button, Tab closes it and moves on (open questions, C32)."
+            },
+            "viewSwitch": {
+                "width": "7 columns: two icon-xs buttons of 3 columns, a column apart, so each one's focus ring has its cells.",
+                "note": "Where the table offers the grid (card) and its rows are not stacked by width: table and layout-grid, each an icon alone with its glyph a column in from each end, words.tableView and words.gridView said in the status line on focus, standing after the sort button and before the Columns button. The view shown on secondary in secondary-foreground; the other on no ground in muted-foreground, the web's quiet ink, on the hover ground in foreground under the pointer. The web's muted group under them is not drawn: a group ground one row tall around a shown button on background reads as neither (sokkel-tui's reading). In sixteen colors and without color the shown view's ground is reverse video, as colorDepth's reverse rule gives a pressed ground. Enter, Space or a press shows that view; the switch is two Tab stops (open questions, C32)."
+            },
+            "dateEditor": {
+                "width": "The cell; the pick 2 columns at its end, so a content-sized date column that edits keeps 2 columns more.",
+                "note": "A date column's open cell is the date field's input drawn bare in the cell (its field ground and the cursor), the ring's edges beside it as for any open cell, its edge in critical while what is typed does not read; the pick, chevron-down as the date field reads it in cells, at the cell's end. Enter, F2 or a press on the active cell opens it on its value; Backspace or Delete opens it empty; a typed character does not, as on the web (the cell rule's any other character opens a text or number cell, not a date). Down opens the date field's calendar as its popup: under the cell lined up with its start, over the rows and past the frame where it must, above the cell where the window has no room below; its arrows move the day, Enter or a press picks it and saves, Escape goes back to the input. In the input Enter saves and moves down, Tab saves and moves on, Escape drops the edit; a date that does not read keeps the editor open and the status line says the field's issue (open questions, C32)."
             }
         },
         "glyphs": [
@@ -299,9 +326,14 @@
             "chevron-up",
             "check",
             "columns-3",
+            "arrow-up-down",
+            "arrow-up",
+            "arrow-down",
+            "table",
+            "layout-grid",
             "focus-mark"
         ],
-        "note": "The select column is 4 columns: the box glyph and a gap (40 px rounds to 5; the box is 3 wide in ASCII). Keys in cells (principle 17: no Alt chord): , and . move the active row a place up and down in place of Alt with ArrowUp and ArrowDown while the rows reorder, and in a table that edits any other character, Enter or F2 opens the cell (index.json's cell rules). The bar's controls, the Columns button among them, are Tab stops of their own before the table's one stop (open questions, C30)."
+        "note": "The select column is 4 columns: the box glyph and a gap (40 px rounds to 5; the box is 3 wide in ASCII). Keys in cells (principle 17: no Alt chord): , and . move the active row a place up and down in place of Alt with ArrowUp and ArrowDown while the rows reorder, and in a table that edits any other character, Enter or F2 opens the cell (index.json's cell rules). The bar's controls are Tab stops of their own before the table's one stop, in their order along the bar (the sort button, Table, Grid, the Columns button, those drawn), Shift+Tab from the table reaching the last; Enter or Space presses one, and Down also opens the sort menu (open questions, C30, C32)."
     },
     "states": {
         "rest": {"means": "Rows drawn, nothing chosen."},

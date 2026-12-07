@@ -158,7 +158,8 @@ there on every system; no binding is an Alt chord, since a terminal's Option or 
 types a character; and no part takes `[` or `]` as its primary key, since with Option as Meta a
 Norwegian keyboard cannot type them. A part that offers one keeps a second key for it. A move a spec
 gives Alt with an arrow (a place or a frame, earlier or later), or buttons on a row read as a
-menu's, is `,` and `.` there. A larger step on Shift with an arrow takes Shift where the terminal
+menu's, is `,` and `.` there; a move a spec gives the plain arrows on a focused handle keeps them,
+with `,` and `.` too. A larger step on Shift with an arrow takes Shift where the terminal
 reports it, and keys that reach every terminal unmodified too: PageUp and PageDown, with Home and
 End across where a point moves both ways (`index.json`'s cell rules).
 

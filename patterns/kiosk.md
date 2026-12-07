@@ -15,7 +15,7 @@ Sources: sokkel-ui `packages/core/src/components/Kiosk.tsx`.
 | mark | With mark: the app's mark before the title, at its own size. |
 | title | What the wall shows: the page's heading, text.page-title, cut to one line. |
 | actions | With actions: quiet buttons before the clock, 4 apart, in muted-foreground. |
-| clock | With clock: the time in tabular figures, never wrapping: text.page at 500 below 768 of the room, text.statistic from it. |
+| clock | With clock: the time in tabular figures, never wrapping: text.page at 500 (sokkel-ui's font-semibold) below 768 of the room, text.statistic from it, at its own 500. |
 | figures | With figures: a row of counters (parts/stat), 12 apart: as many equal columns as fit with none narrower than 144, each row filled to its ends, one column where the room is narrower. |
 | stage | All the room the rest leaves, never under 288 tall; what is put on it, such as a map, fills it edge to edge. |
 | aside | With aside: from 768 of the room, a column beside the stage at its end, 256, 320 or 384 wide and as tall as the stage, scrolling by itself; below it, under the stage at its own height. |
@@ -39,7 +39,7 @@ Sources: sokkel-ui `packages/core/src/components/Kiosk.tsx`.
 - frame: padX `12`, padY `12`, gap `12`. 16, 16 and 16 from a room 768 wide.
 - head: gap `12`, text `text.page-title`. 
 - actions: gap `4`. 
-- clock: text `text.statistic`. text.page at 500 below 768 of the room.
+- clock: text `text.statistic`. text.page at 500 (sokkel-ui's font-semibold) below 768 of the room.
 - figures: gap `12`. 
 
 ## States
@@ -49,7 +49,36 @@ Sources: sokkel-ui `packages/core/src/components/Kiosk.tsx`.
 
 ## Keyboard
 
-- Tab: Moves through the actions, then whatever the stage, the aside and the foot hold.
+- Tab: Moves through the actions, then whatever the stage, the aside and the foot hold, in the order the app names its stops.
+- PageUp, PageDown: Where the focused stop does not take the key, scrolls a page up or down: the aside while the focus is in it beside the stage, otherwise the frame, and the aside beside the stage while the frame fits its room. Nobody points at a wall, so the frame scrolls without a wheel.
+- Home, End: Where the focused stop does not take the key, scrolls the same to its top or its end.
+
+## In cells
+
+The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (open questions, C39):
+
+- **The breakpoint:** md, 90 columns of the frame's own width, not the window's. From it the aside
+  stands beside the stage and the frame is padded 2 columns across; below it everything stacks and
+  the padding is 1 column. Down, the padding and the room between pieces are a blank row at regular
+  and none at compact, wide or not.
+- **The head:** one row: the mark at the columns the app gives it, a column, the title in the
+  page-title role cut with the ellipsis and taking the room left, then the actions (a column apart)
+  and the clock, each a column after what stands before it. Where the ends do not fit beside each
+  other with the title given no room, the clock and then the actions go onto a second row from its
+  start, with no blank row before it.
+- **The clock:** one row, as wide as its text, never cut: the statistic role (bold) from md and the
+  page role (plain) below it. No block figures over several rows: a cell has one size, and a wall's
+  terminal takes a larger font for its distance.
+- **The counters:** as many equal columns as fit at 17 columns with a column between, each row
+  filled to its ends and its tiles as tall as the row's tallest, rows a blank row apart at regular.
+- **The aside:** 30, 38 or 46 columns, 2 columns after the stage and as tall as it, scrolling by
+  itself with the scroller in its last column; stacked, under the stage at the rows it asks for.
+- **The stage:** all the rows the rest leaves, never under 8; under them the frame scrolls down.
+- **Scrolling:** down only, the scroller in the room's last column and the content a column
+  narrower; PageUp, PageDown, Home and End as the keyboard has them, besides the wheel.
+- **The rest:** the actions are icon buttons as a rule, quiet in `muted-foreground` until hovered,
+  their names said in the status line while focused; the foot is the rows the app asks for, never
+  shrinking. In the shell's full screen the page stands flush, since the frame pads itself.
 
 ## Where each renderer stands
 

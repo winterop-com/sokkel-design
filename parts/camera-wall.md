@@ -44,8 +44,9 @@ Sources: sokkel-ui `packages/core/src/components/CameraWall.tsx`, `packages/core
 
 ## Keyboard
 
-- Tab: Reaches each tile's button in turn when the wall has onFocusChange.
+- Tab: Reaches each tile's button in turn when the wall has onFocusChange, and an asleep tile's wake when it has onWake, the tile's enlarge button following the wake where the tile draws the app's picture.
 - Enter (a tile's button has focus): Takes the tile large, or puts the large one back.
+- Enter (an asleep tile's wake has focus): Wakes the camera.
 
 ## Words
 
@@ -57,6 +58,30 @@ Sources: sokkel-ui `packages/core/src/components/CameraWall.tsx`, `packages/core
 - `enlarge` (`cameraWall.enlarge`): "Show {name} large"
 - `asleep` (`cameraWall.asleep`): "Asleep"
 - `wake` (`cameraWall.wake`): "View {name} live"
+
+## In cells
+
+The cells note in `camera-wall.json` reads the tiles, chips, name row and rings (c10), and the asleep
+state, its wake and the facts from sokkel-tui's proposal c38 (open questions, C38):
+
+- **The asleep picture:** the app's, handed back as any other, its dimming to 60 percent the app's
+  too (principle 20); the state chip's dot in `terminal-faint`.
+- **The wake:** with `onWake`, one row in the middle of the picture cells, clear of the chips' row
+  and the name's row: a pad column, `moon`, a column, the wake's words cut with an ellipsis, a pad
+  column, at most nine tenths of the tile, on the wake's flat ground. Over the app's picture it is a
+  band of `terminal`; with no picture it sinks into the tile, as the web's does. Under the pointer it
+  takes the tile's hover flat ground, since its own hover flattens to its rest; reverse video in
+  sixteen colors and without color.
+- **The wake's keys:** a Tab stop whether or not the wall has `onFocusChange`, in place of the
+  tile's; Enter or a press wakes, the status line says its words, its focus the ring beside each
+  end. A tile drawing the app's picture in a wall with `onFocusChange` keeps enlarge as a stop of its
+  own after the wake, as the web does.
+- **Without `onWake`:** `moon` alone in the middle in `terminal-faint`, as offline's `video-off`.
+- **The facts:** chips after the name on the foot row, a pad column each side, the app's icon and a
+  column, the value, a column apart, on the fact's flat ground; the name keeps its width and the
+  facts fill what is left from the row's end, whole chips only, the last going first. The icon is
+  the app's glyph (none named for facts in `glyphs.json`); the label is said in the status line
+  under the pointer.
 
 ## Where each renderer stands
 
