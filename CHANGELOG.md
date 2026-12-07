@@ -14,6 +14,30 @@ of their own (D4); a change to a part is a line here under its name.
   every so many, the weekdays listed in the locale, the first day and its day of the month), sampled
   for each frequency. sokkel-egui and sokkel-tui carry it as drift until they read the messages.
 - Pin: sokkel-ui at 15667af, the branch carrying it.
+- One naming (sokkel-ui's 1.0 rule; breaking): every part names a held state `x`, `defaultX` and
+  `onXChange`, a pick `onSelect(item)`, a selection the part keeps `selected` and
+  `onSelectedChange`, and a close `onOpenChange(false)`; sizes run on one scale, `2xs` to `2xl`,
+  `md` the ordinary size.
+  - button: size `xs`, `sm`, `md` (the default, was `default`), `lg`; the icon sizes `icon-xs`,
+    `icon-sm`, `icon` and `icon-lg` become the new `square` option at `xs`, `sm`, `md` and `lg`
+    (sizes `square-xs` to `square-lg`). Every part that named a button's size says it so.
+  - chip: size `sm` (the default, was `default`) and `md` (was `control`).
+  - select and description-list: size `md` (the default, was `default`) and `sm`.
+  - banner: `onDismiss` becomes `onOpenChange`, called with false, and a new `open` (true by
+    default; false draws nothing).
+  - emoji-picker: `onPick` becomes `onSelect`, `onClose` becomes `onOpenChange`.
+  - series-scope-dialog: `onChoose` becomes `onSelect`.
+  - picture-zones: `onChange` becomes `onZonesChange`.
+  - composer, message-composer, secret-field, code-editor, select: `onChange` becomes
+    `onValueChange`; the composer's mentions `onMentionedChange`. Both composers name
+    `composer-core.tsx`, the text, sending, mentions and files they now share.
+  - dashboard-panel: its overlay comes from `Loading.tsx`, `Loaders.tsx` being merged into it.
+  - Drift: sokkel-egui (as of c1d312d) and sokkel-tui (as of 0288491) still name the old sizes:
+    button's and chip's `Default` (and chip's `Control`), and sokkel-tui's description list's
+    `Default`; button and description-list in sokkel-tui and chip in sokkel-egui are partial until
+    they follow.
+- Pin: sokkel-ui at 1dcc070, the branch carrying it.
+
 - text-field: busy is no longer proposed: sokkel-ui's TextField takes `busy`, the value held read
   only with a spinner at the control's end, before the issue mark, and Enter and Escape calling
   nothing until it is done. The spec gains the `busy` option, the spinner piece (muted-foreground,

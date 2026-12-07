@@ -11,7 +11,7 @@ Sources: sokkel-ui `packages/core/src/components/ApiLink.tsx`, `packages/core/sr
 | chip | The chip: 24 tall, on a faint muted wash with a border edge, rounded by radius-chip, 8 in at its start; the method, the path, then the copy button at its end, 6 apart. As wide as it needs, at most its room. |
 | method | The method in capitals, in the code face at text.xs and 450: muted-foreground for a read (GET and the rest), warning-ink for POST, PUT and PATCH, critical-ink for DELETE. |
 | path | The path in the code face at text.xs, cut to its room with its whole text on hover. With href, a link: underlined under the pointer, an arrow after it. |
-| copy | parts/button's icon-xs copy button (CopyButton), naming words.copy and saying words.copied once pressed. |
+| copy | parts/button's xs square copy button (CopyButton), naming words.copy and saying words.copied once pressed. |
 | arrow | With open, an arrow up and right after the path, 12 square, in muted-foreground, standing for the new tab. |
 
 ## Options
@@ -60,7 +60,7 @@ Sources: sokkel-ui `packages/core/src/components/ApiLink.tsx`, `packages/core/sr
 
 ## Where each renderer stands
 
-- sokkel-egui: As of fc9d27e: The method at weight 400 (spec 500); the path is never cut and has no hover text; no href, open or opens; the copy button is a drawn 24 square, not button icon-xs. Ground, edge, radius, gaps and the verbs' inks match.
+- sokkel-egui: As of fc9d27e: The method at weight 400 (spec 500); the path is never cut and has no hover text; no href, open or opens; the copy button is a drawn 24 square, not a square xs button. Ground, edge, radius, gaps and the verbs' inks match.
 - sokkel-tui, as of f137bfe: built. As proposal c11 reads it: one row on muted/50 flattened, the edge
   in its end cells; the copy button is sokkel-tui's own glyph (no copy icon in glyphs.json); copying
   and opening are the app's.

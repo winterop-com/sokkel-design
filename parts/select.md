@@ -38,7 +38,7 @@ every popup wears), `lib/issue-edge.ts` (`INVALID_EDGE`) and `lib/focus.ts`
 ## Options
 
 - `variant`: `field` (a form field's control) or `quiet` (a ghost button that shows the chosen
-  value, for a value picked in a bar or beside a heading). `size`: `default` or `sm`.
+  value, for a value picked in a bar or beside a heading). `size`: `md` or `sm`.
 - `options` (`{ value, label, icon?, detail?, disabled? }`), `value`, `placeholder`, `widest`,
   `detailPlacement` (`end` or `below`), `chosenDetail`, `mono`, `readOnly`, `disabled`.
 - `swatch`: the theme whose swatch leads the option, drawn in that theme; among options with
@@ -53,9 +53,9 @@ The trigger and the list's rows follow the density.
 
 | | Value |
 |---|---|
-| default | `density.control` (32 / 28); pads 10 at its start and 8 at its end; 6 between the value and the chevron; icons 16; `text.body`; `radius-control`; a finger tall below 768 |
+| md | `density.control` (32 / 28); pads 10 at its start and 8 at its end; 6 between the value and the chevron; icons 16; `text.body`; `radius-control`; a finger tall below 768 |
 | list | padded 4 all round, so every row stands 4 in from its edge, in a group or not |
-| sm | `density.control-sm` (28 / 24); corners at most 10; otherwise as default |
+| sm | `density.control-sm` (28 / 24); corners at most 10; otherwise as md |
 | quiet | pads 8 at its start and 6 at its end; `text.action` |
 | row | `density.control` tall on one line (32 / 28; 2 over and under a 22 line), taller with a detail under the label, a finger tall below 768; pads 6 at its start and 32 at its end, where the check stands; `radius-md`; `text.body` |
 | lead | an icon 16 or a swatch, 8 before the label in the row and in the trigger |

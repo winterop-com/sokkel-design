@@ -37,7 +37,7 @@ sokkel-ui adds them under the real title, from the fixtures in `specimens.json`.
 | Primitives/Actions/Button/Busy | full | busy at each size, with and without an icon |
 | Primitives/Actions/Button/Reason | full; pair with focus | reasoned buttons; with keyboard focus, the reason in its tooltip |
 | Primitives/Actions/Button/Sizes (new) | full; pair at 390 | xs to lg by label, icon and label, icon at the end, icon only; at 390 the finger heights |
-| Primitives/Actions/Icon button/Variants | full | each variant at each icon size |
+| Primitives/Actions/Icon button/Variants | full | each variant at each size |
 | Primitives/Inputs/Text field/Plain | full; pair with hover and focus | a plain field |
 | Primitives/Inputs/Text field/With help | full | help under the control |
 | Primitives/Inputs/Text field/Error | full; pair with focus | the issue mark; with focus, the 3px ring (focus only) |

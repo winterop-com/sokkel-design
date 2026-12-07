@@ -23,7 +23,7 @@ Sources: sokkel-ui `packages/core/src/components/ClipTimeline.tsx` (`ClipTimelin
 | box | On `card`, edged in `border`, `radius-surface`, `text.body`; one scroller inside for the headers and the lanes |
 | corner | Over the headers, level with the ruler: the playhead as `HH:MM:SS:FF` in the code face |
 | headers | The headers' column, 176 wide (112 below 640), ruled at its end, pinned at the start |
-| trackHeader | 56 tall: the kind's icon (14) and the name in `text.badge`; under them the toggles, parts/button's ghost icon buttons at `icon-xs` |
+| trackHeader | 56 tall: the kind's icon (14) and the name in `text.badge`; under them the toggles, parts/button's ghost icon buttons, square at `xs` |
 | ruler | 32 tall, pinned at the top: labeled ticks (`border-strong` rules, timecode in `text.2xs`), minor ticks at fifths (6 tall, drawn while 8 px apart), the playhead's line and knob (12 by 16) |
 | lane | 56 tall, ruled under; a locked track's on `muted/50` |
 | clip | Inset 4 from the lane's top and bottom, at least 2 wide, `radius-control`, its color's wash, edge and ink; a title dashed with a T; the label 8 in and 4 down in `text.badge` on a 16 line |

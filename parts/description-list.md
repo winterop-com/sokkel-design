@@ -19,7 +19,7 @@ Sources: sokkel-ui `packages/core/src/components/DescriptionList.tsx (Descriptio
 - `layout` (`side`, `stacked`, `row`; `side` by default): side: each term in a column beside its value. stacked: each term over its value. row: the pairs one after another in a line that wraps.
 - `columns` (`1` by default): Two sets the side and stacked pairs two to a row from md (breakpoint-md); below it they stand one to a row.
 - `termWidth` (`"96"` by default): How wide the term column is side by side: a CSS length, or auto for as wide as the longest term (at most 40 percent of the list), so every value starts at one line.
-- `size` (`default`, `sm`; `default` by default): sm sets the values at text.xs with tighter gaps, for a narrow inspector.
+- `size` (`md`, `sm`; `md` by default): sm sets the values at text.xs with tighter gaps, for a narrow inspector.
 
 ## Sizes
 
@@ -49,5 +49,6 @@ None: every word is the app's.
 ## Where each renderer stands
 
 - sokkel-egui: As of fc9d27e: Stacked by default (spec: side, terms 96 wide); no row layout, size sm, termWidth auto, numeric, wide or the missing value's dash; columns only when stacked and kept below md; side has no 12 gap and a long term runs over its value; the value's line is 22, not 20.
-- sokkel-tui, as of f137bfe: built. As proposal c11 reads it: every line one row; columns 2 from 90
-  columns of the list's own width.
+- sokkel-tui, as of f137bfe: partial. As proposal c11 reads it: every line one row; columns 2 from 90
+  columns of the list's own width. Size names: as of 0288491, `ListSize::Default` where the one size
+  scale says `md`.
