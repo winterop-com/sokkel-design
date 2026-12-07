@@ -29,7 +29,7 @@ Sources: sokkel-ui `packages/core/src/components/SecretField.tsx` (`SecretField`
 
 ## Options
 
-`value` with `onChange` (the new secret, or undefined for none; an emptied input is none), `sealed`
+`value` with `onValueChange` (the new secret, or undefined for none; an emptied input is none), `sealed`
 (off), `setAt` and `now`, `defaultReplacing` (off), `placeholder`, `autoComplete` (`new-password`;
 `current-password` for a box that asks for one already held), `mono` (on), `bare` (the control
 alone, for a form that draws its own label), and parts/text-field's `label`, `hint`, `description`,

@@ -10,7 +10,7 @@ the grid's own width. A chart panel and a time series panel stand in it. A stat 
 
 Sources: sokkel-ui `packages/core/src/components/dashboard/DashboardGrid.tsx` (`DashboardPanel`,
 `DashboardGrid`, `SPAN`, `PanelFailure`, `StaleMark`, `PANEL_STATE_WORDS`), `panel-tools.tsx`
-(`PanelToolsProvider`, `PanelTools`), `Loaders.tsx` (`LoadingOverlay`), `Problem.tsx`,
+(`PanelToolsProvider`, `PanelTools`), `Loading.tsx` (`LoadingOverlay`), `Problem.tsx`,
 `WindowedPane.tsx`; the charts package's `ChartPanel` and `TimeSeriesPanel` stand in it.
 
 ## Anatomy

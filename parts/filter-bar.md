@@ -31,7 +31,7 @@ Sources: sokkel-ui `packages/core/src/components/FilterBar.tsx`, `packages/core/
 
 - add: height `density.control`, minWidth `density.control`, padX `10`, padXWithIcon `8`, gap `6`,
   icon `16`, text `text.action`, radius `radius-control`, phoneMinHeight `spacing-finger`.
-  parts/button ghost at its default size; with filters its icon size, a control square (size-auto
+  parts/button ghost at its default size; with filters square at md, a control square (size-auto
   h-(--density-control) min-w-(--density-control)).
 - clear: height `density.control`, padX `10`, text `text.action`, radius `radius-control`,
   phoneMinHeight `spacing-finger`. parts/button ghost at its default size.

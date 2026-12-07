@@ -26,7 +26,7 @@ confirm's `reason` and `busy`). sokkel-egui: `crates/core/src/widgets/overlay.rs
 | box | Centered on the popover ground, a 1px `border-strong` edge and `elevation-dialog` under it, padded 16, its pieces 16 apart. As wide as its `width` allows, at most the window less 32 across and 64 down. Below 768 a sheet fills the screen with no edge or shadow |
 | header | The title and the line under it, 8 apart; 32 kept at its end while the corner close is drawn |
 | title, description | What the dialog is for, in the heading face; one line under it, muted. A ConfirmDialog's question and detail |
-| close | The corner close, an `icon-sm` ghost button 8 in from the top and the end, named "Close". Only in a dialog with nothing to confirm that can be dismissed |
+| close | The corner close, a ghost button square at `sm` 8 in from the top and the end, named "Close". Only in a dialog with nothing to confirm that can be dismissed |
 | header bar | What the app holds under the title, outside the scroll: a step indicator, a tab bar |
 | body | The app's content, scrolling inside the box, its children 16 apart. Opening focuses its first field |
 | status | Between the body and the footer, outside the scroll: a refusal (a problem line), a status line |

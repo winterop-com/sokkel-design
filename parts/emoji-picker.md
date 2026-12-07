@@ -4,7 +4,7 @@ The full list of emoji to pick one from, 320 wide and 384 tall on the popover's 
 over the emoji's English names and keywords with a skin tone button beside it, a grid of 8 to a row
 grouped by kind under headings that stay at the top as it scrolls (Recent first when there are
 recent emoji), and a tab per group along the foot that scrolls to it and marks the one in view. A
-picked emoji goes to `onPick` in the chosen tone with its English name, and joins the recent ones.
+picked emoji goes to `onSelect` in the chosen tone with its English name, and joins the recent ones.
 `EmojiPickerPopover` holds it in a popover opened from a trigger. The structured spec is
 [`emoji-picker.json`](emoji-picker.json).
 
@@ -30,9 +30,9 @@ and `hooks/use-stored.ts`.
 
 ## Options
 
-`onPick`; `recent`, `onRecentChange` and `recentLimit` (24); `skinTone` (0 to 5),
+`onSelect`; `recent`, `onRecentChange` and `recentLimit` (24); `skinTone` (0 to 5),
 `onSkinToneChange` and `skinTones` (on); `storeKey` (`emoji`: `emoji.recent`, `emoji.tone`);
-`autoFocus` (on); `onClose`; `defaultQuery`. `EmojiPickerPopover` adds `trigger` or `anchor`,
+`autoFocus` (on); `onOpenChange`; `defaultQuery`. `EmojiPickerPopover` adds `trigger` or `anchor`,
 `open`, `defaultOpen`, `onOpenChange`, `side` (`top`), `align` (`start`) and `closeOnPick` (on).
 
 **Lazy.** The data set loads the first time a picker is drawn (a popover's trigger starts it as the
@@ -61,7 +61,7 @@ then those whose name starts with it, then shorter names.
   Enter or Space picks.
 - Along the tabs, Left and Right move between them, stopping at the first and the last; Enter or
   Space shows the group.
-- Escape clears a query first (a popover stays open), then calls `onClose` or closes the popover,
+- Escape clears a query first (a popover stays open), then calls `onOpenChange(false)` or closes the popover,
   focus back on its trigger. In the tone choice, Escape closes it, focus back on the tone button.
 
 ## Words

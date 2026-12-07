@@ -20,11 +20,11 @@ box between the top bar and the page column, outside the scroller).
 | mark | 16 square in the strip's ink: `CircleAlert` (critical), `TriangleAlert` (warning), `Info` (info), `CircleCheck` (good), or the app's `icon` |
 | message | `children` in `text.body`, `flex-1 basis-3xs`: at least 256 on a shared line, else the actions wrap under it |
 | actions | `actions`, at the end (`ms-auto`), 8 apart |
-| dismiss | With `onDismiss`: `IconButton` (ghost, `icon-sm`, an `X`), named `words.dismiss`, its ink the strip's (`text-current`) |
+| dismiss | With `onOpenChange`: `IconButton` (ghost, square at `sm`, an `X`), named `words.dismiss`, its ink the strip's (`text-current`) |
 
 ## Options
 
-`tone` (`critical`, `warning`, `info` (default), `good`), `icon`, `actions`, `onDismiss`,
+`tone` (`critical`, `warning`, `info` (default), `good`), `icon`, `actions`, `open`, `onOpenChange`,
 `children`, `words`.
 
 ## Tones
@@ -43,7 +43,7 @@ forms over both: `flat` and `flatOn.card`. A terminal draws those, never the 12 
 ## Keyboard
 
 - Tab reaches each action, then the dismiss.
-- Enter or Space on the dismiss calls `onDismiss`.
+- Enter or Space on the dismiss calls `onOpenChange(false)`.
 
 ## In cells
 
