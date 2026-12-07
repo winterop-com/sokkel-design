@@ -60,7 +60,8 @@ the two over `motion-base`.
 Drop files to attach them, `cancel` Cancel upload, `uploading` Uploading, `waiting` Waiting for files
 to upload, `close` Close; `dictation.*`: Dictate, Finish dictating, Cancel dictation, Listening,
 Transcribing, Voice level, and the three failures; `mentions.*`: People to mention, No one by that
-name, Searching. The players' words are the media players'.
+name, Searching. The players' words are the media players'; `player.play` Play (the video player's
+own message, `videoPlayer.play`) also names a video's chip, with the file's name.
 
 ## Cells
 
@@ -71,6 +72,32 @@ above, its words starting under the `@`. A person is a row: the name, the detail
 and `@handle` at the row's end in the help role; no avatar. With no one to show, one row of
 `mentions.empty`, or the spinner and `mentions.searching`. The status line says the list's label
 and the person chosen. From sokkel-tui's proposal, section c16, item 9.
+
+The drop, dictation and the files' chips, from sokkel-tui's proposal c37 (open questions, C37):
+
+- **The drop is a paste of paths.** As message-composer's cells say: with `onAttach`, a paste of
+  nothing but paths to files that exist is the drop, wherever focus is in the composer, never
+  typed; any other word leaves it text. `accept` is read by the name, an extension by its end and a
+  type by the type the end gives. The taken files go to `onAttach`, the rest to `onRefuse`.
+- **No drag over, so no over state and no overlay.** `drop` is said in the status line after
+  attach's name while attach has focus (Attach files  Drop files to attach them).
+- **Dictation is the app's.** The app records, turns speech into text and gives the state; the
+  composer draws it, takes its keys and puts the text in at the caret. The microphone a
+  three-column button a column before Send (`mic`; `check` while it hears; faded and shut, still a
+  Tab stop, while it transcribes); attach gives way to the cancel `x` while it hears. The strip one
+  row in the tools' place: `status-dot` in `critical`, not pulsing, then the level in
+  `spark-levels` in `primary`, or the words heard cut at their start, or `dictation.recording`,
+  and the time in `muted-foreground`; transcribing, the spinner and its word. A failure is rows of
+  its own over the controls, `circle-alert` and the words in `critical-ink`. Escape cancels or
+  clears after the mention list has had its Escape.
+- **`dictation.refused`** names a site; sokkel-ui is asked to word it for any renderer (open
+  questions, findings). Until then an app outside a browser passes its own, and a renderer adds no
+  phrase of its own.
+- **Files.** A file is a row and one Tab stop: Delete and Backspace remove it (or cancel its
+  upload). A video's row has `play` before its name; Enter and Space play it in parts/dialog at lg
+  (80 columns), titled by the file, its 16:9 body (round(w * 9 / 32) rows) on `terminal` handed to
+  the app for the video and its controls. A recording's row is a file's, its duration as its
+  detail where it has none: no player and no waveform, its sound being the app's.
 
 ## Where sokkel-egui differs today
 

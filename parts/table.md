@@ -138,6 +138,31 @@ The table is **one tab stop**. The head buttons and row boxes are not separate s
 - With `editing`: Enter, F2 or a typed character opens the cell. Enter saves and moves down, Tab
   saves and moves on, Escape drops the edit.
 
+## In cells
+
+The table's cells note in `table.json` reads its frame, head, rows, grip, stacked cards, foot, the
+Columns button and its menu (open questions, C30), and, from sokkel-tui's proposal c32 (open
+questions, C32):
+
+- **Cards under the bar:** stacked or in the grid, cards stand in the frame under the bar, a blank
+  row under it at regular (none at compact), a column in from the frame, the range and pager on the
+  frame's bottom line.
+- **The grid view:** each card drawn as a stacked card (the table's own, a terminal app handing it
+  no node), at least 23 columns (`cardWidth`), 2 columns and at regular a blank row apart, every card
+  one height; no head row, detail or cell editing; Up and Down a line of cards, Left and Right a card.
+- **The sort button and menu:** over cards, and in the table view without heads, an `sm` ghost
+  button of the order's arrow (`arrow-up-down`, `arrow-up`, `arrow-down`, kept in ASCII) and the
+  sorted column's name or Sort; its menu a dropdown menu's popup of radio rows (As given and the
+  columns, then Ascending and Descending), choosing with the menu open.
+- **The view switch:** `table` and `layout-grid` as icons alone, three columns each, a column apart,
+  their names in the status line on focus; the view shown on `secondary`, the other in
+  `muted-foreground` with no ground; reverse video in sixteen colors and without color.
+- **The bar's stops:** each control a Tab stop in its order along the bar (sort, Table, Grid,
+  Columns) before the table's one stop; Shift+Tab from the table reaches the last.
+- **The date editor:** the date field's input bare in the cell with its pick (`chevron-down`) at the
+  end; Enter, F2, a press, Backspace or Delete open it, a typed character does not; Down opens the
+  date field's calendar as a popup under the cell (above where there is no room), over the rows.
+
 ## Words
 
 Every default from `WORDS` in `DataTable.tsx`, written as templates (`{count} rows`, `Resize

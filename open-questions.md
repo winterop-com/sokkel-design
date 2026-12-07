@@ -111,6 +111,7 @@ These were found while writing the specs. Nothing was changed.
 | sokkel-ui chart legend | A hidden series' entry fades to a literal 60 percent (`opacity-60`), where a faded control uses `disabled-opacity` | **Decided:** `disabled-opacity`. Done in sokkel-ui (`parts/chart`) |
 | sokkel-ui `DashboardPanel`, `StatPanel` | The panel's tools keep their focus outline `focus-ring-offset` off, the stat tile's tools none; the panel's edge is `border-strong`, the tile's `border` | **Decided:** one: the panel's `border-strong` edge and its tools' focus outline, `focus-ring-offset` off. Done in sokkel-ui (`parts/stat-panel`) |
 | sokkel-ui `StatPanel` | The target meter's track and fill are `bg-current` (the reading's run-time tone) at 15 percent and in full, with no token | **Decided:** the track is `muted` (`on-fill` at 25 percent on a filled tile); the fill keeps the reading's run-time color. Done in sokkel-ui (`parts/stat-panel`, `track`) |
+| sokkel-ui `Composer` | `composerDictation.refused` says "Allow it for this site to dictate.": a site is a browser's, and every renderer reads this catalog (principle 24), so a terminal or desktop app says a site it has none of (C37) | **Open** for sokkel-ui: word it for any renderer, for example "The microphone is not allowed. Allow it to dictate." Meanwhile an app outside a browser passes its own word; the contract follows the catalog at its next pin (`parts/composer`) |
 
 ### Words and their message ids, and this round's findings
 
@@ -516,6 +517,491 @@ Clear all in the ghost's own ink, Add without `list-filter`, and each wrapping a
 face. sokkel-egui draws both (`FilterBar`, `FilterChip`), partially: no search, colors from
 `color_at`, fixed English words, no focus outline on a chip. Done in the contract.
 
+### C32. The table's grid view, the bar over cards and the date editor in cells
+
+From the proposal's section c32: table's `cells` read the stacked card, the Columns button and its
+menu, and said stacked cards are the web's grid view, but nothing of the grid view itself, the bar
+over cards, its sort menu and view switch, or a date cell's editor, which sokkel-tui drew by its own
+reading. **Decided** (2026-12-06), on the owner's delegation, point by point; written into table's
+`cells` and `glyphs.json`:
+
+- **1, cards under the bar:** sokkel-tui's reading (`cells.pieces.card`). Stacked or in the grid,
+  cards stand in the table's frame under its bar, as sokkel-ui's do (its `gridView` is `chosenGrid ||
+  stacked`): the web's `pt-4` a blank row under the bar at regular, none at compact as a card's
+  blank row goes; a column in from the frame, the table's `padX`, not the 2 that `px-4` would round
+  to, since the cards' own edges set them apart; the range and pager on the frame's bottom line.
+  Unframed and without a bar the cards start at the box's top.
+- **2, the grid view:** sokkel-tui's reading, with three things said (`cells.pieces.gridCard`). A
+  card draws the row as the stacked card does, a terminal app handing the table no node; cards are
+  as many a line as are at least `cardWidth` (12rem, 23 columns), sharing what is left, 2 columns
+  apart (16 px) and a blank row apart at regular, none at compact. Every card is one height: the
+  stacked card's lines with each value on one line, since `cardHeight`'s 16rem as 15 rows would be
+  mostly blank and one height keeps a line of cards one step. A narrow card gives its names at most
+  half its width. No head row, no detail, no cell editing, as the web's. Said beyond the proposal:
+  where groups are given a group head is a row across the grid before its cards, as the web's; while
+  loading, placeholder cards fill a line (or the view where nothing is drawn), as the web's grid draws
+  them, empty and failed drawing as the table's; the active card takes `focus-mark` in `ring` at its
+  title line's start, as a row does (T4).
+- **3, the sort menu:** sokkel-tui's reading (`cells.pieces.sortButton`, `sortMenu`), with one
+  addition: the web's sort menu also stands in the table view where rows are drawn without heads
+  (`columnHeads` false), so the note says so. The button is a ghost `sm` of the order's arrow
+  (`arrow-up-down`, `arrow-up`, `arrow-down`) and the sorted column's header or `sort`; the arrow
+  carries the order, so it is kept in ASCII, unlike an icon beside its own word. Its menu is a
+  dropdown menu's popup, 23 columns at least (`w-48`), under it and lined up with its end: `sort` a
+  label row, `unsorted` and the columns that sort as radio rows, then while one sorts a separator and
+  `ascending` and `descending`; Space or Enter chooses with the menu open, a new column keeping the
+  order; Escape closes it onto the button, Tab moves on.
+- **4, the view switch:** the two glyphs, not the words (`cells.pieces.viewSwitch`). `glyphs.json`
+  names `table` (Nerd Font `nf-cod-table`, U+EBB7; `▤`; ASCII `=`) and `layout-grid`
+  (`nf-cod-extensions`, U+EAE6, as no codicon draws a grid of squares; `⊞`; ASCII `#`), the icons
+  sokkel-ui draws (lucide `TableIcon`, `LayoutGridIcon`). Each is an icon alone, three columns, a
+  column apart so each focus ring has its cells, `tableView` and `gridView` in the status line on
+  focus, as C25 and C30 gave the panel toggle and the Columns button theirs: the words would make
+  the switch thirteen columns on a bar that also holds the search, the count and the sort button.
+  sokkel-tui's look is kept: the view shown on `secondary`, since the web's muted group one row tall
+  around a pressed button on `background` reads as neither; the other in `muted-foreground`, the
+  web's quiet ink on both, rather than the ghost's own. In sixteen colors and without color the
+  shown view is reverse video, which colorDepth's `reverse` rule already gives a pressed ground; no
+  new rule.
+- **5, the bar's stops:** sokkel-tui's reading, C30's extended (table's `cells.note`): each control
+  a Tab stop in its order along the bar (the sort button, Table, Grid, the Columns button, those
+  drawn) before the table's one stop, Shift+Tab from the table reaching the last; Enter or Space
+  presses one, Down also opens the sort menu as a dropdown's trigger.
+- **6, the date editor:** sokkel-tui's reading, with one change (`cells.pieces.dateEditor`). The
+  date field's input bare in the cell, the ring's edges beside it, `critical` while what is typed
+  does not read, the pick (`chevron-down`, as proposal c12 read the date field) at the cell's end, a
+  content-sized date column keeping 2 columns more. Enter, F2 or a press opens it on its value,
+  Backspace or Delete empty, a typed character not, as sokkel-ui's `table-editing` does for a date
+  or a time (the C29 rule's any other character opens a text or number cell). Down opens the
+  calendar; the change: it is the date field's popup, as the web's is a popover, under the cell and
+  lined up with its start, over the rows and past the frame where it must, above the cell where the
+  window has no room below, rather than held inside the frame. Its arrows move the day, Enter or a
+  press picks and saves, Escape goes back to the input; in the input Enter saves and moves down, Tab
+  saves and moves on, Escape drops it; a date that does not read keeps the editor open, its issue in
+  the status line.
+
+What sokkel-tui changes to follow: the view switch as the two icons alone with their names in the
+status line, the other view in `muted-foreground`; the calendar placed as a popup rather than kept
+inside the frame; placeholder cards while loading in the grid, the active card's `focus-mark`, a
+grid's group heads where groups are given, and the sort button in a table without heads, where it
+does not draw them yet. Its renderer record moves with its next record batch. Done in the contract.
+
+### C35. An arranged grid's tools in cells
+
+From the proposal's section c35: dashboard-panel's anatomy names an arranged grid's grip, size and
+remove among the head's tools and its `cells` list `grip-vertical`, but said nothing of where they
+stand, what they draw, their keys or how a narrow head holds them; sokkel-design has no part for the
+arranged grid (sokkel-ui's `DashboardArrange`, `PanelToolsProvider`, words `dashboardArrange.*`).
+**Decided** (2026-12-06), on the owner's delegation, point by point; written into dashboard-panel's
+`cells` and `keyboard`, `glyphs.json`, `index.json`'s cell rules and principle 17. The arranged grid
+stays without a part of its own: its tools stand in the panel's head, which is where the note reads
+them; the palette, the end drop zone and the arranging outline wait for a renderer that draws them.
+
+- **1, the tools:** sokkel-tui's reading, with one addition (`cells.pieces.tool`). After expand and
+  the menu's button, in sokkel-ui's order, each a three-column tool a column apart: the grip
+  (`grip-vertical`, `dashboardArrange.move`), then, which the proposal left out, the configure tool
+  where the app gives `onConfigure` (`settings`, `dashboardArrange.configure`), the size tool
+  (`stretch-horizontal`, `dashboardArrange.size`) and remove (`x`, `dashboardArrange.remove`), each
+  named in the status line on focus, at rest in `muted-foreground`. Remove keeps the tool's paint at
+  rest and takes button's `destructive-hover` paint under the pointer (`critical-ink` on the critical
+  wash's flat form), as sokkel-ui's `IconButton destructive` does. None in the expanded dialog.
+- **2, the size glyph:** `glyphs.json` names `stretch-horizontal`: Nerd Font `nf-cod-arrow_both`
+  (U+EA99), as no codicon draws stretched bars and the arrow both ways stands for a width; `⇔`, as
+  sokkel-tui drew it (one cell, not an emoji; `↔` is one an emoji font may draw); ASCII `=` rather
+  than `-`, the two bars of lucide's `StretchHorizontal`, where `-` reads as a minus beside remove.
+- **3, the grip's keys:** sokkel-tui's reading. The arrows stay the grip's
+  keys, as on the web (Left and Up earlier, Right and Down later); `,` and `.` are accepted too. The
+  C29 rule now says so in `index.json`'s cell rules and principle 17: a move a spec gives the plain
+  arrows on a focused handle keeps the arrows, and `,` and `.` move it too, so every move a place in
+  cells answers the same two keys while no key the web gives is taken away. Enter and Space do
+  nothing on the grip in cells: the web's keyboard pick-up exists to carry a panel past others with a
+  preview, and with none in a cell every arrow already moves a place. No larger step, as the web has
+  none. The status line says `dashboardArrange.moved` until the next key, focus staying on the grip.
+  The spec's `keyboard` list gains the web's keys (the arrows and Enter or Space on the grip, and the
+  size tool's opening keys).
+- **4, the pointer:** sokkel-tui's reading (`cells.pieces.grip`): a press holds the grip on the
+  tool's hover paint, a drag carries the panel live, taking another panel's place as it passes, so no
+  drop line, as the table's held row (C30); no 40 percent copy and no dashed outline, which a cell
+  cannot draw.
+- **5, the size menu:** sokkel-tui's reading (`cells.pieces.sizeMenu`), with the widths the grid
+  offers rather than six: sokkel-ui lists the spans it is given (`dashboardArrange.spans.*`). A
+  dropdown menu's popup of radio rows, the panel's own chosen, under the tool and lined up with its
+  end; Enter, Space or Down on the tool opens it.
+- **6, a narrow head:** sokkel-tui's reading (`cells.pieces.head`): where the head's room less its
+  padding is under 15 columns (the title group's 128 px) and a column, the stale mark, the actions
+  and the tools, the title and the subtitle keep the first row and the rest take a second (the stale
+  mark at its start, the tools at its end), the rule under both; still too narrow, tools are left out
+  from the start, the panel's own (expand, then the menu's button) before the arranged grid's, so
+  moving, sizing and removing stay reachable.
+
+What sokkel-tui changes to follow: the configure tool where the app gives one, remove's
+`destructive-hover` paint under the pointer, the size menu's widths as the grid offers them, and the
+ASCII `=` for the size glyph. Its renderer record moves with its next record batch. Done in the
+contract.
+
+### C33. The code editor's selection, bracket matching and find bar in cells
+
+From the proposal's section c33: code-editor had no `cells` (c12 point 4 asked for one), and
+sokkel-tui drew the selection, the matching bracket and the find and replace bar by its own reading.
+**Decided** (2026-12-07), on the owner's delegation, point by point; written into code-editor's
+`cells`, `keyboard`, pieces and paints, and `index.json`'s `colorDepth.ansi16.faintWash`:
+
+- **1, the selection:** sokkel-tui's reading (`cells.pieces.selection`). Each selected cell on the
+  selection's flat ground keeping its syntax ink; a selected line break is the one cell after its
+  line's last character, as a terminal editor shows it. In sixteen colors and without color,
+  reverse video. The toggle is now a sixteen-color rule (`faintWash`): a mark drawn in reverse video
+  on a line already reversed (the focused active line, a line mark) turns the reversal back, so its
+  cells are drawn plain and the mark still shows. The selection's `focus` paint is gone: sokkel-ui
+  draws the selection alike with focus or without, and the ring that paint held was the bracket's.
+- **2, the matching bracket:** sokkel-tui's reading, on a piece of its own. `matchingBracket` is now
+  a piece with a `focus` paint, `primary/22` and a 1px `primary/50` ring, as sokkel-ui's
+  `.cm-matchingBracket` draws it, so `code-editor.base.focus.matchingBracket` holds its flat ground
+  and flat ring (`#c7deea` and `#80b5cf` in tidevann light). Both brackets take that ground,
+  underlined in the ring's flat color, the outline's reading in a cell; in sixteen colors reverse
+  video and underlined (`faintWash` names it), so a pair is told from a one-character selection. A
+  bracket in a string or a comment is none, and one with no partner is not marked, as sokkel-ui's
+  editor draws no `nonmatchingBracket` paint.
+- **3, the keys:** sokkel-tui's reading, in `keyboard`, which listed no selection keys before: Shift
+  with an arrow, Home, End, PageUp, PageDown, Mod+Home or Mod+End extends the selection (CodeMirror's
+  standard keymap); Mod+A selects everything; `selectLine` is Alt+L on the web (Ctrl+L on a Mac),
+  and Ctrl+L in cells, where no binding is an Alt chord (principle 17), so a terminal that loses
+  Shift with Home or End still reaches a selection; Mod+C, Mod+X and Mod+V copy, cut and paste. In
+  cells Ctrl+C copies rather than quits while a selection is held, and the terminal's own paste
+  arrives as bracketed paste, put in as typed.
+- **4, the find bar:** sokkel-tui's reading, with three changes (`cells.pieces.searchPanel`,
+  `searchField`, `searchButton`). The top rows inside the box across the gutters, on `searchPanel`'s
+  flat ground, its pieces a column in and a column apart and wrapping as the web's flex does, a rule
+  row under it in its rule, which also parts it from the text in sixteen colors. A field is a
+  one-row control, 24 columns down to a third of the bar and at least 12, its phrase as the
+  placeholder; a switch `checkbox-off` or `checkbox-on` and its phrase. The changes: the bar's fields
+  and buttons have their own pieces and paints, `searchField` and `searchButton`, as sokkel-ui's
+  `.cm-textfield` and `.cm-button` draw them, rather than the outline button's, whose dark ground
+  (`input/30`) and hover (`hover`) differ from the web's `background` and `accent`; the close is the
+  `x` icon (`glyphs.json` has no `close`), in `muted-foreground` at the first row's end, its phrase
+  in the status line on focus; and `regexp` stays in the bar's order, a renderer without a pattern
+  engine leaving it out as drift, since that is the renderer's lack, not the grid's. `all` is left
+  out where a renderer holds one selection range: so does sokkel-ui's editor, which sets no
+  `allowMultipleSelections`, so its `all` and Mod+Shift+L make the one main range. Finding for
+  sokkel-ui: its bar shows an `all` button that selects one match.
+- **5, the matches:** resolved, as C27, C28 and C31 resolved their washes rather than drop them.
+  sokkel-ui washes a match `warning/24` and the current one `warning/48`, so `searchMatch` is now a
+  piece, `code-editor.base.rest.searchMatch` and `code-editor.base.selected.searchMatch`, with their
+  flat grounds (`#f0e2c9` and `#e1c493` in tidevann light, `#3b2e18` and `#735525` dark). The
+  current match differs from a selection: it is drawn on its own `selected` ground, as the web lays
+  the mark over the selection that it is. The underline stays for sixteen colors only, where a wash
+  takes the plain ground (`faintWash`): a match underlined in warning's index, the current one
+  reverse video and underlined, as the selection it is.
+- **6, the words:** not spec words. sokkel-ui's catalog (`messages/en.json`) has no message for the
+  find bar: its words are CodeMirror's `phrases`, which the app passes keyed by their English, with
+  no message id to check. `appText.phrases` now lists them all, the find bar's (Find, Replace, next,
+  previous, all, match case, regexp, by word, replace, replace all, close), those said to a screen
+  reader (current match, on line, replaced $ matches, replaced match on line $), go to line's and
+  the fold marks', so every renderer names them alike, keyed by the phrase. They become words with
+  ids when sokkel-ui's catalog carries them.
+- **7, focus:** sokkel-tui's reading, with one change. With focus in the bar the box keeps its focus
+  edge, while the active line, its number and the matching bracket wait for the text's focus;
+  Escape closes the bar into the text, keeping its query for the next Ctrl+F; Enter and Shift+Enter
+  in the query move between matches, Enter in the replace field replaces. The change: Tab does not
+  go round the bar. It goes through its controls in their order, and from the close into the text,
+  which follows the bar in the web's order; Shift+Tab from the query field leaves the editor
+  backward. The line variant has no bar.
+
+What sokkel-tui changes to follow: the bracket pair's ground and underline read from
+`code-editor.base.focus.matchingBracket` (its `flat.ground` and `flat.ring`) in place of
+`focus.selection`, which is gone; the matches on `searchMatch`'s flat grounds, the current one on
+its `selected` ground rather than the selection's, the warning underline in sixteen colors only;
+the bar's fields and buttons read from `searchField` and `searchButton`; the close drawn as the `x`
+icon; Tab leaving the bar for the text rather than going round it; `regexp` left out as drift. Its
+renderer record moves with its next record batch. Done in the contract.
+
+### C36. The chart's other kinds in cells
+
+From the proposal's section c36: chart lists 28 kinds, and its `cells.pieces.plot` read only lines
+and areas. sokkel-tui drew six more (`ChartPanel` with `ChartKind`) and sokkel-ui's `BarGauge` by
+its own reading, each on the time series' pieces (c4, c14). **Decided** (2026-12-07), on the
+owner's delegation, point by point; written into chart's `cells` (its `plot`, `series`, `tooltip`
+and legend notes and `cells.note`), its `hidden` state, `glyphs.json` and `index.json`'s
+`colorDepth.none`:
+
+- **1, bars up:** sokkel-tui's reading (`cells.pieces.plot`). A category a band of the plot's
+  columns, a fifth left between categories, its bars centered, each at most 3 columns
+  (`barMaxWidth`, 28 px); grouped series side by side a column apart where the band has the room;
+  a bar in `spark-levels`' eighths up from the zero line (the axis' foot where the scale starts above
+  zero) and down below it; stacked series share the bar, positives up and negatives down.
+- **2, bars along:** sokkel-tui's reading. The categories at the start in `muted-foreground`,
+  right-aligned, cut at a third of the width; the axis line down after them (the box's `down`); a
+  row a bar, grouped series a row each, a blank row between categories where there is room, stacked
+  ones sharing a row; value figures under the plot at its start, middle and end, `grid-dot` down at
+  the middle and the end, targets and steps `dashed-down`, marks `dashed-across`. `glyphs.json`
+  gains `bar-levels`, the eight left blocks (`▏` to `█`); their ASCII forms are what rounding to a
+  whole cell gives (a blank under half, `#` from half), not sokkel-tui's `@`, so a whole bar cell in
+  ASCII is `#` here and in `shades`.
+- **3, a bar that starts inside a cell:** said by the contract, and kept in eighths further than
+  the proposal (`cells.pieces.series`). In truecolor and 256 colors the lower part-block in the
+  ground below (the panel's, or the lower segment's color) as ink over the bar's color as ground,
+  as stacked time series draw. The change: in sixteen colors the panel's ground is the terminal's
+  own, which no index names as an ink, but reverse video draws it: the cell is reversed with the
+  bar's index as its ink, so the block shows in the terminal's ground and the eighths stay. In
+  ASCII, and without color where one cell would hold two shades, ends round to whole cells, a stack
+  rounding each boundary from the bar's start so its whole stays true.
+- **4, without color:** sokkel-tui's reading, with one change, and the rule asked for:
+  `colorDepth.none` now says a chart's series take a shade each by their order from the darkest
+  (`glyphs.json` `shades`, `█▓▒░`, ASCII `#+:.`, a fifth taking `█` again), their legend swatches
+  drawn in it. The change: the first series, `█`, keeps its eighths at a free end, since a
+  part-block in the default ink on the default ground needs no color; the others end on whole
+  cells. Grouped bars keep their column apart.
+- **5, a waterfall:** sokkel-tui's reading, with sokkel-ui's numbers. Bars up from where the last
+  ended to its running total, 5 columns at most (the web's `min(40, 62% of the band)`, not
+  `barMaxWidth`); rises `good`, falls `critical`, the total `chart-2` (`tones` in
+  `legend-waterfall.ts`; not the spec's palette's first), `colors` naming others for the words
+  Rise, Fall and Total; each step joined to the next bar by `dashed-across` in `muted-foreground`
+  on the row that holds its end. The legend Rise, Fall and Total; said `10  Change -18, Total 18`,
+  a rise with its `+`, as the web's tooltip writes it.
+- **6, a gauge:** sokkel-tui's reading, for every dial shape (`arc`, `ring`, `half`, `bands`,
+  `needle`): the figure in the statistic role in its step's color with its unit, the name under it
+  in `muted-foreground`, a blank row, the stat tile's meter (c4) with the steps' colors as a row of
+  `rule` under it and the scale's ends under that; rows drop in that order where the body is short.
+  No figure is the missing glyph over an empty track.
+- **7, a bar gauge:** the reading is sokkel-tui's, recorded in chart's `cells.note` with one
+  number set (the name cut at 11 columns, the web's 6rem; the figure 5 columns at least, its
+  `min-w-10`); `gradient` and `basic` both flat. **No `bar-gauge` part now.** sokkel-ui's `BarGauge`
+  is a dashboard panel of its own (`ChartFrame` round a list of meters, not an ECharts kind), and
+  the chart family's staging puts it in stage 2 with `GaugePanel`, one spec each where a kind adds
+  pieces of its own (Scope, the chart family, staged). That stage is not specified yet, so a part
+  written for one renderer's cells reading tonight would run ahead of the web's spec; the reading
+  waits in chart's cells and moves into the stage-2 spec (likely its own part, as stat-panel and
+  time-series-panel are) when that stage lands.
+- **8, a heatmap:** sokkel-tui's reading, with the several-token scale refined. A row a series, a
+  band of columns a category, a column apart where the band is 3 or wider; a one-token scale (the
+  web's ramp from the card in seven steps) in `shades`' four glyphs in that token, yes: the glyph's
+  coverage stands for the mix, which a cell cannot draw. A scale of several tokens is, on the web,
+  the first token at 10 and 45 percent into the card, then each token (`scaleColors` in
+  `kinds/categories.ts`): in cells the first two levels are the first token's `░` and `▒` and each
+  token after a whole block, rather than every level a whole block. Without color, the four shades.
+  `showScale` a row under the axis; a missing cell the missing glyph; said `08, Mon  12`.
+  `glyphs.json` gains `shades` (`░▒▓█`, ASCII `.:+#`), lightest first.
+- **9, a donut:** sokkel-tui's reading: a bar of its slices in `bar-levels`, two rows where there is
+  room, the total over it in the statistic role with the `total` word, the legend with each slice's
+  figure under it; a hidden slice leaves the bar, the others sharing it, as the web's ring does. The
+  change: the pie is read too, as the same bar without the total, which sokkel-ui leaves to the ring
+  (`pie = slices(false)`), rather than left out.
+- **10, a funnel:** sokkel-tui's reading. Every stage in `chart-2` (or its own from `colors`): the
+  web's fade per stage (`chart-2` from 80 down to 35 percent into the card, `stageColor`) is a mix
+  with no resolved paint, so a cell cannot draw it (principle 20). Said with `chart.ofFirst`.
+- **11, heights:** sokkel-tui's reading, in chart's `cells.note`; lines and areas take the same
+  eight-row plot as bars up.
+- **12, left out:** sokkel-tui's reasons kept, with the pie taken in (9) and step read as the time
+  series' stepped line (c14). Scatter, histogram, boxplot, bullet, range, fan, stream, dual, linked
+  and the candlestick wait for a later round; radar, rose, rings, sunburst, treemap, sankey and
+  parallel are not read at a panel's size; calendar follows the heatmap.
+- **The hidden legend entry:** the web fades the whole entry (`opacity-disabled` on the list
+  legend's button), so chart's `hidden` state now carries that fade as an effect on `legendItem`
+  and the resolver gives `chart.base.hidden.legendItem` a `faded.hidden` form (`#acafb3` in
+  tidevann light, `#595f67` in dark), as other parts' faded states have one; sokkel-tui's `faint`
+  stand-in goes. The hidden swatch is hollow as on the web: `glyphs.json` gains `swatch-hollow`
+  (`□`, ASCII `o`), in the faded ink, which carries the state without color and in ASCII where a
+  struck name cannot. The state's `means` said 60 percent; it is `disabled-opacity`, 0.5.
+
+What sokkel-tui changes to follow: `bar_levels` and `shades` read from `glyphs.json` (`bar-levels`,
+`shades`), the ASCII bar cell `#` with ends rounded, not `@`; a hidden legend entry in
+`chart.base.hidden.legendItem`'s `faded.hidden` ink with the `swatch-hollow` glyph; the reverse-video
+part-cell in sixteen colors rather than rounding there; without color, the first series' eighths
+kept at a free end; a waterfall's bars at most 5 columns and its total in `chart-2`; a heatmap of
+several tokens with the first token's two shades; the pie as the donut's bar without the total. Its
+renderer record moves with its next record batch. Done in the contract.
+
+### C37. The composer's drop, dictation and video dialog in cells
+
+From the proposal's section c37: composer's `cells` held the mention list alone, and sokkel-tui's
+record said "Not yet: dictation, the drop overlay and the video dialog". A terminal has no drag over
+it, no microphone and no video of its own. **Decided** (2026-12-07), on the owner's delegation,
+point by point; written into composer's `cells` (its note and the `attach`, `dictate`,
+`dictationStrip`, `failure`, `fileChip`, `videoChip` and `audioChip` pieces), its words and
+`glyphs.json`:
+
+- **1, the drop is a paste of paths:** sokkel-tui's reading, as message-composer's cells already
+  say (c21). With `onAttach`, a paste of nothing but paths to files that exist is the drop, wherever
+  focus is in the composer, and is never typed; any word that is not such a path leaves the paste
+  text. `accept` is read by the name, since a terminal hands over a path and no type; the taken
+  files go to `onAttach` and the rest to `onRefuse`, from the same paste.
+- **2, no over state and no overlay:** sokkel-tui's reading. A terminal reports no drag over it, so
+  the `over` state and `dropOverlay` are not drawn, and `drop` belongs in attach's tip: the status
+  line says attach's name and then `drop` while attach has focus (`Attach files  Drop files to
+  attach them`). Not nowhere: a drop a reader cannot learn of is a feature lost, and attach is where
+  files come in.
+- **3, dictation is the app's:** sokkel-tui's reading, with one change. The app records, turns
+  speech into text and gives the state; the composer draws it, takes its keys and puts the text in
+  at the caret as `insertTranscript` does. The microphone, its check while it hears, its faded
+  stop while it transcribes (a Tab stop still, principle 13), the cancel in attach's place, the
+  strip, the failure rows and the Escape after the mention list's, as proposed. The change: the
+  level is in `primary`, the web's bars while listening (`BarVisualizer`), not `foreground`, and the
+  words heard in `muted-foreground`, as the web's. **`dictation.refused`:** the word is sokkel-ui's
+  (`composerDictation.refused` in its catalog, "Allow it for this site to dictate."), and every
+  renderer reads that catalog (principle 24), so the contract does not change it and allows no
+  renderer phrase of its own. It is a finding for sokkel-ui (Findings that need a call): word it
+  for any renderer. Until it does, an app outside a browser passes its own `dictation.refused`, as
+  every word is the app's (principle 16).
+- **4, the video:** sokkel-tui's reading. A file's row with `play` before its name, one stop as
+  every file: Enter and Space play it, Delete and Backspace remove it; played, parts/dialog at `lg`
+  titled by the file, closed by `close`, its 16:9 body (C10) on `terminal` handed to the app for
+  the video and its controls (principle 21). **The word:** no media player is a part of the
+  contract (Scope), but the composer already names its chip with the video player's own message,
+  `videoPlayer.play` (sokkel-ui's chip says `${play} ${name}`), so composer's words gain
+  `player.play`, Play, keyed by that id as a word a part takes from another keeps that part's id
+  (principle 24). No `video-player` part now: sokkel-ui's `VideoPlayer` and `AudioPlayer` and
+  sokkel-egui's `VideoPlayer` are a family of their own, noted in Scope. **The glyphs:**
+  `glyphs.json` gains `play` (nf-cod-play, `►`, ASCII `>`; not `▶`, which an emoji font may draw)
+  and `mic` (nf-cod-mic, sokkel-tui's own `⌽`, ASCII `m`, c16 item 8), which the microphone draws.
+  The struck microphone and the other call glyphs of c16 item 8 stay open.
+- **5, audio:** a plain file's row, its duration (m:ss) as its detail where it has none; no
+  waveform. The web's waveform is not a picture of the recording but the player's scrubber, filled
+  to where the sound has reached and pressed to seek it; the sound is the app's, so a renderer in
+  cells has nothing to fill or seek, and a waveform drawn there would be a control that does
+  nothing. clip-timeline's `spark-levels` waveform is a clip's content on a track, which a cell
+  can show; this one is a player's.
+
+What sokkel-tui changes to follow: the level drawn in `primary`, the words heard in
+`muted-foreground`; `mic` and `play` read from `glyphs.json` rather than drawn by hand; the
+refused failure says the catalog's `composerDictation.refused` (or the app's own), with no phrase
+of sokkel-tui's; a recording's row a file's with its duration and no waveform. Its renderer record
+and drift move with its next record batch. Done in the contract.
+
+### C38. The camera wall's asleep wake and facts in cells
+
+From the proposal's section c38: camera-wall's `cells` ended "the asleep state, its wake and the
+facts are not yet read for cells", though the resolved file holds their paints (`wake` at rest,
+hover and focus, and `fact`, each with a flat form over `terminal`), and sokkel-tui drew both by
+its own reading. **Decided** (2026-12-07), on the owner's delegation, point by point; written into
+camera-wall's `cells` (its pieces `wake`, `fact`, `enlarge` and `picture`) and `keyboard`, and
+`glyphs.json`. No paint changes: every form named is resolved already.
+
+- **1, the asleep picture:** sokkel-tui's reading (`cells.pieces.picture`). The poster or last frame
+  is the app's like any other picture and handed back with the rest, its dimming to 60 percent the
+  app's too: a renderer in cells lays no opacity over cells another draws and mixes nothing
+  (principle 20). The state chip's dot is `terminal-faint`, as offline's.
+- **2, the wake:** sokkel-tui's reading for its place and look (`cells.pieces.wake`): one row in the
+  middle of the picture cells, clear of the chips' row and the name's row, a pad column, `moon`, a
+  column, the words cut with an ellipsis, a pad column, at most nine tenths of the tile, on `wake`'s
+  flat ground. It does not read as mere text where it matters: over the app's picture the row is a
+  band of `terminal` across it, the button's ground; with no picture drawn the web's own button
+  sinks into the tile too (`terminal/75` over `terminal`), so the cells read as the web does. Not
+  left as it resolves under the pointer: `wake`'s hover (`terminal/90`) and rest both flatten to
+  `terminal`, and the tile has no ground darker than that, so a cell cannot show the web's
+  darkening. The wake under the pointer takes the tile's own hover flat ground instead
+  (`camera-wall.base.hover.tile`'s flat form, `terminal-foreground` at 5 percent over `terminal`),
+  the one lift toward the ink a cell can show and the one the tile's button already takes; in
+  sixteen colors and without color reverse video, as the tile's hover by `faintWash`. This is a
+  cells reading of a paint that exists, as C10 drew the span at its hover form, rather than a new
+  key: unlike C27, C28 and C31, whose washes had no opaque form at all, the wake's forms are
+  resolved and only coincide. Over a poster on the web the darker hover is still the spec.
+- **3, the moon alone:** `terminal-faint`, as proposed, not a resolved form. `terminal-foreground`
+  at 60 percent has none, offline's `video-off` at 50 is read as `terminal-faint` already, and
+  `terminal-faint` is the asleep dot's own ink, so the asleep tile is quiet in one ink. A new piece
+  for one cell of a lone mark is not worth the key.
+- **4, enlarge after the wake:** yes, its own Tab stop after the wake, as the web's is
+  (`cells.pieces.enlarge`). sokkel-ui leaves the tile's own button out under a wake but keeps the
+  `IconButton` on a tile drawing the app's picture, and its DOM puts it after the wake. One stop a
+  tile cannot hold both: Enter on the wake wakes, so enlarge would be reachable only by the pointer.
+  Its focus is the ring beside its three columns in the button's flat ring (T4), reverse video
+  without color, `enlarge`'s words in the status line. A tile without the app's picture keeps the
+  wake as its one stop. The wake itself is sokkel-tui's reading: a stop whether or not the wall has
+  `onFocusChange`, the tile's ring left off; the spec's `keyboard` now says so, with Enter on the
+  wake.
+- **5, the moon:** `glyphs.json` names `moon` among the glyphs, not the icons: `☾` (U+263E, one
+  cell, no emoji form) and ASCII `z`, sokkel-tui's own. No Nerd Font form: the icons are codicons
+  (`vendor/nerd-fonts.json`), no codicon draws a moon, and the closed eye (`nf-cod-eye_closed`)
+  reads as hidden, not asleep. The same reason left `video-off` without one.
+- **6, the facts:** sokkel-tui's reading as the note's `fact` piece: chips after the name on the
+  foot row, the name keeping its width, the facts right-aligned in what is left, whole chips only,
+  the last going first; told apart by their spacing, since `fact` flattens to the name row's own
+  `terminal`.
+- **7, a fact's icon:** not named from `glyphs.json`. The web's is a node the app gives, and the
+  facts are the app's own and open-ended (battery, signal, how far behind live, whatever else a
+  camera reports); naming three would read as a closed set the part does not have. The icon stays
+  the app's glyph, measured, one cell, left out where none is given; an app wanting the contract's
+  forms names any `glyphs.json` icon (`clock` is there) and has its renderer draw it in the
+  reader's set. The label is said in the status line under the pointer, as the web's title shows on
+  hover.
+
+What sokkel-tui changes to follow: the wake under the pointer on the tile's hover flat ground
+(reverse video in sixteen colors) rather than drawn alike; enlarge a Tab stop of its own after the
+wake on a tile drawing the app's picture; `moon` read from `glyphs.json` rather than its own. Its
+renderer record moves with its next record batch. sokkel-egui draws in pixels and the wake and
+facts already; this cells reading asks nothing of it. Done in the contract.
+
+### C39. The kiosk in cells
+
+From the proposal's section c39: patterns/kiosk (preview) had no `cells` note, and sokkel-tui drew
+the frame by its own reading and asked for it as the note. **Decided** (2026-12-07), on the owner's
+delegation, point by point; written into kiosk's `cells` (its pieces `frame`, `head`, `actions`,
+`clock`, `figures`, `stage`, `aside` and `foot`) and `keyboard`. No paint changes and no new glyphs.
+The schema's `cells.sizes` is keyed by the spec's `sizes`, so the wide and stacked paddings are the
+frame piece's (2 columns from md) with the stacked column said in its note, as the shell's page
+carries its two insets.
+
+- **1, the breakpoint:** sokkel-tui's reading. The room's 768 is md's 90 columns, measured on the
+  frame's own width, not the window's, as the web's container query is: from 90 columns the aside
+  stands beside the stage and the side padding is 2 columns (16); below, everything stacks and it is
+  1 column (12). Down, the padding and the gaps are a blank row at regular and none at compact,
+  wide or not, since 12 and 16 are both one row by the cell rules.
+- **2, the head:** sokkel-tui's reading, one detail settled. One row: the mark at the columns the app
+  gives it, a column, the title in the page-title role cut with the ellipsis and taking the room
+  left, then the actions and the clock, each a column after what stands before it; the actions' 4
+  rounds up to the column a focus ring stands in. Where the ends do not fit with the title given no
+  room, they go onto a second row with no blank row before it (4 is under 12). The order they go in
+  is the web's flex wrap: the last item first, so the clock alone, then the actions with it, both
+  from the second row's start a column apart (sokkel-egui's parked frame does the same).
+- **3, the clock's size:** it stays one row. Block figures over several rows are not taken up, for
+  four reasons. A cell has one size (`cells.rules`): the reader's terminal sets how large text is,
+  and a terminal on a wall is given a larger font for its distance, which enlarges every piece
+  together, as the web's statistic role is large beside a page title that is large too; three- or
+  five-row figures would enlarge the clock alone, out of the frame's proportion. Rows are what a
+  terminal lacks: point 6 leaves the stage 8 rows in an 80 by 24 window, and a five-row clock would
+  take the head's row and four of them, or force the head to wrap. Neither `glyphs.json` nor the
+  cell rules have block figures, and a set of them (ten figures, a colon and a space, in Unicode
+  and ASCII, at a stated height) would be a typeface of the contract's own for one piece. And the
+  clock is app text the reader may select or a reader may say; figures drawn from blocks are
+  neither. So from md the clock is the statistic role (bold) and below it text.page at 500 is the
+  page role (plain), as proposal c11 reads a plain stat's number: its weight and its place at the
+  head's end carry it. A renderer may not draw it larger.
+- **4, counters per row:** sokkel-tui's reading. 144 is 17 columns and 12 one: as many equal
+  columns as fit, at most as many as there are, one column where the room is narrower; each row
+  filled to its ends, its tiles as tall as the row's tallest; rows a blank row apart at regular.
+  Four in a row at 80 columns, six from 111, ten at 200.
+- **5, the aside's width:** sokkel-tui's reading: 30, 38 and 46 columns, 2 columns after the stage
+  and as tall as it, scrolling by itself with the scroller in its last column; stacked, under the
+  stage at the rows it asks for. What a status wall shows in it is the status wall's own layout.
+- **6, the stage's least rows:** 8, as sokkel-tui keeps. 288 is 17 rows, more than an 80 by 24
+  terminal has with a head, counters and a strip; 8 is a third of 24, enough for a map's outline or
+  a short list, and the frame scrolls down under it rather than shrinking it further.
+- **7, scrolling:** the keys go into the pattern's `keyboard` for every renderer, not only cells.
+  Nobody points at a wall, and the web already has them: the frame is a scroll container
+  (`overflow-y-auto`) and the browser moves the scroller nearest the focus with PageUp, PageDown,
+  Home and End wherever the focused element does not take them, the aside while focus is inside it.
+  The keyboard list now says so, where the focused stop does not take the key: the aside while the
+  focus is in it beside the stage, otherwise the frame, and the aside beside the stage while the
+  frame fits its room (sokkel-tui's reading for that case, where the web's keys would reach the
+  document instead). Never sideways. In cells the scroller is in the room's last column, the
+  content a column narrower, as a scroll view's.
+- **8, the rest:** sokkel-tui's reading, as the pattern says: the frame on `background` in
+  `foreground`; the actions the app's buttons, icon buttons as a rule, quiet in `muted-foreground`
+  until hovered, their names in the status line while focused; Tab through them, then the stage,
+  the aside and the foot in the order the app names its stops; the foot the rows the app asks for,
+  never shrinking; the label not said, a terminal having no reader to say it to. The shell's full
+  screen, with the page flush to the content's edges since the frame pads itself, is the frame's
+  place on a wall.
+
+What sokkel-tui changes to follow: PageUp, PageDown, Home and End scroll the aside beside the
+stage while the focus is in it (its `Kiosk::handle` gives them to the frame first and to the aside
+only while the frame fits), so the app tells it where the focus is. Its head already wraps in the
+web's order, and the rest it draws as the note now stands. What sokkel-egui changes to follow: its parked frame takes PageUp,
+PageDown, Home and End where the focused widget does not (egui's `ScrollArea` has no paging keys of
+its own), scrolling the aside while the focus is in it beside the stage and the frame otherwise. Its
+clock, breakpoint and stage height are in pixels and unchanged. sokkel-ui scrolls by the browser's
+own keys while the focus is in the frame; with nothing focused, or with the frame fitting and the
+aside taller, the browser sends them to the document, a gap for its next round. No renderer record
+moves here; each moves with its next record batch. Done in the contract.
+
 ### T1. The sixteen-color paints
 
 The `ansi-*` tokens say what each of the sixteen indices looks like in a sokkel terminal. They do not
@@ -619,6 +1105,7 @@ contract.
 | `Chip` (its tones, hues, sizes, toggles, removal and menu), with `StatusChip`, `FilterChip` and `TagChips` | **Specified:** `parts/chip`; `FilterChip` and `FilterBar` are `parts/filter-chip` and `parts/filter-bar` (C31) | Done |
 | `Tree`'s `openOnChoose`; `TrackList`'s `href` and windowing | None of these is specified | Leave them out until an egui or terminal app needs one? |
 | `Markdown`'s `live` and `highlight` | **Decided:** specified in `parts/markdown-view` with the rest of the markdown view | Done |
+| The media players: sokkel-ui's `VideoPlayer` and `AudioPlayer` (`components/media`), sokkel-egui's `VideoPlayer` | No part is specified; composer names a video's chip with `videoPlayer.play` (C37) and passes the rest through `words.player` | Should the media players enter the contract as parts of their own (their controls, words and captions), and when? |
 
 ### Parts sokkel-ui has, specified
 
@@ -645,6 +1132,10 @@ later stage stands on.
 
 Each stage is specified as sokkel-ui draws it, with its stories as specimens, and egui and the
 terminal record their states as they build.
+
+The terminal read the kinds of stages 2 and 4 that a cell can hold ahead of their specs (C36):
+those readings are in chart's `cells`, and `BarGauge`'s waits there for stage 2's spec rather than
+a part of its own.
 
 ## Tokens the specs ask for
 

@@ -6,6 +6,56 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- kiosk: its cells note and keyboard list, as sokkel-tui's proposal c39 asks (open questions,
+  C39): md's 90 columns of the frame's own width as its breakpoint, the padding 2 columns from it
+  and 1 below with a blank row down at regular, the head's ends wrapping onto a second row (the
+  clock first), the clock one row in the statistic role (bold) from md and the page role below,
+  with no block figures, counters at least 17 columns, the aside 30, 38 or 46 columns, the stage
+  at least 8 rows, and the scroller in the last column. PageUp, PageDown, Home and End scroll the
+  frame, or the aside, for every renderer. No paint changes.
+- camera-wall: its cells note and keyboard list, as sokkel-tui's proposal c38 asks (open
+  questions, C38): the asleep picture and its dimming the app's, the wake one row in the middle of
+  the picture (under the pointer on the tile's hover flat ground, since its own hover flattens to
+  its rest), its Tab stop whether or not the wall has onFocusChange with enlarge a stop of its own
+  after it, the moon alone in terminal-faint without onWake, and the facts as chips after the name,
+  their icons the app's. No paint changes.
+- Glyphs: moon (c38), with no Nerd Font form, as no codicon draws one.
+- kiosk: the clock's 500 below 768 is said to be sokkel-ui's font-semibold (font-weight-semibold is
+  500 since the weights stepped lighter), and text.statistic's own weight from 768, so it is not
+  read as 600. No change to what is drawn.
+- composer: its cells note, as sokkel-tui's proposal c37 asks (open questions, C37): the drop as a
+  paste of paths with accept read by the name, no over state or drop overlay and drop said in
+  attach's tip, dictation as the app's (the microphone, the strip with its level in primary, the
+  failure rows, Escape after the mention list's), a file one Tab stop with Delete and Backspace, a
+  video's row with play opening the dialog whose 16:9 body is the app's, and a recording's row a
+  file's with no waveform. New word player.play, keyed by the video player's own videoPlayer.play.
+- Glyphs: mic and play (c37).
+- table: its cells note, as sokkel-tui's proposal c32 asks (open questions, C32): cards stacked or
+  in the grid under the bar in the frame, the grid's cards (at least 23 columns, one height), the
+  sort button and its menu over cards and in a table without heads, the view switch as the table
+  and layout-grid icons alone, the bar's controls Tab stops in their order, and the date editor
+  with its calendar as the date field's popup.
+- dashboard-panel: its cells note and keyboard list, as sokkel-tui's proposal c35 asks (open
+  questions, C35): an arranged grid's grip, configure, size and remove tools, the grip's arrows with
+  , and . too, the size menu, and the head's second row when narrow.
+- code-editor: its cells note and keyboard list, as sokkel-tui's proposal c33 asks (open
+  questions, C33): the selection, the matching bracket and the find bar in cells, the selection and
+  clipboard keys, and the find bar's Enter and Tab. New pieces with resolved paints: matchingBracket
+  (its focus wash and ring, no longer the selection's focus paint), searchField and searchButton (as
+  sokkel-ui's find bar draws them), and searchMatch (warning/24, the current match warning/48), so a
+  cell renderer has their opaque forms. appText.phrases lists CodeMirror's phrases.
+- chart: its cells note, as sokkel-tui's proposal c36 asks (open questions, C36): bars up and
+  along, a bar starting inside a cell (reverse video in sixteen colors), a series' shade without
+  color, the waterfall, the gauge, the heatmap, the donut and the pie as a bar, the funnel, each
+  kind's height and the kinds left out; sokkel-ui's BarGauge read there until its stage-2 spec. The
+  hidden state now fades legendItem at disabled-opacity, so a cell renderer has its resolved
+  faded.hidden form.
+- Color depth: in sixteen colors the matching bracket is underlined as well as reversed, a search
+  match underlined in warning on the plain ground, and a reversed mark on a reversed line drawn
+  plain; without color a chart's series take a shade each by their order.
+- Glyphs: table, layout-grid (c32), stretch-horizontal (c35), bar-levels, shades and swatch-hollow
+  (c36). Cell rules and principle 17: a move a spec gives the plain arrows on a focused handle keeps
+  them, with , and . too.
 - filter-chip, filter-bar: new parts, stable, as sokkel-ui's FilterChip and FilterBar draw them,
   each with its cells note, as sokkel-tui's proposal c31 asks (open questions, C31): the chip's
   unset and set looks as variants, so the set edge (primary/40 over accent) and the face's wash have
