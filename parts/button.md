@@ -131,7 +131,6 @@ tooltip). Not yet: square at lg, destructiveHover, opensMenu, inGroup, invalid, 
 
 ## Where sokkel-tui differs today
 
-Partial as of 64f4b19: every variant and state, icon buttons, and `inGroup`.
-
-- **Size names:** As of 0288491, `ButtonSize::Default` where the one size scale says `md` (and
-  `square` for an icon alone, in place of the icon sizes).
+Built as of 248f24e: every variant and state, icon buttons, and `inGroup`; one row at every size
+(`xs`, `sm`, `md`, `lg`) with the edge glyphs and the focus ring beside its ends; `square`
+(`Button::square`) for an icon alone, as an icon button always is. No difference is left.

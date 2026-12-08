@@ -12,8 +12,8 @@
         },
         "sokkel-tui": {
             "state": "built",
-            "as_of": "edd2ec6",
-            "note": "The end words: endsCount, endsUntil, lastDay and withEnd."
+            "as_of": "248f24e",
+            "note": "The end words: endsCount, endsUntil, lastDay and withEnd. The phrases in repeatField.*'s en-US words: Every year on December 3, March 3, 2027, and weekdays listed with a comma before and (Monday, Wednesday, and Friday)."
         }
     },
     "summary": "How an event repeats, as an event's form asks it: a choice named from the event's first day (does not repeat, every day, every weekday, every week on its weekday, every month on its date, every year on its day, or custom); a custom rule's every so many days, weeks, months or years and, weekly, the weekdays toggled; then when it ends (never, on a last day, or after a number of times), and the rule said in a line under it. Its value is a rule, which the calendar's repeat module turns into the times it falls on.",
@@ -222,12 +222,6 @@
             "what": "phrases that format, not the catalog",
             "spec": "words.weekly, yearly, weekday, weekdayName, describe and lastDay read repeatField.* in the locale; describe takes the rule worked out (frequency, every, the weekdays listed in the locale, the first day, its day of the month); dates in en-US order (\"Every year on December 3\", \"March 3, 2027\").",
             "today": "As of e5f7b5b, built to the spec before the locale round: these words write their values themselves (\"Every year on 3 December\", \"3 March 2027\"), describe takes the rule and its first day, and none reads a catalog message."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "phrases that format, not the catalog",
-            "spec": "words.weekly, yearly, weekday, weekdayName, describe and lastDay read repeatField.* in the locale; describe takes the rule worked out (frequency, every, the weekdays listed in the locale, the first day, its day of the month); dates in en-US order (\"Every year on December 3\", \"March 3, 2027\").",
-            "today": "As of edd2ec6, built to the spec before the locale round: these words write their values themselves (\"Every year on 3 December\", \"3 March 2027\"), describe takes the rule and its first day, and none reads a catalog message."
         }
     ],
     "cells": {

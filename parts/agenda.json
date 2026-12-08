@@ -12,8 +12,8 @@
         },
         "sokkel-tui": {
             "state": "built",
-            "as_of": "edd2ec6",
-            "note": "All day from calendar.allDay; the details popover is the app's, anchored by Agenda::event_area."
+            "as_of": "248f24e",
+            "note": "All day from calendar.allDay; the details popover is the app's, anchored by Agenda::event_area. The day in agenda.day's en-US words (Thursday, December 3)."
         }
     },
     "summary": "Several days' events as one list, a calendar's agenda: each day under a head that stays at the top while its events scroll under it, Today or Tomorrow said beside the date, then its events as a day's list draws them (all-day ones first, then each timed one with its times, its calendar's color bar, title and detail, the line at now on today). Days with nothing on them are left out, or listed and said to be empty; when no day has anything, one line says so.",
@@ -80,12 +80,6 @@
             "what": "the day in the old English, no catalog message",
             "spec": "words.day: \"Thursday, December 3\", the catalog's agenda.day ({date, date, ::EEEEMMMMd}) in the locale.",
             "today": "As of 7f715f8, built to the spec before the locale round: words.day writes the day itself (\"Thursday 3 December\") and reads no catalog message."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "the day in the old English, no catalog message",
-            "spec": "words.day: \"Thursday, December 3\", the catalog's agenda.day ({date, date, ::EEEEMMMMd}) in the locale.",
-            "today": "As of edd2ec6, built to the spec before the locale round: words.day writes the day itself (\"Thursday 3 December\") and reads no catalog message."
         }
     ],
     "cells": {
