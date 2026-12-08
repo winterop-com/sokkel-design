@@ -6,6 +6,19 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- asset-grid (new, preview): a project's assets as tiles or a list (sokkel-ui's AssetGrid and
+  AssetTile). Its items, the selection (`selected`, `defaultSelected`, `onSelectedChange`: a press
+  chooses a tile alone, Cmd (Ctrl) adds one, Shift the run from the anchor in the order shown, and the
+  arrows, Shift with them, Space, Enter and Mod+A from the keyboard), the view (`grid` or `list`, the
+  list parts/table's list variant), `tileSize`, `onOpen`, `draggable` (kind `asset`, the asset as its
+  row) and the bar's `toolbar`. Its words are `assetGrid.*`, the kinds' names among them.
+  sokkel-egui and sokkel-tui carry it as drift until they build it.
+- tree-select: in multiple choice, Shift with a press or with ArrowDown and ArrowUp ticks the run
+  from the last row pressed, in the order shown (sokkel-ui's Tree now chooses runs); a plain press
+  still ticks or unticks one row.
+- Pin: sokkel-ui at 703effb, the branch carrying them, with the catalogs' new words for the asset
+  grid, the tree's rename and the log view's bar.
+
 ## 0.39.0
 
 - sokkel-egui follows the one naming and the locale round as of 237b5f8 (its #21): button
