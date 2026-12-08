@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+## 0.39.0
+
 - sokkel-egui follows the one naming and the locale round as of 237b5f8 (its #21): button
   (`ButtonSize::Md`, `Button::square` at every size, so square at lg too) and chip (`ChipSize::Sm`
   and `Md`) on the one size scale; agenda's day and repeat-field's phrases in the catalog's en-US
