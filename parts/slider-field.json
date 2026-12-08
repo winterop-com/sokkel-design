@@ -4,20 +4,13 @@
     "kind": "part",
     "status": "preview",
     "renderers": {
-        "sokkel-ui": {
-            "state": "built",
-            "as_of": "b15cf83"
-        },
+        "sokkel-ui": {"state": "built", "as_of": "b15cf83"},
         "sokkel-egui": {
             "state": "partial",
             "as_of": "512295a",
             "note": "SliderField draws the stacked and the inline forms with unit, format and help, the slider's arrows, Page Up, Page Down, Home and End. Not yet: editable and size; inline, the slider is 224 wide instead of filling its row."
         },
-        "sokkel-tui": {
-            "state": "missing",
-            "as_of": "c0c1668",
-            "note": "Not built yet."
-        }
+        "sokkel-tui": {"state": "missing", "as_of": "c0c1668", "note": "Not built yet."}
     },
     "summary": "A number chosen on a slider, its value written out in figures beside it or, with editable, in a number box that can be typed in; stacked under its name, or inline in a row that names it.",
     "sources": {
@@ -35,46 +28,22 @@
         "box": "With editable, in the value's place: a number field drawn bare at the field's size (parts/number-field), 96 wide at md and 64 at sm and xs, with the unit as its suffix, named by the setting's name. What is typed moves the slider; a number past a bound is taken as the bound.",
         "help": "Stacked only, with help: a sentence under the slider in text.xs muted-foreground, which describes the slider."
     },
-    "standsOn": {
-        "default": "background"
-    },
-    "alsoStandsOn": {
-        "default": [
-            "card",
-            "popover"
-        ]
-    },
+    "standsOn": {"default": "background"},
+    "alsoStandsOn": {"default": ["card", "popover"]},
     "options": {
         "value": {
             "type": "number",
             "does": "The number, with onValueChange, called with every value dragged, stepped or typed."
         },
-        "min": {
-            "type": "number",
-            "default": 0,
-            "does": "The slider's start."
-        },
-        "max": {
-            "type": "number",
-            "does": "The slider's end."
-        },
-        "step": {
-            "type": "number",
-            "default": 1,
-            "does": "The slider's steps, and the number box's."
-        },
-        "unit": {
-            "type": "text",
-            "does": "Written after the value: ms, px; the number box's suffix with editable."
-        },
+        "min": {"type": "number", "default": 0, "does": "The slider's start."},
+        "max": {"type": "number", "does": "The slider's end."},
+        "step": {"type": "number", "default": 1, "does": "The slider's steps, and the number box's."},
+        "unit": {"type": "text", "does": "Written after the value: ms, px; the number box's suffix with editable."},
         "format": {
             "type": "text",
             "does": "How the value is written, such as to one decimal; with editable it writes a plain number, which the box reads back."
         },
-        "help": {
-            "type": "text",
-            "does": "A sentence under the slider, stacked only."
-        },
+        "help": {"type": "text", "does": "A sentence under the slider, stacked only."},
         "inline": {
             "type": "boolean",
             "default": false,
@@ -86,113 +55,43 @@
             "does": "The value is a number box that can be typed in, beside the slider."
         },
         "size": {
-            "values": [
-                "xs",
-                "sm",
-                "md"
-            ],
+            "values": ["xs", "sm", "md"],
             "default": "md",
             "does": "The number box's size with editable: md in a form, sm and xs in a dense row such as an inspector's."
         }
     },
     "sizes": {
-        "track": {
-            "height": 4,
-            "note": "Fully round (rounded-full)."
-        },
-        "thumb": {
-            "width": 12,
-            "height": 12
-        },
-        "box-md": {
-            "width": 96,
-            "height": "density.control"
-        },
-        "box-sm": {
-            "width": 64,
-            "height": "density.control-sm"
-        },
-        "box-xs": {
-            "width": 64,
-            "height": "density.control-xs"
-        }
+        "track": {"height": 4, "note": "Fully round (rounded-full)."},
+        "thumb": {"width": 12, "height": 12},
+        "box-md": {"width": 96, "height": "density.control"},
+        "box-sm": {"width": 64, "height": "density.control-sm"},
+        "box-xs": {"width": 64, "height": "density.control-xs"}
     },
-    "layout": {
-        "stackGap": 8,
-        "inlineGap": 12,
-        "editableGap": 8,
-        "valueWidth": 64,
-        "sliderMinWidth": 80
-    },
+    "layout": {"stackGap": 8, "inlineGap": 12, "editableGap": 8, "valueWidth": 64, "sliderMinWidth": 80},
     "states": {
-        "rest": {
-            "means": "The value on the slider and written beside it."
-        },
-        "focus": {
-            "means": "Keyboard focus on the thumb: its outline.",
-            "reached": "Tab",
-            "on": "keyboard"
-        }
+        "rest": {"means": "The value on the slider and written beside it."},
+        "focus": {"means": "Keyboard focus on the thumb: its outline.", "reached": "Tab", "on": "keyboard"}
     },
     "pieces": {
-        "slider": {
-            "rest": {
-                "ground": "muted",
-                "note": "The track, fully round, filled in primary up to the thumb."
-            }
-        },
-        "value": {
-            "rest": {
-                "ink": "muted-foreground"
-            }
-        }
+        "slider": {"rest": {"ground": "muted", "note": "The track, fully round, filled in primary up to the thumb."}},
+        "value": {"rest": {"ink": "muted-foreground"}}
     },
     "keyboard": [
         {
-            "keys": [
-                "ArrowLeft",
-                "ArrowRight",
-                "ArrowUp",
-                "ArrowDown"
-            ],
+            "keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"],
             "does": "Moves the value a step down or up.",
             "when": "the thumb has focus"
         },
+        {"keys": ["PageUp", "PageDown"], "does": "Moves the value ten steps up or down.", "when": "the thumb has focus"},
+        {"keys": ["Home", "End"], "does": "Moves the value to min or max.", "when": "the thumb has focus"},
         {
-            "keys": [
-                "PageUp",
-                "PageDown"
-            ],
-            "does": "Moves the value ten steps up or down.",
-            "when": "the thumb has focus"
-        },
-        {
-            "keys": [
-                "Home",
-                "End"
-            ],
-            "does": "Moves the value to min or max.",
-            "when": "the thumb has focus"
-        },
-        {
-            "keys": [
-                "ArrowUp",
-                "ArrowDown"
-            ],
+            "keys": ["ArrowUp", "ArrowDown"],
             "does": "Steps the value by step, ten steps with Shift, as parts/number-field does.",
             "when": "the number box has focus"
         },
-        {
-            "keys": [
-                "Tab"
-            ],
-            "does": "Focuses the thumb, then the number box with editable."
-        }
+        {"keys": ["Tab"], "does": "Focuses the thumb, then the number box with editable."}
     ],
     "words": {},
-    "appText": {
-        "label": "The setting's name.",
-        "help": "A sentence under the slider."
-    },
+    "appText": {"label": "The setting's name.", "help": "A sentence under the slider."},
     "drift": []
 }
