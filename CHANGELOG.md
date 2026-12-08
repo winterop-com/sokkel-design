@@ -16,7 +16,7 @@ of their own (D4); a change to a part is a line here under its name.
 - tree-select: in multiple choice, Shift with a press or with ArrowDown and ArrowUp ticks the run
   from the last row pressed, in the order shown (sokkel-ui's Tree now chooses runs); a plain press
   still ticks or unticks one row.
-- Pin: sokkel-ui at 703effb, the branch carrying them, with the catalogs' new words for the asset
+- Pin: sokkel-ui at 7a3da58 (merged; first at 703effb, its branch), with the catalogs' new words for the asset
   grid, the tree's rename and the log view's bar.
 
 ## 0.39.0
