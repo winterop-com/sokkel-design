@@ -6,6 +6,26 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- scene-canvas (new, preview): a 3D viewport drawn by three.js, the one engine for every 3D scene
+  (sokkel-ui's SceneCanvas, in the new scene add-on): `objects` kept in step by id, `selected`,
+  `defaultSelected` and `onSelectedChange` (a click picks, a click on nothing clears), `tool`,
+  `space` and `view` each with its default and its handler, `snap` and `snapSteps`,
+  `onTransformChange` on every frame of a handle drag and `onTransformCommit` once at its end,
+  `defaultCamera`, `playing` with `onFrame`, `grid`, and `frame()` on its ref. With focus Q, W, E and
+  R pick the tool, F frames the selection and Esc drops it. Grid, ground, selection and handles in
+  the theme's tokens. Without WebGL it says so in place of the scene. Its words are `sceneCanvas.*`.
+- viewport-overlay (new, preview): pieces pinned to a corner or an edge's middle of a viewport,
+  `placement`, drawn as a floating bar with `bar`, a toolbar with `label`, `orientation`.
+- axis-gizmo (new, preview): the axes turned as the camera is; pressing an end looks down it, the
+  view's name under it: `view`, `defaultView`, `onViewChange`, `orientation`, `hideLabel`, `size`.
+  Its words are `axisGizmo.*`.
+- transform-tools (new, preview): select, move, rotate, scale and rect as icon toggles, `value`,
+  `defaultValue`, `onValueChange`, `tools`, `orientation`, `size`. Its words are `transformTools.*`.
+- transform-space (new, preview): world or local for the handles, `value`, `defaultValue`,
+  `onValueChange`, `size`. Its words are `transformSpace.*`.
+- The bars follow a scene-canvas around them when given no value of their own. sokkel-egui and
+  sokkel-tui have none of the five yet.
+
 - schema-form (new, preview): a form drawn from a JSON Schema (sokkel-ui's SchemaForm), specified as
   it stands with what this round adds: `layout` (`grid`, the default, or `inline`, an inspector's
   property rows with each nested object a component section) and the built-in widgets the schema
