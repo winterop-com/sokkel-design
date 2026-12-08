@@ -14,7 +14,7 @@ of their own (D4); a change to a part is a line here under its name.
   on a phone the side panes fold and open over the documents. Its words are `dockLayout.*`.
   sokkel-egui (to wrap egui_dock) and sokkel-tui carry it as drift until they build it.
 - pane-tabs: `addMenu`, a menu behind the add button, and `renderTab`, a wrapper for each tab.
-- Pin: sokkel-ui at 09c63d0, the branch carrying it, over f1c18e6 (main after #996).
+- Pin: sokkel-ui at aebf7df (merged, #997; first at 09c63d0, its branch).
 
 - schema-form (new, preview): a form drawn from a JSON Schema (sokkel-ui's SchemaForm), specified as
   it stands with what this round adds: `layout` (`grid`, the default, or `inline`, an inspector's
