@@ -1,0 +1,98 @@
+# Number field
+
+Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
+
+A number typed in, written in one format with its unit before or after it, stepped by the arrow keys or a stepper, and with scrub dragged from its label; at xs, sm or md. The structured spec is [`number-field.json`](number-field.json).
+
+Sources: sokkel-ui `packages/core/src/components/NumberField.tsx`, `packages/core/src/components/NumberField.shared.ts`, `packages/core/src/components/entry.tsx`, `packages/core/src/components/entry.shared.ts`, `packages/core/src/lib/numbers.ts`, `packages/core/src/hooks/use-scrub.ts`, `packages/core/src/hooks/use-scrub.shared.ts`.
+
+## Anatomy
+
+| Piece | What it is |
+|---|---|
+| field | parts/text-field's frame around the control: the label with its hint and required mark, the description, the help and the fallback under it, and the issue mark with its popover. Drawn bare, the control alone, named by the label. |
+| label | The field's label. With scrub it is the scrub handle: the cursor a sideways arrow, the page still scrolling up and down under a finger; drawn bare in a property row, the row's label is the handle instead (parts/property-row). |
+| control | The frame: the prefix, the input, the suffix, then the frame's buttons at its end; focusing anywhere in it but a button focuses the input. |
+| input | The number written by format, in tabular figures; a number keyboard (numeric for whole numbers not below 0, decimal otherwise) on a phone. |
+| prefix | Text before the number, such as a currency, in muted-foreground, never selected. |
+| suffix | Text after the number, such as its unit, in muted-foreground, never selected. |
+| stepper | With stepper and while the field can be changed: two frame buttons, a minus named words.decrease and a plus named words.increase, that step the value and keep the focus in the input; each shut at its bound. Never in the tab order. |
+
+## Options
+
+- `value`: The number, or null for none; held from outside with onValueChange, or started at defaultValue.
+- `min`: The lowest number allowed: one under it is kept and said, with an action that puts in the bound. Steps and scrubs stop at it.
+- `max`: The highest number allowed, as min is the lowest.
+- `step`, `1` by default: How far an arrow key, the stepper and a pixel of scrub move the number; the steps fall on a grid from min, or from 0.
+- `integer`, `false` by default: Only whole numbers: a fraction typed is said with words.whole and not taken.
+- `stepper`, `false` by default: The minus and plus buttons at the frame's end.
+- `prefix`: Text before the number, such as $.
+- `suffix`: Text after the number, such as ms, % or kr.
+- `format`: How the number is written: plain digits with a point by default; localeNumber gives a locale's marks and groups. parse reads what it writes.
+- `scrub`, `false` by default: Dragging the label sideways changes the number: one step a pixel to the right, back to the left, a tenth of a step while Shift is held, on the step grid and kept within min and max (a drag to the end reaches the bound). The drag starts once the pointer has moved 3 pixels, so a click on the label still focuses the input; the click that ends a drag does nothing. Off while disabled or readOnly.
+- `size` (`xs`, `sm`, `md`), `md` by default: The frame's height, inset and text: md in a form, sm and xs in a dense row such as an inspector's.
+- `placeholder`: The input's placeholder.
+- `required`, `false` by default: Marks the label (parts/text-field).
+- `bare`, `false` by default: The control alone, for a form, a table cell or a property row that draws its own label: the label names the input, and what the field finds wrong itself goes only to onIssueChange.
+- `disabled`, `false` by default: Cannot be used: faded, no buttons, no scrub.
+- `readOnly`, `false` by default: Shows the number with no buttons and no scrub; focusable and selectable.
+
+## Sizes
+
+- md: height `density.control`, padX `10`, gap `4`, radius `radius-control`, phoneMinHeight `spacing-finger`, text `text.sm`, note `The text 16 below 768 and text.sm from it, so a phone does not zoom the page on focus; the end padding 4 while it holds buttons.`. 
+- sm: height `density.control-sm`, padX `8`, gap `4`, radius `radius-control`, phoneMinHeight `spacing-finger`, text `text.xs`, note `The text 16 below 768, text.xs from it; the end padding 4 while it holds buttons.`. 
+- xs: height `density.control-xs`, padX `6`, gap `2`, radius `radius-control`, text `text.xs`, note `No finger height on a phone; the text 16 below 768, text.xs from it; the end padding 2 while it holds buttons, which shrink to 16 square.`. 
+- frameButton: height `density.control-xs`, width `density.control-xs`, icon `14`, radius `radius-sm`, note `The stepper's buttons: control-xs square, 16 square at size xs.`. 
+
+## Layout
+
+- scrubSlop: `3`
+
+## States
+
+- rest: Empty with its placeholder, or holding a number written in the field's format.
+- hover: The pointer over a stepper button: washed hover, its icon in foreground.
+- focus: Focus anywhere in the frame: the ring edge and a 1px ring.
+- scrubbing: A drag on the label under way, the number following it.
+- disabled: Cannot be used: faded, no buttons, no scrub, the cursor not-allowed.
+- invalid: The worst issue is critical: text that is not a number (once the field is left), a fraction in an integer field, a number outside the bounds, or the app's error. The edge alone at rest.
+- invalid+focus: An invalid field with focus: the critical edge.
+
+## Paints
+
+- control at rest: ground `field`, edge `input`, ink `inherit`, radius `radius-control`, note `The page's ink.`.
+- control at focus: edge `ring`.
+- control at disabled: ground `input/50`, opacity `disabled-opacity`.
+- control at invalid: edge `critical/80`.
+- control at invalid+focus: edge `critical`.
+- prefix at rest: ink `muted-foreground`.
+- suffix at rest: ink `muted-foreground`.
+- stepper at rest: ink `muted-foreground`, radius `radius-sm`.
+- stepper at hover: ground `hover`, ink `foreground`.
+
+## Keyboard
+
+- ArrowUp, ArrowDown (the input has focus): Steps the number up or down by step, ten steps with Shift, kept within the bounds; no number starts from 0.
+- PageUp, PageDown (the input has focus): Steps the number up or down ten steps.
+- Tab: Focuses the input, then the issue mark when there is one; the stepper is never in the tab order.
+
+## Words
+
+- `required` (`field.required`): "required"
+- `issueCritical` (`issue.issueCritical`): "Error: "
+- `issueWarning` (`issue.issueWarning`): "Warning: "
+- `errors` (`issueCount.errors`): "{'one': '{count} error', 'other': '{count} errors'}"
+- `warnings` (`issueCount.warnings`): "{'one': '{count} warning', 'other': '{count} warnings'}"
+- `unreadable` (`numberField.unreadable`): "Enter a number"
+- `whole` (`numberField.whole`): "Enter a whole number"
+- `example` (`numberField.example`): "As in {sample}."
+- `under` (`numberField.under`): "Enter {min} or more"
+- `over` (`numberField.over`): "Enter {max} or less"
+- `use` (`numberField.use`): "Use {bound}"
+- `increase` (`numberField.increase`): "Increase"
+- `decrease` (`numberField.decrease`): "Decrease"
+
+## Where each renderer stands
+
+- sokkel-egui, as of 512295a: missing. Not built yet.
+- sokkel-tui, as of c0c1668: missing. Not built yet.

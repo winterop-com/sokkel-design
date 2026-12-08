@@ -4,16 +4,16 @@
     "kind": "part",
     "status": "stable",
     "renderers": {
-        "sokkel-ui": {"state": "built", "as_of": "3161dfb"},
+        "sokkel-ui": {"state": "built", "as_of": "b15cf83"},
         "sokkel-egui": {
             "state": "partial",
             "as_of": "512295a",
-            "note": "Built without alpha and size, new in sokkel-ui at 3161dfb."
+            "note": "Built without alpha and size, new in sokkel-ui at b15cf83."
         },
         "sokkel-tui": {
             "state": "partial",
             "as_of": "c0c1668",
-            "note": "As proposal c12 reads it: the area and the hue as rows of words the arrows change (a gradient is a mix), the swatches eight to a row; Down opens the picker, PageUp and PageDown step a tenth. Without alpha and size, new in sokkel-ui at 3161dfb."
+            "note": "As proposal c12 reads it: the area and the hue as rows of words the arrows change (a gradient is a mix), the swatches eight to a row; Down opens the picker, PageUp and PageDown step a tenth. Without alpha and size, new in sokkel-ui at b15cf83."
         }
     },
     "summary": "A color typed (six or three hex digits after #, or rgb(r, g, b)) or picked, kept as #rrggbb, or as #rrggbbaa with alpha: a field with a swatch of the color at its end that opens a picker of saturation and brightness, hue, alpha with alpha, and swatches.",
