@@ -1,0 +1,52 @@
+# Property row
+
+Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
+
+A compact row of an inspector: a property's name in a label column whose width the rows' group sets, so every control starts at the same line, and its control filling the rest. The structured spec is [`property-row.json`](property-row.json).
+
+Sources: sokkel-ui `packages/core/src/components/PropertyRow.tsx`, `packages/core/src/components/PropertyRow.shared.ts`, `packages/core/src/components/property-row-scrub.ts`, `packages/core/src/hooks/use-scrub.ts`.
+
+## Anatomy
+
+| Piece | What it is |
+|---|---|
+| group | PropertyGroup: the rows stacked 4 apart. It sets the label column's width (labelWidth, in steps of the spacing scale, 24 by default, so 96) as a CSS variable, which every row inside it reads, nested or not. |
+| row | A grid of two columns 8 apart, its items centered: the label column at the group's width (96 alone), and the control column taking the rest, never less than nothing. At least as tall as a control of its size. |
+| label | The property's name in text.xs, muted-foreground, on one line, cut short with an ellipsis. A label element naming the control by htmlFor, or plain text beside a group of controls without it. |
+| control | What the app gives, in a row of its own items centered, as wide as the column allows: a number field, a vector field, a slider field, a check box, a select. |
+
+## Options
+
+- `label`: The property's name.
+- `htmlFor`: The control's id, which the label names; without it the label is text beside a group of controls.
+- `size` (`xs`, `sm`), `sm` by default: The row's least height: a small control's, or an extra small one's for a denser inspector.
+- `labelWidth`, `24` by default: On PropertyGroup: the label column's width for every row in it, in steps of the spacing scale (24 is 6rem).
+- `scrub`, `false` by default: The label is the field's scrub handle: a drag sideways on it changes the number, a step a pixel and a tenth of one with Shift, within the field's bounds (parts/vector-field's tags scrub the same way). The cursor is a sideways arrow, and the label is underlined dotted in faint at 60 percent, its ink the foreground under the pointer. Set by a NumberField with scrub drawn bare in the row.
+
+## Sizes
+
+- xs: height `density.control-xs`, gap `8`, text `text.xs`. 
+- sm: height `density.control-sm`, gap `8`, text `text.xs`. 
+
+## Layout
+
+- labelWidth: `96`
+- groupGap: `4`
+- scrubSlop: `3`
+
+## States
+
+- rest: The name beside its control.
+- scrub: A scrubbing number field is in the row: its label is a handle.
+- hover: The pointer over a scrubbing row's label.
+- scrubbing: A drag on the label under way: each pixel sideways moves the number a step, a tenth with Shift; it starts once the pointer has moved 3 pixels, so a click still focuses the control, and the click that ends a drag does nothing.
+
+## Paints
+
+- label at rest: ink `muted-foreground`.
+- label at scrub+hover: ink `foreground`.
+
+## Where each renderer stands
+
+- sokkel-egui, as of 512295a: missing. Not built yet.
+- sokkel-tui, as of c0c1668: missing. Not built yet.

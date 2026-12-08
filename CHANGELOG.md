@@ -37,6 +37,22 @@ of their own (D4); a change to a part is a line here under its name.
   still ticks or unticks one row.
 - Pin: sokkel-ui at 7a3da58 (merged; first at 703effb, its branch), with the catalogs' new words for the asset
   grid, the tree's rename and the log view's bar.
+- property-row (new, preview): an inspector's compact row (sokkel-ui's PropertyRow, in a
+  PropertyGroup), a property's name in a label column the group sets to one width (`labelWidth`, a
+  step of the spacing scale, 24 by default) and its control filling the rest, at `size` `xs` or `sm`.
+  A bare number field with `scrub` in it makes the label its scrub handle.
+- vector-field (new, preview): two, three or four numbers in one row (`axes` `xy`, `xyz`, `xyzw`),
+  each behind a tag in its axis color that a drag sideways scrubs, a `step` a pixel and a tenth with
+  Shift; `value`, `defaultValue`, `onValueChange`, `step`, `precision` and `size`. Its words are
+  `vectorField.x` to `vectorField.w`.
+- color-field: `alpha`, the color kept as `#rrggbbaa`, the hex with an alpha percent beside it, the
+  swatch over a checkerboard and an alpha strip in the picker (word `colorPicker.alpha`), and `size`
+  (`xs`, `sm`, `md`). sokkel-egui and sokkel-tui are partial until they draw both.
+- Tokens: `axis-x`, `axis-y`, `axis-z` and `axis-w`, the axis colors, in sixteen colors red, green,
+  blue and magenta.
+- Pin: sokkel-ui at 3161dfb, the branch carrying the inspector fields over d5dd323 (main after
+  #994), with the axis tokens and the catalogs' words for the vector field and the color picker's
+  alpha.
 
 ## 0.39.0
 

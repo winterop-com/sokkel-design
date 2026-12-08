@@ -1,6 +1,6 @@
 # Color field
 
-A color typed (six or three hex digits after #, or rgb(r, g, b)) or picked, kept as #rrggbb: a field with a swatch of the color at its end that opens a picker of saturation and brightness, hue and swatches. The structured spec is [`color-field.json`](color-field.json).
+A color typed (six or three hex digits after #, or rgb(r, g, b)) or picked, kept as #rrggbb, or as #rrggbbaa with alpha: a field with a swatch of the color at its end that opens a picker of saturation and brightness, hue, alpha with alpha, and swatches. The structured spec is [`color-field.json`](color-field.json).
 
 Sources: sokkel-ui `packages/core/src/components/ColorField.tsx`, `packages/core/src/lib/color-value.ts`, `packages/core/src/components/entry.tsx`.
 
@@ -9,25 +9,30 @@ Sources: sokkel-ui `packages/core/src/components/ColorField.tsx`, `packages/core
 | Piece | What it is |
 |---|---|
 | container | A field as the other typed fields draw it (parts/text-field's frame, label, help and issues), its placeholder #rrggbb. |
-| swatch | At the frame's end, the picker's button: a square 16 across in the color, rounded by radius-mini, ringed 1 inside in foreground at 20 percent; empty, the ring alone. |
-| picker | Under the frame in a popover padded 12: a column 224 wide, 12 apart, of the area, the hue strip and the swatches. |
+| swatch | At the frame's end, the picker's button: a square 16 across in the color, rounded by radius-mini, ringed 1 inside in foreground at 20 percent; empty, the ring alone. With alpha, the color is laid over a checkerboard of border-strong and background squares 4 across, so a clear color shows as clear. |
+| picker | Under the frame in a popover padded 12: a column 224 wide, 12 apart, of the area, the hue strip, the alpha strip with alpha, and the swatches. |
 | area | 144 tall, rounded by radius-control: the hue at full saturation under a fade to black upward from the foot and a fade from white at the start, so across is saturation and up is brightness; its mark a dot 14 across in the color, edged 2 in background, ringed 1 in foreground at 40 percent. |
 | hue | A strip 12 tall, rounded full, through the hues around the circle; its thumb a dot 16 across in the hue at full saturation, edged as the area's mark. |
+| alpha | With alpha, between the text and the swatch: a rule 1 in input at its start, 6 before the percent typed in tabular figures, three characters wide and aligned to the end, in foreground, with a % after it in muted-foreground. Arrow keys step it by one, ten with Shift; what is not a whole percent from 0 to 100 is written back as it was once left. Disabled while the field is empty. |
+| alphaStrip | With alpha, under the hue strip: a strip 12 tall, rounded full, from clear to the color made opaque over the checkerboard; its thumb a dot 16 across in the color over the checkerboard, edged as the area's mark, said as the alpha in percent. |
 | swatches | With swatches: a grid of eight columns 6 apart of squares in each swatch's color, rounded by radius-control, ringed 1 inside in foreground at 15 percent; the one that is the value ringed 2 in foreground, offset 2 in popover. |
 
 ## Options
 
-- `value`: The color as #rrggbb, or none.
+- `value`: The color as #rrggbb, or as #rrggbbaa with alpha, or none.
 - `onValueChange`: Called with each color typed that reads or picked, and none when emptied.
 - `swatches`: Colors to pick with one press, each with its name.
 - `required`: A required field has no clear button.
 - `open`: Whether the picker is open.
+- `alpha`, `false` by default: The color carries its alpha as #rrggbbaa: the input writes the hex alone with the alpha percent beside it, a color typed with an alpha (#rgba, #rrggbbaa, rgba(), rgb(r g b / a)) sets both and one typed without keeps the alpha it had, the swatch shows the color over a checkerboard, and the picker gains the alpha strip. Without it every color is #rrggbb as before.
+- `size` (`xs`, `sm`, `md`), `md` by default: The frame's height and text, as parts/vector-field's: md in a form, sm and xs in a dense row such as a property row's.
 
 ## Sizes
 
 - swatch: width `16`, height `16`, radius `radius-mini`. 
 - area: height `144`, radius `radius-control`. 
 - hue: height `12`. 
+- alphaStrip: height `12`. 
 
 ## States
 
@@ -41,6 +46,7 @@ Sources: sokkel-ui `packages/core/src/components/ColorField.tsx`, `packages/core
 - Alt, ArrowDown (the input has focus): Opens the picker.
 - ArrowLeft, ArrowRight (the area has focus): Less or more saturation, a hundredth; with Shift, a tenth.
 - ArrowUp, ArrowDown (the area has focus): More or less brightness, a hundredth; with Shift, a tenth.
+- ArrowUp, ArrowDown (the alpha percent has focus): More or less alpha, one percent; with Shift, ten.
 
 ## Words
 
@@ -51,11 +57,10 @@ Sources: sokkel-ui `packages/core/src/components/ColorField.tsx`, `packages/core
 - `area` (`colorPicker.area`): "Saturation and brightness"
 - `areaValue` (`colorPicker.areaValue`): "Saturation {saturation}%, brightness {brightness}%"
 - `hue` (`colorPicker.hue`): "Hue"
+- `alpha` (`colorPicker.alpha`): "Alpha"
 - `swatches` (`colorPicker.swatches`): "Swatches"
 
 ## Where each renderer stands
 
-- sokkel-egui: built as of f75a8a6.
-- sokkel-tui, as of f137bfe: built. As proposal c12 reads it: the area and the hue as rows of words
-  the arrows change (a gradient is a mix), the swatches eight to a row; Down opens the picker, PageUp
-  and PageDown step a tenth.
+- sokkel-egui, as of 512295a: partial. Built without alpha and size, new in sokkel-ui at 3161dfb.
+- sokkel-tui, as of c0c1668: partial. As proposal c12 reads it: the area and the hue as rows of words the arrows change (a gradient is a mix), the swatches eight to a row; Down opens the picker, PageUp and PageDown step a tenth. Without alpha and size, new in sokkel-ui at 3161dfb.
