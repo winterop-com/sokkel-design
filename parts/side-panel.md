@@ -1,10 +1,12 @@
 # Side panel
 
 The panel beside a page at the window's end, as the shell's panel region holds it
-([`patterns/shell`](../patterns/shell.md): `panel`, `panelToggle`, `panelStrip`). It has a head as
-tall as the top bar and level with it, holding the panel's tabs, or its title when it has one tab.
-The shown tab's content scrolls under the head, and the panel's start edge drags to resize it. The
-panel has no close of its own: the shell's toggle in the head's end corner shows and hides it.
+([`patterns/shell`](../patterns/shell.md): `panel`, `panelToggle`, `panelStrip`), or at its start
+with `side="left"`. It has a head as tall as the top bar and level with it, holding the panel's tabs
+as a pane's tab strip ([`pane-tabs`](pane-tabs.md), with its add and more buttons), or its title
+when it has one tab. The shown tab's content scrolls under the head, and the panel's inner edge
+drags to resize it. The panel has no close of its own: in the shell's panel, the shell's toggle in
+the head's end corner shows and hides it.
 `PanelSection` is the titled section a tab holds: a quiet uppercase heading with optional actions at
 the end of its line, over its content. The structured spec is [`side-panel.json`](side-panel.json).
 
@@ -13,21 +15,23 @@ keys of its own, and [`detail-pane`](detail-pane.md) (and `BoardItemPanel`) draw
 with it.
 
 Sources: sokkel-ui `packages/core/src/components/SidePanel.tsx` (`SidePanel`, `SidePanelProps`,
-`SidePanelTab`, `SIDE_PANEL_WORDS`; `PanelSection`, `PanelSectionProps`), `Shell.tsx` (`panel`,
+`SidePanelTab`, `SIDE_PANEL_WORDS`; `PanelSection`, `PanelSectionProps`), `PaneTabs.tsx` (the head's
+tabs), `Shell.tsx` (`panel`,
 `panelOpen`, `onPanelOpenChange`, `panelStrip`), `panel-strip.tsx`, `ResizeHandle.tsx`,
 `hooks/use-panel-size.ts` and `GroupLabel.tsx`. Stories: Patterns/Side panel (Tabs, One tab, Sole
-tab) and the Shell's Panel tabs stories.
+tab, Left) and the Shell's Panel tabs and Editor frame stories.
 
 ## Anatomy
 
 | Piece | What it is |
 |---|---|
-| panel | An `aside` on `sidebar`, the full height it is given, with a 1px `border-strong` edge at its start. 352 wide by default (`defaultSize`, or `width`), held between `minSize` 280 and `maxSize` 640 |
-| edge | The resize edge (`ResizeHandle`, `grows={-1}`): an 8 wide hit area across the start edge. A 2 wide line in `primary` shows while it is hovered, focused or dragged. A double click puts back the default width |
-| head | `h-shell-top`, the top bar's height, with a `border-strong` rule under it. Padded 8 at its start and 48 at its end, which leaves room for the shell's toggle (8 in the sheet). It drags the window in a desktop shell |
-| title | With one tab and `soleTab="title"`, or in the sheet: an `h2` with the shown tab's label, `text.sm` at 450, padded 6 across and cut short. The panel is labelled by it |
-| tabs | Otherwise a tablist (Base UI `Tabs`), tabs 4 apart, in the room before the toggle. The content is their tabpanel. When the labels do not fit that room and every tab has an `icon`, each tab stands as its icon, named by its label, which a tooltip shows below it; when a tab has no icon they keep their labels and scroll sideways. A tab never runs under the toggle |
-| tab | 28 tall, padded 10 across, `radius-md`, `text.sm` in `muted-foreground`, on one line; as its icon, 32 wide with the icon at 16. The shown tab is on `secondary` in `foreground` at 450 |
+| panel | An `aside` on `sidebar`, the full height it is given, with a 1px `border-strong` edge on its inner side (its start for a right panel, its end for a left one). 352 wide by default (`defaultSize`, or `width`), held between `minSize` 280 and `maxSize` 640 |
+| edge | The resize edge (`ResizeHandle`, `grows={-1}` on a right panel, `1` on a left one): an 8 wide hit area across the inner edge. A 2 wide line in `primary` shows while it is hovered, focused or dragged. A double click puts back the default width |
+| head | `h-shell-top`, the top bar's height, with a `border-strong` rule under it. Padded 8 at its start and, in the shell's `panel`, 48 at its end, which leaves room for the shell's toggle; 8 in the sheet, on a left panel and in a panel placed in the page. It drags the window in a desktop shell |
+| title | With one tab, `soleTab="title"` and neither `onAdd` nor `menu`, or in the sheet: an `h2` with the shown tab's label, `text.sm` at 450, padded 6 across and cut short. The panel is labelled by it |
+| tabs | Otherwise [`pane-tabs`](pane-tabs.md) at `md`, filling the head's height (the head's rule is under it), tabs 2 apart, in the room before the add and more buttons and the toggle. The content is their tabpanel. When the labels do not fit that room and every tab has an `icon`, each tab stands as its icon, named by its label, which a tooltip shows below it; when a tab has no icon they keep their labels and scroll sideways. A tab never runs under the toggle |
+| tab | As tall as the head, padded 10 across, `text.xs` at 450, uppercase and tracked wide, in `muted-foreground`, on one line; as its icon, the icon at 16. The shown tab is in `foreground` over a 2 tall `primary` line along the head's rule. A closable tab draws pane-tabs' close button |
+| actions | With `onAdd` and `menu`: pane-tabs' add and more buttons at the tabs' end; the more button opens the panel's menu |
 | content | The rest of the height, scrolling |
 | section | `PanelSection`: padded 16 by 12, its pieces 8 apart, with a 1px `border` rule under every section but the last |
 | heading | `GroupLabel` as an `h3`: `text.xs` at 450, uppercase, tracked wide, in `faint` |
@@ -35,8 +39,9 @@ tab) and the Shell's Panel tabs stories.
 
 ## Options
 
-`tabs` (`{ id, label, icon?, content }`), `active` with `onActiveChange` or `defaultActive`,
-`soleTab` (`title` by default, or `tab`), `resizable` (on), `defaultSize` (352), `width`, `size`
+`tabs` (`{ id, label, icon?, closable?, content }`), `active` with `onActiveChange` or
+`defaultActive`, `soleTab` (`title` by default, or `tab`; a panel with `onAdd` or `menu` heads one
+tab as tabs either way), `side` (`right` by default, or `left`), `onAdd`, `onRemove(id)`, `menu`, `resizable` (on), `defaultSize` (352), `width`, `size`
 with `onSizeChange`, `minSize` (280), `maxSize` (640), `words`. PanelSection takes `title`,
 `actions` and its content.
 
@@ -55,18 +60,20 @@ move to the strip at the screen's foot (`PanelTabStrip`) and the sheet rises fro
 | State | Paint |
 |---|---|
 | rest | Panel on `sidebar`, edge and head rule `border-strong`; title and its content in `sidebar-foreground`, the ink of the ground it stands on |
-| hover | A tab that is not shown: `hover` ground, `foreground` ink. The edge: its line |
-| focus (keyboard) | A tab: the button's focus look, a `focus-ring-width` outline in `ring`, `focus-ring-offset` off. The edge: its line |
-| selected | The shown tab: `secondary` ground, `foreground`, weight 450 |
+| hover | A tab that is not shown: `foreground` ink. The edge: its line |
+| focus (keyboard) | A tab: the button's focus look, a `focus-ring-width` outline in `ring`, drawn inside the tab. The edge: its line |
+| selected | The shown tab: `foreground` over the `primary` line |
 | dragging | The edge: its line |
-| titled | One tab, `soleTab="title"`: the heading in the tabs' place |
+| titled | One tab, `soleTab="title"`, no `onAdd`, no `menu`: the heading in the tabs' place |
 | sheet | In the shell's sheet: no start edge, no resize edge, head padded 8 at its end |
 
 ## Keyboard
 
 - On a tab: ArrowLeft and ArrowRight move focus to the tab before or after (wrapping), and Home and
-  End to the first or the last, without showing it. Enter or Space shows it.
-- On the edge: ArrowLeft makes the panel 16 wider and ArrowRight 16 narrower. Home and End go to
+  End to the first or the last, without showing it. Enter or Space shows it. Delete or Backspace
+  closes a closable tab.
+- On the edge: ArrowLeft makes a right panel 16 wider and ArrowRight 16 narrower (the other way
+  round on a left panel). Home and End go to
   `minSize` and `maxSize`, and Enter puts back the default width.
 
 ## Words
@@ -90,6 +97,8 @@ with its actions at the row's end.
   for one tab or tabs 28 tall that stand as icons when they do not fit; the content scrolling;
   PanelSection and GroupLabel; the shell's column, start edge, drag and double press. Not yet:
   soleTab, tab keys, the edge's line and keys, the sheet.
-- sokkel-tui, as of e8bdfc9: built. The head with its tabs or title, level with the top bar from lg,
+- Both: the head's tabs as pane-tabs (small capitals and a primary line, add, more, closable tabs)
+  and the left side are new in sokkel-ui as of aa720e2; neither renderer draws them yet.
+- sokkel-tui, as of e8bdfc9: partial (built before the pane tabs). The head with its tabs or title, level with the top bar from lg,
   its end keeping 6 columns for the shell's panel toggle (1 in the sheet); the resize edge with its
   keys and drag, the sheet over the page below lg, its words by message id (c14, c25).

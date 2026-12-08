@@ -6,6 +6,19 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- pane-tabs (new, preview): a pane's own tab strip in small capitals for any side of a workspace
+  (sokkel-ui's PaneTabs): `tabs` with `closable` and `content`, the value trio, `onAdd`, `onRemove`,
+  `menu`, `end`, `side` (`left`, `right`, `bottom`) and `size` (`xs`, `sm`, `md`); Delete or
+  Backspace closes a closable tab. Its words are `paneTabs.*`. sokkel-egui and sokkel-tui carry it
+  as drift until they build it.
+- side-panel: its tabs are drawn as pane-tabs (small capitals over a primary line, in place of pills
+  on secondary), with `onAdd`, `onRemove` and `menu`, and `closable` tabs; `side` (`right`, the
+  default, or `left`); the head keeps room for the shell's toggle only in the shell's panel. sokkel-tui
+  moves to partial, and both renderers carry the new head as drift.
+- top-bar: `center`, controls centered on the bar from 768, a row of their own under the rest below
+  it. sokkel-tui moves to partial.
+- shell: `railMode` `none`, no rail, no drawer and no menu button at any width. sokkel-tui moves to
+  partial.
 - component-section (new, preview): one component of the thing an inspector shows (sokkel-ui's
   ComponentSection): a header with the fold chevron, the enable box (`enabled`, `defaultEnabled`,
   `onEnabledChange`; off mutes the title and dims the body), the icon, the title and the more menu
@@ -23,7 +36,7 @@ of their own (D4); a change to a part is a line here under its name.
   and `note`, a short line under the controls; either opens the inline pill into the box.
   sokkel-egui and sokkel-tui carry them as drift (sokkel-tui now partial), as they do the three new
   parts until they build them.
-- Pin: sokkel-ui at 1137c91, the branch carrying them (on main with the asset grid), with the catalogs' new words.
+- Pin: sokkel-ui at e68560f, the frame branch on main with the inspector parts (first at 1137c91, their branch), with the catalogs' new words for both.
 
 - asset-grid (new, preview): a project's assets as tiles or a list (sokkel-ui's AssetGrid and
   AssetTile). Its items, the selection (`selected`, `defaultSelected`, `onSelectedChange`: a press

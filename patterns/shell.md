@@ -24,7 +24,7 @@ settings route is `useOverlayRoute` in `hooks/use-overlay-route.ts`. The context
 
 | Region | What it holds |
 |---|---|
-| rail | The app's places at the window's start: [`parts/rail`](../parts/rail.md). Its foot cell (the account) stands level with the foot |
+| rail | The app's places at the window's start: [`parts/rail`](../parts/rail.md). Its foot cell (the account) stands level with the foot. `railMode` narrows it (`collapsed`) or hides it behind the top bar's menu button (`hidden`); `none` draws no rail, no drawer and no menu button at any width, for a frame with no places to go, such as an editor's |
 | top bar | Over the content: [`parts/top-bar`](../parts/top-bar.md). It is as tall as the rail's head, so the two read as one strip across the window. Its rule ends at the rail's edge: the rail's head draws none, in the frame or in the drawer |
 | panel toggle | A side panel's toggle in the window's top-right corner: over the top bar's end while the panel is closed or a sheet, in the panel header's corner while it is a column and open |
 | banner | A state that holds (the server not answering), between the top bar and the content, not scrolling |
@@ -169,3 +169,5 @@ sections. Actions follow their context: on Runs the button is "New", not "New ru
   (c26), the banner's slot, the drawer under its scrim (T2), full screen, words by message id and
   the status vocabulary. The account menu keeps principle 9 (9d2862c), and below md the menu button
   opens the drawer by keys, which keeps Tab inside it with the account a stop (7d37124, ab44f08).
+- **Both:** `railMode="none"` (no rail, no drawer, no menu button) is new in sokkel-ui as of
+  aa720e2; neither draws it yet, so sokkel-tui is partial until it does.
