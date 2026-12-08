@@ -36,7 +36,7 @@ of their own (D4); a change to a part is a line here under its name.
   and `note`, a short line under the controls; either opens the inline pill into the box.
   sokkel-egui and sokkel-tui carry them as drift (sokkel-tui now partial), as they do the three new
   parts until they build them.
-- Pin: sokkel-ui at 1137c91, the branch carrying them (on main with the asset grid), with the catalogs' new words.
+- Pin: sokkel-ui at e68560f, the frame branch on main with the inspector parts (first at 1137c91, their branch), with the catalogs' new words for both.
 
 - asset-grid (new, preview): a project's assets as tiles or a list (sokkel-ui's AssetGrid and
   AssetTile). Its items, the selection (`selected`, `defaultSelected`, `onSelectedChange`: a press
