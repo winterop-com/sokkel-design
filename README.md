@@ -11,21 +11,28 @@ It has the same shape as sokkel-api: one contract, an implementation per stack, 
 them. The contract decides and each renderer stays idiomatic. When a renderer drifts, a check fails
 in that renderer's CI before any app sees it.
 
-It covers fifty-four parts (button, text field, table, rail, top bar, status line, page header,
-section, page state, select, dropdown menu, tooltip, dialog, settings dialog, command palette, run
-timeline, clip timeline, emoji picker, reaction bar, composer, message composer, call bar, letter,
-detail pane, board item panel, code editor, date field, banner, side panel, problem, JSON tree,
-secret field, yes/no field, time field, computed field, repeated group, period picker, tree select,
-group label, unfoldable, choice list, badge, stat, description list, API link, issue count, server
-menu, item card, sortable grid, markdown view,
-and the chart family's first: chart, dashboard panel, stat panel, time series panel) and two
-patterns (the shell, and the prompt: a dialog asking for one value), at the contract version `index.json` names, which moves in lockstep with
-sokkel-ui (`CHANGELOG.md`). Every word a part says carries its message id, and the contract carries
-sokkel-ui's ICU catalogs (`messages/en.json`), so one translation serves every renderer. sokkel-ui checks its components against a pinned copy of the specs
-(`src/parts.test.ts`); sokkel-egui builds its widgets from them and takes its resolved tokens and
-paints from `tokens/tokens.resolved.json`; sokkel-tui does the same in a terminal, reading the paints'
-opaque forms, each part's cells and `glyphs.json`. Each part says how far each renderer has built
-it (`renderers`).
+It covers ninety-five parts and three patterns, each listed in `index.json` with its status. The
+parts fall into families: the button, the frame (rail, top bar, status line, page header, section,
+page state, side panel, banner, detail pane, board item panel, server menu, group label, unfoldable,
+tour), fields (text, secret, yes/no, date, time, color, tags, repeat, computed, rating, choice list,
+select, tree select, period picker, repeated group, filter chip and filter bar), overlays (dropdown
+menu, tooltip, dialog, settings dialog, series scope dialog, command palette), data (table, JSON
+tree, description list, markdown view, code editor, sortable grid, item card, task card, badge,
+chip, stat, meter, issue count, API link, problem), messaging and calls (composer, message composer,
+letter, emoji picker, reaction bar, notification inbox, call bar, call stage, call tile), time (run
+timeline, clip timeline, playback timeline, agenda), the chart family (chart, dashboard panel, stat
+panel, time series panel), maps and tracking (map compass, coordinates, follow, go-to and ruler,
+track, zone, link and coverage layers, track card, glyph and roster, freshness), cameras (camera
+wall, camera control, video follow, picture zones, detection overlay, timeline and gallery), and
+walls (status wall, alert ticker, departure board, line badge, service notice). The patterns are the
+shell, the prompt (a dialog asking for one value) and the kiosk (the frame of a wall or kiosk view).
+All of it is at the contract version `index.json` names, which moves in lockstep with sokkel-ui
+(`CHANGELOG.md`). Every word a part says carries its message id, and the contract carries
+sokkel-ui's ICU catalogs (`messages/en.json`), so one translation serves every renderer. sokkel-ui
+checks its components against a pinned copy of the specs (`src/parts.test.ts`); sokkel-egui builds
+its widgets from them and takes its resolved tokens and paints from `tokens/tokens.resolved.json`;
+sokkel-tui does the same in a terminal, reading the paints' opaque forms, each part's cells and
+`glyphs.json`. Each part says how far each renderer has built it (`renderers`).
 
 ## Layers
 
@@ -54,24 +61,14 @@ sokkel-design/
     schema/paints.schema.json   the resolved paints renderers read
     schema/markdown-tree.schema.json   what a markdown text reads into
     markdown/   README.md (the tree) and fixtures/ (texts and the trees they read into)
-    parts/      button  text-field  table  rail  top-bar  status-line   (.md + .json)
-                page-header  section  page-state
-                select  dropdown-menu  tooltip
-                dialog  settings-dialog  command-palette
-                run-timeline  clip-timeline  emoji-picker  reaction-bar
-                composer  message-composer
-                call-bar  letter  detail-pane  board-item-panel
-                code-editor  date-field
-                banner  side-panel  problem  json-tree
-                secret-field  yes-no-field  time-field  computed-field
-                repeated-group  period-picker  tree-select
-                group-label  unfoldable  choice-list  badge  stat  description-list
-                api-link  issue-count  server-menu  item-card  sortable-grid  markdown-view
-                chart  dashboard-panel  stat-panel  time-series-panel   (the chart family)
-    patterns/   shell                                               (.md + .json)
+    parts/      <id>.md + <id>.json, one pair per part in index.json
+    patterns/   shell  prompt  kiosk                                (.md + .json)
     tokens/     tokens.resolved.json: the tokens and the paints, for renderers that read no CSS
     scripts/    the resolver, verify-colors, check.py, fmt.py (scripts/README.md)
     .github/workflows/contract.yaml   the checks, against the pinned sokkel-ui
+    .github/workflows/renderers.yaml  each renderer's recorded state against its default branch
+    .github/workflows/pages.yaml      the specs site
+    .github/workflows/scorecard.yaml  OpenSSF Scorecard
 ```
 
 ## The part format
