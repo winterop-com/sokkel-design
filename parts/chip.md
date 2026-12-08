@@ -109,5 +109,6 @@ Sources: sokkel-ui `packages/core/src/components/Chip.tsx`, `packages/core/src/l
 - sokkel-tui, as of 248f24e: partial. As proposal c11 reads it, with the remove and the selected chip,
   at `sm` and `md`; absent's dashed edge drawn whole in border-strong. Not drawn by the part: the menu
   (the app opens a DropdownMenu under the chip).
-- sokkel-egui, as of c1d312d: size names: `ChipSize::Default` and `Control` where the one size
-  scale says `sm` and `md`.
+- sokkel-egui, as of 237b5f8: built. Drawn from the resolved chip paints: tones, hues, both sizes
+  (`ChipSize::Sm`, the default, and `Md`), the faces, the remove button and the keys. Its dash is 3
+  on 3, and words.remove a string (a function of the words is sokkel-ui's).

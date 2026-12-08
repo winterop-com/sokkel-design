@@ -6,9 +6,9 @@
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "a59a263"},
         "sokkel-egui": {
-            "state": "partial",
-            "as_of": "abba973",
-            "note": "Drawn from the resolved chip paints: tones, hues, both sizes, the faces, the remove button and the keys. Its dash is 3 on 3, and words.remove a string (a function of the words is sokkel-ui's)."
+            "state": "built",
+            "as_of": "237b5f8",
+            "note": "Drawn from the resolved chip paints: tones, hues, both sizes (ChipSize::Sm, the default, and Md), the faces, the remove button and the keys. Its dash is 3 on 3, and words.remove a string (a function of the words is sokkel-ui's)."
         },
         "sokkel-tui": {
             "state": "partial",
@@ -239,12 +239,5 @@
             "The menu is parts/dropdown-menu (Base UI's), loaded when first opened."
         ]
     },
-    "drift": [
-        {
-            "renderer": "sokkel-egui",
-            "what": "size names",
-            "spec": "size sm (the default) and md, on the one size scale, where it said default and control.",
-            "today": "As of c1d312d, ChipSize::Default and ChipSize::Control."
-        }
-    ]
+    "drift": []
 }

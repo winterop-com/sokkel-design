@@ -115,19 +115,20 @@ the `reason`, the `tooltip` and the `shortcut` (as `shortcutLabel` writes it).
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. The six variants at xs, sm, md and lg, icon and trailing icon, busy,
-reason (hover, focus, tap), pressed, phone heights, and IconButton (xs, sm, md; label as name and
-tooltip). Not yet: square at lg, destructiveHover, opensMenu, inGroup, invalid, keyboard-only focus ring.
+As of 237b5f8, partial. The six variants at xs, sm, md and lg (`ButtonSize::Md` the default), icon
+and trailing icon, busy, reason (hover, focus, tap), pressed, phone heights, square at every size
+(`Button::square`: the icon alone, its label its name and tooltip), and IconButton (xs, sm, md;
+label as name and tooltip). Not yet: destructiveHover, opensMenu, inGroup, invalid, keyboard-only
+focus ring.
 
 - **Focus ring trigger:** Drawn on any focus (focus_ring checks has_focus); keyboard-only needs the
   last input kind tracked.
 - **`sm` with an icon:** 8 (pad - 2 from sm's 10).
-- **Missing options and states:** Not built: no square lg; IconButton's tooltip is its label alone, with
+- **Missing options and states:** Not built: IconButton's tooltip is its label alone, with
   no longer sentence and no shortcut; no destructiveHover, opensMenu or open, inGroup or invalid;
   Button at xs takes no finger hit area on a phone (IconButton's xs does). Built since: pressed,
-  IconButton with its label, finger heights below 768, a trailing icon, a reason's tooltip on a tap.
-- **Size names:** As of c1d312d, `ButtonSize::Default` where the one size scale says `md`; the
-  icon sizes are IconButton's own where the spec now says `square`.
+  IconButton with its label, finger heights below 768, a trailing icon, a reason's tooltip on a tap,
+  square at every size (`Button::square`).
 
 ## Where sokkel-tui differs today
 

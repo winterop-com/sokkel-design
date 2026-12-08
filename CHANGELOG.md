@@ -6,6 +6,12 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- sokkel-egui follows the one naming and the locale round as of 237b5f8 (its #21): button
+  (`ButtonSize::Md`, `Button::square` at every size, so square at lg too) and chip (`ChipSize::Sm`
+  and `Md`) on the one size scale; agenda's day and repeat-field's phrases in the catalog's en-US
+  words; responses named for the contract's callbacks (`value_change`, `select`, `open_change`,
+  `zones_change`, `SeriesScopeAnswer::Select`). Their size-name and old-English drift is gone; chip
+  is built again, button stays partial (its other gaps).
 - sokkel-tui follows the one naming and the locale round as of 248f24e (its #60 and #63): button
   (`ButtonSize::Md`, `Button::square`), chip (`ChipSize::Sm` and `Md`) and description-list
   (`ListSize::Md`) on the one size scale; agenda's day, repeat-field's phrases and secret-field's
