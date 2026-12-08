@@ -19,12 +19,13 @@ In order, start to end:
 | Piece | What it is |
 |---|---|
 | bar | `spacing-shell-top` tall, `sidebar` ground, a `border-strong` rule under it. The same height as the rail's head |
-| menu | The shell's: opens the rail as the drawer, below 768 or at every width while the rail is hidden. Named by the shell's `menu` word. It looks like the rail's collapse control |
+| menu | The shell's: opens the rail as the drawer, below 768 or at every width while the rail is hidden; never with `railMode="none"`. Named by the shell's `menu` word. It looks like the rail's collapse control |
 | mark | With `mark`: the app's mark on a 28 tile, for a screen without the rail |
 | search | With `search`: the app's search field (`SearchField`, or `Search` with its results), 224 wide (256 from 1024, at most 320), focused by `/`. Below 768 it gives way to the palette's button |
 | trail | The crumbs, taking the room left, named by `words.trail`. A crumb with `href` is a link; the current screen's is plain words at 450, marked as the page. Chevrons (14, `faint`) stand between crumbs |
 | palette | The button that opens the command palette. With no search field it is field-like and 224 wide: a magnifier, the word Search and the keys in a key cap. Beside a field it shows the keys alone (as small code text) or the magnifier. Below 768 it is an icon, a finger square, with no edge or ground |
 | actions | The screen's actions, at the very end, 6 apart. The bar's order is the search, the trail, the palette's button, then the actions, 12 between those groups |
+| center | With `center`: the app's controls in the bar's middle (play controls, a mode switch), 6 apart. From 768 the bar is three columns, the outer two of one share, so the middle stands at the bar's center whatever the start and the end hold: the window's center where the bar spans it (the shell's `railMode="none"` with no panel column). Below 768 it wraps to a row of its own under the start and the end, centered, and the bar grows to hold both rows (4 between and around them); it never overlaps them |
 
 A shell panel's toggle stands in the window's corner over the bar's end while the panel is
 closed, and the bar keeps 48 at its end for it. That toggle is the shell's (`patterns/shell`).
@@ -35,7 +36,8 @@ closed, and the bar keeps 48 at its end for it. That toggle is the shell's (`pat
   default: the last crumb is the current screen, and on a phone the only crumb shown) or `ancestor`
   (only the screens above, every crumb with an `href` a link, a chevron after the last, and on a
   phone the last crumb alone is the way back after a back chevron).
-- `mark`, `search`, `actions`.
+- `mark`, `search`, `actions`, and `center` (controls centered on the bar; below 768 a row of their
+  own under the rest).
 - `palette` (default true; false leaves the button out, as for a specimen on a page), `onSearch`,
   and `shortcut` (the keys, shown only when bound).
 - Context made explicit (rule 2):
@@ -103,5 +105,7 @@ order: the actions last, 6 apart, the palette's button 12 before them. The palet
 the frame's keyboard focus look, a 2px `ring` outline 2 off (d888007; a press gives a button no
 focus in egui). The difference left:
 1. **Not built:** `trailEnds: ancestor` and the back chevron.
+2. **Not built:** `center` (new in sokkel-ui as of aa720e2).
 
-sokkel-tui draws it from the spec in cells, as of 64f4b19.
+sokkel-tui draws it from the spec in cells, as of 64f4b19, all but `center` (new as of aa720e2), so
+it is partial until it does.
