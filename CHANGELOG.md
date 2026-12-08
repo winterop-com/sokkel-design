@@ -6,6 +6,14 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- sokkel-tui follows the one naming and the locale round as of 248f24e (its #60 and #63): button
+  (`ButtonSize::Md`, `Button::square`), chip (`ChipSize::Sm` and `Md`) and description-list
+  (`ListSize::Md`) on the one size scale; agenda's day, repeat-field's phrases and secret-field's
+  `setWhen` in the catalog's en-US words; text-field's busy spinner in its own paint; event variants
+  named for the contract's callbacks. Their drift is gone; button and description-list are built
+  again, chip stays partial (its menu is the app's).
+- filter-chip: sokkel-egui draws the focus paints as of 97bfeb9 (its #17): the ring outside the chip,
+  the focus, focus+hover and focus+open faces and the remove's inset ring (c31).
 - Pin: sokkel-ui at 9cb709f, its main after #986 (the locale round), which also carries #984 and #985.
 - agenda, repeat-field, secret-field: the phrases that formatted have catalog messages (sokkel-ui's
   locale round): `agenda.day`, `repeatField.weekly`, `yearly`, `weekday`, `weekdayName`, `describe`

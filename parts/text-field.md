@@ -133,5 +133,6 @@ invalid ring (`invalid-ring`, `invalid-ring-width`) on focus only, in both schem
 
 ## Where sokkel-tui differs today
 
-Built as of 64f4b19: the frame, the issue mark and its popover, multiline, `inRow`, busy and read only.
+Built as of 248f24e: the frame, the issue mark and its popover, multiline, `inRow`, busy (its spinner
+in `text-field.base.rest.spinner`, Enter and Escape calling nothing until it is done) and read only.
 A masked control is parts/secret-field's.

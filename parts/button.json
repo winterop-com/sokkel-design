@@ -11,9 +11,9 @@
             "note": "The six variants at xs, sm, md and lg, icon and trailing icon, busy, reason (hover, focus, tap), pressed, phone heights, and IconButton (xs, sm, md; label as name and tooltip). Not yet: square at lg, destructiveHover, opensMenu, inGroup, invalid, keyboard-only focus ring."
         },
         "sokkel-tui": {
-            "state": "partial",
-            "as_of": "64f4b19",
-            "note": "Every variant and state, icon buttons, inGroup; one row at every size with the edge glyphs and the focus ring beside its ends."
+            "state": "built",
+            "as_of": "248f24e",
+            "note": "Every variant and state, icon buttons, inGroup; one row at every size (xs, sm, md, lg) with the edge glyphs and the focus ring beside its ends; square (Button::square) for an icon alone, as an icon button always is."
         }
     },
     "summary": "A button: words, an icon and words, or an icon alone named by its label. A button that cannot act says why; a busy one keeps its place and its focus.",
@@ -382,12 +382,6 @@
             "what": "size names",
             "spec": "The one size scale: size md (the default) where it said default, and square for an icon alone, square-xs to square-lg where it said icon-xs to icon-lg.",
             "today": "As of c1d312d, ButtonSize::Default for md; the icon sizes are IconButton's own."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "size names",
-            "spec": "The one size scale: size md (the default) where it said default, and square for an icon alone, square-xs to square-lg where it said icon-xs to icon-lg.",
-            "today": "As of 0288491, ButtonSize::Default for md."
         }
     ]
 }

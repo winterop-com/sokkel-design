@@ -84,5 +84,5 @@ A head is a row, its rule the row under it, days a blank row apart at regular. A
   outside, as openEvent with onOpenEventChange. Every word is a field of AgendaWords (day a closure
   of the Day) and CalendarViewWords (all_day, time a closure of the minutes, now, empty).
   CalendarEvent gains all_day, which the week grid's layout leaves out.
-- sokkel-tui, as of edd2ec6: built. All day from calendar.allDay; the details popover is the app's,
-  anchored by Agenda::event_area.
+- sokkel-tui, as of 248f24e: built. All day from calendar.allDay; the details popover is the app's,
+  anchored by Agenda::event_area. The day in agenda.day's en-US words (Thursday, December 3).

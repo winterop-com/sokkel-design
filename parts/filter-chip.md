@@ -135,15 +135,18 @@ search, a search row leading the menu (parts/filter-bar's cells say how it is re
 ## Where each renderer stands
 
 - sokkel-ui, as of 2035b63: built.
-- sokkel-egui, as of c1d312d: built. FilterChip as the spec draws it: unset on the field's ground
+- sokkel-egui, as of 97bfeb9: built. FilterChip as the spec draws it: unset on the field's ground
   with a chevron, set saying its operator and value (192 at most, an ellipsis, the whole on hover)
   on accent with the remove button, an icon before the facet; options with a single choice headed by
   Any (radio rows, a pick closing it) or multiple (check rows), a popover with a search past eight
   values (the ticked leading, the arrows and Enter moving and picking, words.empty when none is
   left), an editor in a 320 popover, or a press reported for the app (onOpen); open held by the app
   or at first. Colors from filter-chip.<unset|set>.<state>.<piece>, words from filterChip.* in the
-  app's Catalog; Tab reaches the face and the remove, each ringed under keyboard focus, ArrowDown
-  opens a menu, Escape closes it onto the face. The filter bar draws its chips with it.
+  app's Catalog; Tab reaches the face and the remove; keyboard focus on the face rings the chip
+  outside its edge from filter-chip.<unset|set>.focus.container and takes the focus, focus+hover and
+  focus+open faces, and on the remove rings it inside itself from filter-chip.base.focus.remove
+  (c31); ArrowDown opens a menu, Escape closes it onto the face. The filter bar draws its chips with
+  it.
 - sokkel-tui, as of a8f6518: partial. Drawn as the filter bar's chips (FilterBar): unset or set in
   filter-chip.<unset|set>.rest.container's flat paints (the set edge primary/40 laid over accent),
   the facet and operator quiet, the value cut at 23 columns, the remove in
@@ -153,18 +156,9 @@ search, a search row leading the menu (parts/filter-bar's cells say how it is re
 
 ## Where the renderers differ today
 
-- sokkel-egui, options and multiple only: As of e774c88, FilterChip takes options with several to
-  tick: no single choice headed by Any, no search, no editor or onOpen, no operator, value or icon;
-  the filter bar draws its own chips rather than a FilterChip. The spec: options: options, multiple,
-  search, editor, onOpen, icon; anatomy.menu, anatomy.popover.
-- sokkel-egui, colors not from the paints: As of e774c88, the chip's colors are tokens and
-  color_at(primary, 0.4) and (primary, 0.3) at the call, and its words (Clear {facet}, +{count}) are
-  fixed English rather than filterChip.* in the app's catalog. The spec: variants and pieces:
-  filter-chip.<unset|set>.<state>.<piece>.
-- sokkel-tui, only the filter bar's chips: As of 08d710e, a chip is drawn only by FilterBar, as a
+- sokkel-egui, no order picked, no option row: As of c1d312d, the chosen values are always in the
+  options' order (no order: picked), and an option is a value and its label with an optional mark
+  painted before it, not a row the app draws in its place. The spec: options: order, options (row).
+- sokkel-tui, only the filter bar's chips: As of a8f6518, a chip is drawn only by FilterBar, as a
   filter's chip; there is no chip of its own with options, Any, its own menu or onOpen. The spec:
   options: options, multiple, search, onOpen; anatomy.menu, anatomy.popover.
-- sokkel-tui, set edge and face ground: As of 08d710e, a set chip's edge is primary itself and its
-  ground the accent token, the unset chip reads text-field.base.rest.control, and the face is not
-  washed while its editor is open. The spec: cells.note: the set edge is
-  filter-chip.set.rest.container's flat edge; hover and open take the face's flat ground.

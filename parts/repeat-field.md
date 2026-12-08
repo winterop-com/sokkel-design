@@ -105,4 +105,6 @@ Its select, number and date fields are those parts' cells. The number field's st
   the whole at disabled-opacity and takes no input. Every word is a field of RepeatFieldWords (the
   phrases as closures), with the number and date fields' own words inside. The repeat module comes
   with it: RepeatRule, repeat_line, describe_repeat, repeat_days and ordinal.
-- sokkel-tui, as of edd2ec6: built. The end words: endsCount, endsUntil, lastDay and withEnd.
+- sokkel-tui, as of 248f24e: built. The end words: endsCount, endsUntil, lastDay and withEnd. The
+  phrases in repeatField.*'s en-US words: Every year on December 3, March 3, 2027, and weekdays
+  listed with a comma before and (Monday, Wednesday, and Friday).
