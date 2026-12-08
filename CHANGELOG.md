@@ -6,6 +6,25 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- component-section (new, preview): one component of the thing an inspector shows (sokkel-ui's
+  ComponentSection): a header with the fold chevron, the enable box (`enabled`, `defaultEnabled`,
+  `onEnabledChange`; off mutes the title and dims the body), the icon, the title and the more menu
+  (`menu`, a tree row's actions), over the rows; `open`, `defaultOpen`, `onOpenChange`. Its words are
+  `componentSection.menu` and `componentSection.enabled`.
+- swatch-picker (new, preview): one of a few pictures to choose, a radio group of image tiles with the
+  chosen one ringed (sokkel-ui's SwatchPicker): `value`, `defaultValue`, `onValueChange`, `options`
+  (`{ value, label, image }`), `size` (`sm`, `md`, `lg`: tiles at least 64, 88 or 128 wide), `label`,
+  `disabled`. The maps add-on's basemap gallery is one, three to a row.
+- reference-field (new, preview): points at one object or asset (sokkel-ui's ReferenceField): its
+  icon and name, a clear button, a pick button that opens the async select's search list, and a
+  dropped thing of a kind it `accept`s; `value`, `defaultValue`, `onValueChange`, `options` or
+  `loadOptions`, `renderIcon`, `label`, `disabled`, `invalid`. Its words are `referenceField.*`.
+- composer: `context` (chips over the text for what the message is about) with `onRemoveContext`,
+  and `note`, a short line under the controls; either opens the inline pill into the box.
+  sokkel-egui and sokkel-tui carry them as drift (sokkel-tui now partial), as they do the three new
+  parts until they build them.
+- Pin: sokkel-ui at 1137c91, the branch carrying them (on main with the asset grid), with the catalogs' new words.
+
 - asset-grid (new, preview): a project's assets as tiles or a list (sokkel-ui's AssetGrid and
   AssetTile). Its items, the selection (`selected`, `defaultSelected`, `onSelectedChange`: a press
   chooses a tile alone, Cmd (Ctrl) adds one, Shift the run from the anchor in the order shown, and the

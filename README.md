@@ -11,11 +11,12 @@ It has the same shape as sokkel-api: one contract, an implementation per stack, 
 them. The contract decides and each renderer stays idiomatic. When a renderer drifts, a check fails
 in that renderer's CI before any app sees it.
 
-It covers ninety-six parts and three patterns, each listed in `index.json` with its status. The
+It covers ninety-nine parts and three patterns, each listed in `index.json` with its status. The
 parts fall into families: the button, the frame (rail, top bar, status line, page header, section,
 page state, side panel, banner, detail pane, board item panel, server menu, group label, unfoldable,
-tour), fields (text, secret, yes/no, date, time, color, tags, repeat, computed, rating, choice list,
-select, tree select, period picker, repeated group, filter chip and filter bar), overlays (dropdown
+tour, component section), fields (text, secret, yes/no, date, time, color, tags, repeat, computed, rating, choice list,
+select, tree select, period picker, repeated group, filter chip and filter bar, swatch picker,
+reference field), overlays (dropdown
 menu, tooltip, dialog, settings dialog, series scope dialog, command palette), data (table, JSON
 tree, description list, markdown view, code editor, sortable grid, asset grid, item card, task card, badge,
 chip, stat, meter, issue count, API link, problem), messaging and calls (composer, message composer,

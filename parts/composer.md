@@ -2,7 +2,7 @@
 
 Where a message to an assistant is written: a box on the field's ground, rounded by
 `radius-composer` (twice the control radius), holding a text that grows with what is typed, the
-files waiting to go, and the controls: attach, the app's tools, the microphone and a round Send,
+files waiting to go, chips for what the message is about, and the controls: attach, the app's tools, the microphone and a round Send,
 which becomes Stop while an answer streams. Stacked, the text is on top and the controls in a row
 under it; inline, it is one line, a pill, until the text needs a line of its own. The structured
 spec is [`composer.json`](composer.json).
@@ -23,11 +23,13 @@ sending, mentions and files both composers share), `IconButton.tsx`, `ui/textare
 | tools | The app's controls, their buttons, toggles and selects drawn round |
 | dictate | A round microphone before Send; a check while it hears; shut while it transcribes |
 | send, stop | Round; Send filled (`primary`), shut at `disabled-opacity` while not ready; Stop in its place while busy |
+| context | What the message is about, a chip each over the text and the files, 4 apart: `parts/chip` at `sm` in the `info` tone, its icon and label, with a remove button named `Remove` and the label given `onRemoveContext` |
 | attachments | Files over the text: file chips (56 tall, at most 224 wide, `card`, `radius-md`), image squares, recordings with a player, videos that play in a dialog; a 20 round remove at each one's corner |
 | dropOverlay | `Drop files to attach them` over the box on `background/80` |
 | failure | Why a dictation failed, `critical-ink`, `text.help`, on a line of its own over the row |
 | dictationStrip | A pulsing `critical` mark, the level or the words heard, and the time, 32 tall |
 | mentionList | People suggested at the caret, 256 wide and at most 256 tall, 4 from the line |
+| note | A short line under the controls in `text.xs` and `muted-foreground`, such as where the changes apply |
 
 ## Inline: the pill and the box
 
@@ -35,14 +37,15 @@ sending, mentions and files both composers share), `IconButton.tsx`, `ui/textare
 half its height plus 12 (half of `density.control`, or of a finger below 768, plus 12). It opens
 into the box, the text on a line of its own over the controls and the corners `radius-composer`,
 once the text (or the placeholder, while there is none) is wider than the room the controls leave,
-breaks a line or wraps past a line and a half, or files, dictation or a failure show. It closes back
+breaks a line or wraps past a line and a half, or files, context chips, a note, dictation or a failure show. It closes back
 once the text fits with 8 px to spare, so it does not flip at the edge. The corners ease between
 the two over `motion-base`.
 
 ## Options
 
 `value`, `onValueChange`, `onSend`, `onStop`, `busy`; `attachments` (kind `image`, `file`, `audio`,
-`video`), `onAttach`, `onRemove`, `onCancel`, `accept`, `onRefuse`; `tools`; `dictation`;
+`video`), `onAttach`, `onRemove`, `onCancel`, `accept`, `onRefuse`; `context` (`{ id, label, icon? }`)
+and `onRemoveContext(id)`; `note`; `tools`; `dictation`;
 `mentions`; `layout` (`stacked` by default, or `inline`); `disabled`.
 
 ## Keyboard
@@ -111,10 +114,11 @@ Dictation, mentions, dropped files, and audio and video attachments are not draw
   or onCancel. The within ring shows only while the text has focus, not a control. The corners do not
   ease between pill and box. On a touch screen Enter still sends. Below 768 the buttons are not finger
   squares. ComposerWords lacks drop, cancel, close and the dictation and mention words.
+- **Context and note:** no context chips and no note.
 
 ## Where sokkel-tui differs today
 
-As of 83a2c31, built. As proposal c16 reads it, stacked and inline, files as one-row chips; the line
+As of 83a2c31, partial. As proposal c16 reads it, stacked and inline, files as one-row chips; the line
 feed (Ctrl+J) breaks a line where Shift+Enter is not reported. The mention list (c16, 9): the people
 suggested at the caret from the app's list or its search, a popup over the caret's line in the
 dropdown menu's paints with the chosen row on accent, a row each (name, detail, @handle), the empty
@@ -131,3 +135,5 @@ words (composerDictation.refused, missing, failed) or the app's; Escape after th
 file one Tab stop with Delete and Backspace; a video's row with play before its name, named
 player.play and the file, Enter or Space opening the lg dialog titled by the file with its 16:9 body
 handed to the app; a recording's row a file's with its duration as m:ss and no waveform.
+
+- **Context and note:** no context chips and no note.
