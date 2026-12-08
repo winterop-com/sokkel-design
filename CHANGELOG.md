@@ -68,8 +68,8 @@ of their own (D4); a change to a part is a line here under its name.
   and `size` (`xs`, `sm`, `md`).
 - slider-field (new, preview): the slider field as it stands, with `editable` (the value a number
   box that can be typed in) and `size` for that box; inline, the row fills its container's width.
-- Pin: sokkel-ui at b15cf83, the branch carrying the inspector fields over 117d688 (main after
-  #995), with the axis tokens and the catalogs' words for the vector field and the color picker's
+- Pin: sokkel-ui at bb74b32 (merged; first at b15cf83, its branch, over 117d688, main after #995),
+  with the axis tokens and the catalogs' words for the vector field and the color picker's
   alpha.
 
 ## 0.39.0
