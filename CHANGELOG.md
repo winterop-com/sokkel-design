@@ -6,6 +6,17 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- schema-form (new, preview): a form drawn from a JSON Schema (sokkel-ui's SchemaForm), specified as
+  it stands with what this round adds: `layout` (`grid`, the default, or `inline`, an inspector's
+  property rows with each nested object a component section) and the built-in widgets the schema
+  picks: a vector for a list of two to four numbers of one length, a color (with its alpha by
+  `x-alpha` or an eight-digit `pattern`) for `format: "color"`, an editable slider for a bounded
+  number with `x-widget: "slider"`, and a reference for `x-widget: "reference"` with `x-accept`, fed
+  by `references`, `loadReferences` and `renderReferenceIcon`. `x-widget` picks a widget, and the
+  `field` renderer comes before all of them. Its words are `schemaForm.*`. sokkel-egui is partial
+  (the grid layout, no widgets); sokkel-tui has none yet.
+- Pin: sokkel-ui at e16439e, the branch carrying it.
+
 - pane-tabs (new, preview): a pane's own tab strip in small capitals for any side of a workspace
   (sokkel-ui's PaneTabs): `tabs` with `closable` and `content`, the value trio, `onAdd`, `onRemove`,
   `menu`, `end`, `side` (`left`, `right`, `bottom`) and `size` (`xs`, `sm`, `md`); Delete or
