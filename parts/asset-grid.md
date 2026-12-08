@@ -1,0 +1,103 @@
+# Asset grid
+
+Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
+
+A project's assets, such as a scene's materials, clips, scripts and prefabs, as tiles as many to a row as the box holds, or as a list. A tile is its picture, or its kind's icon where it has none, over its name. A press chooses a tile alone, Cmd (Ctrl) adds or takes one away, and Shift chooses the run from the last tile pressed, in the order shown; a double-click or Enter opens it. A tile drags out to a target elsewhere on the page, such as a reference field or a viewport. AssetTile is one tile, drawn alone. The structured spec is [`asset-grid.json`](asset-grid.json).
+
+Sources: sokkel-ui `packages/core/src/components/AssetGrid.tsx`, `packages/core/src/components/AssetGrid.shared.ts`, `packages/core/src/lib/range-select.ts`, `packages/core/src/components/FileList.tsx`.
+
+## Anatomy
+
+| Piece | What it is |
+|---|---|
+| bar | Over the assets, when it has something: the app's toolbar at its start (such as kind filters and a tile size), then the view switch at its end, a Segmented of two icon-only options (layout-grid, list) named by the grid and list words. Its controls wrap as the room needs, 6 apart, 6 above the assets. |
+| grid | The tiles in rows, each at least tileSize wide (88 by default, never wider than the box) and sharing the row's rest evenly, 6 apart; it scrolls inside its box. A listbox that chooses several, named by the app's label. |
+| tile | One asset: the thumb over its name, 4 inside and 4 between, corners radius-surface, an edge that shows only while chosen. An option of the listbox, holding its one tab stop while it is the current tile. |
+| thumb | A square, corners radius-control, on muted with a border edge: the asset's picture covering it, or its kind's icon (sokkel-ui's FileTypeIcon: its kind's icon in its kind's color) half its width, drawn thin. |
+| name | The asset's name on one line in text.xs, cut with an ellipsis. |
+| grip | With draggable, a grip in the tile's top right corner on a card wash, shown on hover or focus (never on a touch screen, where the tile itself drags): what the keyboard picks the asset up by. |
+| list | The list view: parts/table's list variant with a box on each row, its columns the name (the picture 16 across or the kind's icon, then the name) and the kind's name in muted-foreground. |
+
+## Options
+
+- `items`: The assets, each an id, a name, a kind (a FileKind: the asset kinds material, audio, script, scene, prefab and sky beside the documents') and a thumbnail.
+- `label`: What the assets are, for a screen reader: the folder they are in.
+- `selected`: The ids chosen, held from outside with onSelectedChange.
+- `defaultSelected`: The ids chosen at the start when selected is not given.
+- `onSelectedChange`: Hears the ids chosen, in the order shown, whoever changed them.
+- `view` (`grid`, `list`): Tiles or a list, held from outside with onViewChange.
+- `defaultView` (`grid`, `list`), default `"grid"`: The view at the start when view is not given.
+- `onViewChange`: Hears the view switch, which shows in the bar given this or defaultView.
+- `tileSize`, default `88`: The narrowest a tile gets, in px, before a row holds one fewer.
+- `onOpen`: Opens an asset, by a double-click or Enter; in the list, by a press or Enter on its row.
+- `draggable`, default `false`: A tile, or a row of the list, drags out to a target inside the same drag area as kind asset, carrying the asset as its row.
+- `toolbar`: The app's tools at the start of the bar, such as kind filters and a tile size.
+- `empty`: What shows while there are no assets, in place of the empty word.
+
+## Sizes
+
+- md: padX `4`, padY `4`, gap `4`, radius `radius-surface`, text `text.xs`. A tile's padding and the gap between its thumb and its name; the thumb is square, as wide as the tile within its padding.
+
+Layout: tiles at least `tileSize` (88) wide, `6` apart; the bar's controls `6` apart; the thumb's corners `radius-control`.
+
+## States
+
+- rest: A tile drawn.
+- hover: The pointer over a tile: washed.
+- selected: A tile chosen: washed in primary, edged in primary, its name in primary-ink.
+- focus: Keyboard focus on a tile: the focus ring.
+- dragging: A tile being dragged: faded in its place while a copy follows the pointer.
+
+## Paints
+
+- tile at rest: ground `none`, edge `none`, ink `foreground`.
+- tile at hover: ground `hover`.
+- tile at selected: ground `primary/12`, edge `primary/50`, ink `primary-ink`.
+- tile at selected+hover: ground `primary/18`, edge `primary/50`, ink `primary-ink`.
+- thumb at rest: ground `muted`, edge `border`.
+
+## Keyboard
+
+- Click: Chooses the tile alone, and makes it the anchor.
+- Shift+Click: Chooses the run from the anchor (the last tile pressed, else the last chosen) to the tile, in the order shown.
+- Mod+Click: Adds the tile to the choice or takes it away, and makes it the anchor.
+- DoubleClick: Opens the tile (onOpen).
+- ArrowLeft, ArrowRight (a tile has focus): Moves to the tile before or after, stopping at the ends.
+- ArrowUp, ArrowDown (a tile has focus): Moves a row up or down, staying put at the first or last row.
+- Home, End (a tile has focus): Moves to the first or the last tile.
+- Shift+ArrowLeft, Shift+ArrowRight, Shift+ArrowUp, Shift+ArrowDown, Shift+Home, Shift+End (a tile has focus): Moves and chooses the run from the anchor to the tile reached.
+- Space (a tile has focus): Adds the tile to the choice, or takes it away, as Cmd (Ctrl) with a press does.
+- Enter (a tile has focus): Opens the tile (onOpen).
+- Mod+A (a tile has focus): Chooses every tile.
+
+## Words
+
+- `view` (`assetGrid.view`): "View"
+- `grid` (`assetGrid.grid`): "Grid"
+- `list` (`assetGrid.list`): "List"
+- `name` (`assetGrid.name`): "Name"
+- `kind` (`assetGrid.kind`): "Kind"
+- `empty` (`assetGrid.empty`): "Nothing here."
+- `drag` (`assetGrid.drag`): "Drag {name}"
+- `kinds.folder` (`assetGrid.kinds.folder`): "Folder"
+- `kinds.image` (`assetGrid.kinds.image`): "Image"
+- `kinds.table` (`assetGrid.kinds.table`): "Table"
+- `kinds.json` (`assetGrid.kinds.json`): "JSON"
+- `kinds.text` (`assetGrid.kinds.text`): "Text"
+- `kinds.code` (`assetGrid.kinds.code`): "Code"
+- `kinds.pdf` (`assetGrid.kinds.pdf`): "PDF"
+- `kinds.archive` (`assetGrid.kinds.archive`): "Archive"
+- `kinds.material` (`assetGrid.kinds.material`): "Material"
+- `kinds.audio` (`assetGrid.kinds.audio`): "Audio"
+- `kinds.script` (`assetGrid.kinds.script`): "Script"
+- `kinds.scene` (`assetGrid.kinds.scene`): "Scene"
+- `kinds.prefab` (`assetGrid.kinds.prefab`): "Prefab"
+- `kinds.sky` (`assetGrid.kinds.sky`): "Sky"
+- `kinds.other` (`assetGrid.kinds.other`): "File"
+
+`drag` says "Drag beam.lua" for the asset beam.lua.
+
+## Where each renderer stands
+
+- sokkel-egui: As of 237b5f8: no such part; egui has no file grid, and its drag between widgets is not there yet.
+- sokkel-tui: As of 248f24e: no such part.

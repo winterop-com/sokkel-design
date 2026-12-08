@@ -61,6 +61,9 @@ Sources: sokkel-ui `packages/core/src/components/TreeSelect.tsx` (`TreeSelect`, 
 - Enter or Space on the trigger opens the popup, the search focused.
 - In the tree: ArrowDown and ArrowUp move a row, Home and End to the ends, ArrowRight opens a branch
   or enters it, ArrowLeft closes it or climbs to the parent, Enter or Space chooses.
+- In multiple choice, Shift with ArrowDown or ArrowUp moves a row and ticks the run from the last
+  row pressed to it, in the order shown, and Shift with a press ticks that run; a plain press still
+  ticks or unticks its row alone.
 - Escape closes the popup, focus back on the trigger after a keyboard close.
 
 ## Words
