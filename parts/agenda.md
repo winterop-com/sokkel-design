@@ -53,10 +53,10 @@ A head is a row, its rule the row under it, days a blank row apart at regular. A
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 7f715f8: built. Agenda after sokkel-ui's, as wide as its container, the app's
+- sokkel-egui, as of 237b5f8: built. Agenda after sokkel-ui's, as wide as its container, the app's
   ScrollArea scrolling it: each day listed under a head 37 tall (px 12, py 8, then a 1 rule in
-  border): words.day (Day::long, Thursday 3 December) in the action role in foreground, today's in
-  primary-ink, with words.today or words.tomorrow 8 after it on its baseline in the help role in
+  border): words.day (Day::full, agenda.day's en-US words: Thursday, December 3) in the action
+  role in foreground, today's in primary-ink, with words.today or words.tomorrow 8 after it on its baseline in the help role in
   muted-foreground, on background; the head sticks at the top of the scroll's view while its day's
   events pass under it, the next day's head pushing it up, and a stuck head takes the presses over
   the rows under it. Said as a heading: the day, then Today or Tomorrow after a comma. Each day's

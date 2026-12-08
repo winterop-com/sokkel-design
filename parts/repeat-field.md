@@ -86,10 +86,10 @@ Its select, number and date fields are those parts' cells. The number field's st
 
 ## Where each renderer stands
 
-- sokkel-egui, as of e5f7b5b: built. RepeatField after sokkel-ui's, its parts 12 apart: the choice,
+- sokkel-egui, as of 237b5f8: built. RepeatField after sokkel-ui's, its parts 12 apart: the choice,
   a Select in a Field under Repeats, its options the ready rules named from the first day (Does not
-  repeat, Every day, Every weekday, Every week on Thursday, Every month on the 3rd, Every year on 3
-  December) and Custom. With Custom, two Columns from 160 (min sm) as a fields grid: Every, a
+  repeat, Every day, Every weekday, Every week on Thursday, Every month on the 3rd, Every year on
+  December 3) and Custom. With Custom, two Columns from 160 (min sm) as a fields grid: Every, a
   NumberField of 1 to 99 with its stepper (Minus and Plus, control-xs, 4 apart and 4 from the end,
   off at a bound, never taking the focus), beside a Select of the period said in the count chosen;
   for weeks, On (label role) 8 over a round toggle 32 across for each weekday from week_start, 6
@@ -104,7 +104,9 @@ Its select, number and date fields are those parts' cells. The number field's st
   with endsCount or endsUntil over lastDay, a Status node with a polite live region. disabled fades
   the whole at disabled-opacity and takes no input. Every word is a field of RepeatFieldWords (the
   phrases as closures), with the number and date fields' own words inside. The repeat module comes
-  with it: RepeatRule, repeat_line, describe_repeat, repeat_days and ordinal.
+  with it: RepeatRule, repeat_line, describe_repeat, repeat_days and ordinal. The phrases in
+  repeatField.*'s en-US words: Every year on December 3, March 3, 2027, and weekdays listed with a
+  comma before and (Monday, Wednesday, and Friday).
 - sokkel-tui, as of 248f24e: built. The end words: endsCount, endsUntil, lastDay and withEnd. The
   phrases in repeatField.*'s en-US words: Every year on December 3, March 3, 2027, and weekdays
   listed with a comma before and (Monday, Wednesday, and Friday).
