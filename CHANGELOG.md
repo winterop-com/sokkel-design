@@ -15,7 +15,7 @@ of their own (D4); a change to a part is a line here under its name.
   by `references`, `loadReferences` and `renderReferenceIcon`. `x-widget` picks a widget, and the
   `field` renderer comes before all of them. Its words are `schemaForm.*`. sokkel-egui is partial
   (the grid layout, no widgets); sokkel-tui has none yet.
-- Pin: sokkel-ui at e16439e, the branch carrying it.
+- Pin: sokkel-ui at f1c18e6 (merged, #996; first at e16439e, its branch).
 
 - pane-tabs (new, preview): a pane's own tab strip in small capitals for any side of a workspace
   (sokkel-ui's PaneTabs): `tabs` with `closable` and `content`, the value trio, `onAdd`, `onRemove`,
