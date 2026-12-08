@@ -29,6 +29,7 @@ Sources: sokkel-ui `packages/core/src/components/NumberField.tsx`, `packages/cor
 - `prefix`: Text before the number, such as $.
 - `suffix`: Text after the number, such as ms, % or kr.
 - `format`: How the number is written: plain digits with a point by default; localeNumber gives a locale's marks and groups. parse reads what it writes.
+- `mono`, `false` by default: The number in the code face, for a timecode or an id.
 - `scrub`, `false` by default: Dragging the label sideways changes the number: one step a pixel to the right, back to the left, a tenth of a step while Shift is held, on the step grid and kept within min and max (a drag to the end reaches the bound). The drag starts once the pointer has moved 3 pixels, so a click on the label still focuses the input; the click that ends a drag does nothing. Off while disabled or readOnly.
 - `size` (`xs`, `sm`, `md`), `md` by default: The frame's height, inset and text: md in a form, sm and xs in a dense row such as an inspector's.
 - `placeholder`: The input's placeholder.
@@ -36,6 +37,7 @@ Sources: sokkel-ui `packages/core/src/components/NumberField.tsx`, `packages/cor
 - `bare`, `false` by default: The control alone, for a form, a table cell or a property row that draws its own label: the label names the input, and what the field finds wrong itself goes only to onIssueChange.
 - `disabled`, `false` by default: Cannot be used: faded, no buttons, no scrub.
 - `readOnly`, `false` by default: Shows the number with no buttons and no scrub; focusable and selectable.
+- `issues`: The app's issues for the field, critical or warning, said in the issue mark with the field's own; the worst sets the edge. onIssueChange is told what the field finds wrong itself.
 
 ## Sizes
 
@@ -94,5 +96,5 @@ Sources: sokkel-ui `packages/core/src/components/NumberField.tsx`, `packages/cor
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 512295a: missing. Not built yet.
+- sokkel-egui, as of 512295a: partial. NumberField draws the labeled field, required or optional, with min and max said, integer, the stepper, format and parse, mono and bare, ArrowUp and ArrowDown (ten steps with Shift). Not yet: scrub, size, prefix, PageUp and PageDown, the issue mark's action that puts in the bound.
 - sokkel-tui, as of c0c1668: missing. Not built yet.
