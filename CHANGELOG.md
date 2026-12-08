@@ -6,6 +6,14 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- dock-layout (new, preview): an editor's workspace of left, right and bottom panes around the
+  documents, each a pane-tabs strip of panels (sokkel-ui's DockLayout): `panels`, the layout as the
+  value trio or remembered by `id`, `children`. Panes fold to a strip at their edge, tabs drag
+  between panes (from the keyboard too), a double click maximizes a pane until Escape, panes resize
+  on resize-handle, closed panels come back through the add menu, and the pane menu does every move;
+  on a phone the side panes fold and open over the documents. Its words are `dockLayout.*`.
+  sokkel-egui (to wrap egui_dock) and sokkel-tui carry it as drift until they build it.
+- pane-tabs: `addMenu`, a menu behind the add button, and `renderTab`, a wrapper for each tab.
 - pane-tabs (new, preview): a pane's own tab strip in small capitals for any side of a workspace
   (sokkel-ui's PaneTabs): `tabs` with `closable` and `content`, the value trio, `onAdd`, `onRemove`,
   `menu`, `end`, `side` (`left`, `right`, `bottom`) and `size` (`xs`, `sm`, `md`); Delete or
