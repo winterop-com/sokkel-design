@@ -12,6 +12,7 @@ of their own (D4); a change to a part is a line here under its name.
   between panes (from the keyboard too), a double click maximizes a pane until Escape, panes resize
   on resize-handle, closed panels come back through the add menu, and the pane menu does every move;
   on a phone the side panes fold and open over the documents. Its words are `dockLayout.*`.
+- Pin: sokkel-ui at 09c63d0, the branch carrying it, over f1c18e6 (main after #996).
   sokkel-egui (to wrap egui_dock) and sokkel-tui carry it as drift until they build it.
 - pane-tabs: `addMenu`, a menu behind the add button, and `renderTab`, a wrapper for each tab.
 - schema-form (new, preview): a form drawn from a JSON Schema (sokkel-ui's SchemaForm), specified as
@@ -23,7 +24,7 @@ of their own (D4); a change to a part is a line here under its name.
   by `references`, `loadReferences` and `renderReferenceIcon`. `x-widget` picks a widget, and the
   `field` renderer comes before all of them. Its words are `schemaForm.*`. sokkel-egui is partial
   (the grid layout, no widgets); sokkel-tui has none yet.
-- Pin: sokkel-ui at e16439e, the branch carrying it.
+- Pin: sokkel-ui at f1c18e6 (merged, #996; first at e16439e, its branch).
 
 - pane-tabs (new, preview): a pane's own tab strip in small capitals for any side of a workspace
   (sokkel-ui's PaneTabs): `tabs` with `closable` and `content`, the value trio, `onAdd`, `onRemove`,
