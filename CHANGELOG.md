@@ -6,6 +6,11 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- pane-tabs: a tab takes `count`, drawn after its label in figures as segmented's count is ("Problems
+  3"), and `disabled` with a `hint`: it shows in the faint ink but cannot be shown, still taking
+  focus so the hint says why in a tooltip ("Not run yet").
+- Pin: sokkel-ui at 9478109, the branch carrying it (#999), over aebf7df.
+
 - dock-layout (new, preview): an editor's workspace of left, right and bottom panes around the
   documents, each a pane-tabs strip of panels (sokkel-ui's DockLayout): `panels`, the layout as the
   value trio or remembered by `id`, `children`. Panes fold to a strip at their edge, tabs drag
