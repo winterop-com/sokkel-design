@@ -6,6 +6,13 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- sokkel-egui at 72342c8 (#32): tree still partial, now with lazy levels and the app's search,
+  trails, unavailable rows, openOnChoose, cut, keyboard moves, onDrop, the right-click menu and one
+  tab stop; it does not yet open down to a choice made outside, window its rows, or let a screen
+  reader focus a row outside its stop. asset-grid still partial, now with the grip's keyboard
+  pick-up, the list's 16 picture and list rows dragged out; the thumb's icon cannot be drawn thin
+  from egui's icon font.
+
 - sokkel-egui at d7f1c5d (#28, #30): segmented built (md, icons and icon-only, hints, disabled on
   the whole control, the group's name); its egui drift entry is gone.
 
