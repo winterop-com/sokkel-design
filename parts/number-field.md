@@ -96,5 +96,5 @@ Sources: sokkel-ui `packages/core/src/components/NumberField.tsx`, `packages/cor
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 7532ea1: partial. NumberField draws the labeled field, required or optional, with min and max said, integer, the stepper, format and parse, mono and bare, ArrowUp and ArrowDown (ten steps with Shift), PageUp and PageDown, scrub (by the label, or by a property row's label), the sizes, disabled and read-only. Not yet: prefix, the issue mark's action that puts in the bound.
+- sokkel-egui, as of 9bd58c9: partial. NumberField draws the labeled field, required or optional, with min and max said and the issue mark's action that puts in the bound, integer, the stepper, prefix and suffix, format and parse, mono and bare, ArrowUp and ArrowDown (ten steps with Shift), PageUp and PageDown, scrub (by the label, or by a property row's label), the sizes, disabled and read-only. Not yet: onIssueChange, the field's own issue told to the app.
 - sokkel-tui, as of c0c1668: missing. Not built yet.
