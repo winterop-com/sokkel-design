@@ -18,7 +18,7 @@ of their own (D4); a change to a part is a line here under its name.
   a count, a hint, `iconOnly` (a finger wide below breakpoint-md, its label in a tooltip) or off on
   their own. sokkel-egui partial, sokkel-tui missing.
 - reference-field: its text is 16 below breakpoint-md at every size, as the other inputs'.
-- Pin: sokkel-ui at 4889d8e (its branch, feat/segmented-spec-favicons).
+- Pin: sokkel-ui at 5ecf79c (merged, #1004; first at 4889d8e, its branch).
 
 - reference-field: `size` (`xs`, `sm`, `md`), its height, insets, gap, text and icon as the other
   fields of a row; the sizes are now given per size.
