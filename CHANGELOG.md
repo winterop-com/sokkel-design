@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+## 0.40.1
+
 - property-row: below breakpoint-md a sm row's control column is at least a finger tall, its
   control centered in it, so a control one line tall (a switch, a check box, a small number field,
   a select) is centered on its label's line instead of standing above it; a taller control (a
