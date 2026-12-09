@@ -18,7 +18,7 @@ of their own (D4); a change to a part is a line here under its name.
   it is shown; the panel lays its content out as a column.
 - dock-layout: a panel takes `actions`, drawn in its pane's header while it is shown.
 - axis-gizmo: the view off the axes is named Perspective (`axisGizmo.persp`), where it said Persp.
-- Pin: sokkel-ui at c3fc5a0 (its branch, #1003).
+- Pin: sokkel-ui at 3add504 (merged, #1003; first at c3fc5a0, its branch).
 
 - tree (new, preview): a hierarchy opened a level at a time (sokkel-ui's Tree), specified in full as
   it stands: `nodes` with `icon`, `openIcon`, `meta`, `children` or `hasChildren` and `renamable`;
