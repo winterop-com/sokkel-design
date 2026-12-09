@@ -6,6 +6,10 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- sokkel-egui at e40bf48 (#27): pane-tabs and dock-layout partial (were missing); DockLayout is in
+  the add-on crate sokkel-egui-dock, on egui_dock. The egui drift entries of component-section,
+  asset-grid and tree now say what #25 and #26 built.
+
 - sokkel-egui at abf4a88 (#26): asset-grid partial (was missing); tree partial with several
   choices, rename and its refusal, and row toggles.
 
