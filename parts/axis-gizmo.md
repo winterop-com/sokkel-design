@@ -2,7 +2,7 @@
 
 Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
 
-The axes of a 3D viewport, turned as its camera is: X, Y and Z in their axis colors with their letters, the opposite ends faint, the nearer drawn over the farther, on a round face. Pressing an end looks down that axis (Right, Left, Top, Bottom, Front, Back), and the view's name stands under the gizmo, Persp while the camera is off the axes. Inside a scene-canvas it follows the canvas's camera and turns it; elsewhere it holds the view itself or follows view. sokkel-ui's AxisGizmo, in the scene add-on. The structured spec is [`axis-gizmo.json`](axis-gizmo.json).
+The axes of a 3D viewport, turned as its camera is: X, Y and Z in their axis colors with their letters, the opposite ends faint, the nearer drawn over the farther, on a round face. Pressing an end looks down that axis (Right, Left, Top, Bottom, Front, Back), and the view's name stands under the gizmo, Perspective while the camera is off the axes. Inside a scene-canvas it follows the canvas's camera and turns it; elsewhere it holds the view itself or follows view. sokkel-ui's AxisGizmo, in the scene add-on. The structured spec is [`axis-gizmo.json`](axis-gizmo.json).
 
 Sources: sokkel-ui `packages/scene/src/AxisGizmo.tsx`, `packages/scene/src/AxisGizmo.shared.ts`, `src/stories/scene/AxisGizmo.stories.tsx`.
 
@@ -55,7 +55,7 @@ Layout: reach `26`, labelGap `4`.
 
 ## Words
 
-`label` View axes (`axisGizmo.label`), `persp` Persp (`axisGizmo.persp`), `top` Top (`axisGizmo.top`), `bottom` Bottom (`axisGizmo.bottom`), `front` Front (`axisGizmo.front`), `back` Back (`axisGizmo.back`), `right` Right (`axisGizmo.right`), `left` Left (`axisGizmo.left`).
+`label` View axes (`axisGizmo.label`), `persp` Perspective (`axisGizmo.persp`), `top` Top (`axisGizmo.top`), `bottom` Bottom (`axisGizmo.bottom`), `front` Front (`axisGizmo.front`), `back` Back (`axisGizmo.back`), `right` Right (`axisGizmo.right`), `left` Left (`axisGizmo.left`).
 
 ## In sokkel-ui only
 

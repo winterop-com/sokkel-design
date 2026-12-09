@@ -6,6 +6,20 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- reference-field: `size` (`xs`, `sm`, `md`), its height, insets, gap, text and icon as the other
+  fields of a row; the sizes are now given per size.
+- vector-field: below breakpoint-md the axes wrap (two side by side, three stacked, four two by
+  two) and each tag is 28 wide, so the field is usable on a phone; desktop is unchanged.
+- property-row: below breakpoint-md a sm row's label stands by the control's first line (a finger
+  tall), so it stays beside a wrapped vector's first axis.
+- asset-grid: the view switch's icon-only options are a finger wide below breakpoint-md, so their
+  hit area stays inside the pane; the grid scrolls up and down only.
+- pane-tabs: a tab takes `actions`, buttons at the strip's end before the add and more buttons while
+  it is shown; the panel lays its content out as a column.
+- dock-layout: a panel takes `actions`, drawn in its pane's header while it is shown.
+- axis-gizmo: the view off the axes is named Perspective (`axisGizmo.persp`), where it said Persp.
+- Pin: sokkel-ui at c3fc5a0 (its branch, #1003).
+
 - tree (new, preview): a hierarchy opened a level at a time (sokkel-ui's Tree), specified in full as
   it stands: `nodes` with `icon`, `openIcon`, `meta`, `children` or `hasChildren` and `renamable`;
   `selectionMode` (`single`, `multiple`, `none`) with `selected` and `onSelectedChange`, and

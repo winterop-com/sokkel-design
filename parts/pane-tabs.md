@@ -23,13 +23,13 @@ and Patterns/Shell's Editor frame.
 | tab | Its label on one line in the size's text at 450, uppercase, tracked wide; as its icon, the icon at 16 |
 | line | Under the shown tab: 2 tall in `primary` along the strip's bottom edge, 6 in from each side |
 | close | On a closable tab with `onRemove`: a 16 square button 4 from the tab's end, the x at 12, named by the close word; the tab keeps 24 at its end for it. Out of the tab order |
-| end | The add button (`onAdd`), the more button (`menu`), then `end`, 2 apart |
+| end | The shown tab's `actions`, the add button (`onAdd`, or a menu of `addMenu`), the more button (`menu`), then `end`, 2 apart |
 | add, more | Ghost square buttons (parts/button), the plus and the more icon, named by the add and menu words. The more button opens the pane's menu (parts/dropdown-menu) toward the workspace's middle |
-| panel | With tabs that carry content: the shown tab's content under the strip, filling the rest and scrolling, the tabpanel labelled by the shown tab. Without, the app draws the panel and names it with `panelId` |
+| panel | With tabs that carry content: the shown tab's content under the strip, filling the rest and scrolling, the tabpanel labelled by the shown tab; it lays its content out as a column, so content that grows fills the pane's height. Without, the app draws the panel and names it with `panelId` |
 
 ## Options
 
-- `tabs` (`{ id, label, icon?, closable?, content? }`).
+- `tabs` (`{ id, label, icon?, closable?, count?, disabled?, hint?, content?, actions? }`). `actions` are buttons that act on what the tab shows, at the strip's end while it is shown.
 - `value` with `onValueChange`, or `defaultValue` (the first tab unless it says otherwise).
 - `onAdd`, `onRemove(id)`, `menu` (dropdown menu items), `end` (controls after them).
 - `side`: `left` (the default), `right` or `bottom`. The menu and the icon tabs' tooltips open up
