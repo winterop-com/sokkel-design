@@ -7,8 +7,8 @@
         "sokkel-ui": {"state": "built", "as_of": "e16439e"},
         "sokkel-egui": {
             "state": "partial",
-            "as_of": "512295a",
-            "note": "SchemaForm draws the grid layout's fields and issue marks; no inline layout and no built-in widgets yet."
+            "as_of": "8884b60",
+            "note": "SchemaForm draws the grid layout and the inline one (SchemaFormLayout::Inline: a PropertyGroup of PropertyRows at the small size, each nested object a ComponentSection, a boolean a bare Switch), its issue marks, and the vector, color and reference widgets chosen as the web chooses them (x-widget, format color, a list of two to four numbers; references narrowed by x-accept). Not yet: the slider widget, and the inline rows' description help and required mark."
         },
         "sokkel-tui": {"state": "missing", "as_of": "c0c1668", "note": "Not built yet."}
     },
@@ -208,9 +208,9 @@
     "drift": [
         {
             "renderer": "sokkel-egui",
-            "what": "no inline layout and no built-in widgets",
-            "spec": "layout inline, and the vector, color, slider and reference widgets.",
-            "today": "As of 512295a: the grid layout only; a format color string and a fixed list of numbers are edited as text and as a list."
+            "what": "slider widget and inline row details",
+            "spec": "The slider widget; an inline row's description and required mark.",
+            "today": "As of 8884b60: x-widget slider draws the form's usual number control; inline rows show no description help or required mark."
         },
         {
             "renderer": "sokkel-tui",
