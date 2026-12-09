@@ -6,6 +6,9 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- sokkel-egui at abf4a88 (#26): asset-grid partial (was missing); tree partial with several
+  choices, rename and its refusal, and row toggles.
+
 - sokkel-egui at 7532ea1 (#25): property-row, vector-field and component-section partial (were
   missing); number-field partial with scrub, sizes and PageUp and PageDown; slider-field built
   (editable, sizes, inline filling its row); color-field built (alpha, sizes).
