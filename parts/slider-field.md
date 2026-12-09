@@ -66,5 +66,5 @@ Sources: sokkel-ui `packages/core/src/components/SliderField.tsx`, `packages/cor
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 512295a: partial. SliderField draws the stacked and the inline forms with unit, format and help, the slider's arrows, Page Up, Page Down, Home and End. Not yet: editable and size; inline, the slider is 224 wide instead of filling its row.
+- sokkel-egui, as of 7532ea1: built. SliderField draws the stacked and the inline forms with unit, format and help, editable (a number box for the value) and the sizes; inline, the slider fills its row; the slider's arrows, Page Up, Page Down, Home and End.
 - sokkel-tui, as of c0c1668: missing. Not built yet.

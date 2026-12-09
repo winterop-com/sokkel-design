@@ -76,5 +76,5 @@ phone, below breakpoint-md (phone 360, 390, 430; foldable 344):
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 512295a: missing. Not built yet.
+- sokkel-egui, as of 7532ea1: partial. VectorField draws two, three or four axes, each behind a tag in its axis color that scrubs it, the sizes, disabled and read-only, and each axis named for the screen reader. Not yet: below breakpoint-md the axes do not wrap and the tags stay 16 wide.
 - sokkel-tui, as of c0c1668: missing. Not built yet.

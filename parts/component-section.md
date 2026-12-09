@@ -68,5 +68,5 @@ Sources: sokkel-ui `packages/core/src/components/Inspector.tsx`, `packages/core/
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 237b5f8: no such part; egui's Inspector exists, the section header with a box and a menu is new.
+- sokkel-egui, as of 7532ea1: partial. ComponentSection draws the header with its fold, the enabled box, the icon, the title and the more-actions menu, the body faded while the component is off, and the rule under it. Not yet: the chevron swaps instead of turning.
 - sokkel-tui: As of 248f24e: no such part.
