@@ -11,7 +11,7 @@ It has the same shape as sokkel-api: one contract, an implementation per stack, 
 them. The contract decides and each renderer stays idiomatic. When a renderer drifts, a check fails
 in that renderer's CI before any app sees it.
 
-It covers one hundred and five parts and three patterns, each listed in `index.json` with its status. The
+It covers one hundred and ten parts and three patterns, each listed in `index.json` with its status. The
 parts fall into families: the button, the frame (rail, top bar, status line, page header, section,
 page state, side panel, pane tabs, banner, detail pane, board item panel, server menu, group label, unfoldable,
 tour, component section), fields (text, secret, yes/no, date, time, number, slider, color, vector, tags, repeat,
@@ -25,7 +25,8 @@ letter, emoji picker, reaction bar, notification inbox, call bar, call stage, ca
 timeline, clip timeline, playback timeline, agenda), the chart family (chart, dashboard panel, stat
 panel, time series panel), maps and tracking (map compass, coordinates, follow, go-to and ruler,
 track, zone, link and coverage layers, track card, glyph and roster, freshness), cameras (camera
-wall, camera control, video follow, picture zones, detection overlay, timeline and gallery), and
+wall, camera control, video follow, picture zones, detection overlay, timeline and gallery), the 3D
+viewport (scene canvas, viewport overlay, axis gizmo, transform tools and transform space), and
 walls (status wall, alert ticker, departure board, line badge, service notice). The patterns are the
 shell, the prompt (a dialog asking for one value) and the kiosk (the frame of a wall or kiosk view).
 All of it is at the contract version `index.json` names, which moves in lockstep with sokkel-ui
