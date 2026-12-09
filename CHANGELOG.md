@@ -6,6 +6,9 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- sokkel-egui at f53d164 (#34): property-row still built, now centering a one-line control on its
+  label's line below md, a taller one keeping the label by its first line.
+
 ## 0.40.1
 
 - property-row: below breakpoint-md a sm row's control column is at least a finger tall, its
