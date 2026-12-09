@@ -25,7 +25,12 @@ of their own (D4); a change to a part is a line here under its name.
   `onValueChange`, `size`. Its words are `transformSpace.*`.
 - The bars follow a scene-canvas around them when given no value of their own. sokkel-egui and
   sokkel-tui have none of the five yet.
-- Pin: sokkel-ui at 588f974, the branch carrying the scene add-on (#998), over aebf7df.
+- Pin: sokkel-ui at 588f974, the branch carrying the scene add-on (#998), over aebf7df and 9478109 (#999).
+
+- pane-tabs: a tab takes `count`, drawn after its label in figures as segmented's count is ("Problems
+  3"), and `disabled` with a `hint`: it shows in the faint ink but cannot be shown, still taking
+  focus so the hint says why in a tooltip ("Not run yet").
+- Pin: sokkel-ui at 9478109, the branch carrying it (#999), over aebf7df.
 
 - dock-layout (new, preview): an editor's workspace of left, right and bottom panes around the
   documents, each a pane-tabs strip of panels (sokkel-ui's DockLayout): `panels`, the layout as the
