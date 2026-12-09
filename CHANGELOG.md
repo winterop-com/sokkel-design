@@ -6,6 +6,19 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- tree (new, preview): a hierarchy opened a level at a time (sokkel-ui's Tree), specified in full as
+  it stands: `nodes` with `icon`, `openIcon`, `meta`, `children` or `hasChildren` and `renamable`;
+  `selectionMode` (`single`, `multiple`, `none`) with `selected` and `onSelectedChange`, and
+  `selectionBehavior` (`toggle` with checkboxes, or `replace` as an editor's hierarchy chooses);
+  `query`, `defaultExpanded`, `openOnChoose` and `cut` (`end` or `middle`); `loadChildren`,
+  `childrenVersion`, `search`, `trails` and `unavailable`; `actions` with a row control whose
+  `rename` opens the rename field; `rowToggles`; `onMove`, `canMove`, `order`, `onDrop`, `accepts`
+  and `nodeOf`. `onRename` renames in place from a double-click, F2 or the row menu, and may refuse a
+  name with a reason (at once, from a promise, or as a rejection's message): the field stays open in
+  the critical edge with the reason under it. Alt with the arrows moves a row, and `tree.moved` says
+  where. Its words are `tree.*`. sokkel-egui is partial (one choice, query, row menu, drag moves);
+  sokkel-tui has none yet (its TreeSelect draws a tree in a popup).
+
 - scene-canvas (new, preview): a 3D viewport drawn by three.js, the one engine for every 3D scene
   (sokkel-ui's SceneCanvas, in the new scene add-on): `objects` kept in step by id, `selected`,
   `defaultSelected` and `onSelectedChange` (a click picks, a click on nothing clears), `tool`,
