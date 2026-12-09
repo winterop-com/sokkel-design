@@ -61,8 +61,10 @@ None of its own: the label and each option's label, hint and count are the app's
 
 ## Where sokkel-egui and sokkel-tui differ today
 
-- sokkel-egui, as of 512295a: partial. Segmented takes the labels, the variant, counts, dots, fill
-  and off options with their hint, a finger tall on a phone. No icon or iconOnly, no md size, no
-  hint on an option that is not off, no disabled on the whole control and no group name.
+- sokkel-egui, as of d7f1c5d: built. Segmented draws the four variants, sm and md (a grid two
+  wide below breakpoint-md), dots, icons and icon-only options, counts, a hint on any option on
+  hover and keyboard focus, off options that stay focusable, fill and wrapping, disabled on the
+  whole control, the group's name, the track thumb's node shadow and the focus outline over its
+  neighbours.
 - sokkel-tui, as of c0c1668: missing. No Segmented of its own; yes-no-field and message-composer
   each draw their own two-option choice.

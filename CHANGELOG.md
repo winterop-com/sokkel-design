@@ -6,6 +6,9 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- sokkel-egui at d7f1c5d (#28, #30): segmented built (md, icons and icon-only, hints, disabled on
+  the whole control, the group's name); its egui drift entry is gone.
+
 ## 0.40.0
 
 - sokkel-egui at e40bf48 (#27): pane-tabs and dock-layout partial (were missing); DockLayout is in
