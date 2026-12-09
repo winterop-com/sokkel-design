@@ -10,7 +10,7 @@ Sources: sokkel-ui `packages/core/src/components/ReferenceField.tsx`, `packages/
 
 | Piece | What it is |
 |---|---|
-| field | The box at its size (md: density.control tall, a finger below 768; sm: density.control-sm, a finger below 768; xs: density.control-xs), on field with a 1 wide input edge, corners radius-control, 8 in at the start and 2 at the end (6 and 1 at xs), 6 between its pieces at md, 4 at sm and 2 at xs. Its text is text.sm at md and text.xs at sm and xs. The invalid edge with invalid. |
+| field | The box at its size (md: density.control tall, a finger below 768; sm: density.control-sm, a finger below 768; xs: density.control-xs), on field with a 1 wide input edge, corners radius-control, 8 in at the start and 2 at the end (6 and 1 at xs), 6 between its pieces at md, 4 at sm and 2 at xs. Its text is text.sm at md and text.xs at sm and xs, and 16 below 768 at every size, as the other inputs'. The invalid edge with invalid. |
 | icon | With renderIcon: the thing's icon, 16 (14 at xs), in muted-foreground, before its name. |
 | name | What it points at on one line in text.sm, cut with an ellipsis; words.none in muted-foreground while it points at nothing; words.drop with the dragged thing's name while one it takes is over it. |
 | clear | While it points at something: a button density.control-xs square, corners radius-sm, with an X 14 in muted-foreground (foreground on hover), named words.clear; it points the field at nothing. |
@@ -33,9 +33,9 @@ Sources: sokkel-ui `packages/core/src/components/ReferenceField.tsx`, `packages/
 
 ## Sizes
 
-- xs: height `density.control-xs`, padX `6`, gap `2`, radius `radius-control`, text `text.xs`, icon `14`. 6 in at the start, 1 at the end; the clear and pick buttons 16 square.
-- sm: height `density.control-sm`, phoneMinHeight `spacing-finger`, padX `8`, gap `4`, radius `radius-control`, text `text.xs`, icon `16`. 8 in at the start, 2 at the end.
-- md: height `density.control`, phoneMinHeight `spacing-finger`, padX `8`, gap `6`, radius `radius-control`, text `text.sm`, icon `16`. 8 in at the start, 2 at the end.
+- xs: height `density.control-xs`, padX `6`, gap `2`, radius `radius-control`, text `text.xs`, textBelowMd `16`, icon `14`. 6 in at the start, 1 at the end; the clear and pick buttons 16 square.
+- sm: height `density.control-sm`, phoneMinHeight `spacing-finger`, padX `8`, gap `4`, radius `radius-control`, text `text.xs`, textBelowMd `16`, icon `16`. 8 in at the start, 2 at the end.
+- md: height `density.control`, phoneMinHeight `spacing-finger`, padX `8`, gap `6`, radius `radius-control`, text `text.sm`, textBelowMd `16`, icon `16`. 8 in at the start, 2 at the end.
 - pick: width `density.control-xs`, height `density.control-xs`, icon `14`, radius `radius-sm`. At sm and md; the clear button is the same. At xs both are 16 square.
 
 ## States
