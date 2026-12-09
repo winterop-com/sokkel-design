@@ -99,5 +99,5 @@ Layout: tiles at least `tileSize` (88) wide, `6` apart; the bar's controls `6` a
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 237b5f8: no such part; egui has no file grid, and its drag between widgets is not there yet.
+- sokkel-egui, as of abf4a88: partial. AssetGrid and AssetTile draw the grid and the list views with the view switch, tile sizes, kind icons and pictures, one or several chosen (a press, Cmd one more, Shift the run, the arrows with Shift), open on a double click or Enter, a tile dragged out as an asset, the toolbar and the empty state. Not yet: picking an asset up by its grip from the keyboard; the list's 16 picture (it draws the kind's icon); the thumb's icon drawn thin; a list row dragged out.
 - sokkel-tui: As of 248f24e: no such part.

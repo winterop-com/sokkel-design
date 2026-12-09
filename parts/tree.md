@@ -87,9 +87,10 @@ in {into} (`tree.moved`), `topLevel` the top level (`tree.topLevel`), `rename` R
 
 ## Where the other renderers differ today
 
-- sokkel-egui, as of 512295a: partial. Tree draws one choice or none, a query, icons, meta, a row
-  menu from its button, drag moves with `order`'s bands and the arrows, Home, End, Enter and Space.
-  Not yet: multiple choice, rename and its refusal, row toggles, lazy levels and search, trails,
-  unavailable, openOnChoose, cut, keyboard moves, onDrop, the right-click menu, and all words but
-  `actions`.
+- sokkel-egui, as of abf4a88: partial. Tree draws one choice, none, or several (selectionBehavior
+  toggle with boxes and a dash on a branch, or replace with Cmd and Shift), rename by a double click
+  or F2 with the refusal's reason under the field and renamable false, row toggles, a query, icons,
+  meta, a row menu from its button, drag moves with order's bands and the arrows, Home, End, Enter
+  and Space. Not yet: lazy levels and search, trails, unavailable, openOnChoose, cut, keyboard
+  moves, onDrop, the right-click menu; a row's toggles are in the tab order on every row.
 - sokkel-tui, as of c0c1668: not built; TreeSelect draws a tree in its popup.
