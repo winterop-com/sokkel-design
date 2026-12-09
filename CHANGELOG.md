@@ -18,6 +18,7 @@ of their own (D4); a change to a part is a line here under its name.
   the critical edge with the reason under it. Alt with the arrows moves a row, and `tree.moved` says
   where. Its words are `tree.*`. sokkel-egui is partial (one choice, query, row menu, drag moves);
   sokkel-tui has none yet (its TreeSelect draws a tree in a popup).
+- Pin: sokkel-ui at 90b1e89 (merged, #1000; first at 4f38338, its branch).
 
 - scene-canvas (new, preview): a 3D viewport drawn by three.js, the one engine for every 3D scene
   (sokkel-ui's SceneCanvas, in the new scene add-on): `objects` kept in step by id, `selected`,
@@ -38,12 +39,13 @@ of their own (D4); a change to a part is a line here under its name.
   `onValueChange`, `size`. Its words are `transformSpace.*`.
 - The bars follow a scene-canvas around them when given no value of their own. sokkel-egui and
   sokkel-tui have none of the five yet.
-- Pin: sokkel-ui at 588f974, the branch carrying the scene add-on (#998), over aebf7df and 9478109 (#999).
+- Pin: sokkel-ui at 38cca37 (merged, #998; first at 588f974, its branch), which also carries #1001
+  (studio's bottom pane on PaneTabs, no change to the contract).
 
 - pane-tabs: a tab takes `count`, drawn after its label in figures as segmented's count is ("Problems
   3"), and `disabled` with a `hint`: it shows in the faint ink but cannot be shown, still taking
   focus so the hint says why in a tooltip ("Not run yet").
-- Pin: sokkel-ui at 9478109, the branch carrying it (#999), over aebf7df.
+- Pin: sokkel-ui at 2554ec7 (merged, #999; first at 9478109, its branch).
 
 - dock-layout (new, preview): an editor's workspace of left, right and bottom panes around the
   documents, each a pane-tabs strip of panels (sokkel-ui's DockLayout): `panels`, the layout as the
