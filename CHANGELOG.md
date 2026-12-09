@@ -9,6 +9,7 @@ of their own (D4); a change to a part is a line here under its name.
 - pane-tabs: a tab takes `count`, drawn after its label in figures as segmented's count is ("Problems
   3"), and `disabled` with a `hint`: it shows in the faint ink but cannot be shown, still taking
   focus so the hint says why in a tooltip ("Not run yet").
+- Pin: sokkel-ui at 9478109, the branch carrying it (#999), over aebf7df.
 
 - dock-layout (new, preview): an editor's workspace of left, right and bottom panes around the
   documents, each a pane-tabs strip of panels (sokkel-ui's DockLayout): `panels`, the layout as the
@@ -18,7 +19,7 @@ of their own (D4); a change to a part is a line here under its name.
   on a phone the side panes fold and open over the documents. Its words are `dockLayout.*`.
   sokkel-egui (to wrap egui_dock) and sokkel-tui carry it as drift until they build it.
 - pane-tabs: `addMenu`, a menu behind the add button, and `renderTab`, a wrapper for each tab.
-- Pin: sokkel-ui at 09c63d0, the branch carrying it, over f1c18e6 (main after #996).
+- Pin: sokkel-ui at aebf7df (merged, #997; first at 09c63d0, its branch).
 
 - schema-form (new, preview): a form drawn from a JSON Schema (sokkel-ui's SchemaForm), specified as
   it stands with what this round adds: `layout` (`grid`, the default, or `inline`, an inspector's
