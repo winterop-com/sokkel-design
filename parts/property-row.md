@@ -11,7 +11,7 @@ Sources: sokkel-ui `packages/core/src/components/PropertyRow.tsx`, `packages/cor
 | Piece | What it is |
 |---|---|
 | group | PropertyGroup: the rows stacked 4 apart. It sets the label column's width (labelWidth, in steps of the spacing scale, 24 by default, so 96) as a CSS variable, which every row inside it reads, nested or not. |
-| row | A grid of two columns 8 apart, its items centered: the label column at the group's width (96 alone), and the control column taking the rest, never less than nothing. At least as tall as a control of its size. |
+| row | A grid of two columns 8 apart, its items centered: the label column at the group's width (96 alone), and the control column taking the rest, never less than nothing. At least as tall as a control of its size. Below breakpoint-md a sm row sets its items at the start and its label by a finger's height, so the label stands by the control's first line when the control wraps (a vector field's axes). |
 | label | The property's name in text.xs, muted-foreground, on one line, cut short with an ellipsis. A label element naming the control by htmlFor, or plain text beside a group of controls without it. |
 | control | What the app gives, in a row of its own items centered, as wide as the column allows: a number field, a vector field, a slider field, a check box, a select. |
 
@@ -33,6 +33,13 @@ Sources: sokkel-ui `packages/core/src/components/PropertyRow.tsx`, `packages/cor
 - labelWidth: `96`
 - groupGap: `4`
 - scrubSlop: `3`
+
+## Breakpoints
+
+phone, below breakpoint-md (phone 360, 390, 430; foldable 344):
+
+- A sm row's items stand at its start and its label is a finger tall (spacing-finger), its text centered in it: a finger-tall control's first line, so a control that wraps keeps its label beside its first line.
+- A xs row is unchanged.
 
 ## States
 

@@ -10,8 +10,8 @@ Sources: sokkel-ui `packages/core/src/components/VectorField.tsx`, `packages/cor
 
 | Piece | What it is |
 |---|---|
-| container | A group named by the label: a grid of as many equal columns as axes, 4 apart, filling its container's width. |
-| tag | Before each axis's field, as tall as it: a block 16 wide in the axis's color (axis-x, axis-y, axis-z, axis-w), its start corners rounded by radius-control, the axis's letter centered in text.2xs semibold in the code face, in on-fill. It is the axis's scrub handle: the cursor a sideways arrow, the page still scrolling up and down under a finger. Hidden from a screen reader, which hears each field's own name. |
+| container | A group named by the label: a grid of as many equal columns as axes, 4 apart, filling its container's width. Below breakpoint-md the axes wrap (see Breakpoints). |
+| tag | Before each axis's field, as tall as it: a block 16 wide (28 below breakpoint-md) in the axis's color (axis-x, axis-y, axis-z, axis-w), its start corners rounded by radius-control, the axis's letter centered in text.2xs semibold in the code face, in on-fill. It is the axis's scrub handle: the cursor a sideways arrow, the page still scrolling up and down under a finger. Hidden from a screen reader, which hears each field's own name. |
 | field | The axis's number, a number field (parts/text-field's frame) drawn bare at the vector's size, its start edge squared and without a border against the tag. Named by the label and the axis's word (Position X), its input's id the vector's id for the first axis and the id with -y, -z or -w for the others. |
 
 ## Options
@@ -37,6 +37,15 @@ Sources: sokkel-ui `packages/core/src/components/VectorField.tsx`, `packages/cor
 - gap: `4`
 - tagWidth: `16`
 - scrubSlop: `3`
+- phoneTagWidth: `28`. The tag's width below breakpoint-md, wide enough to drag with a finger.
+
+## Breakpoints
+
+phone, below breakpoint-md (phone 360, 390, 430; foldable 344):
+
+- The axes wrap so each has room for its number: two axes stay side by side, three stand one under another, four stand two by two.
+- Each tag is 28 wide.
+- From breakpoint-md the axes stand in one row as above.
 
 ## States
 
