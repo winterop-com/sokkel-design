@@ -72,6 +72,10 @@ The close button is `muted-foreground`, on `hover` with `foreground` under the p
 
 ## Where the other renderers differ today
 
-- sokkel-egui, as of 237b5f8: not built. DocumentTabs is the closest; a small-caps strip with actions
-  is new there.
+- sokkel-egui, as of e40bf48: partial. PaneTabs draws the strip and its rule, small-capital tabs
+  over the primary line, counts, disabled tabs with their hints, tabs standing as their icons (the
+  label in a tooltip) when the labels do not fit, close by the button, a middle click, Delete or
+  Backspace, the arrows (wrapping), Home, End, Enter and Space, the add button or add menu, the more
+  menu and the app's own controls at the end, menus opening up from a bottom pane, the three sizes,
+  and the shown tab's content under the strip. Not yet: a tab's actions at the strip's end.
 - sokkel-tui, as of 248f24e: not built.
