@@ -62,5 +62,5 @@ Sources: sokkel-ui `packages/core/src/components/ColorField.tsx`, `packages/core
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 512295a: partial. Built without alpha and size, new in sokkel-ui at b15cf83.
+- sokkel-egui, as of 7532ea1: built. ColorField draws the hex input, the swatch and the picker with its swatches, alpha (eight-digit hex, the percent box, the checkerboard under the swatch, the alpha strip in the picker) and the sizes.
 - sokkel-tui, as of c0c1668: partial. As proposal c12 reads it: the area and the hue as rows of words the arrows change (a gradient is a mix), the swatches eight to a row; Down opens the picker, PageUp and PageDown step a tenth. Without alpha and size, new in sokkel-ui at b15cf83.

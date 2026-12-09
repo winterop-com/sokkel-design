@@ -6,6 +6,10 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- sokkel-egui at 7532ea1 (#25): property-row, vector-field and component-section partial (were
+  missing); number-field partial with scrub, sizes and PageUp and PageDown; slider-field built
+  (editable, sizes, inline filling its row); color-field built (alpha, sizes).
+
 - dock-layout: `bottomSpan` (`documents`, the default, or `full`): with `full` the bottom pane
   spans the whole workspace under the side panes too, as a video or 3D editor's timeline or
   console, and the side panes stand beside the documents alone; on a phone an opened side pane
