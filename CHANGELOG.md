@@ -6,6 +6,12 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- sokkel-egui at 9bd58c9 (#29): property-row built (a sm row's label a finger tall by its
+  control's first line below md, a press on the label focusing the control); vector-field built (the
+  axes wrapping below md behind 28 wide tags); component-section built (the chevron turns); number-field
+  still partial, now with prefix and the issue mark's action that puts in the bound; onIssueChange is
+  not drawn yet.
+
 - sokkel-egui at 72342c8 (#32): tree still partial, now with lazy levels and the app's search,
   trails, unavailable rows, openOnChoose, cut, keyboard moves, onDrop, the right-click menu and one
   tab stop; it does not yet open down to a choice made outside, window its rows, or let a screen

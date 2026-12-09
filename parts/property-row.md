@@ -55,5 +55,5 @@ phone, below breakpoint-md (phone 360, 390, 430; foldable 344):
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 7532ea1: partial. PropertyGroup and PropertyRow draw the label column (its width in steps of 4), sm and xs rows, controls lined up after the label, and a drag on the label that scrubs a bare NumberField in the row, its underline dotted. Not yet: below breakpoint-md the label by the control's first line; a press on the label does not focus the control.
+- sokkel-egui, as of 9bd58c9: built. PropertyGroup and PropertyRow draw the label column (its width in steps of 4), sm and xs rows, controls lined up after the label, a drag on the label that scrubs a bare NumberField in the row, its underline dotted, and a press on the label that focuses the control (a bare NumberField or a VectorField's first axis in the row, or the widget label_for names), never the press that ends a scrub. Below breakpoint-md a sm row's items stand at its start and its label is a finger tall, by the control's first line.
 - sokkel-tui, as of c0c1668: missing. Not built yet.
