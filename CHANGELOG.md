@@ -11,6 +11,7 @@ of their own (D4); a change to a part is a line here under its name.
   a select) is centered on its label's line instead of standing above it; a taller control (a
   vector field's stacked axes, a text area) keeps its label beside its first line. Desktop is
   unchanged.
+- Pin: sokkel-ui at a59d647 (merged, #1013), where PropertyRow does so.
 
 - sokkel-egui at 9bd58c9 (#29): property-row built (a sm row's label a finger tall by its
   control's first line below md, a press on the label focusing the control); vector-field built (the
