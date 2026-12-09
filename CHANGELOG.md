@@ -6,6 +6,12 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- dock-layout: `bottomSpan` (`documents`, the default, or `full`): with `full` the bottom pane
+  spans the whole workspace under the side panes too, as a video or 3D editor's timeline or
+  console, and the side panes stand beside the documents alone; on a phone an opened side pane
+  stands over the row above the bottom pane.
+- Pin: sokkel-ui at be89031 (its branch, feat/dock-full-bottom).
+
 - segmented (new, preview): a choice from a small fixed set with every option in view (sokkel-ui's
   Segmented), specified as it stands: the `track`, `tint`, `outline` and `solid` looks, `sm` and
   `md` (a grid two wide below breakpoint-md), `fill` and wrapping, and options with a dot, an icon,
