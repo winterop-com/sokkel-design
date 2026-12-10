@@ -34,7 +34,7 @@ tab, Left) and the Shell's Panel tabs and Editor frame stories.
 | actions | With `onAdd` and `menu`: pane-tabs' add and more buttons at the tabs' end; the more button opens the panel's menu |
 | content | The rest of the height, scrolling |
 | section | `PanelSection`: padded 16 by 12, its pieces 8 apart, with a 1px `border` rule under every section but the last |
-| heading | `GroupLabel` as an `h3`: `text.xs` at 450, uppercase, tracked wide, in `faint` |
+| heading | `GroupLabel` as an `h3`: `text.xs` at 450, uppercase, tracked wide, in `muted-foreground` |
 | heading row | With the section's `actions`: at least 28 tall, the actions at its end, 4 apart |
 
 ## Options

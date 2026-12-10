@@ -34,6 +34,14 @@ own. A column head stands one text step above the cell text it heads, at medium 
 foreground or the head ink a theme names, never weaker than its rows: body cells take
 `text.column-head`, one step up, and a table's group heads take the same step. A label over a single
 value (a stacked card's) labels it rather than heads a column, and may stay small and quiet.
+Text keeps 4.5:1 against what it stands on, in every theme, scheme and state but disabled, and the
+check holds it over the resolved paints (`scripts/contrast.py`, its baseline only shrinking). Quiet
+text a reader needs (a heading, a hint, a count, the missing dash) takes `muted-foreground`; `faint`
+is for what is not read: decoration, edges, chevrons and inactive pieces. A word or a figure in a
+tone takes the tone's ink (`good-ink`, `warning-ink`, `critical-ink`, `info-ink`, `chart-<n>-ink`),
+and the tone's fill stays for dots, bars and washes. A fill that text stands on changes under the
+pointer to a paired fill that keeps its ink's contrast (`primary-hover`, `critical-hover`), never to
+a fade of itself.
 **Why.** Type stays one system across parts and themes, and a heading reads as one over what it heads. **Renderer.** sokkel-ui uses the
 `text-<role>` classes. sokkel-egui uses `TextRole::rich`, the weight on the variable face's
 `wght` axis. Mono is sized by x-height (`mono-x-height`) in both. Where a spec says tabular

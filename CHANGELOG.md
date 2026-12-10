@@ -25,6 +25,42 @@ of their own (D4); a change to a part is a line here under its name.
   tall across the part's width. rating's stars take a finger square and stand a finger apart below
   768 (`layout.phonePitch`); chip's sm face and remove a finger tall (`phoneHitHeight`);
   picture-zones' handles a finger square; detection-timeline's lanes a finger tall, a finger apart.
+- camera-control: every move and the zoom work from the keyboard. Two arrows held together on the
+  pad turn the camera on the diagonal between them, Home on the pad sends it home (zoomed out to the
+  start, as the home button does), and Enter or Space held on a zoom button zooms, as a press does.
+- picture-zones: with onSelect the zones' names are a list of one tab stop (the arrows move between
+  them, Home and End to the ends, Enter or Space picks, as a list's rows); drawing has a cursor the
+  arrows move (Shift five times as far) and Enter places a point at, finishing on the last point;
+  Escape still gives up. New words `cursor` and `placed`; `drawing` now says the keys.
+- detection-timeline: with onSeek the playhead is a slider, as playback-timeline's: the arrows step
+  (`step`, a second by default), Shift a tick, PageUp and PageDown ten steps, Home and End to the
+  ends. New word `position`.
+- Pin: sokkel-ui at c37e4b8 (feat/keys-camera-zones-detection), where the three parts do so.
+||||||| e9a8f01
+- clip-timeline: I trims the chosen clips' start to the playhead and O their end, held within the
+  source and the neighbors as a drag is and skipping locked tracks; no bracket key (principle 17).
+- scene-canvas: in the focused viewport the arrows pick the objects in turn, in the objects' order,
+  each name said politely, and Enter hands the selected object to the new `onInspect`; the handles
+  stay pointer only, and the spec says so.
+- tour: a backdrop takes the presses outside the spotlight, focus is trapped in the card and goes
+  back where it was when the tour ends, and a step's new `interactive` lets its target take presses.
+||||||| e9a8f01
+- Text contrast (the design review of 2026-12-10): `check.py` holds every text pair to 4.5:1 over
+  the resolved paints, in every theme and scheme, with the pairs that failed when it came in listed
+  in `tokens/contrast-baseline.json`, which only shrinks (1,345 then, 214 now). New tokens
+  `primary-hover`, `critical-hover`, `chart-<n>-ink` and `chart-<n>-badge`; the inks
+  `primary-foreground`, `muted-foreground`, `critical-foreground`, `destructive`, `primary-ink`,
+  `editor-gutter-ink`, the tone and kind inks and the new ones move per theme until they hold.
+  Principle 3 says which text is quiet (`muted-foreground`) and which is not read (`faint`).
+- button, composer, message-composer: the primary hover is `primary-hover`, not a fade of the fill.
+- call-bar: leave's hover is `critical-hover`.
+- chip: the numbered hues write in `chart-<n>-ink`, their chosen wash and edge from it.
+- line-badge: a numbered hue's block is `chart-<n>-badge`, the chart color deepened only where the page's ground needs it to read as the code's ink, so one row keeps one ink (preview).
+- stat, stat-panel, status-line: a change, a delta and a note in a tone take the tone's ink; the
+  status line's error tone is `critical-ink`.
+- alert-ticker, board-item-panel, command-palette, computed-field, description-list, detail-pane,
+  freshness, group-label, json-tree, rail, side-panel, stat, status-line, text-field: their quiet
+  words take `muted-foreground`, not `faint`.
 - tags-field: Enter and the comma do nothing while an input method composes, as the composer's
   send does; text pasted with commas adds every part before the last comma in one change, where
   only the last was kept.

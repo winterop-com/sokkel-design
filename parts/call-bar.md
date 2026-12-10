@@ -49,7 +49,7 @@ chords).
 | State | Paint |
 |---|---|
 | rest | a control on `muted` in `foreground`; Leave on `critical` in `critical-foreground` |
-| hover | a control on `hover` in `foreground`; Leave on `critical/85` |
+| hover | a control on `hover` in `foreground`; Leave on `critical-hover` |
 | focus (keyboard) | the button's focus outline: `ring`, `focus-ring-width`, `focus-ring-offset` outside |
 | pressed | `primary/12` ground, `primary-ink`, a 1 wide `primary/60` ring |
 | open | a chevron or more on `hover` in `foreground` |
@@ -89,7 +89,7 @@ paints (rest muted ground in foreground, hover, open, pressed primary/12 in prim
 ring in primary/60, off critical/15 in critical-ink, off+hover critical/25), icons 16: Mic or MicOff
 and Video or VideoOff joined to a 24 wide chevron (32 on a phone, ChevronUp 14) as one round shape
 flat where they meet, the toggle's icon nudged as its 4 and 2 pads place it; ScreenShare, SmilePlus,
-Hand, Ellipsis; Leave on critical (critical/85 under the pointer) in critical-foreground, in a wide
+Hand, Ellipsis; Leave on critical (critical-hover under the pointer) in critical-foreground, in a wide
 room a pill padded 16 with PhoneOff and words.leave in text.action 6 apart, else round. Each named
 by its word (aria-pressed as the toggles' selected state) and said in the library's tooltip above
 it, the microphone's and the camera's with their keys in a key cap (background/20, background/10 in

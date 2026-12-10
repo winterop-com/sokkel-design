@@ -20,7 +20,7 @@ Outputs in a side panel (`src/stories/fixtures/runPanel.tsx`).
 | disclosure | A 14 chevron in `muted-foreground`, turned 90 degrees while open |
 | key | The entry's name and `: ` in `foreground`. List entries have none |
 | bracket | `{ }` or `[ ]` in `muted-foreground` |
-| count | Folded only, in `faint`, 4 in from each bracket: `words.keys` for an object, the bare number for a list |
+| count | Folded only, in `muted-foreground`, 4 in from each bracket: `words.keys` for an object, the bare number for a list |
 | entries | 7 in to a 1px `border` guide line, then 4 more |
 | leaf | 16 in: its key, then the value |
 | string, number, boolean, null | `kind-green-ink` in quotes (breaking anywhere), `kind-blue-ink` in tabular figures, `kind-violet-ink`, `muted-foreground` |

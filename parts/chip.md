@@ -59,22 +59,22 @@ Sources: sokkel-ui `packages/core/src/components/Chip.tsx`, `packages/core/src/l
 - outline at rest: edge `border`, ink `foreground`.
 - outline at selected: ground `faint/25`, ink `foreground`, edge `foreground`.
 - absent at rest: edge `border-strong`, ink `muted-foreground`. The edge is dashed.
-- hue-1 at rest: ground `chart-1/12`, edge `chart-1/30`, ink `chart-1`.
-- hue-2 at rest: ground `chart-2/12`, edge `chart-2/30`, ink `chart-2`.
-- hue-3 at rest: ground `chart-3/12`, edge `chart-3/30`, ink `chart-3`.
-- hue-4 at rest: ground `chart-4/12`, edge `chart-4/30`, ink `chart-4`.
-- hue-5 at rest: ground `chart-5/12`, edge `chart-5/30`, ink `chart-5`.
+- hue-1 at rest: ground `chart-1/12`, edge `chart-1/30`, ink `chart-1-ink`.
+- hue-2 at rest: ground `chart-2/12`, edge `chart-2/30`, ink `chart-2-ink`.
+- hue-3 at rest: ground `chart-3/12`, edge `chart-3/30`, ink `chart-3-ink`.
+- hue-4 at rest: ground `chart-4/12`, edge `chart-4/30`, ink `chart-4-ink`.
+- hue-5 at rest: ground `chart-5/12`, edge `chart-5/30`, ink `chart-5-ink`.
 - hue-blue at rest: ground `kind-blue/12`, edge `kind-blue/30`, ink `kind-blue-ink`.
 - hue-green at rest: ground `kind-green/12`, edge `kind-green/30`, ink `kind-green-ink`.
 - hue-jade at rest: ground `kind-jade/12`, edge `kind-jade/30`, ink `kind-jade-ink`.
 - hue-pink at rest: ground `kind-pink/12`, edge `kind-pink/30`, ink `kind-pink-ink`.
 - hue-teal at rest: ground `kind-teal/12`, edge `kind-teal/30`, ink `kind-teal-ink`.
 - hue-violet at rest: ground `kind-violet/12`, edge `kind-violet/30`, ink `kind-violet-ink`.
-- hue-1 at selected: ground `chart-1/20`, edge `chart-1`, ink `chart-1`.
-- hue-2 at selected: ground `chart-2/20`, edge `chart-2`, ink `chart-2`.
-- hue-3 at selected: ground `chart-3/20`, edge `chart-3`, ink `chart-3`.
-- hue-4 at selected: ground `chart-4/20`, edge `chart-4`, ink `chart-4`.
-- hue-5 at selected: ground `chart-5/20`, edge `chart-5`, ink `chart-5`.
+- hue-1 at selected: ground `chart-1-ink/20`, edge `chart-1-ink`, ink `chart-1-ink`.
+- hue-2 at selected: ground `chart-2-ink/20`, edge `chart-2-ink`, ink `chart-2-ink`.
+- hue-3 at selected: ground `chart-3-ink/20`, edge `chart-3-ink`, ink `chart-3-ink`.
+- hue-4 at selected: ground `chart-4-ink/20`, edge `chart-4-ink`, ink `chart-4-ink`.
+- hue-5 at selected: ground `chart-5-ink/20`, edge `chart-5-ink`, ink `chart-5-ink`.
 - hue-blue at selected: ground `kind-blue-ink/20`, edge `kind-blue-ink`, ink `kind-blue-ink`.
 - hue-green at selected: ground `kind-green-ink/20`, edge `kind-green-ink`, ink `kind-green-ink`.
 - hue-jade at selected: ground `kind-jade-ink/20`, edge `kind-jade-ink`, ink `kind-jade-ink`.

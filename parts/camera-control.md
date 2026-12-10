@@ -17,7 +17,7 @@ Sources: sokkel-ui `packages/core/src/components/CameraControl.tsx`.
 
 - `onMove`: Called with a direction (pan and tilt, each -1, 0 or 1) while one is held, and nothing once it is let go.
 - `onZoom`: Called with 1 or -1 while a zoom is held, and 0 once it is let go.
-- `onHome`: Called by the home button.
+- `onHome`: Called by the home button, and by Home while the pad has focus: sends the camera to its home place, zoomed out to the start.
 - `presets`: The places the camera keeps, each with its id and name.
 - `preset`: The preset the camera stands at.
 - `onPreset`: Called with a preset's id when it is pressed.
@@ -38,7 +38,11 @@ Sources: sokkel-ui `packages/core/src/components/CameraControl.tsx`.
 ## Keyboard
 
 - Tab: Reaches the pad, the home button, the zoom and each preset in turn.
-- ArrowUp, ArrowDown, ArrowLeft, ArrowRight (the pad has focus): Turns the camera that way while held, and stops it when let go.
+- ArrowUp, ArrowDown, ArrowLeft, ArrowRight (the pad has focus): Turns the camera that way while held, and stops it when every arrow is let go. Two arrows held together turn it on the diagonal between them (ArrowUp with ArrowLeft is up and left); opposite arrows cancel each other.
+- Home (the pad has focus, with onHome): Sends the camera to its home place, zoomed out to the start, as the home button does.
+- Enter, Space (a zoom button has focus): Zooms that way while held, and stops when let go, as a press does.
+
+In sokkel-ui (`CameraControl.tsx`) the pad keeps the arrows held in the order pressed and tells `onMove` the move they add up to, each change once, and `onMove(null)` when the last is let go or the pad loses focus; a pointer press on a pad button holds the camera alone, and the keys wait until it is let go. `Home` calls `onHome` once per press. Each zoom button takes Enter and Space down as a press (`onZoom(1)` or `onZoom(-1)`, the key's repeats ignored) and their release, or the button losing focus, as the press let go (`onZoom(0)`).
 
 ## Words
 
@@ -58,8 +62,13 @@ Sources: sokkel-ui `packages/core/src/components/CameraControl.tsx`.
 
 ## Where each renderer stands
 
-- sokkel-egui: built as of f75a8a6.
-- sokkel-tui, as of ec843a9 (built): Drawn as its cells note says: the pad, the zoom and the
+- sokkel-egui: partial as of f75a8a6.
+- sokkel-tui, as of ec843a9 (partial): Drawn as its cells note says: the pad, the zoom and the
   wrapping presets. Held from the keyboard until 500 ms after the last press, or at a reported
   release (kitty); by the pointer until its release. A held button is drawn in its hover paint;
   without color the held state does not show.
+
+## Drift
+
+- sokkel-egui, keys: keyboard: a diagonal on two arrows held together, Home on the pad, and Enter or Space held on a zoom button. As of f75a8a6: not yet.
+- sokkel-tui, keys: keyboard: Home on the pad, and Enter or Space held on a zoom button (a diagonal stays the pad's buttons', as the cells note says). As of ec843a9: not yet.
