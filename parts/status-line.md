@@ -19,7 +19,7 @@ sokkel-egui: `crates/core/src/widgets/frame.rs` (`StatusLine`, `StatusTone`).
 | note | The short note at the start, in its tone's ink, on one line; cut short first |
 | live dot | With `live`: an 8 dot before the note in its ink, a second one pulsing out from it |
 | facts | `StatusItem`s at the end, 12 apart, kept to at most 70 percent of the row. Each keeps its whole width; one with no room left drops out of sight whole, from the end, so only whole facts show, and a fact alone in a strip too narrow for it has its value cut short inside its own box |
-| item | An optional `label` in `faint`, then the value; with `code`, an identifier in the code face |
+| item | An optional `label` in `muted-foreground`, then the value; with `code`, an identifier in the code face |
 
 ## Options
 
@@ -43,9 +43,9 @@ Nothing wraps. A long note is cut short with an ellipsis, then the last fact.
 | State | Paint |
 |---|---|
 | rest | strip: `page-foot-ground`, rule `page-foot-line`, ink `page-foot-ink`. note: `page-foot-ink` |
-| toneLive / toneWarn / toneError | note: `info` / `warning` / `destructive` |
+| toneLive / toneWarn / toneError | note: `info-ink` / `warning-ink` / `critical-ink` |
 | live | the dot in the note's ink, its pulse at half opacity, still when motion is reduced |
-| code | a fact's value in `foreground`, in the code face. A plain value stays in `page-foot-ink`; a label is `faint` |
+| code | a fact's value in `foreground`, in the code face. A plain value stays in `page-foot-ink`; a label is `muted-foreground` |
 
 ## Keyboard and words
 
