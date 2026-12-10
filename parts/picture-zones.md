@@ -57,7 +57,7 @@ In sokkel-ui (`PictureZones.tsx`) the names are `role="option"` in a `role="list
 - `zones` (`pictureZones.zones`): "Zones"
 - `point` (`pictureZones.point`): "Point {place} of {zone}"
 - `drawing` (`pictureZones.drawing`): "Click or press Enter to add points; Enter on the last point finishes"
-- `cursor` (`pictureZones.cursor`): "Cursor at {across} across, {down} down", the shares said as percentages ("Cursor at 50% across, 37% down")
+- `cursor` (`pictureZones.cursor`): "Cursor at {across}% across, {down}% down", each in whole percent of the picture
 - `placed` (`pictureZones.placed`): "Point {place} placed"
 
 ## Where each renderer stands

@@ -16,7 +16,7 @@ of their own (D4); a change to a part is a line here under its name.
 - detection-timeline: with onSeek the playhead is a slider, as playback-timeline's: the arrows step
   (`step`, a second by default), Shift a tick, PageUp and PageDown ten steps, Home and End to the
   ends. New word `position`.
-- Pin: sokkel-ui at 1aff05a (feat/keys-camera-zones-detection), where the three parts do so.
+- Pin: sokkel-ui at c37e4b8 (feat/keys-camera-zones-detection), where the three parts do so.
 - tags-field: Enter and the comma do nothing while an input method composes, as the composer's
   send does; text pasted with commas adds every part before the last comma in one change, where
   only the last was kept.
