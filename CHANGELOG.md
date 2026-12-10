@@ -6,6 +6,9 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- tags-field: Enter and the comma do nothing while an input method composes, as the composer's
+  send does; text pasted with commas adds every part before the last comma in one change, where
+  only the last was kept.
 - sokkel-egui at 2cd5396 (#57): button now takes inGroup (Button::grouped), the control's full
   corner at every size with only the group's outer corners rounded and one shared edge between
   neighbours.

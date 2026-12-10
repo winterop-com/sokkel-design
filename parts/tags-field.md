@@ -41,8 +41,8 @@ Sources: sokkel-ui `packages/core/src/components/TagsField.tsx`, `packages/core/
 
 ## Keyboard
 
-- Enter (the input has focus): Adds what is typed, or the marked suggestion.
-- , (the input has focus): Adds what is typed.
+- Enter (the input has focus): Adds what is typed, or the marked suggestion. Not while an input method composes.
+- , (the input has focus): Adds what is typed. Not while an input method composes. Text pasted with commas adds each part before the last comma in one change, each checked against the ones before it.
 - Backspace (the input is empty): Takes the last tag off.
 - ArrowDown, ArrowUp (suggestions are open): Marks the next or the previous suggestion.
 - Escape (suggestions are open): Clears what is typed, closing the suggestions.
