@@ -47,7 +47,7 @@ then those whose name starts with it, then shorter names.
 | State | Paint |
 |---|---|
 | hover | a cell, tab or hand on `hover`; a tab's icon `foreground` |
-| focus (keyboard) | a `focus-ring-width` ring in `ring/50`, no offset; a cell on `hover` too |
+| focus (keyboard) | the focus outline in `ring`, `focus-ring-width` wide, drawn `focus-ring-offset` inside it (`outline-offset-focus-inset`, `EmojiPicker.tsx`), since the picker's edge and its scrolling grid would clip one drawn outside; a cell on `hover` too |
 | current | the tab's icon `primary-ink`, its bar `primary` |
 | chosen | the chosen hand on `muted` |
 | disabled | the tabs at `disabled-opacity` while loading |

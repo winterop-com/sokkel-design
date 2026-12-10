@@ -33,7 +33,7 @@ Sources: sokkel-ui `packages/core/src/components/CameraControl.tsx`.
 - rest: Every control ready.
 - held: A direction or a zoom held: the camera told to turn or zoom until it is let go.
 - disabled: Every control off.
-- focus: Keyboard focus on the pad or a button: the focus ring.
+- focus: Keyboard focus on the pad or a button: the focus outline in ring, focus-ring-width wide, focus-ring-offset outside it. (sokkel-ui: `focus-visible:outline-focus outline-offset-focus outline-ring` on the pad, `CameraControl.tsx`.)
 
 ## Keyboard
 

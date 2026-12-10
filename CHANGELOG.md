@@ -6,6 +6,25 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Focus (the design-system review of 2026-12-10): the sixteen parts that kept a half-strength
+  `ring/50` ring take the decided focus look, the outline in `ring`, `focus-ring-width` wide and
+  `focus-ring-offset` off: outside on camera-control's pad, camera-wall's wake, color-field's area,
+  detection-gallery's tile, detection-overlay's mark, issue-count's face, picture-zones' handle and
+  rating's star; inside (`inset: all`), where an edge or a scroll would clip it, on text-field's
+  issue mark, the date, time and secret fields' frame buttons, emoji-picker's tone button, tone
+  choices, cells and tabs, reaction-bar's chips and add, message-composer's actions, add, Send and
+  chevron, notification-inbox's notices and camera-wall's tile.
+- tags-field: the suggestions wear every popup's look (`radius-surface`, a 1px `border-strong`
+  edge, `elevation-pop`) on layer-popover; their rows are `density.control` tall (a finger below
+  768) and marked in `accent` and `accent-foreground` by the arrows or the pointer; the arrows stop
+  at the ends and Home and End reach them.
+- chart: the tooltip wears every popup's look, `radius-surface` and a `border-strong` edge, on
+  layer-popover.
+- Principle 5: a target drawn smaller takes a finger-sized hit area without growing, and
+  neighbours' areas meet rather than overlap. New size key `phoneHitHeight`: a hit area a finger
+  tall across the part's width. rating's stars take a finger square and stand a finger apart below
+  768 (`layout.phonePitch`); chip's sm face and remove a finger tall (`phoneHitHeight`);
+  picture-zones' handles a finger square; detection-timeline's lanes a finger tall, a finger apart.
 - tags-field: Enter and the comma do nothing while an input method composes, as the composer's
   send does; text pasted with commas adds every part before the last comma in one change, where
   only the last was kept.

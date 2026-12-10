@@ -39,7 +39,7 @@ Sources: sokkel-ui `packages/core/src/components/MessageComposer.tsx` (`MessageC
 - Enter sends when the text holds something, not while an input method composes; Shift+Enter
   breaks the line. On a touch screen Enter breaks the line and only Send sends.
 - The suggestions' keys are parts/composer's.
-- Each action is a button: Tab reaches it, Enter or Space presses it. The menus are
+- Each action is a button: Tab reaches it, Enter or Space presses it. Keyboard focus on an action, add, Send or the chevron draws the focus outline in `ring`, `focus-ring-width` wide, `focus-ring-offset` inside the button (`outline-offset-focus-inset`, `MessageComposer.tsx`): the toolbar clips what overflows it, and Send and its chevron stand edge to edge. The menus are
   parts/dropdown-menu's; the emoji picker parts/emoji-picker's.
 
 ## Words

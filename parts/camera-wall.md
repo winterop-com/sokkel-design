@@ -40,7 +40,7 @@ Sources: sokkel-ui `packages/core/src/components/CameraWall.tsx`, `packages/core
 - hover: The pointer over a tile that is a button: washed in terminal-foreground at 5 percent.
 - focused: The camera taken large: first, two tiles across and two down where there is the room.
 - alert: A camera that calls for a look: ringed in critical.
-- focus: Keyboard focus on a tile's button: the focus ring inside its edge.
+- focus: Keyboard focus on a tile's button: the focus outline in ring, focus-ring-width wide, drawn focus-ring-offset inside the tile's edge, which fills it; on the wake, focus-ring-offset outside it. (sokkel-ui: `outline-offset-focus-inset` on the tile's button, `outline-offset-focus` on the wake, `CameraWall.tsx`.)
 
 ## Keyboard
 

@@ -34,7 +34,7 @@ Sources: sokkel-ui `packages/core/src/components/NotificationInbox.tsx`, `packag
 - unread: A notice not read yet: on a wash with a dot, its title at 450.
 - empty: Nothing in the inbox: the empty words.
 - hover: The pointer over a notice that is a button: washed.
-- focus: Keyboard focus on a notice: the focus ring.
+- focus: Keyboard focus on a notice: the focus outline in ring, focus-ring-width wide, drawn focus-ring-offset inside it, since the notices stand edge to edge in a scrolling list. (sokkel-ui: `focus-visible:outline-focus outline-offset-focus-inset outline-ring` on a notice, `NotificationInbox.tsx`.)
 
 ## Keyboard
 

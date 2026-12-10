@@ -36,7 +36,7 @@ Sources: sokkel-ui `packages/core/src/components/DetectionGallery.tsx`, `package
 - hover: The pointer over a tile: washed when it is a button, and its preview playing.
 - selected: The sighting chosen: on primary at 10 percent, ringed 1 wide in primary.
 - alert: A sighting that calls for a look: its crop ringed in critical.
-- focus: Keyboard focus on a tile: the focus ring around it.
+- focus: Keyboard focus on a tile: the focus outline in ring, focus-ring-width wide, focus-ring-offset outside it, beside a chosen tile's ring. (sokkel-ui: `focus-visible:outline-focus outline-offset-focus outline-ring` on a pressable tile, `DetectionGallery.tsx`.)
 
 ## Keyboard
 

@@ -92,7 +92,7 @@ section c).
 | `standsOn` | The surface each piece (or variant) stands on, `default` for the rest: an opaque color token, which the resolver lays the paints over for a renderer that cannot blend |
 | `alsoStandsOn` | Optional: the other surfaces a piece (or variant) may stand on, by piece with a `default` (a ghost button in a section's head or a popover); the resolver lays each paint over each of them too (`flatOn`, `fadedOn`) |
 | `options` | What an app sets (variant, size, busy, ...), with values and default. CSS context styling becomes an explicit option here (see the rules below) |
-| `sizes` | Per size: `height`, `padX`, `gap`, `icon`, `text`, `radius`, `phoneMinHeight`, `phoneHitArea` (a finger's hit area without growing), ... |
+| `sizes` | Per size: `height`, `padX`, `gap`, `icon`, `text`, `radius`, `phoneMinHeight`, `phoneHitArea` (a finger's square hit area without growing), `phoneHitHeight` (a finger tall across its width, where neighbours stand close), ... |
 | `layout` | Lengths that are not per size: insets, gaps, widths, breakpoints the part reads |
 | `cells` | Optional: the part in a cell grid. `rows`, `padX`, `padY`, `gap` in rows and columns (or `{ regular, compact }`), how its `width` is found, what `density` changes, the same by `sizes` and `pieces`, and the `glyphs` it draws (names in `glyphs.json`) |
 | `states` | Every state: what it means, how it is reached, and its part-wide effect (opacity, ring, offset, focusable) |
@@ -115,7 +115,7 @@ schema and the check hold it:
 | Keys | Take |
 |---|---|
 | `ground`, `edge`, `ink`, `rule`, `mark`, `placeholder`, `ring.color` | A color name in the value grammar below; never a text role or a density name |
-| `height`, `width`, `padX`, `padXWithIcon`, `padY`, `gap`, `icon`, `phoneMinHeight`, `phoneMinWidth`, `phoneHitArea`, `ring.width`, `ring.offset` | px, a length token (`spacing-finger`, `focus-ring-width`) or a density name (`density.row`) |
+| `height`, `width`, `padX`, `padXWithIcon`, `padY`, `gap`, `icon`, `phoneMinHeight`, `phoneMinWidth`, `phoneHitArea`, `phoneHitHeight`, `ring.width`, `ring.offset` | px, a length token (`spacing-finger`, `focus-ring-width`) or a density name (`density.row`) |
 | `layout.*` | As the lengths, or a duration token (`motion-fast`) |
 | `opacity` | A number, or a number token (`disabled-opacity`) |
 | `breakpoints.*.width` | `below` or `from`, and px or a breakpoint token (`below breakpoint-md`) |

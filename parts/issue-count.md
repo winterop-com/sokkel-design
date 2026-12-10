@@ -33,12 +33,12 @@ Sources: sokkel-ui `packages/core/src/components/IssueMark.tsx (IssueCount, ISSU
 - rest: At least one error: the critical tone.
 - warning: Warnings only: the warning tone.
 - hover: The pointer is over the face, or over an entry.
-- focus: Keyboard focus on the face: the focus ring; on an entry, its wash.
+- focus: Keyboard focus on the face: the focus outline in ring, focus-ring-width wide, focus-ring-offset outside it; on an entry, its wash. (sokkel-ui: `focus-visible:outline-focus outline-offset-focus outline-ring` on the face, `IssueMark.tsx`.)
 - open: The list is open: the face washed as under the pointer.
 - face at rest: ground `critical/8`, edge `critical/40`, radius `radius-control`, text `text.xs`, weight `450`.
 - face at hover: ground `critical/12`.
 - face at open: ground `critical/12`.
-- face at focus: ring `{"color": "ring/50", "width": "focus-ring-width"}`.
+- face at focus: ring `{"color": "ring", "width": "focus-ring-width", "offset": "focus-ring-offset"}`.
 - face at warning: ground `warning/8`, edge `warning/45`.
 - face at warning+hover: ground `warning/12`.
 - face at warning+open: ground `warning/12`.

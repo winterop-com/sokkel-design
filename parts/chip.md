@@ -36,9 +36,9 @@ Sources: sokkel-ui `packages/core/src/components/Chip.tsx`, `packages/core/src/l
 
 ## Sizes
 
-- sm: height `20`, padX `6`, gap `4`, icon `12`, text `text.badge`, radius `radius-chip`. padX is the face's; with a remove button the face keeps only its start pad.
+- sm: height `20`, padX `6`, gap `4`, icon `12`, text `text.badge`, radius `radius-chip`, phoneHitHeight `spacing-finger`. padX is the face's; with a remove button the face keeps only its start pad. Below md a pressable face (onSelect, href or menu) takes a hit area a finger tall across its own width (FINGER_TALL in lib/finger), drawn no larger, and the remove one across its width and its 2 on each side, so the two meet at their edge rather than overlap and a chip's area never reaches its neighbour's beside it.
 - md: height `density.control`, padX `10`, gap `4`, icon `14`, text `text.xs`, radius `radius-chip`, phoneMinHeight `spacing-finger`.
-- remove: padX `2`, padY `2`, radius `radius-mini`. 2 in from the chip's end on each side (mx 2).
+- remove: padX `2`, padY `2`, radius `radius-mini`, phoneHitHeight `spacing-finger`. 2 in from the chip's end on each side (mx 2). Below md on a sm chip, a hit area a finger tall across the button and its 2 on each side, meeting the face's.
 
 ## States and tokens
 

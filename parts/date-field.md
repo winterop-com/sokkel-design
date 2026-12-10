@@ -45,7 +45,7 @@ and parts/text-field's `label`, `hint`, `description`, `help`, `fallback`, `requ
 | disabled | `input/50` ground at `disabled-opacity`, no buttons, cursor not-allowed |
 | invalid | `critical/80` edge; with focus `critical` and the invalid ring |
 | warning | `warning/80` edge; with focus `warning` and a 1px `warning/25` ring |
-| frame button | `muted-foreground`; hover on `hover` in `foreground`; keyboard focus a `focus-ring-width` ring in `ring/50`; the pick button on `hover` while open |
+| frame button | `muted-foreground`; hover on `hover` in `foreground`; keyboard focus the focus outline in `ring`, `focus-ring-width` wide, drawn `focus-ring-offset` inside the button (`outline-offset-focus-inset` on `FRAME_BUTTON`, `entry.shared.ts`); the pick button on `hover` while open |
 | calendar | the popup's look: `popover`, a `border-strong` edge, `radius-surface` |
 | chosen day | `primary` in `primary-foreground` |
 | today | `muted` in `foreground` |

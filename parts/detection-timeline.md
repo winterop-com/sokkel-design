@@ -24,8 +24,8 @@ Sources: sokkel-ui `packages/core/src/components/DetectionTimeline.tsx`, `packag
 
 ## Sizes
 
-- container: gap `12`, text `text.xs`. The gap is across, between a lane's name and its track; the lanes stand 4 apart down.
-- lane: height `20`, radius `radius-mini`. 
+- container: gap `12`, text `text.xs`. The gap is across, between a lane's name and its track; the lanes stand 4 apart down, and below md a finger apart (lane's note).
+- lane: height `20`, radius `radius-mini`, phoneHitHeight `spacing-finger`. With onSeek, below md each track takes a hit area a finger tall across its width (FINGER_TALL in lib/finger), under its spans, drawn no larger; the lanes stand a finger apart there (each lane's row padded 12 above and below its track, no gap down), so each area meets the next rather than overlapping it.
 - playhead: width `2`. 
 
 ## States

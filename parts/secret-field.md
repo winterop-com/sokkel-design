@@ -43,7 +43,7 @@ with it, sealed where `useSchemaForm`'s `sealed` says a secret is set.
 |---|---|
 | rest | `field` ground, `input` edge, the page's ink |
 | focus (any) | Focus anywhere in an open frame: `ring` edge and a 1px `ring` ring. A sealed frame draws no ring; Replace shows its own focus |
-| frame button | The reveal: `muted-foreground`; hover on `hover` in `foreground`; keyboard focus a `focus-ring-width` ring in `ring/50` |
+| frame button | The reveal: `muted-foreground`; hover on `hover` in `foreground`; keyboard focus the focus outline in `ring`, `focus-ring-width` wide, drawn `focus-ring-offset` inside the button (`outline-offset-focus-inset` on `FRAME_BUTTON`, `entry.shared.ts`) |
 | Replace, Cancel | parts/button's ghost: hover on `hover` in `foreground`, the focus outline in `ring` |
 | sealed | The frame on `muted/40`, the key, the dots and the set note in `muted-foreground` |
 | replacing | The empty input, the reveal and Cancel; focus moves into the input |
