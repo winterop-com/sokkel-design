@@ -6,9 +6,9 @@
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "5ecf79c"},
         "sokkel-egui": {
-            "state": "partial",
-            "as_of": "8884b60",
-            "note": "ReferenceField (reference_field.rs) shows the chosen thing's icon and label, or a muted None; a clear button while set and a pick button that opens a searchable list under the field, its things narrowed by accept, each with its icon and the chosen one checked; arrows move, Enter chooses, Escape or a press outside closes; md, sm and xs sizes, enabled and invalid; words from the catalog. Not yet: a dragged asset dropped on it, and the async search (the list filters the options it is given by label)."
+            "state": "built",
+            "as_of": "8a06802",
+            "note": "ReferenceField (reference_field.rs) shows the chosen thing's icon and label, or a muted None; a clear button while set and a pick button that opens a searchable list under the field, its things narrowed by accept, each with its icon and the chosen one checked; arrows move, Enter chooses, Escape or a press outside closes; md, sm and xs sizes, enabled and invalid; words from the catalog. The list holds every word typed in a label (filter_references, as filterLocal), or is answered by the app's search (ReferenceSearch, as loadOptions: asked once per query, Searching, the failure line and Try again; one page per answer). It takes a DragData dropped by the pointer or carried from the keyboard, of a kind it accepts (reference_of, as referenceOf; an asset grid's drag carries the asset's kind as item_kind): while one is over it, its edge is dashed in primary on the accent ground and it says Drop to set {item}."
         },
         "sokkel-tui": {"state": "missing", "as_of": "248f24e"}
     },
@@ -160,12 +160,6 @@
         ]
     },
     "drift": [
-        {
-            "renderer": "sokkel-egui",
-            "what": "gaps",
-            "spec": "This spec.",
-            "today": "As of 8884b60: no drop target (egui's drag and drop does not reach it yet) and no async search; the list filters the options given by their label."
-        },
         {
             "renderer": "sokkel-tui",
             "what": "not built yet",
