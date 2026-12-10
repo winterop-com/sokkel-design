@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- open-questions: the terminal add-on (`TerminalView`, `Terminal`) is in the scope list, an engine
+  add-on as the maps are; the toast and the board are specified next round.
 - rating: a choice wider than its room below md wraps, its rows a finger apart as its stars are.
 - Focus (the design-system review of 2026-12-10): the sixteen parts that kept a half-strength
   `ring/50` ring take the decided focus look, the outline in `ring`, `focus-ring-width` wide and
