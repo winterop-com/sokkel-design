@@ -17,7 +17,7 @@ Sources: sokkel-ui `packages/core/src/components/GroupLabel.tsx`.
 ## States and tokens
 
 - rest: The heading drawn.
-- label at rest: ink `faint`, text `text.xs`, weight `450`.
+- label at rest: ink `muted-foreground`, text `text.xs`, weight `450`.
 
 ## Keyboard
 

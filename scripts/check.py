@@ -3,6 +3,9 @@ import json, re, sys
 from pathlib import Path
 import jsonschema
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import contrast  # noqa: E402
+
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 RESOLVED = json.load(open(sys.argv[2] if len(sys.argv) > 2 else ROOT / 'tokens/tokens.resolved.json'))
 schema = json.load(open(ROOT / 'schema/part.schema.json'))
@@ -260,6 +263,9 @@ for stem in sorted(texts_md ^ trees_json): problems.append(f'markdown/fixtures/{
 for stem in sorted(trees_json):
     for e in tree_check.iter_errors(json.load(open(fixtures / f'{stem}.json'))):
         problems.append(f'markdown/fixtures/{stem}.json: {"/".join(map(str, e.path))}: {e.message[:160]}')
+
+# Text contrast over the resolved paints, held by tokens/contrast-baseline.json (scripts/contrast.py).
+problems.extend(contrast.problems(RESOLVED))
 
 for entry in listed.values():
     if not (ROOT / entry['file']).exists(): problems.append(f"index.json: {entry['file']} does not exist")
