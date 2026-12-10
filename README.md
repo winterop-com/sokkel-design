@@ -71,6 +71,7 @@ sokkel-design/
     .github/workflows/contract.yaml   the checks, against the pinned sokkel-ui
     .github/workflows/renderers.yaml  each renderer's recorded state against its default branch
     .github/workflows/pages.yaml      the specs site
+    .github/workflows/release.yaml    the tag and the release when index.json's version moves
     .github/workflows/scorecard.yaml  OpenSSF Scorecard
 ```
 
@@ -326,7 +327,9 @@ colors. The only token lookups left are those outside a spec's paints (`tokens.c
 **One contract version, in lockstep with sokkel-ui** (D3, D4). `index.json`'s `version` is the
 sokkel-ui release the contract ships in. Before 1.0 a breaking change moves the minor,
 as sokkel-ui's does. sokkel-egui and sokkel-tui state the sokkel-ui version whose contract it meets. Parts have
-no version of their own; `CHANGELOG.md` says what each version changed, part by part.
+no version of their own; `CHANGELOG.md` says what each version changed, part by part. When the
+version moves on main, `.github/workflows/release.yaml` tags that commit `vX.Y.Z` and releases it
+with that version's changelog section.
 
 **Status.** Nothing in the contract is a draft (owner's rule): every part and pattern is `stable`
 or `preview`, in its file and in `index.json`, and `check.py` fails any other. `stable` means the
