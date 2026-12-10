@@ -6,6 +6,13 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- clip-timeline: I trims the chosen clips' start to the playhead and O their end, held within the
+  source and the neighbors as a drag is and skipping locked tracks; no bracket key (principle 17).
+- scene-canvas: in the focused viewport the arrows pick the objects in turn, in the objects' order,
+  each name said politely, and Enter hands the selected object to the new `onInspect`; the handles
+  stay pointer only, and the spec says so.
+- tour: a backdrop takes the presses outside the spotlight, focus is trapped in the card and goes
+  back where it was when the tour ends, and a step's new `interactive` lets its target take presses.
 - tags-field: Enter and the comma do nothing while an input method composes, as the composer's
   send does; text pasted with commas adds every part before the last comma in one change, where
   only the last was kept.

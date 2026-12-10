@@ -15,7 +15,8 @@ Sources: sokkel-ui `packages/scene/src/SceneCanvas.tsx`, `packages/scene/src/Sce
 | grid | The ground: 40 by 40 lines a unit apart in border-strong at 45 percent, with the X axis along it in axis-x and the Z axis in axis-z. Hidden with grid off. |
 | object | One of the app's objects: a primitive at unit size (box, sphere, cylinder, cone, plane, torus) sized by its scale, a mesh the app gives, or a group of shapes, each in its CSS color (muted-foreground by default), flat shaded. |
 | outline | The selected object's bounding box, drawn as lines in primary. |
-| handles | three.js's TransformControls on the selected object while the tool is move, rotate or scale: arrows and planes, rings, or boxes, X, Y and Z in axis-x, axis-y and axis-z, the handle under the pointer or in a drag in warning. |
+| handles | three.js's TransformControls on the selected object while the tool is move, rotate or scale: arrows and planes, rings, or boxes, X, Y and Z in axis-x, axis-y and axis-z, the handle under the pointer or in a drag in warning. Pointer only: they take no keys, and the keyboard edits the transform in the app's inspector. |
+| announcer | A polite live region, unseen: says the name of the object an arrow key picked. |
 | overlays | The bars over the viewport (its children), each a viewport-overlay, standing above the scene and taking presses only where they draw. |
 | message | In place of the scene when it cannot draw: the unavailable word where the browser has no WebGL, or the failed word with a retry button where three.js did not load; centered, in muted-foreground at text.sm. The overlays are not drawn then. |
 | spinner | Centered while three.js loads, named by the loading word. |
@@ -25,7 +26,8 @@ Sources: sokkel-ui `packages/scene/src/SceneCanvas.tsx`, `packages/scene/src/Sce
 - `objects`: The scene as the app holds it: { id, name, kind, position?, rotation? (degrees, X then Y then Z), scale?, color?, mesh? ({ positions, indices? }), children? (shapes of a group) }. Kept in step by id: a new id adds an object, a missing one removes it, a changed kind, color, mesh or children rebuilds it, and a changed transform moves it.
 - `selected`: The id of the selected object, or null, held from outside with onSelectedChange.
 - `defaultSelected`, default `null`: The selection at the start when selected is not given.
-- `onSelectedChange`: Hears a click pick an object (its id) or nothing (null), and Esc drop the selection.
+- `onSelectedChange`: Hears a click or an arrow key pick an object (its id), a click on nothing (null), and Esc drop the selection.
+- `onInspect`: Hears Enter on the selected object, with its id: where an app hands it to its inspector, moving focus to the fields that edit its transform, since the handles take no keys.
 - `tool` (`select`, `move`, `rotate`, `scale`, `rect`): What a press does on the selected object: select draws no handles; move, rotate and scale draw three.js's handles; rect draws none.
 - `defaultTool` (`select`, `move`, `rotate`, `scale`, `rect`), default `"move"`: The tool at the start when tool is not given.
 - `onToolChange`: Hears Q, W, E or R pick a tool, and a transform-tools inside pick one.
@@ -51,13 +53,13 @@ Layout: gridLines `40`, clickSlop `4`, flyDuration `320`.
 ## States
 
 - rest: The scene, nothing selected.
-- selected: An object selected: its outline in primary, and its handles with a handle tool.
+- selected: An object selected: its outline in primary, and its handles with a handle tool. Reached by a click, an arrow key in the focused viewport, selected or defaultSelected.
 - dragging: A handle being dragged: the camera holds still and the app hears onTransformChange on every frame.
 - playing: Drawing every frame.
 - loading: three.js loading: the spinner.
 - unavailable: No WebGL: the unavailable message in place of the scene; it never throws.
 - failed: three.js did not load: the failed message and a retry button.
-- focus: Keyboard focus on the viewport: the focus ring; the keys below work.
+- focus: Keyboard focus on the viewport: the focus ring; the keys below work, the arrows picking the objects in turn.
 
 ## Paints
 
@@ -76,8 +78,12 @@ Layout: gridLines `40`, clickSlop `4`, flyDuration `320`.
 - R (the viewport has focus): Picks the scale tool.
 - F (the viewport has focus): Frames the selected object, or the whole scene with none, from the camera's side.
 - Escape (the viewport has focus): Drops the selection.
+- Tab: Reaches the viewport, one stop; the bars inside it come after.
+- ArrowRight, ArrowDown (the viewport has focus): Picks the next object in the order of objects (the hierarchy's), through the selection as a click does, wrapping from the last to the first, and the first with nothing selected; the picked object's name is said politely (`cycleObject` and `cycleStep` in `SceneCanvas.shared.ts`, the live region in `SceneCanvas.tsx`).
+- ArrowLeft, ArrowUp (the viewport has focus): Picks the object before, wrapping from the first to the last, and the last with nothing selected; its name is said politely.
+- Enter (the viewport has focus and an object is selected): Hands the selected object to `onInspect`, where the app's inspector takes it, as a selection there does: its transform is edited in the inspector's fields, which take keys.
 - Click: Picks the object under the pointer, or clears the selection on nothing; a press on a handle goes to the handle.
-- Drag: On a handle, moves, rotates or scales the object; elsewhere turns the camera about its target. A right drag pans, the wheel zooms.
+- Drag: On a handle, moves, rotates or scales the object; elsewhere turns the camera about its target. A right drag pans, the wheel zooms. The handles are pointer only: from the keyboard a transform is edited in the inspector's fields (Enter).
 
 ## Words
 
