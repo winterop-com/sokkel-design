@@ -6,6 +6,14 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- clip-timeline: I trims the chosen clips' start to the playhead and O their end, held within the
+  source and the neighbors as a drag is and skipping locked tracks; no bracket key (principle 17).
+- scene-canvas: in the focused viewport the arrows pick the objects in turn, in the objects' order,
+  each name said politely, and Enter hands the selected object to the new `onInspect`; the handles
+  stay pointer only, and the spec says so.
+- tour: a backdrop takes the presses outside the spotlight, focus is trapped in the card and goes
+  back where it was when the tour ends, and a step's new `interactive` lets its target take presses.
+||||||| e9a8f01
 - Text contrast (the design review of 2026-12-10): `check.py` holds every text pair to 4.5:1 over
   the resolved paints, in every theme and scheme, with the pairs that failed when it came in listed
   in `tokens/contrast-baseline.json`, which only shrinks (1,345 then, 214 now). New tokens
