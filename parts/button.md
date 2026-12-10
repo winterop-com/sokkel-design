@@ -74,7 +74,7 @@ placed by its own position (`takesFinger`). Inside a group (`inGroup`), xs and s
 
 | Variant | Rest: ground / edge / ink | Hover |
 |---|---|---|
-| default | `primary` / none / `primary-foreground` | ground `primary/80`, which **replaces** the ground |
+| default | `primary` / none / `primary-foreground` | ground `primary-hover`, the paired fill that keeps `primary-foreground` at 4.5:1, which **replaces** the ground |
 | outline | `background` / `border` / inherit; dark: `input/30` / `input` | ground `hover`, ink `foreground` |
 | secondary | `secondary` / none / `secondary-foreground` | ground `mix(secondary, foreground 5%)` in oklch |
 | ghost | none / none / inherit | ground `hover`, ink `foreground` |
@@ -107,7 +107,7 @@ the `reason`, the `tooltip` and the `shortcut` (as `shortcutLabel` writes it).
   page beside the button, so a screen reader says it whether or not the tooltip is open
   (`IconButton`'s too). The spinner is
   hidden from a screen reader, and the button says `aria-busy`. The hover expressions stay in its
-  classes (`hover:bg-primary/80`); its parts test maps each paint expression to the class it
+  classes (`hover:bg-primary-hover`); its parts test maps each paint expression to the class it
   expects.
 - **sokkel-egui:** it reads `paints` (`button.<variant>.<state>.container`) and never mixes. The
   spinner is painted, with a repaint each frame (it should stand still when motion is reduced). A busy or reasoned button keeps its focus with

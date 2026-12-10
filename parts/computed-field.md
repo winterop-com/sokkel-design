@@ -16,7 +16,7 @@ Sources: sokkel-ui `packages/core/src/components/ComputedField.tsx` (`ComputedFi
 | Piece | What it is |
 |---|---|
 | field | parts/text-field's frame: label, description, help |
-| hint | `words.computed` beside the label, as parts/text-field's hint: `text.help` in `faint` |
+| hint | `words.computed` beside the label, as parts/text-field's hint: `text.help` in `muted-foreground` |
 | control | parts/text-field's input, read only, `tabIndex` -1, on `muted`: the value and its unit after a space, or `words.pending` as its placeholder |
 | whyIcon | A 14 calculator before the why, 6 before it, level with its first line |
 | why | The help: why the answer is what it is, `text.help` in `muted-foreground` |

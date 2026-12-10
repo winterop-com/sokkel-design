@@ -36,7 +36,7 @@ Sources: sokkel-ui `packages/core/src/components/DescriptionList.tsx (Descriptio
 - missing: A fact with no value: a dash in faint.
 - term at rest: ink `muted-foreground`, text `text.xs`.
 - value at rest: text `text.sm`.
-- value at missing: ink `faint`.
+- value at missing: ink `muted-foreground`.
 
 ## Keyboard
 
