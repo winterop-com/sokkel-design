@@ -6,6 +6,17 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- camera-control: every move and the zoom work from the keyboard. Two arrows held together on the
+  pad turn the camera on the diagonal between them, Home on the pad sends it home (zoomed out to the
+  start, as the home button does), and Enter or Space held on a zoom button zooms, as a press does.
+- picture-zones: with onSelect the zones' names are a list of one tab stop (the arrows move between
+  them, Home and End to the ends, Enter or Space picks, as a list's rows); drawing has a cursor the
+  arrows move (Shift five times as far) and Enter places a point at, finishing on the last point;
+  Escape still gives up. New words `cursor` and `placed`; `drawing` now says the keys.
+- detection-timeline: with onSeek the playhead is a slider, as playback-timeline's: the arrows step
+  (`step`, a second by default), Shift a tick, PageUp and PageDown ten steps, Home and End to the
+  ends. New word `position`.
+- Pin: sokkel-ui at 1aff05a (feat/keys-camera-zones-detection), where the three parts do so.
 - tags-field: Enter and the comma do nothing while an input method composes, as the composer's
   send does; text pasted with commas adds every part before the last comma in one change, where
   only the last was kept.

@@ -11,17 +11,18 @@ Sources: sokkel-ui `packages/core/src/components/PictureZones.tsx`.
 | container | A layer over the picture, taking no presses itself; inside a video player's picture it moves with the view. |
 | region | A closed shape through its points (in shares of the picture), filled in its tone at 12 percent and stroked 2 wide in it; picked, filled at 25 percent and stroked 3 wide. |
 | line | A line through its points, 2 wide in its tone, dashed 6 on and 4 off; picked, solid and 3 wide. |
-| name | The zone's name over its first point, 4 above it: text.2xs 450 in terminal-foreground on terminal/80, padded 4 across, rounded by radius-mini. |
+| name | The zone's name over its first point, 4 above it: text.2xs 450 in terminal-foreground on terminal/80, padded 4 across, rounded by radius-mini. With onSelect, and while nothing is drawn, the names are the options of a list of one tab stop (a listbox named by the zones word, each option chosen while its zone is picked), the tab stop on the zone the arrows last reached, else the picked one, else the first; a press on a name picks as a press on its zone does. |
 | handle | With onZonesChange, on each corner of the picked zone: a dot 12 across in terminal-foreground ringed 2 wide in terminal, centered on the corner. |
-| draw | With draw: a layer over the whole picture taking presses, a crosshair pointer, the hint at its bottom start (as the name's chip), each point added a dot 8 across in primary, and the path so far dashed 4 on and 3 off in primary. |
+| draw | With draw: a layer over the whole picture taking presses, a crosshair pointer, the hint at its bottom start (as the name's chip), each point added a dot 8 across in primary, the path so far dashed 4 on and 3 off in primary, and the cursor. |
+| cursor | With draw: a ring 16 across, 2 wide in primary and ringed 2 wide outside in terminal, centered on the point Enter places: in the middle of the picture at the start, moved by the arrows, and standing on each point a press adds. |
 
 ## Options
 
 - `zones`: Each zone: its id, name, kind (region or line), points and tone.
 - `selected`: The zone picked.
-- `onSelect`: Makes each zone pressable: a press picks it, or lets the picked one go.
+- `onSelect`: Makes each zone pressable: a press picks it, or lets the picked one go. The zones' names become a list of one tab stop: the arrows move between them and Enter picks, as a list's rows.
 - `onZonesChange`: Hears the zones with a corner moved, and makes the picked zone's corners handles to drag or move with the arrow keys.
-- `draw` (`region`, `line`): Draws a new zone of this kind, point by point.
+- `draw` (`region`, `line`): Draws a new zone of this kind, point by point: by presses, or by Enter at the cursor the arrows move.
 - `onDrawn`: Called with a drawn zone's points once it has enough: three for a region, two for a line.
 - `onDrawCancel`: Called when drawing is given up.
 
@@ -29,31 +30,40 @@ Sources: sokkel-ui `packages/core/src/components/PictureZones.tsx`.
 
 - handle: width `12`, height `12`. 
 - name: padX `4`, radius `radius-mini`. text.2xs at weight 450, as its paint says.
+- cursor: width `16`, height `16`. 
 
 ## States
 
 - rest: Each zone in its tone.
 - selected: The zone picked: heavier, its handles shown with onZonesChange.
-- drawing: A new zone being drawn: presses add points.
-- focus: Keyboard focus on a handle or the drawing layer: the focus ring.
+- drawing: A new zone being drawn: presses, or Enter at the cursor, add points.
+- focus: Keyboard focus on a zone's name, a handle or the drawing layer: the focus ring.
 
 ## Keyboard
 
-- Tab: Reaches each handle of the picked zone in turn, or the drawing layer.
+- Tab: Reaches the zones' list (with onSelect), each handle of the picked zone in turn, or the drawing layer.
+- ArrowDown, ArrowRight, ArrowUp, ArrowLeft (the zones' list has focus): Moves to the next zone's name (ArrowDown, ArrowRight) or the one before (ArrowUp, ArrowLeft), in the order the zones are given, stopping at the ends.
+- Home, End (the zones' list has focus): Moves to the first or the last zone's name.
+- Enter, Space (the zones' list has focus): Picks the zone, or lets the picked one go, as a press does.
 - ArrowLeft, ArrowRight, ArrowUp, ArrowDown (a handle has focus): Moves the corner a hundredth of the picture; with Shift, five.
-- Enter (drawing): Finishes the zone being drawn.
+- ArrowLeft, ArrowRight, ArrowUp, ArrowDown (drawing): Moves the cursor a hundredth of the picture; with Shift, five. The cursor's place is said.
+- Enter (drawing): Places a point at the cursor, and says it; where the last point stands, finishes the zone, as a double press does.
 - Escape (drawing): Gives up the zone being drawn.
+
+In sokkel-ui (`PictureZones.tsx`) the names are `role="option"` in a `role="listbox"` named by the zones word, with a roving tab stop as the asset grid's tiles have: the arrows and Home and End move the focus, Enter and Space call `onSelect` as a press on the zone does. While drawing, the layer keeps a cursor (`MIDDLE` at the start, moved by `NUDGE`, five times with Shift); a press adds its point and moves the cursor onto it, so Enter after presses finishes as before. Enter adds the cursor's point unless the last point stands there, which finishes; the cursor's place and each point placed are said in a polite live region, as the clip timeline says its moves.
 
 ## Words
 
 - `zones` (`pictureZones.zones`): "Zones"
 - `point` (`pictureZones.point`): "Point {place} of {zone}"
-- `drawing` (`pictureZones.drawing`): "Click to add points, then press Enter to finish"
+- `drawing` (`pictureZones.drawing`): "Click or press Enter to add points; Enter on the last point finishes"
+- `cursor` (`pictureZones.cursor`): "Cursor at {across} across, {down} down", the shares said as percentages ("Cursor at 50% across, 37% down")
+- `placed` (`pictureZones.placed`): "Point {place} placed"
 
 ## Where each renderer stands
 
-- sokkel-egui: built as of f75a8a6.
-- sokkel-tui, as of 8de9263: built. As its cells note says (c28): regions and lines over the app's
+- sokkel-egui: partial as of f75a8a6.
+- sokkel-tui, as of 8de9263: partial. As its cells note says (c28): regions and lines over the app's
   picture stepped through cells in the box's across and down and glyphs.json's line-rising and
   line-falling, in the tone's edge (picture-zones.<tone>.rest.container), picked in the heavy box's
   across and down, a line dashed two cells of three; a region's fill its tone's flat ground,
@@ -65,3 +75,8 @@ Sources: sokkel-ui `packages/core/src/components/PictureZones.tsx`.
   point by point with the hint and the ring round the layer, a press on the last point's cell or
   Enter finishing; presses picking a zone. The crosshair pointer is not asked for (no OSC 22). On
   the video sheet.
+
+## Drift
+
+- sokkel-egui, keys: keyboard: the zones' names as a list of one tab stop, and the drawing cursor with Enter placing a point at it. As of f75a8a6: not yet.
+- sokkel-tui, keys: keyboard: the zones' names as a list of one tab stop, and the drawing cursor with Enter placing a point at it. As of 8de9263: not yet.
