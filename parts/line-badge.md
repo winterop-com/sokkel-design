@@ -33,11 +33,11 @@ Sources: sokkel-ui `packages/core/src/components/LineBadge.tsx`.
 
 ## Paints
 
-- 1 at rest: ground `chart-1`, ink `chart-1-foreground`.
-- 2 at rest: ground `chart-2`, ink `chart-2-foreground`.
-- 3 at rest: ground `chart-3`, ink `chart-3-foreground`.
-- 4 at rest: ground `chart-4`, ink `chart-4-foreground`.
-- 5 at rest: ground `chart-5`, ink `chart-5-foreground`.
+- 1 at rest: ground `chart-1-badge`, ink `background`.
+- 2 at rest: ground `chart-2-badge`, ink `background`.
+- 3 at rest: ground `chart-3-badge`, ink `background`.
+- 4 at rest: ground `chart-4-badge`, ink `background`.
+- 5 at rest: ground `chart-5-badge`, ink `background`.
 - blue at rest: ground `kind-blue`, ink `background`.
 - green at rest: ground `kind-green`, ink `background`.
 - jade at rest: ground `kind-jade`, ink `background`.

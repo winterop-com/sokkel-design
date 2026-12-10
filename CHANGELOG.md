@@ -8,15 +8,15 @@ of their own (D4); a change to a part is a line here under its name.
 
 - Text contrast (the design review of 2026-12-10): `check.py` holds every text pair to 4.5:1 over
   the resolved paints, in every theme and scheme, with the pairs that failed when it came in listed
-  in `tokens/contrast-baseline.json`, which only shrinks (1,345 then, 227 now). New tokens
-  `primary-hover`, `critical-hover`, `chart-<n>-ink` and `chart-<n>-foreground`; the inks
+  in `tokens/contrast-baseline.json`, which only shrinks (1,345 then, 214 now). New tokens
+  `primary-hover`, `critical-hover`, `chart-<n>-ink` and `chart-<n>-badge`; the inks
   `primary-foreground`, `muted-foreground`, `critical-foreground`, `destructive`, `primary-ink`,
   `editor-gutter-ink`, the tone and kind inks and the new ones move per theme until they hold.
   Principle 3 says which text is quiet (`muted-foreground`) and which is not read (`faint`).
 - button, composer, message-composer: the primary hover is `primary-hover`, not a fade of the fill.
 - call-bar: leave's hover is `critical-hover`.
 - chip: the numbered hues write in `chart-<n>-ink`, their chosen wash and edge from it.
-- line-badge: a numbered hue's code is `chart-<n>-foreground` (preview).
+- line-badge: a numbered hue's block is `chart-<n>-badge`, the chart color deepened only where the page's ground needs it to read as the code's ink, so one row keeps one ink (preview).
 - stat, stat-panel, status-line: a change, a delta and a note in a tone take the tone's ink; the
   status line's error tone is `critical-ink`.
 - alert-ticker, board-item-panel, command-palette, computed-field, description-list, detail-pane,
