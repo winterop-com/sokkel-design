@@ -6,6 +6,7 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- rating: a choice wider than its room below md wraps, its rows a finger apart as its stars are.
 - Focus (the design-system review of 2026-12-10): the sixteen parts that kept a half-strength
   `ring/50` ring take the decided focus look, the outline in `ring`, `focus-ring-width` wide and
   `focus-ring-offset` off: outside on camera-control's pad, camera-wall's wake, color-field's area,
