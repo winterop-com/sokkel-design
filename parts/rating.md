@@ -28,7 +28,7 @@ Sources: sokkel-ui `packages/core/src/components/Rating.tsx`.
 
 ## Layout
 
-- phonePitch: `spacing-finger`. As a choice, below md each star and the room after it are a finger wide, so the finger squares meet rather than overlap: 26 between stars at sm (a 14 star padded 2), 20 at md (20 padded 2). Shown, the stars stay 2 apart. (sokkel-ui: `PHONE_GAP` and `FINGER_HIT` in `Rating.tsx`.)
+- phonePitch: `spacing-finger`. As a choice, below md each star and the room after it are a finger wide, so the finger squares meet rather than overlap: 26 between stars at sm (a 14 star padded 2), 20 at md (20 padded 2). A row wider than its room wraps, the rows as far apart, so the squares meet across rows as well (ten stars on a folded phone). Shown, the stars stay 2 apart. (sokkel-ui: `PHONE_GAP` and `FINGER_HIT` in `Rating.tsx`.)
 
 ## States
 
