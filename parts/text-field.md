@@ -64,7 +64,7 @@ edit cycle in `lib/edit` (a spinner while the save runs) draw it, each on its ow
 the field frame owns it.
 
 Other pieces: label `text.label` (15/20/500) in the ink around it; star `critical-ink`; the required
-word, the hint and the help and fallback in `text.help` (13/20/400), the hint in `faint` and the
+word, the hint and the help and fallback in `text.help` (13/20/400), the hint in `muted-foreground` and the
 others in `muted-foreground`; a `keyHint` in the code face in `muted-foreground`; description
 `text.body` in `muted-foreground`.
 

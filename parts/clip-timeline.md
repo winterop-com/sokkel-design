@@ -72,6 +72,10 @@ ends or a neighbor. A locked track's clips stay put, and it takes nothing from o
 - Enter or Space on a clip chooses it; with Shift, Cmd or Ctrl adds it or takes it away.
 - Left and Right move the playhead a frame (a second with Shift); Home and End to 0 and the length.
 - Alt with Left and Right moves the chosen clips a frame, all or none.
+- I trims the chosen clips' start to the playhead and O their end, the in and out points an editor
+  knows, held within the source and the neighbors as a drag is; a clip on a locked track, or one the
+  playhead stands beyond, stays put (`trimTo` in `ClipTimeline.tsx`). No bracket key is used
+  (principle 17).
 - S splits the chosen clips at the playhead; Delete or Backspace deletes them, Shift closing the gap.
 - Escape during a pointer drag puts the clip back.
 

@@ -19,7 +19,7 @@ Sources: sokkel-ui `packages/core/src/components/dashboard/StatPanel.tsx` (`Stat
 | spark | The trend as a faint area across the foot, 45 percent of the height (a quarter with a target) |
 | head | At least 28 tall, 10 across, 4 over, 4 between: title, change, info, menu, grid tools |
 | title | `text.xs` at 450, `muted-foreground`, two lines at most |
-| delta | An arrow (14) and the change in `text.xs` at 450, then what it is against; `good`, `critical` or `muted-foreground` |
+| delta | An arrow (14) and the change in `text.xs` at 450, then what it is against; `good-ink`, `critical-ink` or `muted-foreground` |
 | tool | 20 square, `radius-md`, `muted-foreground`: info (12) and the menu (14) |
 | value | `text.statistic`, tabular; the unit 4 after at `text.sm` and 450; no data in `text.detail-title`, `muted-foreground` |
 | note | `text.xs`, `muted-foreground` |
@@ -50,7 +50,7 @@ and the target between `targetRange`, or between 0 and the larger of the two.
 | focus (keyboard) | the cover: the focus outline in `ring`, inside the edge; a tool: the outline in `ring`, `focus-ring-offset` off, as the dashboard panel's tools |
 | inked | the value, its unit and trend in the reading's color (run time) |
 | filled | the tile in the reading's color, no edge, inks `on-fill` (90, 85 or 80 percent for the quieter ones) |
-| good / bad | the change in `good` / `critical` |
+| good / bad | the change in `good-ink` / `critical-ink` |
 | noData | No data in `text.detail-title`, `muted-foreground`; no unit, trend, change or meter |
 | loading | parts/dashboard-panel's |
 | failed | the failure and Retry in the value's place |

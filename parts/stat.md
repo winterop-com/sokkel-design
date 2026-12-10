@@ -13,7 +13,7 @@ Sources: sokkel-ui `packages/core/src/components/Stat.tsx`, `packages/core/src/c
 | dot | With dot: the color the app gives (a status's), small in plain, large in a tile. |
 | value | The number in tabular figures, its unit and the change after it on one baseline, 8 apart; 4 more above it in a tile. plain: text.page at 500; tile: text.statistic; lg: text.statistic-hero. |
 | unit | With unit: text.sm in muted-foreground. |
-| change | With change: an arrow up and right (or down and right for a change written with a minus), 14, then the change, text.xs at 450 in tabular figures, 2 apart: muted-foreground when good is not given, good when good, critical when not. |
+| change | With change: an arrow up and right (or down and right for a change written with a minus), 14, then the change, text.xs at 450 in tabular figures, 2 apart: muted-foreground when good is not given, good-ink when good, critical-ink when not. |
 | note | With note: under the number; plain, text.xs in faint; in a tile, text.help in muted-foreground, wrapping evenly. |
 | trend | With trend: a small chart under the number, 4 down, such as a sparkline. |
 
@@ -56,9 +56,9 @@ Sources: sokkel-ui `packages/core/src/components/Stat.tsx`, `packages/core/src/c
 - value at rest: text `text.page`, weight `500`.
 - unit at rest: ink `muted-foreground`, text `text.sm`.
 - change at rest: ink `muted-foreground`, text `text.xs`, weight `450`.
-- change at good: ink `good`.
-- change at bad: ink `critical`.
-- note at rest: ink `faint`, text `text.xs`.
+- change at good: ink `good-ink`.
+- change at bad: ink `critical-ink`.
+- note at rest: ink `muted-foreground`, text `text.xs`.
 
 ## Keyboard
 
