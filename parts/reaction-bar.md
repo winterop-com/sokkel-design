@@ -37,7 +37,7 @@ the bar) or `onAddReaction` (the app's own), `bar`.
 | State | Paint |
 |---|---|
 | hover | a reaction or the more button on `hover`, the more icon `foreground`; a chip or the add button edged `border-strong`, the add icon `foreground` |
-| focus (keyboard) | a reaction or the more button: the focus outline in `ring`, `focus-ring-width`, drawn `focus-ring-offset` inside the circle, beside a given reaction's pressed ring; a chip or the add button: a `focus-ring-width` ring in `ring/50`, no offset |
+| focus (keyboard) | a reaction or the more button: the focus outline in `ring`, `focus-ring-width`, drawn `focus-ring-offset` inside the circle, beside a given reaction's pressed ring; a chip or the add button: the same outline drawn `focus-ring-offset` inside it (`outline-offset-focus-inset`, `ReactionBar.tsx`), since the row scrolls sideways and would clip one drawn outside |
 | pressed | a given quick reaction on `primary/12` with a 1 wide `primary/60` ring |
 | open | the more button on `hover`, the add button edged `border-strong` |
 | chip rest | `muted` ground, no edge, `muted-foreground` ink |

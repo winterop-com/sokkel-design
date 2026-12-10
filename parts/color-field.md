@@ -39,7 +39,7 @@ Sources: sokkel-ui `packages/core/src/components/ColorField.tsx`, `packages/core
 - rest: The color written and shown in its swatch.
 - open: The picker open under the frame.
 - unreadable: Text that is not a color: the value kept as it was, the issue said once the field is left.
-- focus: Keyboard focus on the area, the hue thumb or a swatch: the focus ring.
+- focus: Keyboard focus on the area, the hue thumb or a swatch: the focus outline in ring, focus-ring-width wide, focus-ring-offset outside it. (sokkel-ui: `focus-visible:outline-focus outline-offset-focus outline-ring` on the area, the thumbs and the swatches, `ColorField.tsx`.)
 
 ## Keyboard
 

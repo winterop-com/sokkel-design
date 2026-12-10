@@ -28,7 +28,7 @@ Sources: sokkel-ui `packages/core/src/components/PictureZones.tsx`.
 
 ## Sizes
 
-- handle: width `12`, height `12`. 
+- handle: width `12`, height `12`, phoneHitArea `spacing-finger`. Below md a finger-square hit area centered on the handle (FINGER_AREA in lib/finger), drawn no larger. The corners stand where the zone puts them, so where two stand closer than a finger their areas cross and the one drawn later takes the press.
 - name: padX `4`, radius `radius-mini`. text.2xs at weight 450, as its paint says.
 - cursor: width `16`, height `16`. 
 
@@ -37,7 +37,7 @@ Sources: sokkel-ui `packages/core/src/components/PictureZones.tsx`.
 - rest: Each zone in its tone.
 - selected: The zone picked: heavier, its handles shown with onZonesChange.
 - drawing: A new zone being drawn: presses, or Enter at the cursor, add points.
-- focus: Keyboard focus on a zone's name, a handle or the drawing layer: the focus ring.
+- focus: Keyboard focus on a zone's name, a handle or the drawing layer: the focus outline in ring, focus-ring-width wide, focus-ring-offset outside a name or a handle and inside the drawing layer, which fills the picture. (sokkel-ui: `outline-offset-focus` on a name and a handle, `outline-offset-focus-inset` on the drawing layer, `PictureZones.tsx`.)
 
 ## Keyboard
 

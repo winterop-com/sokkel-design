@@ -59,9 +59,18 @@ once per frame. Never scale a whole part.
 ### 5. Finger-sized targets below the phone breakpoint
 
 **Rule.** Below 768 every press target is at least `spacing-finger` (44) tall, and a square one 44
-wide. A bare trigger takes a finger-sized hit area without growing. **Why.** A finger is not a
-pointer. **Renderer.** Read the window's width each frame and apply the part's `phoneMinHeight`.
-egui knows the width from the available rect.
+wide. A target drawn smaller (a bare trigger, a star, a small chip, a zone's handle, a timeline's
+lane) takes a finger-sized hit area without growing: a finger square centered on it
+(`phoneHitArea`), or, where neighbours stand beside it closer than a finger, a finger tall across
+its own width (`phoneHitHeight`). Neighbours' areas meet rather than overlap: targets in a row or a
+stack stand a finger apart below 768 (a rating's stars, a timeline's lanes), so each area ends where
+the next begins. Only targets the part does not place (a zone's corners, where the zone puts them)
+may come closer, and there the one drawn later takes the press. **Why.** A finger is not a pointer,
+and two areas laid over each other give a press to the wrong one. **Renderer.** Read the window's
+width each frame and apply the part's `phoneMinHeight`, `phoneHitArea` and `phoneHitHeight`.
+sokkel-ui draws the area as an invisible `::after` (`FINGER_HIT`, `FINGER_AREA` and `FINGER_TALL`
+in `lib/finger`). egui knows the width from the available rect, and widens a widget's response
+rect without drawing it larger.
 
 ### 6. Desktop first, every form factor working
 

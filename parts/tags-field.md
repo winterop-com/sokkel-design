@@ -12,8 +12,8 @@ Sources: sokkel-ui `packages/core/src/components/TagsField.tsx`, `packages/core/
 | frame | At least the control's height, wrapping, 4 apart, padded 6 across and 4 down, on field, edged in input, rounded by radius-control: the chips, then the input taking the rest of the line, never narrower than 96. Focused, edged and ringed 1 in ring; with an issue, edged in critical at 80 percent. |
 | chip | Each tag as parts/chip with its remove button, named by remove. |
 | input | 24 tall, padded 4 across, at text.sm, no frame of its own; the placeholder only while there are no tags. |
-| suggestions | While the text matches suggestions not in already: a list under the frame, 4 below it, of up to six, padded 4, on popover, edged in border, rounded by radius-control, with a pop shadow; each padded 8 across and 4 down, the marked one on hover. |
-| option | A suggestion in the list: padded 8 across and 4 down, rounded by radius-mini, on the hover ground while marked or under the pointer. |
+| suggestions | While the text matches suggestions not in already: a list under the frame, 4 below it, of up to six, on the popup layer (layer-popover), wearing every popup's look (popover ground, radius-surface, a 1px border-strong edge, elevation-pop) and padded 4. |
+| option | A suggestion in the list, a row as every list of choices draws it: density.control tall and a finger tall below 768, padded 6 across and 2 down, at text.body, rounded by radius-md; marked by the arrows or the pointer, on accent in accent-foreground. |
 
 ## Options
 
@@ -28,14 +28,15 @@ Sources: sokkel-ui `packages/core/src/components/TagsField.tsx`, `packages/core/
 
 - frame: padX `6`, padY `4`, gap `4`, radius `radius-control`. 
 - input: height `24`, text `text.sm`. 
+- option: height `density.control`, padX `6`, padY `2`, text `text.body`, radius `radius-md`, phoneMinHeight `spacing-finger`. A row of a select's list, a menu's or the combobox's.
 
 ## States
 
 - rest: The tags and the input.
 - focus: The input focused: the frame edged and ringed in ring.
 - suggesting: Suggestions open under the frame.
-- hover: The pointer over a suggestion: on the hover ground.
-- marked: A suggestion marked with the arrow keys: on the hover ground, taken by Enter.
+- hover: The pointer over a suggestion marks it, as the arrows do: marked's paint.
+- marked: A suggestion marked by the arrow keys or the pointer: on accent in accent-foreground, as every list of choices highlights, and taken by Enter.
 - refused: A tag in already or past max: not added, the issue said.
 - disabled: Turned off.
 
@@ -44,7 +45,8 @@ Sources: sokkel-ui `packages/core/src/components/TagsField.tsx`, `packages/core/
 - Enter (the input has focus): Adds what is typed, or the marked suggestion. Not while an input method composes.
 - , (the input has focus): Adds what is typed. Not while an input method composes. Text pasted with commas adds each part before the last comma in one change, each checked against the ones before it.
 - Backspace (the input is empty): Takes the last tag off.
-- ArrowDown, ArrowUp (suggestions are open): Marks the next or the previous suggestion.
+- ArrowDown, ArrowUp (suggestions are open): Marks the next or the previous suggestion, stopping at the first and the last, as every list of choices does; ArrowUp with none marked marks the last.
+- Home, End (suggestions are open): Marks the first or the last suggestion.
 - Escape (suggestions are open): Clears what is typed, closing the suggestions.
 
 ## Words
@@ -53,6 +55,10 @@ Sources: sokkel-ui `packages/core/src/components/TagsField.tsx`, `packages/core/
 - `duplicate` (`tagsField.duplicate`): "{tag} is in already"
 - `full` (`tagsField.full`): "{'one': 'Up to 1 tag', 'other': 'Up to {count} tags'}"
 - `suggestions` (`tagsField.suggestions`): "Suggestions"
+
+## In sokkel-ui
+
+`TagsField.tsx`: the suggestions wear `POPUP` (`lib/popup`) on `z-popover`; each row is `min-h-(--density-control)` with `bg-accent text-accent-foreground` while marked, the pointer marking the row it is over; `markAfter` in `TagsField.shared.ts` stops the arrows at the ends and takes Home and End.
 
 ## Where each renderer stands
 

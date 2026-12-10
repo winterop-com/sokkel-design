@@ -72,6 +72,7 @@ others in `muted-foreground`; a `keyHint` in the code face in `muted-foreground`
 
 - Tab focuses the control. When there is an issue, the next Tab reaches the issue mark, a button.
 - Enter calls `onEnter` and Escape calls `onEscape` (one-line input only).
+- Keyboard focus on the mark draws the focus outline in `ring`, `focus-ring-width` wide, `focus-ring-offset` inside it (`outline-offset-focus-inset`, `IssueMark.tsx`), as the filter chip's remove draws it inside its chip.
 - On the mark, Enter or Space opens the popover. Escape closes it, and focus stays where it was.
 - A press on the label focuses the control, even a control a label does not focus by itself (an
   editor drawn as text).
