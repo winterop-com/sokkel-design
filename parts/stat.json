@@ -107,7 +107,13 @@
             "good": {"ink": "good-ink"},
             "bad": {"ink": "critical-ink"}
         },
-        "note": {"rest": {"ink": "muted-foreground", "text": "text.xs", "note": "plain; in a tile text.help in muted-foreground."}}
+        "note": {
+            "rest": {
+                "ink": "muted-foreground",
+                "text": "text.xs",
+                "note": "plain; in a tile text.help in muted-foreground."
+            }
+        }
     },
     "keyboard": [
         {"keys": ["Tab"], "does": "Reaches the tile when it is a control."},
