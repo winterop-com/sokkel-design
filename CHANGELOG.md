@@ -6,6 +6,9 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- sokkel-egui at 2cd5396 (#57): button now takes inGroup (Button::grouped), the control's full
+  corner at every size with only the group's outer corners rounded and one shared edge between
+  neighbours.
 - sokkel-egui at 146be08 (#48): select now draws its groups named over their options and an
   option listed as a name in the code face with a muted detail; chart draws the treemap as ECharts'.
 - sokkel-egui at f53d164 (#34): property-row still built, now centering a one-line control on its
