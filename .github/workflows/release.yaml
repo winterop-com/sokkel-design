@@ -1,0 +1,58 @@
+name: release
+
+# Tags and releases the contract when index.json's version moves on main: the tag vX.Y.Z on the
+# commit that moved it, and a GitHub release whose notes are that version's CHANGELOG.md section.
+# A version that already has its tag is left alone, so a rerun or an unrelated change to index.json
+# does nothing.
+on:
+    workflow_dispatch:
+    push:
+        branches: [main]
+        paths: [index.json]
+
+permissions:
+    contents: read
+
+concurrency:
+    group: release
+    cancel-in-progress: false
+
+jobs:
+    release:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - id: version
+              run: |
+                  version="$(jq -r .version index.json)"
+                  if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+                      echo "index.json's version is not X.Y.Z: $version" >&2
+                      exit 1
+                  fi
+                  echo "version=$version" >> "$GITHUB_OUTPUT"
+            - id: tagged
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  VERSION: ${{ steps.version.outputs.version }}
+              run: |
+                  if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/v${VERSION}" --silent 2>/dev/null; then
+                      echo "v${VERSION} is tagged already"
+                      echo "done=true" >> "$GITHUB_OUTPUT"
+                  else
+                      echo "done=false" >> "$GITHUB_OUTPUT"
+                  fi
+            - if: steps.tagged.outputs.done == 'false'
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  VERSION: ${{ steps.version.outputs.version }}
+              run: |
+                  awk -v head="## ${VERSION}" '$0 == head {f=1; next} /^## / {if (f) exit} f' CHANGELOG.md > notes.md
+                  if ! grep -q '[^[:space:]]' notes.md; then
+                      echo "CHANGELOG.md has no section for ${VERSION}" >&2
+                      exit 1
+                  fi
+                  gh release create "v${VERSION}" --target "${GITHUB_SHA}" --title "${VERSION}" --notes-file notes.md --latest
