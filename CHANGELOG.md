@@ -6,6 +6,18 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- camera-control: every move and the zoom work from the keyboard. Two arrows held together on the
+  pad turn the camera on the diagonal between them, Home on the pad sends it home (zoomed out to the
+  start, as the home button does), and Enter or Space held on a zoom button zooms, as a press does.
+- picture-zones: with onSelect the zones' names are a list of one tab stop (the arrows move between
+  them, Home and End to the ends, Enter or Space picks, as a list's rows); drawing has a cursor the
+  arrows move (Shift five times as far) and Enter places a point at, finishing on the last point;
+  Escape still gives up. New words `cursor` and `placed`; `drawing` now says the keys.
+- detection-timeline: with onSeek the playhead is a slider, as playback-timeline's: the arrows step
+  (`step`, a second by default), Shift a tick, PageUp and PageDown ten steps, Home and End to the
+  ends. New word `position`.
+- Pin: sokkel-ui at c37e4b8 (feat/keys-camera-zones-detection), where the three parts do so.
+||||||| e9a8f01
 - clip-timeline: I trims the chosen clips' start to the playhead and O their end, held within the
   source and the neighbors as a drag is and skipping locked tracks; no bracket key (principle 17).
 - scene-canvas: in the focused viewport the arrows pick the objects in turn, in the objects' order,
