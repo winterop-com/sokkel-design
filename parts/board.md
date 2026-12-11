@@ -76,6 +76,22 @@ or column at 40 percent, a copy following the pointer, the zone washed, the line
 | assignee | Assigned to {name} | `boardCard.assignee` |
 | collapse, expand | Fold the lane, Unfold the lane | `boardLane.collapse`, `boardLane.expand` |
 
+## Cells
+
+In a terminal the columns are 34 columns wide (288 px) and a column apart, each on its wash the
+board's whole height; only whole columns are drawn and the board scrolls across to the focus. The
+head is one row: the title cut first, the count as a chip (`count/limit`, the over wash past it),
+the grip at its end with column moves. Cards stand a column in from the column's sides with no row
+between them: a box in `border-strong` on `card`, padded a column and a blank row at regular, its
+rows the code with the menu's ellipsis, the title in bold on up to `titleLines` rows, the labels on
+one row and the foot (the due date after `clock`, tinted once passed and on the day; the counts;
+the assignee's name at the end). Selection draws the edge in `primary`, focus in the focus outline's
+color; with no color, focus reverses the top edge and selection marks the start edge. An empty
+zone's words stand in a dashed box. With lanes the heads row and a rule under it stay in view; each
+lane is a head row (fold button, bold title, count) over its cells. A cell has no drag: a card is
+carried by the keyboard (Space, the arrows, Space or Enter, Escape), a row of `rule-heavy` showing
+where it lands, and stays in its lane; not carrying, the arrows move focus between cards.
+
 ## Renderer-specific
 
 sokkel-ui: dnd-kit through `DragDrop` (a mouse drags after a few pixels, a finger after holding
@@ -88,3 +104,7 @@ the drag's context, sets `--board-column`, and lays out its children: the column
 sokkel-egui (2cd5396) draws columns, their heads without a limit, an empty column's words, and
 cards with the title, due date, assignee and hover menu, dragged by the pointer. Not yet: the code,
 labels, counts, the limit, lanes, selection, the grips and keys, locks, `canDrop` and moving columns.
+
+sokkel-tui (4ab8d2b) draws the board as its cells say. Not yet: a column's foot (Add item),
+carrying a card into another lane, and a pointer drag (a cell has none; a press opens a card, its
+menu or a lane's fold).
