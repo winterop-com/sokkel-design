@@ -6,6 +6,9 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- board: a `cells` section, as sokkel-tui draws it: columns of 34 a column apart, the cards' rows,
+  the empty zone's dashed box, lanes under a heads row, and carrying a card by the keyboard.
+- toast and board: sokkel-tui records them (the toast built, the board partial).
 - board: option `align`: `stretch` (the default) or `start`, a column only as tall as its cards.
 - board: the board lays out its columns, side by side 12 apart and as tall as it is, where the app
   set them in a row; `lanes` stacks the new heads row (`BoardHeads`) and the lanes 4 apart. New
