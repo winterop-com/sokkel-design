@@ -6,6 +6,10 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+## 0.41.2
+
+- No change to the contract: sokkel-ui 0.41.2 adds `useHashRoute`, a hook that draws nothing.
+
 ## 0.41.1
 
 - status-line: a server among the facts (`StatusServer`): its state's dot and its name, and the
