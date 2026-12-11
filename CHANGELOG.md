@@ -6,6 +6,16 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- status-line: a server among the facts (`StatusServer`): its state's dot and its name, and the
+  state's words after it while the server is neither well nor being asked, in parts/server-menu's
+  states, colors and words (`serverMenu.up`, `serverMenu.down`, `serverMenu.checking`). New pieces
+  `server`, `serverDot`, `serverState`, sizes `server` and `serverDot`, states `serverUp`,
+  `serverDown` and `serverChecking`. Records sokkel-egui and sokkel-tui drift.
+- table: row actions drawn with their label (`inline: 'label'`), the end column as wide as the
+  widest row's; `inlineActions`, `hover` (the default) or `always`; and an action's `reason`, which
+  shuts it and is said under its label in the menu and in its row button's tooltip. Records
+  sokkel-egui and sokkel-tui drift.
+
 ## 0.41.0
 
 - Contrast: every text pair reads at 4.5:1 in every theme and scheme, and
