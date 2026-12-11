@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+## 0.41.0
+
 - board: a `cells` section, as sokkel-tui draws it: columns of 34 a column apart, the cards' rows,
   the empty zone's dashed box, lanes under a heads row, and carrying a card by the keyboard.
 - toast and board: sokkel-tui records them (the toast built, the board partial).
