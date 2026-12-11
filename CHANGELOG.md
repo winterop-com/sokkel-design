@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+## 0.41.1
+
 - status-line: a server among the facts (`StatusServer`): its state's dot and its name, and the
   state's words after it while the server is neither well nor being asked, in parts/server-menu's
   states, colors and words (`serverMenu.up`, `serverMenu.down`, `serverMenu.checking`). New pieces
