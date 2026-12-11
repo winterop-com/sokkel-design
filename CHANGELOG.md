@@ -13,8 +13,9 @@ of their own (D4); a change to a part is a line here under its name.
   `serverDown` and `serverChecking`. Records sokkel-egui and sokkel-tui drift.
 - table: row actions drawn with their label (`inline: 'label'`), the end column as wide as the
   widest row's; `inlineActions`, `hover` (the default) or `always`; and an action's `reason`, which
-  shuts it and is said under its label in the menu and in its row button's tooltip. Records
-  sokkel-egui and sokkel-tui drift.
+  shuts it and is said under its label in the menu and in its row button's tooltip. With
+  `inlineActions` always, a stacked row draws them too, before its menu. Records sokkel-egui and
+  sokkel-tui drift.
 
 ## 0.41.0
 
