@@ -8,7 +8,7 @@ toasts stack in front with the older ones peeking behind, and open into a column
 or focus. A state that holds is a [banner](banner.md), and a failure a person must act on a
 [problem](problem.md), never a toast. The structured spec is [`toast.json`](toast.json).
 
-Status: preview. Its words, options and keys are held; its sizes and paints may still move.
+Status: stable. Its words, options, keys, sizes, paints and layout are held.
 
 Sources: sokkel-ui `packages/core/src/components/ui/toast.tsx` (`Toaster`, `toast`,
 `createToastManager`, and the pieces `Toast`, `ToastContent`, `ToastTitle`, `ToastDescription`,
@@ -20,7 +20,7 @@ Sources: sokkel-ui `packages/core/src/components/ui/toast.tsx` (`Toaster`, `toas
 |---|---|
 | region | The window's bottom end corner, 16 in, at most 384 wide (below 640 the window less 16 at each side); named `words.region`, announced politely, reached with F6 |
 | toast | One card on `popover` in `popover-foreground`, a 1px `border` edge, `radius-surface`, `elevation-pop` |
-| mark | With a type, 16 square: a circled check (success), info (info), a triangle (warning), an octagon with an x (error, in `destructive`) or the spinner (loading) |
+| mark | With a type, 16 square, in its type's ink as the banner's tones: a circled check in `good-ink` (success), info in `info-ink` (info), a triangle in `warning-ink` (warning), an octagon with an x in `critical-ink` (error), or the spinner in the card's ink (loading) |
 | title | The app's title, at weight 450 |
 | description | The app's line under it, 4 apart, in `muted-foreground` |
 | action | With `actionProps`, one control after the words: parts/button, outline, sm |
@@ -61,6 +61,17 @@ way it goes (or the way it was swiped) over 500 ms, and all of it is stilled whe
 | Tab | Reaches each toast, then its action and close, newest first | focus is in the toasts |
 | Escape | Closes the toast that has focus, or holds it | focus is in a toast |
 | Enter, Space | Presses the action or the close | it has focus |
+
+## Cells
+
+The toasts stand over the page in its bottom end corner, 1 column in and 1 row above the status
+line, at most 46 columns wide (the window less 2 where narrower). Each toast is a box in
+`border-strong` on `popover` with no shadow: a head row with the type's icon (`circle-alert` for
+error), the title cut with the ellipsis where it does not fit (said whole in the status line's note
+while it has focus), the action at sm and the close (3 columns); the description under it in
+`muted-foreground`, up to 3 lines. Stacked toasts are whole boxes, the newest at the bottom, with
+no peek. The timeout holds while focus is in the toasts; a terminal reports no hover and no swipe.
+A high priority toast is also said in the status line's note.
 
 ## Words
 
