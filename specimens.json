@@ -466,6 +466,27 @@
             "shows": "The pointer over running: the accent wash and its ink."
         },
         {
+            "id": "Primitives/Feedback/Toast/Plain",
+            "part": "toast",
+            "matrix": "full",
+            "canvas": [480, 240],
+            "shows": "A toast with no type: Rules saved, its description, and the close."
+        },
+        {
+            "id": "Primitives/Feedback/Toast/Error With Action",
+            "part": "toast",
+            "matrix": "full",
+            "canvas": [480, 240],
+            "shows": "import-orders failed with error's mark in destructive, its description and View run, an outline action."
+        },
+        {
+            "id": "Primitives/Feedback/Toast/Stacked",
+            "part": "toast",
+            "matrix": "full",
+            "canvas": [480, 320],
+            "shows": "Three toasts stacked, the loading one in front and the warning and info peeking behind it, smaller."
+        },
+        {
             "id": "Primitives/Overlays/Tooltip/Opened",
             "part": "tooltip",
             "matrix": "full",

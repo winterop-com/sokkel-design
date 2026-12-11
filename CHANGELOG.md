@@ -6,6 +6,10 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- toast (new, preview): the library's one toast, as sokkel-ui draws it on Base UI: its type's mark,
+  title, description, one action and the close; the timeout held while the reader is on the toasts;
+  the stack and its open column; F6, Tab and Escape; words `close` and the new `region`, the name
+  of the region a screen reader says on reaching it. Its motion stills when motion is reduced.
 - open-questions: the terminal add-on (`TerminalView`, `Terminal`) is in the scope list, an engine
   add-on as the maps are; the toast and the board are specified next round.
 - rating: a choice wider than its room below md wraps, its rows a finger apart as its stars are.
