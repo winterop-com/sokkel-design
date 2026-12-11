@@ -36,7 +36,7 @@ Sources: sokkel-ui `packages/core/src/components/board/` (`Board`, `BoardDrop`, 
 
 ## Options
 
-`onMove`, `canDrop` and `onColumnMove` on the board; `columnWidth` (288); `lanes`, which lays the board out as its heads then its lanes; a column's `limit`,
+`onMove`, `canDrop` and `onColumnMove` on the board; `columnWidth` (288); `lanes`, which lays the board out as its heads then its lanes; `align` (`stretch`, the default, or `start`, each column only as tall as its cards); a column's `limit`,
 `empty`, `foot` and `locked`; a card's `selected`, `onSelect`, `menu`, `titleLines` (1 to 4, 3 by
 default) and `locked`; a lane's `collapsed` with `onCollapsedChange`. A locked column or zone
 neither gives nor takes a card, and no column crosses a locked one.
