@@ -466,6 +466,27 @@
             "shows": "The pointer over running: the accent wash and its ink."
         },
         {
+            "id": "Patterns/Board/Cards",
+            "part": "board",
+            "matrix": "full",
+            "canvas": [360, 720],
+            "shows": "Cards from a title alone to the fullest: a code, labels, the due date overdue and due today, a finished one, and the selected card."
+        },
+        {
+            "id": "Patterns/Board/Columns",
+            "part": "board",
+            "matrix": "full",
+            "canvas": [1000, 600],
+            "shows": "Three columns: an empty one with its words, one under its limit, and In progress past its limit of two, its count in the warning tone; each with an Add item foot."
+        },
+        {
+            "id": "Apps/Board/Swimlanes",
+            "part": "board",
+            "matrix": "pair",
+            "canvas": [1280, 800],
+            "shows": "The board in lanes by project: each lane's header with its fold button and count, its cells under the columns' heads."
+        },
+        {
             "id": "Primitives/Feedback/Toast/Plain",
             "part": "toast",
             "matrix": "full",

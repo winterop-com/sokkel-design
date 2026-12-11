@@ -6,6 +6,10 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- board (new, stable): the board as sokkel-ui draws it: columns with their head, count and limit,
+  zones, an empty zone's words (now in `muted-foreground`), the foot; cards with their code, title,
+  labels, due date, counts, assignee, grip and menu; lanes; dragging cards and columns by pointer and
+  keyboard, locks and `canDrop`; words from `boardCard`, `boardColumn`, `boardGrip` and `boardLane`.
 - toast (new, stable): the library's one toast, as sokkel-ui draws it on Base UI: its type's mark in
   the type's ink (good, info, warning and critical inks, as the banner's tones), title, description,
   one action and the close; its cell form for terminals; the timeout held while the reader is on the toasts;
