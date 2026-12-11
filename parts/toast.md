@@ -21,7 +21,7 @@ Sources: sokkel-ui `packages/core/src/components/ui/toast.tsx` (`Toaster`, `toas
 | region | The window's bottom end corner, 16 in, at most 384 wide (below 640 the window less 16 at each side); named `words.region`, announced politely, reached with F6 |
 | toast | One card on `popover` in `popover-foreground`, a 1px `border` edge, `radius-surface`, `elevation-pop` |
 | mark | With a type, 16 square: a circled check (success), info (info), a triangle (warning), an octagon with an x (error, in `destructive`) or the spinner (loading) |
-| title | The app's title, at weight 500 |
+| title | The app's title, at weight 450 |
 | description | The app's line under it, 4 apart, in `muted-foreground` |
 | action | With `actionProps`, one control after the words: parts/button, outline, sm |
 | close | Last: an icon button, ghost, square at sm, with an x, named `words.close`, its hit area 8 beyond it |
