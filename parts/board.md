@@ -19,7 +19,7 @@ Sources: sokkel-ui `packages/core/src/components/board/` (`Board`, `BoardDrop`, 
 
 | Piece | What it is |
 |---|---|
-| board | The scrolling ground; it scrolls toward an edge a card is carried near |
+| board | The scrolling ground and its layout: the columns side by side 12 apart, as tall as the board; with `lanes`, the heads then the lanes 4 apart. It scrolls toward an edge a card is carried near |
 | column | `columnWidth` (288) wide on `muted/50` (`muted/30` in dark), `radius-surface`: head, zone, foot |
 | head | Icon, title (one line, cut short), count; the app's actions, then the grip when columns move |
 | count | A chip: the count, or count / limit; past the limit in the warning tone; its tooltip `limit` or `over` |
@@ -32,10 +32,11 @@ Sources: sokkel-ui `packages/core/src/components/board/` (`Board`, `BoardDrop`, 
 | labels | Small chips, each in its kind's wash and ink |
 | cardFoot | Due date (critical-ink once passed, warning-ink on the day), comment and checklist counts (good-ink once all done), the assignee |
 | laneHead, laneToggle, lane | A header that stays in view, its fold button, title and count; the lane's cells 12 apart |
+| heads | With lanes, the columns' heads in a row over the lanes on the background, each with a rule under it, staying in view as the board scrolls down |
 
 ## Options
 
-`onMove`, `canDrop` and `onColumnMove` on the board; `columnWidth` (288); a column's `limit`,
+`onMove`, `canDrop` and `onColumnMove` on the board; `columnWidth` (288); `lanes`, which lays the board out as its heads then its lanes; a column's `limit`,
 `empty`, `foot` and `locked`; a card's `selected`, `onSelect`, `menu`, `titleLines` (1 to 4, 3 by
 default) and `locked`; a lane's `collapsed` with `onCollapsedChange`. A locked column or zone
 neither gives nor takes a card, and no column crosses a locked one.
@@ -78,9 +79,9 @@ or column at 40 percent, a copy following the pointer, the zone washed, the line
 ## Renderer-specific
 
 sokkel-ui: dnd-kit through `DragDrop` (a mouse drags after a few pixels, a finger after holding
-still, the keyboard from a grip; dnd-kit's live region says each move). `Board` holds no layout of
-its own: it is the scroller and the drag's context, and sets `--board-column`; the app places the
-columns (the examples in a row 12 apart). A card's control is a button covering it.
+still, the keyboard from a grip; dnd-kit's live region says each move). `Board` is the scroller and
+the drag's context, sets `--board-column`, and lays out its children: the columns in a row, or with
+`lanes` a `BoardHeads` and the `BoardLane`s stacked. A card's control is a button covering it.
 
 ## Drift
 

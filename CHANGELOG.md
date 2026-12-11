@@ -6,6 +6,9 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- board: the board lays out its columns, side by side 12 apart and as tall as it is, where the app
+  set them in a row; `lanes` stacks the new heads row (`BoardHeads`) and the lanes 4 apart. New
+  piece `heads`, option `lanes`, layout `laneGap`.
 - board (new, stable): the board as sokkel-ui draws it: columns with their head, count and limit,
   zones, an empty zone's words (now in `muted-foreground`), the foot; cards with their code, title,
   labels, due date, counts, assignee, grip and menu; lanes; dragging cards and columns by pointer and
