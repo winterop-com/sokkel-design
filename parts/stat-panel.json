@@ -334,6 +334,12 @@
             "what": "not built yet",
             "spec": "This spec.",
             "today": "As of ebf2a56, StatPanel draws the tile (112, 144 with a target meter), thresholds and color with colorMode value, background and none, the sparkline across the foot, the delta with its arrow in its tone, info, the value with format or decimals and grouped thousands, the unit, the note, no data, and the target meter. Not yet: compared after the delta, the menu, href and onSelect (the tile as one link or button), loading, error with Retry, stale; the title on one line cut short (spec up to two, its whole text on hover); the sparkline at 45 percent with a target too (spec a quarter); and words.target (Target is fixed)."
+        },
+        {
+            "renderer": "sokkel-egui",
+            "what": "a filled tile's ground (the contrast round)",
+            "spec": "The ground is the tone's ink as a gradient (in dark, the tone mixed 45 then 34 percent into background); faded text in on-fill at 90 percent.",
+            "today": "As of ebf2a56, drawn on the earlier gradient, the tone mixed 92 percent with on-fill (in dark, 80 and 62 percent into background), where on-fill fell below 4.5:1."
         }
     ]
 }
