@@ -8,6 +8,14 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## 0.41.0
 
+- Contrast: every text pair reads at 4.5:1 in every theme and scheme, and
+  `tokens/contrast-baseline.json` is empty (214 pairs). stat-panel: a filled tile stands on its
+  tone's ink (in dark, the tone 45 then 34 percent into background), faded text at on-fill/90.
+  line-badge: the kind hues on their ink. departure-board: the mark on warning-ink. button: link in
+  primary-ink. axis-gizmo: letters in on-fill. dock-layout: the drop edge's words, and
+  message-composer: an empty send and chevron, in muted-foreground. segmented and yes-no-field: the
+  chosen ground in dark at input/50. track-layer: clusters at 86 percent foreground. Each records
+  sokkel-egui drift.
 - board: a `cells` section, as sokkel-tui draws it: columns of 34 a column apart, the cards' rows,
   the empty zone's dashed box, lanes under a heads row, and carrying a card by the keyboard.
 - toast and board: sokkel-tui records them (the toast built, the board partial).
