@@ -32,7 +32,7 @@ away), `yesOnly` (off), `description`, `help`, `error`, `issues`, `disabled` (of
 |---|---|
 | rest | Unanswered: options in `muted-foreground`, neither pressed, `words.unanswered` beside |
 | hover | An option that is not the answer: `foreground/5` ground, `foreground` ink; Clear: parts/button's ghost hover |
-| chosen | The answer: `card` ground (`input/70` in dark), `foreground`, 500, a 1px `border-strong` ring (`input` in dark), the node shadow in light |
+| chosen | The answer: `card` ground (`input/50` in dark), `foreground`, 500, a 1px `border-strong` ring (`input` in dark), the node shadow in light |
 | keyFocus | An option: the focus outline in `ring`, `focus-ring-width`, 1 off; Clear: parts/button's |
 | disabled | The choice at `disabled-opacity`, its options out of the tab order, Clear disabled |
 | invalid, warning | The issue mark at the row's end; the choice keeps its own edge, since the issue's edge lands on the row that holds it, which has none |

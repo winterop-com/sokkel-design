@@ -38,12 +38,12 @@ Sources: sokkel-ui `packages/core/src/components/LineBadge.tsx`.
 - 3 at rest: ground `chart-3-badge`, ink `background`.
 - 4 at rest: ground `chart-4-badge`, ink `background`.
 - 5 at rest: ground `chart-5-badge`, ink `background`.
-- blue at rest: ground `kind-blue`, ink `background`.
-- green at rest: ground `kind-green`, ink `background`.
-- jade at rest: ground `kind-jade`, ink `background`.
-- pink at rest: ground `kind-pink`, ink `background`.
-- teal at rest: ground `kind-teal`, ink `background`.
-- violet at rest: ground `kind-violet`, ink `background`.
+- blue at rest: ground `kind-blue-ink`, ink `background`.
+- green at rest: ground `kind-green-ink`, ink `background`.
+- jade at rest: ground `kind-jade-ink`, ink `background`.
+- pink at rest: ground `kind-pink-ink`, ink `background`.
+- teal at rest: ground `kind-teal-ink`, ink `background`.
+- violet at rest: ground `kind-violet-ink`, ink `background`.
 - none at rest: ground `foreground`, ink `background`.
 
 ## Cells

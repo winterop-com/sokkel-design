@@ -45,7 +45,7 @@ dot?, icon?, iconOnly? }`), `size` (`sm` default, `md`), `variant` (`track` defa
 |---|---|
 | rest | An option not the value: `muted-foreground`, no ground |
 | hover | track: `foreground/5`; tint, outline, solid: `hover`; the ink `foreground` |
-| chosen | track: `card` (`input/70` in dark), `foreground`, a 1px `border-strong` ring (`input` in dark), the node shadow in light. tint: `primary/15`, `primary-ink`. outline: `secondary`, `foreground`. solid: `primary`, `primary-foreground`. Each at 450 |
+| chosen | track: `card` (`input/50` in dark), `foreground`, a 1px `border-strong` ring (`input` in dark), the node shadow in light. tint: `primary/15`, `primary-ink`. outline: `secondary`, `foreground`. solid: `primary`, `primary-foreground`. Each at 450 |
 | off | An option that cannot be chosen: `faint`, no hover, the not-allowed pointer; still focusable so its hint can say why |
 | disabled | The whole control at `disabled-opacity`, its options out of the tab order |
 | keyFocus | The focus outline in `ring`, `focus-ring-width`, 1 off, drawn over the neighbours |

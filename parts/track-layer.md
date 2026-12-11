@@ -16,7 +16,7 @@ Sources: sokkel-ui `packages/maps/src/TrackLayer.tsx`, `packages/maps/src/layer.
 | halo | Around the selected track, under its ring: a soft circle in map-selection that breathes, growing and fading over 3.2 seconds and back. Still, at its smallest, with motion reduced. |
 | ripple | Where a track first appears after the layer's own start: a ring in its color spreading out and fading over 1.8 seconds, once. None with motion reduced, nor while the page is hidden. |
 | pulse | Under each hostile track, below its glow: a soft circle in track-hostile that swells and fades every 3.6 seconds, fainter on a light map and the more tracks there are. None with motion reduced. |
-| cluster | With cluster on, nearby tracks gather into a circle of their count: foreground mixed 78 percent into card, 12 across the radius under 10 tracks, 15 to 50, 18 to 150, 22 beyond, ringed 2 in card, or 3 in track-hostile when it holds a hostile track; the count in text.2xs at 450 in card, in tabular figures. A press zooms to where it falls apart. |
+| cluster | With cluster on, nearby tracks gather into a circle of their count: foreground mixed 86 percent into card, 12 across the radius under 10 tracks, 15 to 50, 18 to 150, 22 beyond, ringed 2 in card, or 3 in track-hostile when it holds a hostile track; the count in text.2xs at 450 in card, in tabular figures. A press zooms to where it falls apart. |
 
 ## Options
 
@@ -79,7 +79,7 @@ Sources: sokkel-ui `packages/maps/src/TrackLayer.tsx`, `packages/maps/src/layer.
   and courseAt: coast (60 s) along the heading, settle over blend (1 s) easing out, hold when drawn
   ahead, transition (0.6 s) for any other, the short way round; Motion::Off (still) moves nothing
   and stills the halo, ripple and pulse. cluster (radius 40, max zoom 10) gathers tracks into
-  circles of foreground 78% into card, 12/15/18/22 across by count, ringed 2 in card or 3 in
+  circles of foreground 86% into card, 12/15/18/22 across by count, ringed 2 in card or 3 in
   track-hostile, the count in text.2xs medium in card with tabular figures; a press hands its
   tracks' bounds to take_zoom for MapView::zoom_to. A press selects a track as the map's selected,
   and a selection made outside stays while the track is drawn. Drawn under the map's routes and
