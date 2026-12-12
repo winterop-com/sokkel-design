@@ -6,6 +6,11 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+## 0.41.3
+
+- No change to the contract: sokkel-ui 0.41.3 ships its words in Norwegian Bokmål and Filipino
+  beside the English, by the same message ids.
+
 ## 0.41.2
 
 - No change to the contract: sokkel-ui 0.41.2 adds `useHashRoute`, a hook that draws nothing.
