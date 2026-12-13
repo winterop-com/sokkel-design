@@ -6,6 +6,13 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- stat-panel: `direction` (`up`, `down`, `flat`) for the change's arrow, `flat` an arrow across
+  (cells: `arrow-right`); without it the arrow is down for a leading minus, `-` or the minus sign
+  U+2212 a locale writes. The head sets the title and the change on one line only while both fit
+  whole, else the change with what it is against under the title. Records sokkel-egui and
+  sokkel-tui drift.
+- rating: `rating.star` plurals on the total, not the star: `1 of 5 stars` (was `1 of 5 star`).
+
 ## 0.41.3
 
 - No change to the contract: sokkel-ui 0.41.3 ships its words in Norwegian Bokmål and Filipino
