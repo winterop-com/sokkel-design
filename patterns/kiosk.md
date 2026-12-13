@@ -32,6 +32,7 @@ Sources: sokkel-ui `packages/core/src/components/Kiosk.tsx`.
 - `aside`: Beside the stage in a wide room, under it in a narrow one.
 - `asideWidth` (`sm`, `md`, `lg`): The aside's width beside the stage: 256, 320 or 384.
 - `foot`: A strip along the bottom, such as an alert ticker.
+- `scale` (`page`, `room`): room sizes the page's root type, and every size and space in rem with it, to the screen while the kiosk is shown: 20 at 1920 by 1080 and 40 at 3840 by 2160, the smaller of the width's and the height's share, never under the browser's own size; page leaves the type as the page has it.
 - `label`: Names the region for a screen reader.
 
 ## Sizes

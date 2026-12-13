@@ -1,6 +1,6 @@
 # Status wall
 
-A wall of data sources for a screen across a room. Each tile is one source: its name under a quiet caption, its status as a word with a dot, one large figure with its unit, a line of detail, its freshness, and its readings over time faint along the foot. The status colors the tile's edge and a glow under it: good while up, warning while degraded, critical and slowly pulsing while down, no color and a hollow dot while unknown. The wall fills each row with as many tiles as fit and wraps, never scrolling sideways. The structured spec is [`status-wall.json`](status-wall.json).
+A wall of data sources for a screen across a room. Each tile is one source: its name under a quiet caption, its status as a word with a dot, one large figure with its unit, a line of detail, its freshness, and its readings over time faint along the foot. The status colors the tile's edge and a glow under it: good while up, warning while degraded, critical and slowly pulsing while down, no color and a hollow dot while unknown. The wall fills each row with as many tiles as fit (at most columns) and wraps, never scrolling sideways; with fill the tiles given share a row that has room for more. The structured spec is [`status-wall.json`](status-wall.json).
 
 Sources: sokkel-ui `packages/core/src/components/StatusWall.tsx`, `packages/core/src/components/Dot.tsx`, `packages/core/src/components/Chip.tsx`, `packages/core/src/components/Freshness.tsx`.
 
@@ -28,6 +28,8 @@ Sources: sokkel-ui `packages/core/src/components/StatusWall.tsx`, `packages/core
 
 - `label`: The wall: what it shows, for a screen reader.
 - `tile` (`sm`, `md`, `lg`): The wall: the narrowest a tile gets, 160, 224 or 288.
+- `fill`: The wall: the tiles given share the row, where a few in a wide room would leave empty places at its end.
+- `columns`: The wall: at most this many tiles in a row, each at least its share of the row less the gaps; fewer where the room is narrow.
 - `name`: The tile: the source's name.
 - `status` (`up`, `degraded`, `down`, `unknown`): The tile: how the source is doing.
 - `caption`: The tile: a quiet line over the name, such as the source's kind.

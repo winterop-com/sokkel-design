@@ -1,6 +1,6 @@
 # Alert ticker
 
-The latest alerts in one strip, one row tall, one at a time: a dot in the alert's tone, its words cut with an ellipsis, when it happened, and its place among the alerts at the end. It moves to the next alert every interval, the new one sliding in, and starts over after the last. It holds still while paused, under the pointer, with focus in it, where motion is reduced, with one alert or none, and with an interval of 0 or less. The structured spec is [`alert-ticker.json`](alert-ticker.json).
+The latest alerts in one strip, one row tall, one at a time: a dot in the alert's tone, its words cut with an ellipsis, when it happened, and its place among the alerts at the end. It moves to the next alert every interval, the new one sliding in (swapped in place where motion is reduced), and starts over after the last. It holds still while paused, under the pointer, with focus in it, with one alert or none, and with an interval of 0 or less. The structured spec is [`alert-ticker.json`](alert-ticker.json).
 
 Sources: sokkel-ui `packages/core/src/components/AlertTicker.tsx`, `packages/core/src/components/Dot.tsx`.
 
@@ -38,7 +38,7 @@ Sources: sokkel-ui `packages/core/src/components/AlertTicker.tsx`, `packages/cor
 
 - rest: An alert shown, standing still: the first frame always is.
 - moving: A new alert sliding in from below, fading in.
-- held: The ticker holding the alert shown: paused, under the pointer, with focus in it, motion reduced, fewer than two alerts, or an interval of 0 or less.
+- held: The ticker holding the alert shown: paused, under the pointer, with focus in it, fewer than two alerts, or an interval of 0 or less. Where motion is reduced it still moves on, swapping the alert without the slide.
 - empty: No alerts: the strip keeps its height and says so.
 - hover: The pointer over an alert that is a button.
 - focus: Keyboard focus on the alert shown: the focus outline inside the strip.

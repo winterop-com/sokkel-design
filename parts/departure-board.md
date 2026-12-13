@@ -20,11 +20,13 @@ Sources: sokkel-ui `packages/core/src/components/DepartureBoard.tsx`.
 
 ## Options
 
-- `departures`: The departures, in the order shown: each with its time, an expected time when late, its line, destination, stops, track, status, a note on what the status means, and an operator's mark.
+- `departures`: The departures, in the order shown: each with its time, an expected time when late, its line, destination, stops, track, status, a note on what the status means, an operator's mark, a tone (warning or critical) drawing its time, mark and note in that ink, and its own statusWord for the status column.
 - `subtitle`: A second title beside the first, lighter.
 - `clock`: The time, at the head's end.
 - `showVia`: Whether the stops are shown; a troubled departure's note takes their place either way.
 - `size` (`md`, `lg`): md for a board in a page; lg for a screen on a wall, its rows 56 tall in the page title's text.
+- `fit`: Fills the height it is given and draws only the rows that fit it, then the line saying how many more, as a board on a wall that never scrolls.
+- `more`: Departures the app leaves out beyond those given, counted in the last line.
 
 ## Sizes
 
@@ -65,6 +67,7 @@ Side padding 1 column, pieces 1 column apart. Glyphs: `box`, `triangle-alert`, `
 - `delayed` (`departureBoard.delayed`): "New time {time}"
 - `via` (`departureBoard.via`): "via"
 - `empty` (`departureBoard.empty`): "No departures"
+- `more` (`departureBoard.more`): "and {count} more"
 
 ## Where each renderer stands
 
