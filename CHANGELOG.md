@@ -6,6 +6,21 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- departure-board: a departure's `tone` (`warning`, `critical`) draws its time, mark, word and note
+  in that ink, the critical mark pulsing, and gives an on-time departure the mark too; its
+  `statusWord` takes the board's word's place. `fit` draws only the rows that fit the board's
+  height, then a line saying how many more, counting `more`, the rows the app did not send (new
+  word `departureBoard.more`). Records sokkel-egui and sokkel-tui drift.
+- alert-ticker: where motion is reduced it still moves on every interval, the new alert swapped in
+  place without the slide; it holds still only while paused, hovered, focused or with fewer than
+  two alerts. Records sokkel-egui and sokkel-tui drift.
+- status-wall: `fill`, the tiles given sharing the row, and `columns`, at most that many to a row.
+  Records sokkel-egui and sokkel-tui drift.
+- kiosk: `scale`, `room` sizing the page's root type to the screen (20 at 1920 by 1080, 40 at 3840
+  by 2160, never under the browser's own size). Records sokkel-egui and sokkel-tui drift.
+- time-series-panel: the frame's options passed through name `figure`, `error`, `technical`,
+  `onRetry` and `stale`, as sokkel-ui's panel takes them.
+
 ## 0.41.4
 
 - stat-panel: `direction` (`up`, `down`, `flat`) for the change's arrow, `flat` an arrow across
