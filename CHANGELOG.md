@@ -11,6 +11,9 @@ of their own (D4); a change to a part is a line here under its name.
   U+2212 a locale writes. The head sets the title and the change on one line only while both fit
   whole, else the change with what it is against under the title. Records sokkel-egui and
   sokkel-tui drift.
+- dashboard-panel: `figure`, a headline figure in the head beside the title (value, unit, change
+  with its arrow, compared); it drops under the title when the two do not fit. Records sokkel-egui
+  and sokkel-tui drift.
 - stat: `direction` (`up`, `down`, `flat`) for the change's arrow, as stat-panel's; without it the
   arrow is down for a leading `-` or U+2212. Records sokkel-egui and sokkel-tui drift.
 - rating: `rating.star` plurals on the total, not the star: `1 of 5 stars` (was `1 of 5 star`). Its
