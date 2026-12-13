@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+## 0.41.4
+
 - stat-panel: `direction` (`up`, `down`, `flat`) for the change's arrow, `flat` an arrow across
   (cells: `arrow-right`); without it the arrow is down for a leading minus, `-` or the minus sign
   U+2212 a locale writes. The head sets the title and the change on one line only while both fit
