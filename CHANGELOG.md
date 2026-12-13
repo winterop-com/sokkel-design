@@ -11,7 +11,8 @@ of their own (D4); a change to a part is a line here under its name.
   U+2212 a locale writes. The head sets the title and the change on one line only while both fit
   whole, else the change with what it is against under the title. Records sokkel-egui and
   sokkel-tui drift.
-- rating: `rating.star` plurals on the total, not the star: `1 of 5 stars` (was `1 of 5 star`).
+- rating: `rating.star` plurals on the total, not the star: `1 of 5 stars` (was `1 of 5 star`). Its
+  word is written as one template, the plural in its message and its samples (`1 of 1 star`).
 
 ## 0.41.3
 

@@ -78,10 +78,7 @@
             "when": "a star has focus"
         }
     ],
-    "words": {
-        "star": {"one": "{count} of {total} star", "other": "{count} of {total} stars"},
-        "rated": "Rated {stars} of {total}"
-    },
+    "words": {"star": "{count} of {total} stars", "rated": "Rated {stars} of {total}"},
     "messages": {
         "star": {"id": "rating.star", "en": "{total, plural, one {{count} of # star} other {{count} of # stars}}"},
         "rated": {"id": "rating.rated", "en": "Rated {stars} of {total}"}
