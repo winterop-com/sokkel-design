@@ -70,6 +70,17 @@ Sources: sokkel-ui `packages/core/src/components/ReferenceField.tsx`, `packages/
 
 `drop` says "Drop to set wood_albedo" for item wood_albedo.
 
+## In cells
+
+parts/text-field's one-row control: the thing's icon and a column, its name cut with the ellipsis
+(`None` in `muted-foreground`), then Clear (`x`) while set and the pick (`crosshair`) at the end, a
+column each with a column before it. The field is no stop; Clear and the pick are, their words in the
+status line. The pick opens the select's list: the search on its first row, a rule row, then up to 8
+things a row, `check` at the chosen one's end and `focus-mark` at the highlighted one's start. A
+terminal has no drag between parts, so the app says what is carried over the field, which draws the
+drop-over paint with `dashed-down` at both ends and `Drop to set {item}` in place of the name
+(proposal c45).
+
 ## Renderer-specific
 
 - sokkel-ui: ["A drag carries the thing in its value, or in its value's row as a listing's rows and an asset grid's tiles do (referenceOf); the drag engine is loaded the first time a field is drawn, and outside a DragDrop the field takes no drops."]

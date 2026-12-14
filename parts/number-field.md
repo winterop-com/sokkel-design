@@ -94,6 +94,17 @@ Sources: sokkel-ui `packages/core/src/components/NumberField.tsx`, `packages/cor
 - `increase` (`numberField.increase`): "Increase"
 - `decrease` (`numberField.decrease`): "Decrease"
 
+## In cells
+
+parts/text-field's frame and one-row control at every size. The prefix and a column, the number, then
+the suffix a column before the stepper, both in `muted-foreground`. The stepper is `minus` and `plus`
+at the control's end, a column each with a column before it, shut at the bound it reaches; never a
+stop, its words in the status line. With `scrub` the label is the handle, underlined while it
+scrubs, and a drag sideways moves the number a step a column (the cells reading of a step a pixel);
+a terminal's pointer carries no Shift, so a drag has no tenth of a step. An issue's action (`Use
+{bound}`) is Enter on the mark while its popover is open, Space opening and closing it, as
+parts/text-field's cells say. `mono` draws as the rest do: a terminal has one face (proposal c43).
+
 ## Where each renderer stands
 
 - sokkel-egui, as of 7406f14: built. NumberField draws the labeled field, required or optional, with min and max said and the issue mark's action that puts in the bound, integer, the stepper, prefix and suffix, format and parse, mono and bare, ArrowUp and ArrowDown (ten steps with Shift), PageUp and PageDown, scrub (by the label, or by a property row's label), the sizes, disabled and read-only. onIssueChange is own_issue, a slot the field puts its own issue in each frame it is drawn (told at once, the bound with it), and the app's issues edge a bare field.

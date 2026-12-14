@@ -59,6 +59,20 @@ dot?, icon?, iconOnly? }`), `size` (`sm` default, `md`), `variant` (`track` defa
 
 None of its own: the label and each option's label, hint and count are the app's.
 
+## In cells
+
+One row a line at `sm` and `md` alike. A cell at each end of the frame and one between two options:
+`track` draws `edge-start` and `edge-end` in the frame's edge on its ground, `outline` the ends and
+the box's `down` between options in `border-strong`, `solid` the ends in `border`, and `tint` no ends,
+a blank column between options. An option is its face with a column each side; the dot
+(`status-dot`), the icon, the label and the count a column apart. The chosen option is on its
+variant's chosen ground, in reverse video without color (450 is not bold in a cell). Disabled draws
+the frame in its faded paint and every option in parts/text-field's disabled ink, the chosen one
+keeping its chosen ground. Focus is `focus-ring-start` and `focus-ring-end` either side of the
+option; the hint is said in the status line. Where the room is narrower than the options they wrap
+onto even rows, each its own frame; that wrap is the cells form of md's two-wide phone grid
+(proposal c43).
+
 ## Where sokkel-egui and sokkel-tui differ today
 
 - sokkel-egui, as of d7f1c5d: built. Segmented draws the four variants, sm and md (a grid two

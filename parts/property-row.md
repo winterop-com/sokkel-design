@@ -55,6 +55,14 @@ phone, below breakpoint-md (phone 360, 390, 430; foldable 344):
 - label at rest: ink `muted-foreground`.
 - label at scrub+hover: ink `foreground`.
 
+## In cells
+
+No row between rows. The label column is `labelWidth`'s steps in columns by the rule (24, 96 px, is
+11), a column before the control; the label in the help role and `muted-foreground`, cut with the
+ellipsis. Scrub underlines the label with the cell's plain underline (a dotted one at 60 percent has
+no cell form) and inks it `foreground` under the pointer; the hint is said in the status line
+(proposal c45).
+
 ## Where each renderer stands
 
 - sokkel-egui, as of f53d164: built. PropertyGroup and PropertyRow draw the label column (its width in steps of 4), sm and xs rows, controls lined up after the label, a drag on the label that scrubs a bare NumberField in the row, its underline dotted, and a press on the label that focuses the control (a bare NumberField or a VectorField's first axis in the row, or the widget label_for names), never the press that ends a scrub. Below breakpoint-md a sm row's items stand at its start, its label a finger tall and its control centered in a column at least a finger tall: a one-line control (a switch, a number, a select) on the label's line, a taller one (a vector field's stacked axes) with the label by its first line.

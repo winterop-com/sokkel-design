@@ -74,6 +74,13 @@ phone, below breakpoint-md (phone 360, 390, 430; foldable 344):
 - `z` (`vectorField.z`): "Z"
 - `w` (`vectorField.w`): "W"
 
+## In cells
+
+The axes share the width a column apart, each a tag 3 columns wide (one letter centers only in an odd
+width) on its axis's ground, then a bare parts/number-field with no start edge. Below 10 columns an
+axis the axes wrap as the phone's do, since a part in a terminal does not know the breakpoint. The tag
+scrubs its axis a step a column, as the number field's label does (proposal c44).
+
 ## Where each renderer stands
 
 - sokkel-egui, as of 9bd58c9: built. VectorField draws two, three or four axes, each behind a tag in its axis color that scrubs it, the sizes, disabled and read-only, and each axis named for the screen reader. Below breakpoint-md the axes wrap (two side by side, three one under another, four two by two) behind tags 28 wide.
