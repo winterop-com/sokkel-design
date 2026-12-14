@@ -18,6 +18,16 @@ of their own (D4); a change to a part is a line here under its name.
 - track-layer: a track's mark (circle, square or diamond), a small shape at the symbol's upper right
   in the track's color, for what the track is beyond its kind.
 
+- money, money-field, money-choice-field and line-items (preview), as sokkel-ui draws them: a sum
+  held in whole minor units of its currency and written in the locale with the currency's decimals,
+  its symbol or code and the minus sign U+2212; money's `was`, the sum it replaces struck through
+  and said as one phrase (`money.was`); the money field as number-field in minor units; a few sums
+  offered with Other opening a money field; lines of money with their total, a credit in good-ink.
+- number-field: `places`, the most decimals a number takes, said with `numberField.places`.
+- choice-list: a choice's `aside`, a value at the row's end in tabular figures and muted-foreground.
+- table: a column's `stackLabel` names a secondary fact on a stacked card when `true` or a word,
+  after the value as a unit; a word is said in the name's place, on a line too.
+
 - banner, from sokkel-egui's proposal f1: the dismiss goes with the actions at the row's end, and
   to a wrapped line's end with no actions too, where sokkel-ui's lone dismiss starts the next line.
   Records sokkel-ui drift.

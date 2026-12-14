@@ -19,7 +19,8 @@ rows are selected. Under it the **head** row, which stays put while the rows scr
 **grip** while the rows reorder) and a menu button at the end. **Group heads**, a row's
 **detail**, **placeholder** rows, the **empty** line or the **failure**, and the **foot** (count,
 pager, Load more). Stacked, each row is a **card**: leads, the title, a labeled line per column, and
-the secondary facts on its last line.
+the secondary facts on its last line, each named after its value when its column's `stackLabel` is
+`true` or a word ("3 runs").
 
 ## Options
 
@@ -48,6 +49,8 @@ The full list is in the JSON. These shape the look:
 - Columns: `width` (a grid track, or `content`: as wide as its widest cell and its head on one line
   up to `maxWidth`, 320 by default, and never narrower than its head's longest word), `align`,
   `sortValue`, `hideable`, `resizable`, `stack` (`lead`, `line`, `primary`, `secondary`, `none`),
+  `stackLabel` (a line's name, `false` for none; a secondary fact is unnamed unless `true` or a
+  word, when the name follows the value as a unit does; a word is said in the name's place),
   `band`, `aggregate`, `fill`, `edit`.
 - `editing` (`tableEditing` from `table-editing`): the cells of columns with `edit` edit, each
   saved on its own; `cellFocus` (`underline` by default, `ring`, `soft`, `row`) marks the active
