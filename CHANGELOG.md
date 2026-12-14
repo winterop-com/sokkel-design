@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+## 0.41.5
+
 - departure-board: a departure's `tone` (`warning`, `critical`) draws its time, mark, word and note
   in that ink, the critical mark pulsing, and gives an on-time departure the mark too; its
   `statusWord` takes the board's word's place. `fit` draws only the rows that fit the board's
