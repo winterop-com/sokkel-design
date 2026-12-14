@@ -223,7 +223,7 @@
     "words": {
         "label": "3D viewport",
         "loading": "Loading the 3D view",
-        "unavailable": "This browser cannot draw the scene, because WebGL is not available.",
+        "unavailable": "This view cannot draw the scene.",
         "failed": "The 3D engine could not be loaded.",
         "retry": "Try again"
     },
