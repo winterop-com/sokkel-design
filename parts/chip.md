@@ -98,6 +98,13 @@ Sources: sokkel-ui `packages/core/src/components/Chip.tsx`, `packages/core/src/l
 - `remove` (`chip.remove`): "Remove"
 - `newTab` (`chip.newTab`): "opens in a new tab"
 
+## In cells
+
+As a menu's trigger the chip ends in a column and `chevron-down`; a press, Enter, Space or Down
+opens its items as parts/dropdown-menu's popup under the chip, lined up as `menuAlign` says (its
+start by default), at least the chip's width and 16 columns (128 px). Only the menu is written in
+its cells yet (sokkel-tui's proposal c61).
+
 ## sokkel-ui only
 
 - words.remove may be a function of the chip's words ("Remove harbor").
@@ -106,9 +113,9 @@ Sources: sokkel-ui `packages/core/src/components/Chip.tsx`, `packages/core/src/l
 
 ## Where each renderer stands
 
-- sokkel-tui, as of 248f24e: partial. As proposal c11 reads it, with the remove and the selected chip,
-  at `sm` and `md`; absent's dashed edge drawn whole in border-strong. Not drawn by the part: the menu
-  (the app opens a DropdownMenu under the chip).
+- sokkel-tui, as of c350c86: built. As proposal c11 reads it, with the remove and the selected chip,
+  at sm and md; absent's dashed edge drawn whole in border-strong. Its own dropdown menu under the
+  chip (c61).
 - sokkel-egui, as of 237b5f8: built. Drawn from the resolved chip paints: tones, hues, both sizes
   (`ChipSize::Sm`, the default, and `Md`), the faces, the remove button and the keys. Its dash is 3
   on 3, and words.remove a string (a function of the words is sokkel-ui's).

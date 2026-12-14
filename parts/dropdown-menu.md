@@ -95,6 +95,13 @@ the trigger's name.
   `MenuItem` is an action, a label or a separator; `end()` lines the menu's end up with the trigger's.
   `tint`, `hint`, `id` and `keywords` serve the palette and the board.
 
+## In cells
+
+dropdown-menu.json's cells read the popup, its rows, the gutter, labels, separators and submenus
+(proposal c3). A disabled row that says why, as parts/table's shut row action, holds its reason on a
+row under its label, stepped in to the label, in the help role in `muted-foreground`; the two rows
+are one item (proposal c57).
+
 ## Where sokkel-egui differs today
 
 As of ebf2a56, partial. Drawn: action rows a control tall (a finger on a phone), 6 in, icon and label,

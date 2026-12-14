@@ -102,6 +102,15 @@ The drop, dictation and the files' chips, from sokkel-tui's proposal c37 (open q
   the app for the video and its controls. A recording's row is a file's, its duration as its
   detail where it has none: no player and no waveform, its sound being the app's.
 
+The note and the context chips, from sokkel-tui's proposal c63:
+
+- **The note** stands under the controls' row inside the box, a column in as the text is, in the
+  help role in `muted-foreground`, wrapping at the box's inner width, the box as many rows taller.
+  Inline, it opens the pill into the box.
+- **Context chips** are parts/chip's one-row chips in a row over the text and the files, a column
+  apart, wrapping. With `onRemoveContext` each ends in `x` and is one Tab stop, as a file's row:
+  Delete, Backspace or a press on the `x` removes it; without it they take no focus.
+
 ## Where sokkel-egui differs today
 
 As of ebf2a56, partial. Composer (chat.rs) draws the stacked box and the inline pill that opens into
@@ -118,22 +127,24 @@ Dictation, mentions, dropped files, and audio and video attachments are not draw
 
 ## Where sokkel-tui differs today
 
-As of 83a2c31, partial. As proposal c16 reads it, stacked and inline, files as one-row chips; the line
-feed (Ctrl+J) breaks a line where Shift+Enter is not reported. The mention list (c16, 9): the people
-suggested at the caret from the app's list or its search, a popup over the caret's line in the
-dropdown menu's paints with the chosen row on accent, a row each (name, detail, @handle), the empty
-and searching words, Up and Down stopping at the ends with Home and End, Enter or Tab putting
-@handle and a space in (never sending, waiting while the search answers), Escape until the next @,
-the pointer; no avatar, its picture being the app's, as the cells note reads. As its cells note
-reads the rest (C37): a paste of nothing but paths to files that exist is the drop, accept read by
-the name, taken files to onAttach and the rest to onRefuse; no over state or drop overlay,
-words.drop said in attach's tip; the app's dictation: the mic glyph before Send, the secondary check
-while it hears, the faded stop while it transcribes (still a stop), the cancel in attach's place,
-the strip with the critical mark, the level in spark-levels in primary or the words heard in
-muted-foreground cut at their start, and m:ss; the failure rows in critical-ink with the catalog's
-words (composerDictation.refused, missing, failed) or the app's; Escape after the mention list's; a
-file one Tab stop with Delete and Backspace; a video's row with play before its name, named
-player.play and the file, Enter or Space opening the lg dialog titled by the file with its 16:9 body
-handed to the app; a recording's row a file's with its duration as m:ss and no waveform.
+- sokkel-tui, as of c350c86: partial. As proposal c16 reads it, stacked and inline, files as one-row
+  chips; the line feed (Ctrl+J) breaks a line where Shift+Enter is not reported. The mention list
+  (c16, 9): the people suggested at the caret from the app's list or its search, a popup over the
+  caret's line in the dropdown menu's paints with the chosen row on accent, a row each (name,
+  detail, @handle), the empty and searching words, Up and Down stopping at the ends with Home and
+  End, Enter or Tab putting @handle and a space in (never sending, waiting while the search
+  answers), Escape until the next @, the pointer; no avatar, its picture being the app's, as the
+  cells note reads. As its cells note reads the rest (C37): a paste of nothing but paths to files
+  that exist is the drop, accept read by the name, taken files to onAttach and the rest to onRefuse;
+  no over state or drop overlay, words.drop said in attach's tip; the app's dictation: the mic glyph
+  before Send, the secondary check while it hears, the faded stop while it transcribes (still a
+  stop), the cancel in attach's place, the strip with the critical mark, the level in spark-levels
+  in primary or the words heard in muted-foreground cut at their start, and m:ss; the failure rows
+  in critical-ink with the catalog's words (composerDictation.refused, missing, failed) or the
+  app's; Escape after the mention list's; a file one Tab stop with Delete and Backspace; a video's
+  row with play before its name, named player.play and the file, Enter or Space opening the lg
+  dialog titled by the file with its 16:9 body handed to the app; a recording's row a file's with
+  its duration as m:ss and no waveform. The note under the controls, opening the inline pill (c63).
+  Not yet: context chips.
 
-- **Context and note:** no context chips and no note.
+- **Context:** no context chips.
