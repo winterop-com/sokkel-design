@@ -40,6 +40,9 @@ Sources: sokkel-ui `packages/core/src/components/NumberField.tsx`, `packages/cor
 - `readOnly`, `false` by default: Shows the number with no buttons and no scrub; focusable and selectable.
 - `issues`: The app's issues for the field, critical or warning, said in the issue mark with the field's own; the worst sets the edge. onIssueChange is told what the field finds wrong itself.
 
+- `reason`: Why it cannot be used now, in the app's words: the field is shut as disabled, yet stays in the tab order as one group named by its label, and says the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.
+- `issuePlacement` (`mark`, `below`), `mark` by default: Where the issues are said: mark, the issue mark at the control's end with its popover, so a form never changes height; below, each issue a line under the control, its icon and text in the tone's ink (critical-ink, warning-ink) at text.help, its detail and actions after it, for a narrow place where the mark has no room.
+
 ## Sizes
 
 - md: height `density.control`, padX `10`, gap `4`, radius `radius-control`, phoneMinHeight `spacing-finger`, text `text.sm`, note `The text 16 below 768 and text.sm from it, so a phone does not zoom the page on focus; the end padding 4 while it holds buttons.`. 

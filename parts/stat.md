@@ -11,7 +11,7 @@ Sources: sokkel-ui `packages/core/src/components/Stat.tsx`, `packages/core/src/c
 | container | A column, 4 apart. As a tile: on card with a border-strong edge, rounded by radius-surface, padded 16, in card-foreground; with href or onSelect the whole tile is one control under its pieces. |
 | label | What it counts, cut to one line, after the dot (8 apart): plain, text.xs in muted-foreground; as a tile, text.label in foreground. |
 | dot | With dot: the color the app gives (a status's), small in plain, large in a tile. |
-| value | The number in tabular figures, its unit and the change after it on one baseline, 8 apart; 4 more above it in a tile. plain: text.page at 500; tile: text.statistic; lg: text.statistic-hero. |
+| value | The number in tabular figures, its unit and the change after it on one baseline, 8 apart; 4 more above it in a tile. plain: text.page at 500; tile: text.statistic; lg: text.statistic-hero. It is never cut and never spills out of its tile: in a narrow tile it steps down, a tile's text.statistic to text.page below 8rem and text.base below 5.5rem, lg's text.statistic-hero to text.statistic below 12rem and text.page below 8rem, measured on the tile's own width; a value still too wide wraps at its spaces, the unit and the change going to a line of their own. |
 | unit | With unit: text.sm in muted-foreground. |
 | change | With change: an arrow up and right (or down and right for a change written with a minus), 14, then the change, text.xs at 450 in tabular figures, 2 apart: muted-foreground when good is not given, good-ink when good, critical-ink when not. |
 | note | With note: under the number; plain, text.xs in faint; in a tile, text.help in muted-foreground, wrapping evenly. |
@@ -68,6 +68,12 @@ Sources: sokkel-ui `packages/core/src/components/Stat.tsx`, `packages/core/src/c
 ## Words
 
 None: every word is the app's.
+
+## In sokkel-ui
+
+The tile is an inline-size container (`@container/stat`); the value's steps are
+`@max-[12rem]/stat`, `@max-[8rem]/stat` and `@max-[5.5rem]/stat` variants, so they follow the
+tile's width, not the window's.
 
 ## Where each renderer stands
 
