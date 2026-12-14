@@ -27,6 +27,8 @@ Sources: sokkel-ui `packages/core/src/components/ColorField.tsx`, `packages/core
 - `alpha`, `false` by default: The color carries its alpha as #rrggbbaa: the input writes the hex alone with the alpha percent beside it, a color typed with an alpha (#rgba, #rrggbbaa, rgba(), rgb(r g b / a)) sets both and one typed without keeps the alpha it had, the swatch shows the color over a checkerboard, and the picker gains the alpha strip. Without it every color is #rrggbb as before.
 - `size` (`xs`, `sm`, `md`), `md` by default: The frame's height and text, as parts/vector-field's: md in a form, sm and xs in a dense row such as a property row's.
 
+- `reason`: Why it cannot be used now, in the app's words: the field is shut as disabled, yet stays in the tab order as one group named by its label, and says the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.
+
 ## Sizes
 
 - swatch: width `16`, height `16`, radius `radius-mini`. 
