@@ -24,6 +24,9 @@ Sources: sokkel-ui `packages/core/src/components/ui/button.tsx` (`Button`, `butt
 - `size`: `xs` `sm` `md` `lg`, the one size scale, `md` the default; `square` draws any of them
   square at its height, for an icon alone (`square-xs` to `square-lg` below).
 - `busy`, `reason`, `disabled`, `destructiveHover` (the `Button` prop; `IconButton`'s `destructive`).
+- `href`: the button is a link drawn as a button, a real anchor a middle click opens in a new tab
+  and a screen reader names a link. With `reason` or `busy` it is drawn as the shut button, since a
+  link cannot be shut.
 - Icon button (`IconButton`): `label` (required: the accessible name and the tooltip, one string so
   they never drift), `tooltip`, `shortcut`, `pressed` for a toggle. It defaults to `ghost` and
   `sm`, always square, with its icon in `muted-foreground` until hovered.
@@ -91,6 +94,7 @@ beneath it.
 - Tab reaches the button. It also reaches a busy button and one with a `reason`, but not one
   `disabled` without a reason.
 - Enter and Space press it, when it is enabled and not busy.
+- With `href`, Enter follows the link and Space does not, as on any link.
 - Focus shows the tooltip: an icon button's label, a reason, a shortcut.
 
 ## Words

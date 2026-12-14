@@ -6,6 +6,10 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- button: `href`, a link drawn as a button (a real anchor, named a link, Enter follows it, Space
+  does not); with `reason` or `busy` it is drawn as the shut button. Records sokkel-egui and
+  sokkel-tui drift.
+
 ## 0.41.5
 
 - departure-board: a departure's `tone` (`warning`, `critical`) draws its time, mark, word and note
