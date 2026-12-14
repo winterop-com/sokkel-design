@@ -15,6 +15,10 @@ Sources: sokkel-ui `TextField.tsx`, `Field.tsx` (the frame, `FieldWords`, `descr
 Top to bottom: **label** row (label, `requiredMark`, `hint`, `note`); **description**; **control**,
 with the **issue mark** inside its end and the **issue popover** opening from the mark; **help**;
 **fallback**. A field with no description and no help draws only its label row and control.
+With `issuePlacement` `below` the issues are **issue lines** under the control in place of the mark:
+each its icon and text in the tone's ink (`critical-ink`, `warning-ink`) at `text.help`, its detail
+and actions after it. The form then grows by those lines; it is for a narrow place, where the mark
+has no room.
 
 ## Options
 
@@ -29,6 +33,9 @@ stops and `warning` does not. A server's refusal maps onto the field without bei
 Made explicit (rule 2): `inRow` stands for Field inside `Columns` with `fields`. The field then
 shares four rows (label, description, control, help) with its neighbors, so their controls stand
 level. sokkel-ui does this with the `FieldRows` context and CSS subgrid.
+
+- `reason`: Why it cannot be used now, in the app's words: the field is shut as disabled, yet stays in the tab order as one group named by its label, and says the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.
+- `issuePlacement` (`mark`, `below`), `mark` by default: Where the issues are said: mark, the issue mark at the control's end with its popover, so a form never changes height; below, each issue a line under the control, its icon and text in the tone's ink (critical-ink, warning-ink) at text.help, its detail and actions after it, for a narrow place where the mark has no room.
 
 ## Sizes
 

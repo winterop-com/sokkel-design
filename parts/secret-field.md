@@ -37,6 +37,9 @@ alone, for a form that draws its own label), and parts/text-field's `label`, `hi
 disabled field has no reveal, no Cancel and no Replace. `SchemaForm` draws a `writeOnly` property
 with it, sealed where `useSchemaForm`'s `sealed` says a secret is set.
 
+- `reason`: Why it cannot be used now, in the app's words: the field is shut as disabled, yet stays in the tab order as one group named by its label, and says the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.
+- `issuePlacement` (`mark`, `below`), `mark` by default: Where the issues are said: mark, the issue mark at the control's end with its popover, so a form never changes height; below, each issue a line under the control, its icon and text in the tone's ink (critical-ink, warning-ink) at text.help, its detail and actions after it, for a narrow place where the mark has no room.
+
 ## States and tokens
 
 | State | Paint |
