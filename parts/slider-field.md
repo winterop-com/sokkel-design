@@ -64,6 +64,15 @@ Sources: sokkel-ui `packages/core/src/components/SliderField.tsx`, `packages/cor
 - ArrowUp, ArrowDown (the number box has focus): Steps the value by step, ten steps with Shift, as parts/number-field does.
 - Tab: Focuses the thumb, then the number box with editable.
 
+## In cells
+
+Stacked: the name and the value on one row, the slider's row under it, the help under that. Inline,
+one row: the slider, a column, then the value right aligned in 8 columns, or with `editable` the box
+(11 columns at md, 8 at sm and xs); the slider at least 10 columns. The track keeps a column at each
+end for the thumb's focus ring: `rule-heavy` in `primary` up to the thumb and `rule` after it in the
+slider's ground, the thumb `status-dot` in `ring`. Focus is the ring glyphs either side of the thumb;
+disabled draws all three in `faint` (proposal c44).
+
 ## Where each renderer stands
 
 - sokkel-egui, as of 7532ea1: built. SliderField draws the stacked and the inline forms with unit, format and help, editable (a number box for the value) and the sizes; inline, the slider fills its row; the slider's arrows, Page Up, Page Down, Home and End.

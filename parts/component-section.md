@@ -66,6 +66,15 @@ Sources: sokkel-ui `packages/core/src/components/Inspector.tsx`, `packages/core/
 - `menu` (`componentSection.menu`): "More actions"
 - `enabled` (`componentSection.enabled`): "Enabled"
 
+## In cells
+
+The header is one row on its ground, a column in at each side: the chevron (`chevron-right` folded,
+`chevron-down` open), the box (`checkbox-on` in `primary`, `checkbox-off` in `muted-foreground`), the
+icon, the title, and the more menu (`ellipsis`) at the end. The body's rows are a column in at each
+side with no row between them, and a `rule` row under the body, or under the header while folded.
+Off draws the title in its off ink and the body's inks in `faint`, as a cell has no opacity
+(proposal c45).
+
 ## Where each renderer stands
 
 - sokkel-egui, as of 9bd58c9: built. ComponentSection draws the header with its fold, the chevron turning from right to down over motion-fast, the enabled box, the icon, the title and the more-actions menu, the body faded while the component is off, and the rule under it.

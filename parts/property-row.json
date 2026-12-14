@@ -88,5 +88,25 @@
     "pieces": {"label": {"rest": {"ink": "muted-foreground"}, "scrub+hover": {"ink": "foreground"}}},
     "keyboard": [],
     "words": {},
-    "appText": {"label": "The property's name."}
+    "appText": {"label": "The property's name."},
+    "cells": {
+        "rows": 1,
+        "gap": 1,
+        "width": "The width its group gives it.",
+        "density": "Nothing changes: each row is one row.",
+        "pieces": {
+            "group": {"gap": 0, "note": "No row between rows (4 px)."},
+            "row": {
+                "rows": 1,
+                "gap": 1,
+                "note": "The label column, a column (8 px), then the control. The finger-tall phone row is not drawn."
+            },
+            "label": {
+                "width": "labelWidth's steps in columns by the rule: 24 (96 px) is 11 columns.",
+                "note": "In the help role and muted-foreground, cut with the ellipsis. Scrub underlines it (a plain underline: a dotted one at 60 percent has no cell form) and inks it foreground under the pointer. The hint is said in the status line."
+            }
+        },
+        "glyphs": ["ellipsis"],
+        "note": "From sokkel-tui's proposal, section c45."
+    }
 }

@@ -6,6 +6,17 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- cells, from sokkel-tui's proposals c43 to c45: notes for segmented (its frame's cells by variant,
+  the chosen option on its ground, the wrap as the cells form of md's phone grid), number-field (the
+  stepper as `minus` and `plus`, scrub a step a column with the label underlined), slider-field (the
+  filled track in `rule-heavy`, the thumb `status-dot`), vector-field (a 3-column tag, wrapping below
+  10 columns an axis), reference-field (`dashed-down` as the drop edge, the select's list),
+  property-row (11 label columns for 96 px, a plain underline for scrub) and component-section
+  (the off body in `faint`). text-field's issue popover: an issue's action is Enter on the mark
+  while the popover is open, Space opening and closing it.
+- Glyphs: the `minus` icon (nf-cod-remove); `status-dot` is also a slider's thumb, `rule-heavy` its
+  filled track, and `dashed-down` a field's drop edge.
+
 - button: cells for `href`, from sokkel-tui's proposal c42: drawn as the button, Enter alone hands
   the address to the app, no OSC 8, middle click or new tab, and the status line says the address.
 
