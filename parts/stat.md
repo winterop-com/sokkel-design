@@ -72,5 +72,6 @@ None: every word is the app's.
 ## Where each renderer stands
 
 - sokkel-egui: As of fc9d27e: No public plain stat (only inside KpiRow), and that one has no dot or change and its value takes page-title tracking; the tile has no change and is always a control; the change sits 8 after the value, not 4 from its arrow; the accessible name is the label alone. The tile's paints match.
-- sokkel-tui, as of f137bfe: built. As proposal c11 reads it: the change's arrows are arrow-up and
-  arrow-down, emphasis an opaque edge in the dot's color, a tile's focus its edge in ring.
+- sokkel-tui, as of 1ede106: built. As proposal c11 reads it: the change's arrows are arrow-up and
+  arrow-down, arrow-right when flat (direction; else down for a leading - or U+2212), emphasis an
+  opaque edge in the dot's color, a tile's focus its edge in ring.
