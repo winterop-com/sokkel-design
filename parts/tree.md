@@ -101,4 +101,6 @@ in {into} (`tree.moved`), `topLevel` the top level (`tree.topLevel`), `rename` R
   is drawn, none windowed, so a tree of tens of thousands of rows is slow; a screen reader can focus
   only the tree's one stop, egui having no focusable-but-not-tabbable widget, and reaches the other
   rows with the arrows.
-- sokkel-tui, as of c0c1668: not built; TreeSelect draws a tree in its popup.
+- sokkel-tui, as of edede76: partial. One, several or no choices; query, search and lazy levels; row
+  toggles and the row menu; rename (F2); moves by , . < >. Not yet: drag moves, order, onDrop,
+  accepts, nodeOf; double- and right-click; modifiers with a press.

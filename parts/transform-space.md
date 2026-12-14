@@ -51,4 +51,5 @@ Sources: sokkel-ui `packages/scene/src/TransformSpace.tsx`, `packages/scene/src/
 ## Where each renderer stands
 
 - sokkel-egui: As of 512295a: no such part.
-- sokkel-tui: As of c0c1668: no such part.
+- sokkel-tui, as of edede76: partial. World or Local button, in the scene crate. Not yet: the icons
+  from glyphs.json (proposal c51).

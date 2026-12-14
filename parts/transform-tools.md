@@ -64,4 +64,5 @@ Layout: gap `2`.
 ## Where each renderer stands
 
 - sokkel-egui: As of 512295a: no such part.
-- sokkel-tui: As of c0c1668: no such part.
+- sokkel-tui, as of edede76: partial. In the scene crate: three-column toggles down or across, keys
+  Q W E R. Not yet: the icons from glyphs.json (proposal c51).
