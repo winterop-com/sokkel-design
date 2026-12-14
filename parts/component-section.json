@@ -10,7 +10,11 @@
             "as_of": "9bd58c9",
             "note": "ComponentSection draws the header with its fold, the chevron turning from right to down over motion-fast, the enabled box, the icon, the title and the more-actions menu, the body faded while the component is off, and the rule under it."
         },
-        "sokkel-tui": {"state": "missing", "as_of": "248f24e"}
+        "sokkel-tui": {
+            "state": "built",
+            "as_of": "fb4d3f3",
+            "note": "ComponentSection: chevron, enabled box, icon, title, more menu, folding, body and rule, off state dimmed to faint."
+        }
     },
     "summary": "One component of the thing an inspector shows, such as a light or an audio source: a header with a chevron that folds the body, an optional box that turns the component on and off, the component's icon and title, and its more menu, over the component's rows. A press anywhere on the header folds it, save on the box and the menu. While the component is off its title is muted and its body dimmed, still there to edit. sokkel-ui's ComponentSection, beside InspectorSection, which stays a plain titled section.",
     "sources": {

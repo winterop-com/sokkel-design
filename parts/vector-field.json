@@ -10,7 +10,11 @@
             "as_of": "9bd58c9",
             "note": "VectorField draws two, three or four axes, each behind a tag in its axis color that scrubs it, the sizes, disabled and read-only, and each axis named for the screen reader. Below breakpoint-md the axes wrap (two side by side, three one under another, four two by two) behind tags 28 wide."
         },
-        "sokkel-tui": {"state": "missing", "as_of": "c0c1668", "note": "Not built yet."}
+        "sokkel-tui": {
+            "state": "built",
+            "as_of": "fb4d3f3",
+            "note": "VectorField: 2 to 4 axes behind their tags, wrapping below 10 columns an axis, Tab between axes, tag scrub, an emptied axis keeps its number, precision, read only, disabled."
+        }
     },
     "summary": "Two, three or four numbers in one row, as an inspector writes a position, a rotation or a scale: each axis a number field behind a tag in its axis color, which a drag sideways scrubs.",
     "sources": {

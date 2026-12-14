@@ -66,5 +66,6 @@ None of its own: the label and each option's label, hint and count are the app's
   hover and keyboard focus, off options that stay focusable, fill and wrapping, disabled on the
   whole control, the group's name, the track thumb's node shadow and the focus outline over its
   neighbours.
-- sokkel-tui, as of c0c1668: missing. No Segmented of its own; yes-no-field and message-composer
-  each draw their own two-option choice.
+- sokkel-tui, as of fb4d3f3: partial. Segmented: track, tint, outline and solid at sm and md, dots,
+  counts, icons, an icon alone, off options, fill, wrapping onto even rows, focus ring, disabled.
+  Not yet: md's two-wide grid below breakpoint-md.
