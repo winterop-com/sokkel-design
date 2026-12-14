@@ -7,13 +7,13 @@
         "sokkel-ui": {"state": "built", "as_of": "3b72eb8"},
         "sokkel-egui": {
             "state": "partial",
-            "as_of": "2cd5396",
-            "note": "The six variants at xs, sm, md and lg (ButtonSize::Md the default), icon and trailing icon, busy, reason (hover, focus, tap), pressed, phone heights, square at every size (Button::square: the icon alone, its label its name and tooltip), and IconButton (xs, sm, md; label as name and tooltip, its shortcut in a key cap after the name, its reason shutting it with the reason as its tooltip, the tooltip's side), and inGroup (Button::grouped: the control's full corner at every size, the group's outer corners only, one shared edge between neighbours). Not yet: destructiveHover, opensMenu, invalid, keyboard-only focus ring. Not yet: href."
+            "as_of": "98e64d3",
+            "note": "The six variants at xs, sm, md and lg (ButtonSize::Md the default), icon and trailing icon, busy, reason (hover, focus, tap), pressed, phone heights, square at every size (Button::square: the icon alone, its label its name and tooltip), and IconButton (xs, sm, md; label as name and tooltip, its shortcut in a key cap after the name, its reason shutting it with the reason as its tooltip, the tooltip's side), and inGroup (Button::grouped: the control's full corner at every size, the group's outer corners only, one shared edge between neighbours), and href (Button::href: Role::Link; a press or Enter opens it here, a middle click or the command key in a new tab, Space does not; shut with reason or busy). Not yet: destructiveHover, opensMenu, invalid, keyboard-only focus ring."
         },
         "sokkel-tui": {
-            "state": "partial",
-            "as_of": "248f24e",
-            "note": "Every variant and state, icon buttons, inGroup; one row at every size (xs, sm, md, lg) with the edge glyphs and the focus ring beside its ends; square (Button::square) for an icon alone, as an icon button always is. Not yet: href."
+            "state": "built",
+            "as_of": "1e1f151",
+            "note": "Every variant and state, icon buttons, inGroup; one row at every size (xs, sm, md, lg) with the edge glyphs and the focus ring beside its ends; square (Button::square) for an icon alone, as an icon button always is; href (Button::href) drawn as the button, Enter alone following it (Button::follows, the address for the app) and its address in the status line, the shut button with reason or busy."
         }
     },
     "summary": "A button: words, an icon and words, or an icon alone named by its label. A button that cannot act says why; a busy one keeps its place and its focus.",

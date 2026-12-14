@@ -119,11 +119,13 @@ the `reason`, the `tooltip` and the `shortcut` (as `shortcutLabel` writes it).
 
 ## Where sokkel-egui differs today
 
-As of 237b5f8, partial. The six variants at xs, sm, md and lg (`ButtonSize::Md` the default), icon
+As of 98e64d3, partial. The six variants at xs, sm, md and lg (`ButtonSize::Md` the default), icon
 and trailing icon, busy, reason (hover, focus, tap), pressed, phone heights, square at every size
-(`Button::square`: the icon alone, its label its name and tooltip), and IconButton (xs, sm, md;
-label as name and tooltip). Not yet: destructiveHover, opensMenu, inGroup, invalid, keyboard-only
-focus ring.
+(`Button::square`: the icon alone, its label its name and tooltip), IconButton (xs, sm, md; label as
+name and tooltip, its shortcut in a key cap, its reason as its tooltip), `inGroup`
+(`Button::grouped`), and `href` (`Button::href`: a link to a screen reader; a press or Enter opens
+it, a middle click or the command key in a new tab, Space does not; the shut button with `reason`
+or `busy`). Not yet: destructiveHover, opensMenu, invalid, keyboard-only focus ring.
 
 - **Focus ring trigger:** Drawn on any focus (focus_ring checks has_focus); keyboard-only needs the
   last input kind tracked.
@@ -136,6 +138,9 @@ focus ring.
 
 ## Where sokkel-tui differs today
 
-Built as of 248f24e: every variant and state, icon buttons, and `inGroup`; one row at every size
+Built as of 1e1f151: every variant and state, icon buttons, and `inGroup`; one row at every size
 (`xs`, `sm`, `md`, `lg`) with the edge glyphs and the focus ring beside its ends; `square`
-(`Button::square`) for an icon alone, as an icon button always is. No difference is left.
+(`Button::square`) for an icon alone, as an icon button always is; `href` (`Button::href`) drawn as
+the button, Enter alone following it (`Button::follows` hands the address to the app) with the
+address in the status line, and the shut button with `reason` or `busy`. A terminal has no middle
+click, new tab or screen reader to name a link; proposal c42 asks for a cells note on that.
