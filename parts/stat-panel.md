@@ -70,16 +70,14 @@ value is written by `format`, else by `formatValue` in en-US (`3,526`, `99.3`).
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. The tile 112 (144 with a target), thresholds and color, colorMode, the
-sparkline, delta with its arrow, info, the value with format or decimals, unit, note, no data, and the
-target meter. Not yet: compared, the menu, href or onSelect, loading, error, stale.
+As of 9bb6d83, partial. The tile 112 (144 with a target), thresholds and color, colorMode, the
+sparkline, delta with its arrow by direction or the minus rule, compared, info, the value with format
+or decimals, unit, note, no data, and the target meter; loading, failed with Retry, stale. The change
+shares the title's line while both fit whole, else drops under it. Not yet: the menu, href or
+onSelect, the title on two lines, the sparkline at a quarter with a target, `words.target`.
 
-- **Not built yet:** StatPanel draws the tile (112, 144 with a target meter), thresholds and color
-  with colorMode value, background and none, the sparkline across the foot, the delta with its arrow
-  in its tone, info, the value with format or decimals and grouped thousands, the unit, the note, no
-  data, and the target meter. Not yet: compared after the delta, the menu, href and onSelect (the tile
-  as one link or button), loading, error with Retry, stale; the title on one line cut short (spec up
-  to two, its whole text on hover); the sparkline at 45 percent with a target too (spec a quarter);
-  and words.target (Target is fixed).
+- **Not built yet:** the menu; href and onSelect (the tile as one link or button); the title on one
+  line cut short (spec up to two, its whole text on hover); the sparkline at 45 percent with a target
+  too (spec a quarter); and `words.target` (Target is fixed).
 
 sokkel-tui draws it in cells as of 64f4b19, as the cells notes here say (proposal c4).

@@ -92,15 +92,8 @@ line or its own empty state.
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. Loading, refused, missing, not answering, a part refused and empty, framed or
-not, both tones, the diagnostic with code chips, the problems, Try again with its arrow, words. Not
-yet: the problems' hanging indent, the mark at 10, headingLevel, announcements.
-
-- **Problems:** Each problem a line of its own after a bullet and two spaces, 4 apart; a wrapped line
-  runs under the bullet.
-- **Mark's place:** Centered in a 22 tall slot, its center at 11.
-- **Not built yet:** PageState draws loading, refused, missing, not answering, a part refused and
-  empty, framed or not, in both tones, with the diagnostic (code on a muted chip), the problems and
-  Try again with its turning arrow, and words as fields. Not yet: headingLevel (the heading as the
-  page's h1 or a part's h2 for AccessKit), and the announcements (polite while loading and for a
-  warning, an alert for a failure).
+Built as of 9bb6d83: loading, refused, missing, not answering, a part refused and empty, framed or
+not, both tones, the diagnostic with code chips, the problems with a hanging indent, Try again with
+its arrow, words; the mark at 10, `headingLevel` as an AccessKit heading level
+(`heading_level(PageStateHeading::H1)` or `H2`), loading said politely, and a failure said as an
+alert (a status in the warning tone). No difference is left.

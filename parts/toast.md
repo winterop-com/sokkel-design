@@ -86,3 +86,23 @@ sokkel-ui: Base UI's toast. `Toaster` holds the manager and draws the region in 
 a dialog (an alertdialog at high priority) named by its title, and a high priority toast is also said
 through a hidden alert while focus is outside the toasts. The stack is drawn with the custom
 properties Base UI sets on each toast.
+
+sokkel-egui: `Toaster` in `crates/core/src/widgets/toast.rs`, through AccessKit. The region has the
+region role with a polite liveness, named `words.region`; each toast is a dialog node (an alert dialog
+at high priority) named by its title and described by its description; a high priority toast has an
+assertive liveness of its own in place of the hidden alert. egui moves the focus before a part hears
+the key, so Tab past the last toast (or Shift Tab before the first) rests on the next control for one
+frame before the focus goes back to where F6 took it from, and Escape is heard as the focus leaves
+the toast it was in (proposal f3).
+
+## Where sokkel-egui differs today
+
+As of 9bb6d83, partial. Drawn: the five types with their marks in their type's ink, title,
+description, one action and the close; limit 3, the stack peeking 12 and 10 percent smaller, the open
+column 12 apart; the 500 ms motion, stilled when motion is off, and the swipe; a region named by
+`words.region`, F6 to the newest toast, Tab and Escape, `priority` (high is an alert dialog, said
+assertively), timers held on hover and focus. Not yet: the hidden alert itself (an assertive node
+stands in; proposal f3).
+
+- **The hidden alert:** A high priority toast's own node is assertive in place of the hidden alert
+  said while focus is outside the toasts.

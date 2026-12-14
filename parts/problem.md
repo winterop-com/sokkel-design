@@ -60,8 +60,8 @@ one-row buttons after one blank row.
 
 ## Where the other renderers differ today
 
-- sokkel-egui, as of ebf2a56: partial. Both tones on the tone's 6 percent wash with the 2px rule, the
-  end corners rounded, the mark and title, the detail 24 in with backticks in the code face, the
-  technical details unfolding, actions 24 in. Not yet: the mark's ink, code chips, announcements.
+- sokkel-egui, as of 9bb6d83: built. Both tones on the tone's 6 percent wash with the 2px rule, the
+  end corners rounded, the mark in its kind's ink and the title, the detail 24 in with code chips, the
+  technical details unfolding, actions 24 in; an error said as an alert and a warning as a status.
 - sokkel-tui, as of f137bfe: partial. As its cells note says. Not drawn: the technical row's hover,
   which has no paint over the problem's box (c11).

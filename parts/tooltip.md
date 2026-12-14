@@ -16,7 +16,7 @@ Sources: sokkel-ui `packages/core/src/components/ui/tooltip.tsx` (`Tooltip`, `To
 
 | Piece | What it is |
 |---|---|
-| trigger | The control it speaks for; below 768 it takes a finger's hit area, centered, keeping its drawn size |
+| trigger | The control it speaks for; below 768 it takes a finger's hit area, centered, keeping its drawn size. The hit area is the trigger's own, given by the part that draws it (parts/button and the other parts that draw a trigger), not something the tooltip adds |
 | box | The line on the `foreground` ground in the `background` ink, as wide as its words up to 320, then wrapping; above the trigger by default, 6 away, centered, so the arrow clears the trigger |
 | arrow | A 10 square turned 45 degrees at the box's edge toward the trigger, in the box's ground |
 | keys | A key cap after the words, on a wash of the background over the box |
@@ -41,7 +41,7 @@ Sources: sokkel-ui `packages/core/src/components/ui/tooltip.tsx` (`Tooltip`, `To
 | box | 12 across, 6 down, 6 between the words and the keys; `text.help`; `radius-md`; at most 320 wide; with keys its end pads 6 |
 | arrow | 10 square, `radius-mini`, half of it past the box's edge |
 | keys | 20 tall, at least 20 wide, 4 across; `text.badge`; `radius-sm` |
-| trigger | a `spacing-finger` hit area below 768 |
+| trigger | a `spacing-finger` hit area below 768, the trigger's own (parts/button's `phoneHitArea` and `phoneMinHeight`) |
 
 Nothing varies by density.
 
@@ -75,20 +75,23 @@ which never say anything said nowhere else.
   it; a second tap, Base UI's outside press or `TIP_HOLD` (from `tip-hold`) closes it, and while a
   tap holds it a hover's close is refused, as a pen lifting reports one. The rail's collapsed entries and `SwitchField`'s help mark
   show in it too; no part draws a tooltip of its own.
-- **sokkel-egui:** `tooltip(response, text)` and `tooltip_shown(response, text)` on egui's
-  `Popup` (`PopupKind::Tooltip`); the delay counts from the first frame the pointer is over the
-  trigger.
+- **sokkel-egui:** `Tooltip::new(text)` with `side`, `align` and `keys`, shown with
+  `.show(response)`; `tooltip(response, text)` and `tooltip_shown(response, text)` are its short
+  forms, and `tooltip_group` shares one delay group. It is egui's `Popup` (`PopupKind::Tooltip`),
+  moved to the other side where there is no room; the delay counts from the first frame the pointer
+  is over the trigger. The tooltip is laid on a `Response` after its trigger was laid out and sensed,
+  so it cannot widen what the trigger takes; the library's controls take a finger on a phone
+  themselves (proposal f2).
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. Drawn: the inverted box (12 by 6, radius-md, text.help, at most 320) 6 from
-its trigger, its arrow, 500 ms under the pointer, at once on keyboard focus, and tap with tip-hold.
-Not yet: side and align (always under), key caps, a delay group, Escape and the finger hit area.
+As of 9bb6d83, partial. Drawn: the inverted box (12 by 6, radius-md, text.help, at most 320) 6 from
+its trigger, its arrow, 500 ms under the pointer, at once on keyboard focus, and tap with tip-hold;
+`side` (top, bottom, left, right, inline-start, inline-end) and `align` with fallbacks, top by
+default, key caps, a delay group, Escape. Not yet: the finger hit area on a trigger the app draws
+(proposal f2).
 
-- **Side:** Tooltip() always draws under the trigger (RectAlign::BOTTOM); no side or align option.
-  Its 6 gap, since c82bd69, is the spec's.
 - **Arrow:** A triangle 10 wide at the box's edge, 5 out toward the trigger.
-- **Not built yet:** The tooltip draws the box on the foreground ground in the background's ink,
-  radius-md, padded 12 by 6, text.help, at most 320 wide, with its arrow, after 500 ms under the
-  pointer or at once on keyboard focus, and held tip-hold after a tap. Not yet: keys, side and align,
-  a delay group, Escape, and the finger hit area below 768.
+- **Finger hit area:** The library's controls take a finger themselves (a button grows to
+  `spacing-finger`; `IconButton`'s `xs` keeps its size with a finger-square hit area); a trigger the
+  app draws has what the app gives it, since the tooltip cannot widen it.

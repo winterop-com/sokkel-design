@@ -96,14 +96,11 @@ not load., `retry` Retry, `stale` Not up to date. The panel's own words object i
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. DashboardPanel draws the frame, the head with title and subtitle, actions,
-expand and the panel menu (PanelMenu, PanelWindow), an arranged grid's tools, a padded or flush body,
-the foot and the spans. Loading, empty, failed with Retry, and the stale mark are not drawn yet.
-
-- **Gaps:** DashboardPanel has no loading (no bar after 300 ms, no body at half strength), no empty
-  (only the chart panels write words.empty in their own body), no error with technical and Retry, and
-  no stale mark. PanelWords holds expand, menu, close and away but not empty, failed, retry or stale.
-  The head, its rules, the foot, the spans by grid width and the 176-wide menu match.
+Built as of 9bb6d83: DashboardPanel draws the frame, the head with title and subtitle, a PanelFigure
+beside the title (dropping under it when the two do not fit), actions, expand and the panel menu
+(PanelMenu, PanelWindow), an arranged grid's tools, a padded or flush body, the foot and the spans;
+loading (dimmed with a sliding bar after 300 ms), empty, failed with Retry and technical details,
+and the stale mark with `since`. No difference is left.
 
 ## Where sokkel-tui differs today
 
