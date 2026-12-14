@@ -60,9 +60,6 @@ the top bar while it shows, and no row while there is none.
 
 ## Where the other renderers differ today
 
-- sokkel-ui, as of b1cf984: the actions take `ms-auto` and the dismiss does not, so a dismiss with
-  no actions wraps to the start of the next line, under the mark, where the contract puts it at the
-  line's end (sokkel-egui's proposal f1).
 - sokkel-egui, as of 9bb6d83: built. The four tones on their wash with the rule under, the mark or the
   `icon` option, the words wrapping, the actions at the end, and the shell's banner slot; the dismiss
   (`Banner::open(&mut bool)`) named `words.dismiss`, the actions and the dismiss wrapping under the
