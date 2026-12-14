@@ -6,6 +6,15 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- one-time-code-field, phone-number, code-readout, countdown and shell-panel, new and `preview`, as
+  they landed in sokkel-ui (#1090, #1092, #1093, #1094 and #1100): a short code typed into its
+  places (digits by default, `groups`, `onComplete`, issues under the places); a phone number as a
+  value with its `tel:` link (`phoneNumber.call`); a short code shown large to be read out, with its
+  copy button and `expired` (`codeReadout.expired`); the time left before a deadline as a bar or a
+  ring, critical near the end (`countdown.left`, `countdown.ended`); and a screen's side panel handed
+  to the shell, held by the screen (`shellPanel.show`, `shellPanel.hide`). The shell pattern's panel
+  names it.
+
 - cells, from sokkel-tui's proposals c57 to c63: notes for table (row actions: the inline ones
   before the menu button in the end column, an icon action three columns and a labeled one an xs
   ghost button, shown on hover or always and on a card's title line, a shut action faded with its

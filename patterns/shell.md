@@ -32,7 +32,7 @@ settings route is `useOverlayRoute` in `hooks/use-overlay-route.ts`. The context
 | page header | [`parts/page-header`](../parts/page-header.md): the title, what is known about it, the actions with the primary last. Held above the scroller with `ShellHead`. **No trail: the trail lives in the top bar**, where the page header states its own (`trailInTop`, its default in the frame) |
 | page | Content at the page inset, its sections ([`parts/section`](../parts/section.md)) a page gap apart |
 | page state | [`parts/page-state`](../parts/page-state.md): loading, failed, empty, or the content |
-| panel | Optional: a right column, a sheet, or tabs in a strip at the foot |
+| panel | Optional: a right column, a sheet, or tabs in a strip at the foot; a screen may hand its own while it is mounted ([shell-panel](../parts/shell-panel.md)) |
 | foot | [`parts/status-line`](../parts/status-line.md): one fixed row, level with the rail's foot cell so account and status read as one bar. It draws the strip itself; the shell gives it the room |
 | overlays | [`parts/command-palette`](../parts/command-palette.md) (Mod+K, as wide as `paletteWidth`: `sm` by default, `md` or `lg`), [`parts/settings-dialog`](../parts/settings-dialog.md) (`#/settings`), the shortcuts dialog (`?`) in [`parts/dialog`](../parts/dialog.md), the drawer (below 768) |
 
