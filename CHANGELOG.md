@@ -6,6 +6,9 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- button: cells for `href`, from sokkel-tui's proposal c42: drawn as the button, Enter alone hands
+  the address to the app, no OSC 8, middle click or new tab, and the status line says the address.
+
 ## 0.41.6
 
 - cells, from sokkel-tui's proposal c41: stat-panel's head takes a second row for the change where
