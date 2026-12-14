@@ -85,7 +85,7 @@ The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (o
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 269779b: built. Kiosk after sokkel-ui's (crates/core/src/widgets/kiosk.rs;
+- sokkel-egui, as of a917ce2: built. Kiosk after sokkel-ui's (crates/core/src/widgets/kiosk.rs;
   stories Patterns/Kiosk, Patterns/Kiosk/Wall and Patterns/Kiosk/Narrow in
   examples/storybook/src/stories/wall.rs). Kiosk::new(id, title) with label, clock, mark(|ui|),
   actions(|ui|), figures(Vec<Stat>), aside(|ui|), aside_width(AsideWidth::Sm|Md|Lg: 256, 320, 384,
@@ -114,6 +114,10 @@ The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (o
   beside the stage, otherwise the frame, and the aside beside the stage while the frame fits its
   room; a key nothing can scroll by is left unconsumed. Tab goes through the actions, then whatever
   the stage, the aside and the foot hold; focus rings are the parts' own, under keyboard focus only.
+  scale(KioskScale::Room) zooms the whole window by kiosk_room_scale (max(1, min(width/1536,
+  height/864)) at the page's own zoom: 1.25 at 1920 by 1080, 2.5 at 3840 by 2160) while the kiosk is
+  drawn, egui's counterpart of the root type; the page's zoom returns the first pass it is not
+  drawn. Story Patterns/Kiosk/Room.
 - sokkel-tui, as of 1ede106: built. Drawn as the pattern's cells note says (Kiosk): the head with
   the app's mark, the title, quiet actions and the clock (one row, the statistic role from md and
   the page role below it; where the ends do not fit, the clock wraps to a second row first, then the

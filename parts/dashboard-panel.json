@@ -7,8 +7,8 @@
         "sokkel-ui": {"state": "built", "as_of": "c591e75"},
         "sokkel-egui": {
             "state": "partial",
-            "as_of": "ebf2a56",
-            "note": "DashboardPanel draws the frame, the head with title and subtitle, actions, expand and the panel menu (PanelMenu, PanelWindow), an arranged grid's tools, a padded or flush body, the foot and the spans. Loading, empty, failed with Retry, and the stale mark are not drawn yet. Not yet: figure."
+            "as_of": "a917ce2",
+            "note": "DashboardPanel draws the frame, the head with title and subtitle, a PanelFigure beside the title (dropping under it when the two do not fit), actions, expand and the panel menu (PanelMenu, PanelWindow), an arranged grid's tools, a padded or flush body, the foot and the spans. Not yet: loading, empty, failed with Retry, and the stale mark."
         },
         "sokkel-tui": {
             "state": "built",
