@@ -13,10 +13,11 @@ Sources: sokkel-ui `packages/core/src/components/ChoiceList.tsx`, `packages/core
 | radio | The choice's radio, 16 square and round: an edge in input, filled in primary with a dot in primary-foreground while chosen. Set at the top with a description, 2 down, level with the label's first line. |
 | label | The choice's name, text.sm at 450 where it is words; a richer row (a person, a theme's sample) as the app draws it. |
 | description | A line under the label: what choosing it means, text.xs in muted-foreground. |
+| aside | With a choice's aside: a value at the row's end, 12 after the words, in tabular figures and muted-foreground, level with the label (at the top with a description), never shrunk, so a price (parts/money, with was for a lowered one) or a count lines up down the list. |
 
 ## Options
 
-- `options`: The choices, in order: { value, label, description? }.
+- `options`: The choices, in order: { value, label, description?, aside? }.
 - `value`: The chosen value.
 - `onValueChange`: Called with the value chosen.
 - `label`: The list's accessible name, where no visible heading names it.
@@ -41,6 +42,7 @@ Sources: sokkel-ui `packages/core/src/components/ChoiceList.tsx`, `packages/core
 - radio at focus: ring `{"color": "ring", "width": "focus-ring-width", "offset": "focus-ring-offset"}`.
 - label at rest: text `text.sm`, weight `450`.
 - description at rest: ink `muted-foreground`, text `text.xs`.
+- aside at rest: ink `muted-foreground`.
 
 ## Keyboard
 

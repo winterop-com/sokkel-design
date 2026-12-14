@@ -13,7 +13,7 @@ Sources: sokkel-ui `packages/core/src/components/NumberField.tsx`, `packages/cor
 | field | parts/text-field's frame around the control: the label with its hint and required mark, the description, the help and the fallback under it, and the issue mark with its popover. Drawn bare, the control alone, named by the label. |
 | label | The field's label. With scrub it is the scrub handle: the cursor a sideways arrow, the page still scrolling up and down under a finger; drawn bare in a property row, the row's label is the handle instead (parts/property-row). |
 | control | The frame: the prefix, the input, the suffix, then the frame's buttons at its end; focusing anywhere in it but a button focuses the input. |
-| input | The number written by format, in tabular figures; a number keyboard (numeric for whole numbers not below 0, decimal otherwise) on a phone. |
+| input | The number written by format, in tabular figures; a number keyboard (numeric for whole numbers, integer or places 0, not below 0, decimal otherwise) on a phone. |
 | prefix | Text before the number, such as a currency, in muted-foreground, never selected. |
 | suffix | Text after the number, such as its unit, in muted-foreground, never selected. |
 | stepper | With stepper and while the field can be changed: two frame buttons, a minus named words.decrease and a plus named words.increase, that step the value and keep the focus in the input; each shut at its bound. Never in the tab order. |
@@ -25,6 +25,7 @@ Sources: sokkel-ui `packages/core/src/components/NumberField.tsx`, `packages/cor
 - `max`: The highest number allowed, as min is the lowest.
 - `step`, `1` by default: How far an arrow key, the stepper and a pixel of scrub move the number; the steps fall on a grid from min, or from 0.
 - `integer`, `false` by default: Only whole numbers: a fraction typed is said with words.whole and not taken.
+- `places`: The most decimals a number takes, such as 2 for a sum of money: one typed with more is said with words.places(places) and not taken. 0 is integer; the decimal keyboard on a phone while it is above 0.
 - `stepper`, `false` by default: The minus and plus buttons at the frame's end.
 - `prefix`: Text before the number, such as $.
 - `suffix`: Text after the number, such as ms, % or kr.
@@ -57,7 +58,7 @@ Sources: sokkel-ui `packages/core/src/components/NumberField.tsx`, `packages/cor
 - focus: Focus anywhere in the frame: the ring edge and a 1px ring.
 - scrubbing: A drag on the label under way, the number following it.
 - disabled: Cannot be used: faded, no buttons, no scrub, the cursor not-allowed.
-- invalid: The worst issue is critical: text that is not a number (once the field is left), a fraction in an integer field, a number outside the bounds, or the app's error. The edge alone at rest.
+- invalid: The worst issue is critical: text that is not a number (once the field is left), a fraction in an integer field, more decimals than places, a number outside the bounds, or the app's error. The edge alone at rest.
 - invalid+focus: An invalid field with focus: the critical edge.
 
 ## Paints
@@ -87,6 +88,7 @@ Sources: sokkel-ui `packages/core/src/components/NumberField.tsx`, `packages/cor
 - `warnings` (`issueCount.warnings`): "{'one': '{count} warning', 'other': '{count} warnings'}"
 - `unreadable` (`numberField.unreadable`): "Enter a number"
 - `whole` (`numberField.whole`): "Enter a whole number"
+- `places` (`numberField.places`): "Enter at most {count, plural, one {# decimal} other {# decimals}}": 1 says "Enter at most 1 decimal", 2 "Enter at most 2 decimals"
 - `example` (`numberField.example`): "As in {sample}."
 - `under` (`numberField.under`): "Enter {min} or more"
 - `over` (`numberField.over`): "Enter {max} or less"
