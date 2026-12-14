@@ -1,6 +1,6 @@
 # Map follow
 
-Keeps a map centered on one moving thing, such as the selected track, while it is drawn: each new position is eased to and the camera is held, and a banner in a corner says what is followed, with a button that lets it go. Dragging the map lets it go too. The structured spec is [`map-follow.json`](map-follow.json).
+Keeps a map centered on one moving thing, such as the selected track, while it is drawn: each new position is eased to and the camera is held, and a banner in a corner says what is followed, with a button that lets it go. Dragging the map lets it go too. A map without its size yet is gone in to once it has it, and when the follow ends the map eases back to its bounds or its layers, unless the reader moved it meanwhile. The structured spec is [`map-follow.json`](map-follow.json).
 
 Sources: sokkel-ui `packages/maps/src/MapFollow.tsx`.
 
@@ -25,7 +25,7 @@ Sources: sokkel-ui `packages/maps/src/MapFollow.tsx`.
 
 ## States
 
-- rest: The map follows.
+- rest: The map follows. Its first move, to the zoom, waits for the map to have a size; when the follow ends, the map frames its bounds or its layers again unless the reader (or another part) moved it while it followed.
 
 ## Words
 
@@ -34,7 +34,8 @@ Sources: sokkel-ui `packages/maps/src/MapFollow.tsx`.
 
 ## Where each renderer stands
 
-- sokkel-egui, as of f150db6: built. MapFollow after sokkel-ui's, shown each frame after
+- sokkel-egui, as of f150db6: partial. Not yet: the camera stays held where the follow left it when it
+  ends, and the first move is made on the first frame whatever the map's size. MapFollow after sokkel-ui's, shown each frame after
   MapView::show: the first frame it goes to the position over 500 ms, slow at both ends, to zoom
   unless the map is in closer already; each new position after is eased to over duration (600) fast
   at first, slowing to its end, and the camera is held (the map no longer fits its data). With

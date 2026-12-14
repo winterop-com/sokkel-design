@@ -16,7 +16,7 @@ Sources: sokkel-ui `packages/maps/src/CoverageLayer.tsx`, `packages/maps/src/geo
 
 ## Options
 
-- `cones`: Each cone { id, position, range, bearing?, width?, tone? }: the range in meters, the bearing in degrees from north (0), the width in degrees (360). Plain unless given. The tone is friend, hostile, neutral, unknown or pending, drawn in that track affiliation's token (track-friend and the rest), or plain, drawn in muted-foreground.
+- `cones`: Each cone { id, position, range, bearing?, width?, tone? }: the range in meters, the bearing in degrees from north (0), the width in degrees (360). Plain unless given. The tone is friend, hostile, neutral, unknown or pending, drawn in that track affiliation's token (track-friend and the rest); primary, for what belongs to the app itself such as the area it serves, drawn in primary; or plain, drawn in muted-foreground.
 - `rings`: Each set of rings { id, position, distances, tone?, labelBearing? }: the distances in meters, the label bearing in degrees from north (0).
 - `bands`: How many bands a cone fades out over.
 - `unit` (`km`, `mi`, `nmi`): The unit the rings' distances are written in; meters below a kilometer.

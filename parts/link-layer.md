@@ -15,7 +15,7 @@ Sources: sokkel-ui `packages/maps/src/LinkLayer.tsx`, `packages/maps/src/geodesy
 
 ## Options
 
-- `links`: Each link { id, from, to, tone?, path?, dashed?, measure?, rate? }: the rate how busy it is, from 0 to 1 (0.5 unless given), which the flow reads. Plain unless given. The tone is friend, hostile, neutral, unknown or pending, drawn in that track affiliation's token (track-friend and the rest), or plain, drawn in muted-foreground.
+- `links`: Each link { id, from, to, tone?, path?, dashed?, measure?, rate? }: the rate how busy it is, from 0 to 1 (0.5 unless given), which the flow reads. Plain unless given. The tone is friend, hostile, neutral, unknown or pending, drawn in that track affiliation's token (track-friend and the rest); primary, for what belongs to the app itself such as the area it serves, drawn in primary; or plain, drawn in muted-foreground.
 - `path` (`straight`, `great-circle`): How each link runs unless the link says.
 - `dashed`: Dashes each link unless the link says.
 - `measure`: Shows each link's distance and bearing midway unless the link says.
