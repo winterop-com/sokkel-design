@@ -70,6 +70,8 @@ The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (o
 - **The clock:** one row, as wide as its text, never cut: the statistic role (bold) from md and the
   page role (plain) below it. No block figures over several rows: a cell has one size, and a wall's
   terminal takes a larger font for its distance.
+- **The scale:** `scale` is the terminal's font. A cell's size is the reader's terminal's own, so
+  `room` is drawn as `page`, every piece in the same cells (proposal c41).
 - **The counters:** as many equal columns as fit at 17 columns with a column between, each row
   filled to its ends and its tiles as tall as the row's tallest, rows a blank row apart at regular.
 - **The aside:** 30, 38 or 46 columns, 2 columns after the stage and as tall as it, scrolling by

@@ -127,7 +127,7 @@
             }
         },
         "glyphs": ["ellipsis", "scroll-thumb", "scroll-track", "focus-ring-start", "focus-ring-end"],
-        "note": "The frame on background in foreground, the shell's full screen being where it stands on a wall: the page flush to the content's edges there, since the frame pads itself. The label names the region; a terminal has no reader to say it to. parts/stat and parts/alert-ticker hold their own cells. From sokkel-tui's proposal, section c39 (open questions, C39)."
+        "note": "The frame on background in foreground, the shell's full screen being where it stands on a wall: the page flush to the content's edges there, since the frame pads itself. The label names the region; a terminal has no reader to say it to. parts/stat and parts/alert-ticker hold their own cells. From sokkel-tui's proposal, section c39 (open questions, C39). scale is the terminal's font: a cell's size is the reader's terminal's own, so room is drawn as page, every piece in the same cells. From sokkel-tui's proposal, section c41."
     },
     "breakpoints": {
         "stacked": {
