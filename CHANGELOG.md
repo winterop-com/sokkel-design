@@ -6,6 +6,30 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- cells, from sokkel-tui's proposals c52 to c56: notes for asset-grid (a row of bar with the view
+  switch's two icons, tiles a column apart at tileSize's 10 columns, the chosen edge as edge-start
+  and edge-end down a tile's padding, the thumb square by the cell's shape with a picture's cells
+  handed to the app or the kind's icon in its kind's ink, the list as parts/table's list variant, a
+  press choosing alone), dock-layout (panes in columns and rows on sidebar, the rule as the resize
+  edge, the bottom's step a row, folded strips with titles a letter a row, a tab carried from the
+  keyboard in faint with focus-mark as the insert line, the drop edge, the phone's pane over the
+  documents, remembering by id left to the app without browser storage), viewport-overlay (a column
+  in and no row, the bar a box in the box glyphs on popover, the label not drawn), axis-gizmo (a
+  disc of 9 by 5 or 7 by 4 cells, an end a cell, a negative end hollow, the axes in rule and the
+  slant lines, the label's one-row edge) and scene-canvas (the frame, its states and its keys, the
+  scene's cells and pointer handed to the app, which draws the scene, the grid, the outline, the
+  handles and the camera).
+- axis-gizmo, from sokkel-tui's proposal c55: orientation gives each view's direction, the turn a
+  renderer with no camera draws: persp (0.6, 0.45, 0.66), right and left along X, top and bottom
+  along Y leaning 0.001 toward the front, front and back along Z, as sokkel-ui's VIEW_DIRECTIONS and
+  lookOrientation (packages/scene/src/AxisGizmo.shared.ts).
+- Glyphs: the glyph `status-dot-hollow` (an axis gizmo's negative end, c55); the icons `list`
+  (nf-cod-list_unordered), the asset kinds' `folder`, `file-image`, `file-spreadsheet`,
+  `file-braces`, `file-text`, `file-code`, `file-archive`, `blend`, `file-music`, `file-terminal`,
+  `boxes`, `package`, `cloud-sun` and `file` (c52), and `panel-right-close`, `panel-right-open`,
+  `panel-bottom-close` and `panel-bottom-open` (c53); `edge-start` and `edge-end` down a tile are a
+  chosen asset's edge, and `layout-grid` is the asset grid's grid view too.
+
 - map-note (preview), new: a short instruction or state over a map, in a corner, on the card's
   ground with the controls' shadow, announced as a status.
 - map-layer-toggle (preview), new: one layer's switch among a map's controls, pressed while the

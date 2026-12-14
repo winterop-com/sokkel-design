@@ -97,7 +97,29 @@ Layout: tiles at least `tileSize` (88) wide, `6` apart; the bar's controls `6` a
 
 `drag` says "Drag beam.lua" for the asset beam.lua.
 
+## In cells
+
+One row of bar over the assets while it has something: the app's toolbar at its start (its columns
+handed to the app), the view switch at its end, parts/segmented's two icons alone (`layout-grid` and
+`list`). The grid stands a column in from each side; as many tiles to a row as fit at `tileSize` (88
+px: 10 columns), a column apart, the row's rest shared evenly, no blank row between rows; taller
+than its room it scrolls, never sideways. A tile is a column of padding each side, the thumb, then
+its name on the next row in the help role, cut with `ellipsis`; every tile in a row as tall as the
+widest's. Chosen, `edge-start` and `edge-end` in the selected edge's flat `primary/50` down its
+padding columns, `[` and `]` in ASCII, so it reads without color. The thumb is square by the cell's
+shape on `muted`; a picture's cells are handed to the app, else the kind's icon stands in its middle
+in its kind's ink (`folder`, `file-image`, `file-spreadsheet`, `file-braces`, `file-text` for a text
+and a PDF, `file-code`, `file-archive`, `blend`, `file-music`, `file-terminal`, `boxes`, `package`,
+`cloud-sun`, `file`). Focus is `focus-ring-start` and `focus-ring-end` beside the current tile on
+each of its rows, and the status line says the label, the name and the kind. The list is
+parts/table's list variant: the box (`checkbox-on`, `checkbox-off`), the kind's icon, the name and
+the kind's word. A terminal's pointer reports no double click and no modifier with a press: a press
+chooses alone, Enter opens, Space adds or takes away, Shift with the arrows chooses the run
+(proposal c52).
+
 ## Where each renderer stands
 
 - sokkel-egui, as of 72342c8: partial. AssetGrid and AssetTile draw the grid and the list views with the view switch, tile sizes, kind icons and pictures (the list's 16 across), one or several chosen (a press, Cmd one more, Shift the run, the arrows with Shift, Space, Cmd+A), open on a double click or Enter, a tile or a list row dragged out as a DragData of kind asset, the grip reached by Tab from its tile that picks the asset up from the keyboard (Space or Enter, the arrows from one drop target to the next, Space or Enter to let go, Escape to put it back; a target takes it through carry_target, as Tree's drops do), the toolbar and the empty state. Not yet: the thumb's kind icon is drawn at the icon font's one stroke, not thin: Lucide is drawn from its font in egui, whose glyphs carry no stroke width.
-- sokkel-tui: As of 248f24e: no such part.
+- sokkel-tui, as of 3c101e9: partial. Tiles or a list, the view switch and the toolbar in the bar,
+  the kinds' icons, the pictures' cells handed to the app, one or several chosen by keys and a
+  press, Enter opens, scrolling. Not yet: dragging an asset, double click, presses with a modifier.

@@ -89,6 +89,17 @@ Layout: gridLines `40`, clickSlop `4`, flyDuration `320`.
 
 `label` 3D viewport (`sceneCanvas.label`), `loading` Loading the 3D view (`sceneCanvas.loading`), `unavailable` This browser cannot draw the scene, because WebGL is not available. (`sceneCanvas.unavailable`), `failed` The 3D engine could not be loaded. (`sceneCanvas.failed`), `retry` Try again (`sceneCanvas.retry`).
 
+## In cells
+
+The frame, not the scene: the viewport fills its box on `canvas`, corners square, and ready, the
+whole box is the app's, its cells and the pointer in them handed to the app as a picture is
+(principle 21), with the overlays over it. Keyboard focus is `focus-ring-start` and `focus-ring-end`
+in its first and last columns on every row. Loading is `spinner` and the loading word centered;
+unavailable its words wrapped and centered; failed its words, a blank row, then Try again
+(`rotate-cw`), which takes the stop. No overlays while it is not ready. The keys are the spec's, the
+picked object's name said in the status line. The grid, the outline, the handles and the camera are
+the app's (proposal c56).
+
 ## In sokkel-ui only
 
 - three.js is used directly, without react-three-fiber, and loaded by a dynamic import the first time a canvas is drawn; loadSceneEngine fetches it ahead.
@@ -98,4 +109,7 @@ Layout: gridLines `40`, clickSlop `4`, flyDuration `320`.
 ## Where each renderer stands
 
 - sokkel-egui: As of 512295a: no such part; a 3D viewport is the last of the scene editor's parts there, on wgpu or the three-d crate.
-- sokkel-tui: As of c0c1668: no such part; a terminal draws no 3D scene.
+- sokkel-tui, as of 3c101e9: partial. Its frame, not the scene: canvas ground, the scene's cells and
+  the pointer handed to the app, loading, unavailable, failed with Try again, the focus ring inside,
+  the spec's keys (Q/W/E/R, F, Escape, the arrows with the name said, Enter). Not yet: the scene
+  itself, its grid, outline and handles, which the app draws.
