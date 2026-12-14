@@ -69,4 +69,5 @@ Sources: sokkel-ui `packages/core/src/components/Inspector.tsx`, `packages/core/
 ## Where each renderer stands
 
 - sokkel-egui, as of 9bd58c9: built. ComponentSection draws the header with its fold, the chevron turning from right to down over motion-fast, the enabled box, the icon, the title and the more-actions menu, the body faded while the component is off, and the rule under it.
-- sokkel-tui: As of 248f24e: no such part.
+- sokkel-tui, as of fb4d3f3: built. ComponentSection: chevron, enabled box, icon, title, more menu,
+  folding, body and rule, off state dimmed to faint.

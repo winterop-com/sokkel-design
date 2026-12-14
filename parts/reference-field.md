@@ -77,4 +77,6 @@ Sources: sokkel-ui `packages/core/src/components/ReferenceField.tsx`, `packages/
 ## Where each renderer stands
 
 - sokkel-egui: As of 237b5f8: no such part; egui has no drag and drop between widgets yet, so it would start as pick only.
-- sokkel-tui: As of 248f24e: no such part.
+- sokkel-tui, as of fb4d3f3: partial. ReferenceField: icon and name or None, Clear, the pick's
+  search list narrowed by kind and typed words, a drop told by the app (drop_over, takes, dropped),
+  invalid, disabled. Not yet: loadOptions.
