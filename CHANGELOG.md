@@ -6,6 +6,15 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- map-area (preview), new: an area drawn on a map and adjusted by hand in the selection's ink, a box
+  corner to corner or a circle from its center, by pointer, touch and keyboard, handed to the app as
+  its outline's positions and its bounding box.
+- map-search (preview), new: a place search over a map beside map-go-to, asking the app's own
+  search and flying to the place chosen, framing its bounds or going to its position.
+- zone-layer and link-layer: group, the thing a zone or a link is a part of; features of any layer
+  naming the same thing are selected as one and all take the selection's look. Records sokkel-egui
+  and sokkel-tui drift.
+
 - one-time-code-field, phone-number, code-readout, countdown and shell-panel, new and `preview`, as
   they landed in sokkel-ui (#1090, #1092, #1093, #1094 and #1100): a short code typed into its
   places (digits by default, `groups`, `onComplete`, issues under the places); a phone number as a

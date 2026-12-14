@@ -15,7 +15,7 @@ Sources: sokkel-ui `packages/maps/src/LinkLayer.tsx`, `packages/maps/src/geodesy
 
 ## Options
 
-- `links`: Each link { id, from, to, tone?, path?, dashed?, measure?, rate? }: the rate how busy it is, from 0 to 1 (0.5 unless given), which the flow reads. Plain unless given. The tone is friend, hostile, neutral, unknown or pending, drawn in that track affiliation's token (track-friend and the rest); primary, for what belongs to the app itself such as the area it serves, drawn in primary; or plain, drawn in muted-foreground.
+- `links`: Each link { id, from, to, tone?, path?, dashed?, measure?, rate?, group? }: the rate how busy it is, from 0 to 1 (0.5 unless given), which the flow reads. Plain unless given. The tone is friend, hostile, neutral, unknown or pending, drawn in that track affiliation's token (track-friend and the rest); primary, for what belongs to the app itself such as the area it serves, drawn in primary; or plain, drawn in muted-foreground. group names the thing the link is a part of: features of any layer naming the same thing are selected as one, a press on any of them selecting the thing, and all take the selection's look.
 - `path` (`straight`, `great-circle`): How each link runs unless the link says.
 - `dashed`: Dashes each link unless the link says.
 - `measure`: Shows each link's distance and bearing midway unless the link says.
@@ -36,7 +36,7 @@ Sources: sokkel-ui `packages/maps/src/LinkLayer.tsx`, `packages/maps/src/geodesy
 
 - rest: A link drawn.
 - hover: The pointer is over the link: it thickens.
-- selected: The map's selected link: drawn in the selection color, its chip placed first.
+- selected: The map's selected link, or a link of the selected thing: drawn in the selection color, its chip placed first.
 - flowing: Comets running along each link.
 - still: The comets held where they stand 1.2 seconds in.
 
