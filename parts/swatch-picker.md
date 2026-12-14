@@ -61,6 +61,17 @@ Layout: gridGap `6`, imageRadius `radius-mini`.
 
 None of its own: what the choice is called and each picture's label are the app's.
 
+## In cells
+
+As many tiles to a row as fit at the size's least width (8, 10 and 15 columns), a column apart, no
+blank row between rows. A tile has a column of padding each side; the picture's ring is a rounded
+box in the rest ring, the heavy box in `primary` when chosen, and the name on the next row cut with
+the ellipsis. Inside the ring the picture's cells are handed to the app, `round(w * 3 / 8)` rows at
+`w` columns. Without color the chosen name is bold. Focus is `focus-ring-start` and
+`focus-ring-end` beside the tile on each of its rows; disabled draws names and rings in `faint`.
+The arrows choose with wrapping, and the status line says the group's label and the focused
+picture's (proposal c50).
+
 ## Where each renderer stands
 
 - sokkel-egui: As of 237b5f8: no such part; image tiles with a selected ring are new.

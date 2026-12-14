@@ -185,7 +185,7 @@
             "focus-ring-start",
             "focus-ring-end"
         ],
-        "note": "rows counts the label and the control; a description and help add their own lines. The control's edge is edge-start and edge-end at its ends, inside its padding, in the edge's flat color for its state (the focus edge, the invalid edge), [ and ] in ASCII (T3, decided); focus-ring-start and focus-ring-end beside it only where the control has no focus edge of its own (T4)."
+        "note": "rows counts the label and the control; a description and help add their own lines. The control's edge is edge-start and edge-end at its ends, inside its padding, in the edge's flat color for its state (the focus edge, the invalid edge), [ and ] in ASCII (T3, decided); focus-ring-start and focus-ring-end beside it only where the control has no focus edge of its own (T4). Drawn bare (a schema form's inline row, which draws its own label): the control's one row alone, its issue mark at its end, its label naming it in the status line. From sokkel-tui's proposal, section c46."
     },
     "states": {
         "rest": {"means": "Empty with its placeholder, or holding a value."},

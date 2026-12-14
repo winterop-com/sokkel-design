@@ -92,6 +92,11 @@ In sokkel-ui, `FieldWords` (`Field.tsx`, defaults in `FIELD_WORDS`) holds `requi
 `issueWarning` to its mark. `errors` and `warnings` are `IssueCount`'s. The app gives the label,
 hint, description, help, fallback, placeholder and every issue's text.
 
+## In cells
+
+Drawn bare, as a schema form's inline row draws it: the control's one row alone, its issue mark at
+its end, its label naming it in the status line (proposal c46).
+
 ## Renderer-specific
 
 - **sokkel-ui:** the popover is Base UI's. The mark's accessible name is all issues said as one

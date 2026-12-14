@@ -70,6 +70,18 @@ The close button is `muted-foreground`, on `hover` with `foreground` under the p
 `add` Add a tab (`paneTabs.add`), `menu` More actions (`paneTabs.menu`), `close` Close {label}
 (`paneTabs.close`).
 
+## In cells
+
+Two rows at every size: the tabs' row, then a `rule` row, a column in at each end and no ground of
+its own. A tab has a column of padding each end, its label in upper case in the help role, then a
+column and the count in the tab's own ink; tabs a column apart. The line under the shown tab is
+`rule-heavy` in `primary`, a column in from each side. A closable tab keeps three columns for `x`;
+a terminal closes by the main button and Delete or Backspace only. Focus is `focus-ring-start` and
+`focus-ring-end` in the tab's own end columns. Where labels do not fit and every tab has an icon,
+tabs are their icons; otherwise the labels scroll sideways. The end holds the actions, add (`plus`)
+and more (`ellipsis`), three columns each; the menu is at least 23 columns. Tooltips are the
+status line's (proposal c49).
+
 ## Where the other renderers differ today
 
 - sokkel-egui, as of 0bab1c0: built. PaneTabs draws the strip and its rule, small-capital tabs over
