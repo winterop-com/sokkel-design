@@ -40,6 +40,16 @@ of their own (D4); a change to a part is a line here under its name.
 - scene-canvas: `unavailable` says "This view cannot draw the scene.", naming no browser or engine, so
   every renderer can say it (sokkel-tui's proposal c56).
 
+- text-field, number-field, date-field, time-field, select, secret-field, tags-field, yes-no-field
+  and color-field: `reason`, why the field cannot be used now, shut yet kept in the tab order as one
+  group named by its label, the reason in a tooltip on hover, focus and a tap, as parts/button's;
+  the fields with issues take `issuePlacement` too, `below` saying each issue as a line under the
+  control (text-field's new issue line piece) in place of the mark, for a narrow place.
+- date-field: `zone` and `valueAs` `instant`, the value, min and max an ISO instant read as its day
+  in the zone and given back as that day's first moment there.
+- stat: the value is never cut and never spills out of a narrow tile: it steps down by the tile's
+  own width and then wraps, the unit and the change on a line of their own.
+
 - cells, from sokkel-tui's proposals c52 to c56: notes for asset-grid (a row of bar with the view
   switch's two icons, tiles a column apart at tileSize's 10 columns, the chosen edge as edge-start
   and edge-end down a tile's padding, the thumb square by the cell's shape with a picture's cells

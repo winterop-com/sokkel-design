@@ -47,6 +47,8 @@ every popup wears), `lib/issue-edge.ts` (`INVALID_EDGE`) and `lib/focus.ts`
 - `alignItemWithTrigger` (default true): the list laid over the trigger when a pointer opened it and
   there is room. The theme select sets false.
 
+- `reason`: Why it cannot be used now, in the app's words: the field is shut as disabled, yet stays in the tab order as one group named by its label, and says the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.
+
 ## Sizes
 
 The trigger and the list's rows follow the density.
