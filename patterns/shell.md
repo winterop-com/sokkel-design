@@ -54,10 +54,18 @@ groups. The same data draws the frame on every target.
 
 | Window | Form factors | The frame |
 |---|---|---|
-| below 768 (`breakpoint-md`) | foldable folded 344; phone 360, 390, 430; foldable open 690 | The rail becomes a **drawer** from the top bar's menu button (the rail's `drawer` state). It is drawn expanded with the account in it, and closed by a press outside, a link, Escape or a route change. The top bar keeps its last crumb and its palette's button is an icon (the top bar's `phone` state). The panel is a sheet, or a tab strip at the foot. Dialogs fill the screen as sheets and settings opens on its list of sections; a ConfirmDialog stays a box sized to its words. Rows and tabs are a finger tall. The frame keeps clear of the notch and home indicator |
+| below 768 (`breakpoint-md`) | foldable folded 344; phone 360, 390, 430; foldable open 690 | The rail becomes a **drawer** from the top bar's menu button (the rail's `drawer` state). It is drawn expanded with the account in it, and closed by a press outside, a link, Escape or a route change. The top bar keeps its last crumb and its palette's button is an icon (the top bar's `phone` state). With `phoneNav` tabs the rail's first places also stand as a tab bar along the foot, the whole rail still in the drawer. The panel is a sheet, or a tab strip at the foot. Dialogs fill the screen as sheets and settings opens on its list of sections; a ConfirmDialog stays a box sized to its words. Rows and tabs are a finger tall. The frame keeps clear of the notch and home indicator |
 | 768 to 1023 | tablet 768 | The rail is in the frame, as the app holds it. The panel is a sheet from the right |
 | from 1024 (`breakpoint-lg`) | tablet 1024; desktop 1280, 1440, 1920 | The panel is the right column, level with the top bar. Desktop is the main target |
 | 1024 to 1279 | tablet 1024 | While the panel is open as a column the rail narrows to its icons; from 1280 (`xl`, a value until the tokens have `breakpoint-xl`) it keeps its own width |
+
+Below md, with `phoneNav` tabs, the rail's first places with an icon (`phoneTabs`, four by default)
+stand as a tab bar along the window's foot, under the status line and any panel strip: a rule row,
+then the tabs, each its icon over its label, a finger tall or more, in the rail's paints (the
+`sidebar` ground, a place shown on `sidebar-accent` with `aria-current`, a count or dot at the
+icon's corner as the strip's). The bar's ground runs on under the home indicator and its tabs stand
+above the safe-area inset. It is fed from the rail's own groups, so an app names its places once;
+the whole rail, the account with it, stays in the drawer. Its name is the word `places`.
 
 The window's width decides the frame. The page inset decides by the content's own box (640), as the
 table stacks by its own box.

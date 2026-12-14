@@ -6,6 +6,9 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- shell: `phoneNav` (`drawer`, the default, or `tabs`) and `phoneTabs` (4): below 768 the rail's
+  first places also stand as a tab bar along the window's foot, above the safe-area inset, fed from
+  the rail's own groups; the word `places` (`shell.places`).
 - cells, from sokkel-tui's proposals c52 to c56: notes for asset-grid (a row of bar with the view
   switch's two icons, tiles a column apart at tileSize's 10 columns, the chosen edge as edge-start
   and edge-end down a tile's padding, the thumb square by the cell's shape with a picture's cells
