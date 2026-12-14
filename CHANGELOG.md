@@ -6,6 +6,13 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- banner, from sokkel-egui's proposal f1: the dismiss goes with the actions at the row's end, and
+  to a wrapped line's end with no actions too, where sokkel-ui's lone dismiss starts the next line.
+  Records sokkel-ui drift.
+- tooltip, from sokkel-egui's proposal f2: the finger hit area below 768 is the trigger's own, given
+  by the part that draws it (parts/button and the other parts that draw a trigger), not something
+  the tooltip adds.
+
 - cells, from sokkel-tui's proposals c46 to c51: notes for schema-form (the grid, a nested object's
   box with its legend, the inline rows drawn bare, issues and the marks' strip, fold, scrolling, and
   the switch and the switch field: the track in columns, the thumb `status-dot`), tree (the row's

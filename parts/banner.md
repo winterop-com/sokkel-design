@@ -20,7 +20,7 @@ box between the top bar and the page column, outside the scroller).
 | mark | 16 square in the strip's ink: `CircleAlert` (critical), `TriangleAlert` (warning), `Info` (info), `CircleCheck` (good), or the app's `icon` |
 | message | `children` in `text.body`, `flex-1 basis-3xs`: at least 256 on a shared line, else the actions wrap under it |
 | actions | `actions`, at the end (`ms-auto`), 8 apart |
-| dismiss | With `onOpenChange`: `IconButton` (ghost, square at `sm`, an `X`), named `words.dismiss`, its ink the strip's (`text-current`) |
+| dismiss | With `onOpenChange`: `IconButton` (ghost, square at `sm`, an `X`), named `words.dismiss`, its ink the strip's (`text-current`); at the end with the actions, and at a wrapped line's end with no actions too |
 
 ## Options
 
@@ -60,9 +60,13 @@ the top bar while it shows, and no row while there is none.
 
 ## Where the other renderers differ today
 
-- sokkel-egui, as of ebf2a56: partial. The four tones on their wash with the rule under, the mark, the
-  words wrapping and the actions at the end, and the shell's banner slot. Not yet: the icon option,
-  the dismiss, the actions wrapping under the words, the alert and status announcement.
+- sokkel-ui, as of b1cf984: the actions take `ms-auto` and the dismiss does not, so a dismiss with
+  no actions wraps to the start of the next line, under the mark, where the contract puts it at the
+  line's end (sokkel-egui's proposal f1).
+- sokkel-egui, as of 9bb6d83: built. The four tones on their wash with the rule under, the mark or the
+  `icon` option, the words wrapping, the actions at the end, and the shell's banner slot; the dismiss
+  (`Banner::open(&mut bool)`) named `words.dismiss`, the actions and the dismiss wrapping under the
+  words at the row's end, critical said as an alert and the others as a status.
 - sokkel-tui, as of f137bfe: built. One row as its cells note says: the tone's mark or the app's icon,
   the app's actions as sm outline buttons and the dismiss at the row's end, stops after the top bar's;
   its words by message id. Below 256 px the words are cut, not wrapped.
