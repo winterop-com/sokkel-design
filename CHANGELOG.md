@@ -6,6 +6,21 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- cells, from sokkel-tui's proposals c46 to c51: notes for schema-form (the grid, a nested object's
+  box with its legend, the inline rows drawn bare, issues and the marks' strip, fold, scrolling, and
+  the switch and the switch field: the track in columns, the thumb `status-dot`), tree (the row's
+  pieces in columns, the four-character head, the match underlined, the actions button as a tab
+  stop, rename by F2, the drop line and ring), pane-tabs (two rows, the line in `rule-heavy`, close
+  by the button and the keys only, a menu at least 23 columns), swatch-picker (the heavy box as the
+  chosen ring, bold without color, the picture's cells handed to the app), transform-tools and
+  transform-space (three-column tools, bold when pressed without color, the tool held by the app).
+  text-field and color-field: their bare form, the control's row alone. The cell rules: > and <
+  move a tree's row into the branch above and out beside its parent, for Alt with Right and Left.
+- Glyphs: the icons `mouse-pointer-2` (nf-cod-cursor), `move` (nf-cod-move), `rotate-3d`
+  (nf-cod-sync), `scaling` (nf-cod-screen_full), `square-dashed` (nf-cod-primitive_square), `globe`
+  (nf-cod-globe) and `box` (nf-cod-package) for the transform tools and space; `status-dot` is also
+  a switch's thumb, `rule-heavy` a pane tab's line, and the heavy box a swatch picker's chosen ring.
+
 - cells, from sokkel-tui's proposals c43 to c45: notes for segmented (its frame's cells by variant,
   the chosen option on its ground, the wrap as the cells form of md's phone grid), number-field (the
   stepper as `minus` and `plus`, scrub a step a column with the label underlined), slider-field (the

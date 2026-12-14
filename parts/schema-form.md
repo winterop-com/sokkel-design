@@ -111,6 +111,28 @@ None of its own: each control keeps its part's keys, and a list's Move up, Move 
 `useDefault` says "Default (normal)" for value normal.
 `more` says "0 more fields" for count 0; "1 more field" for count 1; "1,200 more fields" for count 1200.
 
+## In cells
+
+Fields a blank row apart at regular, none at compact; from 64 columns (512 px) two columns 3 apart,
+short fields one each and the rest spanning both. Each field is its part's frame; a boolean is a
+switch field. A nested object in the grid is a box in the section's edge, its title as the legend in
+the top edge two columns in, its fields two columns in; inline it is a component section. The inline
+rows have no row between them, each control at `sm` and drawn bare (a bare switch at `md`); long
+text and JSON keep their block. An issue is said once a field is left or the form submitted: the
+control's edge in its tone and its mark at its end, or, for a control with no mark of its own, two
+columns kept at its end, its words in the status line (not a stop). The marks' strip is the form's
+last column, a column clear before it. Fold is one ghost `sm` button with `chevron-down` or
+`chevron-up` at its end. The form scrolls by the wheel; a field the top edge cuts is left out. The
+checks are the renderer's own.
+
+The switch is one row: its track `spacing-switch-width` in columns (4, 3 at `sm`) on `primary` while
+on and `input` while off, its thumb `status-dot` in the thumb's ink at the track's first column off
+and its last on. Without color the dot and `rule`, the on track in reverse video; focus is
+`focus-ring-start` and `focus-ring-end`. Shut: the track on `muted`, the dot in `faint`, drawn as
+without color in `faint` where `muted` falls to the page's ground. Enter, Space or a press turns
+it. The switch field is one row: the label, a note in `faint`, the switch at the end; its
+explanation in the status line, a reason on a row under the label (proposals c46 and c47).
+
 ## Renderer-specific
 
 - sokkel-ui: The checker is ajv, loaded when the first form is drawn; a page with a Content Security Policy needs 'unsafe-eval' for it.

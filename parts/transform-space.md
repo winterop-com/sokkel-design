@@ -48,6 +48,13 @@ Sources: sokkel-ui `packages/scene/src/TransformSpace.tsx`, `packages/scene/src/
 
 `label` Space (`transformSpace.label`), `world` World (`transformSpace.world`), `local` Local (`transformSpace.local`).
 
+## In cells
+
+One row: a column each side, the icon (`globe` for world, `box` for local), a column, the word in
+the help role at `sm` and the body role at `md`. Pressed (local) is its flat `muted`, bold without
+color; focus as a transform tool's. The status line says the label and the space's word (proposal
+c51).
+
 ## Where each renderer stands
 
 - sokkel-egui: As of 512295a: no such part.

@@ -430,6 +430,78 @@
         "actions": "The row menu's items.",
         "rowToggles": "Each toggle's label and icons."
     },
+    "cells": {
+        "rows": 1,
+        "width": "The width its container gives it.",
+        "density": "Nothing changes: every row is one row whatever its 32 px.",
+        "pieces": {
+            "tree": {
+                "note": "Only the rows in view are drawn, as a terminal always does; virtualFrom and overscan have no cells meaning."
+            },
+            "row": {
+                "rows": 1,
+                "gap": 1,
+                "note": "One row. The first column is indentStart's 4 px and holds focus-mark in ring on the row with keyboard focus, the tree's form of the rowFocus ring (an inset ring needs two rows); a column at the end (8 px). Two columns of indent a level (16 px), then the toggle, the icon and a column (the 6 px gap), the checkbox and a column in multiple choice with toggle, the label, then the shut row's reason and the meta at the end, a column apart. Hover and the chosen wash ground the whole row; the chosen row in reverse video without color, as 450 is not bold in a cell. A press on the toggle opens or closes, on the checkbox adds or takes away (as Cmd does), on the row chooses; a terminal's pointer carries no Shift or Cmd, so a run and one more are Shift with the arrows, and Space."
+            },
+            "toggle": {"width": "2 columns: chevron-right closed, chevron-down open, blank on a leaf."},
+            "icon": {"width": "1 column, and a column after it."},
+            "checkbox": {"width": "1 column (checkbox-on, checkbox-off, checkbox-mixed), and a column after it."},
+            "label": {
+                "note": "Cut at its end with the ellipsis, or with cut middle before the tail labelTail finds, keeping at least four characters of the head (else the end cut), the cells head minimum as the web's. The whole label, the trail, the reason and the meta are said in the status line while the row has focus (principle 23): no floating tooltip."
+            },
+            "match": {
+                "note": "On the match's flat wash; in sixteen colors and without color underlined too, since the wash can fall to the row's own ground there."
+            },
+            "reason": {"width": "At most half the room left, a column before the meta."},
+            "rowToggles": {
+                "width": "3 columns each, an xs quiet square button: a column, the glyph, a column.",
+                "note": "The focus ring in its two side columns. Every toggle keeps its room so the meta lines up; a set one always shows, an unset one on hover or focus. They step four columns left (24 px) while the actions button shows."
+            },
+            "actions": {
+                "width": "The last 3 columns: ellipsis with a column either side.",
+                "note": "Shown while the row has hover, focus or its menu open, over the row's words (the web's fade). Tab from the focused row reaches the toggles, then the actions button, then leaves: it is a stop of its own, as a terminal has no context-menu key and the right button is the terminal's own (parts/button's cells), so the right-click's menu is not a terminal's and the button is the menu's keyboard way."
+            },
+            "renameField": {
+                "rows": 1,
+                "note": "The label's room up to the meta becomes parts/text-field's one-row control on the renameField ground, edge-start and edge-end in its edge (primary, critical once refused). A terminal's pointer reports no time, so a double-click is not read: F2 and the menu's Rename open it."
+            },
+            "refusal": {
+                "note": "A box (radius-sm's rounded corners) under the row in the refusal's paints, from the row's indent to the tree's end, over the rows below, or above the row where there is no room under it."
+            },
+            "dropLine": {
+                "note": "The row's underline in primary from its indent to its end, an overline where the drop is before it and the terminal draws one."
+            },
+            "dropInside": {
+                "note": "A box in ring round the branch's row (over the rows above and under it), or round the whole tree."
+            },
+            "loadingRow": {"note": "The spinner in the toggle's place, then words.loading."},
+            "failedRow": {
+                "note": "words.failed in the failed ink, rotate-cw and words.retry at its end: a stop of its own that the arrows reach and Enter retries, as the retry button is focusable on the web."
+            },
+            "emptyRow": {"note": "words.emptyBranch at the first child's label."},
+            "note": {
+                "note": "In place of the rows: words.searching after the spinner, words.searchFailed with the retry, or words.empty centered with a blank row above and under at regular, as parts/tree-select's note."
+            },
+            "announcer": {"note": "words.moved is said once in the status line, the live region's place."}
+        },
+        "glyphs": [
+            "focus-mark",
+            "chevron-right",
+            "chevron-down",
+            "checkbox-on",
+            "checkbox-off",
+            "checkbox-mixed",
+            "ellipsis",
+            "spinner",
+            "rotate-cw",
+            "edge-start",
+            "edge-end",
+            "box",
+            "focus-ring-start",
+            "focus-ring-end"
+        ],
+        "note": "Moves from the keyboard: , and . move the row a place in its level (index.json's cell rules); > moves it into the branch above and < out beside its parent, the cells keys for Alt with Right and Left (index.json's cell rules). From sokkel-tui's proposal, section c48."
+    },
     "rendererSpecific": {
         "sokkel-ui": [
             "The rows are a role=tree list of role=treeitem items with aria-level, aria-expanded, aria-selected and aria-disabled; multiple choice sets aria-multiselectable, and the app's search aria-busy.",

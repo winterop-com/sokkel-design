@@ -56,6 +56,15 @@ Layout: gap `2`.
 
 `label` Tools (`transformTools.label`), `select` Select (`transformTools.select`), `move` Move (`transformTools.move`), `rotate` Rotate (`transformTools.rotate`), `scale` Scale (`transformTools.scale`), `rect` Rect (`transformTools.rect`).
 
+## In cells
+
+A tool is three columns on one row: a column each side and its icon (`mouse-pointer-2`, `move`,
+`rotate-3d`, `scaling`, `square-dashed`). Pressed is its flat `primary/15` with `primary-ink`, bold
+without color. Down the bar a tool a row with none between; across, a column between. Focus is
+`focus-ring-start` and `focus-ring-end` outside the tool. The status line says a tool's word and its
+key. A renderer without a scene canvas holds the tool in the app, Q, W, E and R matched by the
+character typed (proposal c51).
+
 ## In sokkel-ui only
 
 - Base UI's toggle group with one value; a press on the pressed tool does not unpress it.

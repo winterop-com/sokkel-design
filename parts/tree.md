@@ -85,6 +85,22 @@ load. (`tree.failed`), `retry` Try again (`tree.retry`), `searching` Searching (
 in {into} (`tree.moved`), `topLevel` the top level (`tree.topLevel`), `rename` Rename {item}
 (`tree.rename`).
 
+## In cells
+
+A row is one row whatever its 32 px: its first column holds `focus-mark` in `ring` on the focused
+row, then two columns of indent a level, the toggle (two columns, `chevron-right` or
+`chevron-down`), the icon, the checkbox, the label, the reason and the meta a column apart, and a
+column at the end. The chosen row is in reverse video without color. The label is cut at its end
+or in the middle keeping at least four characters of the head, and said whole in the status line
+on focus. The match is underlined too where its wash does not show. Row toggles are three columns
+each; the actions button (`ellipsis`) stands in the last three columns on hover, focus or an open
+menu, and is a tab stop after the toggles, the right-click's menu not being a terminal's. Rename is
+F2 or the menu's Rename, the label's room a text field's control, a refusal a box under the row.
+`,` and `.` move a row a place, `>` into the branch above and `<` out beside its parent. The
+loading, failed (a stop of its own) and empty rows and the note are drawn as the tree select's.
+The drop line is the row's underline in `primary`, the drop inside a box in `ring` round the
+branch's row. Only the rows in view are drawn (proposal c48).
+
 ## Where the other renderers differ today
 
 - sokkel-egui, as of 72342c8: partial. Tree draws one choice, none, or several (boxes with a dash on

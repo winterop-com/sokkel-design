@@ -60,6 +60,12 @@ Sources: sokkel-ui `packages/core/src/components/ColorField.tsx`, `packages/core
 - `alpha` (`colorPicker.alpha`): "Alpha"
 - `swatches` (`colorPicker.swatches`): "Swatches"
 
+## In cells
+
+parts/text-field's frame and one-row control. Drawn bare, as a schema form's inline row draws it:
+the control's one row alone, its issue mark at its end, its label naming it in the status line
+(proposal c46).
+
 ## Where each renderer stands
 
 - sokkel-egui, as of 7532ea1: built. ColorField draws the hex input, the swatch and the picker with its swatches, alpha (eight-digit hex, the percent box, the checkerboard under the swatch, the alpha strip in the picker) and the sizes.
