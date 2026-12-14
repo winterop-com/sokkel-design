@@ -6,6 +6,10 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- shell: `phoneNav` (`drawer`, the default, or `tabs`) and `phoneTabs` (4): below 768 the rail's
+  first places also stand as a tab bar along the window's foot, above the safe-area inset, fed from
+  the rail's own groups; the word `places` (`shell.places`).
+
 - cells, from sokkel-tui's proposals c57 to c63: notes for table (row actions: the inline ones
   before the menu button in the end column, an icon action three columns and a labeled one an xs
   ghost button, shown on hover or always and on a card's title line, a shut action faded with its
