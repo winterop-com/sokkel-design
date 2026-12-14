@@ -6,6 +6,15 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- map-area (preview), new: an area drawn on a map and adjusted by hand in the selection's ink, a box
+  corner to corner or a circle from its center, by pointer, touch and keyboard, handed to the app as
+  its outline's positions and its bounding box.
+- map-search (preview), new: a place search over a map beside map-go-to, asking the app's own
+  search and flying to the place chosen, framing its bounds or going to its position.
+- zone-layer and link-layer: group, the thing a zone or a link is a part of; features of any layer
+  naming the same thing are selected as one and all take the selection's look. Records sokkel-egui
+  and sokkel-tui drift.
+
 - cells, from sokkel-tui's proposals c57 to c63: notes for table (row actions: the inline ones
   before the menu button in the end column, an icon action three columns and a labeled one an xs
   ghost button, shown on hover or always and on a card's title line, a shut action faded with its
