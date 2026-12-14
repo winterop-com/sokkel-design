@@ -6,6 +6,18 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- map-note (preview), new: a short instruction or state over a map, in a corner, on the card's
+  ground with the controls' shadow, announced as a status.
+- map-layer-toggle (preview), new: one layer's switch among a map's controls, pressed while the
+  layer is shown, held by the app through visible.
+- map-follow: the first move waits for the map to have a size, and when the follow ends the map
+  eases back to its bounds or its layers unless the reader moved it meanwhile. Records sokkel-egui
+  drift.
+- zone-layer, coverage-layer and link-layer: the tone primary, for what belongs to the app itself
+  such as the area it serves, drawn in primary.
+- track-layer: a track's mark (circle, square or diamond), a small shape at the symbol's upper right
+  in the track's color, for what the track is beyond its kind.
+
 - banner, from sokkel-egui's proposal f1: the dismiss goes with the actions at the row's end, and
   to a wrapped line's end with no actions too, where sokkel-ui's lone dismiss starts the next line.
   Records sokkel-ui drift.

@@ -15,7 +15,7 @@ Sources: sokkel-ui `packages/maps/src/ZoneLayer.tsx`, `packages/maps/src/tone.ts
 
 ## Options
 
-- `zones`: Each zone { id, area, tone?, fill?, edge?, label? }: the area an outline of positions (longitude, latitude) or a polygon or multipolygon, holes included. Plain unless given. The tone is friend, hostile, neutral, unknown or pending, drawn in that track affiliation's token (track-friend and the rest), or plain, drawn in muted-foreground.
+- `zones`: Each zone { id, area, tone?, fill?, edge?, label? }: the area an outline of positions (longitude, latitude) or a polygon or multipolygon, holes included. Plain unless given. The tone is friend, hostile, neutral, unknown or pending, drawn in that track affiliation's token (track-friend and the rest); primary, for what belongs to the app itself such as the area it serves, drawn in primary; or plain, drawn in muted-foreground.
 - `fill` (`solid`, `hatched`, `none`): How each zone's inside is drawn unless the zone says.
 - `edge` (`solid`, `dashed`): How each zone's edge is drawn unless the zone says.
 - `labels`: Writes each zone's label at its middle.

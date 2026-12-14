@@ -20,7 +20,7 @@ Sources: sokkel-ui `packages/maps/src/TrackLayer.tsx`, `packages/maps/src/layer.
 
 ## Options
 
-- `tracks`: Each track { id, position (lon, lat), heading?, speed? (meters a second), affiliation, kind, label?, trail?, band? }. The affiliation is friend, hostile, neutral, unknown or pending; the kind vessel, aircraft, vehicle, sensor, satellite or other.
+- `tracks`: Each track { id, position (lon, lat), heading?, speed? (meters a second), affiliation, kind, label?, trail?, band?, mark? }. The affiliation is friend, hostile, neutral, unknown or pending; the kind vessel, aircraft, vehicle, sensor, satellite or other. The mark is circle, square or diamond: a small shape at the symbol's upper right in the track's color, ringed in card as the symbol is, for what the track is beyond its kind, such as a square for a vehicle carrying a load; a legend keys it with a swatch of the same shape.
 - `trails`: Draws each track's trail.
 - `labels`: Writes each track's label beside it.
 - `size`: The symbol's size, square; its size at zoom 6 with scale on.
