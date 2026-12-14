@@ -93,6 +93,15 @@ follow their context: on Runs the button is "New", not "New run".
   out from the start and the end's controls from the end, so a long trail is cut short before
   them. The phone layout is chosen by the available width.
 
+## In cells
+
+The center's controls stand a column apart. From md they are centered on the bar whatever its start
+and end hold: the outer two take one share each, as sokkel-ui's three columns do, so the middle
+never gives way, the start's trail is cut short with two columns kept before it, and the end's
+controls keep their width. Below md they take a row of their own under the start and the end,
+centered, the bar a row taller and its rule under both. Each is a stop after the trail and before
+the palette's button (sokkel-tui's proposal c59).
+
 ## Where sokkel-egui differs today
 
 As of 7313257, `TopBar` draws the bar, the mark, the search field with its keys (Mod drawn as the
@@ -107,5 +116,7 @@ focus in egui). The difference left:
 1. **Not built:** `trailEnds: ancestor` and the back chevron.
 2. **Not built:** `center` (new in sokkel-ui as of aa720e2).
 
-sokkel-tui draws it from the spec in cells, as of 64f4b19, all but `center` (new as of aa720e2), so
-it is partial until it does.
+## Where sokkel-tui stands
+
+- sokkel-tui, as of c350c86: built. Drawn from the spec in cells, and the center slot (c59): its
+  controls in the bar's middle, centered; below md on a row of their own.

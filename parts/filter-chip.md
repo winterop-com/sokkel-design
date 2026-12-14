@@ -107,13 +107,25 @@ a column after it and the value a column after that, cut at 192 px (23 columns) 
 then a column and the remove's X; unset, chevron-down a column after the facet; then padX. A set
 chip is 2 + facet + 1 + operator + 1 + value + 2 columns.
 
-- face: The chip but its remove: a press or Enter opens its menu or editor. Hover and open take
-  filter-chip.<unset|set>.<hover|open>.face, its ground laid flat over the variant's.
+- face: The chip but its remove: a press or Enter opens its menu or editor, or with neither calls
+  onOpen. Hover and open take filter-chip.<unset|set>.<hover|open>.face, its ground laid flat over
+  the variant's.
 - remove: The X and the column before it: the face's end pad and the remove's start pad are one
   column, and its rule (primary/30) has no cell. x in filter-chip.base.rest.remove's ink
   (muted-foreground), on hover its flat ground and foreground. Keyboard focus on it is
   focus-ring-start in the column before the X and focus-ring-end in the chip's end column, over
   edge-end, inside the chip.
+- value: One or two chosen labels joined with a comma, past two the first and words.more (+{count}),
+  as sokkel-ui's saidOptions writes them; the whole said in the status line under the pointer or on
+  focus.
+- menu: With options and no search, parts/dropdown-menu's popup under the chip, lined up with its
+  start, at least the chip's width and 16 columns, at most 38. One value to pick leads with
+  words.any and a separator before radio rows, a pick closing it; multiple has check rows and stays
+  open.
+- popover: With a search (search, or past eight values), at least 36 columns: a search row leads the
+  menu as the filter bar's does (c31), what is typed narrowing the values, Space typing and Enter
+  alone picking, words.empty alone when nothing matches. The app's editor stands in 38 columns under
+  the chip, over it where there is no room below.
 
 A one-row control (T3): edge-start and edge-end in the chip's end columns in the variant's flat
 edge, unset filter-chip.unset.rest.container (field, input, foreground: the text field's rest
@@ -123,7 +135,8 @@ muted-foreground, the value in foreground in the label role. Keyboard focus on t
 focus-ring-start and focus-ring-end in ring in the column beside the chip's ends, outside it, in the
 gap the filter bar keeps (T4); without color, the face or the X in reverse video. On card, the
 sidebar or a popover read flatOn for that surface. Its menu is parts/dropdown-menu's cells; its
-search, a search row leading the menu (parts/filter-bar's cells say how it is read).
+search, a search row leading the menu (parts/filter-bar's cells say how it is read). The chip on its
+own, from sokkel-tui's proposal c61.
 
 ## sokkel-ui only
 
@@ -147,18 +160,16 @@ search, a search row leading the menu (parts/filter-bar's cells say how it is re
   focus+open faces, and on the remove rings it inside itself from filter-chip.base.focus.remove
   (c31); ArrowDown opens a menu, Escape closes it onto the face. The filter bar draws its chips with
   it.
-- sokkel-tui, as of a8f6518: partial. Drawn as the filter bar's chips (FilterBar): unset or set in
+- sokkel-tui, as of c350c86: built. Drawn as the filter bar's chips (FilterBar): unset or set in
   filter-chip.<unset|set>.rest.container's flat paints (the set edge primary/40 laid over accent),
   the facet and operator quiet, the value cut at 23 columns, the remove in
   filter-chip.base.<rest|hover>.remove; the face washed in filter-chip.<v>.open.face while its
-  editor is open and hover.face under the pointer; focus rings as the cells note says. No chip of
-  its own with options, Any, its own menu or onOpen.
+  editor is open and hover.face under the pointer; focus rings as the cells note says. FilterChip on
+  its own (c61), drawn as the filter bar's chips: options, Any, radio or check rows, a search past
+  eight values, the app's editor or onOpen, clear, +{count}.
 
 ## Where the renderers differ today
 
 - sokkel-egui, no order picked, no option row: As of c1d312d, the chosen values are always in the
   options' order (no order: picked), and an option is a value and its label with an optional mark
   painted before it, not a row the app draws in its place. The spec: options: order, options (row).
-- sokkel-tui, only the filter bar's chips: As of a8f6518, a chip is drawn only by FilterBar, as a
-  filter's chip; there is no chip of its own with options, Any, its own menu or onOpen. The spec:
-  options: options, multiple, search, onOpen; anatomy.menu, anatomy.popover.

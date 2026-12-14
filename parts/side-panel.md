@@ -91,14 +91,26 @@ keyboard focus as `focus-ring-start` and `focus-ring-end` in the gap column. A s
 columns, with a blank row at its top and bottom at regular only. Its title is one row in `faint`,
 with its actions at the row's end.
 
+A closable tab keeps `x` a column after its label inside its end pad, in pane tabs' close ink; a
+press on it, or Delete or Backspace on the tab, closes it. With `onAdd` and `menu`, add (`plus`) and
+more (`ellipsis`) stand at the head's end before the toggle's 6 columns, three columns each and a
+column apart; the app's menu opens under more. They stay, with the tabs, in the panel drawn over the
+page below lg, as sokkel-ui's SidePanel keeps them; only the shell's panel strip's sheet, below md,
+heads it with the title alone. With `side` left the edge is the panel's end column, the head's rule
+meeting it in `teeEnd`, and the head keeps 1 column at its end (sokkel-tui's proposal c60).
+
 ## Where the other renderers differ today
 
 - sokkel-egui, as of ebf2a56: partial. SidePanel's head at the top bar's height with its rule, a title
   for one tab or tabs 28 tall that stand as icons when they do not fit; the content scrolling;
   PanelSection and GroupLabel; the shell's column, start edge, drag and double press. Not yet:
   soleTab, tab keys, the edge's line and keys, the sheet.
-- Both: the head's tabs as pane-tabs (small capitals and a primary line, add, more, closable tabs)
-  and the left side are new in sokkel-ui as of aa720e2; neither renderer draws them yet.
-- sokkel-tui, as of e8bdfc9: partial (built before the pane tabs). The head with its tabs or title, level with the top bar from lg,
-  its end keeping 6 columns for the shell's panel toggle (1 in the sheet); the resize edge with its
-  keys and drag, the sheet over the page below lg, its words by message id (c14, c25).
+- sokkel-egui: the head's add, more, closable tabs and left side are new in sokkel-ui as of aa720e2;
+  it does not draw them yet.
+- sokkel-tui, as of c350c86: partial. The head with its tabs or title, level with the top bar from
+  lg, its end keeping 6 columns for the shell's panel toggle (1 in the sheet); the resize edge with
+  its keys and drag, the sheet over the page below lg, its words by message id (c14, c25). The
+  head's tabs as pane tabs (c60): upper case, the shown one underlined in primary; closable tabs (x,
+  Delete, Backspace); the add and more buttons; a left side. Not yet: the shell runtime does not
+  wire add and more (the part reports them as events for the app); over the page below lg the head
+  is the title, without the tabs, add and more.

@@ -165,6 +165,14 @@ questions, C32):
 - **The date editor:** the date field's input bare in the cell with its pick (`chevron-down`) at the
   end; Enter, F2, a press, Backspace or Delete open it, a typed character does not; Down opens the
   date field's calendar as a popup under the cell (above where there is no room), over the rows.
+- **Row actions** (sokkel-tui's proposal c57): the inline actions, then the menu button (`ellipsis`,
+  three columns), a column after the last cell, the end column as wide as the widest row's; an icon
+  action three columns, a labeled one an `xs` ghost button. With `inlineActions` hover they show on
+  the row under the pointer and on the active row while the table has focus, their columns kept on
+  every row; with always on every row, and on a card's title line before its menu button. A shut
+  action is faded and never taken, its reason said in the status line and on a row under its label
+  in the menu; a destructive one in `critical-ink`. The buttons are no stops; Shift+F10 opens the
+  active row's menu, which holds every action.
 
 ## Words
 
@@ -205,7 +213,7 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
   opens it, Tab saves, Escape drops), but there is no `cellFocus` (always a 2 ring plus a row wash),
   no number editor, and no band heads or aggregates. `EntryGrid` stays a widget of its own (inputs
   always open, a Tab stop per cell, a save per keystroke) until those land, then becomes this table.
-- sokkel-tui, as of 83a2c31: built. Rows reorder on , and . and by a grip's press and drag
+- sokkel-tui, as of c350c86: built. Rows reorder on , and . and by a grip's press and drag
   (onReorder), F2 and any character but , and . opening a cell where the rows reorder (C29); the
   grip leads the first cell after the select column and before a detail's chevron, and a card's
   title line before its box, muted-foreground at rest and foreground on the hover ground under the
@@ -228,7 +236,10 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
   Down opening the sort menu. The date editor: the date field's input bare in the cell with its
   pick, critical while it does not read, Enter, F2, a press, Backspace or Delete opening it, Down
   its calendar as the date field's popup under the cell lined up with its start, past the frame
-  where it must and above the cell where the window has no room below.
+  where it must and above the cell where the window has no room below. Row actions (c57): the inline
+  ones, an icon or a label, before the menu button at the row's end, always shown or on hover; a
+  shut action faded, its reason in the status line and under its label in the menu; a destructive
+  one in critical-ink; Shift+F10 opening the active row's menu; on cards too.
 - **sokkel-ui, counts:** formatted with `en-US` in `WORDS`.
 
 ## Group heads

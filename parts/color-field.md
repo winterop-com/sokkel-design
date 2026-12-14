@@ -66,7 +66,18 @@ parts/text-field's frame and one-row control. Drawn bare, as a schema form's inl
 the control's one row alone, its issue mark at its end, its label naming it in the status line
 (proposal c46).
 
+With `alpha` the input writes the hex alone and the alpha's percent (`50%`) stands after it in
+`muted-foreground`, a column before Clear or the swatch. The swatch is the color whole, since a
+checkerboard under a color that lets it through is a mix a cell cannot draw; the percent says what
+it shows. The picker gains the alpha's row after the hue's: a swatch of the color, words.alpha and
+the percent, Left and Down a percent less, Right and Up more, PageUp and PageDown ten. A swatch
+picked keeps the alpha the value had. One row at `xs`, `sm` and `md` (proposal c62).
+
 ## Where each renderer stands
 
 - sokkel-egui, as of 7532ea1: built. ColorField draws the hex input, the swatch and the picker with its swatches, alpha (eight-digit hex, the percent box, the checkerboard under the swatch, the alpha strip in the picker) and the sizes.
-- sokkel-tui, as of c0c1668: partial. As proposal c12 reads it: the area and the hue as rows of words the arrows change (a gradient is a mix), the swatches eight to a row; Down opens the picker, PageUp and PageDown step a tenth. Without alpha and size, new in sokkel-ui at b15cf83.
+- sokkel-tui, as of c350c86: built. As proposal c12 reads it: the area and the hue as rows of words
+  the arrows change (a gradient is a mix), the swatches eight to a row; Down opens the picker,
+  PageUp and PageDown step a tenth. Alpha as #rrggbbaa (c62): the percent after the hex, an alpha
+  row in the picker, the swatch drawn whole, as a checkerboard would mix colors; the sizes xs, sm
+  and md, one row each.

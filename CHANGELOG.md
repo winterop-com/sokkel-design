@@ -6,6 +6,19 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- cells, from sokkel-tui's proposals c57 to c63: notes for table (row actions: the inline ones
+  before the menu button in the end column, an icon action three columns and a labeled one an xs
+  ghost button, shown on hover or always and on a card's title line, a shut action faded with its
+  reason in the status line and under its label in the menu, a destructive one in critical-ink,
+  Shift+F10 for the active row's menu), dropdown-menu (a disabled row's reason on a row under its
+  label), status-line (the server: `status-dot`, the name, and the state's words while it is wrong,
+  in the help role), top-bar (the center: centered from md, the start giving way and never the
+  middle, a row of its own below md), side-panel (closable tabs, add and more, kept over the page
+  below lg, and a left panel's edge), chip (its menu under it, at least 16 columns), filter-chip
+  (the value's comma and +{count}, the menu, the search and the editor), color-field (alpha's
+  percent after the hex, the swatch drawn whole, the picker's alpha row, one row at every size) and
+  composer (the note under the controls, the context chips).
+
 - scene-canvas: `unavailable` says "This view cannot draw the scene.", naming no browser or engine, so
   every renderer can say it (sokkel-tui's proposal c56).
 

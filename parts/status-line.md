@@ -61,10 +61,21 @@ puts there is a button, which wears the frame's one focus look (`patterns/shell`
 - **sokkel-egui:** `StatusLine` draws the strip and its contents in the rect the `Shell` gives
   its foot, laying out galleys cut short with an ellipsis.
 
+## In cells
+
+The server is a fact led by `status-dot` in its state's color and a column, then its name in the
+code item's ink; while the server is neither well nor being asked, the state's words follow a column
+after the name in the state's ink, the server menu's words and colors. The pulse is not drawn. It
+keeps its whole width or drops from the end; alone and too wide, its name is cut while the dot and
+the words stay. The words are in the help role, not bold (sokkel-tui's proposal c58).
+
 ## Where sokkel-egui differs today
 
 As of ebf2a56, built. Drawn from the spec: the note in its tone, the live dot pulsing 8 before it,
 facts and labelled items 12 apart at the end in at most 70 percent of the row, dropping whole from the
 end, a lone fact cut short, a code value in foreground's code face.
 
-sokkel-tui draws it from the spec in cells, as of 64f4b19.
+## Where sokkel-tui stands
+
+- sokkel-tui, as of c350c86: built. Drawn from the spec in cells. The server among the facts (c58):
+  a dot in its state's color and the name, the state's words after it only while it is wrong.
