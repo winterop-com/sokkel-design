@@ -80,4 +80,5 @@ The close button is `muted-foreground`, on `hover` with `foreground` under the p
   end, menus opening up from a bottom pane, the three sizes, and the shown tab's content under the
   strip (show_with) or the strip alone for a panel the app draws (show). renderTab is each tab's
   egui Response in PaneTabsResponse::tabs, which the app wraps (a drag, a context menu).
-- sokkel-tui, as of 248f24e: not built.
+- sokkel-tui, as of edede76: partial. Strip and heavy rule, counts, close, icons mode, actions, add,
+  more, end columns. Not yet: middle-click close, renderTab.

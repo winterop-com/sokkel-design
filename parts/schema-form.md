@@ -119,4 +119,10 @@ None of its own: each control keeps its part's keys, and a list's Move up, Move 
 ## Where each renderer stands
 
 - sokkel-egui: As of 512295a: the grid layout only; a format color string and a fixed list of numbers are edited as text and as a list.
-- sokkel-tui: As of c0c1668: no such part.
+- sokkel-tui, as of edede76: partial. SchemaForm draws the grid (two columns from 64, nested objects
+  boxed with their legend) and the inline rows (property rows, a section per object, bare controls,
+  a switch). Strings, long text, numbers, choices and switches, plus the vector, color, slider and
+  reference widgets; the rest is edited as JSON. Checks are shown once a field is left or the form
+  submitted, with Use {fix}. Also the marks' strip, fold, fallbacks, requiredMark, Tab, the pointer
+  and scrolling. Not yet: lists, records, multi-choice, maps and scalar unions as their own blocks;
+  pattern; a color's alpha; field; loadReferences; the banner for a value it cannot check.

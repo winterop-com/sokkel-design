@@ -10,7 +10,11 @@
             "as_of": "8a06802",
             "note": "SchemaForm draws the grid layout and the inline one (SchemaFormLayout::Inline: a PropertyGroup of PropertyRows at the small size, each nested object a ComponentSection, a boolean a bare Switch, a number scrubbed by dragging its label), its issue marks, the gap the marks' strip keeps before the fields (marks, off for an inspector), and the vector, color, slider and reference widgets chosen as the web chooses them (x-widget, format color, a list of two to four numbers; the slider an editable inline SliderField on a number with both bounds; references narrowed by x-accept, or answered by the app's search with reference_search). An inline row's label carries its description on hover, a star when required and an untitled key in mono."
         },
-        "sokkel-tui": {"state": "missing", "as_of": "c0c1668", "note": "Not built yet."}
+        "sokkel-tui": {
+            "state": "partial",
+            "as_of": "edede76",
+            "note": "SchemaForm draws the grid (two columns from 64, nested objects boxed with their legend) and the inline rows (property rows, a section per object, bare controls, a switch). Strings, long text, numbers, choices and switches, plus the vector, color, slider and reference widgets; the rest is edited as JSON. Checks are shown once a field is left or the form submitted, with Use {fix}. Also the marks' strip, fold, fallbacks, requiredMark, Tab, the pointer and scrolling. Not yet: lists, records, multi-choice, maps and scalar unions as their own blocks; pattern; a color's alpha; field; loadReferences; the banner for a value it cannot check."
+        }
     },
     "summary": "A form drawn from a JSON Schema: a field for each property in the schema's order, labeled by its title (or its key in mono), its description as help, checked against the schema as it is filled in, each issue said by a colored edge and a mark at the end of its input. Strings, numbers, choices, switches, nested objects, lists, records, sets of choices, maps of scalars and choices of scalar types each get a control; anything else is edited as JSON. Some fields take a built-in widget the schema picks (a vector, a color, a slider, a reference). It lays its fields out as a form's grid, or as an inspector's compact rows.",
     "sources": {

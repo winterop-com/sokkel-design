@@ -64,4 +64,5 @@ None of its own: what the choice is called and each picture's label are the app'
 ## Where each renderer stands
 
 - sokkel-egui: As of 237b5f8: no such part; image tiles with a selected ring are new.
-- sokkel-tui: As of 248f24e: no such part.
+- sokkel-tui, as of edede76: built. Tiles, a chosen tile's heavy ring, keys, press, disabled; a
+  swatch's picture is the app's to draw in its cells.
