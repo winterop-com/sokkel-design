@@ -6,6 +6,11 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- cells, from sokkel-tui's proposal c41: stat-panel's head takes a second row for the change where
+  the title and the change do not fit one row whole; dashboard-panel's head writes the figure and
+  where it drops; departure-board writes its tones and the more row; kiosk's scale is the
+  terminal's font, room drawn as page.
+
 - button: `href`, a link drawn as a button (a real anchor, named a link, Enter follows it, Space
   does not); with `reason` or `busy` it is drawn as the shut button. Records sokkel-egui and
   sokkel-tui drift.
