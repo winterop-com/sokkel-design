@@ -4,7 +4,7 @@
     "kind": "part",
     "status": "stable",
     "renderers": {
-        "sokkel-ui": {"state": "built", "as_of": "b1cf984"},
+        "sokkel-ui": {"state": "built", "as_of": "337943e"},
         "sokkel-egui": {
             "state": "built",
             "as_of": "9bb6d83",
@@ -182,13 +182,5 @@
             "Banner::open(&mut bool) draws the dismiss and sets it false when pressed, egui's form of open and onOpenChange.",
             "The strip is said through AccessKit: an alert in the critical tone, a status in the others."
         ]
-    },
-    "drift": [
-        {
-            "renderer": "sokkel-ui",
-            "what": "a lone dismiss, wrapped",
-            "spec": "At the wrapped line's end, as the actions go (sokkel-egui's proposal f1).",
-            "today": "As of b1cf984, the actions take ms-auto and the dismiss does not: with no actions, where the strip is narrower than the words' 256 and the dismiss, the dismiss wraps to the start of the next line, under the mark."
-        }
-    ]
+    }
 }
