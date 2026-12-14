@@ -21,7 +21,7 @@ Sources: sokkel-ui `packages/scene/src/AxisGizmo.tsx`, `packages/scene/src/AxisG
 - `view` (`persp`, `top`, `bottom`, `front`, `back`, `right`, `left`): The view named under it, held from outside with onViewChange. Inside a scene-canvas and without it, the canvas's view.
 - `defaultView` (`persp`, `top`, `bottom`, `front`, `back`, `right`, `left`), default `"persp"`: The view at the start when view is not given and it stands outside a scene-canvas.
 - `onViewChange`: Hears the view an end was pressed for.
-- `orientation`: The camera's turn, a quaternion [x, y, z, w], which turns the axes. Inside a scene-canvas and without it, the canvas's camera; elsewhere the turn of the view, a camera looking along that view's direction (persp from (0.6, 0.45, 0.66)).
+- `orientation`: The camera's turn, a quaternion [x, y, z, w], which turns the axes. Inside a scene-canvas and without it, the canvas's camera; elsewhere the turn of the view: a camera standing along that view's direction from its target and looking at it, the world's up as its up. persp (0.6, 0.45, 0.66), right (1, 0, 0), left (-1, 0, 0), top (0, 1, 0.001), bottom (0, -1, 0.001), front (0, 0, 1), back (0, 0, -1): top and bottom lean a hair toward the front, so up stays defined (sokkel-ui's VIEW_DIRECTIONS and lookOrientation, packages/scene/src/AxisGizmo.shared.ts).
 - `hideLabel`, default `false`: Hides the view's name under the face.
 - `size` (`sm`, `md`), default `"md"`: The face's width: 56 or 72.
 
@@ -57,6 +57,19 @@ Layout: reach `26`, labelGap `4`.
 
 `label` View axes (`axisGizmo.label`), `persp` Perspective (`axisGizmo.persp`), `top` Top (`axisGizmo.top`), `bottom` Bottom (`axisGizmo.bottom`), `front` Front (`axisGizmo.front`), `back` Back (`axisGizmo.back`), `right` Right (`axisGizmo.right`), `left` Left (`axisGizmo.left`).
 
+## In cells
+
+A disc square by the cell's shape, `md` 9 columns by 5 rows and `sm` 7 by 4, on the face's flat
+`popover`, each row's ends cut as a disc's. An end is one cell `reach` out as the camera sees it: a
+positive end its letter in `on-fill` on its axis color (bold without color), a negative end
+`status-dot-hollow` in its axis color, `status-dot` under the pointer; farthest first, so the
+nearest wins a shared cell. An axis is the cells from the middle toward its positive end in its
+color: `rule` across, the box's down, `line-rising` and `line-falling` on a slant. The label is the
+row under the face in the help role with `edge-start` and `edge-end` in `border`; the gizmo widens
+to it. Tab moves through the ends farthest first, with `focus-ring-start` and `focus-ring-end`
+beside the focused one; the status line says the view's word. A renderer with no camera turns it by
+the view's direction (proposal c55).
+
 ## In sokkel-ui only
 
 - Drawn as SVG; the ends are SVG groups with role button. The axes are turned by the inverse of the camera's quaternion, worked out without three.js (gizmoEnds), so the gizmo loads no engine.
@@ -65,4 +78,6 @@ Layout: reach `26`, labelGap `4`.
 ## Where each renderer stands
 
 - sokkel-egui: As of 512295a: no such part.
-- sokkel-tui: As of c0c1668: no such part.
+- sokkel-tui, as of 3c101e9: partial. The spec's projection on a disc of cells, the ends and axis
+  lines, the view's word under it, Tab farthest first, Enter, Space or a press looks down an axis,
+  hover. Not yet: dragging to turn it.

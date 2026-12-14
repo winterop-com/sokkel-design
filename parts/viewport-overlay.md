@@ -38,6 +38,18 @@ Layout: inset `8`, barPad `2`, bareGap `6`.
 
 None of its own: the bar's label and its pieces are the app's.
 
+## In cells
+
+A column in from the box's start and end edges and no row from its top and foot (8 px is under half
+a row), so a corner's overlay stands in the box's first or last row. Pieces run down in a corner and
+on a side edge and across on the top and the foot, wrapping onto further rows where the room is
+narrower, lined up with their edge (start on the left, end on the right, centered on the top and the
+foot). Bare, pieces a column apart across and no row apart down. The bar is a box in the box glyphs
+(rounded where `radius-control` is above 0) in `border`, on the flat `popover`, with a column of
+padding inside each side that holds a piece's focus ring and no padding row; its pieces no row apart
+down it and a column apart across. The shadow has no cell form, and the label, which names the
+toolbar for a screen reader, is not drawn (proposal c54).
+
 ## In sokkel-ui only
 
 - The placement is worked out by placeViewportOverlay into inline top, right, bottom, left and translate, with the inset as calc(var(--spacing) * 2), so nothing is measured.
@@ -47,4 +59,5 @@ None of its own: the bar's label and its pieces are the app's.
 ## Where each renderer stands
 
 - sokkel-egui: As of 512295a: no such part; the bars are ordinary widgets over a paint callback there.
-- sokkel-tui: As of c0c1668: no such part.
+- sokkel-tui, as of 3c101e9: built. The 8 placements, down or across, wrapping, lined up with the
+  edge, bare or in a floating bar with a rounded edge on popover.

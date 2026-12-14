@@ -73,5 +73,5 @@ character typed (proposal c51).
 ## Where each renderer stands
 
 - sokkel-egui: As of 512295a: no such part.
-- sokkel-tui, as of edede76: partial. In the scene crate: three-column toggles down or across, keys
-  Q W E R. Not yet: the icons from glyphs.json (proposal c51).
+- sokkel-tui, as of 3c101e9: built. In the scene crate: three-column toggles down or across, keys Q
+  W E R.
