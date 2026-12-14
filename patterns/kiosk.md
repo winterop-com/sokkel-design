@@ -112,7 +112,7 @@ The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (o
   beside the stage, otherwise the frame, and the aside beside the stage while the frame fits its
   room; a key nothing can scroll by is left unconsumed. Tab goes through the actions, then whatever
   the stage, the aside and the foot hold; focus rings are the parts' own, under keyboard focus only.
-- sokkel-tui, as of a8f6518: built. Drawn as the pattern's cells note says (Kiosk): the head with
+- sokkel-tui, as of 1ede106: built. Drawn as the pattern's cells note says (Kiosk): the head with
   the app's mark, the title, quiet actions and the clock (one row, the statistic role from md and
   the page role below it; where the ends do not fit, the clock wraps to a second row first, then the
   actions); Stat tiles as counters in equal columns of at least 17, each row filled and even; the
@@ -122,4 +122,5 @@ The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (o
   PageDown, Home and End, where the focused stop does not take them, scroll the aside while the
   focus is in it beside the stage (the app names the piece the focus is in), otherwise the frame,
   and the aside beside the stage while the frame fits. It stands in the shell's full screen with the
-  page flush (ShellApp::page_flush).
+  page flush (ShellApp::page_flush). scale is taken and room drawn as page: a cell's size is the
+  terminal's font (proposal c41).

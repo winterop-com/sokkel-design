@@ -75,5 +75,8 @@ Side padding 1 column, pieces 1 column apart. Glyphs: `box`, `triangle-alert`, `
   and rows, 7 columns from 672 of its own width and 4 below it, sides 12 widening to 16 from 768.
   The board is a region, its rows a list, and each row one list item that says the whole departure:
   time, line, destination, Track and its number, stops or note, operator, then the status.
-- sokkel-tui, as of c927669: built. As its cells note says, with the replacement-bus and middle-dot
-  glyphs.
+- sokkel-tui, as of 1ede106: built. As its cells note says, with the replacement-bus and middle-dot
+  glyphs. A tone inks the time, word, mark and note in warning-ink or critical-ink (info or
+  triangle-alert; the critical pulse drawn still, principle 21); statusWord takes the word's place;
+  fit draws the rows that fit, then a rule and a row 'and N more' in muted-foreground, counting more
+  (proposal c41).
