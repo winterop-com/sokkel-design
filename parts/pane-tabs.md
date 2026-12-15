@@ -76,11 +76,15 @@ Two rows at every size: the tabs' row, then a `rule` row, a column in at each en
 its own. A tab has a column of padding each end, its label in upper case in the help role, then a
 column and the count in the tab's own ink; tabs a column apart. The line under the shown tab is
 `rule-heavy` in `primary`, a column in from each side. A closable tab keeps three columns for `x`;
-a terminal closes by the main button and Delete or Backspace only. Focus is `focus-ring-start` and
+Delete or Backspace closes it, and so does a middle click where the terminal reports the middle
+button (proposal c79). Focus is `focus-ring-start` and
 `focus-ring-end` in the tab's own end columns. Where labels do not fit and every tab has an icon,
 tabs are their icons; otherwise the labels scroll sideways. The end holds the actions, add (`plus`)
 and more (`ellipsis`), three columns each; the menu is at least 23 columns. Tooltips are the
-status line's (proposal c49).
+status line's (proposal c49). `renderTab` hands the app each tab drawn with its cells, to draw over,
+and a drag that starts on a tab while it moves and where it is let go, the strip keeping it until
+the release; the drag is what wraps the tabs' to make, as parts/dock-layout's tabs drag on the web
+(proposal c80).
 
 ## Where the other renderers differ today
 
@@ -92,5 +96,9 @@ status line's (proposal c49).
   end, menus opening up from a bottom pane, the three sizes, and the shown tab's content under the
   strip (show_with) or the strip alone for a panel the app draws (show). renderTab is each tab's
   egui Response in PaneTabsResponse::tabs, which the app wraps (a drag, a context menu).
-- sokkel-tui, as of edede76: partial. Strip and heavy rule, counts, close, icons mode, actions, add,
-  more, end columns. Not yet: middle-click close, renderTab.
+- sokkel-tui, as of e4527df: built. Strip and heavy rule, counts, close, icons mode, actions, add,
+  more, end columns. As its cells note reads them: a middle click on a closable tab, or its x,
+  closes it where the terminal reports the middle button (c79); renderTab (c80) as render_with, each
+  tab drawn handed to the app with its cells, and a drag that starts on a tab handed out (Carry
+  while it moves, Drop where it is let go), the strip keeping it until the release. The drag is the
+  wrapper's to make: parts/dock-layout does not carry a tab by the pointer yet.

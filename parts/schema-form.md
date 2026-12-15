@@ -10,7 +10,7 @@ Sources: sokkel-ui `packages/core/src/components/schema/SchemaForm.tsx`, `packag
 
 | Piece | What it is |
 |---|---|
-| form | The form: an optional banner for what is wrong with the value as a whole (one that cannot be checked), then the fields; 16 between them in the grid layout, 8 in the inline one. |
+| form | The form: an optional banner for what is wrong with the value as a whole (one that cannot be checked: a schema the renderer cannot compile, or a pattern its engine cannot read, sokkel-tui's proposal c82), then the fields; 16 between them in the grid layout, 8 in the inline one. |
 | marks | With marks: a strip along the scroll area's edge marking where each issue sits (parts' issue marks), named words.marks. |
 | grid | layout grid: the fields in rows 16 apart, in two columns 20 apart once the form is 512 wide (a container query), one below. Numbers, choices, switches, dates, short text and the widgets take one column; the rest span both. |
 | field | In the grid: a field's label (its title, else its key in mono, the key beside a title that does not already say it), its required mark (a star, or words.required), its help, and its control with its issue mark; with fallbacks, words.fallback under it. |
@@ -123,7 +123,24 @@ control's edge in its tone and its mark at its end, or, for a control with no ma
 columns kept at its end, its words in the status line (not a stop). The marks' strip is the form's
 last column, a column clear before it. Fold is one ghost `sm` button with `chevron-down` or
 `chevron-up` at its end. The form scrolls by the wheel; a field the top edge cuts is left out. The
-checks are the renderer's own.
+checks are the renderer's own, `pattern` among them: a failed format is said first and the pattern
+then not checked, and a pattern the renderer's engine cannot read (a look-around, a back-reference)
+leaves the value unchecked, said in the banner, parts/banner's one row in the issue's tone over the
+fields with its detail under it, and the form is not sent, as sokkel-ui's fails closed on a schema
+it cannot compile (proposal c82).
+
+Lists, records, sets of choices, maps of scalars and choices of scalar types are blocks across both
+columns under parts/repeated-group's head row (the label, the description, Add with `plus`). A list
+of scalars is a row an item, its control bare, then Move up, Move down and Remove (`arrow-up`,
+`arrow-down`, `x`), three columns each, `first` and `last` said by the shut ones; a list of objects
+is a repeated group, `item` at each box's head. A set of choices is one stop of `checkbox-on` and
+`checkbox-off` that wraps, Tab walking the choices, a choice turned on going at the array's end. A
+map is a captions row (`key`, `value`) then a row a key, the key two fifths of the width, rows held
+between frames, a key given twice said with `repeatedKey`. A choice of scalar types is one text
+field writing the narrowest type it reads as (proposal c81). With `field` the form asks the app for
+each field and leaves the rows it answers with to it, the field one stop that hands the app every
+key but Tab and Shift+Tab, a press and a paste; `loadReferences` asks as the reference field's
+`loadOptions` does in cells (proposal c83).
 
 The switch is one row: its track `spacing-switch-width` in columns (4, 3 at `sm`) on `primary` while
 on and `input` while off, its thumb `status-dot` in the thumb's ink at the track's first column off
@@ -141,10 +158,14 @@ explanation in the status line, a reason on a row under the label (proposals c46
 ## Where each renderer stands
 
 - sokkel-egui: As of 512295a: the grid layout only; a format color string and a fixed list of numbers are edited as text and as a list.
-- sokkel-tui, as of edede76: partial. SchemaForm draws the grid (two columns from 64, nested objects
+- sokkel-tui, as of e4527df: partial. SchemaForm draws the grid (two columns from 64, nested objects
   boxed with their legend) and the inline rows (property rows, a section per object, bare controls,
-  a switch). Strings, long text, numbers, choices and switches, plus the vector, color, slider and
-  reference widgets; the rest is edited as JSON. Checks are shown once a field is left or the form
-  submitted, with Use {fix}. Also the marks' strip, fold, fallbacks, requiredMark, Tab, the pointer
-  and scrolling. Not yet: lists, records, multi-choice, maps and scalar unions as their own blocks;
-  pattern; a color's alpha; field; loadReferences; the banner for a value it cannot check.
+  a switch). Strings, long text, numbers, choices and switches, plus the vector, color (with its
+  alpha) and slider widgets and the reference widget with loadReferences (c83); lists, records, sets
+  of choices, maps and scalar unions as their own blocks (c81); the app's own control, field (c83);
+  JSON for the rest. Checks are shown once a field is left or the form submitted, with Use {fix};
+  pattern by the regex crate, a pattern it cannot read leaving the value unchecked in the banner
+  over the fields, the form not sent (c82). Also the marks' strip, fold, fallbacks, requiredMark,
+  Tab, the pointer and scrolling. Not yet: the issue mark as a stop of its own on a control with no
+  mark of its own (a select, a switch, a widget), as sokkel-ui's is a button; the cells note reads
+  it as no stop for now.
