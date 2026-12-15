@@ -29,7 +29,7 @@ settings route is `useOverlayRoute` in `hooks/use-overlay-route.ts`. The context
 | panel toggle | A side panel's toggle in the window's top-right corner: over the top bar's end while the panel is closed or a sheet, in the panel header's corner while it is a column and open |
 | banner | A state that holds (the server not answering), between the top bar and the content, not scrolling |
 | content | The one scroller, its bar `scrollbar-width` (10) wide on a solid track that keeps its room either way, `scroll-track` with a `scroll-thumb` (egui's bars float over the content unless set solid) |
-| page header | [`parts/page-header`](../parts/page-header.md): the title, what is known about it, the actions with the primary last. Held above the scroller with `ShellHead`. **No trail: the trail lives in the top bar**, where the page header states its own (`trailInTop`, its default in the frame) |
+| page header | [`parts/page-header`](../parts/page-header.md): the title, what is known about it, the actions with the primary last. Held above the scroller with `ShellHead`. **No trail: the trail lives in the top bar**, where the page header states its own (`trailInTop`, its default in the frame); the trail may come from the route instead, so a renderer can draw the bar before the page (sokkel-egui's proposal f4) |
 | page | Content at the page inset, its sections ([`parts/section`](../parts/section.md)) a page gap apart |
 | page state | [`parts/page-state`](../parts/page-state.md): loading, failed, empty, or the content |
 | panel | Optional: a right column, a sheet, or tabs in a strip at the foot; a screen may hand its own while it is mounted ([shell-panel](../parts/shell-panel.md)) |
@@ -165,11 +165,14 @@ sections. Actions follow their context: on Runs the button is "New", not "New ru
 
 ## Where the renderers differ from the spec today
 
-- **sokkel-egui:** as of ebf2a56, partial. The frame: the rail, the top bar, the status line level
+- **sokkel-egui:** as of 7cd68d3, partial. The frame: the rail, the top bar, the status line level
   with the rail's foot cell, the banner slot, the bottom strip, the side panel as a column with its
-  toggles, the drawer below 768, the desktop title bar, the palette on Mod+K, settings over the page.
-  Not yet: the panel's sheet and strip, ? and G sequences. The side panel's and the top bar's own gaps
-  are in parts/side-panel and parts/top-bar.
+  toggles, the drawer below 768, the desktop title bar, the palette on Mod+K, settings over the
+  page. Shell::rail(false) is railMode none: no rail, no drawer and no menu button at any width.
+  Below 1024 the open panel is a sheet from the window's end on the scrim; a page's stated trail
+  reaches the top bar from the frame before, the frame drawn again when it changes (proposal f4).
+  Not yet: the panel's strip (panelStrip), ? and G sequences. The side panel's and the top bar's own
+  gaps are in parts/side-panel and parts/top-bar.
 - **sokkel-tui:** as of 9c46e67, the frame on its runtime, with the side panel (a column level with
   the top bar from lg, a sheet below it) and its toggle in the window's top-right corner (its glyph
   glyphs.json's panel-right, c25), below md the panel's strip at the window's foot raising the panel
@@ -177,5 +180,6 @@ sections. Actions follow their context: on Runs the button is "New", not "New ru
   (c26), the banner's slot, the drawer under its scrim (T2), full screen, words by message id and
   the status vocabulary. The account menu keeps principle 9 (9d2862c), and below md the menu button
   opens the drawer by keys, which keeps Tab inside it with the account a stop (7d37124, ab44f08).
-- **Both:** `railMode="none"` (no rail, no drawer, no menu button) is new in sokkel-ui as of
-  aa720e2; neither draws it yet, so sokkel-tui is partial until it does.
+- **sokkel-tui and railMode none:** `railMode="none"` (no rail, no drawer, no menu button) is new in
+  sokkel-ui as of aa720e2; as of 9c46e67 sokkel-tui does not draw it, so it is partial until it does.
+  sokkel-egui draws it as `Shell::rail(false)`.

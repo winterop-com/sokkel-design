@@ -28,7 +28,7 @@ confirm's `reason` and `busy`). sokkel-egui: `crates/core/src/widgets/overlay.rs
 | title, description | What the dialog is for, in the heading face; one line under it, muted. A ConfirmDialog's question and detail |
 | close | The corner close, a ghost button square at `sm` 8 in from the top and the end, named "Close". Only in a dialog with nothing to confirm that can be dismissed |
 | header bar | What the app holds under the title, outside the scroll: a step indicator, a tab bar |
-| body | The app's content, scrolling inside the box, its children 16 apart. Opening focuses its first field |
+| body | The app's content, scrolling inside the box, its children 16 apart. Opening focuses its first field; a renderer may give it the focus the frame after the dialog opens, its keys heard from then (sokkel-egui's proposal f5) |
 | status | Between the body and the footer, outside the scroll: a refusal (a problem line), a status line |
 | footer | A band on `muted/50` under a rule: the app's note, the form's issue count, then the verbs |
 | verbs | Cancel (ghost), Back (outline), the app's actions, the confirm. One row while they fit, else a line each with the confirm on top. Once a busy confirm has run `busy-release`, Cancel says "Stop waiting" |
@@ -98,29 +98,43 @@ reason, and the body.
   (`SHEET`) and a fit dialog keeps its width (`FIT_WIDTHS`); from it the width holds. Opening
   focuses the first field in the body, once the body is drawn. The box fades and zooms in from 95 percent over `motion-fast` (100 ms), as far as
   motion allows. The verbs wrap in reverse, each growing, so the confirm stands on top.
-- **sokkel-egui:** `Dialog::new(id, title).description(..).width(..).show(ctx, body, footer)`
-  returns true when it asks to close; the footer is laid out from the end, so the app adds the confirm
-  first. `ConfirmDialog::new(id, question, confirm)` with `detail`, `destructive`, `busy` and `cancel`
-  answers `Confirm` or `Cancel`. egui's `Modal` blocks the page; its backdrop is the dim alone.
+- **sokkel-egui:** `Dialog::new(id, title)` with `description`, `width`, `header`, `note`, `count`,
+  `corner_close`, `dismissible` and `close_on_outside_press`, drawn with `show(ctx, body, footer)`,
+  returns true when it asks to close; the footer is laid out from the end, so the app adds the
+  confirm first. `DialogShell` with `back`, `other`, `why`, `focus_confirm` and `fit_on_phone`
+  answers `Confirm`, `Other`, `Back` or `Cancel` (`ShellAnswer`). `ConfirmDialog::new(id,
+  question, confirm)` with `detail`, `destructive`, `busy` and `cancel` answers `Confirm` or
+  `Cancel`. egui's `Modal` blocks the page; its backdrop is the dim alone. egui moves the focus
+  among the controls that asked for it on the frame before, and the modal layer is known only
+  after the frame that opened it, so the first control takes the focus the frame after opening,
+  and Escape, Tab and Enter are heard from then (proposal f5).
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. Drawn: the box at sm to xl widths held to the window, the edge and
-elevation-dialog, title and description, a body that scrolls, the status line, the footer band, the
-phone sheet, DialogShell (Cancel, an other answer, a shut confirm with why) and ConfirmDialog with
-busy-release. Not yet: corner close, header bar, footer note and count, Back, dismissible, focus.
+As of 7cd68d3, partial. Drawn: the box at sm to xl widths held to the window, the edge and
+elevation-dialog, title and description, the header bar under the title, a body that scrolls, the
+status line, the footer band with its note at the start and the issue count before the verbs, the
+phone sheet (fit_on_phone keeps a DialogShell a box), the corner close, dismissible and
+close_on_outside_press; the body's first control takes the focus the frame after opening (proposal
+f5), or the confirm with focus_confirm, and the focus goes back to the opener on closing;
+DialogShell (Cancel, Back, an other answer, a shut confirm with why) and ConfirmDialog with
+busy-release. Not yet: more than one other answer, the verbs wrapping a line each, busy on
+DialogShell's confirm, finalFocus given or false, and the nested shade (settings-dialog draws its
+own).
 
 - **Verbs:** The app's footer closure, laid out from the end in one row; DialogShell places Cancel,
-  one other answer and the confirm, and never wraps them.
-- **Story path:** The egui story is at Primitives/Overlays/Dialog.
+  Back, one other answer and the confirm, and never wraps them.
+- **Story path:** The egui stories are at Primitives/Overlays/Dialog and
+  Primitives/Overlays/Dialog/Parts.
 - **Not built yet:** Dialog draws the box (512 by default, at most the window less 32 across and 64
-  down, a border-strong edge on elevation-dialog), the title and description 8 apart, a body that
-  scrolls, the status line, the footer band 65 tall (61 compact) under its rule, and below 768 a
-  full-screen sheet; DialogShell gives Cancel, an other answer and a confirm shut with its reason;
-  ConfirmDialog stays a 384 box with busy and Stop waiting after busy-release. Not yet: the corner
-  close, the header bar, the footer's note and count, back, more than one action, busy on DialogShell,
-  the phone option fit for Dialog, the nested shade, initial and final focus, dismissible false and
-  closeOnOutsidePress.
+  down, a border-strong edge on elevation-dialog), the title and description 8 apart, the header
+  under them, a body that scrolls, the status line, the footer band under its rule with its note and
+  count, the corner close, and below 768 a full-screen sheet; it is held with dismissible false and
+  keeps open on an outside press with close_on_outside_press false; the focus goes to the first
+  control and back to the opener. DialogShell gives Cancel, Back, an other answer and a confirm shut
+  with its reason, focus_confirm, and a box on a phone with fit_on_phone; ConfirmDialog stays a 384
+  box with busy and Stop waiting after busy-release. Not yet: more than one action, busy on
+  DialogShell, finalFocus given or false, and the nested shade.
 
 ## Where sokkel-tui differs today
 

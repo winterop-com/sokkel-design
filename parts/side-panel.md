@@ -101,12 +101,18 @@ meeting it in `teeEnd`, and the head keeps 1 column at its end (sokkel-tui's pro
 
 ## Where the other renderers differ today
 
-- sokkel-egui, as of ebf2a56: partial. SidePanel's head at the top bar's height with its rule, a title
-  for one tab or tabs 28 tall that stand as icons when they do not fit; the content scrolling;
-  PanelSection and GroupLabel; the shell's column, start edge, drag and double press. Not yet:
-  soleTab, tab keys, the edge's line and keys, the sheet.
-- sokkel-egui: the head's add, more, closable tabs and left side are new in sokkel-ui as of aa720e2;
-  it does not draw them yet.
+- sokkel-egui, as of 7cd68d3: partial. SidePanel's head at the top bar's height with its rule, a
+  title for one tab or the pane's own tab strip (PaneTabs): small capitals, the shown one over the
+  primary line, the arrows, Home and End between the tabs and the focus ring, the tabs standing as
+  icons when they do not fit; sole_tab (SoleTab::Title or Tab); the strip's add button, menu and
+  closable tabs, answered in SidePanelResponse; the content scrolling; PanelSection
+  (panel_section_last for the last, which draws no rule under it) and GroupLabel. The shell's
+  column: its start edge drags, takes the arrows by 16, Home, End and Enter, a double press puts
+  back the width, and a 2 primary line shows while it is hovered, focused or dragged; below 1024 the
+  panel is a sheet from the window's end on the scrim, its head naming the shown tab (with no
+  panelStrip in the shell, the sheet offers no other tab). Not yet: side left (a panel at the
+  window's start draws no edge or resize edge at its end), resizable false, and minSize, maxSize and
+  size as options.
 - sokkel-tui, as of c350c86: partial. The head with its tabs or title, level with the top bar from
   lg, its end keeping 6 columns for the shell's panel toggle (1 in the sheet); the resize edge with
   its keys and drag, the sheet over the page below lg, its words by message id (c14, c25). The

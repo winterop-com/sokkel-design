@@ -106,24 +106,23 @@ the button is "New", not "New job"; an item's face may be shorter than the label
   unless `trailInTop` is false, it calls `useShellTrail(trail, { ends: 'ancestor' })`. A cut-short title or code says the whole of it in
   its `title` attribute.
 - **sokkel-egui:** `PageHeader::show(ui, actions)` lays the actions out right to left from the
-  row's end, so the app adds the primary first. The header lays out by the available rect.
+  row's end, so the app adds the primary first. The header lays out by the available rect. In a
+  `Shell` the top bar is drawn before the page, so the trail the header states (`in_shell`)
+  reaches the bar from the frame before; when it changes the frame is drawn again, so no frame
+  shows the old trail (proposal f4).
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. The title in text.page-title, the count on its baseline, the code right under
-it, the description 4 down at 65ch, chips and meta, a MetaLine, back, title and description edited in
-place, actions wrapping 12 under. Not yet: trail, aside, lead, items and More, actionsFill,
-singleLine.
+As of 7cd68d3, built. The title in text.page-title, the count on its baseline, the code right under
+it (or standing as the title when there is none), the description 4 down at 65ch, chips and meta, a
+MetaLine, back, title and description edited in place, actions wrapping 12 under; the trail over the
+title, or stated for the shell's top bar (trail_in_top, in_shell; proposal f4); the aside, the lead,
+items folding into More from the last with primary and words_only, actions_fill, single_line, and
+the words trail, more and moreWays.
 
 - **Meta line:** Chips and meta words stand 8 under what is above, on one row that never wraps; a
   MetaLine stands 6 under.
 - **Back size:** 28 square at every density and on a phone.
-- **Not built yet:** PageHeader draws the title in text.page-title and page-title-ink, the count in
-  text.help on its baseline 8 after it, the code right under it, the description 4 under at most 65ch,
-  chips and meta, a MetaLine 6 under, the back button, the title and description edited in place, and
-  actions from the row's end that wrap under the words 12 down. Not yet: the trail, trailInTop and
-  inShell, the aside, the lead, items folding into More with primary and wordsOnly, actionsFill and
-  fillFrom, singleLine, and the words trail, more and moreWays.
 
 ## Where sokkel-tui differs today
 

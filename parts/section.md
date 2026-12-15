@@ -74,22 +74,23 @@ actions, which follow their context.
   its content (`overflow-hidden`). The head's pieces wrap by flex basis. `className` and
   `bodyClassName` lay it out in its container. `Surface`, beside it in the module, is the bordered
   surface with no heading, for content that is a surface under a flat heading.
-- **sokkel-egui:** `Section` in `crates/core/src/widgets/section.rs`, padded `density.panel-pad`.
+- **sokkel-egui:** `Section::new(title)` in `crates/core/src/widgets/section.rs`, with `flat`,
+  `meta`, `description`, `actions`, `flush`, `fill` and `tone` (`SectionTone::Graph` or
+  `Critical`), padded `density.panel-pad`. The head's actions are measured on the frame before:
+  when their size changes the frame is drawn again.
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. Boxed and flat: the head at panel-head on its ground with its rule, the title,
-the meta 8 after it, a description the head grows to hold, actions at the end, the body padded
-panel-pad or flush. Not yet: tones critical and graph, fill, the actions and meta wrapping under the
-title.
+As of 7cd68d3, built. Boxed and flat: the head at panel-head on its ground with its rule, the title,
+the meta 8 after it, a description the head grows to hold, actions at the end 4 apart, the body
+padded panel-pad or flush; the tones critical (its mark and the 2 critical rule) and graph (the dot
+grid on canvas), fill, and a head whose actions go under the title where it would keep less than 160
+and whose meta drops under it below 96.
 
-- **Head row:** A boxed section's actions are 8 apart (a flat one's 4); actions and meta always stay
-  on the title's line, the description narrowing to half the head at most.
-- **Not built yet:** Section draws the boxed and flat variants with the meta, the actions, a
-  description the head grows to hold, and flush, padded density.panel-pad. Not yet: the tones critical
-  (its mark and 2px rule) and graph (the dot grid on canvas), fill, and headingId.
-- **Not compared yet:** As of 1a87987, built from the spec (partial) but not yet compared side by side
-  with sokkel-ui's specimens.
+- **Labelled by its heading:** The title is painted: the section is no AccessKit node labelled by
+  it, and there is no headingId.
+- **Not compared yet:** As of 1a87987, built from the spec (partial) but not yet compared side by
+  side with sokkel-ui's specimens.
 
 ## Where sokkel-tui differs today
 
