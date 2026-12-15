@@ -30,8 +30,12 @@ of their own (D4); a change to a part is a line here under its name.
   line under it), and where a video stands among its chapters at the upper right (3 / 10, the title,
   a segment per chapter; `chapterBadge.chapterOf` for a screen reader). Both take `tone` (`primary`,
   `neutral`, `warning`, `critical`, each ink at 4.5:1 on the terminal ground) and `size` (`sm`,
-  `md`, `lg`, stepping up the type scale as the player grows). The pin moves to sokkel-ui 4f73f48,
-  the branch that adds them.
+  `md`, `lg`, stepping up the type scale as the player grows).
+- lower-third and chapter-badge move to sokkel-ui's new presentation package
+  (`@winterop-com/sokkel-ui-presentation`) before any release shipped them in media, and the chapter
+  helpers chapter-badge reads to the core's `lib/chapters`: their sources follow, and chapter-badge's
+  note no longer names `chapterStarts`. The pin moves to sokkel-ui da76a72, the main commit that
+  moves them.
 
 ## 0.42.0
 
