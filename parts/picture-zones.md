@@ -60,10 +60,23 @@ In sokkel-ui (`PictureZones.tsx`) the names are `role="option"` in a `role="list
 - `cursor` (`pictureZones.cursor`): "Cursor at {across}% across, {down}% down", each in whole percent of the picture
 - `placed` (`pictureZones.placed`): "Point {place} placed"
 
+## In cells
+
+From sokkel-tui's proposal c107. With `onSelect` the names are one stop, on the zone the arrows last
+reached, else the picked one, else the first, as sokkel-ui's one tab stop stands; the arrows move
+along the zones in the order given, stopping at the ends, Home and End to the first and the last,
+Enter or Space picks or lets go. Keyboard focus on a name is `focus-ring-start` and `focus-ring-end`
+in the focus ring's flat color in the columns beside its chip, the columns the names keep apart, the
+chip in reverse video without color; a name left out for want of room shows no focus, and the status
+line still says it. While drawing, the status line says the hint's words until the cursor moves or a
+point is placed, then `cursor` and `placed`, where the web's live region says them. Open: whether
+that is the focused name's look, and whether the focused name is placed first so it is never left
+out; sokkel-ui draws every name, the ring round the focused one's chip.
+
 ## Where each renderer stands
 
 - sokkel-egui: partial as of f75a8a6.
-- sokkel-tui, as of 8de9263: partial. As its cells note says (c28): regions and lines over the app's
+- sokkel-tui, as of 6e84d0f: partial. As its cells note says (c28): regions and lines over the app's
   picture stepped through cells in the box's across and down and glyphs.json's line-rising and
   line-falling, in the tone's edge (picture-zones.<tone>.rest.container), picked in the heavy box's
   across and down, a line dashed two cells of three; a region's fill its tone's flat ground,
@@ -73,10 +86,21 @@ In sokkel-ui (`PictureZones.tsx`) the names are `role="option"` in a `role="list
   hundredth, the larger step (five hundredths or the fifth cell's middle) on Shift with an arrow
   where the terminal reports it and on PageUp, PageDown, Home and End, a press and a drag; drawing
   point by point with the hint and the ring round the layer, a press on the last point's cell or
-  Enter finishing; presses picking a zone. The crosshair pointer is not asked for (no OSC 22). On
-  the video sheet.
+  Enter finishing; presses picking a zone. As proposal c107 reads the keys: with `selects`
+  (`onSelect`), while not drawing, the names a list of one tab stop before the handles, on the zone
+  the arrows last reached, else the picked one, else the first; the arrows move along the zones in
+  the order given, stopping at the ends, Home and End to the first and the last, Enter or Space
+  picking or letting go; a focused name the ring's glyphs in the focus ring's flat color beside its
+  chip, the chip in reverse video without color, none on a name left out for want of room; the
+  status line says `words.zones` and the zone's name. The drawing cursor a cell in reverse video, in
+  the middle cell at the start, moved a cell by an arrow (five with Shift, or PageUp, PageDown, Home
+  and End; a hundredth before the picture is drawn), kept inside the picture, standing on each point
+  a press adds; Enter placing a point at its cell's middle, and on the last point's cell finishing;
+  the status line says `words.cursor` as it moves and `words.placed` as Enter places a point, the
+  hint's words until then. Not yet: the cursor set back to the middle for a new drawing. The
+  crosshair pointer is not asked for (no OSC 22). On the video sheet.
 
 ## Drift
 
 - sokkel-egui, keys: keyboard: the zones' names as a list of one tab stop, and the drawing cursor with Enter placing a point at it. As of f75a8a6: not yet.
-- sokkel-tui, keys: keyboard: the zones' names as a list of one tab stop, and the drawing cursor with Enter placing a point at it. As of 8de9263: not yet.
+- sokkel-tui, the drawing cursor's start: cells.pieces.draw: the cursor in the middle cell at the start of each drawing, as sokkel-ui sets it back to the middle whenever draw changes. As of 6e84d0f: the cursor is kept in PictureZonesState from one drawing to the next and set back by nothing but a fresh state, so a drawing after the first starts where the last left it (or the last press put it).

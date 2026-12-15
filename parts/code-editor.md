@@ -221,9 +221,23 @@ The cells note in `code-editor.json`, from sokkel-tui's proposal c33 (open quest
   sokkel-ui narrows ajv's; a `oneOf` more than one branch passes is said through `issue.other`.
   `onDocument` (300 ms after an edit) and `resolveSchema` (500 ms after the address last changed)
   are told by the app's clock; the editor fetches nothing.
+- **Reveal** (c108): drawn each frame, a part in a cell grid takes `reveal` as a call the app makes,
+  reading the range as sokkel-ui's `range` and `pathRange` read it (a whole line; columns on it from
+  1; offsets into the document from 0; a JSON or YAML value's path, selected with its key; a line
+  given with a path that reads nothing, whole). It selects the range, opens a fold the caret lands
+  in, gives the text the focus and brings the range's start to the middle of the view, no further
+  than the last row stands at the foot; calling it again goes there again, as a new object does.
+- **The language's words** (c108): with `languageWords` jq's built-ins and keywords are offered at a
+  name outside strings and comments and not after `.`, `$` or `@`, after the app's completions and
+  without one whose label the app gives, in the line variant too.
+- **A pattern across lines** (c108): matched as CodeMirror's `RegExpCursor` matches it, across the
+  document where the pattern can match a line break (`\s`, `\W`, `\D`, `\n`, `\r`, `[^`), else a
+  line at a time; a match across lines drawn on `searchMatch` in each line's part of it. The query's
+  and the replacement's `\n`, `\r`, `\t` and `\\` are the characters they name.
 - **Open** (c96): a word of its own for the `oneOf` more than one branch passes; whether the pauses
   become values the contract names; whether the contract ships the 2020-12 meta-schema as a file a
-  renderer pins.
+  renderer pins. (c108): whether `offsets` name the unit each renderer counts, as the web's are
+  UTF-16 code units and a Rust renderer's bytes of UTF-8.
 
 ## Renderer notes
 
@@ -240,7 +254,7 @@ As of 1a87987 there is no code editor.
 
 ## Where sokkel-tui differs today
 
-As of fe1be36, partial. Built: the field, pane and line variants (line: one row, no gutter, Enter
+As of 6e84d0f, partial. Built: the field, pane and line variants (line: one row, no gutter, Enter
 runs, Tab moves focus); JSON, YAML, SQL and shell colored into the code-* colors by a small scanner,
 other languages in the text's ink; the line-number gutter (at least 5 columns) and activeLine; line
 and range marks in their tones, a lint gutter with a status dot, the message in the status line;
@@ -258,33 +272,49 @@ warning only in sixteen colors and without color; Ctrl+F, F3, Ctrl+G, Enter and 
 query, Enter in the replace field, replaced $ matches in the status line, Tab through the bar's
 controls and from the close into the text, Shift+Tab from the query leaving the editor. Left out as
 the cells note allows: all, with one selection range. As its cells note reads them (c89, c90, c91):
-the regexp switch after match case, a query read by the regex crate a line at a time, its
-replacement filling $& and $1 to $99; a find bar button on searchButton's hover under the pointer;
-with folding the fold gutter's two columns (chevron-down, chevron-right, foreground under the
-pointer, a press folding or unfolding), a folded row with the ellipsis on foldPlaceholder's ground,
-JSON's objects and lists and YAML's blocks by indent, a folded block stepped over whole and opened
-where the caret lands in it, Ctrl+. and Ctrl+Shift+. where the terminal reports them; markdown
-colored by a small scanner, its [[links]] underlined while the pointer reports Ctrl over the editor
-and followed by Ctrl with a press (EditorEvent::Follow); with a schema, JSON and YAML checked as
-typed in the spec's words (CodeSchemaWords), an error or a deprecated key's warning placed as the
-web places it, the problems given to the app (CodeEditor::problems); completion on Ctrl+Space, a
-word typed or [[, from the schema's keys and values, the app's completions and the links, a key
-whose object requires keys put in as a snippet whose fields Tab and Shift+Tab go through; hover
-after 300 ms of the app's clock (CodeEditor::tick, HOVER_MS), the same words said in the status line
-for the word at the caret. As its cells note reads them (c95, c96): bracket colors by depth from the
-document's start, over the syntax's ink; indent guides in the box's down at each two-column step;
-wrap, broken after the last space that fits, the arrows, Home and End going by drawn rows; jq and
-Jinja colored as sokkel-ui's stream parsers read them; Ctrl+, and Ctrl+Shift+, folding and unfolding
-every block; the app's keys by CodeMirror's names over the editor's own, a name with Alt or Cmd left
-unmatched (EditorEvent::Bound); the aids, folding and link following dropped past LARGE_DOCUMENT; a
-failed choice narrowed to the branch that fits, a oneOf more than one branch passes said through
-issue.other; YAML by 1.2's core schema or 1.1's types (yaml_version), tags read past, explicit keys
-and a stream's documents each checked; onDocument and resolveSchema on the app's clock (READ_MS 300,
-RESOLVE_MS 500; EditorEvent::Document and Resolve, EditorState::resolve), the editor fetching
-nothing; a SharedDocument of one text and one history, each editor keeping its own caret, selection,
-folds and scroll. Its own: markdown folds a heading's section, where sokkel-ui's markdown gives
-CodeMirror no blocks to fold. Not yet: reveal, languageWords, Ctrl+D, a pattern across lines, and
-the 2020-12 meta-schema where the app answers none.
+the regexp switch after match case, its replacement filling $& and $1 on; a find bar button on
+searchButton's hover under the pointer; with folding the fold gutter's two columns (chevron-down,
+chevron-right, foreground under the pointer, a press folding or unfolding), a folded row with the
+ellipsis on foldPlaceholder's ground, JSON's objects and lists and YAML's blocks by indent, a folded
+block stepped over whole and opened where the caret lands in it, Ctrl+. and Ctrl+Shift+. where the
+terminal reports them; markdown colored by a small scanner, its [[links]] underlined while the
+pointer reports Ctrl over the editor and followed by Ctrl with a press (EditorEvent::Follow); with a
+schema, JSON and YAML checked as typed in the spec's words (CodeSchemaWords), an error or a
+deprecated key's warning placed as the web places it, the problems given to the app
+(CodeEditor::problems); completion on Ctrl+Space, a word typed or [[, from the schema's keys and
+values, the app's completions and the links, a key whose object requires keys put in as a snippet
+whose fields Tab and Shift+Tab go through; hover after 300 ms of the app's clock (CodeEditor::tick,
+HOVER_MS), the same words said in the status line for the word at the caret. As its cells note reads
+them (c95, c96): bracket colors by depth from the document's start, over the syntax's ink; indent
+guides in the box's down at each two-column step; wrap, broken after the last space that fits, the
+arrows, Home and End going by drawn rows; jq and Jinja colored as sokkel-ui's stream parsers read
+them; Ctrl+, and Ctrl+Shift+, folding and unfolding every block; the app's keys by CodeMirror's
+names over the editor's own, a name with Alt or Cmd left unmatched (EditorEvent::Bound); the aids,
+folding and link following dropped past LARGE_DOCUMENT; a failed choice narrowed to the branch that
+fits, a oneOf more than one branch passes said through issue.other; YAML by 1.2's core schema or
+1.1's types (yaml_version), tags read past, explicit keys and a stream's documents each checked;
+onDocument and resolveSchema on the app's clock (READ_MS 300, RESOLVE_MS 500; EditorEvent::Document
+and Resolve, EditorState::resolve), the editor fetching nothing; a SharedDocument of one text and
+one history, each editor keeping its own caret, selection, folds and scroll. Its own: markdown folds
+a heading's section, where sokkel-ui's markdown gives CodeMirror no blocks to fold. As its cells
+note reads them (c108): reveal as a call (CodeEditor::reveal with a Reveal: a whole line, columns on
+it from 1, bytes of the document from 0, or a JSON or YAML value's path selected with its key, a
+line given with a path that reads nothing taken whole), selecting the range, opening a fold the
+caret lands in, giving the text the focus with the find bar keeping its words, and bringing the
+range's start to the middle of the view at the next frame, no further than the last row stands at
+the foot; jq's built-in filters, their arguments beside them and what each does in the status line,
+then its keywords, offered with language_words (on by default) at a name outside strings and
+comments and not after ., $ or @, after the app's completions and without a label the app gives, in
+the line variant too; the query matched as CodeMirror's RegExpCursor matches it, a pattern that can
+match a line break (\s, \W, \D, \n, \r or [^) across the document, ^ and $ at each line's ends, any
+other a line at a time, read by fancy-regex with lookarounds and backreferences (one with them given
+up past a million steps back), a match across lines on searchMatch in each line's part of it; the
+query's and the replacement's \n, \r, \t and \\ the characters they name, $1 and on the longest run
+of digits that names a group; by word as CodeMirror tests it; Ctrl+D selecting the word at the
+caret, and with a selection bringing its next occurrence (round the end, a whole word where the
+selection is one) into view, the selection kept until the next key. Its own: reveal's offsets count
+bytes, where the web's count UTF-16 units. Not yet: the 2020-12 meta-schema where the app answers
+none, and \d, \w and \b reading Unicode where ECMAScript's read ASCII.
 
 ## Folding's keys
 
