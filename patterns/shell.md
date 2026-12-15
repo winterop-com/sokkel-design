@@ -173,13 +173,14 @@ sections. Actions follow their context: on Runs the button is "New", not "New ru
   reaches the top bar from the frame before, the frame drawn again when it changes (proposal f4).
   Not yet: the panel's strip (panelStrip), ? and G sequences. The side panel's and the top bar's own
   gaps are in parts/side-panel and parts/top-bar.
-- **sokkel-tui:** as of 9c46e67, the frame on its runtime, with the side panel (a column level with
-  the top bar from lg, a sheet below it) and its toggle in the window's top-right corner (its glyph
-  glyphs.json's panel-right, c25), below md the panel's strip at the window's foot raising the panel
-  as a sheet, the rail narrowed to its icons from lg up to xl (150 columns) while the panel is open
-  (c26), the banner's slot, the drawer under its scrim (T2), full screen, words by message id and
-  the status vocabulary. The account menu keeps principle 9 (9d2862c), and below md the menu button
-  opens the drawer by keys, which keeps Tab inside it with the account a stop (7d37124, ab44f08).
-- **sokkel-tui and railMode none:** `railMode="none"` (no rail, no drawer, no menu button) is new in
-  sokkel-ui as of aa720e2; as of 9c46e67 sokkel-tui does not draw it, so it is partial until it does.
-  sokkel-egui draws it as `Shell::rail(false)`.
+- **sokkel-tui:** as of 0b8d41c, built. The frame on its runtime, with the side panel (a column
+  level with the top bar from lg, a sheet below it) and its toggle in the window's top-right corner
+  (its glyph glyphs.json's panel-right, c25), below md the panel's strip at the window's foot
+  raising the panel as a sheet, the rail narrowed to its icons from lg up to xl (150 columns) while
+  the panel is open (c26), the banner's slot, the drawer under its scrim (T2), full screen, words by
+  message id and the status vocabulary. The account menu keeps principle 9 (9d2862c), and below md
+  the menu button opens the drawer by keys, which keeps Tab inside it with the account a stop
+  (7d37124, ab44f08). railMode is drawn in its four modes (`Shell::rail_mode`): app, collapsed
+  (narrowed to its icons at every width), hidden (the drawer from the menu button at every width)
+  and none (no rail, no drawer and no menu button). The sheet the toggle raises below lg stands
+  under the top bar, the toggle over the bar's end (its drift entry).

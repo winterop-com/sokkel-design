@@ -118,15 +118,26 @@ and Shift with a press add one or the run where the terminal sends them, and Ent
 or takes away, Shift with the arrows chooses the run (proposal c52). With `draggable` a tile or a
 list row dragged off its cell is carried, `faint` in its place, the status line its name, and the
 drag handed out as kind `asset` for the app to give the part under the pointer (proposal c86).
+With `draggable` the grid view's current tile, and the one under the pointer, shows its grip:
+`grip-vertical` on the card ground in its top corner, a column in from its end. Tab from the tile
+reaches it, its ring beside it, the status line saying `drag`. Space or Enter picks the asset up,
+the tile faint in its place, and it is carried by the keyboard as index.json's keyboard carry rule
+has it, to the places other parts give that take kind `asset` (a tree's rows); Space or Enter lets
+it go, Escape puts it back. The list's rows have no grip, as on the web (proposal c94).
 
 ## Where each renderer stands
 
 - sokkel-egui, as of 72342c8: partial. AssetGrid and AssetTile draw the grid and the list views with the view switch, tile sizes, kind icons and pictures (the list's 16 across), one or several chosen (a press, Cmd one more, Shift the run, the arrows with Shift, Space, Cmd+A), open on a double click or Enter, a tile or a list row dragged out as a DragData of kind asset, the grip reached by Tab from its tile that picks the asset up from the keyboard (Space or Enter, the arrows from one drop target to the next, Space or Enter to let go, Escape to put it back; a target takes it through carry_target, as Tree's drops do), the toolbar and the empty state. Not yet: the thumb's kind icon is drawn at the icon font's one stroke, not thin: Lucide is drawn from its font in egui, whose glyphs carry no stroke width.
-- sokkel-tui, as of 9a69666: partial. Tiles or a list, the view switch and the toolbar in the bar,
-  the kinds' icons, the pictures' cells handed to the app, one or several chosen by keys and a
-  press, Enter opens, scrolling. As its cells note reads them (c84, c86): a double click opening,
-  Ctrl and Shift with a press adding one or the run; draggable, a tile or a list row dragged off its
-  cell, faint in its place, the status line its name, handed out (AssetEvent::Carry, Drop) with what
-  it carries (AssetGrid::drag_data, kind asset) for the app to give the part under the pointer (a
-  tree's drag_over and drop_on). Not yet: the grip that picks an asset up from the keyboard and
-  carries it to another part's target.
+- sokkel-tui, as of 0b8d41c: built. Tiles or a list, the view switch and the toolbar in the bar, the
+  kinds' icons, the pictures' cells handed to the app, one or several chosen by keys and a press,
+  Enter opens, scrolling. As its cells note reads them (c84, c86): a double click opening, Ctrl and
+  Shift with a press adding one or the run; draggable, a tile or a list row dragged off its cell,
+  faint in its place, the status line its name, handed out (AssetEvent::Carry, Drop) with what it
+  carries (AssetGrid::drag_data, kind asset) for the app to give the part under the pointer (a
+  tree's drag_over and drop_on). The grip (c94): grip-vertical on the card ground in the current
+  tile's top corner, a column in from its end, shown on focus and under the pointer, Tab from the
+  tile reaching it, Drag {name} in the status line; Space or Enter picks the asset up
+  (AssetEvent::Lift), the tile faint and the status line its name, and the app hands the keys to
+  AssetGrid::carry with the places that take it (a tree's Tree::carry_targets): the arrows carry it
+  to the nearest place that way (carried_to, KeyCarry), Space or Enter lets it go, Escape puts it
+  back.

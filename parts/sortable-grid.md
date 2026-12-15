@@ -51,9 +51,28 @@ Sources: sokkel-ui `packages/core/src/components/Sortable.tsx (SortableGrid, Sor
 - `move` Move {item} (`sortable.move`)
 - `moved` {item} moved to {place} of {count} (`sortable.moved`)
 
+## In cells
+
+A column at each side for the focus ring, then as many equal columns as fit, each at least
+`minItemWidth` (23 columns) or the whole width, a column apart; rows of cards a blank row apart at
+regular, none at compact. Focus is `focus-ring-start` and `focus-ring-end` in `ring` down each side
+of a card. A picked-up card moves through the grid itself, nothing being drawn at 40 percent and no
+copy following the pointer, its ring in `grip-vertical` while it is held; the screen reader's words
+are said in the status line (proposal c13). With `handle` grip the grid draws each card's grip,
+`grip-vertical` in `muted-foreground` a column in from the end of its first row, a stop with its
+ring beside it; a press on it picks the card up, one elsewhere on the card is the app's. With `kind`
+a card dragged out of the grid goes back to its place, faint there, and is handed out as a
+`DragData` for the app to give the part under the pointer; back over the grid it is sorted again. By
+the keyboard a card never leaves its grid (proposal c93).
+
 ## Where each renderer stands
 
 - sokkel-egui: As of fc9d27e: The placeholder at 0.5 (spec 0.4); no lifted copy, and the others do not move aside (a bar marks where it lands); Escape does not put it back; no keys, no move and moved words, no handle, kind or disabled. The columns match.
-- sokkel-tui, as of f137bfe: partial. As proposal c13 reads it: a picked-up card moves through the
-  grid itself, its ring in grip-vertical; the screen reader's words in the status line. Not drawn:
-  handle grip (the app's SortableGrip) and kind (a drop on a target outside the grid).
+- sokkel-tui, as of 0b8d41c: built. As its cells note reads it (c13, c93): a picked-up card moves
+  through the grid itself, its ring in grip-vertical; the screen reader's words in the status line.
+  With handle grip, grip-vertical in muted-foreground a column in from the end of each card's first
+  row (SortCell::grip), a stop with its ring beside it, a press on it picking the card up and one
+  elsewhere on the card the app's. With kind, a card dragged out of the grid goes back to its place,
+  faint there, the status line its label, and is handed out (SortEvent::Carry, Drop) with what it
+  carries (SortableGrid::drag_data) for the app to give the part under the pointer; back over the
+  grid it is sorted again.

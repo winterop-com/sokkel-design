@@ -6,6 +6,20 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- cells, from sokkel-tui's proposals c89 to c94: a keyboard carry rule in index.json's cells rules
+  (a thing a grip picks up carried by the arrows to the nearest place that takes it, as the web's
+  DragDrop's carriedTo, a row counted as two columns tall; the places gathered and the thing handed
+  over by the app). Notes for code-editor (the fold gutter's two columns and marks, the blocks each
+  language folds as sokkel-ui's CodeMirror does, the folded row's placeholder, moving over a fold,
+  the fold keys where the terminal reports them; wiki links held by the pointer's Ctrl; the
+  completion list's place, paints, order and keys, its docs in the status line; hover by the app's
+  clock after 300 ms, at most 56 columns, its words for the word at the caret in the status line;
+  where a schema's problem falls, its tones and the shapes a schema's completion puts in, as
+  sokkel-ui's), schema-form (the issue mark beside a control with none of its own a stop that opens
+  its issue popover), sortable-grid (a cells note: the grid, the held card, the grip a column in
+  from a card's first row's end, a card dragged out by kind) and asset-grid (the grip in the
+  current tile's top corner, carried by the keyboard). Records sokkel-tui as of 0b8d41c.
+
 - cells, from sokkel-tui's proposals c84 to c88: a pointer rule in index.json's cells rules (a
   double click by the renderer's clock, a press on the same cell within 500 ms; Mod and Shift with
   a press where the terminal sends them, a key kept for the same act; the right button the part's

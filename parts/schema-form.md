@@ -120,8 +120,11 @@ the top edge two columns in, its fields two columns in; inline it is a component
 rows have no row between them, each control at `sm` and drawn bare (a bare switch at `md`); long
 text and JSON keep their block. An issue is said once a field is left or the form submitted: the
 control's edge in its tone and its mark at its end, or, for a control with no mark of its own, two
-columns kept at its end, its words in the status line (not a stop). The marks' strip is the form's
-last column, a column clear before it. Fold is one ghost `sm` button with `chevron-down` or
+columns kept at its end, its words in the status line. That mark is a button, as sokkel-ui's
+IssueMark is: a stop right after its control while the field shows an issue, its ring beside it;
+Enter, Space or a press opens the issue popover, Enter there puts the fix in and focus goes back to
+the control, Escape closes it (proposal c92). The marks' strip is the form's last column, a column
+clear before it. Fold is one ghost `sm` button with `chevron-down` or
 `chevron-up` at its end. The form scrolls by the wheel; a field the top edge cuts is left out. The
 checks are the renderer's own, `pattern` among them: a failed format is said first and the pattern
 then not checked, and a pattern the renderer's engine cannot read (a look-around, a back-reference)
@@ -158,7 +161,7 @@ explanation in the status line, a reason on a row under the label (proposals c46
 ## Where each renderer stands
 
 - sokkel-egui: As of 512295a: the grid layout only; a format color string and a fixed list of numbers are edited as text and as a list.
-- sokkel-tui, as of e4527df: partial. SchemaForm draws the grid (two columns from 64, nested objects
+- sokkel-tui, as of 0b8d41c: built. SchemaForm draws the grid (two columns from 64, nested objects
   boxed with their legend) and the inline rows (property rows, a section per object, bare controls,
   a switch). Strings, long text, numbers, choices and switches, plus the vector, color (with its
   alpha) and slider widgets and the reference widget with loadReferences (c83); lists, records, sets
@@ -166,6 +169,8 @@ explanation in the status line, a reason on a row under the label (proposals c46
   JSON for the rest. Checks are shown once a field is left or the form submitted, with Use {fix};
   pattern by the regex crate, a pattern it cannot read leaving the value unchecked in the banner
   over the fields, the form not sent (c82). Also the marks' strip, fold, fallbacks, requiredMark,
-  Tab, the pointer and scrolling. Not yet: the issue mark as a stop of its own on a control with no
-  mark of its own (a select, a switch, a widget), as sokkel-ui's is a button; the cells note reads
-  it as no stop for now.
+  Tab, the pointer and scrolling. As its cells note reads it (c92): the form's issue mark beside a
+  control with none of its own (a select, a bare number, a switch, a widget) a stop right after the
+  control while an issue shows, its ring beside it, its issues' words in the status line; Enter,
+  Space or a press opens the issue popover under it, Enter there puts the fix in and focus goes back
+  to the control, Escape closes it.
