@@ -84,11 +84,28 @@ Sources: sokkel-ui `packages/maps/src/TrackLayer.tsx`, `packages/maps/src/layer.
   tracks' bounds to take_zoom for MapView::zoom_to. A press selects a track as the map's selected,
   and a selection made outside stays while the track is drawn. Drawn under the map's routes and
   markers, labels and counts over them, each track placed so a MapPopup finds it by point_of.
-- sokkel-tui, as of f137bfe: partial. As proposal c17 reads it and its cells note says: a track one
-  cell with a leader for its heading, the trail in grid-dot, labels and clusters as chips. Not yet:
-  motion between reports (coasting, gliding); glow, halo, ripple and pulse are blends, not drawn.
+- sokkel-tui, as of fe1be36: built. As proposal c17 reads it and its cells note says: a track one
+  cell with a leader for its heading, the trail in grid-dot, labels and clusters as chips; glow,
+  halo, ripple and the trail's fade not drawn, a pulse still. Motion between reports as the cells
+  note reads it (c104), in TrackMotion: the app hands each report with its clock's time (report) and
+  draws the tracks where tracks gives them at its now, a frame each motion-fast until resting; a
+  track with a speed and a heading coasting on it for at most a minute (COAST_MS) and settling onto
+  a new report over a second (BLEND_MS) without going back, any other gliding over 600 ms (glide,
+  the web's transition), on the sphere; the symbol a cell a step, the leader turning with it, the
+  trail running on through the report once past it; nothing moving with motion reduced
+  (reduced_motion), and motion off (moving) gliding every track.
 
 ## Cells
+
+Motion between reports (sokkel-tui's proposal c104) is told by the app's clock: the app hands each
+report with its time and asks where the tracks are drawn at its now, drawing a frame each
+`motion-fast` until they rest. A track with a speed and a heading coasts on it for at most `coast`
+and settles onto a new report over `blend` without going back; any other glides over `transition`;
+both reckoned on the sphere as sokkel-ui's `plotCourse` and `follow` reckon it. A symbol moves a
+cell at a time, its leader turning in its eight ways, and once a track has gone past its report its
+trail runs on through that point. With motion reduced, which the app says since a terminal reports
+none, nothing moves but to its report. Open: how a terminal app learns that motion is reduced. Glow,
+halo, a ripple and the trail's fade are not drawn (c17); a pulse is drawn still.
 
 In sixteen colors a selected track's ring draws no ground: its edge carries the choice, and the map
 under it stays read (colorDepth.ansi16.mapWash).

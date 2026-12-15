@@ -88,11 +88,10 @@ a handle is the terminal's (sokkel-tui's proposal c76).
   round), named by the words, hidden while drawing, the pointer's shape showing how each moves; a
   drag on one hands the area over when let go of; a focused one moves 4 a press of an arrow (24 with
   Shift), and Delete or Backspace clears the area.
-- sokkel-tui, as of d7c4a6c: partial. As its cells note reads it (c76): the button a map button with
-  square-dashed or a dashed circle (its own ◌, ASCII o, the forms glyphs.json gives circle-dashed
-  since c76), pressed while drawing; the edge a heavy line in map-selection, a box in the heavy box
-  glyphs and a circle's 64 steps through cells, no casing; the inside's flat ground but in sixteen
-  colors and without color; the handles swatch and status-dot, focus the ring's glyphs beside them;
-  a cell an arrow's step, three columns and two rows the larger; Enter in the middle; a drag once it
-  leaves its cell. Not yet: in sixteen colors the drawing button in reverse video; its state is
-  carried by its primary edge alone.
+- sokkel-tui, as of fe1be36: built. As its cells note reads it (c76): the button a map button with
+  square-dashed or circle-dashed, pressed while drawing, its drawing ground in reverse video in
+  sixteen colors; the edge a heavy line in map-selection, a box in the heavy box glyphs and a
+  circle's 64 steps through cells, no casing; the inside's flat ground but in sixteen colors and
+  without color; the handles swatch and status-dot, focus the ring's glyphs beside them; a cell an
+  arrow's step, three columns and two rows the larger; Enter in the middle; a drag once it leaves
+  its cell.

@@ -204,6 +204,26 @@ The cells note in `code-editor.json`, from sokkel-tui's proposal c33 (open quest
   Completion puts a key in as sokkel-ui's does: in JSON quoted with its colon and its default or
   `{}`, `[]` or `""`; in YAML with `: ` and its default, or a new line under it for an object or a
   list.
+- **Bracket colors and indent guides** (c95): each bracket that is structure in its depth's color,
+  `code-bracket-1` to `-3` and round again, the depth counted from the document's start and drawn
+  over the syntax's ink; a bracket in a string or a comment keeps its ink. An indent guide is the
+  box's `down` in `indentGuide`'s rule in each two-column step's first column of a line's leading
+  whitespace, on a line with text after it.
+- **Wrap** (c95): a long line goes on in the rows under it, broken after the last space that fits or
+  else at the room's edge; its number, fold mark and lint dot on its first row; Up and Down by drawn
+  rows, Home and End to the drawn row's ends.
+- **Keys** (c95): Ctrl+, and Ctrl+Shift+, fold and unfold every block, as Mod+Alt+. and
+  Mod+Alt+Shift+. are Alt chords. The app's `keys` stand over the editor's own while the text has
+  focus; a name with Alt or Cmd is never matched. Ctrl+D selects the word at the caret; with one
+  selection range there is no next occurrence to add, as on the web. Past a million characters the
+  aids, folding and link following are dropped.
+- **Documents** (c96): a failed `anyOf` or `oneOf` says only the branch that fits the value, as
+  sokkel-ui narrows ajv's; a `oneOf` more than one branch passes is said through `issue.other`.
+  `onDocument` (300 ms after an edit) and `resolveSchema` (500 ms after the address last changed)
+  are told by the app's clock; the editor fetches nothing.
+- **Open** (c96): a word of its own for the `oneOf` more than one branch passes; whether the pauses
+  become values the contract names; whether the contract ships the 2020-12 meta-schema as a file a
+  renderer pins.
 
 ## Renderer notes
 
@@ -220,7 +240,7 @@ As of 1a87987 there is no code editor.
 
 ## Where sokkel-tui differs today
 
-As of 0b8d41c, partial. Built: the field, pane and line variants (line: one row, no gutter, Enter
+As of fe1be36, partial. Built: the field, pane and line variants (line: one row, no gutter, Enter
 runs, Tab moves focus); JSON, YAML, SQL and shell colored into the code-* colors by a small scanner,
 other languages in the text's ink; the line-number gutter (at least 5 columns) and activeLine; line
 and range marks in their tones, a lint gutter with a status dot, the message in the status line;
@@ -251,11 +271,20 @@ web places it, the problems given to the app (CodeEditor::problems); completion 
 word typed or [[, from the schema's keys and values, the app's completions and the links, a key
 whose object requires keys put in as a snippet whose fields Tab and Shift+Tab go through; hover
 after 300 ms of the app's clock (CodeEditor::tick, HOVER_MS), the same words said in the status line
-for the word at the caret. Its own: markdown folds a heading's section, where sokkel-ui's markdown
-gives CodeMirror no blocks to fold. Not yet: bracket colors, indent guides, wrap, jq and jinja
-colored, Ctrl+D (the next occurrence), every block folded or unfolded, yamlVersion, YAML's tags,
-streams and complex keys, resolveSchema, onDocument, a shared document, keys, and a choice checked
-as the web checks it.
+for the word at the caret. As its cells note reads them (c95, c96): bracket colors by depth from the
+document's start, over the syntax's ink; indent guides in the box's down at each two-column step;
+wrap, broken after the last space that fits, the arrows, Home and End going by drawn rows; jq and
+Jinja colored as sokkel-ui's stream parsers read them; Ctrl+, and Ctrl+Shift+, folding and unfolding
+every block; the app's keys by CodeMirror's names over the editor's own, a name with Alt or Cmd left
+unmatched (EditorEvent::Bound); the aids, folding and link following dropped past LARGE_DOCUMENT; a
+failed choice narrowed to the branch that fits, a oneOf more than one branch passes said through
+issue.other; YAML by 1.2's core schema or 1.1's types (yaml_version), tags read past, explicit keys
+and a stream's documents each checked; onDocument and resolveSchema on the app's clock (READ_MS 300,
+RESOLVE_MS 500; EditorEvent::Document and Resolve, EditorState::resolve), the editor fetching
+nothing; a SharedDocument of one text and one history, each editor keeping its own caret, selection,
+folds and scroll. Its own: markdown folds a heading's section, where sokkel-ui's markdown gives
+CodeMirror no blocks to fold. Not yet: reveal, languageWords, Ctrl+D, a pattern across lines, and
+the 2020-12 meta-schema where the app answers none.
 
 ## Folding's keys
 

@@ -59,9 +59,8 @@ each frame from its tick, and `onExpire` is heard once for each end (sokkel-tui'
   100 for a screen reader, its value words.left with the time or words.ended. Moments are
   milliseconds since the epoch; without now it reads the clock and asks to be drawn every 250 ms
   until the end; expired answers onExpire, once for each end (proposal f15).
-- sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c71): bar, two rows, the label and
+- sokkel-tui, as of fe1be36: built. As its cells note reads it (c71): bar, two rows, the label and
   the time over the meter's track; ring, one row, the ring one cell by the share left; the time in
   the body role, critical-ink in the last critical seconds, words.ended once over, the bar then all
   track. The part keeps no clock: the app gives now each frame from its tick, and expired() answers
-  true once for each end (onExpire). The ring's glyphs are its own, the forms glyphs.json gives
-  ring-levels since c71.
+  true once for each end (onExpire). The ring's glyphs are glyphs.json's ring-levels.

@@ -6,6 +6,22 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- cells, from sokkel-tui's proposals c95, c96, c98 to c101, c104 and c105: notes for code-editor
+  (bracket colors by depth counted from the document's start and indent guides in the box's down, as
+  new pieces; wrap and its moves by drawn rows; Ctrl+, and Ctrl+Shift+, for every block, as
+  Mod+Alt+. is an Alt chord; the app's keys over the editor's own, a name with Alt or Cmd unmatched;
+  the large document's limit; a failed choice narrowed as sokkel-ui narrows ajv's; onDocument and
+  resolveSchema after the web's 300 and 500 ms on the app's clock; Ctrl+D as the web's one-range
+  editor has it), chart (scatter, histogram, box plot, bullet, range, fan, stream, dual, linked and
+  the candlestick, with their axes, legends and status-line words; the zoom left without a reading),
+  track-layer (motion between reports on the app's clock, a cell a step, the trail through the
+  report; the effects as c17 reads them) and problem (the technical row under the pointer in
+  foreground). Open: a word for a oneOf more than one branch passes, the pauses as named values, the
+  2020-12 meta-schema as a pinnable file, the zoom's keys in cells, how a terminal app learns that
+  motion is reduced, and a flatOn for the problem's box under the unfoldable's hover. Records
+  sokkel-tui as of fe1be36: track-layer, map-area and problem built, code-editor and chart still
+  partial.
+
 - lower-third and chapter-badge, new and `preview`, as they land in sokkel-ui's media package:
   a documentary's title over a video at the picture's lower left (an accent bar down its start
   edge, a kicker letter-spaced in capitals in the tone's ink, a large headline, on terminal/80;

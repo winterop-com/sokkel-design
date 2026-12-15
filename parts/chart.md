@@ -134,9 +134,24 @@ and c36 (open questions, C36):
 - **The legend:** a hidden entry in `legendItem`'s faded ink with `swatch-hollow`.
 - **Said in the status line:** a waterfall's change and total, a heatmap's cell, a slice's share, a
   stage's share of the first.
-- **Left out:** scatter, histogram, boxplot, bullet, range, fan, stream, dual, linked and the
-  candlestick for a later round; radar, rose, rings, sunburst, treemap, sankey and parallel at a
-  panel's size; calendar follows the heatmap.
+- **Scatter** (c98): points two by two braille dots on two value axes, the later group over the
+  earlier in a shared cell; a point's size said, not drawn.
+- **Histogram** (c98): bins cut as `binsFor` cuts them, bars up a bin a band, filling it; groups
+  side by side; the bins' edges as labels.
+- **Box plot** (c98): the box in the lightest shade (`:` in ASCII), the median `rule-heavy`,
+  whiskers the box's `down` capped by its tees, outliers `status-dot-hollow`; along, the same on a
+  row.
+- **Bullet** (c99): bands as shades darkest first from the scale's start, the figure in
+  `bar-levels`, the target the heavy box's `down` in `foreground`; up, a strip at most 5 columns.
+- **Range, fan and stream** (c100): a range's band in the lightest shade with its middle a line
+  through it on the panel's ground; a fan's bands deepening inward, the median bridged from the
+  history, the truth in `foreground`; a stream stacked in eighths about the middle.
+- **Dual, linked and candlestick** (c101): the end's figures after the plot without a grid; a linked
+  panel's name in a row over it and its own axis; a candle one column, its wick the box's `down` and
+  its body in eighths, the volume a panel of a quarter in its candle's flat tone.
+- **Left out:** radar, rose, rings, sunburst, treemap, sankey and parallel at a panel's size;
+  calendar follows the heatmap. The zoom of linked and the candlestick waits for a reading: the
+  web's answers the pointer alone. Open (c101): a slider of two thumbs in cells, or the app's.
 
 sokkel-ui's `BarGauge`, a stage-2 panel with no spec yet, reads in cells as a row a reading: the name,
 the track in the meter's track paint, the bar in `bar-levels` in its step color, the figure after it,
@@ -151,7 +166,7 @@ flat in both modes.
   painter: the series order, grid lines, axes, tooltips, and 7 kinds from rows (bar, line, area, pie,
   donut, heatmap, scatter). The other kinds, statuses, steps, marks, and a legend that hides and
   emphasizes series are not drawn yet.
-- sokkel-tui, as of 83a2c31: partial. The time series panel's lines and areas, stacked and stepped
+- sokkel-tui, as of fe1be36: partial. The time series panel's lines and areas, stacked and stepped
   series, the legend hiding series, marks and targets, the tooltip said in the status line, on the
   chart paints (c14). The other kinds as the cells note reads them (C36), in ChartPanel: bars up and
   along, grouped and stacked, in spark-levels and bar-levels eighths (ASCII whole cells, # from
@@ -162,5 +177,15 @@ flat in both modes.
   meter; a heatmap in shades' four glyphs on one token, the first token's two shades then whole
   blocks on several, showScale, missing cells; a donut and a pie as a bar of their slices (the
   donut's total over it); a funnel in chart-2; BarGauge a row a reading. A hidden legend entry in
-  chart.base.hidden.legendItem's faded.hidden ink with swatch-hollow, its name struck. Not drawn:
-  the kinds the cells note leaves for a later round or does not read in cells.
+  chart.base.hidden.legendItem's faded.hidden ink with swatch-hollow, its name struck. As the cells
+  note reads them (c98 to c101): a scatter's points two by two dots on two value axes, its size
+  said; a histogram's bins cut as binsFor cuts them, a band whole each; a box plot up and along in
+  the lightest shade with the median heavy, whiskers capped by the box's tees, outliers hollow; a
+  bullet's bands as shades, the bar in eighths and the target a heavy tick; a range in the lightest
+  shade with its middle through it; a fan's bands deepening inward, its median bridged from the
+  history and the truth in foreground; a stream stacked in eighths about the middle; a two-axis
+  chart, the end's figures without a grid; linked panels each with its name row, its own axis and
+  weight, a hanging one from its top; a candlestick in one column a category, OHLC bars, the volume
+  panel and the moving averages, the fall a shade of its own without color. Not drawn: the zoom of
+  linked and the candlestick, which the cells note has no reading for yet, and the kinds it does not
+  read in cells.
