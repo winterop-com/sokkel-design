@@ -42,7 +42,10 @@ closed, and the bar keeps 48 at its end for it. That toggle is the shell's (`pat
   and `shortcut` (the keys, shown only when bound).
 - Context made explicit (rule 2):
   - `inShell`: in a `Shell`, a mounted screen's `useShellTrail` replaces the bar's trail, and the
-    button opens the shell's palette with `shortcutLabel('k')` shown.
+    button opens the shell's palette with `shortcutLabel('k')` shown. That trail may come from
+    the route as well as from the screen, so a renderer can draw the bar before the page; one
+    that hears a screen's trail only after drawing the bar draws the frame again, so no frame
+    shows the old trail (sokkel-egui's proposal f4).
   - `menu`: the shell's menu button.
   - `panelToggle`: the room for a panel's toggle (`pr-12`).
   - `trafficLights`: the bar leaves `spacing-traffic-lights` where no rail head does.
@@ -91,7 +94,10 @@ follow their context: on Runs the button is "New", not "New run".
   window.
 - **sokkel-egui:** a crumb's `href` is a route the app goes to on a press. The trail is laid
   out from the start and the end's controls from the end, so a long trail is cut short before
-  them. The phone layout is chosen by the available width.
+  them. The phone layout is chosen by the available width. The shell draws the bar before the
+  page: a page states its trail (`state_shell_trail`, or `PageHeader::in_shell`) into the
+  frame's memory, the bar draws what was stated this frame or the one before, and a changed
+  trail discards the frame and draws it again (proposal f4).
 
 ## In cells
 
@@ -104,17 +110,15 @@ the palette's button (sokkel-tui's proposal c59).
 
 ## Where sokkel-egui differs today
 
-As of 7313257, `TopBar` draws the bar, the mark, the search field with its keys (Mod drawn as the
-command glyph), the trail with chevrons 14 and crumbs 4 apart, crumbs as links with a hover
-(`TopBar::linked`) and code crumbs (`TopBar::code`), the palette's button with its word and a key
-cap, the actions, room for the window's buttons on desktop, and the phone layout below 768 (the
-last crumb alone, the palette's button an icon on a finger square; 1f7fa7f), where the search
-field gives way to the palette's button (7313257). Since dfb6079 the end is in the contract's
-order: the actions last, 6 apart, the palette's button 12 before them. The palette's button wears
-the frame's keyboard focus look, a 2px `ring` outline 2 off (d888007; a press gives a button no
-focus in egui). The difference left:
-1. **Not built:** `trailEnds: ancestor` and the back chevron.
-2. **Not built:** `center` (new in sokkel-ui as of aa720e2).
+As of 7cd68d3, built. The end in the contract's order since dfb6079 (the actions last, 6 apart, the
+palette's button 12 before them), chevrons 14 and crumbs 4 apart, linked crumbs with a hover, code
+crumbs and the phone layout (1f7fa7f); the palette's button wears the frame's keyboard focus look, a
+2px ring outline 2 off (d888007; a press gives a button no focus in egui), and below 768 the search
+field gives way to the palette's button (7313257). The center slot (TopBar::center) stands centered
+on the bar, measured on the frame before (8884b60). trailEnds ancestor (TopBar::ancestor): a chevron
+after the last crumb, and below 768 the last crumb alone as the way back behind its chevron; in a
+Shell the trail a page states (state_shell_trail, PageHeader::in_shell) in place of the bar's own,
+from the frame before (proposal f4).
 
 ## Where sokkel-tui stands
 

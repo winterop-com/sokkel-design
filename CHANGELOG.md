@@ -6,6 +6,16 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- top-bar and patterns/shell, from sokkel-egui's proposal f4: a screen's trail may come from the
+  route as well as from the screen that states it, so a renderer can draw the top bar before the
+  page; one that hears a screen's trail only after drawing the bar draws the frame again, so no
+  frame shows the old trail.
+- dialog, from sokkel-egui's proposal f5: a renderer may give the body's first field the focus the
+  frame after the dialog opens, its keys heard from then.
+- settings-dialog, from sokkel-egui's proposal f6: a setting's words are data beside its control
+  (`groups`), so a renderer may take them as data and find the rows a search keeps without drawing
+  them.
+
 - cells, from sokkel-tui's proposals c64 to c76: notes for money (one row, the former struck
   through and left out first, the sum cut at its end, the ASCII forms, and a renderer's own locale
   data where it has no Intl), money-field (parts/number-field's control, the currency's mark as its

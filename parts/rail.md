@@ -142,11 +142,21 @@ every group title, label, description and keyword, and a body's title.
 
 ## Where sokkel-egui differs today
 
-As of 5a45415, `Rail` matches the spec's entry inset (icon at 12, label at 40), corners, collapsed
-groups, keyboard focus and collapsed entry tooltip. Parents fold with their chevron and unfold as
-the active entry reaches them; the color dot, the body and finger-tall rows below 768 are drawn.
-Not built yet: a collapsed parent's flyout, the unread dot, resizing by the edge, the strip, and
-reordering. Built since (to ebf2a56), all but the strip without labels (`labels={false}`).
+As of 7cd68d3, built. collapseWith as Rail::collapse_with(RailCollapse::Mark): the mark toggles in
+both states, the drawer and a rail with no mark keep the head's control. A parent that is or holds
+the active entry starts unfolded, and one the active entry later moves to or into unfolds. A
+described entry takes its label and description line heights from the tokens (body and text.help),
+as describedEntry says, and a group's title line takes text-xs's line height; the collapsed rail
+centers its rule in that line. The tasks and analytics rails match web shots at 0.38.3 to the pixel.
+Built since (to ebf2a56): unread dots, a collapsed parent's flyout, resizing by the end edge, the
+strip, reordering by drag and Alt+arrows, and a pressed entry wearing the accent on its icon alone
+in the expanded and collapsed rail, the strip and the flyout. Built since (to 7cd68d3): the strip
+without labels (labels false) at the collapsed rail's size, each place an icon named in a tooltip,
+its foot stacked at the bottom, and the account's compact face in a strip's foot.
+
+- **Link home and expanded:** There is no markHref, so neither the head nor a strip's tile goes
+  home; the unfolded set is kept inside the widget, with no expanded held from outside nor
+  onExpandedChange.
 
 ## Where sokkel-tui differs today
 

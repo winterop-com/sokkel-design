@@ -44,7 +44,8 @@ chosen one has no match.
 
 - `groups`: `[{ id, title?, sections: [{ id, label, icon?, heading?, lead?, foot?, settings, reset?
   }] }]`, each setting `{ id, title, description?, note?, control, layout?, keywords? }`. Data, the
-  same on every target.
+  same on every target. A setting's words are data beside its control, so a renderer may take
+  them as data and find the rows a search keeps without drawing them (sokkel-egui's proposal f6).
 - `active` (the shown section), `search`, `phoneStart` (`list` by default, or `section`), `footer`
   (the app's note), `onReset` with `resetScope` (`section` by default, or `all`).
 - A section's `reset: false` leaves Reset to defaults out while it is shown.
@@ -109,30 +110,25 @@ and in egui, which has no URL, settings is open state the app holds with a back 
   parts/dialog's (`SHEET`). `SettingsNavList` also draws the sections beside a settings page on
   the rail's ground; that page is not this part.
 - **sokkel-egui:** `SettingsDialog::new(id, sections, &mut active).show(ctx, rows)` returns
-  `SettingsOutcome { close, reset }`; `rows` draws a section with `setting_row` or
-  `setting_row_found_by`. The dialog holds its search and clears it on closing. `theme_settings`
-  draws the appearance rows every app shares.
+  `SettingsOutcome { close, reset }`, with `phone_start`, `reset_scope` and `search` (the app's own)
+  as options; `rows` draws a section with `setting_row` or `setting_row_found_by`. Unless the app
+  holds the search, the dialog holds it and clears it on closing. A section's rows are the app's
+  code, so while the search holds words the dialog learns which sections match by calling each
+  section's rows once more, unseen, counting the rows the search keeps (proposal f6).
+  `theme_settings` draws the appearance rows every app shares.
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. Drawn: the 896 by 704 box held to the window, the head, the column with
-search, group titles and entries, the pane with headings and rows (trailing from 512, else below;
-notes; rules between), the footer, and the phone list and section with Back. Not yet: search
-narrowing, entry focus, reset's question, phoneStart, resetScope, lead and foot.
+As of 7cd68d3, partial. Drawn: the 896 by 704 box held to the window, the head, the column with
+search, group titles and entries (a focus ring, the foreground under the pointer), the pane with
+headings, a section's lead and foot, and rows (trailing from 512, else below; notes; rules between),
+the footer, and the phone list and section with Back (phone_start); the search narrows the column to
+the sections with a match and the pane to the shown section's matching rows, held by the dialog or
+by the app (proposal f6); Reset to defaults asks through a ConfirmDialog over a nested shade, for
+the shown section or every setting (reset_scope); every word the spec names. Not yet: the route.
 
-- **Search:** The column keeps every section, none marked; the pane lists every section's matching
-  rows under their headings.
-- **Entry hover and focus:** The hover ground with the ink left muted; no focus ring.
 - **Close size:** 28 at every density, a finger on a phone.
-- **Reset:** SettingsOutcome.reset at once; an app that asks draws its own ConfirmDialog.
-- **Words:** No_match "No setting matches"; title, close, reset, done, saved, search and back are
-  there, the others missing.
-- **Story path:** The egui story is at Patterns/Settings dialog.
-- **Not built yet:** SettingsDialog draws the box at 896 by 704 (at most the window less 32 and 64)
-  with the border-strong edge on elevation-dialog; the head (48, the title, a close 16 from the end);
-  the column (224, no ground, the search, group titles 16 apart, entries a line and 12 tall, 2 apart,
-  the shown one on secondary at text.action); the pane padded 32 by 20 with the section's heading and
-  its rows (the control trailing from 512, else 12 under the words, a note, rules only between rows);
-  the footer (65, muted/50 under a rule, Reset to defaults while the section has reset, words.saved,
-  Done); and below 768 a sheet with the list of sections and Back. Not yet: phoneStart, resetScope
-  all, a section's lead and foot, the nested shade under the reset's question, and the route.
+- **Story path:** The egui stories are at Patterns/Settings dialog and Patterns/Settings
+  dialog/Search.
+- **Route:** Settings is open state the app holds: the dialog has no route of its own, and going
+  back is the app's back stack.
