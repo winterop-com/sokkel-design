@@ -25,7 +25,6 @@ of their own (D4); a change to a part is a line here under its name.
   not set back to the middle for a new drawing); code-editor still partial (the 2020-12 meta-schema,
   and a pattern's `\d`, `\w` and `\b` reading Unicode).
 
-||||||| d2a36c0
 - cells, from sokkel-tui's proposals c95, c96, c98 to c101, c104 and c105: notes for code-editor
   (bracket colors by depth counted from the document's start and indent guides in the box's down, as
   new pieces; wrap and its moves by drawn rows; Ctrl+, and Ctrl+Shift+, for every block, as
