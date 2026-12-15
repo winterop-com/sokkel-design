@@ -1,0 +1,42 @@
+# Steps slide
+
+Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
+
+Numbered steps revealed one by one, as a broadcast explainer walks through them: each step's number in a square tile and its text large beside it, the current step's tile in the accent and the others on a raised neutral ground, the steps done shown in full and the ones to come dimmed or hidden. In a deck it follows the slide's step, so a slide of four steps takes four presses; outside one it shows every step. The structured spec is [`steps-slide.json`](steps-slide.json).
+
+Sources: sokkel-ui `packages/presentation/src/StepsSlide.tsx`, `packages/presentation/src/StepsSlide.shared.ts`, `packages/presentation/src/slide-look.ts`, `packages/presentation/src/slide-step.tsx`.
+
+## Anatomy
+
+| Piece | What it is |
+|---|---|
+| container | The slide, filling the stage, padded 48 on every side, on the terminal ground. A column: the header, then the list centered in the rest, 32 apart. |
+| kicker | The small line over the headline, the app's: a kicker part, in the accent, in capitals. |
+| headline | The large line, the app's: text.display (48) at 700 in terminal-foreground, balanced. |
+| item | A step: its tile, then its text, 24 apart (20 past four steps); the items 16 apart (12 past four). |
+| tile | The step's number, drawn for the eye alone: a square 56 (44 past four steps), rounded by radius-surface, the number at 700 in tabular figures at text.page (text.base past four). |
+| text | The step's words, the app's: text.stat (32) at 600 (text.page past four) in terminal-foreground. |
+
+## Options
+
+- `items`: The steps' words, in order.
+- `kicker`: The small line over the headline, in capitals in the accent.
+- `headline`: The slide's large line.
+- `step`: The current step, from 0; left out, the deck's step for the slide, and every step shown outside a deck.
+- `later` (`dimmed`, `hidden`): How the steps to come show: dimmed to 40%, or hidden in their places (out of the reading order) so the list does not move as they come in.
+
+## States
+
+- rest: The slide with its steps.
+- done: A step before the current one: its tile raised, its text in full.
+- current: The step being told: its tile in the accent, marked as the current step.
+- later: A step to come: dimmed, or hidden in its place.
+
+## Words
+
+None of its own: its lines are the app's.
+
+## Where each renderer stands
+
+- sokkel-ui: built (preview).
+- sokkel-egui, sokkel-tui: not built yet.
