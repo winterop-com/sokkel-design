@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+## 0.41.7
+
 - map-area (preview), new: an area drawn on a map and adjusted by hand in the selection's ink, a box
   corner to corner or a circle from its center, by pointer, touch and keyboard, handed to the app as
   its outline's positions and its bounding box.
