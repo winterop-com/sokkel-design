@@ -70,8 +70,10 @@ variant's chosen ground, in reverse video without color (450 is not bold in a ce
 the frame in its faded paint and every option in parts/text-field's disabled ink, the chosen one
 keeping its chosen ground. Focus is `focus-ring-start` and `focus-ring-end` either side of the
 option; the hint is said in the status line. Where the room is narrower than the options they wrap
-onto even rows, each its own frame; that wrap is the cells form of md's two-wide phone grid
-(proposal c43).
+onto even rows, each its own frame (proposal c43). `md` below breakpoint-md is the grid two options
+wide across the width given, an odd last option spanning both, each row its own frame and the
+options sharing it evenly; the app gives the part the window's width class, as it gives a dialog's
+phone fit, and given none the part reads the window as wide (proposal c77).
 
 ## Where sokkel-egui and sokkel-tui differ today
 
@@ -80,6 +82,9 @@ onto even rows, each its own frame; that wrap is the cells form of md's two-wide
   hover and keyboard focus, off options that stay focusable, fill and wrapping, disabled on the
   whole control, the group's name, the track thumb's node shadow and the focus outline over its
   neighbours.
-- sokkel-tui, as of fb4d3f3: partial. Segmented: track, tint, outline and solid at sm and md, dots,
-  counts, icons, an icon alone, off options, fill, wrapping onto even rows, focus ring, disabled.
-  Not yet: md's two-wide grid below breakpoint-md.
+- sokkel-tui, as of e4527df: built. Segmented: track, tint, outline and solid at sm and md, dots,
+  counts, icons, an icon alone, off options, fill, wrapping onto even rows, focus ring, disabled. md
+  below breakpoint-md as its cells note reads it (c77): the app gives the window's width class, and
+  md in a narrow window is a grid two options wide across the width it is given, an odd last option
+  spanning both, each row its own frame, the options sharing a row evenly; without it the part reads
+  the window as wide.

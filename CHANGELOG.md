@@ -6,6 +6,22 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- cells, from sokkel-tui's proposals c77 to c83: notes for segmented (md below breakpoint-md the
+  grid two options wide, an odd last option spanning both, the app giving the part the window's
+  width class), reference-field (loadOptions: the field asks the app between frames and lists what
+  it last answered, the next page asked for at the last thing, and a note row ending the list with
+  the spinner, Nothing matches. or the failure with rotate-cw and Try again), pane-tabs (a middle
+  click closes a closable tab where the terminal reports the middle button; renderTab hands out each
+  tab's cells and a drag that starts on a tab, the drag being the wrapper's to make, as
+  dock-layout's on the web) and schema-form (lists, records, sets of choices, maps and choices of
+  scalar types as their own blocks; pattern checked, and a pattern the renderer's engine cannot read
+  leaving the value unchecked in the banner, the form not sent, as sokkel-ui's fails closed; field,
+  the app's own control in the form's cells, one stop; loadReferences as the reference field's
+  loadOptions). button's cells: a link reads the main button alone.
+- reference-field: the async select's words (asyncSelect.loading, loadingMore, empty, failed,
+  retry), which sokkel-ui's ReferenceField shows through its AsyncSelect. Records sokkel-tui as of
+  e4527df.
+
 - money, from sokkel-egui's proposal f8: a renderer that hands a widget no ink or text from what
   holds it takes them as options, and each part that holds a sum gives it its own.
 - money-field, from sokkel-egui's proposal f9: the decimal keyboard on a phone where the platform

@@ -12,8 +12,8 @@
         },
         "sokkel-tui": {
             "state": "partial",
-            "as_of": "3c101e9",
-            "note": "Panes with tab strips, resize edges, folded strips, the add and pane menus, maximize, a tab carried from the keyboard, drop edges, the phone's form, the layout as data with reduce. Not yet: a tab dragged by the pointer, double click on a tab, remembering the layout by id."
+            "as_of": "e4527df",
+            "note": "Panes with tab strips, resize edges, folded strips, the add and pane menus, maximize, a tab carried from the keyboard, drop edges, the phone's form, the layout as data with reduce. Not yet: a tab dragged by the pointer (pane tabs hand out the drag as of e4527df, and the layout ignores it), double click on a tab, remembering the layout by id."
         }
     },
     "summary": "An editor's workspace: panes on the left, the right and the bottom around the documents, each a pane-tabs strip of panels. A person folds a pane to a strip of its panels' icons at its edge, drags a tab onto another pane or onto an empty pane's edge, double-clicks a tab to give its pane the whole workspace until Escape, drags a pane's edge to resize it, and closes a panel and brings it back through the add button; the pane menu does every move without dragging. The layout is plain data the app may hold or the part may remember by id. Floating windows and splitting a pane into new panes are not part of it.",

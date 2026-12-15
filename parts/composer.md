@@ -127,7 +127,7 @@ Dictation, mentions, dropped files, and audio and video attachments are not draw
 
 ## Where sokkel-tui differs today
 
-- sokkel-tui, as of c350c86: partial. As proposal c16 reads it, stacked and inline, files as one-row
+- sokkel-tui, as of e4527df: built. As proposal c16 reads it, stacked and inline, files as one-row
   chips; the line feed (Ctrl+J) breaks a line where Shift+Enter is not reported. The mention list
   (c16, 9): the people suggested at the caret from the app's list or its search, a popup over the
   caret's line in the dropdown menu's paints with the chosen row on accent, a row each (name,
@@ -145,6 +145,7 @@ Dictation, mentions, dropped files, and audio and video attachments are not draw
   row with play before its name, named player.play and the file, Enter or Space opening the lg
   dialog titled by the file with its 16:9 body handed to the app; a recording's row a file's with
   its duration as m:ss and no waveform. The note under the controls, opening the inline pill (c63).
-  Not yet: context chips.
-
-- **Context:** no context chips.
+  The context (c63): parts/chip's one-row chips at sm in the info tone, the icon before the label,
+  cut, a column apart and wrapping, in rows over the files and the text; with onRemoveContext each
+  ends in its x and is a Tab stop before the files, Enter, Space, Delete, Backspace or a press on
+  its x removing it; inline, any opens the pill.

@@ -142,5 +142,6 @@ Built as of 1e1f151: every variant and state, icon buttons, and `inGroup`; one r
 (`xs`, `sm`, `md`, `lg`) with the edge glyphs and the focus ring beside its ends; `square`
 (`Button::square`) for an icon alone, as an icon button always is; `href` (`Button::href`) drawn as
 the button, Enter alone following it (`Button::follows` hands the address to the app) with the
-address in the status line, and the shut button with `reason` or `busy`. A terminal has no middle
-click, new tab or screen reader to name a link; the cells note on `href` says what stands in.
+address in the status line, and the shut button with `reason` or `busy`. A terminal has no new tab
+or screen reader to name a link, so a link reads the main button alone, a middle click opening
+nothing (proposal c79); the cells note on `href` says what stands in.

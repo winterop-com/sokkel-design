@@ -67,6 +67,11 @@ Sources: sokkel-ui `packages/core/src/components/ReferenceField.tsx`, `packages/
 - `pick` (`referenceField.pick`): "Pick"
 - `clear` (`referenceField.clear`): "Clear"
 - `drop` (`referenceField.drop`): "Drop to set {item}"
+- `loading` (`asyncSelect.loading`): "Searching"
+- `loadingMore` (`asyncSelect.loadingMore`): "Loading more"
+- `empty` (`asyncSelect.empty`): "Nothing matches."
+- `failed` (`asyncSelect.failed`): "The search did not answer."
+- `retry` (`asyncSelect.retry`): "Try again"
 
 `drop` says "Drop to set wood_albedo" for item wood_albedo.
 
@@ -79,7 +84,13 @@ status line. The pick opens the select's list: the search on its first row, a ru
 things a row, `check` at the chosen one's end and `focus-mark` at the highlighted one's start. A
 terminal has no drag between parts, so the app says what is carried over the field, which draws the
 drop-over paint with `dashed-down` at both ends and `Drop to set {item}` in place of the name
-(proposal c45).
+(proposal c45). With `loadOptions` the field asks the app between frames, with what is typed and
+whether it is the next page, as the list opens and the search changes, and lists what the app last
+answered, not narrowed again; highlighting the last thing while a next page is there asks for it.
+A note row ends the list: the `spinner` and `loading`, the `spinner` and `loadingMore`, `empty` in
+`muted-foreground`, or `failed` in `critical-ink` with `rotate-cw` and `retry` at its end (the glyph
+alone where the words would cut the failure short), which a press, Enter with nothing listed or
+Down on the last thing asks again. The web's rule over that line is no row (proposal c78).
 
 ## Renderer-specific
 
@@ -88,6 +99,12 @@ drop-over paint with `dashed-down` at both ends and `Drop to set {item}` in plac
 ## Where each renderer stands
 
 - sokkel-egui: As of 237b5f8: no such part; egui has no drag and drop between widgets yet, so it would start as pick only.
-- sokkel-tui, as of fb4d3f3: partial. ReferenceField: icon and name or None, Clear, the pick's
-  search list narrowed by kind and typed words, a drop told by the app (drop_over, takes, dropped),
-  invalid, disabled. Not yet: loadOptions.
+- sokkel-tui, as of e4527df: built. ReferenceField: icon and name or None, Clear, the pick's search
+  list narrowed by kind and typed words, a drop told by the app (drop_over, takes, dropped),
+  invalid, disabled. loadOptions as its cells note reads it (c78): the field asks the app (Load,
+  what is typed and whether it is the next page) as the list opens and as the search changes, and
+  lists what the app last answered (ReferenceAnswer), the things it takes, unnarrowed; the last
+  thing highlighted while a next page is there asks for it; the note row ends the list: the spinner
+  and Searching, the spinner and Loading more, Nothing matches. in muted-foreground, or The search
+  did not answer. in critical-ink with rotate-cw and Try again at its end, which a press, Enter with
+  nothing listed or Down on the last thing asks again; its words the async select's (asyncSelect.*).
