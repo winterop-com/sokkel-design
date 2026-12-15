@@ -20,7 +20,7 @@ Sources: sokkel-ui `packages/core/src/components/OneTimeCodeField.tsx`, `OneTime
 | places | One square box a character, `density.control` on a side, in groups 8 apart; a group's boxes share their edges, its first and last rounded by `radius-control`. The character in the code face at `text.base`, centered. The row wraps where the field is narrower. |
 | active | The place the next character goes into while the input has focus: its edge in `ring` with a 3 ring in `ring` at 50 percent, over its neighbours, and a blinking caret while it is empty. |
 | separator | Between groups: a dash, 16, in the field's ink. |
-| input | One input under the places, which takes the typing, the paste and the phone's offered code. |
+| input | One input under the places, which takes the typing, the paste and the phone's offered code; where the platform lets a renderer ask, `autocomplete` one-time-code and `inputmode` numeric for digits (sokkel-egui's proposal f13). A paste goes in at the caret, cut to the places, taken whole when every character is one the places take and refused whole otherwise, as input-otp's pattern takes it in sokkel-ui, which refuses a paste with a space in it; sokkel-egui and sokkel-tui leave the spaces out, and which reading holds is open. |
 
 ## Options
 
@@ -68,7 +68,19 @@ places, is open (sokkel-tui's proposal c68).
 ## Where each renderer stands
 
 - sokkel-ui: built (preview), with input-otp's one input under the places.
-- sokkel-egui: not built yet.
+- sokkel-egui, as of 586f905: partial. OneTimeCodeField: the field's label, hint, description, help
+  and the required star over the places, density.control square in the code face at text.base, a
+  group's places sharing their edges with its ends rounded by radius-control, groups 8 apart with a
+  dash between, the row wrapping between groups; the active place in ring with a 3 ring at 50
+  percent and a blinking caret while it is empty; length, groups and characters, a character not
+  taken not typed; one focus stop reading the typing, an IME's commit and a paste into the places,
+  its caret kept at the code's end, Backspace taking the last; a paste taken whole when each of its
+  characters is, spaces left out (sokkel-ui's pattern refuses a paste with a space), and refused
+  otherwise; complete answers onComplete; error and issues said under the places, or behind the mark
+  (issues_marked), every place edged critical while a critical issue stands; reason shutting it,
+  saying why on hover, focus and a tap and as its description; enabled and auto_focus. No
+  one-time-code hint or number pad is asked of the platform (proposal f13). Not yet: requiredMark
+  word (a required field shows the star alone).
 - sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c68): a place its character centered
   in 3 columns, a group 4n + 1 columns with the places' shared edges, the minus between groups,
   wrapping between them; the active place's edges in ring (critical while invalid), reverse video

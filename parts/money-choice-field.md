@@ -41,7 +41,12 @@ c66).
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui: not built yet.
+- sokkel-egui, as of 586f905: built. MoneyChoiceField: the field's label, hint, description and help
+  over one Segmented choice at md with fill (and variant), each sum written with trim, then Other
+  (words.other); with Other a MoneyField labeled words.amount 12 under the choices, held to min and
+  max with the placeholder, the help moving under it, the focus put in it when Other is chosen (a
+  press, Enter or Space); a value none of the sums offered opens Other with it; required and
+  enabled. Sums as money's (proposal f7).
 - sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c66): the text field's frame, the
   choices as the segmented control at md with fill (c43), each sum written with trim, then Other;
   with Other the money field under the choices, a blank row apart at regular and none at compact,

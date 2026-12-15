@@ -52,7 +52,14 @@ status line says `words.copy`, then `words.copied` (sokkel-tui's proposal c70).
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui: not built yet.
+- sokkel-egui, as of 586f905: built. CodeReadout: a column, the label (text.xs in muted-foreground,
+  or the label's text in foreground as a tile) wrapping with words.expired after it at 500, the copy
+  button at the label row's end (an xs IconButton, Copy then Check, words.copy then words.copied for
+  1.5 s), the code in the code face spaced widest in tabular figures at text.statistic
+  (text.statistic-hero at lg), 4 more above it in a tile, in groups of group half a character apart
+  wrapping between them, said one character at a time; the note (text.xs, the help text in a tile)
+  in muted-foreground; expired faint without the copy button; copy(false); Tile on card with a
+  border-strong edge, radius-surface, padded 16.
 - sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c70): a column with no blank rows,
   the label row with words.expired and the copy button, the code in the statistic role (lg drawn as
   md, a cell having one size) with groups a column apart and wrapping between them, the note; the

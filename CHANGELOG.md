@@ -6,6 +6,26 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- money, from sokkel-egui's proposal f8: a renderer that hands a widget no ink or text from what
+  holds it takes them as options, and each part that holds a sum gives it its own.
+- money-field, from sokkel-egui's proposal f9: the decimal keyboard on a phone where the platform
+  lets a renderer ask for one.
+- map-area, from sokkel-egui's proposal f10: Enter while drawing is heard while the map has the
+  focus, or while nothing has it where the map takes none.
+- map-search, from sokkel-egui's proposal f12: a renderer whose parts own no tasks may hand the query
+  out and take the places, or the failure, back through state.
+- one-time-code-field, from sokkel-egui's proposal f13: `autocomplete` one-time-code and the
+  `inputmode` where the platform lets a renderer ask; a paste goes in at the caret, cut to the
+  places, taken whole when every character is one the places take and refused whole otherwise, as
+  input-otp's pattern takes it in sokkel-ui (whether spaces in a paste are left out, as sokkel-egui
+  and sokkel-tui do, is open).
+- countdown, from sokkel-egui's proposal f15: a renderer reads `start`, `end` and `now` as its
+  platform holds a moment.
+- money, money-field, money-choice-field, line-items, map-area and shell-panel: sokkel-egui's
+  proposals f7 (sums from CLDR data the renderer carries; whether the contract carries locale data
+  stays open, as sokkel-tui's c64 left it), f11 and f14 recorded in `rendererSpecific`. Records
+  sokkel-egui as of 586f905.
+
 - table: a column's `stackLabel` may be a function of the cell's value and the row that says a
   stacked card's whole fact, value and name, so the name follows the value ("1 run", "3 runs",
   "No runs"); an empty value goes to it too, a secondary fact it says nothing for is left out, and a

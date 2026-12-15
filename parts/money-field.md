@@ -13,7 +13,7 @@ Sources: sokkel-ui `packages/core/src/components/MoneyField.tsx`, `NumberField.t
 |---|---|
 | field | number-field's field: label, description, help, issue mark; bare, the control alone. |
 | control | number-field's frame, with its stepper. |
-| input | The sum in major units with exactly the currency's decimals and the locale's marks (`1,250.50` in en-US, `1 250,50` in nb-NO, `1,250` for JPY), tabular figures, the minus sign for a negative sum; the decimal keyboard on a phone while the currency has decimals. |
+| input | The sum in major units with exactly the currency's decimals and the locale's marks (`1,250.50` in en-US, `1 250,50` in nb-NO, `1,250` for JPY), tabular figures, the minus sign for a negative sum; the decimal keyboard on a phone while the currency has decimals, where the platform lets a renderer ask for one (sokkel-egui's proposal f9). |
 | mark | The currency's symbol or code before or after the number as the locale writes a sum (`$` before in en-US, `kr` after in nb-NO), muted-foreground, never selected. |
 
 ## Options
@@ -43,7 +43,15 @@ without decimals), and a bound as money writes it (`Enter $500.00 or less`, `Use
 ## Where each renderer stands
 
 - sokkel-ui: built (preview), as NumberField with `places` set to the exponent.
-- sokkel-egui: not built yet.
+- sokkel-egui, as of 586f905: built. MoneyField: parts/number-field's NumberField in major units
+  with places at the currency's exponent, its value, min, max and step in minor units (the step one
+  whole unit by default), written and read in the locale's marks in tabular figures, the currency's
+  mark its prefix or suffix where the locale puts it (display name drawn as symbol); a sum finer
+  than one minor unit said with numberField.places (numberField.whole for a currency without
+  decimals) and not taken; a bound said and offered as money writes it; stepper, scrub, size,
+  placeholder, required, bare, enabled, read_only, hint, description, help, error and issues. Sums
+  as money's (proposal f7). A phone shows its text keyboard: egui cannot ask for the decimal one
+  (proposal f9).
 - sokkel-tui, as of d7c4a6c: built. As parts/number-field in cells (c43) in minor units (c65): the
   currency's mark the prefix or suffix where the locale puts it, in mark's paint, a column from the
   number; the minus sign, - in ASCII; what is typed read in the locale's marks; a sum finer than one

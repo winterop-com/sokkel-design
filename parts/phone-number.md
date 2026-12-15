@@ -45,7 +45,14 @@ renderer's own until one is chosen (sokkel-tui's proposal c69).
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui: not built yet.
+- sokkel-egui, as of 586f905: partial. PhoneNumber: the number as given in tabular figures, the
+  phone glyph 14 in muted-foreground 6 before it; a link named words.call, in foreground underlined
+  dotted in muted-foreground 2 under the baseline, in primary-ink with a solid underline under the
+  pointer, its focus ring on radius-mini; a finger tall hit area on a phone; a press or Enter opens
+  href, its tel: address by default (tel_href); plain draws the line without the link; role sets the
+  text of what holds it. Not yet: Enter alone following the link; Space calls the number too, as
+  egui presses a focused control with Space, which PhoneNumber does not hold off as Button::href
+  does.
 - sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c69): one row, the glyph, a column
   and the number, never cut; the number underlined in its ink, in primary-ink under the pointer;
   plain neither; focus the ring beside its ends, reverse video without color; Enter hands the app

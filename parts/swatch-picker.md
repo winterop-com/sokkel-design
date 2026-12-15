@@ -74,6 +74,13 @@ picture's (proposal c50).
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 237b5f8: no such part; image tiles with a selected ring are new.
+- sokkel-egui, as of 586f905: built. SwatchPicker, in the core (BasemapGallery is built on it): a
+  tile each, the picture 4 by 3 with radius-mini and a 1 ring of foreground at 15 percent (an image
+  egui loads, or painted by the app), its name on one line in muted-foreground, cut; as many to a
+  row as the size's least width holds (sm 64, md 88, lg 128) sharing the rest, 6 apart, or columns
+  given; the chosen one ringed 2 in primary, its name in foreground at 500; the hover wash; a radio
+  group named by label, Tab reaching the chosen tile (the first when none is), the arrows moving and
+  choosing with wrapping, a press choosing; enabled(false) at disabled-opacity, taking no press.
+  value is the app's (&mut Option<String>).
 - sokkel-tui, as of edede76: built. Tiles, a chosen tile's heavy ring, keys, press, disabled; a
   swatch's picture is the app's to draw in its cells.
