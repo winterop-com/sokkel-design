@@ -1,0 +1,81 @@
+# Deck
+
+Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
+
+A slide deck for a talk someone gives and an explainer that plays to a narration, from one set of slides. Each slide is laid out on a 16:9 stage at one size and scaled to the room the deck has, so its type keeps its share from a phone to a wall; the stage is dark in either scheme. Driven live, it goes on a step or a slide at a key, goes full screen, and shows a presenter view with the next slide, the speaker notes and the time; played timed, a cue at each second sets the slide and step, and captions run under the slide in the viewer's caption settings. A progress line runs along the stage's foot. The structured spec is [`deck.json`](deck.json).
+
+Sources: sokkel-ui `packages/presentation/src/Deck.tsx`, `packages/presentation/src/Deck.shared.ts`, `packages/presentation/src/slide-step.tsx`, `packages/presentation/src/slide-look.ts`, `packages/core/src/components/media/captions.ts`, `packages/core/src/lib/fullscreen.ts`.
+
+## Anatomy
+
+| Piece | What it is |
+|---|---|
+| container | A focusable region named Slides: the stage, then the controls under it, 8 apart. In full screen it fills the screen, the stage alone for the audience on the terminal ground. |
+| stage | A 16:9 box, rounded by radius-surface outside full screen, on the terminal ground in the dark scheme, a theme scope of its own; the slide is laid out on a canvas of 64 by 36 rem and scaled, centered, to fit it, with the slide's overlay, the deck's overlay, the caption and the progress line on the canvas. |
+| caption | The caption at the position, while captions are on: centered, at most 85% wide, inset from the stage's foot by max(16, 2.5% of the stage), in the viewer's caption settings (size, ink, ground, edge) as the video player draws them. The smallest caption size is the reader's, kept whatever the stage's scale. |
+| held | While captions are on, the stage publishes the height two caption lines hold at its foot (sokkel-ui's --video-bottom-held), which a lower-third on a slide or in the overlay keeps above, as on a video. |
+| progress | A line 4 tall along the stage's foot, terminal-foreground/15, filled in terminal-accent as far through the deck's steps as it stands. |
+| controls | Under the stage: previous and next, the counter (3 / 8, the number in terminal-foreground), and at the end the captions toggle (when the deck has captions), the presenter view toggle and full screen; ghost icon buttons at sm. Hidden in the audience's full screen, where a press on the stage goes on and a press in its start third goes back. |
+| presenter | The presenter view: the stage at two thirds and an aside at one third from a deck as wide as 3xl (stacked under it narrower): the next stop as a small stage (or a dashed box saying End of the deck), the notes in a scrolling column at text.page-sized reading text, and a facts line (Slide 3 of 8, Step 1 of 2, Elapsed 12:34 from the app's clock). |
+
+## Options
+
+- `slides`: The slides: each its content, its number of steps, its notes, its title for a screen reader and an overlay of its own.
+- `slide`: The slide shown, from 0, held by the app.
+- `defaultSlide`: The slide shown first when the deck holds it.
+- `onSlideChange`: Heard with the slide as it changes, by a key, a button or a cue.
+- `step`: The slide's step, from 0, held by the app.
+- `defaultStep`: The step shown first when the deck holds it.
+- `onStepChange`: Heard with the step as it changes.
+- `view` (`audience`, `presenter`): The audience's view, the slide alone, or the presenter's, with the next slide, the notes and the time; with defaultView and onViewChange.
+- `cues`: For timed playback: a slide and step at each second, in order.
+- `position`: The seconds into the narration, from the app's clock or a media element; with cues, the cue in force sets the slide and step.
+- `onSeek`: Asked for a second when a key or a button moves a timed deck: the next or the previous cue's start, the first or the last.
+- `captions`: Captions for timed playback: words from a second up to, not into, another.
+- `overlay`: Drawn over every slide on the stage, such as a chapter-badge.
+- `elapsed`: The seconds since the talk began, from the app's clock, shown in the presenter view.
+- `progress`: Whether the progress line shows.
+- `controls`: Whether the controls show under the stage.
+- `fill`: Whether the stage fills the deck's height rather than keeping 16:9 at its width, the slide letterboxed in it.
+- `foot`: Drawn under the controls, such as a narration's player.
+
+## States
+
+- rest: The audience view: the stage and the controls.
+- presenter: The presenter view.
+- fullscreen: The deck fills the screen; for the audience, the stage alone.
+- timed: The cue in force sets the slide and step; the keys and buttons ask for a seek, and are off with no onSeek.
+
+## Keys
+
+- ArrowRight, ArrowDown, PageDown, Space: Goes on a step, or to the next slide after its last step; timed, seeks to the next cue.
+- ArrowLeft, ArrowUp, PageUp, Shift+Space: Goes back a step, or to the previous slide's last step; timed, seeks to the previous cue.
+- Home: Goes to the first slide.
+- End: Goes to the last slide's last step.
+- F: Goes in and out of full screen.
+- P: Switches between the audience's and the presenter's view.
+- C: Turns the captions on and off, kept in the viewer's caption settings.
+
+## Words
+
+- `deck.deck`: Slides
+- `deck.slide`: Slide
+- `deck.previous`: Previous
+- `deck.next`: Next
+- `deck.fullscreen`: Fullscreen
+- `deck.exitFullscreen`: Exit fullscreen
+- `deck.presenter`: Presenter view
+- `deck.audience`: Audience view
+- `deck.captions`: Captions
+- `deck.notes`: Notes
+- `deck.noNotes`: No notes
+- `deck.nextSlide`: Next slide
+- `deck.end`: End of the deck
+- `deck.elapsed`: Elapsed
+- `deck.slideOf`: Slide {number} of {count}
+- `deck.stepOf`: Step {number} of {count}
+
+## Where each renderer stands
+
+- sokkel-ui: built (preview).
+- sokkel-egui, sokkel-tui: not built yet.

@@ -6,6 +6,19 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- deck, deck-player, kicker and the slide layouts (title-slide, steps-slide, statement-slide,
+  comparison-slide, quote-slide, picture-slide and slide), new and `preview`, as they land in
+  sokkel-ui's presentation package: one slide set for a talk someone drives and an explainer that
+  plays to a narration. The deck lays a slide out on a 16:9 canvas of 64 by 36 rem and scales it to
+  its box, dark in either scheme as a theme scope of its own; it goes on with the arrows, Space, the
+  page keys, Home and End, F for full screen, P for the presenter view (the next stop, the notes, the
+  app's elapsed time) and C for captions, and played timed, the cue in force at a position sets the
+  slide and step and the keys ask for a seek. Captions are drawn in the viewer's caption settings and
+  the stage holds two caption lines at its foot, which a lower-third keeps above. The layouts read
+  the slide's step: steps-slide's number tiles (the current one in the accent, those to come dimmed
+  or hidden), comparison-slide's after side and picture-slide's lower third come in at a step. New
+  words: `deck.*`, `comparisonSlide.before` and `.after`, `deckPlayer.narration`. The pin moves to
+  sokkel-ui e38dfac.
 - choice-list: `readOnly`, the choice held as it is, such as while its form is sent: a press, the
   arrows and Space choose nothing while focus still moves through the rows, the radio group says
   `aria-readonly`, and a row draws no hover fill and no pointer.
