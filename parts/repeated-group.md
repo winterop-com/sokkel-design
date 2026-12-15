@@ -78,17 +78,25 @@ has focus (principle 23).
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. The title with a star, the description, Add, and each row's box with its name
-and Remove, which goes at min. Move, the grip, max, readOnly, the group's issue mark and the word mark
-not drawn yet.
+As of ff63c38, partial. RepeatedGroup: the head at least control-sm tall, the title in text.action
+cut short on one line, required with the star (said as words.required) or the word, the issue mark
+for error and issues (their details and actions, issue_open held from outside, the action pressed
+answered in RepeatedOutcome::action), and Add, a ghost sm button with a plus, at its end while adds,
+under max and not read_only; the description 4 under it; each row a 1px border box on radius-surface
+padded 12, its head pulled 4 into the padding with the row's name and at its end Move up and Move
+down (shut on the first and the last row, saying words.first and words.last) and Remove (muted ghost
+sm, while there are more rows than min), each named words.itemAction with the row's name, a move
+answered in RepeatedOutcome::moved. title_id lets the app put the focus on the title, which Tab
+passes by (proposal f27). With grip, each row has a grip 4 before its box and 12 down, named
+sortable.move, that drags the row with SortableRow's engine, the row standing at 40 percent where it
+will land and the others moving aside, Escape putting it back; the arrows move a focused grip's row
+a place, the focus following it, each move said in a live region. Not yet: a lifted copy of the row
+following the pointer, a finger's hold before the row lifts (a touch drags at once), and Enter or
+Space picking the row up (proposal f26).
 
-- **Not built yet:** RepeatedGroup draws the head (control-sm tall, the title and a star, Add as a
-  ghost sm button at its end), the description 4 under it, and each row in a 1px border box
-  (radius-surface, padded 12, 12 apart) headed by its name with Remove (muted ghost sm) while there
-  are more rows than min. Not yet: requiredMark word, error and issues with the issue mark, issueOpen,
-  onMove with Move up, Move down and the grip, max, readOnly, Add left out without onAdd, the title in
-  text.action (it is text.label) and focusable, the row head pulled 4 into the padding, and the words
-  moveUp, moveDown, itemAction, first, last, required and the issue words.
+- **Drag:** A dragged row stands at 40 percent where it will land, the others moving aside, and no
+  copy of it follows the pointer; egui hears a touch as a pointer, so a finger drags at once; Enter
+  and Space do nothing on a grip, whose arrows move the row at once (proposal f26).
 
 sokkel-tui, as of 10fea67: built. As its cells note says. Inside a RepeatedDrag
 (RepeatedGroup::drags) each moving row has its grip, grip-vertical a column before a gap of one

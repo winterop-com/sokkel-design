@@ -6,6 +6,24 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- text-field, select, date-field, time-field, period-picker and tree-select, from sokkel-egui's
+  proposals f16 to f25: a field in a row of parts takes the width the row's layout gives it (f16); a
+  select's trigger may keep the focus while the select holds the highlight, the row named to
+  assistive technology where the toolkit can (f17); an issue's action is its words, called on the
+  web or reported back by its place where a renderer's parts hold no callbacks (f19); a typed
+  field's own issue may be given out each frame it holds rather than told (f20); a renderer without
+  a zone database may be given the zone's rules by the app (f21); an open calendar's or time list's
+  place may be held by the field while the focus stays where it was (f22); a tree select may ask for
+  its levels and its search through state (f25). secret-field's `autoComplete` is asked where the
+  platform lets a renderer ask, as the one-time code field's. Recorded in `rendererSpecific`: what a
+  screen reader hears said through the parts (f18), the calendar with no loading state (f23), the
+  repeated group's title focused only when asked (f27), the repeated group's grip on the sortable
+  row's engine (f26) and the emoji picker's recent emoji kept for the run (f28). Open: which words
+  each renderer must say (f18); moving the date field's spinner to sokkel-ui's own (f23); whether a
+  renderer may show where a row lands instead of lifting it (f26); where a native renderer keeps
+  what the web keeps in storage (f28). Records sokkel-egui as of ff63c38: text-field, secret-field,
+  select, yes-no-field, number-field, money-field, phone-number, computed-field, repeated-group,
+  tree-select, emoji-picker, date-field, time-field and period-picker.
 - cells, from sokkel-tui's proposals c109 to c114: notes for the presentation parts. slide (the
   stage the largest 16:9 a room holds, in the dark scheme; a slide's lengths read on the 1024 by 576
   px canvas laid over its cells; a headline bold and balanced), kicker, title-slide, statement-slide

@@ -26,7 +26,7 @@ every popup wears), `lib/issue-edge.ts` (`INVALID_EDGE`) and `lib/focus.ts`
 | value | What the trigger shows, one line, cut short |
 | chevron | A down chevron at the trigger's end, muted |
 | list | The popup in every popup's look (`popover`, `radius-surface`, a 1px `border-strong` edge, `elevation-pop`), padded 4, scrolling when taller than the room. Laid over the trigger with the chosen row level with the value (`alignItemWithTrigger`), or under it, 4 away. As wide as the trigger and at least 144 |
-| row | One option, a control tall: lead, label, detail, and the check at its end on the chosen one. Washed while highlighted |
+| row | One option, a control tall: lead, label, detail, and the check at its end on the chosen one. Washed while highlighted. Where the toolkit moves no focus into the list, the trigger may keep the focus while the select holds the highlight, the highlighted row named to assistive technology where the toolkit can (sokkel-egui's proposal f17) |
 | lead | An option's icon, muted, or a theme's swatch, 8 before the label in the row and in the trigger |
 | swatch | A theme's sample: 28 by 16 on that theme's background with its edge, its foreground, primary and third chart color as three 6 dots, 2 apart. An option without a theme, among options with themes, draws an empty dashed box |
 | detail | A quiet fact: at the row's end, or under the label (`detailPlacement="below"`); in the trigger with `chosenDetail` |
@@ -110,31 +110,29 @@ option's label and detail, the groups' labels and the placeholder.
   wide as its widest row up to 384; a `SelectField` whose options name a swatch draws the same
   `ThemeSwatch`.
 - **sokkel-egui:** `Select::new(&mut chosen, options, label)` with the chosen option as an index;
-  the list is egui's `Popup::menu`; swatches come from `tokens::swatch(theme, dark)`.
+  the list is egui's `Popup`; swatches come from `tokens::swatch(theme, dark)`. egui's popup takes no
+  keyboard focus: the trigger keeps it while the list is open and the select holds the highlighted
+  row. AccessKit has an active descendant, but egui gives a widget no way to name one, so a screen
+  reader hears a row only as the pointer or a press reaches it. The list opens on a press's release
+  and shows a frame after it, laid out unseen in the frame it opens (proposal f17).
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. Drawn: the field trigger (sizes default and sm, plus quiet and bare), the
-value or placeholder, the chevron, swatches, dots and codes, and the list on the popup look with
-control-tall rows lit in the accent and a check. Not yet: widest, list placement over the trigger,
-invalid, disabled, readOnly, option icons and details, groups, scroll arrows, mono, keys.
-
-- **Trigger width:** 220 unless set with width(), or the whole row where the row justifies (a
-  setting's control under its words).
-- **Trigger edge and ring:** The ring edge while open or focused, and the shared 2px focus ring 2 off
-  on any focus.
-- **Trigger hover:** The hover ground in both schemes, while closed.
-- **List placement:** Always under, 4 away, as wide as the trigger with no least width.
-- **Rows:** The label 8 in, the check centered 14 from the end.
-- **Swatch:** Corners half of radius-control; in a row 8 in. In the trigger it matches: 10 in, the
-  label 46 in.
-- **Not built yet:** Select draws the field trigger at density.control (control-sm with small, a
-  finger on a phone) with the value or the placeholder, the chevron, an optional swatch, dot or code;
-  the quiet and bare forms; and a list on the popup look, padded 4, of control-tall rows lit in accent
-  with accent-foreground ink and a check on the chosen one. Not yet: widest, invalid, disabled and
-  readOnly, option icons and details (end and below, chosenDetail), disabled options, groups with
-  labels and separators, scroll arrows, mono, and the keys (opening from the keyboard, the arrows,
-  Home, End, typing, Enter, Space, Escape).
+As of ff63c38, built. Select: the field trigger at density.control (control-sm with small, a
+finger tall on a phone), as wide as what it shows, the widest of widest, a width given, or the row
+where the row justifies; quiet and bare; the value or the placeholder with its lead (icons,
+swatches, dots, rows of dots), codes and chosen_detail, and the chevron; the input edge, and the
+ring edge with a 1px ring under keyboard focus, nothing of its own while open; no look under the
+pointer in light and input/50 in dark; invalid (or the field's worst tone) with its edge and the 3
+ring on focus; disabled, faded and out of the tab order; read_only; reason. The list on the popup
+look, padded 4, at least 144 wide, laid over the trigger with the chosen row level with the value
+when a pointer opened it and the list has room, else under it 4 away (align_item_with_trigger, end);
+rows a control tall, the label 6 in and the check 8 from the end, lit in the accent; icons, details
+at the end or below, disabled options; groups named over their rows with a rule between; scroll
+arrows; mono. The keys: Enter, Space and the arrows open it with the chosen row highlighted; the
+arrows, Home, End and typing move the highlight; Enter and Space choose; Escape closes; typing on
+the closed trigger chooses. The trigger keeps the focus while the select holds the highlight
+(proposal f17).
 
 ## Where sokkel-tui differs today
 

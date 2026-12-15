@@ -51,7 +51,7 @@ The why follows under it after the calculator icon, the formula on a line of its
 
 ## Where sokkel-egui and sokkel-tui differ today
 
-- sokkel-egui, as of ebf2a56: partial. Drawn from the spec: worked out as the label's hint, the value
+- sokkel-egui, as of ff63c38: built. Drawn from the spec: worked out as the label's hint, the value
   with its unit read only on muted and out of the tab order, the pending placeholder, the calculator
-  and why, the formula in the code face. numeric not drawn yet.
+  and why, the formula in the code face; As of ff63c38, numeric sets the value in tabular figures.
 - sokkel-tui, as of f137bfe: built. As its cells note says.

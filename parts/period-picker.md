@@ -46,6 +46,9 @@ Sources: sokkel-ui `packages/core/src/components/PeriodPicker.tsx` (`PeriodPicke
 with `onValueChange`; `today` (YYYY-MM-DD, the clock's day otherwise); `count` (the type's own
 number otherwise); `id` (the typed input takes `<id>-typed`); `onIssueChange`; `disabled`; `words`.
 
+Where a renderer's parts hold no callbacks, the picker gives the typed id's issue out each frame it
+holds it, and none once it is gone, in place of `onIssueChange` (sokkel-egui's proposal f20).
+
 ## States and tokens
 
 | State | Paint |
@@ -81,17 +84,15 @@ beside the trigger. A row is its label, then its id 2 columns after it.
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. The recent periods of the type in a Select with their ids, Other period, and
-the typed input whose issue goes back to the app. count, disabled, the issue mark, the code face on
-the typed input and the separator not drawn yet.
-
-- **Not built yet:** PeriodPicker draws the type's recent periods (its own fixed count) in a Select
-  with their ids, Other period last, and under it, 6 apart, the typed input that sets the value once
-  the id reads and gives its issue back to the app. Not yet: count, disabled, onIssueChange as a
-  callback (the issue is returned each frame), the issue mark and the critical edge at the typed
-  input's end with its 36 of room, the code face on the typed input, the separator before Other
-  period, and words beyond other, typed and placeholder (the period labels and issue sentences are
-  fixed in periods.rs).
+As of ff63c38, built. PeriodPicker: the type's recent periods, newest first, in parts/select, count
+of them or the type's own number (13 days, weeks or months, 9 two-month periods, quarters or half
+years, 6 years), each named with its id after it in the code face, a rule, then Other period, which
+opens the typed input under it, 6 apart, in the code face; a typed id naming no period of the type
+keeps the value empty and is said by the issue mark at the input's end, the input in the critical
+edge with the mark's room kept; the issue answered each frame in PeriodPickerResponse::issue, None
+once the id reads or the input is empty (proposal f20); enabled(false) fading both, the pointer not
+allowed; width; its words by message id (periodPicker.*), and the periods' labels and issues from
+the catalog (PeriodWords).
 
 sokkel-tui, as of f137bfe: built. As its cells note says; the typed input's issue is said once the
 text is not empty (c12).
