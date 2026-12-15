@@ -35,7 +35,21 @@ Sources: sokkel-ui `packages/presentation/src/PictureSlide.tsx`, `packages/prese
 
 None of its own: its lines are the app's.
 
+## In cells
+
+On parts/slide's stage and canvas. A terminal draws no picture: the app draws it in the slide's
+cells and the slide draws over them; where it draws none, the alt text stands centered in
+`terminal-muted` in a rounded box of `terminal-faint` round the padded frame, so the slide still
+says what it shows. The lower third is parts/lower-third's, kept above the rows the deck holds at
+its foot (sokkel-tui's proposal c111).
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of 6c966a1: built. As its cells note reads it (c111): PictureSlide, the app's
+  picture drawn by the app in the stage's cells (drawn), fit handed to it (fitting); without one,
+  the alt text centered in terminal-muted, wrapped to three quarters, in a rounded frame of
+  terminal-faint round the slide's padded frame; the lower third over it on the canvas (tone, size,
+  kicker, headline) from the deck slide's second step, or as open says, above the rows the deck
+  holds at the stage's foot.

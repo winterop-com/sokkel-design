@@ -31,7 +31,20 @@ Sources: sokkel-ui `packages/presentation/src/QuoteSlide.tsx`, `packages/present
 
 None of its own: its lines are the app's.
 
+## In cells
+
+On parts/slide's stage and canvas, 20 px apart and centered from top to bottom. The opening mark is
+two rows of half blocks (`▄▀ ▄▀` over `██ ██`, `"` in ASCII), the renderer's own until glyphs.json
+holds one; the words bold, balanced over five sixths of the frame; the name bold and the role plain
+a column after it, on the next row where they do not fit (sokkel-tui's proposal c109).
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of 6c966a1: built. As its cells note reads it (c109): QuoteSlide, the kicker, the
+  opening mark in two rows of half blocks in quote-slide.base.rest.mark (" in ASCII), the words bold
+  in quote-slide.base.rest.quote balanced over five sixths of the frame, the name bold in
+  terminal-foreground and the role plain in quote-slide.base.rest.credit a column after it, on the
+  next row where the two do not fit; 20 px apart and centered from top to bottom. The mark is its
+  own until glyphs.json holds one.

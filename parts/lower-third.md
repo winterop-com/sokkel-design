@@ -50,7 +50,28 @@ captions do, would put them against a chapter badge in the upper corner and move
 
 None of its own: both lines are the app's.
 
+## In cells
+
+On `lower-third.<tone>.rest.container`'s flat ground at the picture's lower start corner, 8, 12 or
+24 px in by the player's width: a column of `bar-levels`' half block in the tone's mark, the kicker
+a capital eyebrow row in the tone's ink, the headline bold and balanced, at most three quarters of
+the picture wide from lg. Its lengths are the player's in columns, or the canvas's share on a slide;
+the sizes differ in padding alone. It keeps above the rows the player holds at its foot (a deck's
+progress line and captions). The app gives the position, and the span shows it while the position is
+in `[from, to)`, `onOpenChange` told once as it comes and goes; there is no slide in (sokkel-tui's
+proposal c111).
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of 6c966a1: built. As its cells note reads it (c111): LowerThird, the card at the
+  picture's lower start corner, inset 8, 12 from lg or 24 from 4xl, on
+  lower-third.<tone>.rest.container's flat ground, padded by size and the player's width; the bar a
+  column of bar-levels' half block in the tone's mark; the kicker a row at the eyebrow role in
+  capitals in the tone's ink, cut with the ellipsis; the headline bold in
+  lower-third.base.rest.headline, balanced, at most three quarters of the player from lg; its
+  lengths the player's in columns, or the canvas's share on a slide (on_canvas); kept above the rows
+  the player holds at its foot (held); shown as open says, else while the position the app gives is
+  in from up to to (open_change telling the app once as it comes and goes), else always. sm, md and
+  lg differ in padding alone.

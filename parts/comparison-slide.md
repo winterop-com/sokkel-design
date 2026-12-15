@@ -35,7 +35,22 @@ Sources: sokkel-ui `packages/presentation/src/ComparisonSlide.tsx`, `packages/pr
 - `comparisonSlide.before`: Before
 - `comparisonSlide.after`: After
 
+## In cells
+
+On parts/slide's stage and canvas. Two equal panels on the panel's flat ground, padded 32 px, each a
+kicker over its words in bold. The arrow is 48 px of rule ending in `arrow-right` on the panels'
+middle row; the after panel's bar a column of `bar-levels`' half block. Before it is revealed the
+after panel and the arrow keep their places undrawn (sokkel-tui's proposal c110).
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of 6c966a1: built. As its cells note reads it (c110): ComparisonSlide, the header,
+  then two equal panels on comparison-slide.base.rest.panel's flat ground padded 32 px, as tall as
+  the taller one's words, each a kicker (Before in terminal-muted, After in the accent) over its
+  words bold and balanced; the arrow between, 48 px of rule ending in arrow-right in
+  comparison-slide.base.rest.arrow on the panels' middle row, 24 px from each; the after panel's bar
+  a column of bar-levels' half block in comparison-slide.base.rest.bar; before it is revealed
+  (revealed, else the deck slide's second step) the after panel and the arrow undrawn, their places
+  kept; words before and after (ComparisonSlideWords).

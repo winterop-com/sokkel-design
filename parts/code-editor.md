@@ -254,7 +254,7 @@ As of 1a87987 there is no code editor.
 
 ## Where sokkel-tui differs today
 
-As of 6e84d0f, partial. Built: the field, pane and line variants (line: one row, no gutter, Enter
+As of 6c966a1, partial. Built: the field, pane and line variants (line: one row, no gutter, Enter
 runs, Tab moves focus); JSON, YAML, SQL and shell colored into the code-* colors by a small scanner,
 other languages in the text's ink; the line-number gutter (at least 5 columns) and activeLine; line
 and range marks in their tones, a lint gutter with a status dot, the message in the status line;
@@ -313,8 +313,10 @@ query's and the replacement's \n, \r, \t and \\ the characters they name, $1 and
 of digits that names a group; by word as CodeMirror tests it; Ctrl+D selecting the word at the
 caret, and with a selection bringing its next occurrence (round the end, a whole word where the
 selection is one) into view, the selection kept until the next key. Its own: reveal's offsets count
-bytes, where the web's count UTF-16 units. Not yet: the 2020-12 meta-schema where the app answers
-none, and \d, \w and \b reading Unicode where ECMAScript's read ASCII.
+bytes, where the web's count UTF-16 units. As of 6c966a1: \d, \w, \b and their opposites read in
+ASCII, as ECMAScript's RegExp without the u flag reads them (in a class too, \w without the Kelvin
+sign and the long s where case does not match). Not yet: the 2020-12 meta-schema where the app
+answers none.
 
 ## Folding's keys
 

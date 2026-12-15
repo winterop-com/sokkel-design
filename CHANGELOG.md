@@ -6,6 +6,24 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- cells, from sokkel-tui's proposals c109 to c114: notes for the presentation parts. slide (the
+  stage the largest 16:9 a room holds, in the dark scheme; a slide's lengths read on the 1024 by 576
+  px canvas laid over its cells; a headline bold and balanced), kicker, title-slide, statement-slide
+  (the figure in a block-figure font), quote-slide (the mark in half blocks), steps-slide (a tile a
+  row of number cells; steps to come in their faded forms or hidden in place), comparison-slide (the
+  arrow a rule ending in `arrow-right`, the bar a half block), picture-slide (the app's picture, or
+  its alt text in a frame), lower-third and chapter-badge (their lengths the player's; the segments in
+  left eighth blocks), deck (the progress line in `rule-heavy`, the controls under the stage, keys by
+  the typed character, captions and the presenter view in cells) and deck-player (the narration
+  played by the app, its clock kept by the part, `k` playing and pausing). glyphs.json: the block
+  figures as `figure-glyphs` (each character five rows of three dots), and `captions` and
+  `presenter`. Open: whether the contract says DeckPlayer's audio element is the renderer's, so a
+  cell renderer that hands the sound to its app follows the same cues; whether `k` is the play key;
+  whether full screen is a request to the app. Records sokkel-tui as of 6c966a1: the twelve
+  presentation parts built; picture-zones built (a new `draw` sets the cursor back to the middle);
+  code-editor still partial (the 2020-12 meta-schema), its search's `\d`, `\w` and `\b` now read
+  in ASCII.
+
 - stat: the value stays on one line and never breaks inside a figure; it steps down the type scale
   (to text.page, text.base, text.sm, text.xs and text.2xs) by its own width against the room its row
   gives it, not by the tile's width alone, so a long figure in a narrow tile steps down where a short

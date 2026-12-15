@@ -38,7 +38,28 @@ Sources: sokkel-ui `packages/presentation/src/ChapterBadge.tsx`, `ChapterBadge.s
   {number} of {count}", and with a title "Chapter {number} of {count}: {title}" (`chapterOfTitled`,
   the same message). The drawn count and title are hidden from it.
 
+## In cells
+
+On its container's flat ground at the picture's upper end corner: the count line (the number bold, `
+/ n` muted, the title as a capital eyebrow from lg) and under it a row of segments. Each chapter
+takes whole cells for its segment and gap, drawn in `bar-levels`' left eighth blocks for the
+segment's share so a gap narrower than a cell still shows: played in `terminal-foreground`, playing
+in the tone's mark, to come on the segments' flat ground. Without color the playing one is a whole
+cell and those to come the light shade. Nothing is drawn before the first chapter; the status line
+says `chapterOf` (sokkel-tui's proposal c112).
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of 6c966a1: built. As its cells note reads it (c112): ChapterBadge, the card at the
+  picture's upper end corner, inset 8, 12 from lg or 24 from 4xl, on
+  chapter-badge.<tone>.rest.container's flat ground, a column of padding each side; the count bold
+  in chapter-badge.base.rest.count, then / and the count in terminal-muted, the title a column on at
+  the eyebrow role in capitals in the tone's ink, cut with the ellipsis, from lg; the segments on
+  the next row, each chapter whole cells for its segment and gap by size and the player's width,
+  drawn in left eighth blocks (bar-levels) for the segment's share: played terminal-foreground,
+  playing the tone's mark, to come chapter-badge.base.rest.segments' flat ground; without color the
+  playing one a whole cell and those to come the light shade; too many for the room, a cell each and
+  the rest left out; nothing before the first chapter starts; the chapter from position, or index,
+  count and title; words chapterOf and chapterOfTitled for the status line (ChapterBadge::reading).

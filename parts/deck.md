@@ -75,7 +75,42 @@ Sources: sokkel-ui `packages/presentation/src/Deck.tsx`, `packages/presentation/
 - `deck.slideOf`: Slide {number} of {count}
 - `deck.stepOf`: Step {number} of {count}
 
+## In cells
+
+The stage is the largest 16:9 the room holds, at its top (letterboxed in the middle with `fill` and
+in full screen), its corners square. The progress line is the stage's last row in `rule-heavy`, the
+mark up to the stop. The controls are a row under it in the page's look, ghost icon buttons a column
+apart; the captions' and the presenter's glyphs are glyphs.json's `captions` and `presenter`. Keys
+go by the typed character; Shift+Space goes back only where the terminal reports the Shift. The deck
+draws no ring round the stage and says where it stands in the status line. The caption in force is
+in `caption-white`, at most 85 percent of the stage and two rows, a row above the progress line.
+From 91 columns the presenter view sets the aside beside a stage at two thirds; narrower, under it.
+A terminal app owns its screen, so `f` asks the app to give the deck its whole room (sokkel-tui's
+proposal c113).
+
+Open: whether the contract says full screen is a request to the app, as sokkel-tui reads it.
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of 6c966a1: built. As its cells note reads it (c113): Deck, the stage (the largest
+  16:9 its room holds) at the top of its room on deck.base.rest.stage in the dark scheme, its
+  corners square, letterboxed in the middle with fill and in full screen; the progress line on the
+  stage's last row in rule-heavy, the progress paint's mark up to the stop's share and its ground
+  after (the way to go a light rule without color); the controls a row under the stage in the page's
+  look, ghost icon buttons a column apart (previous, next, the count 3 / 8, captions with captions,
+  presenter, fullscreen as maximize-2 or minimize-2), pressed by the pointer; the arrows, PageUp,
+  PageDown, Space, Shift+Space where the terminal reports the Shift, Home, End, f, p and c, nothing
+  with Ctrl or Alt; one stop with no ring round the stage, the status line saying where it stands
+  (Deck::tip); full screen asked of the app (DeckEvent::Fullscreen), the controls then dropped and a
+  press on the stage going on, in its start third back; timed from the app's position with cues,
+  follow telling the app once as a cue moves the deck and the keys and buttons asking a seek
+  (DeckEvent::Seek, off without seeks); the caption in force in caption-white over at most 85
+  percent of the stage, two rows, a row above the progress line, c turning captions off; the rows
+  held at the stage's foot handed to slides and overlays; the presenter view, from 91 columns the
+  stage at two thirds with the aside beside it and under it narrower: the next stop as a small stage
+  or a dashed box saying words.end, the notes or words.noNotes, and the facts (slideOf, stepOf,
+  elapsed from the app's clock); the slide's and the deck's overlays; foot rows for the app; slide,
+  step and view held in DeckState, onViewChange as DeckEvent::View. The captions' and the
+  presenter's glyphs are glyphs.json's captions and presenter as of this round.
