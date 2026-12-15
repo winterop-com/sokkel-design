@@ -36,6 +36,12 @@ and parts/text-field's `label`, `hint`, `description`, `help`, `fallback`, `requ
 `requiredMark`, `error`, `issues`, `disabled`, `readOnly`, plus `onIssueChange` and `mono`.
 `DateTimeField`, the same day with a time, shares the typed field and is not in this spec.
 
+- `reason`: Why it cannot be used now, in the app's words: the field is shut as disabled, yet stays in the tab order as one group named by its label, and says the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.
+- `issuePlacement` (`mark`, `below`), `mark` by default: Where the issues are said: mark, the issue mark at the control's end with its popover, so a form never changes height; below, each issue a line under the control, its icon and text in the tone's ink (critical-ink, warning-ink) at text.help, its detail and actions after it, for a narrow place where the mark has no room.
+
+- `zone`: The IANA zone a day is read in when valueAs is instant: Europe/Oslo, UTC.
+- `valueAs` (`day`, `instant`), `day` by default: What the value is: day, a day with no zone (2026-11-09); or instant, an ISO 8601 instant, read as the day it falls on in zone and given back as that day's first moment there (2026-11-08T23:00:00Z for 9 November in Oslo); value, min and max are then instants.
+
 ## States and tokens
 
 | State | Paint |

@@ -230,10 +230,7 @@
     "messages": {
         "label": {"id": "sceneCanvas.label", "en": "3D viewport"},
         "loading": {"id": "sceneCanvas.loading", "en": "Loading the 3D view"},
-        "unavailable": {
-            "id": "sceneCanvas.unavailable",
-            "en": "This browser cannot draw the scene, because WebGL is not available."
-        },
+        "unavailable": {"id": "sceneCanvas.unavailable", "en": "This view cannot draw the scene."},
         "failed": {"id": "sceneCanvas.failed", "en": "The 3D engine could not be loaded."},
         "retry": {"id": "sceneCanvas.retry", "en": "Try again"}
     },

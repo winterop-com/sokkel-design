@@ -10,6 +10,26 @@ of their own (D4); a change to a part is a line here under its name.
   first places also stand as a tab bar along the window's foot, above the safe-area inset, fed from
   the rail's own groups; the word `places` (`shell.places`).
 
+## 0.41.7
+
+- map-area (preview), new: an area drawn on a map and adjusted by hand in the selection's ink, a box
+  corner to corner or a circle from its center, by pointer, touch and keyboard, handed to the app as
+  its outline's positions and its bounding box.
+- map-search (preview), new: a place search over a map beside map-go-to, asking the app's own
+  search and flying to the place chosen, framing its bounds or going to its position.
+- zone-layer and link-layer: group, the thing a zone or a link is a part of; features of any layer
+  naming the same thing are selected as one and all take the selection's look. Records sokkel-egui
+  and sokkel-tui drift.
+
+- one-time-code-field, phone-number, code-readout, countdown and shell-panel, new and `preview`, as
+  they landed in sokkel-ui (#1090, #1092, #1093, #1094 and #1100): a short code typed into its
+  places (digits by default, `groups`, `onComplete`, issues under the places); a phone number as a
+  value with its `tel:` link (`phoneNumber.call`); a short code shown large to be read out, with its
+  copy button and `expired` (`codeReadout.expired`); the time left before a deadline as a bar or a
+  ring, critical near the end (`countdown.left`, `countdown.ended`); and a screen's side panel handed
+  to the shell, held by the screen (`shellPanel.show`, `shellPanel.hide`). The shell pattern's panel
+  names it.
+
 - cells, from sokkel-tui's proposals c57 to c63: notes for table (row actions: the inline ones
   before the menu button in the end column, an icon action three columns and a labeled one an xs
   ghost button, shown on hover or always and on a card's title line, a shut action faded with its
@@ -25,6 +45,16 @@ of their own (D4); a change to a part is a line here under its name.
 
 - scene-canvas: `unavailable` says "This view cannot draw the scene.", naming no browser or engine, so
   every renderer can say it (sokkel-tui's proposal c56).
+
+- text-field, number-field, date-field, time-field, select, secret-field, tags-field, yes-no-field
+  and color-field: `reason`, why the field cannot be used now, shut yet kept in the tab order as one
+  group named by its label, the reason in a tooltip on hover, focus and a tap, as parts/button's;
+  the fields with issues take `issuePlacement` too, `below` saying each issue as a line under the
+  control (text-field's new issue line piece) in place of the mark, for a narrow place.
+- date-field: `zone` and `valueAs` `instant`, the value, min and max an ISO instant read as its day
+  in the zone and given back as that day's first moment there.
+- stat: the value is never cut and never spills out of a narrow tile: it steps down by the tile's
+  own width and then wraps, the unit and the change on a line of their own.
 
 - cells, from sokkel-tui's proposals c52 to c56: notes for asset-grid (a row of bar with the view
   switch's two icons, tiles a column apart at tileSize's 10 columns, the chosen edge as edge-start
