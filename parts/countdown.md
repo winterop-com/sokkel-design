@@ -21,7 +21,7 @@ Sources: sokkel-ui `packages/core/src/components/Countdown.tsx`, `Countdown.shar
 
 ## Options
 
-- `start`, `end`: moments (a date, milliseconds or an ISO 8601 instant).
+- `start`, `end`: moments (a date, milliseconds or an ISO 8601 instant); a renderer reads them, and `now`, as its platform holds a moment, such as milliseconds since the epoch (sokkel-egui's proposal f15).
 - `now`: draws it at that moment; without it, it keeps time itself until the end.
 - `critical` (10 seconds), `label`, `shape` (`bar`, `ring`), `onExpire` (once).
 
@@ -50,7 +50,15 @@ each frame from its tick, and `onExpire` is heard once for each end (sokkel-tui'
 ## Where each renderer stands
 
 - sokkel-ui: built (preview), its own clock reading the time every 250 ms until the end.
-- sokkel-egui: not built yet.
+- sokkel-egui, as of 586f905: built. Countdown: bar, the label (text.sm in muted-foreground, cut)
+  and the time at the row's end, then the track 4 tall in muted 6 under them with the fill from the
+  start by the share left, fully rounded; ring, a 16 ring of stroke 2 in muted with the fill going
+  round from the top, then the label and the time 8 apart; the time whole seconds rounded up as a
+  clock writes it at 500 in tabular figures, in critical-ink with the fill in critical for the last
+  critical seconds (10), words.ended in muted-foreground once over; a progress indicator from 0 to
+  100 for a screen reader, its value words.left with the time or words.ended. Moments are
+  milliseconds since the epoch; without now it reads the clock and asks to be drawn every 250 ms
+  until the end; expired answers onExpire, once for each end (proposal f15).
 - sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c71): bar, two rows, the label and
   the time over the meter's track; ring, one row, the ring one cell by the share left; the time in
   the body role, critical-ink in the last critical seconds, words.ended once over, the bar then all

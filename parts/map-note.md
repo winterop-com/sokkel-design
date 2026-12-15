@@ -39,7 +39,12 @@ proposal c73).
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 9bb6d83: no such part.
+- sokkel-egui, as of 586f905: built. MapNote, shown each frame after MapView::show: in its corner
+  (the top left by default) in the corner's stack, on card with elevation-surface and a 1 ring of
+  foreground at 10 percent, radius-control, padded 8 across and 4 down, its words in text.xs in
+  card-foreground wrapping within the corner, the icon 14 in muted-foreground 6 before them; in the
+  scheme a dark basemap wears; a status a screen reader hears as it changes (polite); a press on it
+  does not reach the map.
 - sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c73): in its corner, one row a line
   of its words wrapping at the map's width less two columns, a column of pad across, the app's icon
   a column before the words, on the note's flat ground with its ring as the one-row edge down every

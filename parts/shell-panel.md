@@ -48,7 +48,15 @@ as a column (sokkel-tui's proposal c72).
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui: not built yet.
+- sokkel-egui, as of 586f905: partial. ShellPanel, shown from the screen's code inside a Shell: it
+  claims the shell's panel for the screen, drawn where the shell stands its panel (the column from
+  1024, the sheet below it) in place of the app's Shell::panel, the latest claim drawn and the app's
+  own back once none is shown; the shell's toggle named by its words (shellPanel.show and
+  shellPanel.hide), a press beside the sheet and Escape closing it; open held by the screen (&mut
+  bool, ShellPanelResponse's changed its onOpenChange), default_open, or neither and the shell holds
+  it (open from 1024, closed below); outside a shell it draws nothing. The shell lays its frame out
+  before the page, so a claim new or changed has the frame drawn again (proposal f14). Not yet: the
+  panel raised from the strip below md, since the shell has no panelStrip.
 - sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c72): a hook the runtime asks each
   frame (ShellApp::shell_panel), the screen shown answering with its panel, an id, open or none, its
   width and its words; while one is handed the toggle is drawn and named words.hide or words.show;

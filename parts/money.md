@@ -12,7 +12,7 @@ Sources: sokkel-ui `packages/core/src/components/Money.tsx`, `packages/core/src/
 
 | Piece | What it is |
 |---|---|
-| sum | The sum as the locale writes it with the currency: `$72.50` and `−$15.00` in en-US, `72,50 kr` in nb-NO, `¥1,250`; tabular figures, never broken across lines, in the ink and text of what holds it. |
+| sum | The sum as the locale writes it with the currency: `$72.50` and `−$15.00` in en-US, `72,50 kr` in nb-NO, `¥1,250`; tabular figures, never broken across lines, in the ink and text of what holds it; a renderer that hands a widget no ink or text from what holds it takes them as options, and each part that holds a sum gives it its own (sokkel-egui's proposal f8). |
 | former | With `was`: the sum it replaces, before the sum and 6 apart, struck through in muted-foreground; the sum after it is then in foreground, even in a muted aside. A screen reader hears `words.was` instead of the two figures. |
 
 ## Options
@@ -46,7 +46,16 @@ it does not hold in the locale as its code. Whether the contract carries that da
 ## Where each renderer stands
 
 - sokkel-ui: built (preview). The sums are written by `formatMoney` in `lib/money` on `Intl.NumberFormat`.
-- sokkel-egui: not built yet.
+- sokkel-egui, as of 586f905: built. Money: value, was (the former struck through in
+  muted-foreground 6 before the sum, the sum then in foreground, words.was to a screen reader),
+  exponent, display, sign, trim and locale, in tabular figures on one line. Sums are written by
+  MoneyFormat from CLDR data egui carries, having no Intl (proposal f7, the question sokkel-tui's
+  c64 raised too): en-US (the default), en-GB, nb-NO (nb, no and nn too), sv-SE, da-DK, de-DE, fr-FR
+  and ja-JP, another tag written as en-US; sixteen currencies' exponents, symbols and English names,
+  another code written as its code with two decimals unless exponent says, a name in a locale other
+  than English as the code. The ink and text of what holds it are options (role, weight, ink: the
+  Ui's text color and text.sm unless given), and the parts that hold a sum give theirs, a list row's
+  aside (RowAside::Money) the help text in muted-foreground (proposal f8).
 - sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c64): one row, the former struck
   through before the sum and left out first where the room is short, the sum cut at its end; the
   ASCII forms. A terminal has no Intl: its locale data is its own, en-US (the default), en-GB,

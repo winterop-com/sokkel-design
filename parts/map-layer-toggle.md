@@ -48,7 +48,13 @@ flag (sokkel-tui's proposal c74).
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 9bb6d83: no such part.
+- sokkel-egui, as of 586f905: built. MapLayerToggle: one of the map's control buttons (control-sm
+  square, a finger on a phone) in its corner, the top right by default, the layer's icon on card,
+  pressed (the accent ground, a primary edge) while the layer is shown; its label is its tooltip,
+  opening away from the corner, and its name, a screen reader hearing it pressed or not
+  (IconButton's pressed, as of 586f905); a press, Enter or Space turns it. visible is the app's
+  (&mut bool, egui's form of visible and onVisibleChange; the app's first value stands for
+  defaultVisible).
 - sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c74): a map button three columns
   wide, the layer's icon between the edge's glyphs, in its corner; shown on the on paint, reverse
   video in sixteen colors, and without color its face in reverse video with focus the ring's typed

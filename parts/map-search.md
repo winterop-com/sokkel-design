@@ -16,7 +16,7 @@ Sources: sokkel-ui `packages/maps/src/MapSearch.tsx`, `packages/core/src/compone
 
 ## Options
 
-- `search`: Answers what is typed with the places it names, at once or later, given a signal that aborts when a newer query replaces it. Each place a result { id, title, detail?, meta?, icon? } with a position, bounds, or both.
+- `search`: Answers what is typed with the places it names, at once or later, given a signal that aborts when a newer query replaces it. Each place a result { id, title, detail?, meta?, icon? } with a position, bounds, or both. A renderer whose parts own no tasks may hand the query out and take the places, or the failure, back through state, an answer to a query no longer typed drawn as stale results are (sokkel-egui's proposal f12).
 - `onSelect`: Called with each place chosen, as the map starts toward it.
 - `corner` (`top-left`, `top-right`, `bottom-left`, `bottom-right`): Where it stands.
 - `zoom`: The zoom it flies to for a place with a position alone, unless the map is in closer already; the deepest it frames bounds at.
@@ -59,7 +59,18 @@ proposal c75).
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 9bb6d83: no such part.
+- sokkel-egui, as of 586f905: built. MapSearch over a MapSearchState the app keeps, in its corner
+  (the top left by default): a card 224 wide at most, card at 95 percent, padded 4, radius-surface,
+  elevation-surface and a 1 ring of foreground at 10 percent, holding the core's Search with
+  words.placeholder and its / shortcut off; the places listed under words.places, and searching
+  (after 300 ms), nothing matching, too short and failed with Retry in the search's words
+  (search.*), the list kept within the map. The app runs the search through state (proposal f12):
+  MapSearchResponse::ask hands it the query once it holds minQuery characters (2) and typing has
+  paused for debounce (150 ms), and the app answers with answer(query, places) or fail(reason); an
+  answer to a query no longer typed stays, dimmed and out of reach. Escape closes the list, a second
+  clears the field. A place chosen (the arrows and Enter, or a press) flies the map there over 900
+  ms, its bounds framed with 48 round them (no deeper than zoom, 12) or to its position, the field
+  keeping its title, and is handed to the app (chosen, onSelect).
 - sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c75): the go-to card's shape, 27
   columns at most, the field with search and the clear; the places a row each under it with the
   words typed underlined, the highlighted one on accent with focus-mark; searching, nothing

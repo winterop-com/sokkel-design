@@ -41,7 +41,13 @@ c67).
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui: not built yet.
+- sokkel-egui, as of 586f905: built. LineItems: two columns in the body text, the labels wrapping in
+  the room the sums' column (as wide as the widest) leaves 16 across, a detail under a label in the
+  help text and muted-foreground, lines 6 apart, a credit in good-ink with the minus sign; after a
+  rule in border 10 under the last line, the total (the lines' sum, the one given, or none with
+  without_total) under its label (total_label, or words.total) at 600; the note 6 under them in the
+  help text and muted-foreground; a list named by label for a screen reader, each line an item
+  saying its label, detail and sum. Sums as money's (proposals f7 and f8).
 - sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c67): two columns, the sums against
   their end in a column as wide as the widest, the labels and their details wrapping 2 columns
   before it, a sum never wrapped but cut where the labels would have under a third; the total after
