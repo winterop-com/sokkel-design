@@ -20,7 +20,7 @@ rows are selected. Under it the **head** row, which stays put while the rows scr
 **detail**, **placeholder** rows, the **empty** line or the **failure**, and the **foot** (count,
 pager, Load more). Stacked, each row is a **card**: leads, the title, a labeled line per column, and
 the secondary facts on its last line, each named after its value when its column's `stackLabel` is
-`true` or a word ("3 runs").
+`true` or a word ("3 runs"), or said whole when it is a function ("1 run", "No runs").
 
 ## Options
 
@@ -50,8 +50,11 @@ The full list is in the JSON. These shape the look:
   up to `maxWidth`, 320 by default, and never narrower than its head's longest word), `align`,
   `sortValue`, `hideable`, `resizable`, `stack` (`lead`, `line`, `primary`, `secondary`, `none`),
   `stackLabel` (a line's name, `false` for none; a secondary fact is unnamed unless `true` or a
-  word, when the name follows the value as a unit does; a word is said in the name's place),
-  `band`, `aggregate`, `fill`, `edit`.
+  word, when the name follows the value as a unit does; a word is said in the name's place; a
+  function of the cell's value and the row says the whole fact, value and name, so the name can
+  follow the value as a plural does, "1 run", "3 runs", "No runs": an empty value goes to it too, a
+  secondary fact it says nothing for is left out, a line it says takes the whole line unnamed, and a
+  column being edited keeps its name and its field), `band`, `aggregate`, `fill`, `edit`.
 - `editing` (`tableEditing` from `table-editing`): the cells of columns with `edit` edit, each
   saved on its own; `cellFocus` (`underline` by default, `ring`, `soft`, `row`) marks the active
   cell while the focus is anywhere in the table (a press as well as a key), each inside the cell

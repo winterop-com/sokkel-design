@@ -6,6 +6,10 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- table: a column's `stackLabel` may be a function of the cell's value and the row that says a
+  stacked card's whole fact, value and name, so the name follows the value ("1 run", "3 runs",
+  "No runs"); an empty value goes to it too, a secondary fact it says nothing for is left out, and a
+  line it says takes the whole line unnamed. `true` and a word are as before.
 - top-bar and patterns/shell, from sokkel-egui's proposal f4: a screen's trail may come from the
   route as well as from the screen that states it, so a renderer can draw the top bar before the
   page; one that hears a screen's trail only after drawing the bar draws the frame again, so no
