@@ -1,0 +1,41 @@
+# Picture slide
+
+Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
+
+A picture filling the slide with a lower third on it, as a documentary names the place on screen: the picture covers the stage (or fits inside it), and a lower-third with the app's kicker and headline slides in over its lower start corner, from the slide's second step when it has two. The structured spec is [`picture-slide.json`](picture-slide.json).
+
+Sources: sokkel-ui `packages/presentation/src/PictureSlide.tsx`, `packages/presentation/src/PictureSlide.shared.ts`, `packages/presentation/src/LowerThird.tsx`, `packages/presentation/src/slide-step.tsx`.
+
+## Anatomy
+
+| Piece | What it is |
+|---|---|
+| container | The slide, filling the stage on the terminal ground, clipping the picture. |
+| picture | The app's picture, filling the slide: covering it, cropped, or fitting inside it on the terminal ground; or the app's own drawing in its place. |
+| lower-third | A lower-third part over the picture, its kicker and headline the app's, kept above the captions the deck holds at its bottom. |
+
+## Options
+
+- `src`: The picture's address.
+- `alt`: What the picture shows, for a screen reader; empty when the headline says it.
+- `picture`: The app's own drawing in the picture's place.
+- `fit` (`cover`, `contain`): Whether the picture covers the slide, cropped, or fits inside it.
+- `kicker`: The small line over the headline, in capitals in the accent.
+- `headline`: The slide's large line.
+- `tone` (`primary`, `neutral`, `warning`, `critical`): The lower third's tone.
+- `size` (`sm`, `md`, `lg`): The lower third's size.
+- `open`: Whether the lower third shows; left out, from the deck slide's second step when it has two, else always.
+
+## States
+
+- rest: The picture with its lower third.
+- bare: The picture alone, the lower third hidden as lower-third hides.
+
+## Words
+
+None of its own: its lines are the app's.
+
+## Where each renderer stands
+
+- sokkel-ui: built (preview).
+- sokkel-egui, sokkel-tui: not built yet.
