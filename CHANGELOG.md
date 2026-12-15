@@ -6,6 +6,10 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- stat: the value stays on one line and never breaks inside a figure; it steps down the type scale
+  (to text.page, text.base, text.sm, text.xs and text.2xs) by its own width against the room its row
+  gives it, not by the tile's width alone, so a long figure in a narrow tile steps down where a short
+  one beside it keeps its size. Only a value too wide at the last step wraps, at its spaces alone.
 - deck, deck-player, kicker and the slide layouts (title-slide, steps-slide, statement-slide,
   comparison-slide, quote-slide, picture-slide and slide), new and `preview`, as they land in
   sokkel-ui's presentation package: one slide set for a talk someone drives and an explainer that
