@@ -8,7 +8,7 @@ accent's ink, and a large bold headline under it, on a dark translucent ground s
 picture. It shows while the app holds it `open`, or while the player's playhead is between `from`
 and `to`, sliding in from its start edge. The structured spec is [`lower-third.json`](lower-third.json).
 
-Sources: sokkel-ui `packages/media/src/LowerThird.tsx`, `LowerThird.shared.ts`, and
+Sources: sokkel-ui `packages/presentation/src/LowerThird.tsx`, `LowerThird.shared.ts`, and
 `packages/core/src/components/media/VideoPlayer.tsx` for the overlay it stands in.
 
 ## Anatomy

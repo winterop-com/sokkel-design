@@ -8,8 +8,8 @@ capitals in the accent's ink, and under them a bar of one short segment per chap
 light, the one playing in the accent and those to come dim, on a dark translucent ground. The
 structured spec is [`chapter-badge.json`](chapter-badge.json).
 
-Sources: sokkel-ui `packages/media/src/ChapterBadge.tsx`, `ChapterBadge.shared.ts`, `chapters.ts`
-(`chapterIndex`) and `LowerThird.shared.ts` (the tones).
+Sources: sokkel-ui `packages/presentation/src/ChapterBadge.tsx`, `ChapterBadge.shared.ts` and
+`LowerThird.shared.ts` (the tones), and `packages/core/src/lib/chapters.ts` (`chapterIndex`).
 
 ## Anatomy
 
