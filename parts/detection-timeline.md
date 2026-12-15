@@ -54,14 +54,28 @@ In sokkel-ui (`DetectionTimeline.tsx`) the playhead is a `role="slider"` laid ac
 - `seek` (`detectionTimeline.seek`): "Go to {name} at {time}"
 - `position` (`detectionTimeline.position`): "Time shown"
 
+## In cells
+
+Focus on the playhead (sokkel-tui's proposal c107) is its column in reverse video in each lane's
+row, at the start where no time is given: sokkel-ui's slider takes the time as 0 there, with no
+playhead drawn. The status line says `position` and the time shown, the slider's name and its value
+as the axis writes it, and a press on a lane puts focus on the playhead, as the web's press does.
+Open: where the contract stands a focused playhead with no time given, since `time` names no
+default.
+
 ## Where each renderer stands
 
 - sokkel-egui: partial as of f75a8a6.
-- sokkel-tui, as of d7948e8 (partial): Drawn as its cells note says: lanes row on row with the alerts
-  first, spans rounded outward, the playhead as scroll-track, the axis; Tab and Enter seek, a press
-  on a lane seeks. Every span at full strength, its hover form, as C10 decides for cells.
+- sokkel-tui, as of 6e84d0f (built): Drawn as its cells note says: lanes row on row with the alerts
+  first, spans rounded outward, the playhead as scroll-track, the axis. Tab reaches the playhead
+  (with seeking, where a lane is drawn), then each span; Enter on a span seeks to its start; a press
+  on a lane seeks and puts focus on the playhead. The playhead a slider (proposal c107): the arrows
+  step (`step`, a second by default), Shift with an arrow a tick of the axis where the terminal
+  reports the Shift, PageUp and PageDown ten steps, Home and End the ends, held inside the video;
+  its column in reverse video in each lane's row while it has focus, at the start where no time is
+  given; the status line says `words.position` and the time shown (`Time shown: 0:40`). Every span
+  at full strength, its hover form, as C10 decides for cells.
 
 ## Drift
 
 - sokkel-egui, keys: keyboard: the playhead as a slider (the arrows, Shift, PageUp, PageDown, Home and End). As of f75a8a6: not yet.
-- sokkel-tui, keys: keyboard: the playhead as a slider (the arrows, Shift, PageUp, PageDown, Home and End). As of d7948e8: not yet.

@@ -63,12 +63,15 @@ In sokkel-ui (`CameraControl.tsx`) the pad keeps the arrows held in the order pr
 ## Where each renderer stands
 
 - sokkel-egui: partial as of f75a8a6.
-- sokkel-tui, as of ec843a9 (partial): Drawn as its cells note says: the pad, the zoom and the
+- sokkel-tui, as of 6e84d0f (built): Drawn as its cells note says: the pad, the zoom and the
   wrapping presets. Held from the keyboard until 500 ms after the last press, or at a reported
-  release (kitty); by the pointer until its release. A held button is drawn in its hover paint;
+  release (kitty); by the pointer until its release, the keys waiting for it as the web's do. As
+  proposal c107 reads the keys: Home on the focused pad sends the camera home, as the home button
+  does, each press of it (a terminal's repeats among them, which nothing tells apart); without
+  onHome (`home(false)`) the home button is off and no stop, and Home does nothing; Enter or Space
+  on a zoom button zooms while its presses keep coming. A held button is drawn in its hover paint;
   without color the held state does not show.
 
 ## Drift
 
 - sokkel-egui, keys: keyboard: a diagonal on two arrows held together, Home on the pad, and Enter or Space held on a zoom button. As of f75a8a6: not yet.
-- sokkel-tui, keys: keyboard: Home on the pad, and Enter or Space held on a zoom button (a diagonal stays the pad's buttons', as the cells note says). As of ec843a9: not yet.

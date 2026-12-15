@@ -6,6 +6,21 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- cells, from sokkel-tui's proposals c107 and c108: notes for detection-timeline (a focused
+  playhead's column in reverse video, at the start where no time is given, where sokkel-ui's slider
+  stands; the status line saying `position` and the time; a press on a lane focusing the playhead),
+  picture-zones (the names one stop as sokkel-ui's stands, Space picking too, the focused name the
+  ring's glyphs beside its chip; `cursor` and `placed` in the status line where the web's live
+  region says them) and code-editor (`reveal` as a call in a cell grid, read as sokkel-ui's `range`
+  and `pathRange` read it and brought to the middle; jq's words as sokkel-ui's `offer` merges them;
+  a pattern matched across lines as CodeMirror's `RegExpCursor` matches it, and the query's escapes).
+  Open: how a focused zone name looks and whether it is placed first so it is never left out; where
+  the contract stands a focused playhead with no time given; whether `offsets` names its unit, UTF-16
+  code units on the web and bytes in a Rust renderer. Records sokkel-tui as of 6e84d0f:
+  camera-control and detection-timeline built; picture-zones still partial (the drawing cursor is
+  not set back to the middle for a new drawing); code-editor still partial (the 2020-12 meta-schema,
+  and a pattern's `\d`, `\w` and `\b` reading Unicode).
+
 - cells, from sokkel-tui's proposals c95, c96, c98 to c101, c104 and c105: notes for code-editor
   (bracket colors by depth counted from the document's start and indent guides in the box's down, as
   new pieces; wrap and its moves by drawn rows; Ctrl+, and Ctrl+Shift+, for every block, as
