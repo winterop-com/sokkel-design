@@ -10,6 +10,9 @@ of their own (D4); a change to a part is a line here under its name.
   (to text.page, text.base, text.sm, text.xs and text.2xs) by its own width against the room its row
   gives it, not by the tile's width alone, so a long figure in a narrow tile steps down where a short
   one beside it keeps its size. Only a value too wide at the last step wraps, at its spaces alone.
+- choice-list: `readOnly`, the choice held as it is, such as while its form is sent: a press, the
+  arrows and Space choose nothing while focus still moves through the rows, the radio group says
+  `aria-readonly`, and a row draws no hover fill and no pointer.
 - cells, from sokkel-tui's proposals c95, c96, c98 to c101, c104 and c105: notes for code-editor
   (bracket colors by depth counted from the document's start and indent guides in the box's down, as
   new pieces; wrap and its moves by drawn rows; Ctrl+, and Ctrl+Shift+, for every block, as
