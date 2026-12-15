@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+## 0.42.0
+
 - cells, from sokkel-tui's proposals c89 to c94: a keyboard carry rule in index.json's cells rules
   (a thing a grip picks up carried by the arrows to the nearest place that takes it, as the web's
   DragDrop's carriedTo, a row counted as two columns tall; the places gathered and the thing handed
