@@ -6,6 +6,9 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- choice-list: `readOnly`, the choice held as it is, such as while its form is sent: a press, the
+  arrows and Space choose nothing while focus still moves through the rows, the radio group says
+  `aria-readonly`, and a row draws no hover fill and no pointer.
 - cells, from sokkel-tui's proposals c95, c96, c98 to c101, c104 and c105: notes for code-editor
   (bracket colors by depth counted from the document's start and indent guides in the box's down, as
   new pieces; wrap and its moves by drawn rows; Ctrl+, and Ctrl+Shift+, for every block, as
