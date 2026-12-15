@@ -54,6 +54,11 @@ columns in, under the title. The technical row is a chevron, a gap of 1 and the 
 message is 2 columns further in on the muted ground, its own line breaks kept. The actions are
 one-row buttons after one blank row.
 
+Under the pointer the technical row's chevron and words take `foreground` on the box's ground
+(sokkel-tui's proposal c105): the web's `hover` wash over the row is resolved flat over the page,
+the card, the popover and the sidebar, not over the tone's tint. Open: a `flatOn` for the box under
+`unfoldable.base.hover.row`, so the wash could be drawn.
+
 ## Words
 
 `technical` Technical details (`problem.technical`).
@@ -63,5 +68,6 @@ one-row buttons after one blank row.
 - sokkel-egui, as of 9bb6d83: built. Both tones on the tone's 6 percent wash with the 2px rule, the
   end corners rounded, the mark in its kind's ink and the title, the detail 24 in with code chips, the
   technical details unfolding, actions 24 in; an error said as an alert and a warning as a status.
-- sokkel-tui, as of f137bfe: partial. As its cells note says. Not drawn: the technical row's hover,
-  which has no paint over the problem's box (c11).
+- sokkel-tui, as of fe1be36: built. As its cells note says; the technical row under the pointer with
+  its chevron and words in foreground (Problem::hovers, technical_hovered), the box's ground kept
+  (c105).
