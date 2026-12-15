@@ -43,7 +43,7 @@ without decimals), and a bound as money writes it (`Enter $500.00 or less`, `Use
 ## Where each renderer stands
 
 - sokkel-ui: built (preview), as NumberField with `places` set to the exponent.
-- sokkel-egui, as of 586f905: built. MoneyField: parts/number-field's NumberField in major units
+- sokkel-egui, as of ff63c38: built. MoneyField: parts/number-field's NumberField in major units
   with places at the currency's exponent, its value, min, max and step in minor units (the step one
   whole unit by default), written and read in the locale's marks in tabular figures, the currency's
   mark its prefix or suffix where the locale puts it (display name drawn as symbol); a sum finer
@@ -51,7 +51,7 @@ without decimals), and a bound as money writes it (`Enter $500.00 or less`, `Use
   decimals) and not taken; a bound said and offered as money writes it; stepper, scrub, size,
   placeholder, required, bare, enabled, read_only, hint, description, help, error and issues. Sums
   as money's (proposal f7). A phone shows its text keyboard: egui cannot ask for the decimal one
-  (proposal f9).
+  (proposal f9). As of ff63c38 it takes reason and issues_below as parts/number-field does.
 - sokkel-tui, as of d7c4a6c: built. As parts/number-field in cells (c43) in minor units (c65): the
   currency's mark the prefix or suffix where the locale puts it, in mark's paint, a column from the
   number; the minus sign, - in ASCII; what is typed read in the locale's marks; a sum finer than one

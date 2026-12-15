@@ -31,7 +31,8 @@ Sources: sokkel-ui `packages/core/src/components/SecretField.tsx` (`SecretField`
 
 `value` with `onValueChange` (the new secret, or undefined for none; an emptied input is none), `sealed`
 (off), `setAt` and `now`, `defaultReplacing` (off), `placeholder`, `autoComplete` (`new-password`;
-`current-password` for a box that asks for one already held), `mono` (on), `bare` (the control
+`current-password` for a box that asks for one already held; asked where the platform lets a renderer
+ask, as parts/one-time-code-field's input), `mono` (on), `bare` (the control
 alone, for a form that draws its own label), and parts/text-field's `label`, `hint`, `description`,
 `help`, `required`, `requiredMark`, `error`, `issues`, `issueOpen`, `readOnly`, `disabled`. A read-only or
 disabled field has no reveal, no Cancel and no Replace. `SchemaForm` draws a `writeOnly` property
@@ -87,9 +88,17 @@ it has focus. Sealed, the row is `key-round`, eight `mask` glyphs and the set wo
 
 ## Where sokkel-egui and sokkel-tui differ today
 
-- sokkel-egui, as of ebf2a56: partial. SecretField draws the open field (masked, code face, reveal),
-  the sealed field (key, eight dots, set note, Replace), Cancel, Escape, read-only, disabled and bare.
-  Issues and warnings, a description, the required word and now are not drawn yet.
+- sokkel-egui, as of ff63c38: built. SecretField over Field: the open field, masked as it is typed,
+  in the code face by default (mono), the reveal after the input saying words.show or words.hide, a
+  press anywhere in the frame but a button focusing the input; the sealed field, the key, eight dots
+  and Set, or Set {when} with set_at already said or set_at_time said relative to now (the clock
+  when not given), and Replace named replaceLabel with the label mid-sentence (Replace password,
+  Replace API token); Cancel and Escape sealing it again, the typed secret dropped and the focus on
+  Replace; Tab reaching the input, the reveal, then Cancel; the frame's ring edge and ring while the
+  focus is anywhere in it; required with the star or the word, hint, description, help, error and
+  issues with their details and actions in the worst tone's edge, the issue mark or issues below,
+  issue_open held from outside; read_only, enabled, reason, bare and focus. autoComplete is not
+  asked of the platform: egui's input asks only for a text or a password keyboard.
 - sokkel-tui, as of 248f24e: built. As its cells note says: the mask, the reveal, sealed with Replace
   and Cancel; Replace stands a column before the control's end, and setWhen is Set {when} with the
   app's relative time in its place (c12).

@@ -40,6 +40,10 @@ Sources: sokkel-ui `packages/core/src/components/TreeSelect.tsx` (`TreeSelect`, 
 `defaultOpen`; `defaultQuery`; `loadChildren`; `search`; `trails`; `unavailable`; `optional`;
 `invalid`; `id`; `words`.
 
+A renderer whose parts own no tasks may ask for a node's children, and hand a query out, through
+state, and take the children, the matches or the failure back from the app, which keeps the levels
+loaded (sokkel-egui's proposal f25, as parts/map-search's f12).
+
 ## States and tokens
 
 | State | Paint |
@@ -83,17 +87,18 @@ toggle 2 columns (`chevron-right`, `chevron-down`), the checkbox (`checkbox-off`
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. Single choice only, from given nodes: the trigger with the label and path, a
-popup with a search, a clear button and a Tree; a cut-short row label gives its whole text on hover.
-Multiple choice, loadChildren, trails, unavailable and optional not drawn yet.
-
-- **Not built yet:** TreeSelect draws one choice from given nodes: the trigger with the label and the
-  path, a popup with a search filtering the tree in place, a clear button and a Tree; choosing closes
-  it; invalid edges the trigger. Not yet: multiple choice with checkboxes, the count and the dash on a
-  branch holding choices; loadChildren, search over the whole hierarchy and trails; unavailable;
-  optional with its Clear row; defaultQuery and open held from outside; and the words empty,
-  emptyBranch, selected, loading, failed, retry, searching and searchFailed (only placeholder, search
-  and clear).
+As of ff63c38, built. TreeSelect: one choice (new), or several (multiple) with checkboxes in the
+order chosen, the popover staying open; the trigger filling its row, with the placeholder, one
+choice's label and its path 6 after it, or several labels joined with their count at the end in
+tabular figures, every choice in its hover text, and the chevrons; its edge and ring by state,
+invalid included; the popover with the search bar (focused as it opens) and its clear button (not
+when optional), the Clear row when optional, and the tree, opened to the choices and the branches
+expanded; a branch holding choices shows a dash; lazy levels and the app's search over the whole
+hierarchy through TreeLoads and TreeSearch, each asked once in TreeSelectResponse::load and ::search
+(proposal f25), with the loading, failed and retry rows, searching, searchFailed, empty and
+emptyBranch; trails naming choices not loaded yet; unavailable rows shut with their reason; open
+held from outside and default_query; the tree's keys, Shift with the arrows or a press ticking a run
+in multiple choice; its words from the catalog under treeSelect.*.
 
 sokkel-tui, as of f137bfe: built. As its cells note says; without the app's search the matches are
 listed flat with their path (c12), and Down moves from the search to the tree.

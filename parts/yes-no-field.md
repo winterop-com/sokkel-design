@@ -59,8 +59,12 @@ before its word) follow after a gap of 1.
 
 ## Where sokkel-egui and sokkel-tui differ today
 
-- sokkel-egui, as of ebf2a56: partial. Yes and No as a Segmented (a finger tall on a phone), Not
-  answered, Clear as a ghost sm button with the eraser, yesOnly, required, error and issues on the
-  issue mark. disabled not drawn yet.
+- sokkel-egui, as of ff63c38: built. YesNoField over Field: Yes and No as a Segmented at md (a
+  finger tall on a phone), the chosen answer on input/50 in dark; Not answered beside them while
+  unanswered, and Clear, a ghost sm button with the eraser, once answered unless required; yes_only;
+  required with the star or the word; description and help; error and issues edging the choice in
+  the worst tone at 80 percent, with the issue mark or issues below, issue_open held from outside
+  and an action answered in FieldOutput::action; enabled(false) fading the choice out of the tab
+  order with Clear shut; reason.
 - sokkel-tui, as of f137bfe: built. As its cells note says; disabled, the answer is told by its bold
   alone, the chosen option having no faded form (c12).

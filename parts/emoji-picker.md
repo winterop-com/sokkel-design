@@ -76,11 +76,18 @@ Emoji groups, `label` Emoji. The emoji's names come from the data set.
 
 ## Where sokkel-egui differs today
 
-As of 5c4599d, partial. Built without emoji sequences: egui lays text out a character at a time and
-shapes no sequences, so there are no skin tones or country flags. The group heads stick at the
-grid's top as it scrolls, the next pushing the last up, and `EmojiPickerPopover` holds the picker in
-a popover from a trigger, opened by the message composer's emoji button and the reaction bar's more
-button.
+As of ff63c38, partial. Built without emoji sequences: egui lays text out a character at a time and
+shapes no sequences, so there are no skin tones or country flags (no tone button, skinTone or
+skinTones). The box is 384 tall, the grid taking what the head and the tabs leave it. The group
+heads stick at the grid's top as it scrolls, the next pushing the last up. recent is the app's, or,
+not given, kept by the picker under store_key in egui's memory for as long as the app runs; each
+pick answers the new list, cut to recent_limit (24), in EmojiPickerResponse::recent, as
+onRecentChange (proposal f28). Its words from the catalog under emojiPicker.*. EmojiPickerPopover
+holds it in a popover from a trigger (side, align, side offset, closeOnPick, turned over where there
+is no room, 8 from the window's edges, Escape closing it with the focus back on the trigger), opened
+by the message composer's emoji button and the reaction bar's more button. Not yet: skin tones and
+flags; recent emoji kept from one run to the next.
 
-- **Emoji sequences:** No skin tones or flags, no tone button or `storeKey`.
-- **Height:** the grid is 280 tall, so the box is about 374, not 384.
+- **Emoji sequences:** As of ff63c38: no skin tones or flags, no tone button.
+- **Recent kept:** Kept in egui's temporary data under the key: they last for the app's run and are
+  not saved with egui's memory; an app that keeps them longer holds recent itself (proposal f28).

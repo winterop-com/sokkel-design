@@ -20,6 +20,9 @@ each its icon and text in the tone's ink (`critical-ink`, `warning-ink`) at `tex
 and actions after it. The form then grows by those lines; it is for a narrow place, where the mark
 has no room.
 
+The control fills the room it is given; in a row of parts, the width the row's layout gives it, how
+a renderer shares a row being the renderer's (sokkel-egui's proposal f16).
+
 ## Options
 
 `label` (required), `hint` and `keyHint`, `description`, `help`, `fallback`, `required` with
@@ -28,7 +31,10 @@ has no room.
 `numeric`, `multiline` with `rows` and `maxRows`, `placeholder`, `readOnly`, `disabled`.
 
 The `issues` shape is sokkel-api's issue shape too: `text`, `detail`, and a `tone` where `critical`
-stops and `warning` does not. A server's refusal maps onto the field without being reshaped.
+stops and `warning` does not. A server's refusal maps onto the field without being reshaped. An
+action is its words and what it does: called on the web, or, where a renderer's parts hold no
+callbacks, reported back by the issue's place and the action's for the app to do (sokkel-egui's
+proposal f19).
 
 Made explicit (rule 2): `inRow` stands for Field inside `Columns` with `fields`. The field then
 shares four rows (label, description, control, help) with its neighbors, so their controls stand
@@ -111,25 +117,32 @@ its end, its label naming it in the status line (proposal c46).
   fields lines up through CSS subgrid.
 - **sokkel-egui:** the widget draws the frame and centers `TextEdit` in the control height. The
   16px phone text is a browser zoom guard that a native renderer may skip. Lining fields up in a row
-  needs every field's label and description measured first.
+  needs every field's label and description measured first. Across a row egui gives a part what is
+  left of the row, not a share of it, so a field there is 280 wide unless given a width (proposal
+  f16). egui has no hidden text: the label says the required word after its text, a busy field says
+  nothing more, and only a shut field's reason is a description; which words each renderer must say
+  is open (proposal f18). An issue's actions are words, the one pressed answered in
+  `FieldOutput::action` for the app to do (proposal f19).
 
 ## Where the renderers differ from the spec today
 
-sokkel-egui, as of ebf2a56, partial: Label, input (control tall, finger tall on a phone), placeholder,
-help, error and a growing text area; mono, readOnly and disabled only on Input; hint, description,
-required and issues only through Field. keyHint, fallback, the word mark, numeric, rows and maxRows
-not drawn yet.
+sokkel-egui, as of ff63c38, partial: TextField over Field, the frame every field shares: the label
+(in the code face with mono_label), required with the star, said as words.required, or with
+requiredMark word after the label; the hint, in the code face and never translated with key_hint;
+the description, help and fallback; error and issues, each with its detail and its actions, the
+input edged in the worst tone (warning with a 1px warning/25 ring on focus, critical with the 3
+invalid ring on focus only) and the control-sm issue mark 4 from its end, the input keeping 36 at
+its end (64 with the spinner too); issue_open held from outside; issues_below, each issue a line
+after its 14 mark with its detail quiet and its actions as links; busy, the text held read only with
+a spinner at the end and the focus kept; read_only, focusable and selectable on the field's ground;
+enabled; reason, the field shut as one stop named by its label that says the reason in a tooltip on
+hover, focus and a tap; mono, numeric (tabular), multiline with rows and max_rows; placeholder; a
+finger tall on a phone; fields lined up across Columns::fields. In a row it is 280 wide unless given
+a width (proposal f16). An issue's actions are answered in FieldOutput::action (proposal f19). Not
+yet: Field::note takes words alone, so no part (a badge, a docs link) stands beside the label.
 
-- **Width:** It fills the room down a column, but in a horizontal row it is 280 unless set.
-- **Missing:** TextField itself takes only a label, a placeholder, help, an error, a width and
-  multiline (at least 112 tall, growing). mono, read_only and enabled are on Input alone. Hint,
-  description, the required star and issues (tone and text) are on Field, which an app wraps round an
-  Input. Not built: keyHint, monoLabel, fallback, requiredMark word, an issue's detail and actions,
-  issueOpen held from outside, numeric, rows and maxRows, readOnly that stays focusable (Input's
-  read_only is not interactive and sits on muted), and the warning+focus ring (warning/25, 1px).
-- **Error and issue mark:** TextField says its error under the input in place of the help. Field with
-  an error alone draws a 20 mark 18 from the end that says it on hover; only with issues does it draw
-  the button and popover. Input keeps no room at its end for the mark.
+- **Note:** Field::note is words, drawn in the help's type and the muted ink; no part stands there,
+  and TextField takes no note of its own (Field does).
 
 Since d163191 the field draws through `Field`: the required mark, the hint, the description, the
 help and the issue mark at the control's end, and fields line up across a `Columns` row. Inputs are
