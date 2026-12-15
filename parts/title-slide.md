@@ -1,0 +1,35 @@
+# Title slide
+
+Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
+
+A deck's opening slide: a kicker, a headline half again as large as the display size, and a muted subtitle under it, stacked at the stage's start and centered from top to bottom. The structured spec is [`title-slide.json`](title-slide.json).
+
+Sources: sokkel-ui `packages/presentation/src/TitleSlide.tsx`, `packages/presentation/src/slide-look.ts`.
+
+## Anatomy
+
+| Piece | What it is |
+|---|---|
+| container | The slide, filling the stage, padded 48 on every side, on the terminal ground. Its lines stacked 16 apart and centered from top to bottom. |
+| kicker | The small line over the headline, the app's: a kicker part, in the accent, in capitals. |
+| headline | The title, the app's: 1.5 × text.display (72) at 700, leading tight, balanced, in terminal-foreground. |
+| subtitle | Under it, the app's: text.page (24) in terminal-muted, at most four fifths of the slide wide. |
+
+## Options
+
+- `kicker`: The small line over the headline, in capitals in the accent.
+- `headline`: The title.
+- `subtitle`: The line under the title.
+
+## States
+
+- rest: The slide on the stage.
+
+## Words
+
+None of its own: its lines are the app's.
+
+## Where each renderer stands
+
+- sokkel-ui: built (preview).
+- sokkel-egui, sokkel-tui: not built yet.
