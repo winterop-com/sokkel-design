@@ -36,7 +36,26 @@ Sources: sokkel-ui `packages/core/src/components/CodeReadout.tsx`, `CodeReadout.
 - `expired` (`codeReadout.expired`): "Expired".
 - `copy` and `copied`, the copy button's (`copyButton.copy`, `copyButton.copied`).
 
+## In cells
+
+A column with no blank rows (4 px): the label row, the code's rows, the note. The label row holds
+the label (plain, the body role in `muted-foreground`; in a tile, the label role in `foreground`),
+`words.expired` a column after it, and the copy button at the row's end, a ghost icon button with
+`copy`, `check` while the app says it is copied; the label is cut with the ellipsis rather than
+wrapped, so the button keeps its row. The code is the statistic role, `faint` once expired; `lg`'s
+statistic-hero is the same in a cell, which has one size. The widest tracking is under a column, and
+groups half a character apart are a column apart, each kept whole, wrapping between groups. A tile
+is the stat's tile: `border-strong` on `card`, two columns across and a blank row down at regular,
+none at compact. The copy button is the one stop: Enter or Space hands the app the code, and the
+status line says `words.copy`, then `words.copied` (sokkel-tui's proposal c70).
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c70): a column with no blank rows,
+  the label row with words.expired and the copy button, the code in the statistic role (lg drawn as
+  md, a cell having one size) with groups a column apart and wrapping between them, the note; the
+  tile in border-strong on card; the copy button the one stop, Enter or Space handing the app the
+  code, the status line saying words.copy, then words.copied. Its copy glyph is its own, ⧉ (ASCII
+  c), the forms glyphs.json gives copy since c70.

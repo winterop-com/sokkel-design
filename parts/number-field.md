@@ -113,6 +113,8 @@ parts/text-field's cells say. `mono` draws as the rest do: a terminal has one fa
 ## Where each renderer stands
 
 - sokkel-egui, as of 7406f14: built. NumberField draws the labeled field, required or optional, with min and max said and the issue mark's action that puts in the bound, integer, the stepper, prefix and suffix, format and parse, mono and bare, ArrowUp and ArrowDown (ten steps with Shift), PageUp and PageDown, scrub (by the label, or by a property row's label), the sizes, disabled and read-only. onIssueChange is own_issue, a slot the field puts its own issue in each frame it is drawn (told at once, the bound with it), and the app's issues edge a bare field.
-- sokkel-tui, as of fb4d3f3: built. NumberField: prefix and suffix, stepper shut at its bound,
+- sokkel-tui, as of d7c4a6c: built. NumberField: prefix and suffix, stepper shut at its bound,
   Up/Down (x10 with Shift), PageUp/PageDown, typed text read at once, bounds with Use {bound},
-  integer, NumberFormat, scrub by the label, bare, sizes, read only, disabled.
+  integer, NumberFormat, scrub by the label, bare, sizes, read only, disabled; places, a number with
+  more decimals said with numberField.places (numberField.whole at 0) and not taken; the bound in
+  under, over and use written another way where a part built on it asks (money-field's sums).

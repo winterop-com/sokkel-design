@@ -43,7 +43,26 @@ Sources: sokkel-ui `packages/maps/src/MapSearch.tsx`, `packages/core/src/compone
 - `placeholder` (`mapSearch.placeholder`): "Search places"
 - `places` (`mapSearch.places`): "Places"
 
+## In cells
+
+The go-to card's shape: 224 px (27 columns) at most, in its corner, on the container's flat ground,
+a column of padding, the field's one-row control with `search` at its start and the clear (`x`) at
+its end once there is text, then a column of padding; the card's ring is left out beside the field's
+edge. While it is open the places stand under the field: `words.places` in the badge role, then a
+row each place, its icon, its title with the words typed underlined, its fact at the row's end in
+`muted-foreground` (a third of the row at most), its line a second row in the help role. The
+highlighted place is on `accent` with `focus-mark` in `ring` in the pad column. Searching, nothing
+matching, too short and the failed search with Retry are one row each. The app runs the search: the
+part hands it the query once typing has paused (`debounce`) and takes its places, an older query's
+answer dropped. A chosen place flies the map, bounds framed with 48 px round them (sokkel-tui's
+proposal c75).
+
 ## Where each renderer stands
 
 - sokkel-egui: As of 9bb6d83: no such part.
-- sokkel-tui: As of 3c101e9: no such part.
+- sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c75): the go-to card's shape, 27
+  columns at most, the field with search and the clear; the places a row each under it with the
+  words typed underlined, the highlighted one on accent with focus-mark; searching, nothing
+  matching, too short and failed with Retry a row each. The app runs the search: poll hands it the
+  query once typing has paused, answer takes the places, an older query's dropped. A place chosen
+  flies the map, bounds framed with 48 px round them.

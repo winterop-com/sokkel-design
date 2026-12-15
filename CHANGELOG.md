@@ -6,6 +6,28 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- cells, from sokkel-tui's proposals c64 to c76: notes for money (one row, the former struck
+  through and left out first, the sum cut at its end, the ASCII forms, and a renderer's own locale
+  data where it has no Intl), money-field (parts/number-field's control, the currency's mark as its
+  prefix or suffix, what is typed read in the locale's marks), money-choice-field (the segmented
+  choices at md with fill, Other's field a blank row under them at regular), line-items (two
+  columns, the sums against their end and never wrapped, the total after a rule row, bold, whatever
+  role carries its 600), one-time-code-field (a place three columns, a group 4n + 1 with shared
+  edges, the active place's edges, a paste whole or refused, autoFocus the app's), phone-number (one
+  row never cut, the underline in the ink's color, the app handed the tel: address), code-readout
+  (the label row with its copy button, the code in the statistic role at both sizes, groups a
+  column apart), countdown (the bar on two rows, the ring one cell by the share left, the app's
+  now), shell-panel (mounted read as handed each frame, a panel named by its id, a new id starting
+  over as a new claim does), map-note, map-layer-toggle (pressed in reverse video without color,
+  focus then the ring's typed glyphs), map-search (the go-to card's shape, the places a row each,
+  the app's search) and map-area (the heavy edge, no casing, the handles one cell, a cell a step).
+- glyphs.json: `copy` (`⧉`, `c`), a copy button's icon; `circle-dashed` (`◌`, `o`), the area
+  tool's circle; `ring-levels` (`○ ◔ ◑ ◕ ●`, `o . : + @`), a small ring's share in one cell
+  (sokkel-tui's proposals c70, c71 and c76).
+- colorDepth.ansi16.reverse: `drawing`, so map-area's button while it draws reads in sixteen colors
+  as the ruler's `on` does, the same pressed control button in sokkel-ui (sokkel-tui's proposal
+  c76). Records sokkel-tui drift.
+
 - shell: `phoneNav` (`drawer`, the default, or `tabs`) and `phoneTabs` (4): below 768 the rail's
   first places also stand as a tab bar along the window's foot, above the safe-area inset, fed from
   the rail's own groups; the word `places` (`shell.places`).

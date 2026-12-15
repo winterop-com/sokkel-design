@@ -28,7 +28,22 @@ given; a value none of the sums offered opens Other with it.
 - `other` (`moneyChoiceField.other`): "Other".
 - `amount` (`moneyChoiceField.amount`): "Other amount".
 
+## In cells
+
+The text field's frame (the label row, the description), then parts/segmented at `md` with `fill`,
+one row a line and wrapping onto even rows where the field is narrower, each sum written with
+`trim`, then `words.other`; the help under the choices while Other is not chosen. With Other chosen
+the money field stands under the choices: the 12 px between them is one blank row at regular and
+none at compact. Enter or Space on Other moves the focus into the typed field, as the press does;
+Tab runs through the options and on into it, Shift+Tab from it back to Other (sokkel-tui's proposal
+c66).
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c66): the text field's frame, the
+  choices as the segmented control at md with fill (c43), each sum written with trim, then Other;
+  with Other the money field under the choices, a blank row apart at regular and none at compact,
+  labeled words.amount; Enter or Space on Other moving the focus into it, Tab running on into it and
+  Shift+Tab back to Other.

@@ -25,7 +25,25 @@ Sources: sokkel-ui `packages/core/src/components/LineItems.tsx`, `lib/money.ts`.
 
 - `total` (`lineItems.total`): "Total".
 
+## In cells
+
+Two columns: the sums' column as wide as the widest sum written (the total's too) at the list's end,
+each sum against its end so the sums line up at their last digit, the labels in the rest 2 columns
+before it. A label wraps in its column and a line's detail goes under it, in the help role and
+`muted-foreground`. A sum never wraps: where the sums' column would leave the labels under a third
+of the width it is cut to leave them a third, and a longer sum is cut at its end. The 6 px between
+lines is no row. The total: a rule row across the whole width in `border`, with no blank row above
+or under it, then the total's name and the total, bold: its 600 is `text.sm` at the strong weight,
+no role of its own, and in a cell the head and label roles would draw it alike. The note wraps under
+it in the help role. A credit's sum is in `good-ink` with the minus sign (sokkel-tui's proposal
+c67).
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c67): two columns, the sums against
+  their end in a column as wide as the widest, the labels and their details wrapping 2 columns
+  before it, a sum never wrapped but cut where the labels would have under a third; the total after
+  a rule row, bold; the note wrapping under it; a credit in good-ink with the minus sign. Sums as
+  money writes them (c64).
