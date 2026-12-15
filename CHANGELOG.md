@@ -6,6 +6,17 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- lower-third and chapter-badge, new and `preview`, as they land in sokkel-ui's media package:
+  a documentary's title over a video at the picture's lower left (an accent bar down its start
+  edge, a kicker letter-spaced in capitals in the tone's ink, a large headline, on terminal/80;
+  shown while open or while the playhead is in a span, sliding in from its start edge, kept above
+  what the player holds at its bottom, the controls and two lines of captions, so captions keep their
+  line under it), and where a video stands among its chapters at the upper right (3 / 10, the title,
+  a segment per chapter; `chapterBadge.chapterOf` for a screen reader). Both take `tone` (`primary`,
+  `neutral`, `warning`, `critical`, each ink at 4.5:1 on the terminal ground) and `size` (`sm`,
+  `md`, `lg`, stepping up the type scale as the player grows). The pin moves to sokkel-ui 4f73f48,
+  the branch that adds them.
+
 ## 0.42.0
 
 - cells, from sokkel-tui's proposals c89 to c94: a keyboard carry rule in index.json's cells rules
