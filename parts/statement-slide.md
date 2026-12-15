@@ -31,7 +31,22 @@ Sources: sokkel-ui `packages/presentation/src/StatementSlide.tsx`, `packages/pre
 
 None of its own: its lines are the app's.
 
+## In cells
+
+On parts/slide's stage and canvas, centered both ways and 16 px apart. The figure is drawn in
+glyphs.json's `figure-glyphs`, three rows tall and three columns a character with a column between,
+in `statement-slide.base.rest.figure`'s ink; a figure with a character the font lacks, one wider
+than the frame, and any figure in ASCII is its words on one row. The statement is bold, balanced
+over four fifths of the frame, and the detail plain over three quarters (sokkel-tui's proposal
+c109).
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of 6c966a1: built. As its cells note reads it (c109): StatementSlide, the kicker
+  centered; the figure in block figures three rows tall (glyphs.json's figure-glyphs) in the
+  statistic role and statement-slide.base.rest.figure's ink, its words bold on one row where a
+  character has no block form, it is wider than the frame, or in ASCII; the statement bold, balanced
+  over four fifths of the frame, the detail plain over three quarters, centered both ways 16 px
+  apart.

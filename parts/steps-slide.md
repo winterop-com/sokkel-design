@@ -36,7 +36,24 @@ Sources: sokkel-ui `packages/presentation/src/StepsSlide.tsx`, `packages/present
 
 None of its own: its lines are the app's.
 
+## In cells
+
+On parts/slide's stage and canvas. A tile is one row of number cells, 56 px of the canvas across (44
+past four steps) and at least a column each side of the number, on the item's middle row: done on
+the raised tile, the current on the accent (reverse video without color). The text is bold, 24 px
+(20) on. Steps to come take their faded `later` forms (dim without color), or with `later` hidden
+keep their rows undrawn. Where the stage is short the rows between steps go first (sokkel-tui's
+proposal c110).
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of 6c966a1: built. As its cells note reads it (c110): StepsSlide, the header, then
+  each step's tile a row of number cells (56 px of the canvas, 44 past four steps, and a column each
+  side of the number at least) on the item's middle row, done on steps-slide.base.rest.tile and the
+  current on steps-slide.base.current.tile, its text bold 24 px (20) on in
+  steps-slide.base.rest.text, wrapped; steps to come in the paints' faded later forms, or hidden in
+  their places (StepsLater::Hidden); without color the current tile in reverse video and steps to
+  come dim; the items 16 px (12) apart, none where the stage is short; the step from the deck, or
+  step(); outside a deck every step done.

@@ -25,7 +25,17 @@ Sources: sokkel-ui `packages/presentation/src/Kicker.tsx`, `packages/presentatio
 
 None of its own: its lines are the app's.
 
+## In cells
+
+One row: the words in capitals at the eyebrow role (bold) in `kicker.<tone>.rest.container`'s ink,
+cut with the ellipsis where the room is narrower. The 0.18em letter spacing is not drawn
+(sokkel-tui's proposal c109).
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of 6c966a1: built. Kicker: one row of the words in capitals at the eyebrow role
+  (600 bold in a cell) in kicker.<tone>.rest.container's ink, the four tones, cut with the ellipsis
+  where the room is narrower; the 0.18em letter spacing is not drawn. Every slide layout's kicker is
+  it, and the lower third's and the chapter badge's titles read the same.

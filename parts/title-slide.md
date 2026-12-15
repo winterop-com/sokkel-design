@@ -29,7 +29,17 @@ Sources: sokkel-ui `packages/presentation/src/TitleSlide.tsx`, `packages/present
 
 None of its own: its lines are the app's.
 
+## In cells
+
+On parts/slide's stage and canvas: the kicker, the title in the page title's role (bold) balanced
+over the frame, the subtitle plain wrapped to four fifths of it, 16 px apart and centered from top
+to bottom (sokkel-tui's proposal c109).
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of 6c966a1: built. As its cells note reads it (c109): TitleSlide, the kicker, the
+  title bold in title-slide.base.rest.headline balanced over the frame, the subtitle plain in
+  title-slide.base.rest.subtitle wrapped to four fifths of it, from the frame's start, 16 px apart
+  and centered from top to bottom, on the stage's canvas.

@@ -29,7 +29,24 @@ Sources: sokkel-ui `packages/presentation/src/Slide.tsx`, `packages/presentation
 
 None of its own: its lines are the app's.
 
+## In cells
+
+The stage is the largest 16:9 its room holds (`w` columns by `round(w × 9 / 32)` rows), centered, in
+the dark scheme on `deck.base.rest.stage`. A slide's lengths are read on the 1024 by 576 px canvas
+laid over the stage's cells, so they scale with it: across, `round(px × columns / 1024)` columns and
+at least one; down, `round(px × rows / 576)` rows, none under 12 px and at least one from it (four
+columns and two rows of padding on an 80-column stage). A cell has one size, so the headline is the
+page title's role (bold), balanced as `text-wrap: balance` balances it; the body under the header is
+the app's to draw in the stage's look (sokkel-tui's proposal c109).
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of 6c966a1: built. As its cells note reads it (c109): the stage, the largest 16:9 a
+  room holds, centered (stage_rect), wearing the dark scheme in either scheme on
+  deck.base.rest.stage; the 1024 by 576 px canvas laid over its cells (Canvas), the padding and the
+  gaps keeping their share of it; Slide, the kicker and the headline at the top, the headline bold
+  and balanced in slide.base.rest.headline, the body under them and 32 px on the app's to draw in
+  the stage's look (Slide::content, Slide::body, Slide::look), told the deck's step; SlideContent,
+  what a deck draws on its stage.
