@@ -96,9 +96,10 @@ the release; the drag is what wraps the tabs' to make, as parts/dock-layout's ta
   end, menus opening up from a bottom pane, the three sizes, and the shown tab's content under the
   strip (show_with) or the strip alone for a panel the app draws (show). renderTab is each tab's
   egui Response in PaneTabsResponse::tabs, which the app wraps (a drag, a context menu).
-- sokkel-tui, as of e4527df: built. Strip and heavy rule, counts, close, icons mode, actions, add,
+- sokkel-tui, as of 9a69666: built. Strip and heavy rule, counts, close, icons mode, actions, add,
   more, end columns. As its cells note reads them: a middle click on a closable tab, or its x,
   closes it where the terminal reports the middle button (c79); renderTab (c80) as render_with, each
-  tab drawn handed to the app with its cells, and a drag that starts on a tab handed out (Carry
-  while it moves, Drop where it is let go), the strip keeping it until the release. The drag is the
-  wrapper's to make: parts/dock-layout does not carry a tab by the pointer yet.
+  tab drawn handed to the app with its cells, and a drag that starts on a tab handed out once the
+  pointer leaves the pressed cell (Carry while it moves, Drop where it is let go), the strip keeping
+  it until the release. The drag is the wrapper's to make: parts/dock-layout carries a tab by it
+  (c84).

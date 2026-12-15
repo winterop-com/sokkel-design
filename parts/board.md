@@ -87,10 +87,17 @@ rows the code with the menu's ellipsis, the title in bold on up to `titleLines` 
 one row and the foot (the due date after `clock`, tinted once passed and on the day; the counts;
 the assignee's name at the end). Selection draws the edge in `primary`, focus in the focus outline's
 color; with no color, focus reverses the top edge and selection marks the start edge. An empty
-zone's words stand in a dashed box. With lanes the heads row and a rule under it stay in view; each
-lane is a head row (fold button, bold title, count) over its cells. A cell has no drag: a card is
-carried by the keyboard (Space, the arrows, Space or Enter, Escape), a row of `rule-heavy` showing
-where it lands, and stays in its lane; not carrying, the arrows move focus between cards.
+zone's words stand in a dashed box. A column's foot is its last row under the zone that scrolls,
+such as a ghost `sm` button with `plus`, a stop after its cards; a board with lanes has none. With
+lanes the heads row and a rule under it stay in view; each lane is a head row (fold button, bold
+title, count) over its cells. A card is carried by the keyboard (Space, the arrows, Space or Enter,
+Escape), a row of `rule-heavy` showing where it lands; Up past its zone's first place goes to the
+open lane above and Down past its last to the lane below, as the web's arrows go to the nearest
+place that way; not carrying, the arrows move focus between cards. By the pointer a card pressed and
+let go on its cell opens its item, the web's click; dragged off its cell it is carried, the drop
+line following the column, the lane and the place by the cards' middle rows under the pointer, the
+board scrolling at its start and end columns; a column's grip drags the column (index.json's pointer
+rule; proposal c87).
 
 ## Renderer-specific
 
@@ -105,6 +112,5 @@ sokkel-egui (2cd5396) draws columns, their heads without a limit, an empty colum
 cards with the title, due date, assignee and hover menu, dragged by the pointer. Not yet: the code,
 labels, counts, the limit, lanes, selection, the grips and keys, locks, `canDrop` and moving columns.
 
-sokkel-tui (4ab8d2b) draws the board as its cells say. Not yet: a column's foot (Add item),
-carrying a card into another lane, and a pointer drag (a cell has none; a press opens a card, its
-menu or a lane's fold).
+sokkel-tui (9a69666) draws the board as its cells say: built. Its own: the right button on a card
+with a menu opens the menu, which the web's board does not name.
