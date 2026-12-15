@@ -178,6 +178,32 @@ The cells note in `code-editor.json`, from sokkel-tui's proposal c33 (open quest
   and underlined.
 - **Focus:** with focus in the bar the box keeps its focus edge; the active line, its number and the
   matching bracket wait for the text's focus. Escape closes the bar into the text.
+- **Folding** (proposal c89): the fold gutter two columns after the numbers, `chevron-down` on a
+  line a block opens on and `chevron-right` on one folded, in `foldGutter`'s ink, `foreground` under
+  the pointer, a press on the mark folding or unfolding. The blocks are sokkel-ui's: JSON's objects
+  and lists, the outermost that opens on the line; YAML's pairs, items and block scalars, and its
+  flow collections; none for SQL, shell, plain text or markdown. A folded row is the line to where
+  its block opens, the `ellipsis` on `foldPlaceholder`'s ground, and the line it ends on from there;
+  Left and Right step over it whole, and the caret landing inside opens it. Mod+. and Mod+Shift+.
+  are Ctrl+. and Ctrl+Shift+. where the terminal reports them.
+- **Wiki links** (c89): held is read from the pointer, Ctrl with its last move, press or drag over
+  the editor underlining each `[[link]]`, and Ctrl with a press following one.
+- **Completion** (c90): Ctrl+Space, a word typed or `[[` opens a box in `tooltip`'s paints under the
+  word, its edge two columns before it, over it where there is no room below; each row the label in
+  `completion`'s ink and its detail in `muted-foreground`, the chosen row on `completion`'s
+  `selected` paints, a deprecated one struck through. The order is CodeMirror's: what starts with
+  the typed letters first, then the boost, then the label. The chosen offer's docs are said in the
+  status line.
+- **Hover** (c90): a box over the word once the pointer has rested 300 ms by the app's clock, at
+  most 56 columns: a problem's message with its start edge in its tone, else a schema key's type
+  over its description, else the app's `hover`. The same words for the word at the caret are said in
+  the status line.
+- **Schema problems** (c91): placed as sokkel-ui places them, over a one-line value, else its key; a
+  missing property on the key of the object that lacks it; a key not allowed on itself; a document
+  that is not the language one mark where it stops being it. Errors, and a deprecated key a warning.
+  Completion puts a key in as sokkel-ui's does: in JSON quoted with its colon and its default or
+  `{}`, `[]` or `""`; in YAML with `: ` and its default, or a new line under it for an object or a
+  list.
 
 ## Renderer notes
 
@@ -194,7 +220,7 @@ As of 1a87987 there is no code editor.
 
 ## Where sokkel-tui differs today
 
-As of 83a2c31, partial. Built: the field, pane and line variants (line: one row, no gutter, Enter
+As of 0b8d41c, partial. Built: the field, pane and line variants (line: one row, no gutter, Enter
 runs, Tab moves focus); JSON, YAML, SQL and shell colored into the code-* colors by a small scanner,
 other languages in the text's ink; the line-number gutter (at least 5 columns) and activeLine; line
 and range marks in their tones, a lint gutter with a status dot, the message in the status line;
@@ -211,8 +237,25 @@ matches on searchMatch's rest ground and the current one on its selected ground,
 warning only in sixteen colors and without color; Ctrl+F, F3, Ctrl+G, Enter and Shift+Enter in the
 query, Enter in the replace field, replaced $ matches in the status line, Tab through the bar's
 controls and from the close into the text, Shift+Tab from the query leaving the editor. Left out as
-the cells note allows: all, with one selection range. Not built: the regexp switch, a find bar
-button's hover, the schema checks and their words, completion and hover, folding, and wiki links.
+the cells note allows: all, with one selection range. As its cells note reads them (c89, c90, c91):
+the regexp switch after match case, a query read by the regex crate a line at a time, its
+replacement filling $& and $1 to $99; a find bar button on searchButton's hover under the pointer;
+with folding the fold gutter's two columns (chevron-down, chevron-right, foreground under the
+pointer, a press folding or unfolding), a folded row with the ellipsis on foldPlaceholder's ground,
+JSON's objects and lists and YAML's blocks by indent, a folded block stepped over whole and opened
+where the caret lands in it, Ctrl+. and Ctrl+Shift+. where the terminal reports them; markdown
+colored by a small scanner, its [[links]] underlined while the pointer reports Ctrl over the editor
+and followed by Ctrl with a press (EditorEvent::Follow); with a schema, JSON and YAML checked as
+typed in the spec's words (CodeSchemaWords), an error or a deprecated key's warning placed as the
+web places it, the problems given to the app (CodeEditor::problems); completion on Ctrl+Space, a
+word typed or [[, from the schema's keys and values, the app's completions and the links, a key
+whose object requires keys put in as a snippet whose fields Tab and Shift+Tab go through; hover
+after 300 ms of the app's clock (CodeEditor::tick, HOVER_MS), the same words said in the status line
+for the word at the caret. Its own: markdown folds a heading's section, where sokkel-ui's markdown
+gives CodeMirror no blocks to fold. Not yet: bracket colors, indent guides, wrap, jq and jinja
+colored, Ctrl+D (the next occurrence), every block folded or unfolded, yamlVersion, YAML's tags,
+streams and complex keys, resolveSchema, onDocument, a shared document, keys, and a choice checked
+as the web checks it.
 
 ## Folding's keys
 

@@ -126,14 +126,15 @@ pointer rule; proposals c84 and c85).
   is drawn, none windowed, so a tree of tens of thousands of rows is slow; a screen reader can focus
   only the tree's one stop, egui having no focusable-but-not-tabbable widget, and reaches the other
   rows with the arrows.
-- sokkel-tui, as of 9a69666: built. One, several or no choices; query, search and lazy levels; row
+- sokkel-tui, as of 0b8d41c: built. One, several or no choices; query, search and lazy levels; row
   toggles and the row menu; rename (F2); moves by , . < >. As its cells note reads them (c84, c85):
   a row dragged off its cell carried inside a branch, after a leaf, before a row (over its indent
   and toggle) or to the top level's end below the rows, never into itself, the dragged row faint,
-  the drop line as the underline in the drop line's color (the row above's before a row), the
-  ring's box round a branch's row or its glyphs down the tree's sides, a closed branch held open
-  after 600 ms of the app's ticks (Tree::tick); order's bands and sorted for drags and keys alike
-  (TreeOrder); things from another part handed over by the app (Tree::drag_over, drop_on,
-  drag_leave, DragData) with onDrop (drops, TreeViewEvent::Drop), accepts and nodeOf (node_of); a
-  double click renaming, the right button opening the row menu, Ctrl and Shift with a press adding
-  one or a run.
+  the drop line as the underline in the drop line's color (the row above's before a row), the ring's
+  box round a branch's row or its glyphs down the tree's sides, a closed branch held open after 600
+  ms of the app's ticks (Tree::tick); order's bands and sorted for drags and keys alike (TreeOrder);
+  things from another part handed over by the app (Tree::drag_over, drop_on, drag_leave, DragData)
+  with onDrop (drops, TreeViewEvent::Drop), accepts and nodeOf (node_of); a double click renaming,
+  the right button opening the row menu, Ctrl and Shift with a press adding one or a run; its
+  visible rows the places a thing carried by the keyboard from another part reaches
+  (Tree::carry_targets, c94).

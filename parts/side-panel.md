@@ -113,10 +113,12 @@ meeting it in `teeEnd`, and the head keeps 1 column at its end (sokkel-tui's pro
   panelStrip in the shell, the sheet offers no other tab). Not yet: side left (a panel at the
   window's start draws no edge or resize edge at its end), resizable false, and minSize, maxSize and
   size as options.
-- sokkel-tui, as of c350c86: partial. The head with its tabs or title, level with the top bar from
-  lg, its end keeping 6 columns for the shell's panel toggle (1 in the sheet); the resize edge with
-  its keys and drag, the sheet over the page below lg, its words by message id (c14, c25). The
-  head's tabs as pane tabs (c60): upper case, the shown one underlined in primary; closable tabs (x,
-  Delete, Backspace); the add and more buttons; a left side. Not yet: the shell runtime does not
-  wire add and more (the part reports them as events for the app); over the page below lg the head
-  is the title, without the tabs, add and more.
+- sokkel-tui, as of 0b8d41c: built. The head with its tabs or title, level with the top bar from lg,
+  its end keeping 6 columns for the shell's panel toggle (1 in the sheet); the resize edge with its
+  keys and drag, the sheet over the page below lg, its words by message id (c14, c25). The head's
+  tabs as pane tabs (c60): upper case, the shown one underlined in primary; closable tabs (x,
+  Delete, Backspace); the add and more buttons; a left side. The shell's runtime wires add and more
+  (ShellApp::panel_add and add_panel_tab, panel_menu and panel_menu_row, the menu a dropdown under
+  more), their names said while they have focus; over the page below lg the sheet keeps the tabs,
+  add and more, and only the sheet the panel strip raises below md heads the panel with the shown
+  tab's title alone.
