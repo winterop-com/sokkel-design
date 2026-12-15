@@ -1260,7 +1260,7 @@
     "sceneCanvas.label": "3D viewport",
     "sceneCanvas.loading": "Loading the 3D view",
     "sceneCanvas.retry": "Try again",
-    "sceneCanvas.unavailable": "This browser cannot draw the scene, because WebGL is not available.",
+    "sceneCanvas.unavailable": "This view cannot draw the scene.",
     "schema.additional": "{property} is not a known property",
     "schema.const": "Expected {value}",
     "schema.deprecated": "deprecated",
