@@ -34,7 +34,26 @@ Sources: sokkel-ui `packages/core/src/components/Countdown.tsx`, `Countdown.shar
 - `left` (`countdown.left`): "{remaining} left", the bar's value text.
 - `ended` (`countdown.ended`): "Time is up".
 
+## In cells
+
+`bar` is two rows with no blank row between: the label in the body role in `muted-foreground` at the
+start, cut, and the time at the end a column at least after it; then the bar as the meter's track,
+`rule-heavy` in the fill's ground as far as the share left and in `muted` past it (the light `rule`
+without color); ended, all track. `ring` is one row: the ring in one cell, a column, the label cut,
+a column, the time. The ring is one glyph of `ring-levels` by the share left (none, a quarter, a
+half, three quarters, all) in the fill's ground, a share above none a quarter at least and one below
+all three quarters at most; in sixteen colors the partial rings are marks and keep their index. The
+time is the body role (500 is not bold in a cell). A terminal has no progressbar role: the value
+text is the app's to say in the status line. A renderer in cells keeps no clock: the app gives `now`
+each frame from its tick, and `onExpire` is heard once for each end (sokkel-tui's proposal c71).
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview), its own clock reading the time every 250 ms until the end.
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c71): bar, two rows, the label and
+  the time over the meter's track; ring, one row, the ring one cell by the share left; the time in
+  the body role, critical-ink in the last critical seconds, words.ended once over, the bar then all
+  track. The part keeps no clock: the app gives now each frame from its tick, and expired() answers
+  true once for each end (onExpire). The ring's glyphs are its own, the forms glyphs.json gives
+  ring-levels since c71.

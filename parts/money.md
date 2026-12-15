@@ -30,7 +30,25 @@ Sources: sokkel-ui `packages/core/src/components/Money.tsx`, `packages/core/src/
 
 - `was` (`money.was`): "Was {was}, now {now}": "Was $90.00, now $72.00".
 
+## In cells
+
+One row, never wrapped: the former, a column (6 px), then the sum. The former is struck through (the
+terminal's crossed-out attribute, which the ASCII set and no color keep) in `muted-foreground`, the
+sum after it in `foreground`; at rest the sum takes the ink of what holds it. Where the room is
+narrower than both the former is left out, and narrower than the sum the sum is cut at its end with
+the ellipsis. In the ASCII set the minus sign is a hyphen, a no-break space a space, and a mark that
+is not ASCII (`€`, `£`, `¥`) is written as the currency's code (`EUR 72.50`). A renderer with no
+`Intl` writes sums from locale data of its own (the marks, where the mark stands, the currencies'
+exponents, symbols and names): a locale it does not hold is written as en-US, and a currency's name
+it does not hold in the locale as its code. Whether the contract carries that data is open
+(sokkel-tui's proposal c64).
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview). The sums are written by `formatMoney` in `lib/money` on `Intl.NumberFormat`.
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c64): one row, the former struck
+  through before the sum and left out first where the room is short, the sum cut at its end; the
+  ASCII forms. A terminal has no Intl: its locale data is its own, en-US (the default), en-GB,
+  nb-NO, sv-SE, da-DK, de-DE and fr-FR, another tag read as en-US; only English writes the
+  currencies' names, another locale naming a currency by its code.

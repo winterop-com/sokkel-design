@@ -36,7 +36,21 @@ Sources: sokkel-ui `packages/maps/src/MapLayerToggle.tsx`, `packages/maps/src/co
 
 - Enter, Space (the button has focus): Shows the layer if it is hidden, hides it if it is shown.
 
+## In cells
+
+A map button: one row three columns wide, the layer's icon between the edge's glyphs, in its corner,
+on `map-layer-toggle.<rest|hover|on>.button`. Shown is the `on` paint, which sixteen colors draw in
+reverse video. Without color a shown toggle draws its face in reverse video, as a segmented's chosen
+option, and keyboard focus is then the ring's typed glyphs beside it rather than reverse video, so
+shown and focused stay apart; parts/map-area's button reads pressed so too. Enter or Space turns it;
+its name is said in the status line under focus or the pointer. `defaultVisible` is the app's own
+flag (sokkel-tui's proposal c74).
+
 ## Where each renderer stands
 
 - sokkel-egui: As of 9bb6d83: no such part.
-- sokkel-tui: As of 3c101e9: no such part.
+- sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c74): a map button three columns
+  wide, the layer's icon between the edge's glyphs, in its corner; shown on the on paint, reverse
+  video in sixteen colors, and without color its face in reverse video with focus the ring's typed
+  glyphs beside it; Enter or Space turns it, its name said in the status line. visible is the app's
+  to hold.

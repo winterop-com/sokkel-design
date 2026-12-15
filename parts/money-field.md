@@ -29,7 +29,24 @@ number-field's words under its message ids; `under`, `over` and `use` are said w
 currency ("Enter $500.00 or less"), and `places` with the currency's decimals ("Enter at most 2
 decimals").
 
+## In cells
+
+parts/number-field's control in cells, one row at every size, the stepper a column each at its end
+and `Use {bound}` on Enter at the issue mark. The currency's mark is its prefix or suffix where the
+locale puts it, a column from the number, in `muted-foreground`; a negative sum takes the minus
+sign, a hyphen in ASCII. What is typed reads in the locale's marks (parts/money's cells): its
+decimal mark, its group mark between groups of three, any space for a spaced group, a minus or a
+hyphen. A sum finer than one minor unit is said with `numberField.places` (`numberField.whole`
+without decimals), and a bound as money writes it (`Enter $500.00 or less`, `Use $500.00`)
+(sokkel-tui's proposal c65).
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview), as NumberField with `places` set to the exponent.
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of d7c4a6c: built. As parts/number-field in cells (c43) in minor units (c65): the
+  currency's mark the prefix or suffix where the locale puts it, in mark's paint, a column from the
+  number; the minus sign, - in ASCII; what is typed read in the locale's marks; a sum finer than one
+  minor unit said with numberField.places (numberField.whole for a currency without decimals) and a
+  bound with its currency, from the number field's places and bound words. The locale as money's
+  (c64).

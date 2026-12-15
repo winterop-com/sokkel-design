@@ -56,7 +56,29 @@ Sources: sokkel-ui `packages/maps/src/MapArea.tsx`, `packages/maps/src/MapArea.s
 - `move` (`mapArea.move`): "Move the area"
 - `radius` (`mapArea.radius`): "Radius"
 
+## In cells
+
+Its button is a map button, `square-dashed` for a box and `circle-dashed` for a circle, pressed
+while drawing on `map-area.drawing.button`; `drawing` is among the states
+`colorDepth.ansi16.reverse` lists, so in sixteen colors the pressed button reads as the ruler's `on`
+does, and without color it reads as a shown layer toggle. The area's edge is a heavy line in
+`map-selection`: a box with the heavy box's corners and sides, a circle its 64 steps stepped through
+cells; the 4 px casing is a blend and is not drawn. The inside takes the area's flat ground in
+24-bit and 256 colors and none in sixteen or without color (`mapWash`). A handle is one cell on
+`card` in its edge's ink, a box's corners `swatch` and the rest `status-dot`, hidden while drawing;
+focus is the ring's glyphs beside it. A handle moves a cell a press of an arrow, the larger step
+three columns and two rows (Shift with an arrow, PageUp, PageDown, Home and End); Delete or
+Backspace clears the area. A drag draws once it leaves the cell it pressed. The pointer's shape over
+a handle is the terminal's (sokkel-tui's proposal c76).
+
 ## Where each renderer stands
 
 - sokkel-egui: As of 9bb6d83: no such part.
-- sokkel-tui: As of 3c101e9: no such part.
+- sokkel-tui, as of d7c4a6c: partial. As its cells note reads it (c76): the button a map button with
+  square-dashed or a dashed circle (its own ◌, ASCII o, the forms glyphs.json gives circle-dashed
+  since c76), pressed while drawing; the edge a heavy line in map-selection, a box in the heavy box
+  glyphs and a circle's 64 steps through cells, no casing; the inside's flat ground but in sixteen
+  colors and without color; the handles swatch and status-dot, focus the ring's glyphs beside them;
+  a cell an arrow's step, three columns and two rows the larger; Enter in the middle; a drag once it
+  leaves its cell. Not yet: in sixteen colors the drawing button in reverse video; its state is
+  carried by its primary edge alone.

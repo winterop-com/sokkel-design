@@ -27,7 +27,20 @@ Sources: sokkel-ui `packages/maps/src/MapNote.tsx`.
 
 - rest: The note is shown.
 
+## In cells
+
+In its corner, a column in from the side and no row from the edge, as the map's controls stand: one
+row a line of its words, wrapping at the map's width less two columns, as wide as its words on one
+line otherwise. Padded a column across and no row down; the app's icon in `muted-foreground` a
+column before the words, which are in `card-foreground` on the note's flat `card` ground. Its 1 px
+ring is the one-row edge in its pad cells, down every row, in the ring's flat color; the shadow is
+not drawn. A terminal has no live region, so the words are said by the app's own means (sokkel-tui's
+proposal c73).
+
 ## Where each renderer stands
 
 - sokkel-egui: As of 9bb6d83: no such part.
-- sokkel-tui: As of 3c101e9: no such part.
+- sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c73): in its corner, one row a line
+  of its words wrapping at the map's width less two columns, a column of pad across, the app's icon
+  a column before the words, on the note's flat ground with its ring as the one-row edge down every
+  row; no shadow. Its words are said by the app's own means.

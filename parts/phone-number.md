@@ -31,7 +31,23 @@ Sources: sokkel-ui `packages/core/src/components/PhoneNumber.tsx`, `PhoneNumber.
 
 - `call` (`phoneNumber.call`): "Call {phone}", the link's name.
 
+## In cells
+
+One row: the glyph in `muted-foreground`, a column (6 px), the number in `foreground`, never cut.
+The dotted rule under the number is the cell's one underline, in the ink's color; under the pointer
+the number is in `primary-ink`, still underlined; `plain` draws neither and is no stop. Keyboard
+focus is `focus-ring-start` and `focus-ring-end` beside the link's ends (reverse video without
+color). Enter hands the app the `tel:` address, which a terminal cannot dial itself, and the status
+line says `words.call` with the number while it has focus. glyphs.json has no phone glyph yet: `☎`
+is an emoji code point an emoji font may draw two cells wide, as `▶` is, so the glyph is the
+renderer's own until one is chosen (sokkel-tui's proposal c69).
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c69): one row, the glyph, a column
+  and the number, never cut; the number underlined in its ink, in primary-ink under the pointer;
+  plain neither; focus the ring beside its ends, reverse video without color; Enter hands the app
+  the tel: address, the status line saying words.call with the number. Its glyph is its own (☎,
+  ASCII T) until glyphs.json has one.

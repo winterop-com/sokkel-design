@@ -33,7 +33,24 @@ Sources: sokkel-ui `packages/core/src/components/Shell.tsx` (`ShellPanel`), `She
 - `show` (`shellPanel.show`): "Show the details".
 - `hide` (`shellPanel.hide`): "Hide the details".
 
+## In cells
+
+A renderer with no mounting reads "while it is mounted" as "while it is handed": the screen shown
+hands its panel each frame it is drawn, with an id that names it, and none once it has none. While
+the same id is handed it is one panel, as one mounted `ShellPanel` is; a new id is a new panel, and
+one the shell holds starts again as the shell starts its own, open from lg (120 columns) and closed
+below, as sokkel-ui's shell starts over when another `ShellPanel` claims the box. While one is
+handed the toggle is drawn, named `words.hide` while the panel is open and `words.show` while it is
+closed. With `open` the screen holds it, the toggle, Escape on the sheet, a press beside it and a
+strip tab heard as `onOpenChange`; `defaultOpen` is the screen's own flag. The panel is 40 columns
+as a column (sokkel-tui's proposal c72).
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, sokkel-tui: not built yet.
+- sokkel-egui: not built yet.
+- sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c72): a hook the runtime asks each
+  frame (ShellApp::shell_panel), the screen shown answering with its panel, an id, open or none, its
+  width and its words; while one is handed the toggle is drawn and named words.hide or words.show;
+  with open the screen holds it and hears onOpenChange, else the shell holds it, open from lg, for
+  as long as the same id is handed; the column 40 wide. defaultOpen is the app's own flag.
