@@ -67,7 +67,8 @@ nearest wins a shared cell. An axis is the cells from the middle toward its posi
 color: `rule` across, the box's down, `line-rising` and `line-falling` on a slant. The label is the
 row under the face in the help role with `edge-start` and `edge-end` in `border`; the gizmo widens
 to it. Tab moves through the ends farthest first, with `focus-ring-start` and `focus-ring-end`
-beside the focused one; the status line says the view's word. A renderer with no camera turns it by
+beside the focused one; the status line says the view's word. A press let go on an end looks down
+its axis, the web's click on its button (proposal c88). A renderer with no camera turns it by
 the view's direction (proposal c55).
 
 ## In sokkel-ui only
@@ -78,6 +79,9 @@ the view's direction (proposal c55).
 ## Where each renderer stands
 
 - sokkel-egui: As of 512295a: no such part.
-- sokkel-tui, as of 3c101e9: partial. The spec's projection on a disc of cells, the ends and axis
-  lines, the view's word under it, Tab farthest first, Enter, Space or a press looks down an axis,
-  hover. Not yet: dragging to turn it.
+- sokkel-tui, as of 9a69666: built. The spec's projection on a disc of cells, the ends and axis
+  lines, the view's word under it, Tab farthest first, Enter, Space or a press let go on an end
+  looks down its axis, hover. Its own (c88): the face dragged turns the camera as an orbit does, 15
+  degrees a column across and 30 a row up and down, short of the poles, counted from the turn the
+  press found and handed out (GizmoEvent::Turn) for the app to give back as orientation with the
+  view persp.

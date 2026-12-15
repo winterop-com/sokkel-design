@@ -6,6 +6,21 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- cells, from sokkel-tui's proposals c84 to c88: a pointer rule in index.json's cells rules (a
+  double click by the renderer's clock, a press on the same cell within 500 ms; Mod and Shift with
+  a press where the terminal sends them, a key kept for the same act; the right button the part's
+  while the mouse is captured; a drag once the pointer leaves the pressed cell, a press let go on
+  it a click; a drag between parts meeting in the app). Notes for dock-layout (a tab dragged by
+  the pointer, a double click on a tab maximizing and on an edge resetting the size, the layout
+  kept under dock-layout.<id> where the app keeps its look), tree (a drag's place in one row: inside
+  a branch, after a leaf, before a row over its indent and toggle, the top level's end below the
+  rows; the row above's underline for a drop before a row; the faint dragged row; the hold timed by
+  the app's clock; a double click renaming, the right button opening the row menu, modifiers with a
+  press), asset-grid (a double click opening, modifiers with a press, a tile or row dragged out as
+  kind asset), board (the column's foot row, a card carried into another lane by Up and Down, a
+  card opening on a press let go on it, the pointer's drag) and axis-gizmo (an end looking down its
+  axis on a press let go on it). Records sokkel-tui as of 9a69666.
+
 - cells, from sokkel-tui's proposals c77 to c83: notes for segmented (md below breakpoint-md the
   grid two options wide, an odd last option spanning both, the app giving the part the window's
   width class), reference-field (loadOptions: the field asks the app between frames and lists what

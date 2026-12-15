@@ -113,13 +113,20 @@ and a PDF, `file-code`, `file-archive`, `blend`, `file-music`, `file-terminal`, 
 `cloud-sun`, `file`). Focus is `focus-ring-start` and `focus-ring-end` beside the current tile on
 each of its rows, and the status line says the label, the name and the kind. The list is
 parts/table's list variant: the box (`checkbox-on`, `checkbox-off`), the kind's icon, the name and
-the kind's word. A terminal's pointer reports no double click and no modifier with a press: a press
-chooses alone, Enter opens, Space adds or takes away, Shift with the arrows chooses the run
-(proposal c52).
+the kind's word. A press chooses alone and a double click opens (index.json's pointer rule); Ctrl
+and Shift with a press add one or the run where the terminal sends them, and Enter opens, Space adds
+or takes away, Shift with the arrows chooses the run (proposal c52). With `draggable` a tile or a
+list row dragged off its cell is carried, `faint` in its place, the status line its name, and the
+drag handed out as kind `asset` for the app to give the part under the pointer (proposal c86).
 
 ## Where each renderer stands
 
 - sokkel-egui, as of 72342c8: partial. AssetGrid and AssetTile draw the grid and the list views with the view switch, tile sizes, kind icons and pictures (the list's 16 across), one or several chosen (a press, Cmd one more, Shift the run, the arrows with Shift, Space, Cmd+A), open on a double click or Enter, a tile or a list row dragged out as a DragData of kind asset, the grip reached by Tab from its tile that picks the asset up from the keyboard (Space or Enter, the arrows from one drop target to the next, Space or Enter to let go, Escape to put it back; a target takes it through carry_target, as Tree's drops do), the toolbar and the empty state. Not yet: the thumb's kind icon is drawn at the icon font's one stroke, not thin: Lucide is drawn from its font in egui, whose glyphs carry no stroke width.
-- sokkel-tui, as of 3c101e9: partial. Tiles or a list, the view switch and the toolbar in the bar,
+- sokkel-tui, as of 9a69666: partial. Tiles or a list, the view switch and the toolbar in the bar,
   the kinds' icons, the pictures' cells handed to the app, one or several chosen by keys and a
-  press, Enter opens, scrolling. Not yet: dragging an asset, double click, presses with a modifier.
+  press, Enter opens, scrolling. As its cells note reads them (c84, c86): a double click opening,
+  Ctrl and Shift with a press adding one or the run; draggable, a tile or a list row dragged off its
+  cell, faint in its place, the status line its name, handed out (AssetEvent::Carry, Drop) with what
+  it carries (AssetGrid::drag_data, kind asset) for the app to give the part under the pointer (a
+  tree's drag_over and drop_on). Not yet: the grip that picks an asset up from the keyboard and
+  carries it to another part's target.

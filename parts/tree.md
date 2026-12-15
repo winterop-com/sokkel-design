@@ -94,12 +94,21 @@ column at the end. The chosen row is in reverse video without color. The label i
 or in the middle keeping at least four characters of the head, and said whole in the status line
 on focus. The match is underlined too where its wash does not show. Row toggles are three columns
 each; the actions button (`ellipsis`) stands in the last three columns on hover, focus or an open
-menu, and is a tab stop after the toggles, the right-click's menu not being a terminal's. Rename is
-F2 or the menu's Rename, the label's room a text field's control, a refusal a box under the row.
-`,` and `.` move a row a place, `>` into the branch above and `<` out beside its parent. The
-loading, failed (a stop of its own) and empty rows and the note are drawn as the tree select's.
-The drop line is the row's underline in `primary`, the drop inside a box in `ring` round the
-branch's row. Only the rows in view are drawn (proposal c48).
+menu, and is a tab stop after the toggles, as a terminal has no context-menu key; the right button
+opens the menu where the mouse is captured. Rename is F2, the menu's Rename or a double click, the
+label's room a text field's control, a refusal a box under the row. Mod (Ctrl) and Shift with a
+press add one or a run where the terminal sends them. `,` and `.` move a row a place, `>` into the
+branch above and `<` out beside its parent. The loading, failed (a stop of its own) and empty rows
+and the note are drawn as the tree select's. Only the rows in view are drawn (proposal c48).
+
+A drag lands by where the pointer is in its one row, the web's quarters having no cell form: over a
+branch's row inside it, over a leaf's after it, over a row's indent and toggle before it, and below
+the rows at the top level's end. The dragged row is `faint`. The drop line is the row's underline in
+`primary`, the row above's for a drop before a row, as a cell draws no overline; the drop inside is
+a box in `ring` round the branch's row, or the ring's glyphs down the tree's sides for the top
+level. A closed branch held opens after `openAfter` by the app's clock. A thing from another part
+is handed to the tree by the app, `accepts` and `nodeOf` reading it as on the web (index.json's
+pointer rule; proposals c84 and c85).
 
 ## Where the other renderers differ today
 
@@ -117,6 +126,14 @@ branch's row. Only the rows in view are drawn (proposal c48).
   is drawn, none windowed, so a tree of tens of thousands of rows is slow; a screen reader can focus
   only the tree's one stop, egui having no focusable-but-not-tabbable widget, and reaches the other
   rows with the arrows.
-- sokkel-tui, as of edede76: partial. One, several or no choices; query, search and lazy levels; row
-  toggles and the row menu; rename (F2); moves by , . < >. Not yet: drag moves, order, onDrop,
-  accepts, nodeOf; double- and right-click; modifiers with a press.
+- sokkel-tui, as of 9a69666: built. One, several or no choices; query, search and lazy levels; row
+  toggles and the row menu; rename (F2); moves by , . < >. As its cells note reads them (c84, c85):
+  a row dragged off its cell carried inside a branch, after a leaf, before a row (over its indent
+  and toggle) or to the top level's end below the rows, never into itself, the dragged row faint,
+  the drop line as the underline in the drop line's color (the row above's before a row), the
+  ring's box round a branch's row or its glyphs down the tree's sides, a closed branch held open
+  after 600 ms of the app's ticks (Tree::tick); order's bands and sorted for drags and keys alike
+  (TreeOrder); things from another part handed over by the app (Tree::drag_over, drop_on,
+  drag_leave, DragData) with onDrop (drops, TreeViewEvent::Drop), accepts and nodeOf (node_of); a
+  double click renaming, the right button opening the row menu, Ctrl and Shift with a press adding
+  one or a run.
