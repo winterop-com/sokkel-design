@@ -6,6 +6,10 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- shell: `phoneNav` (`drawer`, the default, or `tabs`) and `phoneTabs` (4): below 768 the rail's
+  first places also stand as a tab bar along the window's foot, above the safe-area inset, fed from
+  the rail's own groups; the word `places` (`shell.places`).
+
 ## 0.41.7
 
 - map-area (preview), new: an area drawn on a map and adjusted by hand in the selection's ink, a box
