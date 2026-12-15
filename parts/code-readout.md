@@ -60,9 +60,8 @@ status line says `words.copy`, then `words.copied` (sokkel-tui's proposal c70).
   wrapping between them, said one character at a time; the note (text.xs, the help text in a tile)
   in muted-foreground; expired faint without the copy button; copy(false); Tile on card with a
   border-strong edge, radius-surface, padded 16.
-- sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c70): a column with no blank rows,
+- sokkel-tui, as of fe1be36: built. As its cells note reads it (c70): a column with no blank rows,
   the label row with words.expired and the copy button, the code in the statistic role (lg drawn as
   md, a cell having one size) with groups a column apart and wrapping between them, the note; the
   tile in border-strong on card; the copy button the one stop, Enter or Space handing the app the
-  code, the status line saying words.copy, then words.copied. Its copy glyph is its own, ⧉ (ASCII
-  c), the forms glyphs.json gives copy since c70.
+  code, the status line saying words.copy, then words.copied. Its copy glyph is glyphs.json's copy.
