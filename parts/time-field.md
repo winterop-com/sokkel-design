@@ -5,7 +5,7 @@ value is a time on the wall clock with no zone, `HH:mm` (or `HH:mm:ss` with `sec
 clock. `930`, `9.30` and `9:30 pm` all read: hours, minutes and seconds split by `:` or `.`, or typed
 as digits in a row, and a period word at the end (or its first letter) reads the hour on a 12-hour
 clock whichever clock the field writes. What reads is written again on the field's clock once the
-field is left; text that is not a time keeps the value as it was and is said once the field is left.
+field is left; text that is not a time makes the value null and is said once the field is left.
 A time outside `min` and `max` is kept and said at once, with an action that puts in the bound, and
 the list offers only the times between them, every `step` minutes from midnight. `zone` names the
 zone after the input, as words only. An optional field that holds a time empties with a clear

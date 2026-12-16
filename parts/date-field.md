@@ -3,7 +3,7 @@
 A date typed in one format, with a calendar beside it to pick from. The value is a day with no time
 and no zone, `YYYY-MM-DD`, whatever `format` the field is written in. What is typed is read by that
 format alone (a pasted ISO date always reads) and written in it again once the field is left; text
-that is not a date keeps the value as it was and is said once the field is left. A date outside
+that is not a date makes the value null and is said once the field is left. A date outside
 `min` and `max` is kept and said at once, with an action that puts in the bound, and the calendar
 offers none. An optional field that holds a date empties with a clear button. The label, help and
 issue mark are [parts/text-field](text-field.md)'s, so the form never changes height (principle

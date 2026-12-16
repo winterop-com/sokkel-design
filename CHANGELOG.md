@@ -6,6 +6,11 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- date-field, time-field, number-field, money-field and color-field: text that does not read makes
+  the value null (none) rather than keep the last value that read, so a form never sends a value the
+  field shows as wrong (sokkel-ui #1127). An app that keeps its last value rather than
+  take null leaves the text as typed.
+
 ## 0.42.1
 
 - text-field, select, date-field, time-field, period-picker and tree-select, from sokkel-egui's
