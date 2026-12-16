@@ -14,7 +14,8 @@ Sources: sokkel-ui `packages/core/src/components/DataTable.tsx` (`DataTableProps
 
 **frame**, then the **bar** (search, tools, count, sort menu in the grid view, Table/Grid switch,
 **columns button**, which opens the **columns menu**), which becomes the **selection bar** while
-rows are selected. Under it the **head** row, which stays put while the rows scroll. Then the
+rows are selected. An empty table (no rows, neither loading nor failed) whose bar would hold only the
+columns button draws no bar, unless `bar` is true. Under it the **head** row, which stays put while the rows scroll. Then the
 **rows**: a select box, the cells (the first stays put while rows scroll sideways, led by a row's
 **grip** while the rows reorder) and a menu button at the end. **Group heads**, a row's
 **detail**, **placeholder** rows, the **empty** line or the **failure**, and the **foot** (count,
