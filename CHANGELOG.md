@@ -6,6 +6,15 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- segmented: `optionWidth`, `equal` (the default, every labelled option as wide as the widest label)
+  or `content` (each as wide as its own label, every label with the same padding, for labels of very
+  different lengths; with `fill` or on a wrapped line every option grows by the same amount).
+  Records sokkel-egui and sokkel-tui drift.
+- status-wall: a tile's `detailLines`, how many lines its detail may take before it is cut, 1 by
+  default. Records sokkel-egui and sokkel-tui drift.
+- table: an empty table (no rows, neither loading nor failed) whose bar would hold only the columns
+  button draws no bar, unless `bar` is true. Records sokkel-egui and sokkel-tui drift.
+
 ## 0.42.1
 
 - text-field, select, date-field, time-field, period-picker and tree-select, from sokkel-egui's
