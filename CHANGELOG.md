@@ -6,6 +6,8 @@ of their own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+## 0.42.1
+
 - text-field, select, date-field, time-field, period-picker and tree-select, from sokkel-egui's
   proposals f16 to f25: a field in a row of parts takes the width the row's layout gives it (f16); a
   select's trigger may keep the focus while the select holds the highlight, the row named to
