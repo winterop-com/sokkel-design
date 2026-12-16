@@ -20,7 +20,7 @@ Sources: sokkel-ui `packages/core/src/components/NumberField.tsx`, `packages/cor
 
 ## Options
 
-- `value`: The number, or null for none; held from outside with onValueChange, or started at defaultValue.
+- `value`: The number, or null for none, or for text that does not read, so a form never sends a value the field shows as wrong; held from outside with onValueChange, or started at defaultValue.
 - `min`: The lowest number allowed: one under it is kept and said, with an action that puts in the bound. Steps and scrubs stop at it.
 - `max`: The highest number allowed, as min is the lowest.
 - `step`, `1` by default: How far an arrow key, the stepper and a pixel of scrub move the number; the steps fall on a grid from min, or from 0.
