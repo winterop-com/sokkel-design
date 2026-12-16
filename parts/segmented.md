@@ -2,7 +2,8 @@
 
 A choice from a small fixed set, drawn as one control with every option in view: a group of
 pressed buttons, the chosen one marked by the variant's look. Every option takes an equal share, as
-wide as the widest label; `fill` stretches the control to its container, and where the room is
+wide as the widest label, or with `optionWidth="content"` is as wide as its own label, every label
+with the same padding; `fill` stretches the control to its container, and where the room is
 narrower than the options they wrap onto more lines, each shared out evenly, so the control never
 overflows. An option may carry a dot, an icon, a count and a hint, stand as its icon alone, or be
 off on its own. `sm` is a settings row's or a toolbar's control; `md` stands beside a form field at
@@ -10,7 +11,7 @@ its height and becomes a grid two wide on a phone. The structured spec is
 [`segmented.json`](segmented.json).
 
 Sources: sokkel-ui `packages/core/src/components/Segmented.tsx` (`Segmented`, `SegmentedProps`,
-`Segment`, `SegmentedVariant`), `ui/tooltip.tsx` and `lib/finger.ts` (the hint's tooltip and its
+`Segment`, `SegmentedVariant`, `SegmentedOptionWidth`), `ui/tooltip.tsx` and `lib/finger.ts` (the hint's tooltip and its
 finger hit area); stories in Patterns/Controls.
 
 ## Anatomy
@@ -18,7 +19,7 @@ finger hit area); stories in Patterns/Controls.
 | Piece | What it is |
 |---|---|
 | frame | The group, named by `label` (role group), in the variant's frame. track: `muted` with a 1px `border` edge (`background` and `border-strong` in dark), `radius-control`, 1 inside its edge. tint: no frame, the options 2 apart. outline: a 1px `border-strong` edge and dividers, `radius-control`, clipping. solid: a 1px `border` edge, `radius-control`, clipping. At sm as wide as its options, or its container's width with `fill`; at md a row at least `density.control` tall from breakpoint-md, and below it a grid two wide filling the row |
-| option | A button, pressed while it is the value, its face centred. At sm every labelled option is as wide as the widest labelled face (the faces laid over each other in one cell, nothing measured), at least a finger tall below breakpoint-md and from it `density.control-sm` less the frame's edge and inset. At md the options share the row from breakpoint-md, at least `density.control-sm` tall; below it each cell is a finger tall, an odd last option spanning both |
+| option | A button, pressed while it is the value, its face centred. At sm every labelled option is as wide as the widest labelled face (the faces laid over each other in one cell, nothing measured); with `optionWidth` `content` each is as wide as its own face and its padding, and with `fill` or on a wrapped line every option grows by the same amount, so the room around every label stays equal; at least a finger tall below breakpoint-md and from it `density.control-sm` less the frame's edge and inset. At md the options share the row from breakpoint-md, at least `density.control-sm` tall; below it each cell is a finger tall, an odd last option spanning both |
 | face | Its dot, its icon, its label, its count, 6 apart; with `iconOnly` the icon alone |
 | dot | parts/dot at sm (6 across) in the option's `dot` color, before the label |
 | icon | The option's icon at 14, in its ink |
@@ -30,7 +31,9 @@ finger hit area); stories in Patterns/Controls.
 
 `label`, `id`, `value` with `onValueChange`, `options` (`{ value, label, disabled?, hint?, count?,
 dot?, icon?, iconOnly? }`), `size` (`sm` default, `md`), `variant` (`track` default, `tint`,
-`outline`, `solid`), `fill` (off), `disabled` (off).
+`outline`, `solid`), `optionWidth` (`equal` default: every labelled option as wide as the widest
+label; `content`: each as wide as its own label with the same padding, for labels of very different
+lengths), `fill` (off), `disabled` (off).
 
 ## Sizes
 

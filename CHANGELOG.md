@@ -8,8 +8,17 @@ of their own (D4); a change to a part is a line here under its name.
 
 - date-field, time-field, number-field, money-field and color-field: text that does not read makes
   the value null (none) rather than keep the last value that read, so a form never sends a value the
-  field shows as wrong (sokkel-ui #1127). An app that keeps its last value rather than
-  take null leaves the text as typed.
+  field shows as wrong (sokkel-ui #1127). An app that keeps its last value rather than take null leaves the
+  text as typed.
+
+- segmented: `optionWidth`, `equal` (the default, every labelled option as wide as the widest label)
+  or `content` (each as wide as its own label, every label with the same padding, for labels of very
+  different lengths; with `fill` or on a wrapped line every option grows by the same amount).
+  Records sokkel-egui and sokkel-tui drift.
+- status-wall: a tile's `detailLines`, how many lines its detail may take before it is cut, 1 by
+  default. Records sokkel-egui and sokkel-tui drift.
+- table: an empty table (no rows, neither loading nor failed) whose bar would hold only the columns
+  button draws no bar, unless `bar` is true. Records sokkel-egui and sokkel-tui drift.
 
 ## 0.42.1
 

@@ -1,6 +1,6 @@
 # Status wall
 
-A wall of data sources for a screen across a room. Each tile is one source: its name under a quiet caption, its status as a word with a dot, one large figure with its unit, a line of detail, its freshness, and its readings over time faint along the foot. The status colors the tile's edge and a glow under it: good while up, warning while degraded, critical and slowly pulsing while down, no color and a hollow dot while unknown. The wall fills each row with as many tiles as fit (at most columns) and wraps, never scrolling sideways; with fill the tiles given share a row that has room for more. The structured spec is [`status-wall.json`](status-wall.json).
+A wall of data sources for a screen across a room. Each tile is one source: its name under a quiet caption, its status as a word with a dot, one large figure with its unit, a line of detail (more with detailLines), its freshness, and its readings over time faint along the foot. The status colors the tile's edge and a glow under it: good while up, warning while degraded, critical and slowly pulsing while down, no color and a hollow dot while unknown. The wall fills each row with as many tiles as fit (at most columns) and wraps, never scrolling sideways; with fill the tiles given share a row that has room for more. The structured spec is [`status-wall.json`](status-wall.json).
 
 Sources: sokkel-ui `packages/core/src/components/StatusWall.tsx`, `packages/core/src/components/Dot.tsx`, `packages/core/src/components/Chip.tsx`, `packages/core/src/components/Freshness.tsx`.
 
@@ -20,7 +20,7 @@ Sources: sokkel-ui `packages/core/src/components/StatusWall.tsx`, `packages/core
 | figure | With value or unit: the value at text.statistic in tabular figures, cut to one line, and its unit at text.sm in muted-foreground, on one baseline, 6 apart. |
 | value | The figure's value: text.statistic in tabular figures, cut to one line. |
 | unit | The figure's unit after its value, on one baseline: text.sm in muted-foreground. |
-| detail | With detail: one line at text.help in muted-foreground, cut with an ellipsis. |
+| detail | With detail: at text.help in muted-foreground, at most detailLines lines (one by default), the last cut with an ellipsis. |
 | foot | With updatedAt: the freshness (parts/freshness) at the end of a line pushed to the tile's foot. |
 | series | With series: the readings as a line across the tile's whole width, 32 tall, flush with its foot and sides: values spaced evenly, the lowest 1 above the foot and the highest 1 below the top, inset by 1 so the stroke is never cut, the line 1.5 thick in the status color at 70 percent over an area in it at 12 percent. Equal values, or one, are a level line through the middle. |
 
@@ -36,7 +36,8 @@ Sources: sokkel-ui `packages/core/src/components/StatusWall.tsx`, `packages/core
 - `icon`: The tile: drawn before the name.
 - `value`: The tile's one figure, such as its latency.
 - `unit`: The figure's unit.
-- `detail`: The tile: one line under the figure, such as why it is degraded.
+- `detail`: The tile: a line under the figure, such as why it is degraded.
+- `detailLines`: The tile: how many lines the detail may take before it is cut with an ellipsis, 1 by default; 2 lets a long or translated detail wrap onto a second line.
 - `series`: The tile: readings over time, oldest first, drawn along its foot.
 - `seriesLabel`: What the series shows, for a screen reader; without it the series is decoration.
 - `flag`: The tile: a small chip at the head's end, such as Simulated.
