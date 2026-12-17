@@ -30,7 +30,7 @@ over a video (lower third, chapter badge), the 3D
 viewport (scene canvas, viewport overlay, axis gizmo, transform tools and transform space), and
 walls (status wall, alert ticker, departure board, line badge, service notice). The patterns are the
 shell, the prompt (a dialog asking for one value) and the kiosk (the frame of a wall or kiosk view).
-All of it is at the contract version `index.json` names, which moves in lockstep with sokkel-ui
+All of it is at the contract version `index.json` names, whose minor the renderers share
 (`CHANGELOG.md`). Every word a part says carries its message id, and the contract carries
 sokkel-ui's ICU catalogs (`messages/en.json`), so one translation serves every renderer. sokkel-ui
 checks its components against a pinned copy of the specs (`src/parts.test.ts`); sokkel-egui builds
@@ -325,12 +325,15 @@ colors. The only token lookups left are those outside a spec's paints (`tokens.c
 
 ## Versions and status
 
-**One contract version, in lockstep with sokkel-ui** (D3, D4). `index.json`'s `version` is the
-sokkel-ui release the contract ships in. Before 1.0 a breaking change moves the minor,
-as sokkel-ui's does. sokkel-egui and sokkel-tui state the sokkel-ui version whose contract it meets. Parts have
-no version of their own; `CHANGELOG.md` says what each version changed, part by part. When the
-version moves on main, `.github/workflows/release.yaml` tags that commit `vX.Y.Z` and releases it
-with that version's changelog section.
+**One release train** (D3, D4). The contract and its renderers, sokkel-ui, sokkel-tui and
+sokkel-egui, share the minor version. A contract minor starts a train: the contract is tagged
+first, then each renderer releases `x.y.0` against it the same day, naming the sokkel-design commit
+it meets. Patch versions are each repository's own: a contract patch needs no renderer release, and
+a renderer's patch needs no contract release. Before 1.0 a breaking change in the contract or in any
+renderer moves the whole train to the next minor, the contract first. sokkel-rs keeps its own
+versions. Parts have no version of their own; `CHANGELOG.md` says what each version changed, part by
+part. When the version moves on main, `.github/workflows/release.yaml` tags that commit `vX.Y.Z`
+and releases it with that version's changelog section.
 
 **Status.** Nothing in the contract is a draft (owner's rule): every part and pattern is `stable`
 or `preview`, in its file and in `index.json`, and `check.py` fails any other. `stable` means the
