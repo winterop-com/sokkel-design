@@ -46,7 +46,14 @@ its foot (sokkel-tui's proposal c111).
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui: not built yet.
+- sokkel-egui, as of d501ba6: built. PictureSlide::new() with texture (a texture the app loaded and
+  its size), picture (the app's own drawing in the picture's place), alt, fit, kicker, headline,
+  tone, size and open: the picture fills the stage's canvas, covering it cut to its middle
+  (PictureFit::Cover) or whole inside it on the terminal ground (Contain, fit_picture); alt is said
+  as an image to a screen reader; a LowerThird with the kicker and headline over its lower start
+  corner, kept above what the stage holds at its foot, from a two-step slide's second step or as
+  open says, and none without a headline. In src's place the app hands a texture it loaded, as
+  egui's core loads no pictures by address (proposal f34).
 - sokkel-tui, as of 6c966a1: built. As its cells note reads it (c111): PictureSlide, the app's
   picture drawn by the app in the stage's cells (drawn), fit handed to it (fitting); without one,
   the alt text centered in terminal-muted, wrapped to three quarters, in a rounded frame of

@@ -111,30 +111,23 @@ reason, and the body.
 
 ## Where sokkel-egui differs today
 
-As of 7cd68d3, partial. Drawn: the box at sm to xl widths held to the window, the edge and
+As of d501ba6, partial. Drawn: the box at sm to xl widths held to the window, the edge and
 elevation-dialog, title and description, the header bar under the title, a body that scrolls, the
 status line, the footer band with its note at the start and the issue count before the verbs, the
 phone sheet (fit_on_phone keeps a DialogShell a box), the corner close, dismissible and
 close_on_outside_press; the body's first control takes the focus the frame after opening (proposal
-f5), or the confirm with focus_confirm, and the focus goes back to the opener on closing;
-DialogShell (Cancel, Back, an other answer, a shut confirm with why) and ConfirmDialog with
-busy-release. Not yet: more than one other answer, the verbs wrapping a line each, busy on
-DialogShell's confirm, finalFocus given or false, and the nested shade (settings-dialog draws its
-own).
+f5), or the confirm with focus_confirm, and the focus goes back to the opener on closing, or where
+final_focus says (a widget, or nowhere with None); the nested shade (shade/40) over the box while a
+dialog it opened stands over it, from the frame after that one opens (proposal f48). DialogShell:
+Cancel, Back, an other answer, actions as many as given (ShellAnswer::Action by place), the confirm
+shut with why, and the confirm busy with busy-release and Stop waiting (ShellAnswer::StopWaiting);
+the verbs in one row while they fit, else a line each with the confirm's on top. ConfirmDialog with
+busy-release. Not yet: initialFocus given as one of the app's controls.
 
-- **Verbs:** The app's footer closure, laid out from the end in one row; DialogShell places Cancel,
-  Back, one other answer and the confirm, and never wraps them.
 - **Story path:** The egui stories are at Primitives/Overlays/Dialog and
   Primitives/Overlays/Dialog/Parts.
-- **Not built yet:** Dialog draws the box (512 by default, at most the window less 32 across and 64
-  down, a border-strong edge on elevation-dialog), the title and description 8 apart, the header
-  under them, a body that scrolls, the status line, the footer band under its rule with its note and
-  count, the corner close, and below 768 a full-screen sheet; it is held with dismissible false and
-  keeps open on an outside press with close_on_outside_press false; the focus goes to the first
-  control and back to the opener. DialogShell gives Cancel, Back, an other answer and a confirm shut
-  with its reason, focus_confirm, and a box on a phone with fit_on_phone; ConfirmDialog stays a 384
-  box with busy and Stop waiting after busy-release. Not yet: more than one action, busy on
-  DialogShell, finalFocus given or false, and the nested shade.
+- **Initial focus:** The body's first control takes it, or the confirm with focus_confirm; no other
+  control of the app's can be named to take it.
 
 ## Where sokkel-tui differs today
 

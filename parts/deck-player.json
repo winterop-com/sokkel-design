@@ -5,7 +5,11 @@
     "status": "preview",
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "e38dfac"},
-        "sokkel-egui": {"state": "missing", "as_of": "ca6e860", "note": "Not built yet."},
+        "sokkel-egui": {
+            "state": "built",
+            "as_of": "d501ba6",
+            "note": "DeckPlayer::new(deck, cues, &mut position, &mut playing) with duration, waveform and words (deckPlayer.narration): the deck timed at the narration's position with its seeks on. egui plays no sound, so the app plays the narration and the part keeps its clock, moving the position by the frame's time while it plays and stopping at the duration, and answers playing (the play button, K while the deck has the keys, the end) and seek (a deck key or button, the scrubber), a play from the end starting over; an app with its sound's own clock sets the position each frame instead (proposal f37). The narration is a card under the deck's controls on card, edged in border and rounded by radius-surface, named words.narration: the play button and the seek slider over the app's waveform between the times."
+        },
         "sokkel-tui": {
             "state": "built",
             "as_of": "6c966a1",
@@ -49,6 +53,9 @@
     "rendererSpecific": {
         "sokkel-ui": [
             "It takes every Deck option but the timing ones and foot; useMediaPosition(element) reads the element's currentTime each frame while it plays and on its seeks."
+        ],
+        "sokkel-egui": [
+            "egui plays no sound: DeckPlayer holds the narration's position and whether it plays (&mut f64, &mut bool), moves the position by the frame's time while it plays, and answers playing and seek so the app starts, pauses and seeks its sound; there is no audio element and no src (proposal f37). K plays and pauses while the deck has the keys."
         ],
         "sokkel-tui": [
             "A terminal has no audio element: DeckPlayer keeps the narration's clock (DeckPlayerState, advance) and tells the app to play or pause (DeckEvent::Playing), and the app plays the sound and follows the clock (proposal c114)."

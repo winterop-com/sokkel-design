@@ -43,7 +43,13 @@ c109).
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui: not built yet.
+- sokkel-egui, as of d501ba6: built. StatementSlide::new(statement) with figure, kicker and detail,
+  its lines centered both ways 16 apart: the kicker centered; the figure at 2.5 × text.display at
+  700, leading none, in tabular figures in statement-slide.base.rest.figure's accent; the statement
+  balanced at most four fifths wide, text.display at 700 alone or text.stat at 600 under a figure;
+  the detail at text.page in terminal-muted at most three quarters wide.
+  - **Reading:** The slide's words are painted on the stage, not given to AccessKit; a screen reader
+    hears the deck's stage, named by the slide's number and title (DeckSlide::title).
 - sokkel-tui, as of 6c966a1: built. As its cells note reads it (c109): StatementSlide, the kicker
   centered; the figure in block figures three rows tall (glyphs.json's figure-glyphs) in the
   statistic role and statement-slide.base.rest.figure's ink, its words bold on one row where a

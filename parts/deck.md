@@ -93,7 +93,29 @@ Open: whether the contract says full screen is a request to the app, as sokkel-t
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui: not built yet.
+- sokkel-egui, as of d501ba6: built. Deck::new(id, slides) with stop or default_stop, view or
+  default_view, timed(cues, position), seekable, captions(captions, style), captions_on, elapsed,
+  progress, controls, fill, fullscreen, foot and words (DeckWords, deck.* from the catalog), the app
+  drawing each slide and its overlay on the stage through a closure given the SlideView (proposal
+  f35): the stage 16:9 at the deck's width, or filling its height with fill and in full screen, the
+  slide letterboxed; the progress line 4 along the stage's foot in deck.base.rest.progress, filled
+  in its mark as far through the steps as it stands, eased; the controls 8 under it, ghost icon
+  buttons at control-sm (previous, next, the counter 3 / 8 with the number at 500 in foreground, and
+  at the end captions when it has captions, the presenter view and full screen). The keys
+  (deck_key_action: the arrows, PageUp, PageDown, Space, Shift+Space, Home, End, F, P and C, none
+  with Ctrl, Alt or the command key) work while the stage or one of its buttons has the focus; the
+  stage is one stop, ringed, named Slide 3 of 8: its title. Step 2 of 4. Live, the stop moves and
+  DeckResponse answers slide_changed, step_changed and view_changed; timed, the cue in force sets
+  the stop, the keys and buttons answer seek (off with seekable false), and the caption at the
+  position is drawn by the video player's painter (captions::paint_cue) 2.5% of the canvas from the
+  stage's foot (16 at the least), at most 85% wide, its two lines held for a lower third. Full
+  screen and the captions' on and off are asked of the app (DeckResponse::fullscreen and captions,
+  proposal f36); in the audience's full screen the stage stands alone on the terminal ground and a
+  press on its start third goes back, elsewhere on. The presenter view: the stage at two thirds and
+  the aside beside it from 768, under it narrower, with the next stop as a small stage or a dashed
+  box saying words.end, the notes (words.noNotes without), scrolling where the deck fills its room,
+  and the facts (slideOf, stepOf, elapsed from the app's clock).
+  - **Notes size:** The notes at text.base, as sokkel-ui's Deck sets them (text-base).
 - sokkel-tui, as of 6c966a1: built. As its cells note reads it (c113): Deck, the stage (the largest
   16:9 its room holds) at the top of its room on deck.base.rest.stage in the dark scheme, its
   corners square, letterboxed in the middle with fill and in full screen; the progress line on the

@@ -63,7 +63,14 @@ and `focus-ring-end` in `ring` beside a node or the step. Density changes nothin
 
 ## Where the other renderers differ today
 
-- sokkel-egui, as of ebf2a56: partial. The tree in the code face on 20 tall lines, folding under a 14
-  chevron, counts when folded, the guide line, scalars inked by type, open and limit with the step.
-  Not yet: focus rings, the step's hover and name, grouped counts, the key 16 in.
+- sokkel-egui, as of d501ba6: built. The tree in the code face on 20 tall lines, folding under a 14
+  chevron, the key 16 in level with a leaf's, counts when folded 4 in from each bracket and grouped
+  (1,200), the guide line, scalars inked by type (strings breaking at any character), open and
+  limit with the step. Each node and the step is a Tab stop, Enter or Space pressing it, ringed on
+  its own edge while it has the keyboard's focus; a node washes in `hover` under the pointer and the
+  step underlines in `primary-ink`; the step names itself as a button. Words from the catalog
+  (`jsonTree.*`) unless given (`JsonTreeWords`).
+  - **A folded list's count:** `words.items` with the number grouped (`[ 3 items ]`, `1,200
+    items`), as sokkel-ui's `JsonTree` writes it, where the anatomy says the bare number (proposal
+    f60).
 - sokkel-tui, as of f137bfe: built. As its cells note says.

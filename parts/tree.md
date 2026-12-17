@@ -112,8 +112,8 @@ pointer rule; proposals c84 and c85).
 
 ## Where the other renderers differ today
 
-- sokkel-egui, as of 72342c8: partial. Tree draws one choice, none, or several (boxes with a dash on
-  a branch, or replace with Cmd and Shift), rename in place with its refusal, row toggles reached by
+- sokkel-egui, as of d501ba6: built. Tree draws one choice, none, or several (boxes with a dash on a
+  branch, or replace with Cmd and Shift), rename in place with its refusal, row toggles reached by
   Tab from the focused row alone, the tree one tab stop, a query with its match marked, icons, meta,
   lazy levels (loadChildren as Tree::lazy: the loading, failed with Try again, and empty rows;
   childrenVersion), the app's search over the whole hierarchy with each answer's trail, its
@@ -121,11 +121,13 @@ pointer rule; proposals c84 and c85).
   at the end or before the tail, the row menu from its button and a right-click, drag moves with
   order's bands and a closed branch opening after 600 ms held, moves from the keyboard with Alt and
   the arrows said in words.moved, onDrop with accepts and nodeOf (a DragData from egui's drag and
-  drop, or carried from the keyboard by another part's grip). Not yet: a single choice made outside
-  does not open the tree down to it; the row's words do not fade under the actions button; every row
-  is drawn, none windowed, so a tree of tens of thousands of rows is slow; a screen reader can focus
-  only the tree's one stop, egui having no focusable-but-not-tabbable widget, and reaches the other
-  rows with the arrows.
+  drop, or carried from the keyboard by another part's grip). Built since (to d501ba6): the first
+  choice, and one changed from outside, opens the levels above it and is scrolled to and made the
+  tree's stop, the focus left where it is, a choice not loaded yet opened to when it arrives; while
+  the actions button shows, the row's words fade out under it (toggles moved 24 over for it); only
+  the rows in view and a few round them are drawn, the rest holding their place, save the stop and a
+  row being renamed or dragged. A screen reader focuses the tree's one stop and reaches the other
+  rows with the arrows (proposal f61).
 - sokkel-tui, as of 0b8d41c: built. One, several or no choices; query, search and lazy levels; row
   toggles and the row menu; rename (F2); moves by , . < >. As its cells note reads them (c84, c85):
   a row dragged off its cell carried inside a branch, after a leaf, before a row (over its indent

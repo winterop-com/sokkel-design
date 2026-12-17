@@ -42,7 +42,15 @@ the sound to its app follows the same cues; and whether `k` is the contract's pl
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui: not built yet.
+- sokkel-egui, as of d501ba6: built. DeckPlayer::new(deck, cues, &mut position, &mut playing) with
+  duration, waveform and words (deckPlayer.narration): the deck timed at the narration's position
+  with its seeks on. egui plays no sound, so the app plays the narration and the part keeps its
+  clock, moving the position by the frame's time while it plays and stopping at the duration, and
+  answers playing (the play button, K while the deck has the keys, the end) and seek (a deck key or
+  button, the scrubber), a play from the end starting over; an app with its sound's own clock sets
+  the position each frame instead (proposal f37). The narration is a card under the deck's controls
+  on card, edged in border and rounded by radius-surface, named words.narration: the play button and
+  the seek slider over the app's waveform between the times.
 - sokkel-tui, as of 6c966a1: built. As its cells note reads it (c114): DeckPlayer, a timed deck at
   the narration's position with seeks on; no audio element: the app plays the narration, told by
   DeckEvent::Playing as k or the play button plays and pauses, and the part keeps the narration's

@@ -45,7 +45,16 @@ after panel and the arrow keep their places undrawn (sokkel-tui's proposal c110)
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui: not built yet.
+- sokkel-egui, as of d501ba6: built. ComparisonSlide::new(before, after) with kicker, headline,
+  revealed and words (ComparisonSlideWords, comparisonSlide.before and comparisonSlide.after from
+  the catalog): the panels centered in the room under the header, equal shares 24 from a 48
+  ArrowRight in terminal-accent, each on comparison-slide.base.rest.panel rounded by radius-surface
+  at the canvas's scale and padded 32, a kicker label (Before in terminal-muted, After in the
+  accent) 16 over the words at text.stat at 600, balanced; the after panel's start edge a 4 bar in
+  the accent. The after panel and the arrow fade in over motion-base from a two-step slide's second
+  step, or as revealed says, at once with motion off.
+  - **Reading:** The slide's words are painted on the stage, not given to AccessKit; a screen reader
+    hears the deck's stage, named by the slide's number and title (DeckSlide::title).
 - sokkel-tui, as of 6c966a1: built. As its cells note reads it (c110): ComparisonSlide, the header,
   then two equal panels on comparison-slide.base.rest.panel's flat ground padded 32 px, as tall as
   the taller one's words, each a kicker (Before in terminal-muted, After in the accent) over its

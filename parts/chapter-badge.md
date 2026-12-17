@@ -51,7 +51,24 @@ says `chapterOf` (sokkel-tui's proposal c112).
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui: not built yet.
+- sokkel-egui, as of d501ba6: built. ChapterBadge::new() with chapters (each its title and start),
+  position, index, count, title, tone, size and words (ChapterBadgeWords, chapterBadge.chapterOf's
+  select read as its two forms), drawn over a picture's rect at a scale (show; show_on over a
+  slide's canvas): the card at the upper end corner, inset 8, 12 from lg or 24 from 4xl, at most
+  half the picture from lg, on chapter-badge.<tone>.rest.container's ground with the pop elevation,
+  rounded by radius-surface; the number in tabular figures in terminal-foreground, then a slash and
+  the count in terminal-muted at 400; the title on the count's baseline 8 after it (12 from 4xl), in
+  capitals, letter-spaced as the eyebrow role, in the tone's ink, cut with an ellipsis, left out of
+  the drawing under lg; one segment per chapter rounded by radius-mini, 2 apart (4 from lg),
+  narrowing together and never under 2, played in terminal-foreground, playing in the tone's mark,
+  to come in chapter-badge.base.rest.segments; sm, md and lg as the sizes say. It finds the chapter
+  playing with its own chapter_at (the last started) and draws nothing before the first or with no
+  chapter at the index; a screen reader hears words.chapterOf with the number, the count and the
+  title. The number is at 700 and the title at 600, as sokkel-ui's code sets them (proposal f33).
+  - **Weights:** The number at 700 and the title at 600, as sokkel-ui's ChapterBadge sets them
+    (font-bold, font-semibold); proposal f33 asks the spec to follow the code.
+  - **Backdrop:** The card is terminal/80 alone: egui has no backdrop filter, so nothing behind
+    the card is blurred (proposal f31).
 - sokkel-tui, as of 6c966a1: built. As its cells note reads it (c112): ChapterBadge, the card at the
   picture's upper end corner, inset 8, 12 from lg or 24 from 4xl, on
   chapter-badge.<tone>.rest.container's flat ground, a column of padding each side; the count bold

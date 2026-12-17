@@ -71,9 +71,15 @@ the words stay. The words are in the help role, not bold (sokkel-tui's proposal 
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, built. Drawn from the spec: the note in its tone, the live dot pulsing 8 before it,
-facts and labelled items 12 apart at the end in at most 70 percent of the row, dropping whole from the
-end, a lone fact cut short, a code value in foreground's code face.
+As of d501ba6, built. Drawn: the note in its tone (info-ink, warning-ink and critical-ink, quiet in
+the foot's ink), the live dot pulsing 8 before it, facts and labelled items 12 apart at the end in
+the order they were given, in at most 70 percent of the row, dropping whole from the end, a lone
+fact cut short, an item's label in muted-foreground and a code value in foreground's code face. The
+server among the facts (StatusLine::server with StatusServer): an 8 dot in its state's color,
+pulsing while the app asks (still when motion is off), its name (in the foreground's code face with
+code), and while it is neither well nor being asked its state's words at 500 in the state's ink, 6
+after the name; the states and their words are the server menu's (ServerOwnState, ServerMenuWords).
+Alone and too wide, its name is cut short while the dot and the words stay.
 
 ## Where sokkel-tui stands
 

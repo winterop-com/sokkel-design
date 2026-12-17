@@ -19,6 +19,18 @@ of their own (D4); a change to a part is a line here under its name.
   default. Records sokkel-egui and sokkel-tui drift.
 - table: an empty table (no rows, neither loading nor failed) whose bar would hold only the columns
   button draws no bar, unless `bar` is true. Records sokkel-egui and sokkel-tui drift.
+- Records sokkel-egui as of d501ba6, its rounds 5 to 8 (its PRs 83 to 99), each read from its code.
+  Built: the presentation parts (slide, title-slide, steps-slide, statement-slide, quote-slide,
+  comparison-slide, picture-slide, kicker, lower-third, chapter-badge, deck and deck-player),
+  status-line, shell-panel, side-panel, button, tooltip, settings-dialog, toast, table, json-tree,
+  run-timeline, tree, composer, map-follow and stat-panel. Still partial: the shell (railMode
+  hidden and the phone tabs), dropdown-menu (a label's own inset), dialog (initialFocus naming an
+  app's control), markdown-view (math, diagrams, raw HTML, streaming and several options), board (a
+  column's zone does not scroll; the due date's words), chart (`label`) and time-series-panel (the
+  frame's figure, failed and stale states; the table legend hides nothing). Its proposals f30 to
+  f37, f45 to f49, f53 to f55, f60 to f63, f68 to f78 and f80 to f87 are recorded in the records'
+  drift and `rendererSpecific` where they say how sokkel-egui reads a part; no spec changes with
+  them, and those that ask for one (f50, f64 and f65 among them) are open.
 
 ## 0.42.1
 

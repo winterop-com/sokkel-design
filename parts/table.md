@@ -202,21 +202,16 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
 
 ## Where the renderers differ from the spec today
 
-- **sokkel-egui:** as of 1a87987 it has rows at `density.row` (or a height set, or auto, a cell of two
-  lines), drawing only those in view; heads in `text.column-head` and `table-head-ink` that sort (ascending, descending, as given) and resize by their edge with a 64
-  minimum; selection with a head checkbox and a "{count} selected" bar with Clear; an opened row on
-  `secondary`; zebra from `table-zebra`; the Table and List variants (the list head at
-  `density.panel-head`); stacked cards below its width (compact and labeled); row actions as a
-  menu, inside the row's padding when the table fits its room (`minWidth` auto); a row's chevron and
-  its detail row; grouping by a column; paging with a page size; cell editing (text, date, select);
-  row reorder by its grip; keyboard row navigation and the head row by keys; the toolbar line and the
-  foot; words as fields. A grid of numbers by row and column (`EntryGrid`) is its own widget where
-  the web draws a grouped, banded, editable `DataTable`. Not yet: trees, and its own loading and
-  failed states (it is wrapped in `PageState`).
-- **sokkel-egui, editing:** as of fc9d27e the active cell moves and edits (Enter, F2 or a character
-  opens it, Tab saves, Escape drops), but there is no `cellFocus` (always a 2 ring plus a row wash),
-  no number editor, and no band heads or aggregates. `EntryGrid` stays a widget of its own (inputs
-  always open, a Tab stop per cell, a save per keystroke) until those land, then becomes this table.
+- **sokkel-egui:** as of d501ba6, built. Drawn from the spec: trees, its own loading and failed
+  states, editing, band heads and aggregates, selection by Shift and Cmd/Ctrl with a range in the
+  order drawn (group by group, folded groups left out, as the web's), and the chosen look in every
+  view; rows dragged out to another part by a grip at their start (`DataTable::drag_grip`, the
+  web's `dragKind`), the drag carried by egui's drag and drop. Built since (to d501ba6): a row's own
+  actions (`MenuItem::inline`) on every row with `inline_actions_always`, as well as on hover; a
+  labeled one an xs ghost button with its label (`MenuItem::inline_label`); a shut one
+  (`disabled_because`) faded, taking no press, its reason in its tooltip; stacked rows and cards
+  carry them on the title line before the menu's button.
+- **sokkel-egui, an empty table's bar:** the bar is drawn over an empty table.
 - sokkel-tui, as of c350c86: built. Rows reorder on , and . and by a grip's press and drag
   (onReorder), F2 and any character but , and . opening a cell where the rows reorder (C29); the
   grip leads the first cell after the select column and before a detail's chevron, and a card's

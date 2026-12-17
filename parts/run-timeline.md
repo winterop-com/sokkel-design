@@ -92,11 +92,11 @@ app's `StatusProvider` may change at run time; it is not a spec paint (principle
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. Built from this spec, but for the handle's arrow keys and its 300 ms touch
-hold.
-
-- **The handle's keys and touch:** The handle moves by the pointer only (Sense::drag): no arrow-key
-  shift and no touch hold.
+As of d501ba6, built. Built from this spec. Built since (to d501ba6): on the handle, Left and Right
+shift the upcoming runs a snap and with Shift a tick's step, a shift that would put the first
+upcoming run at or before now doing nothing, the arrows held by the handle rather than moving egui's
+focus; a touch holds still 300 ms before it drags, one that moves first let go; Escape during a drag
+puts the runs back.
 
 ## Cells
 

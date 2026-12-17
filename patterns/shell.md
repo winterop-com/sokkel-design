@@ -165,14 +165,23 @@ sections. Actions follow their context: on Runs the button is "New", not "New ru
 
 ## Where the renderers differ from the spec today
 
-- **sokkel-egui:** as of 7cd68d3, partial. The frame: the rail, the top bar, the status line level
+- **sokkel-egui:** as of d501ba6, partial. The frame: the rail, the top bar, the status line level
   with the rail's foot cell, the banner slot, the bottom strip, the side panel as a column with its
-  toggles, the drawer below 768, the desktop title bar, the palette on Mod+K, settings over the
-  page. Shell::rail(false) is railMode none: no rail, no drawer and no menu button at any width.
-  Below 1024 the open panel is a sheet from the window's end on the scrim; a page's stated trail
-  reaches the top bar from the frame before, the frame drawn again when it changes (proposal f4).
-  Not yet: the panel's strip (panelStrip), ? and G sequences. The side panel's and the top bar's own
-  gaps are in parts/side-panel and parts/top-bar.
+  toggles (each the density's control square, 8 from the window's end), the drawer below 768, the
+  desktop title bar, the palette on Mod+K, settings over the page. Shell::rail(false) is railMode
+  none: no rail, no drawer and no menu button at any width; Shell::collapsed narrows the rail. Below
+  1024 the open panel is a sheet from the window's end on the scrim; below 768 with
+  Shell::panel_strip the side panel's tabs stand at the window's foot under the status line, each a
+  Tab stop with its icon and label, a tab raising the panel as a sheet across the window under the
+  top bar and the open tab lowering it (proposal f54). A page's stated trail reaches the top bar
+  from the frame before, the frame drawn again when it changes (proposal f4). The keys: Shell::keys
+  takes the app's bindings (KeyBinding) and hands back the ids pressed this pass, heard after the
+  page has drawn (proposal f53): a symbol such as ? or / by the character typed, a letter by its
+  key, a sequence (then) waiting a second for its second press, Escape dropping the wait, quiet in a
+  field and under a dialog, popup, sheet or drawer unless the binding says otherwise (in_fields,
+  in_dialogs); Shell::shortcuts opens the keyboard shortcuts dialog (ShortcutsDialog) on ?, every
+  labelled binding grouped, the ungrouped under General, a sequence's presses with then between,
+  then the app's own groups. Not yet: railMode hidden and phoneNav tabs.
 - **sokkel-tui:** as of 0b8d41c, built. The frame on its runtime, with the side panel (a column
   level with the top bar from lg, a sheet below it) and its toggle in the window's top-right corner
   (its glyph glyphs.json's panel-right, c25), below md the panel's strip at the window's foot

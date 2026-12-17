@@ -119,22 +119,19 @@ the `reason`, the `tooltip` and the `shortcut` (as `shortcutLabel` writes it).
 
 ## Where sokkel-egui differs today
 
-As of 98e64d3, partial. The six variants at xs, sm, md and lg (`ButtonSize::Md` the default), icon
-and trailing icon, busy, reason (hover, focus, tap), pressed, phone heights, square at every size
-(`Button::square`: the icon alone, its label its name and tooltip), IconButton (xs, sm, md; label as
-name and tooltip, its shortcut in a key cap, its reason as its tooltip), `inGroup`
-(`Button::grouped`), and `href` (`Button::href`: a link to a screen reader; a press or Enter opens
-it, a middle click or the command key in a new tab, Space does not; the shut button with `reason`
-or `busy`). Not yet: destructiveHover, opensMenu, invalid, keyboard-only focus ring.
-
-- **Focus ring trigger:** Drawn on any focus (focus_ring checks has_focus); keyboard-only needs the
-  last input kind tracked.
-- **`sm` with an icon:** 8 (pad - 2 from sm's 10).
-- **Missing options and states:** Not built: IconButton's tooltip is its label alone, with
-  no longer sentence and no shortcut; no destructiveHover, opensMenu or open, inGroup or invalid;
-  Button at xs takes no finger hit area on a phone (IconButton's xs does). Built since: pressed,
-  IconButton with its label, finger heights below 768, a trailing icon, a reason's tooltip on a tap,
-  square at every size (`Button::square`).
+As of d501ba6, built. The six variants at xs, sm, md and lg (ButtonSize::Md the default), icon and
+trailing icon, busy, reason (hover, focus, tap), pressed, phone heights, square at every size
+(Button::square: the icon alone, its label its name and tooltip), and IconButton (xs, sm, md; label
+as name and tooltip, its shortcut in a key cap after the name, its reason shutting it with the
+reason as its tooltip, the tooltip's side, and a longer sentence for its tooltip with
+IconButton::tooltip), and inGroup (Button::grouped: the control's full corner at every size, the
+group's outer corners only, one shared edge between neighbours), and href (Button::href: Role::Link;
+a press or Enter opens it here, a middle click or the command key in a new tab, Space does not; shut
+with reason or busy). Built since (to d501ba6): destructive_hover; opens_menu (no sink, the open
+state, has-popup and expanded said); invalid (the issue edge, critical/80, and the 3 wide ring with
+keyboard focus); min_width; sm's trailing pad 6 with an icon; xs's finger-square hit area on a
+phone, the drawn size kept; the link's primary-ink; and the ring on keyboard focus only, on Button
+and IconButton (proposal f47).
 
 ## Where sokkel-tui differs today
 

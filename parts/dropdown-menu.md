@@ -104,22 +104,24 @@ are one item (proposal c57).
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. Drawn: action rows a control tall (a finger on a phone), 6 in, icon and label,
-keys or a hint at the end, labels, separators, destructive and disabled rows, the accent highlight,
-the popup look, and start, center or end alignment. Not yet: check and radio rows, the gutter,
-submenus, side, the window cap and keys.
+As of d501ba6, partial. Drawn: action rows a control tall (a finger on a phone), 6 in, icon and
+label, the icon in the row's ink, keys tracked 0.1em or a hint at the end, labels, separators,
+destructive and disabled rows (destructive/20 under a destructive row in the dark), the accent
+highlight, the popup look, start, center or end alignment, side (MenuSide: top, bottom, left, right,
+inline-start, inline-end), as wide as its widest row (at least the trigger and 128, at most the
+window less 32; width sets a least), scrolling past the room on its side; check rows
+(MenuItem::check) and radio rows (MenuItem::checked) that leave the menu open unless close_on_click
+says otherwise, every row, label and submenu row past the 28 gutter while the menu holds one, inset
+on an action or a submenu row, and submenus at the row's end with the chosen value before the
+chevron (MenuItem::submenu). The keys: ArrowDown, ArrowUp, Enter and Space on the trigger open it on
+its first (last) row, the arrows stop at the ends, Home, End and typing move among the rows,
+ArrowRight and ArrowLeft go into and out of a submenu, and Escape gives the focus back to the
+trigger, each row one focus stop on egui's own menu focus (proposal f45). The trigger's finger hit
+area is the trigger's: the library's buttons take one (proposal f46). Not yet: inset on a label.
 
-- **Width:** At least 220 too (width's default), with no most.
-- **Icon ink:** Muted-foreground unless the row is lit, destructive or tinted.
-- **Keys at a row's end:** Text.help with 1 of extra letter spacing; the ink is right.
-- **Destructive highlight in dark:** Destructive/10 in both schemes.
 - **Story path:** The egui story is at Primitives/Menus/Dropdown menu.
-- **Not built yet:** DropdownMenu draws actions a control tall (a finger below 768), 6 in, with a 16
-  icon and 8 to the label, keys or a hint at the end, labels in text.badge, separators, destructive
-  and disabled rows, the accent highlight with accent-foreground ink, the popup's border-strong edge
-  on elevation-pop, and start, center or end alignment. Not yet: check and radio rows, the gutter,
-  inset, submenus, side, the trigger's finger hit area, and the keys (opening from the keyboard, the
-  arrows stopping at the ends, Home, End, typing, Enter, Space, ArrowRight, ArrowLeft, Escape).
+- **Label inset:** MenuItem::inset steps an action or a submenu row; a label (MenuItem::Label) has
+  no inset of its own and steps in only while the menu holds a check or radio row.
 
 ## Where sokkel-tui differs today
 
