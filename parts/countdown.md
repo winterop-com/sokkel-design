@@ -21,8 +21,8 @@ Sources: sokkel-ui `packages/core/src/components/Countdown.tsx`, `Countdown.shar
 
 ## Options
 
-- `start`, `end`: moments (a date, milliseconds or an ISO 8601 instant); a renderer reads them, and `now`, as its platform holds a moment, such as milliseconds since the epoch (sokkel-egui's proposal f15).
-- `now`: draws it at that moment; without it, it keeps time itself until the end.
+- `start`, `end`: instants (absolute time); a renderer reads them, and `now`, as its platform holds time, a Date, milliseconds since the epoch or an ISO 8601 instant on the web, and milliseconds since the epoch in egui (sokkel-egui's proposal f15).
+- `now`: an instant; draws it at that instant; without it, it keeps time itself until the end.
 - `critical` (10 seconds), `label`, `shape` (`bar`, `ring`), `onExpire` (once).
 
 ## States

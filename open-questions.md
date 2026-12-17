@@ -69,6 +69,34 @@ fails local mixing on those paths; sizes stay in `sizes`; colors an app supplies
 free. Recorded as principle 20. sokkel-ui needed nothing: its parts test reads every spec paint
 from the class that draws it, mixes included. The check that fails mixing in egui is egui's work.
 
+### 11. What a native renderer may do its own way (2026-12-17)
+
+Decided by the owner: where a proposal asks the contract to let a native renderer do what its
+platform forces, or what does not change what a reader sees or can do, the spec allows it in the
+part's text and the drift goes; where it would let a renderer show or do less for a reader (what a
+screen reader hears, a keyboard stop, a word or a state), it stays drift and the part stays partial.
+Where a proposal asks the spec to follow sokkel-ui's shipped code, the spec follows the code unless
+the code is plainly wrong. Recorded as principle 25. Applied to sokkel-egui's proposals f30 to f87
+and sokkel-tui's c114 (CHANGELOG, contract 0.43.0). The other questions settled with them:
+
+- A pasted one-time code drops its separators (spaces, the hyphen, the dashes, the minus sign)
+  rather than being refused (sokkel-ui changed; sokkel-egui and sokkel-tui drop spaces alone, drift).
+- Money: the contract carries no locale data. It names a currency and its minor units by ISO 4217,
+  and each renderer writes a sum with its own locale library (f7, c64). Where a sum stands, its ink
+  and text are as sokkel-ui draws them (f8).
+- A countdown's `start`, `end` and `now` are instants, a new option type (f15).
+- The schema form's issue mark beside a control with no mark of its own is a button and a keyboard
+  stop, as sokkel-ui's IssueMark is.
+- A schema's pattern is an ECMAScript regular expression; a renderer that cannot read one shows the
+  `unchecked` banner and does not send the form (c82).
+- No window width class in index.json (c77): sokkel-ui reads the window by a media query and
+  sokkel-egui by the window's width, so only a cell renderer, which never sees the window, is handed
+  one by its app; `breakpoint-md` already names the line. Revisit if a second renderer needs it
+  handed.
+- The chart's blurred state covers the marks a kind draws itself, at 25 percent (sokkel-ui changed).
+- A deck's presenter notes are at `text.base` (the code's), the reason in deck's anatomy.
+- A steps slide's current step reaches a screen reader (`aria-current="step"` on the web).
+
 ## Findings that need a call
 
 These were found while writing the specs. Nothing was changed.

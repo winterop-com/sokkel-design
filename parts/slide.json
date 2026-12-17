@@ -6,7 +6,7 @@
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "e38dfac"},
         "sokkel-egui": {
-            "state": "built",
+            "state": "partial",
             "as_of": "d501ba6",
             "note": "Slide::new() with kicker, headline and body, on the stage's canvas (Stage, SlideCanvas and SlideView: 1024 by 576 fitted and centered in the stage, every length and type size multiplied by the canvas's scale, proposal f30): padded 48, the kicker and the headline (text.display at 700 in slide.base.rest.headline, balanced) 8 apart at the top, and the body 32 under them, a Ui the app draws in spanning the rest of the slide with the view's scale. The stage is the terminal ground in the dark scheme in either scheme, a theme scope of its own, rounded by radius-surface."
         },

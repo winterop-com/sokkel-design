@@ -32,7 +32,10 @@
     },
     "standsOn": {"default": "terminal"},
     "options": {
-        "src": {"type": "text", "does": "The picture's address."},
+        "src": {
+            "type": "text",
+            "does": "The picture's address. A renderer that loads no pictures by address may take the picture itself, as a texture the app loaded or the app's own drawing (sokkel-egui's proposal f34)."
+        },
         "alt": {"type": "text", "does": "What the picture shows, for a screen reader; empty when the headline says it."},
         "picture": {"type": "node", "does": "The app's own drawing in the picture's place."},
         "fit": {

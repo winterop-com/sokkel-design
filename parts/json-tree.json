@@ -26,7 +26,7 @@
         "disclosure": "The chevron at the node's start, 14 square: pointing right while folded, turned 90 degrees down while open.",
         "key": "An entry's name in an object, followed by a colon and a space. A list's entries have none.",
         "bracket": "The opening and closing brackets, { } for an object and [ ] for a list.",
-        "count": "Folded only: how many entries the node holds between its brackets, 4 in from each: the words.keys phrase for an object, the bare number for a list.",
+        "count": "Folded only: how many entries the node holds between its brackets, 4 in from each: words.keys for an object, words.items for a list ([ 3 items ]), the number grouped as the locale groups it (1,200 items), as sokkel-ui's JsonTree writes it (sokkel-egui's proposal f60).",
         "entries": "An open node's entries one under the other, 7 in from the node's start behind a 1px guide line, then 4 more.",
         "guide": "The 1px line in border down the open node's entries, under its disclosure.",
         "leaf": "A string, number, boolean or null entry: 16 in, where a node's key starts after its disclosure, its key then its value.",
@@ -179,12 +179,5 @@
             "className lays the tree out in its container."
         ]
     },
-    "drift": [
-        {
-            "renderer": "sokkel-egui",
-            "what": "a folded list's count",
-            "spec": "The bare number for a list (anatomy, count).",
-            "today": "As of d501ba6, words.items with the number grouped ([ 3 items ], 1,200 items), as sokkel-ui's JsonTree writes it (proposal f60)."
-        }
-    ]
+    "drift": []
 }

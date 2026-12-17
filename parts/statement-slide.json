@@ -6,7 +6,7 @@
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "e38dfac"},
         "sokkel-egui": {
-            "state": "built",
+            "state": "partial",
             "as_of": "d501ba6",
             "note": "StatementSlide::new(statement) with figure, kicker and detail, its lines centered both ways 16 apart: the kicker centered; the figure at 2.5 × text.display at 700, leading none, in tabular figures in statement-slide.base.rest.figure's accent; the statement balanced at most four fifths wide, text.display at 700 alone or text.stat at 600 under a figure; the detail at text.page in terminal-muted at most three quarters wide."
         },

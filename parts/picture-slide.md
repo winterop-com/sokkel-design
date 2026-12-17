@@ -16,7 +16,7 @@ Sources: sokkel-ui `packages/presentation/src/PictureSlide.tsx`, `packages/prese
 
 ## Options
 
-- `src`: The picture's address.
+- `src`: The picture's address. A renderer that loads no pictures by address may take the picture itself, as a texture the app loaded or the app's own drawing (sokkel-egui's proposal f34).
 - `alt`: What the picture shows, for a screen reader; empty when the headline says it.
 - `picture`: The app's own drawing in the picture's place.
 - `fit` (`cover`, `contain`): Whether the picture covers the slide, cropped, or fits inside it.

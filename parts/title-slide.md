@@ -38,7 +38,7 @@ to bottom (sokkel-tui's proposal c109).
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, as of d501ba6: built. TitleSlide::new(headline) with kicker and subtitle: the kicker,
+- sokkel-egui, as of d501ba6: partial. TitleSlide::new(headline) with kicker and subtitle: the kicker,
   the headline at 1.5 × text.display (72) at 700 with leading 1.25, balanced, and the subtitle at
   text.page in terminal-muted at most four fifths wide, 16 apart, set from the start edge and
   centered down the slide, at the canvas's scale.

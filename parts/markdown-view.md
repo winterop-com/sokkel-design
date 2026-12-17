@@ -38,12 +38,12 @@ innermost block written across it, or the first after it, is scrolled into view,
 | code in a sentence | `chip` on `muted` (default), `plain`, or `wash` (on `secondary`, no fill in a table) |
 | fence | The code block in the `code-*` colors, with a copy. Built in: bash, css, diff, html, javascript, jq, json, jsx, markdown, python, rust, sql, tsx, typescript, xml, yaml, and ansi output |
 | diagram | A `mermaid` fence in the theme's colors, a pie's slices and an xychart's bars and lines in `chart-1` to `chart-5` in order, in its frame: a diagram and source toggle, a copy and an expand into a window. Bad source shows the source and `failed`; while streaming, the source |
-| math | `$...$`, `\(...\)`, `$$...$$`, `\[...\]` and a `math` fence; a lone `$` is math only as Pandoc reads it; a formula that does not parse is its source in the failed ink |
+| math | `$...$`, `\(...\)`, `$$...$$`, `\[...\]` and a `math` fence; a lone `$` is math only as Pandoc reads it; a formula that does not parse is its source in the failed ink. A renderer without TeX layout draws a formula as its source in the code face, a display formula as a code block without a copy button (sokkel-egui's proposal f62) |
 | link | `primary-ink`, underlined; in-page links stay, `onLink` keeps the app's own, others open a new tab; a scheme not allowed draws the words |
 | `[[link]]` | With `links`: followed through `onOpen`, the heading after a chevron, a missing note at 60 percent |
 | `#tag` | With `onTag`: a chip on `primary/12` |
 | `@handle` | With `mentions`, naming one of its people: a chip on `primary/12` in `primary-ink`, on `warning/20` in `foreground` when it names the reader (`me`, the piece mentionMe); a button with `onOpen`. Never inside code, links or math |
-| image | Its own size, at most the view's width; with `images` off its alt text and address, nothing fetched |
+| image | Its own size, at most the view's width; with `images` off its alt text and address, nothing fetched. A renderer that cannot set a picture in a line of text draws an image among words as its alt text and address, and a paragraph of images alone as the images (sokkel-egui's proposal f63) |
 | `![[...]]` | A note through `links.embed`, set off by a 2 wide `border-strong` rule, else its link in a 1px `border` frame; an image file as an image (`|300` a width, `|300x200` both, other words its alt); any other file a link. Never a stray `!` |
 | callout | `[!kind]` on its first line: the kind's wash, edge, icon and title. The title is the rest of the marker's line, or the kind's word. `-` folds it closed and `+` open, the title then the fold's control with a chevron |
 | frontmatter | A YAML block at the top whose lines read as properties: `hide` (default), `show` as YAML code above the text, or `markdown` |
@@ -108,6 +108,6 @@ d501ba6, partial: a markdown widget of its own, built before this spec; it draws
 frontmatter (hidden or shown), comments, marks, callout titles and folds, embeds, footnotes (raised
 numbers, the notes at the end with a link back) and images (at their own size from egui's image
 loaders, an image inside a sentence as its alt text and address, proposal f63) after the spec.
-Math is left as written (proposal f62) and diagrams as their fence; raw HTML, streaming and its
+Math is left as written, as the math row allows (proposal f62), and diagrams as their fence; raw HTML, streaming and its
 caret, the tree read ahead, the app's parts, linkSchemes, resolveUrl, headingOffset and inlineCode
 are not drawn yet. sokkel-tui draws it in cells as its proposal c13 reads it (`renderers`).

@@ -25,7 +25,7 @@ Sources: sokkel-ui `packages/maps/src/MapFollow.tsx`.
 
 ## States
 
-- rest: The map follows. Its first move, to the zoom, waits for the map to have a size; when the follow ends, the map frames its bounds or its layers again unless the reader (or another part) moved it while it followed.
+- rest: The map follows. Its first move, to the zoom, waits for the map to have a size; when the follow ends, the map frames its bounds or its layers again unless the reader (or another part) moved it while it followed. Where the map's layers report no extent, it eases back to what its fit frames: the bounds the app gave, else the markers', else the areas'; the reader moved it once a drag, the wheel or a zoom button has, the follow's own moves not counting (sokkel-egui's proposal f81).
 
 ## Words
 

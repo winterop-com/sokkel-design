@@ -20,7 +20,7 @@ Outputs in a side panel (`src/stories/fixtures/runPanel.tsx`).
 | disclosure | A 14 chevron in `muted-foreground`, turned 90 degrees while open |
 | key | The entry's name and `: ` in `foreground`. List entries have none |
 | bracket | `{ }` or `[ ]` in `muted-foreground` |
-| count | Folded only, in `muted-foreground`, 4 in from each bracket: `words.keys` for an object, the bare number for a list |
+| count | Folded only, in `muted-foreground`, 4 in from each bracket: `words.keys` for an object, `words.items` for a list (`[ 3 items ]`), the number grouped as the locale groups it (`1,200 items`), as sokkel-ui's `JsonTree` writes it (sokkel-egui's proposal f60) |
 | entries | 7 in to a 1px `border` guide line, then 4 more |
 | leaf | 16 in: its key, then the value |
 | string, number, boolean, null | `kind-green-ink` in quotes (breaking anywhere), `kind-blue-ink` in tabular figures, `kind-violet-ink`, `muted-foreground` |
@@ -70,7 +70,4 @@ and `focus-ring-end` in `ring` beside a node or the step. Density changes nothin
   its own edge while it has the keyboard's focus; a node washes in `hover` under the pointer and the
   step underlines in `primary-ink`; the step names itself as a button. Words from the catalog
   (`jsonTree.*`) unless given (`JsonTreeWords`).
-  - **A folded list's count:** `words.items` with the number grouped (`[ 3 items ]`, `1,200
-    items`), as sokkel-ui's `JsonTree` writes it, where the anatomy says the bare number (proposal
-    f60).
 - sokkel-tui, as of f137bfe: built. As its cells note says.

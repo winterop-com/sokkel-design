@@ -10,17 +10,17 @@ Sources: sokkel-ui `packages/presentation/src/Deck.tsx`, `packages/presentation/
 
 | Piece | What it is |
 |---|---|
-| container | A focusable region named Slides: the stage, then the controls under it, 8 apart. In full screen it fills the screen, the stage alone for the audience on the terminal ground. |
-| stage | A 16:9 box, rounded by radius-surface outside full screen, on the terminal ground in the dark scheme, a theme scope of its own; the slide is laid out on a canvas of 64 by 36 rem and scaled, centered, to fit it, with the slide's overlay, the deck's overlay, the caption and the progress line on the canvas. |
+| container | A focusable region named Slides: the stage, then the controls under it, 8 apart. A screen reader hears where the deck stands (Slide 3 of 8: its title. Step 2 of 4) as it moves, whatever moved it (a live region on the web). In full screen it fills the screen, the stage alone for the audience on the terminal ground. |
+| stage | A 16:9 box, rounded by radius-surface outside full screen, on the terminal ground in the dark scheme, a theme scope of its own; the slide is laid out on a canvas of 64 by 36 rem and scaled, centered, to fit it (a renderer that cannot scale what it has drawn and keep its text sharp scales the slide's lengths, type and corners by the canvas's scale instead, laying the text out at the size it is drawn: sokkel-egui's proposals f30 and f33), with the slide's overlay, the deck's overlay, the caption and the progress line on the canvas. |
 | caption | The caption at the position, while captions are on: centered, at most 85% wide, inset from the stage's foot by max(16, 2.5% of the stage), in the viewer's caption settings (size, ink, ground, edge) as the video player draws them. The smallest caption size is the reader's, kept whatever the stage's scale. |
 | held | While captions are on, the stage publishes the height two caption lines hold at its foot (sokkel-ui's --video-bottom-held), which a lower-third on a slide or in the overlay keeps above, as on a video. |
 | progress | A line 4 tall along the stage's foot, terminal-foreground/15, filled in terminal-accent as far through the deck's steps as it stands. |
-| controls | Under the stage: previous and next, the counter (3 / 8, the number in terminal-foreground), and at the end the captions toggle (when the deck has captions), the presenter view toggle and full screen; ghost icon buttons at sm. Hidden in the audience's full screen, where a press on the stage goes on and a press in its start third goes back. |
-| presenter | The presenter view: the stage at two thirds and an aside at one third from a deck as wide as 3xl (stacked under it narrower): the next stop as a small stage (or a dashed box saying End of the deck), the notes in a scrolling column at text.page-sized reading text, and a facts line (Slide 3 of 8, Step 1 of 2, Elapsed 12:34 from the app's clock). |
+| controls | Under the stage: previous and next, the counter (3 / 8, the number in terminal-foreground), and at the end the captions toggle (when the deck has captions), the presenter view toggle and full screen; ghost icon buttons at sm. Where the window's full screen and the viewer's caption settings are the app's (a native window, a terminal), F, C and their buttons ask the app, and the deck draws as the app says (sokkel-egui's proposal f36, sokkel-tui's c113). Hidden in the audience's full screen, where a press on the stage goes on and a press in its start third goes back. |
+| presenter | The presenter view: the stage at two thirds and an aside at one third from a deck as wide as 3xl (stacked under it narrower): the next stop as a small stage (or a dashed box saying End of the deck), the notes in a scrolling column at text.base, the reading size: the aside is a third of the deck, where page-sized type would hold a few words a line, and the presenter reads the notes close up on their own screen, and a facts line (Slide 3 of 8, Step 1 of 2, Elapsed 12:34 from the app's clock). |
 
 ## Options
 
-- `slides`: The slides: each its content, its number of steps, its notes, its title for a screen reader and an overlay of its own.
+- `slides`: The slides: each its content, its number of steps, its notes, its title for a screen reader and an overlay of its own. A renderer that draws as it goes may take what the deck must know of each slide (its steps, notes and title) and have the app draw the slide and its overlay at the view it is given (sokkel-egui's proposal f35).
 - `slide`: The slide shown, from 0, held by the app.
 - `defaultSlide`: The slide shown first when the deck holds it.
 - `onSlideChange`: Heard with the slide as it changes, by a key, a button or a cue.
@@ -88,12 +88,12 @@ From 91 columns the presenter view sets the aside beside a stage at two thirds; 
 A terminal app owns its screen, so `f` asks the app to give the deck its whole room (sokkel-tui's
 proposal c113).
 
-Open: whether the contract says full screen is a request to the app, as sokkel-tui reads it.
+Full screen is a request to the app wherever the window is the app's, as anatomy.controls says.
 
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, as of d501ba6: built. Deck::new(id, slides) with stop or default_stop, view or
+- sokkel-egui, as of d501ba6: partial. Deck::new(id, slides) with stop or default_stop, view or
   default_view, timed(cues, position), seekable, captions(captions, style), captions_on, elapsed,
   progress, controls, fill, fullscreen, foot and words (DeckWords, deck.* from the catalog), the app
   drawing each slide and its overlay on the stage through a closure given the SlideView (proposal
@@ -115,7 +115,8 @@ Open: whether the contract says full screen is a request to the app, as sokkel-t
   the aside beside it from 768, under it narrower, with the next stop as a small stage or a dashed
   box saying words.end, the notes (words.noNotes without), scrolling where the deck fills its room,
   and the facts (slideOf, stepOf, elapsed from the app's clock).
-  - **Notes size:** The notes at text.base, as sokkel-ui's Deck sets them (text-base).
+  - **Heard as it moves:** egui has no live region: the stage's name says where it stands as the
+    focus reaches it, and a move by a key, a button or a cue is not said (proposal f35).
 - sokkel-tui, as of 6c966a1: built. As its cells note reads it (c113): Deck, the stage (the largest
   16:9 its room holds) at the top of its room on deck.base.rest.stage in the dark scheme, its
   corners square, letterboxed in the middle with fill and in full screen; the progress line on the

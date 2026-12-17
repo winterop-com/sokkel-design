@@ -20,17 +20,72 @@ of their own (D4); a change to a part is a line here under its name.
 - table: an empty table (no rows, neither loading nor failed) whose bar would hold only the columns
   button draws no bar, unless `bar` is true. Records sokkel-egui and sokkel-tui drift.
 - Records sokkel-egui as of d501ba6, its rounds 5 to 8 (its PRs 83 to 99), each read from its code.
-  Built: the presentation parts (slide, title-slide, steps-slide, statement-slide, quote-slide,
-  comparison-slide, picture-slide, kicker, lower-third, chapter-badge, deck and deck-player),
-  status-line, shell-panel, side-panel, button, tooltip, settings-dialog, toast, table, json-tree,
-  run-timeline, tree, composer, map-follow and stat-panel. Still partial: the shell (railMode
-  hidden and the phone tabs), dropdown-menu (a label's own inset), dialog (initialFocus naming an
-  app's control), markdown-view (math, diagrams, raw HTML, streaming and several options), board (a
-  column's zone does not scroll; the due date's words), chart (`label`) and time-series-panel (the
-  frame's figure, failed and stale states; the table legend hides nothing). Its proposals f30 to
-  f37, f45 to f49, f53 to f55, f60 to f63, f68 to f78 and f80 to f87 are recorded in the records'
-  drift and `rendererSpecific` where they say how sokkel-egui reads a part; no spec changes with
-  them, and those that ask for one (f50, f64 and f65 among them) are open.
+  Built: kicker, picture-slide, lower-third, chapter-badge, deck-player, status-line, shell-panel,
+  side-panel, button, tooltip, settings-dialog, toast, table, json-tree, run-timeline, tree,
+  composer, map-follow and stat-panel. Still partial: the shell (railMode hidden and the phone
+  tabs), dropdown-menu (a label's own inset), dialog (initialFocus naming an app's control),
+  markdown-view (diagrams, raw HTML, streaming and several options), board (a column's zone does not
+  scroll; the due date's words; the steps of a drag unsaid), chart (`label`; a sunburst's names
+  left out where they do not fit; a calendar's cells stretched) and time-series-panel (the frame's
+  figure, failed and stale states; the table legend hides nothing, f76).
+- Settles sokkel-egui's proposals f30 to f37, f45 to f50, f53 to f55, f60 to f65, f68 to f78 and f80
+  to f87, and sokkel-tui's c114, by principle 25 (new): a native renderer may reach what the spec
+  means its own way where its platform forces it or a reader sees and can do the same, never by
+  showing or doing less for a reader. Allowed in the parts' text: a slide's sizes scaled rather than
+  the drawn slide (deck, f30, f33); a title over a picture handed the picture, position and held
+  room by the app, the backdrop blur the web's alone (lower-third, chapter-badge, f31); a picture
+  handed as a texture or the app's drawing (picture-slide, f34); the slides drawn by the app from
+  what the deck must know (deck, f35); full screen and the caption settings asked of the app where
+  they are the app's (deck, f36, c113); the narration's sound the app's, the part keeping its clock
+  (deck-player, f37, c114); the trigger's finger hit area its own (dropdown-menu, f46); the nested
+  shade from the frame after (dialog, f48); settings as open state without a route (settings-dialog,
+  f49); a renderer's own story paths beside a specimen's id (specimens, f50); the shell's keys as
+  data answered by ids, the panel strip's tabs from the panel's tab data, a panel's sizing read a
+  pass late (shell, side-panel, f53 to f55); a tree's one stop as its only focusable node (tree,
+  f61); math as its source and an image among words as its alt text (markdown-view, f62, f63); a
+  kind icon at an icon font's stroke (asset-grid, f64); emoji sequences left out where text is not
+  shaped (emoji-picker, reaction-bar, f65); a card's drag at once, the keyboard carry stepping by
+  places (board, f68, f70); dictation, a recording and a video's frames the app's, a drop over the
+  window, a paste of files the web's, touch learned from the first touch (composer, f71 to f74); a
+  legend's hidden and hovered held with the spec (chart, f75); export and full screen the web's
+  (time-series-panel, dashboard-panel, f77); the zoom's drag the chart's (chart, f78); a tile's
+  events answered through the app's values (principle 25, f80); a follow easing back to what fit
+  frames (map-follow, f81); a half dial kept within its box, a sankey's bands overlapping by half a
+  point, a time axis' dates placed by time, `smooth` as either curve (chart, f82, f83, f85, f86); a
+  word the app gives over the catalog's, one at its English default read from it (principle 24,
+  f87). The spec follows sokkel-ui's code: lower-third's kicker at 600 and headline at 700,
+  chapter-badge's count at 700 and title at 600, quote-slide's name at 700 (f33); json-tree's folded
+  list count `words.items` (f60); deck's presenter notes at `text.base`, as the aside is a third of
+  the deck and read close up. The spec stands and sokkel-ui follows it: steps-slide's list centered
+  under the header (sokkel-ui #1139).
+- Kept as drift, so the part stays partial for sokkel-egui: deck (a move not said to a screen
+  reader, f35), steps-slide (the current step not marked for a screen reader), slide, title-slide,
+  statement-slide, comparison-slide and quote-slide (the slide's words not given to a screen
+  reader), board (the steps of a drag unsaid, f69), time-series-panel (the table legend hides
+  nothing, f76), chart (a sunburst's names left out, a calendar's cells stretched, f83).
+- steps-slide: the current step is marked for a screen reader (`aria-current="step"` on the web, the
+  platform's own mark elsewhere).
+- deck-player: `K` plays and pauses the narration while the deck has the keys, a field keeping it
+  (c114; sokkel-ui #1139).
+- chart: the blurred state covers the marks a kind draws itself (a waterfall's bars, a bullet's
+  target tick, OHLC bars), at a bar's 25 percent rather than ECharts' 10 (sokkel-ui #1139).
+- one-time-code-field: a paste drops its separators (spaces, the hyphen, the dashes U+2010 to
+  U+2015, the minus sign) and is taken whole when every character left is one the places take
+  (sokkel-ui #1139). Records sokkel-egui and sokkel-tui drift: they drop spaces alone.
+- money: the contract carries no locale data; it names a currency and its minor units by ISO 4217,
+  and each renderer writes a sum with its own locale library (f7, c64). Where a sum stands (running
+  text and a table's cell, a choice-list row's aside, line items, a money-choice-field's choices, a
+  money-field) with the ink and text each gives it, as sokkel-ui draws them (f8).
+- countdown: `start`, `end` and `now` are instants, the schema's new option type `instant` (f15).
+- schema-form: the issue mark beside a control with no mark of its own is a button and a keyboard
+  stop of its own, as sokkel-ui's IssueMark is; a pattern is an ECMAScript regular expression, and a
+  renderer that cannot read one shows the `unchecked` banner and does not send the form (c82).
+  Records sokkel-egui drift: an unreadable pattern passes the value.
+- segmented: no window width class in index.json (c77); why, in its cells note and the open
+  questions (decision 11).
+- Renderer states: sokkel-egui built to partial for deck, steps-slide, slide, title-slide,
+  statement-slide, comparison-slide, quote-slide and schema-form; partial to built for asset-grid
+  and reaction-bar. sokkel-tui built to partial for one-time-code-field.
 
 ## 0.42.1
 

@@ -33,7 +33,7 @@ confirm's `reason` and `busy`). sokkel-egui: `crates/core/src/widgets/overlay.rs
 | footer | A band on `muted/50` under a rule: the app's note, the form's issue count, then the verbs |
 | verbs | Cancel (ghost), Back (outline), the app's actions, the confirm. One row while they fit, else a line each with the confirm on top. Once a busy confirm has run `busy-release`, Cancel says "Stop waiting" |
 | confirm | The one confirming verb (`parts/button`), default or destructive; shut with a reason, or busy |
-| nested shade | `shade/40` over the whole box while another dialog is open over it |
+| nested shade | `shade/40` over the whole box while another dialog is open over it; a renderer that knows which dialog is on top only from the frame before may draw it from the frame after the dialog over it opens (sokkel-egui's proposal f48) |
 
 ## Options
 
@@ -124,8 +124,6 @@ shut with why, and the confirm busy with busy-release and Stop waiting (ShellAns
 the verbs in one row while they fit, else a line each with the confirm's on top. ConfirmDialog with
 busy-release. Not yet: initialFocus given as one of the app's controls.
 
-- **Story path:** The egui stories are at Primitives/Overlays/Dialog and
-  Primitives/Overlays/Dialog/Parts.
 - **Initial focus:** The body's first control takes it, or the confirm with focus_confirm; no other
   control of the app's can be named to take it.
 

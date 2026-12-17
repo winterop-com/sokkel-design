@@ -57,16 +57,21 @@ ECharts takes no classes, so a renderer and a test read the chart's look where s
 `kind` (the 28 kinds `KINDS` holds), `label`, `rows` and the fields a kind reads with `fieldNames`,
 `palette` (the theme's order by default), `colors` (a token per name, `name/45` with an alpha),
 `statuses` (`true`: each run state in `status-<state>`; or an app's `StatusMap`), `steps`, `marks`, `targets` (lines across at values, dashed, their label and value at the end, the value axis reaching each),
-`format` with `unit`, `hidden` and `hovered`, `words`. The candlestick reads `ohlc` (`{ open, high, low,
+`format` with `unit`, `hidden` and `hovered` (state a renderer may hold with the spec or beside it,
+as long as the frame or the app's legend keeps them; an emphasis the legend answers may show a pass
+later: sokkel-egui's proposal f75), `words` (a word the app gives stands over the catalog's, one left
+at its English default read from the catalog: principle 24, f87). The candlestick reads `ohlc` (`{ open, high, low,
 close, volume?, style? }`, `style` `candles` or `bars`) and `averages` (spans, `[5, 20]`), and with
-the linked kind `zoom` (`[from, to]` in percent or the first and last category in view).
+the linked kind `zoom` (`[from, to]` in percent or the first and last category in view). On the web
+a finger dragged across the chart still scrolls the page; a native renderer, which gives a drag to
+one widget, gives it to the chart, and may draw the slider's handles as its own grips (f78).
 
 ## States and tokens
 
 | State | Paint |
 |---|---|
 | hover | the axis pointer and the tooltip; a series emphasized, its points shown; a legend entry on `hover` in `foreground` |
-| blurred | the other series: a line at 20 percent, an area at 4, a bar or point at 25 |
+| blurred | the other series: a line at 20 percent, an area at 4, a bar or point at 25; the marks a kind draws itself (a waterfall's bars, a bullet's target tick, OHLC bars) among them, not at ECharts' 10 |
 | focus (keyboard) | a legend entry: the focus outline in `ring`, drawn inside it |
 | hidden | the series not drawn; its entry at `disabled-opacity` (resolved as `legendItem`'s `faded.hidden`), label struck through, swatch hollow; ECharts' own legend in `faint` |
 
@@ -90,6 +95,15 @@ bar, line, area, donut, pie, heatmap, scatter, histogram, boxplot, waterfall, fu
 rose, gauge, rings, dual, treemap, sunburst, sankey, calendar, parallel, stream, step, range, fan,
 linked, candlestick. Each reads the look above; what each draws of its own is for later rounds
 (open-questions.md), save the candlestick's, below.
+
+A renderer that paints the kinds itself, from the numbers ECharts lays them out by, may draw a half
+dial smaller where its box is less than about twice as wide as it is tall, so it keeps within its
+sides (sokkel-egui's proposal f82); overlap a sankey's bands by half a point, so no hairline of the
+card shows between them (f83); place a time axis' dates by time and write its labels as the rows
+give them, as many as fit (f85); and draw `smooth` as ECharts' smoothing or as a monotone cubic,
+which never passes above or below the figures it joins (f86). A sunburst's names left out where
+they do not fit, and a calendar's cells stretched, are not among them: the first leaves words out,
+the second changes the kind's look.
 
 ### Candlestick
 
@@ -181,20 +195,13 @@ flat in both modes.
   swatch; hover or focus emphasizes it; each kind lists what the web's lists, nothing for a heatmap,
   box plot, gauge or calendar. The linked and candlestick kinds zoom by the slider under the last
   panel, a drag, a pinch or Ctrl and the wheel, opening on zoom; ohlc with its volume panel, and
-  averages. Not yet: label; the chart is no node of its own to a screen reader, which hears its
-  tooltip (its title and rows as one label) and its legend's entries. Where it reads the spec its
-  own way: Zoom: the slider's handles are grips 8 wide on the card, edged in the muted ink and in
-  the foreground while held; a drag that starts on the panels moves the part in view, by mouse or
-  finger, and the page does not scroll under it (proposal f78). Half dial: the radius 160 percent of
-  the room's half, as the web's, but drawn smaller in a box less than about twice as wide as it is
-  tall, so the dial keeps within its sides (proposal f82). Sunburst, sankey and calendar: a sunburst
-  names a slice along its ring only where the name fits it; a sankey's bands overlap their
-  neighbours by half a point, so no hairline of the card shows between them; a calendar's cells
-  stretch to the room (proposal f83). Stream axis: each date placed by its day, so uneven days keep
-  their gaps, the labels written as the rows give them, as many as fit 8 apart, a split line at
-  each; the river's edges a monotone cubic through each category (proposal f85). Smooth: a monotone
-  cubic through each run of points, flat at a turn, so a smoothed line or band edge never passes
-  above or below the figures it joins (proposal f86).
+  averages. The zoom's drag is the chart's and its handles grips 8 wide (f78), a half dial keeps
+  within its box (f82), a sankey's bands overlap by half a point (f83), a stream's dates are placed
+  by time (f85) and smooth is a monotone cubic (f86), as Kinds and Options allow. Not yet: label;
+  the chart is no node of its own to a screen reader, which hears its tooltip (its title and rows
+  as one label) and its legend's entries. Sunburst and calendar: a sunburst names a slice along its
+  ring only where the name fits it, leaving the rest unnamed; a calendar's cells stretch to the room
+  (proposal f83).
 - sokkel-tui, as of fe1be36: partial. The time series panel's lines and areas, stacked and stepped
   series, the legend hiding series, marks and targets, the tooltip said in the status line, on the
   chart paints (c14). The other kinds as the cells note reads them (C36), in ChartPanel: bars up and

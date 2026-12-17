@@ -6,7 +6,7 @@
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "e38dfac"},
         "sokkel-egui": {
-            "state": "built",
+            "state": "partial",
             "as_of": "d501ba6",
             "note": "TitleSlide::new(headline) with kicker and subtitle: the kicker, the headline at 1.5 × text.display (72) at 700 with leading 1.25, balanced, and the subtitle at text.page in terminal-muted at most four fifths wide, 16 apart, set from the start edge and centered down the slide, at the canvas's scale."
         },

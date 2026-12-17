@@ -18,7 +18,7 @@ Sources: sokkel-ui `packages/core/src/components/ReactionBar.tsx` (`ReactionBar`
 | Piece | What it is |
 |---|---|
 | bar | A toolbar; framed, the popup's look (`popover`, a 1px `border-strong` edge, `radius-surface`, `elevation-pop`), padded 4 |
-| reactions | The quick reactions, 2 apart, scrolling sideways with no bar |
+| reactions | The quick reactions, 2 apart, scrolling sideways with no bar. A renderer that cannot shape emoji sequences (a skin tone's modifier, a joiner, a flag's two letters) leaves them out of what it offers, and an app hands it emoji of one code point (sokkel-egui's proposal f65) |
 | reaction | A circle, 36 with the emoji at `text.emoji` (md), or 28 at `text.base` (sm) |
 | more | The more button, outside the scroll, a 20 smile-plus in `muted-foreground` |
 | chips | A wrapping row, 4 apart |
@@ -57,7 +57,6 @@ count grouped: `thumbs up, 1,200`). The full list's words are parts/emoji-picker
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. Built without emoji sequences: egui shapes none, so a reaction drawn from a
-sequence (a skin tone, a flag) is not offered.
-
-- **Emoji sequences:** No reactions drawn from emoji sequences.
+As of ebf2a56, built. egui shapes no emoji sequences, so a reaction drawn from a sequence (a skin
+tone, a flag) is not offered, as the contract allows a renderer that cannot shape them (proposal
+f65): it leaves them out of what it offers, and an app hands it emoji of one code point.

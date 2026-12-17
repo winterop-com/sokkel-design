@@ -1,5 +1,5 @@
 {
-    "$description": "The fixed list both renderers draw, to compare by eye. A specimen's id is a Storybook story path (title/story name, as sokkel-ui's sidebar shows it); the egui storybook has a story at the same path, so the two pair by name with no mapping. Both capture the story's canvas only, never the storybook's chrome.",
+    "$description": "The fixed list both renderers draw, to compare by eye. A specimen's id is a Storybook story path (title/story name, as sokkel-ui's sidebar shows it); the egui storybook has a story at the same path, so the two pair by name with no mapping. Both capture the story's canvas only, never the storybook's chrome. A renderer whose storybook names its stories its own way gives its path beside the id, in the specimen's paths (keyed by the renderer's repository, as a part's sources are), and names its file by its own path's slug; the id stays sokkel-ui's (sokkel-egui's proposal f50).",
     "scale": 2,
     "slug": "The id in lower case with every / and space turned into _, as sokkel-egui's snapshot test names its files today.",
     "file": "{slug}--{theme}-{scheme}-{density}.png",

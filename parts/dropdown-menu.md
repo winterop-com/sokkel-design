@@ -19,7 +19,7 @@ Sources: sokkel-ui `packages/core/src/components/ui/dropdown-menu.tsx` (`Dropdow
 
 | Piece | What it is |
 |---|---|
-| trigger | The control that opens it, most often a button or an icon button; below 768 a finger's hit area, centered |
+| trigger | The control that opens it, most often a button or an icon button; below 768 a finger's hit area, centered. The hit area is the trigger's own, given by the part that draws it (parts/button), not something the menu adds (sokkel-egui's proposal f46) |
 | popup | The box under the trigger, 4 away, its start level with the trigger's; padded 4, in every popup's look; as wide as its widest row, at least the trigger and 128, at most the window less 32; scrolling when taller than the room |
 | item | An action: its icon, its label, and the keys that do the same at its end |
 | check item | A check row or a radio row: its check in the gutter, 6 from its start, while it is on |
@@ -119,7 +119,6 @@ ArrowRight and ArrowLeft go into and out of a submenu, and Escape gives the focu
 trigger, each row one focus stop on egui's own menu focus (proposal f45). The trigger's finger hit
 area is the trigger's: the library's buttons take one (proposal f46). Not yet: inset on a label.
 
-- **Story path:** The egui story is at Primitives/Menus/Dropdown menu.
 - **Label inset:** MenuItem::inset steps an action or a submenu row; a label (MenuItem::Label) has
   no inset of its own and steps in only while the menu holds a check or radio row.
 

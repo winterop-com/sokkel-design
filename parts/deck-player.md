@@ -11,11 +11,11 @@ Sources: sokkel-ui `packages/presentation/src/DeckPlayer.tsx`, `packages/present
 | Piece | What it is |
 |---|---|
 | container | A deck part, timed. |
-| player | Under the deck's controls, an audio-player at its card variant, labelled Narration, its waveform and duration the app's. |
+| player | Under the deck's controls, an audio-player at its card variant, labelled Narration, its waveform and duration the app's. The audio element is the renderer's: where there is none, the part keeps the narration's position, moving it on while it plays and stopping at its end, and the app plays the sound (sokkel-egui's proposal f37, sokkel-tui's c114). |
 
 ## Options
 
-- `src`: The narration's address.
+- `src`: The narration's address, for a renderer that plays it. A renderer that plays no sound (a native window without an audio player, a terminal) takes no address: the app plays the narration and the part keeps its clock, telling the app to play, pause and seek (sokkel-egui's proposal f37, sokkel-tui's c114).
 - `cues`: The slide and step at each second of the narration.
 - `waveform`: The narration's waveform for the player, when the app has one.
 - `duration`: The narration's length in seconds, before it loads.
@@ -23,6 +23,10 @@ Sources: sokkel-ui `packages/presentation/src/DeckPlayer.tsx`, `packages/present
 ## States
 
 - rest: The slide on the stage.
+
+## Keys
+
+- K: Plays and pauses the narration, as video players take it; the deck leaves it alone, and a field keeps it (while the deck has the keys).
 
 ## Words
 
@@ -36,12 +40,13 @@ under the deck's controls: play or pause, `Narration` muted, the time `0:42 / 3:
 waveform in `spark-levels`, in `primary` up to the position. `k` and the play button play and pause,
 told to the app (sokkel-tui's proposal c114).
 
-Open: whether the contract says the audio element is the renderer's, so a cell renderer that hands
-the sound to its app follows the same cues; and whether `k` is the contract's play key.
+The audio element is the renderer's, so a cell renderer hands the sound to its app and follows the
+same cues; `k` is the contract's play key (Keys).
 
 ## Where each renderer stands
 
-- sokkel-ui: built (preview).
+- sokkel-ui: built (preview). K is heard on a wrapper round the deck (`deckPlayerPlays` names the
+  key), so it plays while the deck has the keys and a field inside keeps it.
 - sokkel-egui, as of d501ba6: built. DeckPlayer::new(deck, cues, &mut position, &mut playing) with
   duration, waveform and words (deckPlayer.narration): the deck timed at the narration's position
   with its seeks on. egui plays no sound, so the app plays the narration and the part keeps its

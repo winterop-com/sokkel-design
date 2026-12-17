@@ -26,7 +26,7 @@ private `WORDS`.
 
 | Piece | What it is |
 |---|---|
-| frame | parts/dashboard-panel's, spanning `span` of the grid's columns (`half` by default) |
+| frame | parts/dashboard-panel's, spanning `span` of the grid's columns (`half` by default). Its `file` (the export as SVG or PNG) and `fullscreen` are the web's: a renderer that writes no files leaves exporting to the app, and whether an expanded panel's window takes the screen is the app's window's (sokkel-egui's proposal f77) |
 | chart | 192 tall by default; `area`, `line` with `fill: 'none'`, `step` with `step` |
 | series | A line over an area fading 40 to 4 percent (`gradient`), at 15 percent (`solid`), or none; stacked, solid at 55 |
 | reference | A `dashed` series: a dashed line 1.25 wide, no area |
@@ -59,14 +59,14 @@ private `WORDS`.
   or none. ThresholdLegend stands in the core (list or bar, labels, noData), drawn by the app beside
   the panel; the frame's menu comes from drawing the panel inside a PanelMenu. Not yet: the frame's
   figure, error with Retry and its technical details, and stale; the table legend's rows hide and
-  emphasize nothing (proposal f76); file and fullscreen are the app's (proposal f77).
+  emphasize nothing (proposal f76); file and fullscreen are the app's, as the frame's options allow
+  (proposal f77).
   - **Legend table:** The table is the core DataTable, whose cells are drawn rather than laid out as
     widgets, so its rows show their figures and hide nothing; the list's entries hide and emphasize
     (proposal f76).
   - **Frame:** The panel takes title, subtitle, info, actions, empty and loading; its menu and
-    window come from drawing it inside a PanelMenu (expandable), whether the window takes the screen
-    is the app's viewport's, and there is no export (proposal f77). Not drawn: figure, error with
-    Retry and technical, stale.
+    window come from drawing it inside a PanelMenu (expandable). Not drawn: figure, error with Retry
+    and technical, stale.
 - **sokkel-tui:** built as of 64f4b19: lines in braille, one series' area in blocks, stacked and
   stepped series, dashed references, the legend as a row or a table, as the cells notes here say.
 
