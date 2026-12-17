@@ -33,7 +33,7 @@ made = RESOLVED.get('sokkelUi', {})
 if made.get('commit') != pin['commit'] or made.get('repo') != pin['repo']:
     problems.append(f"tokens/tokens.resolved.json was made from sokkel-ui at {made.get('commit')}, but sokkel-ui.json pins {pin['commit']}: run bun scripts/resolve.ts")
 if not re.match(r'^\d+\.\d+\.\d+$', str(index.get('version', ''))):
-    problems.append(f"index.json: version {index.get('version')!r} is not a version (it moves in lockstep with sokkel-ui)")
+    problems.append(f"index.json: version {index.get('version')!r} is not a version X.Y.Z (its minor is the release train's, shared by every renderer)")
 for e in jsonschema.Draft202012Validator(paints_schema).iter_errors(RESOLVED.get('paints', {})):
     problems.append(f'tokens.resolved.json paints: {"/".join(map(str, e.path))}: {e.message[:160]}')
 
