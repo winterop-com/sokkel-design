@@ -1,8 +1,9 @@
 # Changelog
 
-The contract's version moves in lockstep with sokkel-ui before 1.0 (open questions, D3): each entry
-is the sokkel-ui release that ships it, and a breaking change moves the minor. Parts have no version
-of their own (D4); a change to a part is a line here under its name.
+The contract's minor is the release train's (open questions, D3): sokkel-ui, sokkel-tui and
+sokkel-egui release `x.y.0` against the contract's `x.y` the same day, and a breaking change in any
+of them moves the minor. Patch versions are each repository's own. Parts have no version of their
+own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 

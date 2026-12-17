@@ -23,10 +23,13 @@ writes `tokens/tokens.resolved.json`, the tokens and the paints, here. `verify-c
 repository's CI (`.github/workflows/contract.yaml`) against the pinned sokkel-ui's generated CSS,
 the paints and elevations included. Done; sokkel-egui takes the resolved file from here next.
 
-### 3. Versioning: in lockstep with sokkel-ui
+### 3. Versioning: one release train
 
 Decided **a** before 1.0: `index.json`'s `version` is the sokkel-ui release the contract ships in
 (0.28.0), and egui states the sokkel-ui version whose contract it meets. Revisit at 1.0. Done.
+Revised by the owner on 2026-12-17, from 0.43.0: the contract and every renderer share the minor,
+the contract tagged first and each renderer's `x.y.0` the same day; patch versions are each
+repository's own; a breaking change anywhere moves the train (README, "Versions and status").
 
 ### 4. Parts: one contract version, a status, a changelog
 
