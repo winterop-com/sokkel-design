@@ -5,7 +5,11 @@
     "status": "preview",
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "4f73f48"},
-        "sokkel-egui": {"state": "missing", "as_of": "ca6e860", "note": "Not built yet."},
+        "sokkel-egui": {
+            "state": "built",
+            "as_of": "d501ba6",
+            "note": "ChapterBadge::new() with chapters (each its title and start), position, index, count, title, tone, size and words (ChapterBadgeWords, chapterBadge.chapterOf's select read as its two forms), drawn over a picture's rect at a scale (show; show_on over a slide's canvas): the card at the upper end corner, inset 8, 12 from lg or 24 from 4xl, at most half the picture from lg, on chapter-badge.<tone>.rest.container's ground with the pop elevation, rounded by radius-surface; the number in tabular figures in terminal-foreground, then a slash and the count in terminal-muted at 400; the title on the count's baseline 8 after it (12 from 4xl), in capitals, letter-spaced as the eyebrow role, in the tone's ink, cut with an ellipsis, left out of the drawing under lg; one segment per chapter rounded by radius-mini, 2 apart (4 from lg), narrowing together and never under 2, played in terminal-foreground, playing in the tone's mark, to come in chapter-badge.base.rest.segments; sm, md and lg as the sizes say. It finds the chapter playing with its own chapter_at (the last started) and draws nothing before the first or with no chapter at the index; a screen reader hears words.chapterOf with the number, the count and the title. The number is at 700 and the title at 600, as sokkel-ui's code sets them (proposal f33)."
+        },
         "sokkel-tui": {
             "state": "built",
             "as_of": "6c966a1",
@@ -172,7 +176,23 @@
         "sokkel-ui": [
             "It goes in VideoPlayer's overlay, which spans the player, and places itself there; it reads the playhead through useVideoPicture and useVideoTime, and finds the chapter with chapterIndex (the core's lib/chapters) over the chapters' starts.",
             "It takes no presses (pointer-events none), so a press on it still plays or pauses the video."
+        ],
+        "sokkel-egui": [
+            "An add-on depends on the core alone and the chapters' arithmetic is the media add-on's, so ChapterBadge::chapters takes each chapter's title and start and finds the one playing with its own chapter_at, the same rule as chapterIndex (proposal f32). Over a video it takes the picture's rect, the scale and the position from the app, as the lower third does (proposal f31)."
         ]
     },
-    "drift": []
+    "drift": [
+        {
+            "renderer": "sokkel-egui",
+            "what": "weights",
+            "spec": "anatomy.count: the number at 600; anatomy.title at 500.",
+            "today": "As of d501ba6, the number at 700 and the title at 600, as sokkel-ui's ChapterBadge sets them (font-bold, font-semibold); proposal f33 asks the spec to follow the code."
+        },
+        {
+            "renderer": "sokkel-egui",
+            "what": "backdrop",
+            "spec": "anatomy.container: terminal/80 with a blur behind.",
+            "today": "As of d501ba6, the card is terminal/80 alone: egui has no backdrop filter, so nothing behind the card is blurred (proposal f31)."
+        }
+    ]
 }

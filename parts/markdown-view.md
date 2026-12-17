@@ -103,7 +103,11 @@ A mention's 2 of padding across is a column each side; its 500 weight is not dra
 
 ## Renderers
 
-sokkel-ui draws it with react-markdown, KaTeX and Mermaid (`rendererSpecific`). sokkel-egui has a
-markdown widget of its own, built before this spec; it draws tables as of f75a8a6 and mentions as of 88cc214, and math,
-images, footnotes and frontmatter are not read, their text shown as written. sokkel-tui draws it in
-cells as its proposal c13 reads it (`renderers`).
+sokkel-ui draws it with react-markdown, KaTeX and Mermaid (`rendererSpecific`). sokkel-egui, as of
+d501ba6, partial: a markdown widget of its own, built before this spec; it draws tables, mentions,
+frontmatter (hidden or shown), comments, marks, callout titles and folds, embeds, footnotes (raised
+numbers, the notes at the end with a link back) and images (at their own size from egui's image
+loaders, an image inside a sentence as its alt text and address, proposal f63) after the spec.
+Math is left as written (proposal f62) and diagrams as their fence; raw HTML, streaming and its
+caret, the tree read ahead, the app's parts, linkSchemes, resolveUrl, headingOffset and inlineCode
+are not drawn yet. sokkel-tui draws it in cells as its proposal c13 reads it (`renderers`).

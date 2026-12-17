@@ -7,8 +7,8 @@
         "sokkel-ui": {"state": "built", "as_of": "b9f9db6"},
         "sokkel-egui": {
             "state": "partial",
-            "as_of": "e40508c",
-            "note": "A markdown widget of its own: tables drawn after this spec, and mentions as of 88cc214 (lib/mentions ported as sokkel_egui::mentions); as of e40508c a YAML frontmatter left out or shown as YAML code above the text (Markdown::frontmatter; splitFrontmatter and the properties read), HTML and %% comments hidden, ==words== marked on warning/25, a callout's title from its marker line and its fold with - or +, the further markers drawn as the nearest kind, and ![[Note#Heading]] alone on its lines drawn by the app one level deep behind the 2 wide border-strong rule (Markdown::embed, markdownSection), else the link in a 1px frame; math, images and footnotes are not read, their text shown as written, and frontmatter is not read as markdown. line (6826dfb): the innermost block across the line, else the next, scrolled into view, marked on warning/10 for 2 s and focused, once per line and text."
+            "as_of": "d501ba6",
+            "note": "A markdown widget of its own (Markdown): tables drawn after this spec, and mentions (lib/mentions ported as sokkel_egui::mentions); a YAML frontmatter left out or shown as YAML code above the text (Markdown::frontmatter; splitFrontmatter and the properties read), HTML and %% comments hidden, ==words== marked on warning/25, a callout's title from its marker line and its fold with - or +, the further markers drawn as the nearest kind, and ![[Note#Heading]] alone on its lines drawn by the app one level deep behind the 2 wide border-strong rule (Markdown::embed, markdownSection), else the link in a 1px frame. line: the innermost block across the line, else the next, scrolled into view, marked on warning/10 for 2 s and focused, once per line and text. Built since (to d501ba6): footnotes, each [^label] a raised number in the order first cited, the notes listed at the text's end each ending in its link back (words footnote_back, Back to reference {number}), a press scrolling to the note or back; images, a paragraph of images drawn through egui's image loaders at their own size and at most the view's width (Markdown::images, on by default), an image inside a sentence, or any with images(false), as its alt text and address (proposal f63). Not yet: math, left as written in its sentence or paragraph (proposal f62); diagrams, shown as their fence; raw HTML (allowHtml); streaming and its caret; the tree read ahead; the app's parts by marker (parts, partMarker); linkSchemes, resolveUrl, headingOffset and inlineCode."
         },
         "sokkel-tui": {
             "state": "built",
@@ -269,7 +269,7 @@
             "renderer": "sokkel-egui",
             "what": "gaps",
             "spec": "This spec.",
-            "today": "As of e40508c a hand-written markdown widget built before this spec; it draws tables, frontmatter (hide and show), comments, marks, callout titles and folds and embeds after the spec, and math, images and footnotes are not read, their text shown as written."
+            "today": "As of d501ba6, a markdown widget of its own, built before this spec; it draws tables, frontmatter (hide and show), comments, marks, callout titles and folds, embeds, footnotes and images (an image inside a sentence as its alt text and address) after the spec. Math and diagrams are not read, their text shown as written; allowHtml, streaming, caret, tree, parts, partMarker, linkSchemes, resolveUrl, headingOffset and inlineCode are not options."
         }
     ],
     "cells": {"note": "A mention's 2 of padding across is a column each side; its 500 weight is not drawn bold."}

@@ -41,7 +41,16 @@ a column after it, on the next row where they do not fit (sokkel-tui's proposal 
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui: not built yet.
+- sokkel-egui, as of d501ba6: built. QuoteSlide::new(quote) with name, role and kicker, stacked 20
+  apart and centered down the slide: the opening mark at 2.5 × text.display at 700 in
+  terminal-accent in a box 1.25 × text.display tall, the words close under it; the quote at
+  text.display at 600, balanced, at most five sixths wide; the credit, the name at text.page and the
+  role 12 after it at text.base in terminal-muted. The name is bold (700), as sokkel-ui's QuoteSlide
+  sets it (proposal f33).
+  - **Weights:** The name at 700, as sokkel-ui's QuoteSlide sets it (font-bold); proposal f33 asks
+    the spec to follow the code.
+  - **Reading:** The slide's words are painted on the stage, not given to AccessKit; a screen reader
+    hears the deck's stage, named by the slide's number and title (DeckSlide::title).
 - sokkel-tui, as of 6c966a1: built. As its cells note reads it (c109): QuoteSlide, the kicker, the
   opening mark in two rows of half blocks in quote-slide.base.rest.mark (" in ASCII), the words bold
   in quote-slide.base.rest.quote balanced over five sixths of the frame, the name bold in

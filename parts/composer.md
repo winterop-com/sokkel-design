@@ -113,17 +113,37 @@ The note and the context chips, from sokkel-tui's proposal c63:
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial. Composer (chat.rs) draws the stacked box and the inline pill that opens into
-it, attach, the tools, Send and Stop, file and image chips, Enter and Shift+Enter, and disabled.
-Dictation, mentions, dropped files, and audio and video attachments are not drawn yet.
+As of d501ba6, built. Composer (chat.rs) draws the stacked box and the inline pill that opens into
+it, attach, the tools, Send and Stop, the context chips over the text (small, info tone, with their
+icon; removable, as onRemoveContext) and the note under the controls, Enter and Shift+Enter, and
+disabled. Built since (to d501ba6): mentions (Composer::mentions, mention_search, mention_limit),
+people suggested at the caret as an @ is typed in a list 256 wide over the caret's line or under it
+where there is no room above, each with initials, name, detail and mono @handle, the chosen on
+accent; Down, Up, Home and End choose, Enter and Tab put @handle and a space in without sending,
+Escape closes them until the next @, Enter held while the app's search has not answered
+(ComposerResponse::mention_query), mentioned told when it changes. Files dragged over the window,
+with attach, edge the box in primary with the 2 wide primary/30 ring and words.drop on
+background/80, a drop answered in dropped and refused by accept. Attachments by kind
+(AttachmentKind): a picture a 56 square of its url, a video a square of its poster with a play mark
+opening the app's body in a dialog at lg (Composer::video), a recording its player line (play, the
+scrubber over its waveform, the times; play and seek asked back), a file its icon and Uploading with
+its share, Cancel upload at an uploading one's corner (cancelled); remove and cancel show near the
+pointer, on focus and always on a touch screen. Dictation drawn from the app's Dictation (idle,
+recording with the words heard or 32 levels and the time, transcribing, failed with its reason): the
+microphone before Send, Cancel dictation in attach's place, the secondary check that finishes,
+Start, Finish and Cancel (and Escape) answered in ComposerResponse::dictation, what the app heard
+put in at the caret (Composer::heard, insert_transcript) (proposal f71). The ring while the focus is
+anywhere within the box, the corners easing between the pill and the box over motion-base, Enter a
+new line on a touch screen, finger tall controls below 768; ComposerWords from the catalog with
+drop, cancel, close, play, pause, seek, dictation and mentions. A drop is the window's and a paste
+brings no files (f72); a recording's sound and a video's frames are the app's (f73); a touch screen
+is known from its first touch, and a mention row shows initials, MentionPerson carrying no picture
+(f74).
 
-- **Gaps:** There is no dictation (no microphone, strip, failure line or Escape to cancel), no
-  mentions list, and no files dragged over (no over state, primary ring or drop words). Attachments
-  are image or file only, drawn as chips: no image squares, recordings or videos, no accept, onRefuse
-  or onCancel. The within ring shows only while the text has focus, not a control. The corners do not
-  ease between pill and box. On a touch screen Enter still sends. Below 768 the buttons are not finger
-  squares. ComposerWords lacks drop, cancel, close and the dictation and mention words.
-- **Context and note:** no context chips and no note.
+- **A paste of files:** egui's clipboard holds text alone, so a paste brings no files; a drop is
+  taken over the window while the pointer was last within the box, or nowhere known (proposal f72).
+- **A touch screen:** The composer takes the screen for a touch screen once a touch has been seen,
+  so before the first touch Enter still sends (proposal f74).
 
 ## Where sokkel-tui differs today
 

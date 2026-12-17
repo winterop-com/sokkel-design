@@ -34,7 +34,10 @@ cut with the ellipsis where the room is narrower. The 0.18em letter spacing is n
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui: not built yet.
+- sokkel-egui, as of d501ba6: built. Kicker::new(words).tone(VideoOverlayTone) in the four tones,
+  its ink from kicker.<tone>.rest.container: text.base at 600, in capitals, letter-spaced as the
+  eyebrow role, at the stage's scale (Kicker::show(ui, view)), named as a label to a screen reader.
+  Every slide layout draws its kicker with it.
 - sokkel-tui, as of 6c966a1: built. Kicker: one row of the words in capitals at the eyebrow role
   (600 bold in a cell) in kicker.<tone>.rest.container's ink, the four tones, cut with the ellipsis
   where the room is narrower; the 0.18em letter spacing is not drawn. Every slide layout's kicker is

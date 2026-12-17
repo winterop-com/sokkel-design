@@ -106,11 +106,22 @@ still, the keyboard from a grip; dnd-kit's live region says each move). `Board` 
 the drag's context, sets `--board-column`, and lays out its children: the columns in a row, or with
 `lanes` a `BoardHeads` and the `BoardLane`s stacked. A card's control is a button covering it.
 
+sokkel-egui: `Board::show` answers a `BoardResponse` (`moved`, `column_moved`), a card a
+`CardResponse`, a lane a `LaneResponse`. A touch is a pointer with no hold, so a card lifts as soon
+as a finger moves on it and the board scrolls from outside its cards (f68); with no live region,
+each control is named instead (f69); a card carried from the keyboard steps by places, fading in
+its place while the line shows where it lands (f70).
+
 ## Drift
 
-sokkel-egui (2cd5396) draws columns, their heads without a limit, an empty column's words, and
-cards with the title, due date, assignee and hover menu, dragged by the pointer. Not yet: the code,
-labels, counts, the limit, lanes, selection, the grips and keys, locks, `canDrop` and moving columns.
+sokkel-egui (d501ba6) draws the board: partial. Cards with their code, labels, due date, comment
+and checklist counts and assignee, `titleLines`, selected and locked, the whole card one control
+with its grip and menu after it; columns with the limit, the empty box, the zone's wash, actions,
+foot, locked and label; `canDrop`, `columnWidth`, `align` and moving columns; lanes with their heads
+and fold; the keyboard carry from a grip. A finger drags a card at once (proposal f68), a move is
+said by the parts' names rather than a live region (f69), and the keyboard carry steps by places
+(f70). Not yet: a column's zone does not scroll on its own, its cards cut at the column's foot; the
+due date says `DueText`'s own words, not `words.due` and `words.dueTitle`.
 
 sokkel-tui (9a69666) draws the board as its cells say: built. Its own: the right button on a card
 with a menu opens the menu, which the web's board does not name.

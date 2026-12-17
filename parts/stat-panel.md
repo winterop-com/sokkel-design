@@ -70,14 +70,18 @@ value is written by `format`, else by `formatValue` in en-US (`3,526`, `99.3`).
 
 ## Where sokkel-egui differs today
 
-As of 9bb6d83, partial. The tile 112 (144 with a target), thresholds and color, colorMode, the
-sparkline, delta with its arrow by direction or the minus rule, compared, info, the value with format
-or decimals, unit, note, no data, and the target meter; loading, failed with Retry, stale. The change
-shares the title's line while both fit whole, else drops under it. Not yet: the menu, href or
-onSelect, the title on two lines, the sparkline at a quarter with a target, `words.target`.
-
-- **Not built yet:** the menu; href and onSelect (the tile as one link or button); the title on one
-  line cut short (spec up to two, its whole text on hover); the sparkline at 45 percent with a target
-  too (spec a quarter); and `words.target` (Target is fixed).
+As of d501ba6, built. The tile 112 (144 with a target), thresholds and color, colorMode, the
+sparkline behind 45 percent of the tile or a quarter with a target, delta with its arrow by
+direction or the minus rule in the good and critical inks, compared, info, the value with format or
+decimals, unit, note, no data, and the target meter (its track muted, on-fill at 25 percent when
+filled, its tick in the foreground) with words.target; loading, failed with Retry, stale. The title
+on up to two lines broken between words, the second cut short, its whole text on hover. The change
+shares the title's line while both fit whole, else drops under it and the tile grows by that line.
+href (opened with the context's open_url) or selected(&mut bool) make the whole tile one link or
+button, one stop named "title: figure", ringed inside its edge, its hover ground and edge from
+stat-panel.base.hover.tile; menu(items, &mut Option<usize>) draws the actions button after the
+title, its own stop, opened by a press or Arrow down, named by words.menu. The filled ground as the
+contrast round draws it: from the tone's ink to 80 percent of it over the foreground at 70 percent
+of the way in light, from 45 to 34 percent of the tone over the background in dark.
 
 sokkel-tui draws it in cells as of 64f4b19, as the cells notes here say (proposal c4).

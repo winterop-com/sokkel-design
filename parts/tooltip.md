@@ -85,13 +85,14 @@ which never say anything said nowhere else.
 
 ## Where sokkel-egui differs today
 
-As of 9bb6d83, partial. Drawn: the inverted box (12 by 6, radius-md, text.help, at most 320) 6 from
-its trigger, its arrow, 500 ms under the pointer, at once on keyboard focus, and tap with tip-hold;
-`side` (top, bottom, left, right, inline-start, inline-end) and `align` with fallbacks, top by
-default, key caps, a delay group, Escape. Not yet: the finger hit area on a trigger the app draws
-(proposal f2).
+As of d501ba6, built. Drawn: the inverted box (12 by 6, radius-md, text.help, at most 320) 6 from
+its trigger, its arrow a 10 square turned 45 degrees in tooltip.base.rest.arrow's ground, its center
+2 inside the side that faces the trigger, 500 ms under the pointer, at once on keyboard focus, and
+tap with tip-hold; side (top, bottom, left, right, inline-start, inline-end) and align with
+fallbacks, top by default, key caps, delay group, Escape. The finger hit area is the trigger's own:
+the library's controls take one, and a trigger the app draws has what the app gives it (proposal
+f2).
 
-- **Arrow:** A triangle 10 wide at the box's edge, 5 out toward the trigger.
 - **Finger hit area:** The library's controls take a finger themselves (a button grows to
-  `spacing-finger`; `IconButton`'s `xs` keeps its size with a finger-square hit area); a trigger the
-  app draws has what the app gives it, since the tooltip cannot widen it.
+  spacing-finger; IconButton's xs keeps its size with a finger-square hit area); a trigger the app
+  draws has what the app gives it, since the tooltip cannot widen it (proposal f2).

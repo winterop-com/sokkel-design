@@ -49,10 +49,24 @@ private `WORDS`.
 
 ## Where the renderers differ from the spec today
 
-- **sokkel-egui:** as of ebf2a56, partial. The chart frame (title, subtitle, info, actions, empty),
-  lines over gradient or solid fills, stacking, dashed references, threshold lines, marks, the legend
-  as list, table or none. Not yet: step, min and max, mark labels, threshold figures, ThresholdLegend,
-  the frame's menu and loading.
+- **sokkel-egui:** as of d501ba6, partial. TimeSeriesPanel in the chart frame (title, subtitle,
+  info, actions, empty, and loading: after 300 ms the chart dims to half under the sliding bar and
+  takes no presses); lines over gradient or solid fills, step (each figure held flat until the next
+  time), stacking, dashed references; min and max fixing the value axis, the figures past it cut
+  off; thresholds, the scale's steps after the first dashed 1 wide with their figures at their ends;
+  a mark as target(ChartTarget), its label and value at its end and the axis reaching it; the legend
+  as ChartLegend (a press hides a series, hover or focus emphasizes it), a table with legend_table,
+  or none. ThresholdLegend stands in the core (list or bar, labels, noData), drawn by the app beside
+  the panel; the frame's menu comes from drawing the panel inside a PanelMenu. Not yet: the frame's
+  figure, error with Retry and its technical details, and stale; the table legend's rows hide and
+  emphasize nothing (proposal f76); file and fullscreen are the app's (proposal f77).
+  - **Legend table:** The table is the core DataTable, whose cells are drawn rather than laid out as
+    widgets, so its rows show their figures and hide nothing; the list's entries hide and emphasize
+    (proposal f76).
+  - **Frame:** The panel takes title, subtitle, info, actions, empty and loading; its menu and
+    window come from drawing it inside a PanelMenu (expandable), whether the window takes the screen
+    is the app's viewport's, and there is no export (proposal f77). Not drawn: figure, error with
+    Retry and technical, stale.
 - **sokkel-tui:** built as of 64f4b19: lines in braille, one series' area in blocks, stacked and
   stepped series, dashed references, the legend as a row or a table, as the cells notes here say.
 

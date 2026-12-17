@@ -101,18 +101,22 @@ meeting it in `teeEnd`, and the head keeps 1 column at its end (sokkel-tui's pro
 
 ## Where the other renderers differ today
 
-- sokkel-egui, as of 7cd68d3: partial. SidePanel's head at the top bar's height with its rule, a
-  title for one tab or the pane's own tab strip (PaneTabs): small capitals, the shown one over the
-  primary line, the arrows, Home and End between the tabs and the focus ring, the tabs standing as
-  icons when they do not fit; sole_tab (SoleTab::Title or Tab); the strip's add button, menu and
-  closable tabs, answered in SidePanelResponse; the content scrolling; PanelSection
-  (panel_section_last for the last, which draws no rule under it) and GroupLabel. The shell's
-  column: its start edge drags, takes the arrows by 16, Home, End and Enter, a double press puts
-  back the width, and a 2 primary line shows while it is hovered, focused or dragged; below 1024 the
-  panel is a sheet from the window's end on the scrim, its head naming the shown tab (with no
-  panelStrip in the shell, the sheet offers no other tab). Not yet: side left (a panel at the
-  window's start draws no edge or resize edge at its end), resizable false, and minSize, maxSize and
-  size as options.
+- sokkel-egui, as of d501ba6: built. SidePanel's head at the top bar's height with its rule, a title
+  for one tab or the pane's own tab strip (PaneTabs): small capitals, the shown one over the primary
+  line, the arrows, Home and End between the tabs and the focus ring, the tabs standing as icons
+  when they do not fit; sole_tab (SoleTab::Title or Tab); the strip's add button, menu and closable
+  tabs, answered in SidePanelResponse; the content scrolling; PanelSection (panel_section_last for
+  the last, which draws no rule under it, and panel_section_actions with actions at its heading's
+  end) and GroupLabel. The shell's column: its start edge drags, takes the arrows by 16, Home, End
+  and Enter, a double press puts back the width, and a 2 primary line shows while it is hovered,
+  focused or dragged; min_size and max_size (280 and 640 by default) hold it, default_size is the
+  width it opens at and goes back to, size(&mut f32) holds it in the app, and resizable(false) draws
+  no resize edge; the panel hands these to the shell each pass, which lays its column out with the
+  last pass's (proposal f55). Below 1024 the panel is a sheet from the window's end on the scrim,
+  its head naming the shown tab; below 768 with the shell's panel_strip its tabs stand in the strip
+  at the window's foot. Outside the shell, side (SidePanelSide::Left or Right) places it beside the
+  page at its own width on the sidebar ground, its edge and resize edge on its inner side, its head
+  keeping 8 at its end.
 - sokkel-tui, as of 0b8d41c: built. The head with its tabs or title, level with the top bar from lg,
   its end keeping 6 columns for the shell's panel toggle (1 in the sheet); the resize edge with its
   keys and drag, the sheet over the page below lg, its words by message id (c14, c25). The head's

@@ -119,15 +119,16 @@ and in egui, which has no URL, settings is open state the app holds with a back 
 
 ## Where sokkel-egui differs today
 
-As of 7cd68d3, partial. Drawn: the 896 by 704 box held to the window, the head, the column with
-search, group titles and entries (a focus ring, the foreground under the pointer), the pane with
-headings, a section's lead and foot, and rows (trailing from 512, else below; notes; rules between),
-the footer, and the phone list and section with Back (phone_start); the search narrows the column to
-the sections with a match and the pane to the shown section's matching rows, held by the dialog or
-by the app (proposal f6); Reset to defaults asks through a ConfirmDialog over a nested shade, for
-the shown section or every setting (reset_scope); every word the spec names. Not yet: the route.
+As of d501ba6, built. Drawn: the 896 by 704 box held to the window, the head with its close (and
+Back) at density.control-sm, a finger on a phone, the column with search, group titles and entries
+(a focus ring, the foreground under the pointer), the pane with headings, a section's lead and foot,
+and rows (trailing from 512, else below; notes; rules between), the footer, and the phone list and
+section with Back (phone_start); the search narrows the column to the sections with a match and the
+pane to the shown section's matching rows, held by the dialog or by the app (proposal f6); Reset to
+defaults asks through a ConfirmDialog over a nested shade, for the shown section or every setting
+(reset_scope); every word the spec names. Settings is open state the app holds, not a route, and
+going back is the app's back stack (proposal f49).
 
-- **Close size:** 28 at every density, a finger on a phone.
 - **Story path:** The egui stories are at Patterns/Settings dialog and Patterns/Settings
   dialog/Search.
 - **Route:** Settings is open state the app holds: the dialog has no route of its own, and going

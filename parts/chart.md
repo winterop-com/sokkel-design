@@ -162,10 +162,39 @@ flat in both modes.
 - **sokkel-ui:** ECharts on its canvas renderer, its parts loaded as an option first uses them;
   colors resolved from the theme to hex by `useChartLook`, again when the theme changes; a server
   draws the box alone.
-- **sokkel-egui:** draws charts with its painter. As of ebf2a56, partial: The look drawn with the
-  painter: the series order, grid lines, axes, tooltips, and 7 kinds from rows (bar, line, area, pie,
-  donut, heatmap, scatter). The other kinds, statuses, steps, marks, and a legend that hides and
-  emphasizes series are not drawn yet.
+- **sokkel-egui:** draws charts with its painter. As of d501ba6, partial. The look drawn with the
+  painter, and all 28 kinds as ChartKinds from rows: bar, line, area, pie, donut, heatmap, scatter,
+  histogram, boxplot, waterfall, funnel, bullet, step, range, fan, stream, dual, linked,
+  candlestick, radar, rose, gauge, rings, treemap, sunburst, sankey, calendar and parallel, on
+  shared axes (axis.rs) with a second value axis lined up with the first. statuses in the status
+  colors; steps dashed across with their figures (a bullet's bands, a gauge's colors); targets and
+  marks dashed with their labels, the value axis reaching each target; dashed; palette, and colors
+  with an alpha; format and unit; field_names; words over the English defaults, each word left in
+  English read from the installed catalog (ChartWords::resolved). hidden and hovered on ChartSpec: a
+  hidden series, slice, band or stage left out with the others keeping their colors and the axes
+  fitting the rest; an emphasized one drawn whole and the others blurred as blurred says (a line at
+  20 percent, an area at 4, a bar or mark at 25, the waterfall's bars and the bullet's target ticks
+  among them). The tooltip one popup on the popover's look, at least 144 wide, the title at the
+  medium weight, swatches 10 square rounded radius-mini, the figures in the code face at 450; the
+  axis pointer a dashed muted line over lines and a muted band at 14 percent behind bars.
+  ChartLegend made of buttons: a press, Enter or Space hides an entry, struck through with a hollow
+  swatch; hover or focus emphasizes it; each kind lists what the web's lists, nothing for a heatmap,
+  box plot, gauge or calendar. The linked and candlestick kinds zoom by the slider under the last
+  panel, a drag, a pinch or Ctrl and the wheel, opening on zoom; ohlc with its volume panel, and
+  averages. Not yet: label; the chart is no node of its own to a screen reader, which hears its
+  tooltip (its title and rows as one label) and its legend's entries. Where it reads the spec its
+  own way: Zoom: the slider's handles are grips 8 wide on the card, edged in the muted ink and in
+  the foreground while held; a drag that starts on the panels moves the part in view, by mouse or
+  finger, and the page does not scroll under it (proposal f78). Half dial: the radius 160 percent of
+  the room's half, as the web's, but drawn smaller in a box less than about twice as wide as it is
+  tall, so the dial keeps within its sides (proposal f82). Sunburst, sankey and calendar: a sunburst
+  names a slice along its ring only where the name fits it; a sankey's bands overlap their
+  neighbours by half a point, so no hairline of the card shows between them; a calendar's cells
+  stretch to the room (proposal f83). Stream axis: each date placed by its day, so uneven days keep
+  their gaps, the labels written as the rows give them, as many as fit 8 apart, a split line at
+  each; the river's edges a monotone cubic through each category (proposal f85). Smooth: a monotone
+  cubic through each run of points, flat at a turn, so a smoothed line or band edge never passes
+  above or below the figures it joins (proposal f86).
 - sokkel-tui, as of fe1be36: partial. The time series panel's lines and areas, stacked and stepped
   series, the legend hiding series, marks and targets, the tooltip said in the status line, on the
   chart paints (c14). The other kinds as the cells note reads them (C36), in ChartPanel: bars up and

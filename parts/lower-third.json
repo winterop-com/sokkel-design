@@ -5,7 +5,11 @@
     "status": "preview",
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "4f73f48"},
-        "sokkel-egui": {"state": "missing", "as_of": "ca6e860", "note": "Not built yet."},
+        "sokkel-egui": {
+            "state": "built",
+            "as_of": "d501ba6",
+            "note": "LowerThird::new(headline) with kicker, tone, size, open, span(from, to, position) and held, drawn over a picture's rect at a scale (show(ui, picture, scale): 1 over a video; show_on over a slide's canvas): the card at the lower start corner, inset 8, 12 from lg or 24 from 4xl, at most three quarters of the picture from lg, on lower-third.<tone>.rest.container's ground with the pop elevation, rounded by radius-surface; the bar 4 (6 from 4xl) in the tone's mark; the kicker in capitals, letter-spaced as the eyebrow role, in the tone's ink; the headline in terminal-foreground, balanced; sm, md and lg stepping the type and the padding with the picture's width as the sizes say. It shows as open says, else while the position is from from up to, not into, to, else always, LowerThirdResponse::changed telling the app once as the span shows and hides it; it slides 16 in from its start edge and fades over motion-base, at once with motion off, kept above held (the deck's captions on a stage), and is named to a screen reader by its kicker and headline while shown. The kicker is at 600 and the headline at 700, as sokkel-ui's code sets them (proposal f33)."
+        },
         "sokkel-tui": {
             "state": "built",
             "as_of": "6c966a1",
@@ -156,7 +160,23 @@
             "It goes in VideoPlayer's overlay, which spans the player, and places itself there; the player sets --video-bottom-held on its root, calc(where the captions sit + 2 × 1.35 × the caption size) while a caption track is on, else the controls' 16 spacing steps while they show, else 0, and the card's bottom is that plus its inset, eased as it changes.",
             "The span is read off the player's playhead through useVideoPicture and useVideoTime, so a story or an app outside a player holds it with open.",
             "It takes no presses (pointer-events none), so a press on it still plays or pauses the video; the player's first play button stands over it."
+        ],
+        "sokkel-egui": [
+            "The video player hands its overlay the picture's rect and keeps no playhead, so LowerThird::show takes the picture's rect and the scale, span takes the position the app gives, and held the room the app holds at the picture's foot (on a stage, the SlideView's); onOpenChange is LowerThirdResponse::changed (proposal f31)."
         ]
     },
-    "drift": []
+    "drift": [
+        {
+            "renderer": "sokkel-egui",
+            "what": "weights",
+            "spec": "anatomy.kicker at 500, anatomy.headline at 600.",
+            "today": "As of d501ba6, the kicker at 600 and the headline at 700, as sokkel-ui's LowerThird sets them (font-semibold, font-bold); proposal f33 asks the spec to follow the code."
+        },
+        {
+            "renderer": "sokkel-egui",
+            "what": "backdrop",
+            "spec": "anatomy.container: terminal/80 with a blur behind.",
+            "today": "As of d501ba6, the card is terminal/80 alone: egui has no backdrop filter, so nothing behind the card is blurred (proposal f31)."
+        }
+    ]
 }
