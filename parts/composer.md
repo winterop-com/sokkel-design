@@ -21,7 +21,7 @@ sending, mentions and files both composers share), `IconButton.tsx`, `ui/textare
 | row | Stacked: 8 in at the sides and foot, 4 apart: attach, the tools, a gap, the microphone, Send |
 | attach | Round: a ghost paper clip square at `sm` stacked, a secondary plus square at `md` inline; a dictation's cancel while it hears |
 | tools | The app's controls, their buttons, toggles and selects drawn round |
-| dictate | A round microphone before Send; a check while it hears; shut while it transcribes |
+| dictate | A round microphone before Send; a check while it hears; shut while it transcribes. Where the renderer has no microphone or recognition, the recording is the app's: the composer draws the dictation the app holds and asks it to start, finish and cancel (sokkel-egui's proposal f71, sokkel-tui's C37) |
 | send, stop | Round; Send filled (`primary`), shut at `disabled-opacity` while not ready; Stop in its place while busy |
 | context | What the message is about, a chip each over the text and the files, 4 apart: `parts/chip` at `sm` in the `info` tone, its icon and label, with a remove button named `Remove` and the label given `onRemoveContext` |
 | attachments | Files over the text: file chips (56 tall, at most 224 wide, `card`, `radius-md`), image squares, recordings with a player, videos that play in a dialog; a 20 round remove at each one's corner |
@@ -48,11 +48,18 @@ the two over `motion-base`.
 and `onRemoveContext(id)`; `note`; `tools`; `dictation`;
 `mentions`; `layout` (`stacked` by default, or `inline`); `disabled`.
 
+A native renderer takes a drop of files over its window, while the pointer was last within the box,
+and a paste of files is the web's where the clipboard holds text alone (sokkel-egui's proposal
+f72). A renderer that plays no sound or reads no video's frame draws a recording's player from the
+playing and position the app gives, asking it to play and seek, and a video's square from the
+poster the app gives (f73).
+
 ## Keyboard
 
 - Enter sends when the composer is ready, not while an input method composes; Shift+Enter breaks
   the line. On a touch screen (a coarse pointer and no hover) Enter breaks the line and only Send
-  sends.
+  sends. A renderer with no such query learns the touch screen from the first touch and keeps it
+  for the app's run (sokkel-egui's proposal f74).
 - With the suggestions open: Down and Up move, stopping at the ends; Enter or Tab puts the person in
   as `@handle` (Enter does not send); Home and End reach the first and the last, the caret staying
   where it is; Escape closes them.
@@ -138,12 +145,7 @@ new line on a touch screen, finger tall controls below 768; ComposerWords from t
 drop, cancel, close, play, pause, seek, dictation and mentions. A drop is the window's and a paste
 brings no files (f72); a recording's sound and a video's frames are the app's (f73); a touch screen
 is known from its first touch, and a mention row shows initials, MentionPerson carrying no picture
-(f74).
-
-- **A paste of files:** egui's clipboard holds text alone, so a paste brings no files; a drop is
-  taken over the window while the pointer was last within the box, or nowhere known (proposal f72).
-- **A touch screen:** The composer takes the screen for a touch screen once a touch has been seen,
-  so before the first touch Enter still sends (proposal f74).
+(f74). Each is one the contract allows a native renderer.
 
 ## Where sokkel-tui differs today
 

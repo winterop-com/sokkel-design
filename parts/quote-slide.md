@@ -14,7 +14,7 @@ Sources: sokkel-ui `packages/presentation/src/QuoteSlide.tsx`, `packages/present
 | kicker | The small line over the headline, the app's: a kicker part, in the accent, in capitals. |
 | mark | The opening quotation mark, drawn for the eye alone: 2.5 × text.display at 700 in terminal-accent, its box 1.25 × text.display tall so the words sit close under it. |
 | quote | The words, the app's, a blockquote: text.display (48) at 600 in terminal-foreground, balanced, at most five sixths wide. |
-| credit | Who said it, the app's: the name at text.page (24), 600, in terminal-foreground, and the role after it at text.base in terminal-muted. |
+| credit | Who said it, the app's: the name at text.page (24), 700, in terminal-foreground, and the role after it at text.base in terminal-muted. |
 
 ## Options
 
@@ -41,14 +41,11 @@ a column after it, on the next row where they do not fit (sokkel-tui's proposal 
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, as of d501ba6: built. QuoteSlide::new(quote) with name, role and kicker, stacked 20
+- sokkel-egui, as of d501ba6: partial. QuoteSlide::new(quote) with name, role and kicker, stacked 20
   apart and centered down the slide: the opening mark at 2.5 × text.display at 700 in
   terminal-accent in a box 1.25 × text.display tall, the words close under it; the quote at
   text.display at 600, balanced, at most five sixths wide; the credit, the name at text.page and the
-  role 12 after it at text.base in terminal-muted. The name is bold (700), as sokkel-ui's QuoteSlide
-  sets it (proposal f33).
-  - **Weights:** The name at 700, as sokkel-ui's QuoteSlide sets it (font-bold); proposal f33 asks
-    the spec to follow the code.
+  role 12 after it at text.base in terminal-muted.
   - **Reading:** The slide's words are painted on the stage, not given to AccessKit; a screen reader
     hears the deck's stage, named by the slide's number and title (DeckSlide::title).
 - sokkel-tui, as of 6c966a1: built. As its cells note reads it (c109): QuoteSlide, the kicker, the

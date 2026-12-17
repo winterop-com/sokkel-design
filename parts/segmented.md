@@ -76,7 +76,10 @@ option; the hint is said in the status line. Where the room is narrower than the
 onto even rows, each its own frame (proposal c43). `md` below breakpoint-md is the grid two options
 wide across the width given, an odd last option spanning both, each row its own frame and the
 options sharing it evenly; the app gives the part the window's width class, as it gives a dialog's
-phone fit, and given none the part reads the window as wide (proposal c77).
+phone fit, and given none the part reads the window as wide (proposal c77). The width class stays the
+cell renderer's own: sokkel-ui reads the window by a media query and sokkel-egui by the window's
+width, so only a renderer that never sees the window takes it from the app; `breakpoint-md` names
+the line, and index.json carries no width class of its own.
 
 ## Where sokkel-egui and sokkel-tui differ today
 

@@ -9,6 +9,12 @@ storybook's chrome. Motion is stopped, the scale is 2, and the file is
 into `_`, as sokkel-egui's snapshot test already names its files. The list is
 [`specimens.json`](specimens.json).
 
+A renderer whose storybook names its stories its own way (sokkel-egui names them in words, grouped
+as the library's parts are: `Primitives/Menus/Dropdown menu`) gives its path beside the id, in the
+specimen's `paths` keyed by the renderer's repository, as a part's `sources` names a renderer's
+files, and names its captures by that path's slug. The id stays sokkel-ui's, and a part's spec names
+a renderer's story in its `sources` (sokkel-egui's proposal f50).
+
 Specimens fail nothing. They are what a person looks at when a check passes but something still
 looks off, and what the owner looks at to judge whether egui wears the design.
 

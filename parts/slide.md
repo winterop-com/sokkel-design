@@ -42,7 +42,7 @@ the app's to draw in the stage's look (sokkel-tui's proposal c109).
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, as of d501ba6: built. Slide::new() with kicker, headline and body, on the stage's
+- sokkel-egui, as of d501ba6: partial. Slide::new() with kicker, headline and body, on the stage's
   canvas (Stage, SlideCanvas and SlideView: 1024 by 576 fitted and centered in the stage, every
   length and type size multiplied by the canvas's scale, proposal f30): padded 48, the kicker and
   the headline (text.display at 700 in slide.base.rest.headline, balanced) 8 apart at the top, and

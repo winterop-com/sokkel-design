@@ -28,7 +28,7 @@
     },
     "anatomy": {
         "tree": "The list of visible rows, top to bottom in the body text; past 200 visible rows only those in view of the nearest scrolling box (and 12 above and under) are drawn, the list keeping the whole height.",
-        "row": "One node, 32 tall, corners radius-md, indented 16 a level from 4 at the top, 8 at its end: the toggle, its icon, its checkbox (multiple choice with toggle), its label, then its reason when shut and its meta, 6 apart; then its row toggles and its actions button.",
+        "row": "One node, 32 tall, corners radius-md, indented 16 a level from 4 at the top, 8 at its end: the toggle, its icon, its checkbox (multiple choice with toggle), its label, then its reason when shut and its meta, 6 apart; then its row toggles and its actions button. A renderer with no focus that Tab passes by and a screen reader still reaches may make the tree's one stop the only focusable node, the arrows moving the focus row by row, each row named as a tree item with its chosen state (sokkel-egui's proposal f61).",
         "toggle": "Before a branch's label: a 20 square button with a chevron at 14 that points right while closed and turns down while open; a leaf keeps the room empty. A branch is a node given a list of children, even an empty one, or marked hasChildren; a leaf has neither. Out of the tab order.",
         "icon": "The node's icon before its label, 16, in the muted ink; an open branch shows its openIcon.",
         "checkbox": "In multiple choice with selectionBehavior toggle: a 16 checkbox before the label, ticked when chosen, a dash when the branch holds choices below it but is not chosen; shut with the row. A press on it flips it as Cmd does.",

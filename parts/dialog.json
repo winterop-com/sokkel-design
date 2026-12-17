@@ -43,7 +43,7 @@
         "note": "The footer's note at its start, small and muted (footer).",
         "verbs": "Cancel (ghost), Back (outline) with back, the app's actions, then the confirm. In one row at the footer's end while they fit; once they do not, each takes the whole width on a line of its own, the confirm on top. While the confirm is busy Cancel is shut, and once it has been busy for busy-release Cancel says words.stopWaiting and closes again.",
         "confirm": "The one confirming verb (parts/button): default, or destructive. With a reason (why) it is shut but stays focusable, at half opacity, the reason in the library's tooltip; busy, a spinner stands before its busy label.",
-        "nestedShade": "A shade over the whole box while another dialog is open over it."
+        "nestedShade": "A shade over the whole box while another dialog is open over it. A renderer that knows which dialog is on top only from the frame before may draw it from the frame after the dialog over it opens (sokkel-egui's proposal f48)."
     },
     "standsOn": {"default": "popover", "backdrop": "background", "box": "background"},
     "options": {
@@ -311,12 +311,6 @@
         ]
     },
     "drift": [
-        {
-            "renderer": "sokkel-egui",
-            "what": "story path",
-            "spec": "Specimens pair by sokkel-ui's Patterns/Dialogs.",
-            "today": "As of d501ba6, the egui stories are at Primitives/Overlays/Dialog and Primitives/Overlays/Dialog/Parts."
-        },
         {
             "renderer": "sokkel-egui",
             "what": "initial focus",

@@ -26,9 +26,9 @@
         ]
     },
     "anatomy": {
-        "container": "A card in the video player's overlay at the picture's upper end corner, inset 8 from the top and the end (12 from a player as wide as lg, 24 from 4xl), at most the player less its insets wide, and half the player from lg: a column of the count line and the segments, on terminal/80 with a blur behind, rounded by radius-surface, the pop elevation under it.",
-        "count": "The chapter's number counted from 1 at 600 in terminal-foreground, then a slash and the count in terminal-muted at 400, in tabular figures on one line. Hidden from a screen reader, which hears words.chapterOf.",
-        "title": "The chapter's title after the count, 8 apart (12 from 4xl), on its baseline: letter-spaced as the eyebrow role is (0.18em), in capitals, at 500, in the tone's ink, cut with an ellipsis. On a player narrower than lg it is left out of the drawing (a screen reader still hears it), so the badge keeps to its corner beside a lower third.",
+        "container": "A card in the video player's overlay at the picture's upper end corner, inset 8 from the top and the end (12 from a player as wide as lg, 24 from 4xl), at most the player less its insets wide, and half the player from lg: a column of the count line and the segments, on terminal/80, rounded by radius-surface, the pop elevation under it. A renderer whose video player keeps no playhead or publishes no held room is handed the picture's box, the position and the room held at its foot by the app (sokkel-egui's proposal f31).",
+        "count": "The chapter's number counted from 1 at 700 in terminal-foreground, then a slash and the count in terminal-muted at 400, in tabular figures on one line. Hidden from a screen reader, which hears words.chapterOf.",
+        "title": "The chapter's title after the count, 8 apart (12 from 4xl), on its baseline: letter-spaced as the eyebrow role is (0.18em), in capitals, at 600, in the tone's ink, cut with an ellipsis. On a player narrower than lg it is left out of the drawing (a screen reader still hears it), so the badge keeps to its corner beside a lower third.",
         "segments": "One segment per chapter, in a row from the start, 2 apart (4 from lg): each 4 tall, rounded by radius-mini, of the same short width (by size), narrowing together where the badge is narrower, never below 2. Played: terminal-foreground. Playing: the tone's mark. To come: terminal-foreground at 25%.",
         "reading": "What a screen reader hears, words.chapterOf with the number, the count and the title; with a title that is not plain text, words.chapterOf without one, then the title."
     },
@@ -114,11 +114,11 @@
         "count": {
             "rest": {
                 "ink": "terminal-foreground",
-                "weight": 600,
+                "weight": 700,
                 "note": "The number; the slash and the count in terminal-muted at 400."
             }
         },
-        "title": {"rest": {"weight": 500, "note": "In the tone's ink, in capitals, letter-spaced 0.18em."}},
+        "title": {"rest": {"weight": 600, "note": "In the tone's ink, in capitals, letter-spaced 0.18em."}},
         "segments": {
             "rest": {
                 "ground": "terminal-foreground/25",
@@ -175,24 +175,12 @@
     "rendererSpecific": {
         "sokkel-ui": [
             "It goes in VideoPlayer's overlay, which spans the player, and places itself there; it reads the playhead through useVideoPicture and useVideoTime, and finds the chapter with chapterIndex (the core's lib/chapters) over the chapters' starts.",
-            "It takes no presses (pointer-events none), so a press on it still plays or pauses the video."
+            "It takes no presses (pointer-events none), so a press on it still plays or pauses the video.",
+            "The card blurs what is behind it (backdrop-blur-sm): a look the web draws alone, kept out of every paint, so a renderer without a backdrop filter draws the card on terminal/80 alone (sokkel-egui's proposal f31)."
         ],
         "sokkel-egui": [
             "An add-on depends on the core alone and the chapters' arithmetic is the media add-on's, so ChapterBadge::chapters takes each chapter's title and start and finds the one playing with its own chapter_at, the same rule as chapterIndex (proposal f32). Over a video it takes the picture's rect, the scale and the position from the app, as the lower third does (proposal f31)."
         ]
     },
-    "drift": [
-        {
-            "renderer": "sokkel-egui",
-            "what": "weights",
-            "spec": "anatomy.count: the number at 600; anatomy.title at 500.",
-            "today": "As of d501ba6, the number at 700 and the title at 600, as sokkel-ui's ChapterBadge sets them (font-bold, font-semibold); proposal f33 asks the spec to follow the code."
-        },
-        {
-            "renderer": "sokkel-egui",
-            "what": "backdrop",
-            "spec": "anatomy.container: terminal/80 with a blur behind.",
-            "today": "As of d501ba6, the card is terminal/80 alone: egui has no backdrop filter, so nothing behind the card is blurred (proposal f31)."
-        }
-    ]
+    "drift": []
 }

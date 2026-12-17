@@ -32,7 +32,7 @@
         ]
     },
     "anatomy": {
-        "trigger": "The control that opens the menu, most often a button or an icon button. Below 768 it takes a finger's hit area, centered on it, and keeps its drawn size.",
+        "trigger": "The control that opens the menu, most often a button or an icon button. Below 768 it takes a finger's hit area, centered on it, and keeps its drawn size. The hit area is the trigger's own, given by the part that draws it (parts/button and the other parts that draw a trigger), not something the menu adds (sokkel-egui's proposal f46).",
         "popup": "The box under the trigger, 4 away, its start level with the trigger's (align start), padded 4, in every popup's look (popover ground, radius-surface, a 1px border-strong edge, elevation-pop): as wide as its widest row, at least the trigger and 128, at most the window less 32. A menu taller than the room scrolls.",
         "item": "An action: its icon, its label, and at its end the keys that do the same.",
         "checkItem": "A row that turns something on or off, or picks one of a group: its check in the gutter at its start while it is on.",
@@ -318,12 +318,6 @@
         ]
     },
     "drift": [
-        {
-            "renderer": "sokkel-egui",
-            "what": "story path",
-            "spec": "Specimens pair by sokkel-ui's path, Primitives/Menus/DropdownMenu.",
-            "today": "As of d501ba6, the egui story is at Primitives/Menus/Dropdown menu."
-        },
         {
             "renderer": "sokkel-egui",
             "what": "label inset",

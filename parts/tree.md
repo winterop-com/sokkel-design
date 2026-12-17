@@ -20,7 +20,7 @@ Lazy, File tree, Hierarchy, Long labels, Fifty thousand).
 
 | Piece | What it is |
 |---|---|
-| row | 32 tall, `radius-md`, indented 16 a level from 4, 8 at its end: toggle, icon, checkbox, label, then reason and meta, 6 apart; then its row toggles and its actions button |
+| row | 32 tall, `radius-md`, indented 16 a level from 4, 8 at its end: toggle, icon, checkbox, label, then reason and meta, 6 apart; then its row toggles and its actions button. A renderer with no focus that Tab passes by and a screen reader still reaches may make the tree's one stop the only focusable node, the arrows moving the focus row by row, each row named as a tree item with its chosen state (sokkel-egui's proposal f61) |
 | toggle | On a branch: a 20 square button, the chevron at 14 pointing right while closed and down while open; a leaf keeps the room empty. Out of the tab order |
 | icon | The node's `icon` at 16 in `muted-foreground`; an open branch its `openIcon` |
 | checkbox | Multiple choice with `selectionBehavior="toggle"`: 16, ticked when chosen, a dash on a branch holding choices below it |

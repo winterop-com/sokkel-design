@@ -15,10 +15,10 @@ Sources: sokkel-ui `packages/presentation/src/LowerThird.tsx`, `LowerThird.share
 
 | Piece | What it is |
 |---|---|
-| container | In the player's overlay at the picture's lower start corner, inset 8 (12 from an `lg` player, 24 from `4xl`); its width the words', at most three quarters of the player from `lg`; `terminal/80` with a blur behind, `radius-surface`, the pop elevation. |
+| container | In the player's overlay at the picture's lower start corner, inset 8 (12 from an `lg` player, 24 from `4xl`); its width the words', at most three quarters of the player from `lg`; `terminal/80`, `radius-surface`, the pop elevation. A renderer whose video player keeps no playhead or publishes no held room is handed the picture's box, the position and the room held at its foot by the app (sokkel-egui's proposal f31). |
 | bar | 4 wide (6 from `4xl`) down the start edge, the card's full height, in the tone's mark. |
-| kicker | The app's small line: letter-spaced as the eyebrow role (0.18em), in capitals, at 500, in the tone's ink. |
-| headline | The app's large line: at 600 in `terminal-foreground`, balanced over its lines. |
+| kicker | The app's small line: letter-spaced as the eyebrow role (0.18em), in capitals, at 600, in the tone's ink. |
+| headline | The app's large line: at 700 in `terminal-foreground`, balanced over its lines. |
 | held | What the player draws at its bottom, which the card keeps above: the controls while they show, and two lines of captions at the viewer's caption size while a caption track is on. |
 
 ## Captions and the lower third
@@ -63,7 +63,9 @@ proposal c111).
 
 ## Where each renderer stands
 
-- sokkel-ui: built (preview).
+- sokkel-ui: built (preview). The card blurs what is behind it (`backdrop-blur-sm`), a look the web
+  draws alone and kept out of every paint: a renderer without a backdrop filter draws the card on
+  `terminal/80` alone (sokkel-egui's proposal f31).
 - sokkel-egui, as of d501ba6: built. LowerThird::new(headline) with kicker, tone, size, open,
   span(from, to, position) and held, drawn over a picture's rect at a scale (show(ui, picture,
   scale): 1 over a video; show_on over a slide's canvas): the card at the lower start corner, inset
@@ -77,10 +79,6 @@ proposal c111).
   motion-base, at once with motion off, kept above held (the deck's captions on a stage), and is
   named to a screen reader by its kicker and headline while shown. The kicker is at 600 and the
   headline at 700, as sokkel-ui's code sets them (proposal f33).
-  - **Weights:** The kicker at 600 and the headline at 700, as sokkel-ui's LowerThird sets them
-    (font-semibold, font-bold); proposal f33 asks the spec to follow the code.
-  - **Backdrop:** The card is terminal/80 alone: egui has no backdrop filter, so nothing behind
-    the card is blurred (proposal f31).
 - sokkel-tui, as of 6c966a1: built. As its cells note reads it (c111): LowerThird, the card at the
   picture's lower start corner, inset 8, 12 from lg or 24 from 4xl, on
   lower-third.<tone>.rest.container's flat ground, padded by size and the player's width; the bar a

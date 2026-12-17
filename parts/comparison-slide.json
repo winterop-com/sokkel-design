@@ -6,7 +6,7 @@
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "e38dfac"},
         "sokkel-egui": {
-            "state": "built",
+            "state": "partial",
             "as_of": "d501ba6",
             "note": "ComparisonSlide::new(before, after) with kicker, headline, revealed and words (ComparisonSlideWords, comparisonSlide.before and comparisonSlide.after from the catalog): the panels centered in the room under the header, equal shares 24 from a 48 ArrowRight in terminal-accent, each on comparison-slide.base.rest.panel rounded by radius-surface at the canvas's scale and padded 32, a kicker label (Before in terminal-muted, After in the accent) 16 over the words at text.stat at 600, balanced; the after panel's start edge a 4 bar in the accent. The after panel and the arrow fade in over motion-base from a two-step slide's second step, or as revealed says, at once with motion off."
         },

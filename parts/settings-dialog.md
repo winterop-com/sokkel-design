@@ -99,7 +99,8 @@ section goes back to its default.", `resetConfirm` "Reset", `cancel` "Cancel", `
 
 `#/settings` draws the dialog over the page it was opened from; Back, Done, the close or Escape
 returns there. The shell owns the route (`patterns/shell`); in sokkel-ui `useOverlayRoute` draws it,
-and in egui, which has no URL, settings is open state the app holds with a back stack.
+and a renderer without routes (a native window, a terminal) holds the dialog as open state over
+the page, its own back stack returning to that page (principle 9, sokkel-egui's proposal f49).
 
 ## Renderer-specific
 
@@ -129,7 +130,3 @@ defaults asks through a ConfirmDialog over a nested shade, for the shown section
 (reset_scope); every word the spec names. Settings is open state the app holds, not a route, and
 going back is the app's back stack (proposal f49).
 
-- **Story path:** The egui stories are at Patterns/Settings dialog and Patterns/Settings
-  dialog/Search.
-- **Route:** Settings is open state the app holds: the dialog has no route of its own, and going
-  back is the app's back stack.

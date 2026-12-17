@@ -43,7 +43,7 @@ c109).
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, as of d501ba6: built. StatementSlide::new(statement) with figure, kicker and detail,
+- sokkel-egui, as of d501ba6: partial. StatementSlide::new(statement) with figure, kicker and detail,
   its lines centered both ways 16 apart: the kicker centered; the figure at 2.5 × text.display at
   700, leading none, in tabular figures in statement-slide.base.rest.figure's accent; the statement
   balanced at most four fifths wide, text.display at 700 alone or text.stat at 600 under a figure;

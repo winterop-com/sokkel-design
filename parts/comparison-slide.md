@@ -45,7 +45,7 @@ after panel and the arrow keep their places undrawn (sokkel-tui's proposal c110)
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, as of d501ba6: built. ComparisonSlide::new(before, after) with kicker, headline,
+- sokkel-egui, as of d501ba6: partial. ComparisonSlide::new(before, after) with kicker, headline,
   revealed and words (ComparisonSlideWords, comparisonSlide.before and comparisonSlide.after from
   the catalog): the panels centered in the room under the header, equal shares 24 from a 48
   ArrowRight in terminal-accent, each on comparison-slide.base.rest.panel rounded by radius-surface

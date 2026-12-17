@@ -20,7 +20,7 @@ Sources: sokkel-ui `packages/core/src/components/OneTimeCodeField.tsx`, `OneTime
 | places | One square box a character, `density.control` on a side, in groups 8 apart; a group's boxes share their edges, its first and last rounded by `radius-control`. The character in the code face at `text.base`, centered. The row wraps where the field is narrower. |
 | active | The place the next character goes into while the input has focus: its edge in `ring` with a 3 ring in `ring` at 50 percent, over its neighbours, and a blinking caret while it is empty. |
 | separator | Between groups: a dash, 16, in the field's ink. |
-| input | One input under the places, which takes the typing, the paste and the phone's offered code; where the platform lets a renderer ask, `autocomplete` one-time-code and `inputmode` numeric for digits (sokkel-egui's proposal f13). A paste goes in at the caret, cut to the places, taken whole when every character is one the places take and refused whole otherwise, as input-otp's pattern takes it in sokkel-ui, which refuses a paste with a space in it; sokkel-egui and sokkel-tui leave the spaces out, and which reading holds is open. |
+| input | One input under the places, which takes the typing, the paste and the phone's offered code; where the platform lets a renderer ask, `autocomplete` one-time-code and `inputmode` numeric for digits (sokkel-egui's proposal f13). A paste goes in at the caret, cut to the places, with its separators left out (any space, the hyphen, the dashes U+2010 to U+2015 and the minus sign), so a code written 123 456 or 123-456 fills the places: taken whole when every character left is one the places take, refused whole otherwise. |
 
 ## Options
 
@@ -59,7 +59,7 @@ between groups, each kept whole. The active place draws its two edges in `ring` 
 invalid) over the edges it shares; its 3 px ring at half strength is a blend no cell draws, and
 without color it is in reverse video. The caret is the terminal's cursor in the empty active place.
 A character the places do not take is not typed, and a paste is taken whole when they take every
-character in it, else refused. The issues below are lines under the places; with `mark` the issue
+character in it, its separators left out as the input's row says, else refused. The issues below are lines under the places; with `mark` the issue
 mark is a stop after the input. `reason` draws its words under the label in `muted-foreground`, the
 field staying a stop that says them in the status line. `autoFocus` is the app's, which holds the
 focus in a terminal. Whether the caret may stay at the code's end, where the web's moves between the
@@ -75,15 +75,17 @@ places, is open (sokkel-tui's proposal c68).
   percent and a blinking caret while it is empty; length, groups and characters, a character not
   taken not typed; one focus stop reading the typing, an IME's commit and a paste into the places,
   its caret kept at the code's end, Backspace taking the last; a paste taken whole when each of its
-  characters is, spaces left out (sokkel-ui's pattern refuses a paste with a space), and refused
-  otherwise; complete answers onComplete; error and issues said under the places, or behind the mark
+  characters is, spaces left out, and refused otherwise; complete answers onComplete; error and issues said under the places, or behind the mark
   (issues_marked), every place edged critical while a critical issue stands; reason shutting it,
   saying why on hover, focus and a tap and as its description; enabled and auto_focus. No
   one-time-code hint or number pad is asked of the platform (proposal f13). Not yet: requiredMark
-  word (a required field shows the star alone).
-- sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c68): a place its character centered
+  word (a required field shows the star alone); a paste's dashes left out.
+  - **A paste's dashes:** Only the spaces are left out, so a code pasted as 123-456 is refused.
+- sokkel-tui, as of 81b1bb1: partial. As its cells note reads it (c68): a place its character centered
   in 3 columns, a group 4n + 1 columns with the places' shared edges, the minus between groups,
   wrapping between them; the active place's edges in ring (critical while invalid), reverse video
   without color, the terminal's cursor in it; the caret kept at the code's end, a character the
-  places do not take not typed, a paste taken whole or refused; the issues as lines below or behind
-  the mark; reason under the label. autoFocus is the app's.
+  places do not take not typed, a paste taken whole, spaces left out, or refused; the issues as
+  lines below or behind the mark; reason under the label. autoFocus is the app's. Not yet: a
+  paste's dashes left out.
+  - **A paste's dashes:** Only the spaces are left out, so a code pasted as 123-456 is refused.

@@ -37,6 +37,9 @@ Sources: sokkel-ui `packages/core/src/components/dashboard/DashboardGrid.tsx` (`
 `actions`, `menu`, `expandable` (with `expanded` and `onExpandedChange`), `fullscreen`, `loading`,
 `empty`, `error` (with `technical` and `onRetry`), `stale`, `flush`, `footer`, `words`.
 
+`fullscreen` is the web's: where the window is the app's (a native window), whether an expanded
+panel takes the screen is the app's (sokkel-egui's proposal f77).
+
 A span follows the grid's own width, never the window's. Wide, a span takes its named share of the
 twelve columns. Tablet-wide, a sixth takes a third, a quarter half, and the rest the row. Phone-wide,
 every span takes the row except a sixth and a quarter, which take half.

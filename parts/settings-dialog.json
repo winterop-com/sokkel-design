@@ -176,7 +176,7 @@
         "sectionsBetween": {"value": 16, "note": "Between the search and the first group, and between groups."}
     },
     "routes": {
-        "settings": "#/settings: the dialog over the page it was opened from (principle 9). Back, Done, the close or Escape returns to that page; a link opening the app on #/settings draws the app's home under it."
+        "settings": "#/settings: the dialog over the page it was opened from (principle 9). Back, Done, the close or Escape returns to that page; a link opening the app on #/settings draws the app's home under it. A renderer without routes (a native window, a terminal) holds the dialog as open state over the page, its own back stack returning to that page (principle 9, sokkel-egui's proposal f49)."
     },
     "cells": {
         "padX": {"regular": 2, "compact": 1},
@@ -362,18 +362,5 @@
             "theme_settings draws the appearance rows every app shares."
         ]
     },
-    "drift": [
-        {
-            "renderer": "sokkel-egui",
-            "what": "story path",
-            "spec": "Specimens pair by sokkel-ui's Apps/Settings.",
-            "today": "As of d501ba6, the egui stories are at Patterns/Settings dialog and Patterns/Settings dialog/Search."
-        },
-        {
-            "renderer": "sokkel-egui",
-            "what": "route",
-            "spec": "On its own route (#/settings) over the page it was opened from, drawn by the shell's route; closing goes back through the history.",
-            "today": "As of d501ba6, settings is open state the app holds: the dialog has no route of its own, and going back is the app's back stack."
-        }
-    ]
+    "drift": []
 }

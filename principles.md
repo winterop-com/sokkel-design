@@ -278,9 +278,29 @@ contract carries as `messages/en.json` at the pinned commit. Each spec's `messag
 and the English of each of its words. Renderers key their strings by these ids and read the same
 ICU catalogs, an app's translation spread over the English one, so one translation serves all
 three. A word a part takes from another part keeps that part's id (`field.required`), so it is
-translated once. **Why.** An app that ships in another language translates the library once, not
+translated once. A word the app gives a part stands over the catalog's; where a renderer cannot
+tell a word the app gave from the English default it holds (a words struct filled with English),
+a word still at its English default is read from the catalog (sokkel-egui's proposal f87). **Why.** An app that ships in another language translates the library once, not
 once per renderer, and a renderer's words cannot drift from the web's. **Renderer.** sokkel-ui
 resolves words through `LocaleProvider` and `useWords` (a part's own `words`, then the catalog,
 then English). sokkel-egui and sokkel-tui look each word up by its id in the catalog the app gives,
 falling back to `messages/en.json`, and format it with an ICU MessageFormat library in the app's
 locale (plurals by the locale's rules, `{count, number}` grouped as the locale groups).
+
+### 25. A native renderer reaches the same meaning its own way
+
+**Rule.** Where a platform forces it, a renderer reaches what the spec means by its own means, and
+the spec names the allowance in the part's text (its anatomy, options, states or keys) and the
+renderer's way in `rendererSpecific`. Allowed: state the app holds and hands in each pass where the
+web holds it in the part (an open settings dialog, a legend's hidden series, a narration's clock);
+events answered through the app's own values in place of callbacks (sokkel-egui's proposal f80);
+the app's work where the renderer has no platform for it (a recording, a microphone, a file
+export, full screen); files dropped over the window; a touch screen learned from the first touch;
+math drawn as its source; emoji sequences left out where text is not shaped; a layout read a pass
+late; its own story paths. Never allowed: showing a reader fewer words or states, or reaching them
+with less: what a screen reader hears, a keyboard stop, a word or a state the spec names. Those
+stay drift, and the part stays partial for that renderer until they are drawn. **Why.** A contract
+that asked every renderer to work as a browser does would hold native renderers to what their
+platform cannot do; one that let them leave out what a reader needs would let three renderers mean
+three things. **Renderer.** Read the allowance in the part's text before calling a difference
+drift; a difference the text does not allow is drift, recorded with what is drawn today.

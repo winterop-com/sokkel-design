@@ -19,7 +19,7 @@ and `hooks/use-stored.ts`.
 |---|---|
 | box | `popover` ground and `popover-foreground` ink, `text.body`; its container's corners |
 | head | 8 in at the top and sides, 6 over the grid: the search field (parts/text-field's search) and the tone button, 6 apart |
-| toneButton | A `density.control` square (a finger below 768), `radius-md`, the raised hand in the chosen tone at `text.emoji` |
+| toneButton | A `density.control` square (a finger below 768), `radius-md`, the raised hand in the chosen tone at `text.emoji`. A renderer that cannot shape emoji sequences (a skin tone's modifier, a joiner, a flag's two letters) leaves them out of what it offers, with no tone button, and an app hands it emoji of one code point (sokkel-egui's proposal f65). |
 | toneChoice | In the head's place while open: six hands spread across, the chosen on `muted` |
 | grid | 8 in at its sides and foot, scrolling; a section per group, 8 cells to a row |
 | heading | Sticky, on `popover`, `muted-foreground`, `text.badge`, 4 across, 6 over and 4 under |
@@ -76,18 +76,17 @@ Emoji groups, `label` Emoji. The emoji's names come from the data set.
 
 ## Where sokkel-egui differs today
 
-As of ff63c38, partial. Built without emoji sequences: egui lays text out a character at a time and
-shapes no sequences, so there are no skin tones or country flags (no tone button, skinTone or
-skinTones). The box is 384 tall, the grid taking what the head and the tabs leave it. The group
+As of ff63c38, partial. egui lays text out a character at a time and shapes no sequences, so it
+offers no skin tones or country flags (no tone button, skinTone or skinTones), as the tone button's
+row allows (proposal f65). The box is 384 tall, the grid taking what the head and the tabs leave it. The group
 heads stick at the grid's top as it scrolls, the next pushing the last up. recent is the app's, or,
 not given, kept by the picker under store_key in egui's memory for as long as the app runs; each
 pick answers the new list, cut to recent_limit (24), in EmojiPickerResponse::recent, as
 onRecentChange (proposal f28). Its words from the catalog under emojiPicker.*. EmojiPickerPopover
 holds it in a popover from a trigger (side, align, side offset, closeOnPick, turned over where there
 is no room, 8 from the window's edges, Escape closing it with the focus back on the trigger), opened
-by the message composer's emoji button and the reaction bar's more button. Not yet: skin tones and
-flags; recent emoji kept from one run to the next.
+by the message composer's emoji button and the reaction bar's more button. Not yet: recent emoji
+kept from one run to the next.
 
-- **Emoji sequences:** As of ff63c38: no skin tones or flags, no tone button.
 - **Recent kept:** Kept in egui's temporary data under the key: they last for the app's run and are
   not saved with egui's memory; an app that keeps them longer holds recent itself (proposal f28).
