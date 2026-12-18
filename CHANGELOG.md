@@ -7,6 +7,13 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- status-line, shell: guidance on when an app draws a status line. The shell's foot is optional,
+  and parts/status-line gains a "When to use" section: only for live state the reader needs (an
+  editor's saving, a stream, a connection or a sync, a run in progress, a wall's freshness);
+  never only "All changes saved" where nothing waits to be saved, counts the rail or the page
+  already shows, or a note that never changes; otherwise the frame has no foot. No option, size or
+  paint changes. As sokkel-ui's examples follow it from winterop-com/sokkel-ui#1146.
+
 - Records sokkel-tui's rail as built as of 7f5db81 (its PR 116, the pin at 1b8d8e7): the app's own
   list's four options as the cells note reads them (a sentence title, a parent's open icon with its
   fold button, an entry's menu from its more button with no right-click, and the wash alone), with
