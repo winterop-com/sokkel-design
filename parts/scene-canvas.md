@@ -109,7 +109,11 @@ the app's (proposal c56).
 ## Where each renderer stands
 
 - sokkel-egui: As of 512295a: no such part; a 3D viewport is the last of the scene editor's parts there, on wgpu or the three-d crate.
-- sokkel-tui, as of 3c101e9: partial. Its frame, not the scene: canvas ground, the scene's cells and
-  the pointer handed to the app, loading, unavailable, failed with Try again, the focus ring inside,
-  the spec's keys (Q/W/E/R, F, Escape, the arrows with the name said, Enter). Not yet: the scene
-  itself, its grid, outline and handles, which the app draws.
+- sokkel-tui, as of f6995f7: built. As its cells note reads it (c56): its frame on canvas, corners
+  square; ready, the whole box and the pointer in it handed to the app (SceneCanvas::scene_area,
+  CanvasEvent::Pointer), the overlays over it; loading with the spinner and its word, unavailable in
+  the spec's words, failed with Try again taking the stop; keyboard focus as focus-ring-start and
+  focus-ring-end in its first and last columns (none by a press, reverse video without color); no
+  overlays while not ready; the spec's keys (Q, W, E and R, F, Escape, the arrows with the picked
+  name said in the status line, Enter). The scene, its grid, outline and handles and the camera are
+  the app's in cells.

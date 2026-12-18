@@ -202,7 +202,7 @@ flat in both modes.
   as one label) and its legend's entries. Sunburst and calendar: a sunburst names a slice along its
   ring only where the name fits it, leaving the rest unnamed; a calendar's cells stretch to the room
   (proposal f83).
-- sokkel-tui, as of fe1be36: partial. The time series panel's lines and areas, stacked and stepped
+- sokkel-tui, as of f6995f7: partial. The time series panel's lines and areas, stacked and stepped
   series, the legend hiding series, marks and targets, the tooltip said in the status line, on the
   chart paints (c14). The other kinds as the cells note reads them (C36), in ChartPanel: bars up and
   along, grouped and stacked, in spark-levels and bar-levels eighths (ASCII whole cells, # from
@@ -222,6 +222,9 @@ flat in both modes.
   history and the truth in foreground; a stream stacked in eighths about the middle; a two-axis
   chart, the end's figures without a grid; linked panels each with its name row, its own axis and
   weight, a hanging one from its top; a candlestick in one column a category, OHLC bars, the volume
-  panel and the moving averages, the fall a shade of its own without color. Not drawn: the zoom of
-  linked and the candlestick, which the cells note has no reading for yet, and the kinds it does not
-  read in cells.
+  panel and the moving averages, the fall a shade of its own without color. The zoom's window as the
+  app gives it (ChartPanel::zoom, ChartZoom, in percent or by its first and last category): linked
+  panels and the candlestick drawn and said for the categories in view alone, each value axis
+  fitting them, the moving averages read from the closes before the window too. Not drawn: the
+  zoom's slider and its keys, whose reading in cells is open (c101); calendar, which waits for a
+  month's reading in cells; and the kinds the cells note does not read at a panel's size.

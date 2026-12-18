@@ -254,7 +254,7 @@ As of 1a87987 there is no code editor.
 
 ## Where sokkel-tui differs today
 
-As of 6c966a1, partial. Built: the field, pane and line variants (line: one row, no gutter, Enter
+As of f6995f7, built. Built: the field, pane and line variants (line: one row, no gutter, Enter
 runs, Tab moves focus); JSON, YAML, SQL and shell colored into the code-* colors by a small scanner,
 other languages in the text's ink; the line-number gutter (at least 5 columns) and activeLine; line
 and range marks in their tones, a lint gutter with a status dot, the message in the status line;
@@ -315,8 +315,10 @@ caret, and with a selection bringing its next occurrence (round the end, a whole
 selection is one) into view, the selection kept until the next key. Its own: reveal's offsets count
 bytes, where the web's count UTF-16 units. As of 6c966a1: \d, \w, \b and their opposites read in
 ASCII, as ECMAScript's RegExp without the u flag reads them (in a class too, \w without the Kelvin
-sign and the long s where case does not match). Not yet: the 2020-12 meta-schema where the app
-answers none.
+sign and the long s where case does not match). A document naming the 2020-12 dialect that the app
+answers none for checked against sokkel-ui's flattened JSON_SCHEMA_2020_12 (json_schema_2020_12,
+carried until the contract ships one, c96), the checker following $dynamicRef and reading
+propertyNames and the uri, uri-reference and regex formats.
 
 ## Folding's keys
 
