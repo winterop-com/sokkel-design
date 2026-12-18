@@ -7,6 +7,16 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- table: a stacked card reads as a title's line, then aligned names and values. A column stacked at
+  the `end` (a state, an amount) stands at the end of the title's line before the menu, up to half
+  the line, the title giving way; the title is the first column that is neither a lead nor an end
+  value, so a row's name is the title and never a lead (a lead is a mark, a box or a cover: a name
+  in a lead left the next column floating beside it as the title). A labeled line's value stands
+  12 after the column of names (`layout.cardLabelGap`, was 8), so the names read as a column.
+  sokkel-ui draws it in the change that pins this. sokkel-egui (no `End` place, the value 8 after
+  the names, as of af13ff0) and sokkel-tui (no stack places, as of b241950) have drift entries in
+  parts/table.
+
 - Records sokkel-tui with its pin at dc8852e (its PRs 118 to 120). Built: chart as of f841942 (the
   zoom's slider of two thumbs under the last panel, its keys and the pointer, the window said and
   held by the app, and the calendar: one month a wall calendar, more their weeks across, the day
