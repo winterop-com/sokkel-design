@@ -7,6 +7,22 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Records sokkel-egui's round 11, data parts, each read from its code. code-editor and schema-form
+  built as of 2668f52 (its PR 118): a 2020-12 document the app answers none for is checked against
+  the contract's vendor/json-schema-2020-12.json, and a pattern the checker cannot read leaves the
+  value unchecked, the form's banner saying so and blocking holds. board built as of 4f29bf3 (PR
+  119, its tasks screens re-recorded in PR 125, 6f42cfa): a column's zone scrolls on its own, the
+  due date says `due` and `dueTitle`, and each step of a carry is said with dragDrop's words; its
+  proposal f69 is closed. chart and time-series-panel built as of 250cd26 (PRs 120, a95b390, and
+  124): the chart's `label` as its own screen-reader node, sunburst names on slices of 18 degrees
+  or more, a calendar's cells stretched to the room as the web's `cellSize` `['auto', 'auto']`
+  does; the panel's figure, failed state with Retry and stale mark, and a table legend whose rows
+  hide their series. markdown-view stays partial as of 304b7c7 (PRs 122, ab2548e, and 126):
+  linkSchemes, resolveUrl, headingOffset, inlineCode, parts, streaming with its caret, allowHtml,
+  the tree and frontmatter as markdown are built; three new drift entries carry what is proposed as
+  allowances: a diagram as its source with a copy (f91), a part inside a sentence drawn under its
+  block (f92), and allowed HTML in markdown's own looks (f93).
+
 - Records sokkel-egui's frame parts as of its PRs 117, 121, 123 and 127. patterns/shell is built
   as of 0d60e20: a frame with no foot (`Shell::foot(false)`, the rail's foot cell at the rail's own
   foot and the page keeping its place), railMode as `Shell::rail_mode` (`RailMode::Hidden`, the

@@ -104,10 +104,12 @@ A mention's 2 of padding across is a column each side; its 500 weight is not dra
 ## Renderers
 
 sokkel-ui draws it with react-markdown, KaTeX and Mermaid (`rendererSpecific`). sokkel-egui, as of
-d501ba6, partial: a markdown widget of its own, built before this spec; it draws tables, mentions,
-frontmatter (hidden or shown), comments, marks, callout titles and folds, embeds, footnotes (raised
-numbers, the notes at the end with a link back) and images (at their own size from egui's image
-loaders, an image inside a sentence as its alt text and address, proposal f63) after the spec.
-Math is left as written, as the math row allows (proposal f62), and diagrams as their fence; raw HTML, streaming and its
-caret, the tree read ahead, the app's parts, linkSchemes, resolveUrl, headingOffset and inlineCode
-are not drawn yet. sokkel-tui draws it in cells as its proposal c13 reads it (`renderers`).
+304b7c7, partial: a markdown widget of its own, built before this spec; it draws tables, mentions,
+frontmatter (hidden, shown or as markdown), comments, marks, callout titles and folds, embeds,
+footnotes (raised numbers, the notes at the end with a link back), images (at their own size from
+egui's image loaders, an image inside a sentence as its alt text and address, proposal f63), math as
+its source in the code face (proposal f62), the app's parts by marker, streaming with its caret,
+the tree read ahead, linkSchemes, resolveUrl, headingOffset and inlineCode after the spec. Not yet,
+proposed as allowances: a diagram is its source in a code block with a copy (proposal f91), a part
+inside a sentence is drawn under its block (f92), and allowed HTML is drawn as markdown's own looks,
+other elements as their words (f93). sokkel-tui draws it in cells as its proposal c13 reads it (`renderers`).
