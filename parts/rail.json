@@ -4,11 +4,7 @@
     "kind": "part",
     "status": "stable",
     "renderers": {
-        "sokkel-ui": {
-            "state": "partial",
-            "as_of": "2035b63",
-            "note": "Built before the app's own list's four options. Not yet: a group's titleStyle sentence, a parent's openIcon in place of its chevron (and its fold button on a parent with a page of its own), an entry's menu (actions, its more button, a right-click, words.actions), and activeStyle wash. They land in sokkel-ui's next round, and this record moves to built at that commit."
-        },
+        "sokkel-ui": {"state": "built", "as_of": "8702731"},
         "sokkel-egui": {
             "state": "built",
             "as_of": "7cd68d3",
@@ -729,7 +725,7 @@
         "resize": {"id": "rail.resize", "en": "Resize the navigation"},
         "unread": {"id": "rail.unread", "en": "Unread"},
         "places": {"id": "rail.places", "en": "All places"},
-        "actions": null
+        "actions": {"id": "rail.actions", "en": "Actions for {item}"}
     },
     "samples": {"actions": [{"with": {"item": "Runs"}, "says": "Actions for Runs"}]},
     "appText": {

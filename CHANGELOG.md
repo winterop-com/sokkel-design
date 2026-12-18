@@ -26,8 +26,8 @@ own (D4); a change to a part is a line here under its name.
   and on a right-click, as parts/tree's row menu; and `activeStyle` (`bar`, the default, or `wash`,
   the active entry on its wash alone, every corner `radius-md`). Cells say what a terminal draws for
   each, the entry's menu reached by its more button since a terminal has no right-click menu.
-  sokkel-ui partial until its round lands (then built, and `rail.actions` named in `messages`, null
-  until the pin moves); sokkel-egui and sokkel-tui partial, their drift naming the four.
+  As sokkel-ui 8702731 (winterop-com/sokkel-ui#1145) draws them, `rail.actions` in its catalog; the
+  pin moves there. sokkel-egui and sokkel-tui partial, their drift naming the four.
 
 ## 0.43.0
 
