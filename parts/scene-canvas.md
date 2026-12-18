@@ -91,7 +91,7 @@ Layout: gridLines `40`, clickSlop `4`, flyDuration `320`.
 
 ## Words
 
-`label` 3D viewport (`sceneCanvas.label`), `loading` Loading the 3D view (`sceneCanvas.loading`), `unavailable` This view cannot draw the scene. (`sceneCanvas.unavailable`), `failed` The 3D engine could not be loaded. (`sceneCanvas.failed`), `retry` Try again (`sceneCanvas.retry`).
+`label` 3D viewport (`sceneCanvas.label`), `loading` Loading the 3D view (`sceneCanvas.loading`), `unavailable` This view cannot draw the scene. (`sceneCanvas.unavailable`), `failed` The 3D view could not be loaded. (`sceneCanvas.failed`), `retry` Try again (`sceneCanvas.retry`).
 
 ## In cells
 
