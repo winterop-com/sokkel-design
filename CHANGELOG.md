@@ -7,6 +7,16 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Records sokkel-egui's slides read aloud (its PR 105, 62cce70), the media parts' keys and the scene
+  canvas's arrows, states and rotate rings (PR 107, 6bfea0d), and the steps slide's list centered
+  (PR 109, 24bf3bd), each read from its code. Built: slide, title-slide, statement-slide,
+  quote-slide, steps-slide, comparison-slide and deck (their words given to AccessKit, the current
+  step marked, the deck's moves said in a live region), camera-control, detection-timeline and
+  picture-zones (their keys), scene-canvas (the arrows and Enter, the loading and failed states as
+  the app says them, sokkel-egui's proposal f88, the rotate tool's view ring and free turn, the
+  specular light) and transform-tools (one Tab stop). Proposal f89 asks for paints for the rotate
+  tool's view ring and outline.
+
 - status-line, shell: guidance on when an app draws a status line. The shell's foot is optional,
   and parts/status-line gains a "When to use" section: only for live state the reader needs (an
   editor's saving, a stream, a connection or a sync, a run in progress, a wall's freshness);
