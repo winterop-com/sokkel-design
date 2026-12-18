@@ -59,12 +59,16 @@ pointer and 30 selected) and its edge (map-selection selected), keyed
   fades the whole layer; a press (or within 2 of an edge) selects the zone as the map's selected.
   Drawn under the map's routes and markers, labels over them, each zone placed at its label so a
   MapPopup finds it by point_of.
-- sokkel-tui, as of f6995f7: partial. As proposal c17 reads it and its cells note says: the edge
+- sokkel-tui, as of bf73cac: built. As proposal c17 reads it and its cells note says: the edge
   stepped through cells, light at rest and heavy under the pointer or selected, dashed two cells of
-  three, hatched in any tone, a plain zone's fill in 24-bit and 256 colors, its label kept whole under
-  later layers' lines, the selected one's placed first and ringed. The glow, the halo and opacity as
-  the cells note reads them (c115). Not yet: a toned zone's wash (its tone's variant), the primary
-  tone, colors and group.
+  three, hatched in any tone, a plain zone's fill in 24-bit and 256 colors, its label kept whole
+  under later layers' lines, the selected one's placed first and ringed. As the cells note reads
+  them (c115, with the pin at dc8852e): a toned zone's wash its tone's variant in its flat form
+  (zone-layer.<tone>.<state>.container, MapTone with the primary tone) at rest, under the pointer
+  and selected; a zone in a color the app gives (ZoneLayer::colors) its lines in it and no wash;
+  group selecting every zone and link naming the same thing, a press selecting the group; opacity
+  whole above 0 and nothing at 0 (ZoneLayer::opacity); the glow and the halo not drawn (principle
+  21); no fill in sixteen colors.
 
 ## Cells
 
