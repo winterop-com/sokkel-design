@@ -96,7 +96,7 @@ Full screen is a request to the app wherever the window is the app's, as anatomy
 - sokkel-ui, as of 3c8e2c0: built. presenterWindow as of 3c8e2c0 (sokkel-ui PR 1151): the
   presenter's view in a window of its own, opened with window.open and drawn from the one deck
   through a portal.
-- sokkel-egui, as of 62cce70: partial (the presenter's own window, below). Deck::new(id, slides) with stop or default_stop, view or
+- sokkel-egui, as of 9f7f80e: built. Deck::new(id, slides) with stop or default_stop, view or
   default_view, timed(cues, position), seekable, captions(captions, style), captions_on, elapsed,
   progress, controls, fill, fullscreen, foot and words (DeckWords, deck.* from the catalog), the app
   drawing each slide and its overlay on the stage through a closure given the SlideView (proposal
@@ -120,7 +120,18 @@ Full screen is a request to the app wherever the window is the app's, as anatomy
   and the facts (slideOf, stepOf, elapsed from the app's clock). A polite live region says where the
   deck stands (Slide 3 of 8: its title. Step 2 of 4) as it moves, whatever moved it: a key, a button
   or a cue. The slide's words are read inside the stage's group; a preview stage (the presenter's
-  next stop) is hidden from a screen reader.
+  next stop) is hidden from a screen reader. The presenter's own window (to 9f7f80e, its PR 131):
+  `Deck::presenter_window(true)`, the web's presenterWindow, opens the presenter view in a native
+  window of its own beside the app's (an egui viewport drawn with the deck,
+  `Context::show_viewport_immediate`, 1120 by 720 at first, titled words.presenter), the deck in the
+  app then showing the slide alone; the window draws the same deck in the same pass (the stage at
+  two thirds, the aside and the controls, on the page's ground, 16 in), so the slide, the step, the
+  captions, the notes and the time are the same in both; the deck's keys work in either window, in
+  the window wherever its focus is, F and the full screen button there asking that window for full
+  screen (`ViewportCommand::Fullscreen`), and P, the button or closing the window go back to the
+  audience view; the deck not drawn closes it. Where egui opens no second window
+  (`Context::embed_viewports`, as on the web), the presenter view shows in the deck. Story
+  Presentation/Deck/Presenter window.
 - sokkel-tui, as of 6c966a1: built. As its cells note reads it (c113): Deck, the stage (the largest
   16:9 its room holds) at the top of its room on deck.base.rest.stage in the dark scheme, its
   corners square, letterboxed in the middle with fill and in full screen; the progress line on the
@@ -142,14 +153,6 @@ Full screen is a request to the app wherever the window is the app's, as anatomy
   step and view held in DeckState, onViewChange as DeckEvent::View. The captions' and the
   presenter's glyphs are glyphs.json's captions and presenter as of this round.
 
-## Where sokkel-egui differs today
-
-- **The presenter's own window:** With presenterWindow, the presenter view opens in a window of its
-  own beside the audience's, kept in step with the deck, the keys working in either window, closing
-  it going back to the audience view. As of 62cce70, the presenter view is drawn in the deck alone.
-  egui can open a second native window (a viewport, eframe's `show_viewport_immediate` or
-  `show_viewport_deferred`), so it is not forced to (principle 25: partial).
-
 ## Renderer-specific
 
 - **sokkel-ui:** the canvas is `w-256 h-144`, scaled with a transform by a ResizeObserver, and a
@@ -168,5 +171,9 @@ Full screen is a request to the app wherever the window is the app's, as anatomy
 - **sokkel-egui:** `Deck::show` takes what the deck must know of each slide and a closure that draws
   slide `index` on the stage at the `SlideView` it is given (proposal f35). A native window's full
   screen and the viewer's caption settings are the app's, answered in `DeckResponse` (proposal f36).
+  presenterWindow is `Deck::presenter_window`: the presenter's window is an immediate egui viewport
+  (eframe's second native window) drawn in the deck's own pass, so it needs no copy of the deck; its
+  full screen is that window's own (`ViewportCommand::Fullscreen`), not the app's. Where viewports
+  are embedded (`Context::embed_viewports`, as on the web), the presenter view stays in the deck.
 - **sokkel-tui:** a terminal has one screen and no second window: `presenterWindow` does not apply,
   and the presenter view is drawn in the deck's room (principle 25).

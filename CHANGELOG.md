@@ -7,6 +7,19 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Records sokkel-egui's round 12, each read from its code. table built as of b1b10b5 (its PR 130):
+  a free title (`Column::stack_title` with `StackTitle::Free`, the web's `stackTitle: 'free'`)
+  wraps and grows, its end values and menu at the top of its line, and the app's own `Cell::Slot`
+  is drawn in stacked rows and cards, as a cover lead at the size it draws, as the title and as an
+  end value; the drift entries a free title and a cover lead are closed (an empty table's bar
+  stays). deck built as of 9f7f80e (PR 131): `Deck::presenter_window` opens the presenter view in
+  a native window of its own beside the app's (an egui viewport drawn from the same deck, its keys
+  working in either window, F there that window's full screen, closing it going back to the
+  audience view), the presenter view staying in the deck where egui opens no second window; the
+  presenter's own window is closed as drift. section built as of e1a3559 (PR 133): compared side by
+  side with sokkel-ui's Patterns/Sections/Critical in light and dark, it matches, and its entry
+  not compared yet is closed.
+
 - Records sokkel-tui's markdown-view built as of 42ad68a (its PR 124), decision 13 drawn: a part
   whose marker stands in a sentence is drawn under that sentence's block, a blank row below it
   (f92); allowed HTML is drawn in markdown's own looks, a script and a style dropped with their

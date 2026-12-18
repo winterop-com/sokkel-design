@@ -81,17 +81,20 @@ actions, which follow their context.
 
 ## Where sokkel-egui differs today
 
-As of e209f1d, partial. Boxed and flat: the head at panel-head on its ground with its rule, the
+As of e1a3559, built. Boxed and flat: the head at panel-head on its ground with its rule, the
 title, the meta 8 after it, a description the head grows to hold, actions at the end 4 apart, the
 body padded panel-pad or flush; the tones critical (its mark and the 2 critical rule) and graph (the
 dot grid on canvas), fill, and a head whose actions go under the title where it would keep less than
 160 and whose meta drops under it below 96. The section is an AccessKit region labelled by its
 heading (labelled_by the title, a heading at level 2, the section's controls inside the region),
 boxed and flat, and Section::heading_id names the heading's id, as headingId (else the heading has
-one of its own).
-
-- **Not compared yet:** As of 1a87987, built from the spec (partial) but not yet compared side by
-  side with sokkel-ui's specimens.
+one of its own). Compared side by side with sokkel-ui's specimens (to e1a3559, its PR 133):
+Storybook's Patterns/Sections/Critical is the web's story of that path at 912 wide, in light and
+dark, beside the published story at 960 by 640 in each scheme; the head (36, the mark 13 in, the
+title 37, the meta 8 after it, Retry 28 tall 13 from the end), the critical rule, the body's padding
+of 12, the dot grid and the 16 between boxes match, and nothing in the section moved. A
+description-list row holding a code value is 21 tall on the web and 20 in egui: the description
+list's, not the section's.
 
 ## Where sokkel-tui differs today
 
