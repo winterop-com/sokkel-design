@@ -54,9 +54,12 @@ Sources: sokkel-ui `packages/maps/src/CoverageLayer.tsx`, `packages/maps/src/geo
   dark scheme; a disc turns from north, a sector across its width and on over its trail, each cone
   from its id's FNV phase; held at 0.3 of the turn while motion is off, and asking for frames only
   while the map is in sight. It answers no pointer.
-- sokkel-tui, as of f137bfe: partial. As proposal c17 reads it, over the app's cells: cones and range
-  rings stepped through cells, the sweep's beam, a plain cone's fill in 24-bit and 256 colors. Not
-  drawn: a toned cone's fill (no resolved color), the fade by distance and the sweep's glow.
+- sokkel-tui, as of f6995f7: partial. As proposal c17 reads it, over the app's cells: cones and
+  range rings stepped through cells, the rings dashed with their distances on chips, the sweep's
+  beam turning on the app's clock and held three tenths round with motion reduced, a plain cone's
+  fill in 24-bit and 256 colors. Not drawn: a toned cone's fill (no resolved color), the fade over
+  its bands, the sweep's glow and opacity, each a blend; not yet: the primary tone and colors.
+  Proposal c115 asks for their reading.
 
 ## Cells
 

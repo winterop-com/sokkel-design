@@ -7,6 +7,16 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Records sokkel-tui as of f6995f7 (its PRs 111 to 115). Built: one-time-code-field (a paste's
+  separators left out as the input row says), scene-canvas (its frame, states and keys as its cells
+  note reads them, the unavailable word the spec's) and code-editor (a document naming the 2020-12
+  dialect checked against the meta-schema where the app answers none, sokkel-tui carrying
+  sokkel-ui's flattened copy until the contract ships one, c96). Still partial: chart (the zoom's
+  window drawn as the app gives it; its slider and keys wait for c101's reading, calendar for a
+  month's), zone-layer, coverage-layer and link-layer (toned washes, fades, glows, casings, the
+  flow and opacity have no reading in cells, asked in sokkel-tui's new proposal c115; the primary
+  tone, colors and group not drawn yet).
+
 - rail: an app's own list of things (a chat or notes app's sidebar), four options whose defaults keep
   today's look: a group's `titleStyle` (`caps`, the default, or `sentence`, the title as written at
   the label's size, 20 from the rail's start); an entry's `openIcon`, a parent's icon while unfolded,

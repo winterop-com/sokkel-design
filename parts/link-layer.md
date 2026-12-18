@@ -63,6 +63,8 @@ Sources: sokkel-ui `packages/maps/src/LinkLayer.tsx`, `packages/maps/src/geodesy
   mixed in at the head in the dark scheme) on a strip 3 wider than the line, soft across, each from
   its id's phase, the other lines and casings at 0.3; held at 1.2 seconds in while motion is off.
   path, dashed, measure, unit, width, colors, opacity, visible, interactive as the web's.
-- sokkel-tui, as of f137bfe: partial. As proposal c17 reads it: links stepped through cells, dashed,
-  with their measures and arcs, heavier under the pointer or selected. Not drawn: the flow; casings
-  and glows are blends.
+- sokkel-tui, as of f6995f7: partial. As proposal c17 reads it: links stepped through cells,
+  straight or along the great circle, dashed, with their measures and arcs, heavier under the
+  pointer or selected, the selected one's measure placed first. Not drawn: the casing and width
+  (below a cell) and opacity; not yet: the flow, the primary tone, colors and group. Proposal c115
+  asks for their reading.

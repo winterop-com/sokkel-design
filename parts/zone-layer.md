@@ -51,10 +51,12 @@ Sources: sokkel-ui `packages/maps/src/ZoneLayer.tsx`, `packages/maps/src/tone.ts
   fades the whole layer; a press (or within 2 of an edge) selects the zone as the map's selected.
   Drawn under the map's routes and markers, labels over them, each zone placed at its label so a
   MapPopup finds it by point_of.
-- sokkel-tui, as of f137bfe: partial. As proposal c17 reads it and its cells note says: the edge
-  stepped through cells, hatched in any tone, a plain zone's fill in 24-bit and 256 colors, its label
-  kept whole under later layers' lines. Not drawn: a toned zone's solid fill (no resolved color) and
-  the glow.
+- sokkel-tui, as of f6995f7: partial. As proposal c17 reads it and its cells note says: the edge
+  stepped through cells, light at rest and heavy under the pointer or selected, dashed two cells of
+  three, hatched in any tone, a plain zone's fill in 24-bit and 256 colors, its label kept whole
+  under later layers' lines, the selected one's placed first and ringed. Not drawn: a toned zone's
+  solid fill (no resolved color), the glow and the selected halo, and opacity, each a blend; not
+  yet: the primary tone, colors and group. Proposal c115 asks for their reading.
 
 ## Cells
 
