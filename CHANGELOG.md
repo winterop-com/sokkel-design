@@ -16,6 +16,11 @@ own (D4); a change to a part is a line here under its name.
   under a finger lifts with its first move after the hold, and two running copies of the app share
   the remembered layout only through what eframe saves (sokkel-egui's proposal f90, new).
 
+- scene-canvas: the failed word names the view, as `map.failed` names the map: "The 3D view could
+  not be loaded." (`sceneCanvas.failed`), where it said "The 3D engine could not be loaded.", as f88
+  settled. The pin moves to sokkel-ui b1dce7c, whose catalogs say it (nb and fil translated); every
+  renderer says the catalog's word by its id.
+
 - Records sokkel-tui with its pin at dc8852e (its PRs 118 to 120). Built: chart as of f841942 (the
   zoom's slider of two thumbs under the last panel, its keys and the pointer, the window said and
   held by the app, and the calendar: one month a wall calendar, more their weeks across, the day
