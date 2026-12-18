@@ -145,9 +145,9 @@ eases over `motion-base` (200 ms) as far as motion allows.
 
 `RAIL_WORDS`: `collapse` "Collapse the navigation", `expand` "Expand the navigation", `resize`
 "Resize the navigation", `unread` "Unread" (the dot's name), `places` "All places" (the row back
-from a body), `actions` "Actions for {item}" (an entry's more button, `rail.actions`; its
-`messages` entry is null until the pin moves to the sokkel-ui commit that has it). In the drawer the head's control says the shell's `close`. The app gives its name,
-every group title, label, description and keyword, and a body's title.
+from a body), `actions` "Actions for {item}" (an entry's more button, `rail.actions`). In the
+drawer the head's control says the shell's `close`. The app gives its name, every group title,
+label, description and keyword, and a body's title.
 
 ## Renderer-specific
 
