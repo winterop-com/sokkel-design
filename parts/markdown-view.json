@@ -15,9 +15,9 @@
             "note": "A markdown widget of its own (Markdown): tables drawn after this spec, and mentions (lib/mentions ported as sokkel_egui::mentions); a YAML frontmatter left out or shown as YAML code above the text (Markdown::frontmatter; splitFrontmatter and the properties read), HTML and %% comments hidden, ==words== marked on warning/25, a callout's title from its marker line and its fold with - or +, the further markers drawn as the nearest kind, and ![[Note#Heading]] alone on its lines drawn by the app one level deep behind the 2 wide border-strong rule (Markdown::embed, markdownSection), else the link in a 1px frame. line: the innermost block across the line, else the next, scrolled into view, marked on warning/10 for 2 s and focused, once per line and text. Built since (to d501ba6): footnotes, each [^label] a raised number in the order first cited, the notes listed at the text's end each ending in its link back (words footnote_back, Back to reference {number}), a press scrolling to the note or back; images, a paragraph of images drawn through egui's image loaders at their own size and at most the view's width (Markdown::images, on by default), an image inside a sentence, or any with images(false), as its alt text and address (proposal f63). Built since (to 304b7c7): frontmatter hide, show or markdown (frontmatter_mode); math as its source in the code face, a display formula a code block without a copy (f62), math(false) for plain dollars; link_schemes (never javascript, vbscript or data; // only with no list), resolve_url, heading_offset (h5 and h6 in body text), inline_code chip, plain or wash (bare in a table cell); parts and part_marker (a block part 12 above and below at the full width); streaming with the caret (still when motion is off); allow_html (a sanitized subset); tree (mdast); balanced parentheses in link addresses. As the spec allows: a diagram is its source in a code block with a copy (f91); a part in a sentence is drawn under its block (f92). Not yet: allowed HTML draws br as a space and blockquote, pre, table, input and mark as their words (f93, its drift entry)."
         },
         "sokkel-tui": {
-            "state": "partial",
-            "as_of": "614ade1",
-            "note": "line (v0.14.0): the innermost block across the line, else the first after it, scrolled into view and marked on reached for 2 seconds; in cells the block is no stop of its own, so focus leaves the stops and the next Tab goes to the first stop at the block. The mentionMe piece. Not yet: a part whose marker stands in a sentence, and allowed HTML in markdown's own looks with a script's and a style's content dropped (its drift entries)."
+            "state": "built",
+            "as_of": "42ad68a",
+            "note": "line (v0.14.0): the innermost block across the line, else the first after it, scrolled into view and marked on reached for 2 seconds; in cells the block is no stop of its own, so focus leaves the stops and the next Tab goes to the first stop at the block. The mentionMe piece. Decision 13 (as of 42ad68a, its PR 124): a part whose marker stands in a sentence is drawn under that sentence's block (a paragraph or heading, a list item, a table), a blank row below it at the block's full width (f92); allowHtml reads the HTML into markdown's own looks (markdown_html): a script and a style dropped with their content, br a line break, blockquote a quote, pre a code block (its language- class kept), table a table (a th row or thead its head), an input checkbox a task's box, mark highlighted, b, i, del, code, a (held to linkSchemes), img, h1 to h6, hr and the lists their looks, any other element its words, a block element's a block of their own (f93). A mermaid fence is its source in a fence's box with its copy (f91)."
         }
     },
     "summary": "A markdown text drawn as prose: GitHub-flavored markdown (headings, emphasis, lists and tasks, quotes, rules, tables, footnotes, links, images, fenced code) with callouts, math, diagrams, the app's own parts, links between notes and tags, and notes as a vault writes them (frontmatter, comments, titled and folded callouts, highlights, embeds). Raw HTML is shown as typed unless the app allows it, and then it is sanitized. Text other people wrote is held to what the app allows: images off, the link schemes it lists, headings moved under the page's own. Every color and size is the theme's, so code, callouts and diagrams follow the theme and scheme around them. A text is read once into its tree (markdown/README.md), and the tree is drawn: given a tree read elsewhere, such as on a server, the view draws it as it would the text.",
@@ -274,7 +274,11 @@
             "A part whose marker stands in a sentence is drawn under the block the sentence is in, 12 below it, an egui galley holding glyphs only (proposal f92).",
             "Allowed HTML is read line by line into markdown before the text is parsed (Markdown::allow_html), egui having no layout of HTML's own (proposal f93)."
         ],
-        "sokkel-tui": ["A mermaid fence is its source in a fence's box with its copy: a cell draws no diagram."]
+        "sokkel-tui": [
+            "A mermaid fence is its source in a fence's box with its copy: a cell draws no diagram (f91).",
+            "A part whose marker stands in a sentence is drawn under the sentence's block, a blank row below it: a cell cannot set a part among a line's words (f92).",
+            "Allowed HTML is read into markdown's own looks as it is drawn (markdown_html), a terminal having no HTML layout of its own (f93)."
+        ]
     },
     "drift": [
         {
@@ -282,18 +286,6 @@
             "what": "allowHtml",
             "spec": "allowHtml: in markdown's own looks without an HTML layout: br a line break, blockquote a quote, pre a code block, table a table, an input checkbox a task's box, mark highlighted, a block element's words a block of their own.",
             "today": "As of 304b7c7, br is a space, and blockquote, pre, table, input and mark are their words; a block element's tags part the blocks only on a line of tags alone, so <p>a</p><p>b</p> on one line runs together (proposal f93)."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "a part in a sentence",
-            "spec": "part: inline in a sentence, or under its block where a part cannot stand among a line's words.",
-            "today": "As of 614ade1, a part whose marker stands on a line of its own is drawn in its rows; one whose marker stands in a sentence is not drawn."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "allowHtml",
-            "spec": "allowHtml: a script and a style dropped with their content; what the sanitizer keeps drawn in markdown's own looks.",
-            "today": "As of 614ade1, every tag is dropped and its words kept, a script's and a style's content with them; no element is drawn in markdown's look (strip_tags)."
         }
     ],
     "cells": {"note": "A mention's 2 of padding across is a column each side; its 500 weight is not drawn bold."}
