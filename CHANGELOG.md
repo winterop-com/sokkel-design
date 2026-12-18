@@ -7,6 +7,28 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Settles sokkel-egui's proposals f90 to f93 and sokkel-tui's c117 by decision 11's rule (open
+  questions, decision 13).
+  - dock-layout: where the drag engine starts a drag only on a move, a held tab lifts with the
+    finger's first move after the hold (`states.dragging`); a native renderer remembers the layout
+    where its toolkit keeps an app's state, the app's other windows following it, and two running
+    copies of a native app read each other's at their next start (`options.id`, f90).
+  - markdown-view: a renderer with no diagram engine draws a mermaid fence as its source, a code
+    block with its copy (f91); one that cannot set a part among a line's words draws a part in a
+    sentence under that sentence's block (f92); `allowHtml` drops a script and a style with their
+    content, and a renderer with no HTML layout draws what the sanitizer keeps in markdown's own
+    looks (`br` a line break, `blockquote`, `pre`, `table`, an `input` checkbox and `mark` among
+    them) and an element markdown has no look for as its words (f93, in part).
+  - patterns/shell and principle 23: with no foot, a terminal says what the status line would say
+    (a tip, a reason, a field's issues, a key sequence's note, what a move said) in a status line
+    over the content's foot rows while there is something to say, under the sheets, the drawer and
+    the dialogs, the page kept in place (c117). Principle 25's allowances name the new ones.
+  - Renderer states: sokkel-egui dock-layout partial to built; sokkel-egui markdown-view stays
+    partial, its drift now allowed HTML alone; sokkel-ui markdown-view built to partial (a style's
+    rules drawn as words); sokkel-tui markdown-view built to partial as of 614ade1 (a part in a
+    sentence not drawn, allowed HTML as its words with every tag dropped). sokkel-tui's shell stays
+    built.
+
 - Records sokkel-egui's round 11, data parts, each read from its code. code-editor and schema-form
   built as of 2668f52 (its PR 118): a 2020-12 document the app answers none for is checked against
   the contract's vendor/json-schema-2020-12.json, and a pattern the checker cannot read leaves the

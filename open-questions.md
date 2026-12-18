@@ -154,6 +154,46 @@ last round left open.
   (`Step 2 of 4`), the terminal's form of the mark; a slide given its own step outside a deck offers
   no words for it.
 
+### 13. The third round under decision 11 (2026-12-18)
+
+Delegated by the owner and decided by decision 11's rule: sokkel-egui's proposals f90 to f93 and
+sokkel-tui's c117.
+
+- **f90: accepted.** Both are what egui's library and platform force, and a reader sees and does
+  the same. A docked tab's drag is egui_dock's, which starts only on a move: the hold still gates it
+  (a move sooner drags nothing) and the tab lifts with the finger's first move after it
+  (`states.dragging`). A remembered layout follows the app's own windows, a native app's form of
+  the browser's other tabs; two running copies of a native app share it through what the toolkit
+  saves, each reading it at its next start, eframe telling no other process of a change
+  (`options.id`). sokkel-egui's dock-layout is built.
+- **f91: accepted.** A renderer with no diagram engine draws a mermaid fence as its source, a code
+  block with its copy and no toggle or expand, as decision 11 allowed math as its source (f62):
+  the reader gets the diagram's words and can copy them, and a renderer of the contract does not
+  carry a diagram engine. sokkel-tui already draws it so.
+- **f92: accepted.** A part whose marker stands in a sentence is drawn under that sentence's block,
+  12 below it, where a renderer cannot set a widget among a line's words (an egui galley holds
+  glyphs only, as with an image in a sentence, f63): the part is drawn and reached, in another
+  place. sokkel-tui draws no part from a marker in a sentence, which gives a reader less: drift, its
+  markdown-view partial.
+- **f93: accepted in part.** Beyond markdown's own looks, HTML is the browser's layout, which a
+  native renderer does not have, so an element markdown has no look for (sup, sub, ins, q, details
+  open, dl, div, span) is its words, a block element's a block of their own. An element markdown
+  does have a look for is drawn in it, since leaving it as words gives a reader less: besides the
+  looks egui draws, `br` a line break (markdown's hard break, not a space), `blockquote` a quote,
+  `pre` a code block, `table` a table, an `input` checkbox a task's box and `mark` highlighted.
+  sokkel-egui's markdown-view stays partial on those. A script and a style are dropped with their
+  content in every renderer: sokkel-ui's sanitizer strips a script's content only (GitHub's schema
+  in rehype-sanitize), so a style's rules are drawn as words, which is plainly not text for a
+  reader; sokkel-ui's markdown-view is partial until it strips style too. sokkel-tui drops every
+  tag and keeps every word, a script's included: partial.
+- **c117: accepted.** A terminal has no floating box, so with no foot the status line stands over
+  the content's foot rows (the rule row at regular, then its row) only while it has something to
+  say: a focused control's tip, a disabled control's reason, a field's issues, a key sequence's
+  note while it waits, what a move said. It stands over the page and under the panel's sheet, the
+  drawer and the dialogs; the page keeps its rows and its place, and the rows come back when there
+  is nothing to say. Written in principle 23 and patterns/shell's cells note. sokkel-tui's shell
+  stays built.
+
 ## Findings that need a call
 
 These were found while writing the specs. Nothing was changed.

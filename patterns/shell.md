@@ -33,7 +33,7 @@ settings route is `useOverlayRoute` in `hooks/use-overlay-route.ts`. The context
 | page | Content at the page inset, its sections ([`parts/section`](../parts/section.md)) a page gap apart |
 | page state | [`parts/page-state`](../parts/page-state.md): loading, failed, empty, or the content |
 | panel | Optional: a right column, a sheet, or tabs in a strip at the foot; a screen may hand its own while it is mounted ([shell-panel](../parts/shell-panel.md)) |
-| foot | Optional: [`parts/status-line`](../parts/status-line.md), one fixed row, level with the rail's foot cell so account and status read as one bar. It draws the strip itself; the shell gives it the room. An app gives one only when it reports live state the reader needs; otherwise the frame has no foot (the status line's "When to use"): no strip and no foot row, the rail's foot cell at the rail's own foot and the content reaching the window's bottom edge. Showing or hiding the foot keeps the page as it is (a renderer that mounts it does not mount it again) |
+| foot | Optional: [`parts/status-line`](../parts/status-line.md), one fixed row, level with the rail's foot cell so account and status read as one bar. It draws the strip itself; the shell gives it the room. An app gives one only when it reports live state the reader needs; otherwise the frame has no foot (the status line's "When to use"): no strip and no foot row, the rail's foot cell at the rail's own foot and the content reaching the window's bottom edge. Showing or hiding the foot keeps the page as it is (a renderer that mounts it does not mount it again). In cells, with no foot, what the status line would say (a focused control's tip, a disabled control's reason, a field's issues, a key sequence's note while it waits, what a move said) is said in a status line over the content's foot rows while there is something to say, over the page and under the panel's sheet, the drawer and the dialogs; the page keeps its rows and its place (principle 23, sokkel-tui's proposal c117) |
 | overlays | [`parts/command-palette`](../parts/command-palette.md) (Mod+K, as wide as `paletteWidth`: `sm` by default, `md` or `lg`), [`parts/settings-dialog`](../parts/settings-dialog.md) (`#/settings`), the shortcuts dialog (`?`) in [`parts/dialog`](../parts/dialog.md), the drawer (below 768) |
 
 The places are **data** (the rail's groups), and so are the settings sections and the palette's
@@ -213,6 +213,7 @@ sections. Actions follow their context: on Runs the button is "New", not "New ru
   under the top bar, the toggle over the bar's end (its drift entry). The foot is optional
   (`Chrome::foot`): with none there is no strip and no foot row, the content reaching the window's
   bottom edge and the rail's foot cell at the rail's own foot, and the page keeps its place as the
-  foot comes and goes. A focused control's tip, which a terminal says in the status line
-  (principle 23), is then said in a status line over the content's foot rows while it lasts
+  foot comes and goes. What the status line would say (a focused control's tip, which a terminal
+  says there by principle 23, a key sequence waiting, what a move said) is then said in a status
+  line over the content's foot rows while there is something to say, as the cells note reads it
   (sokkel-tui's proposal c117).
