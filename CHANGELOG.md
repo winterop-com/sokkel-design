@@ -7,6 +7,12 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Records sokkel-egui's markdown-view built as of 74ca5f6 (its PR 132): allowed HTML is drawn in
+  markdown's own looks as decision 13 settles f93, `br` a line break (markdown's own hard break now
+  one too), `blockquote` a quote, `pre` a code block, `table` a table, an `input` checkbox a task's
+  box and `mark` highlighted, a block element's words a block of their own wherever its tags
+  stand; its last drift entry is gone. sokkel-egui's dock-layout stays built, as #466 set it.
+
 - Records sokkel-egui's round 12, each read from its code. table built as of b1b10b5 (its PR 130):
   a free title (`Column::stack_title` with `StackTitle::Free`, the web's `stackTitle: 'free'`)
   wraps and grows, its end values and menu at the top of its line, and the app's own `Cell::Slot`
