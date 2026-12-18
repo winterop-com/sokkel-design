@@ -7,6 +7,19 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- shell, status-line, rail: a frame with no foot draws no strip. sokkel-ui stood an empty status
+  line beside the rail's foot cell when a shell had a bottom strip and no foot; now there is no foot
+  row at all: the rail keeps its foot cell at its own foot (the rail's `docked` is a shell with a
+  foot, not one with a bottom strip), and the content, or a bottom strip such as a player, reaches
+  the window's bottom edge. Showing or hiding the foot keeps the page as it is. sokkel-egui (as of
+  f8d12ea) and sokkel-tui (as of 7f5db81) always keep the foot row: each has a drift entry in
+  patterns/shell, and sokkel-tui's record there goes partial.
+
+- table: a stacked card's lead stands at its own height, at least the title's line, the title
+  centered on it, and a card with leads is as tall as its values take, so a lead taller than the
+  line (a cover, a name over its code) never runs over the lines under it. sokkel-egui draws the
+  leads on a fixed 24 line (as of f8d12ea): a drift entry in parts/table.
+
 - Settles the open renderer proposals by decision 11's rule (open questions, decision 12).
   - code-editor: the contract ships the JSON Schema 2020-12 meta-schema as
     `vendor/json-schema-2020-12.json`, sokkel-ui's `JSON_SCHEMA_2020_12` written by `resolve.ts`

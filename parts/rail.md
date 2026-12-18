@@ -74,8 +74,8 @@ the same on every target. The command palette lists them too (`placeCommands`).
     edge widen it until the ask changes.
   - `inDrawer`: the shell's drawer below 768 (`ShellDrawer`). The rail is drawn expanded, without
     its edge, and the head's control closes the drawer with the shell's `close` word.
-  - `docked`: a shell with a foot or a bottom strip (`ShellFootCell`). The foot cell stands in the
-    shell's foot row.
+  - `docked`: a shell with a foot (`ShellFootCell`). The foot cell stands in the shell's foot row,
+    under any bottom strip; in a shell with no foot it stays in the rail.
   - `trafficLights`: a desktop window with its title bar hidden (`ShellDesktop`). The head leaves
     `spacing-traffic-lights` at its start and drags the window.
 

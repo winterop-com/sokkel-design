@@ -36,9 +36,11 @@ The full list is in the JSON. These shape the look:
   placeholder, Search by default, its label, words and `/` key), the rows cut to those whose text
   holds every word typed; an app that keeps the query itself passes `search` instead.
 - A stacked card opens its row from a press anywhere on it, its leads (`stack: 'lead'`) included,
-  unless the press lands on a control in them; a card whose primary value may take more than one
-  line is as tall as its values take, and stacked cards are drawn only in view and a half view
-  either side, placed by their measured heights.
+  unless the press lands on a control in them. A lead stands at its own height, at least the
+  title's line, the title centered on it, so a lead taller than the line (a cover, a name over its
+  code) never reaches the lines under it. A card with leads, or whose primary value may take more
+  than one line, is as tall as its values take, and stacked cards are drawn only in view and a half
+  view either side, placed by their measured heights.
 - A failed read: `error` (the server's words), `status` (what it answered, which picks the
   heading), `problems` (each failure it named) and `onRetry` (Try again).
 - `stackBelow` (576 px **of its own box**, never the window), `minWidth` (768 for a table, `auto`
@@ -212,6 +214,8 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
   (`disabled_because`) faded, taking no press, its reason in its tooltip; stacked rows and cards
   carry them on the title line before the menu's button.
 - **sokkel-egui, an empty table's bar:** the bar is drawn over an empty table.
+- **sokkel-egui, a lead taller than the title's line:** as of f8d12ea the leads stand on a fixed 24
+  line, so a taller lead runs past it.
 - sokkel-tui, as of c350c86: built. Rows reorder on , and . and by a grip's press and drag
   (onReorder), F2 and any character but , and . opening a cell where the rows reorder (C29); the
   grip leads the first cell after the select column and before a detail's chevron, and a card's
