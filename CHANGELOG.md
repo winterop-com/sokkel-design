@@ -7,6 +7,13 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Records sokkel-tui's shell built as of b241950 (its PR 121): a frame with no foot draws no strip
+  and no foot row, the content reaching the window's bottom edge and the rail's foot cell at the
+  rail's own foot, the page kept in place as the foot comes and goes; its drift entry is removed. A
+  focused control's tip is then said in a status line over the content's foot rows while it lasts,
+  asked as sokkel-tui's proposal c117. sokkel-tui's `Chrome::foot` became an `Option`, a breaking
+  change marked in its changelog.
+
 - Records sokkel-tui with its pin at dc8852e (its PRs 118 to 120). Built: chart as of f841942 (the
   zoom's slider of two thumbs under the last panel, its keys and the pointer, the window said and
   held by the app, and the calendar: one month a wall calendar, more their weeks across, the day
