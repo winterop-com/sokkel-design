@@ -83,17 +83,18 @@ Emoji groups, `label` Emoji. The emoji's names come from the data set.
 
 ## Where sokkel-egui differs today
 
-As of ff63c38, partial. egui lays text out a character at a time and shapes no sequences, so it
-offers no skin tones or country flags (no tone button, skinTone or skinTones), as the tone button's
-row allows (proposal f65). The box is 384 tall, the grid taking what the head and the tabs leave it. The group
+As of af13ff0, built. egui lays text out a character at a time and shapes no sequences, so it offers
+no skin tones or country flags (no tone button, skinTone or skinTones), as anatomy.toneButton allows
+(proposal f65). The box is 384 tall, the grid taking what the head and the tabs leave it. The group
 heads stick at the grid's top as it scrolls, the next pushing the last up. recent is the app's, or,
-not given, kept by the picker under store_key in egui's memory for as long as the app runs; each
+not given, kept by the picker in egui's persisted memory under <store_key>.recent
+(emoji_recent_storage_id), which eframe saves between runs in the app's storage (proposal f28); each
 pick answers the new list, cut to recent_limit (24), in EmojiPickerResponse::recent, as
-onRecentChange (proposal f28). Its words from the catalog under emojiPicker.*. EmojiPickerPopover
-holds it in a popover from a trigger (side, align, side offset, closeOnPick, turned over where there
-is no room, 8 from the window's edges, Escape closing it with the focus back on the trigger), opened
-by the message composer's emoji button and the reaction bar's more button. Not yet: recent emoji
-kept from one run to the next.
+onRecentChange. Its words from the catalog under emojiPicker.*. EmojiPickerPopover holds it in a
+popover from a trigger (side, align, side offset, closeOnPick, turned over where there is no room, 8
+from the window's edges, Escape closing it with the focus back on the trigger), opened by the
+message composer's emoji button and the reaction bar's more button. The grid is one Tab stop, the
+cell last reached, and the tabs one, the current tab, the arrows walking them and stopping at the
+first and the last; a cell's or a tab's focus outline drawn inside it in ring at focus-ring-offset.
+The data set is in the crate, so no loading or failed state is drawn.
 
-- **Recent kept:** Kept in egui's temporary data under the key: they last for the app's run and are
-  not saved with egui's memory; an app that keeps them longer holds recent itself (proposal f28).

@@ -14,6 +14,15 @@ own (D4); a change to a part is a line here under its name.
   asked as sokkel-tui's proposal c117. sokkel-tui's `Chrome::foot` became an `Option`, a breaking
   change marked in its changelog.
 
+- Records sokkel-egui's round 10, each read from its code: the dock layout's places, icons, holds
+  and windows (its PR 110, d2c60e2), the one-time code's paste and required word (PR 112, 0b26f25),
+  the field's note as a part (PR 113, 21583d9), the repeated group's lifted copy, finger hold and
+  keyboard pick-up (PR 114, d3f6de8), and the emoji picker's recent emoji kept between runs as f28
+  settled, with one Tab stop in its grid and its tabs (PR 115, af13ff0). Built: one-time-code-field,
+  text-field, repeated-group and emoji-picker. dock-layout stays partial: a docked tab held still
+  under a finger lifts with its first move after the hold, and two running copies of the app share
+  the remembered layout only through what eframe saves (sokkel-egui's proposal f90, new).
+
 - table: a stacked card reads as a title's line, then aligned names and values. A column stacked at
   the `end` (a state, an amount) stands at the end of the title's line before the menu, up to half
   the line, the title giving way; the title is the first column that is neither a lead nor an end

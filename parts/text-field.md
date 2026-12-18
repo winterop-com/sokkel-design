@@ -126,23 +126,21 @@ its end, its label naming it in the status line (proposal c46).
 
 ## Where the renderers differ from the spec today
 
-sokkel-egui, as of ff63c38, partial: TextField over Field, the frame every field shares: the label
-(in the code face with mono_label), required with the star, said as words.required, or with
-requiredMark word after the label; the hint, in the code face and never translated with key_hint;
-the description, help and fallback; error and issues, each with its detail and its actions, the
-input edged in the worst tone (warning with a 1px warning/25 ring on focus, critical with the 3
-invalid ring on focus only) and the control-sm issue mark 4 from its end, the input keeping 36 at
-its end (64 with the spinner too); issue_open held from outside; issues_below, each issue a line
-after its 14 mark with its detail quiet and its actions as links; busy, the text held read only with
-a spinner at the end and the focus kept; read_only, focusable and selectable on the field's ground;
-enabled; reason, the field shut as one stop named by its label that says the reason in a tooltip on
-hover, focus and a tap; mono, numeric (tabular), multiline with rows and max_rows; placeholder; a
-finger tall on a phone; fields lined up across Columns::fields. In a row it is 280 wide unless given
-a width (proposal f16). An issue's actions are answered in FieldOutput::action (proposal f19). Not
-yet: Field::note takes words alone, so no part (a badge, a docs link) stands beside the label.
-
-- **Note:** Field::note is words, drawn in the help's type and the muted ink; no part stands there,
-  and TextField takes no note of its own (Field does).
+sokkel-egui, as of 21583d9, built: TextField over Field, the frame every field shares: the label (in
+the code face with mono_label), required with the star, said as words.required, or with requiredMark
+word after the label; the hint, in the code face and never translated with key_hint; the note after
+it, its words (note) or a part the app draws (note_ui: a badge, a docs link), 8 after the label on
+its line or under it where the line has no room; the description, help and fallback; error and
+issues, each with its detail and its actions, the input edged in the worst tone (warning with a 1px
+warning/25 ring on focus, critical with the 3 invalid ring on focus only) and the control-sm issue
+mark 4 from its end, the input keeping 36 at its end (64 with the spinner too); issue_open held from
+outside; issues_below, each issue a line after its 14 mark with its detail quiet and its actions as
+links; busy, the text held read only with a spinner at the end and the focus kept; read_only,
+focusable and selectable on the field's ground; enabled; reason, the field shut as one stop named by
+its label that says the reason in a tooltip on hover, focus and a tap; mono, numeric (tabular),
+multiline with rows and max_rows; placeholder; a finger tall on a phone; fields lined up across
+Columns::fields. In a row it is 280 wide unless given a width (proposal f16). An issue's actions are
+answered in FieldOutput::action (proposal f19).
 
 Since d163191 the field draws through `Field`: the required mark, the hint, the description, the
 help and the issue mark at the control's end, and fields line up across a `Columns` row. Inputs are
