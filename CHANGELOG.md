@@ -7,6 +7,14 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- description-list: sokkel-ui built as of ebd3130 (its PR 1155): side by side and in a row, a term
+  beside its value stands on the xs line (16) inside the value's 20, their baselines lined up, so
+  every such row, a code value's included, is 20 tall, the list's line. The anatomy's term says so.
+  Its drift entry a code value's row is removed.
+- table: sokkel-tui built as of a33431a (its PR 126): `Table::plain_bar`, the bar without a search,
+  and an empty table, its rows neither loading nor failed, whose bar would hold only the Columns
+  button draws no bar, `Table::keep_bar(true)` keeping it, as the web's `bar: true`. Its drift
+  entry an empty table's bar is removed; the table has none left.
 - table: sokkel-egui built as of 7e9a022 (its PR 134): an empty table (no rows, neither loading nor
   failed) whose bar would hold only the Columns button draws no bar, `DataTable::keep_bar` keeping
   it, as the web's `bar: true`. Its drift entry an empty table's bar is removed (sokkel-tui's

@@ -9,7 +9,7 @@ Sources: sokkel-ui `packages/core/src/components/DescriptionList.tsx (Descriptio
 | Piece | What it is |
 |---|---|
 | list | The pairs: text.sm on 20 lines (sm: text.xs on 16), the rows 8 apart (sm: 4). |
-| term | A fact's term: text.xs in muted-foreground. Side by side, in the list's term column, as wide as termWidth. |
+| term | A fact's term: text.xs in muted-foreground. Side by side, in the list's term column, as wide as termWidth. Beside its value (side by side and in a row) on the xs line (16), its baseline on the value's, so the row keeps the list's line. |
 | value | A fact's value in the list's text; in the code face where the fact says code, in tabular figures where it says numeric, wrapping anywhere it must. A value not given is a dash in faint. |
 | wide | A wide fact takes the list's full width: side by side its value goes under its term; in a two-column stacked list it spans both columns. |
 
@@ -48,16 +48,10 @@ None: every word is the app's.
 
 ## Where each renderer stands
 
-- sokkel-ui, as of 060a176: partial. Drawn from the spec but for a row holding a code value (drift).
+- sokkel-ui, as of ebd3130: built. Drawn from the spec. Side by side and in a row, a term beside its
+  value stands on the xs line (16) inside the value's 20, their baselines lined up, so every such
+  row, a code value's included, is 20 tall, the list's line.
 - sokkel-egui, as of 7e9a022: built. Drawn from the spec, `numeric` through a tabular helper (IBM Plex
   Sans's figures are already one width). A row holding a code value is 20 tall, the list's line.
 - sokkel-tui, as of 248f24e: built. As proposal c11 reads it, at `md` and `sm`: every line one row;
   columns 2 from 90 columns of the list's own width.
-
-## Where the renderers differ from the spec today
-
-- **sokkel-ui, a code value's row:** as of 060a176, side by side a row holding a code value is 21
-  tall, not the list's 20: the term (`text-xs leading-5`) and the value (`font-mono`, its size
-  adjusted to the sans x-height, `leading-5`) stand on one baseline (`items-baseline`), and lining
-  up baselines that sit at different heights in their lines makes the row 21. Found comparing sections in
-  sokkel-egui's PR 133, where the row is 20.

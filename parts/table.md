@@ -241,7 +241,7 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
   Built since (to 7e9a022, its PR 134): an empty table (no rows, neither loading nor failed) whose
   bar would hold only the Columns button draws no bar; `DataTable::bar(true)` is the web's bar by
   default and `DataTable::keep_bar` keeps it over an empty table too, as the web's `bar: true`.
-- sokkel-tui, as of 614ade1: built. Rows reorder on , and . and by a grip's press and drag
+- sokkel-tui, as of a33431a: built. Rows reorder on , and . and by a grip's press and drag
   (onReorder), F2 and any character but , and . opening a cell where the rows reorder (C29); the
   grip leads the first cell after the select column and before a detail's chevron, and a card's
   title line before its box, muted-foreground at rest and foreground on the hover ground under the
@@ -273,7 +273,10 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
   the title's line before the actions and the menu, a column apart, together at most half the
   line, the title cut short; the values of the lines two columns after the column of names
   (cardLabelGap's 12 px read as the table's own gap between cells); placeholder cards keep a short
-  bar for the end values; the same in the grid view.
+  bar for the end values; the same in the grid view. Built since (to a33431a, its PR 126): `Table::plain_bar`, the bar
+  without a search (the web's bar on a table given no search); an empty table, its rows neither
+  loading nor failed, whose bar would hold only the Columns button (no search, sort menu or view
+  switch) draws no bar, and `Table::keep_bar(true)` keeps it, as the web's `bar: true`.
 - **sokkel-ui, counts:** formatted with `en-US` in `WORDS`.
 
 ## Group heads
