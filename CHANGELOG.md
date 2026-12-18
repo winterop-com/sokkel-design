@@ -14,6 +14,16 @@ own (D4); a change to a part is a line here under its name.
   asked as sokkel-tui's proposal c117. sokkel-tui's `Chrome::foot` became an `Option`, a breaking
   change marked in its changelog.
 
+- table: a stacked card reads as a title's line, then aligned names and values. A column stacked at
+  the `end` (a state, an amount) stands at the end of the title's line before the menu, up to half
+  the line, the title giving way; the title is the first column that is neither a lead nor an end
+  value, so a row's name is the title and never a lead (a lead is a mark, a box or a cover: a name
+  in a lead left the next column floating beside it as the title). A labeled line's value stands
+  12 after the column of names (`layout.cardLabelGap`, was 8), so the names read as a column.
+  sokkel-ui draws it in the change that pins this. sokkel-egui (no `End` place, the value 8 after
+  the names, as of af13ff0) and sokkel-tui (no stack places, as of b241950) have drift entries in
+  parts/table.
+
 - scene-canvas: the failed word names the view, as `map.failed` names the map: "The 3D view could
   not be loaded." (`sceneCanvas.failed`), where it said "The 3D engine could not be loaded.", as f88
   settled. The pin moves to sokkel-ui b1dce7c, whose catalogs say it (nb and fil translated); every
