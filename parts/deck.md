@@ -93,8 +93,9 @@ Full screen is a request to the app wherever the window is the app's, as anatomy
 
 ## Where each renderer stands
 
-- sokkel-ui, as of e38dfac: partial. The presenter's own window (presenterWindow) is not built as of
-  e38dfac; it lands in sokkel-ui in this round.
+- sokkel-ui, as of 3c8e2c0: built. presenterWindow as of 3c8e2c0 (sokkel-ui PR 1151): the
+  presenter's view in a window of its own, opened with window.open and drawn from the one deck
+  through a portal.
 - sokkel-egui, as of 62cce70: partial (the presenter's own window, below). Deck::new(id, slides) with stop or default_stop, view or
   default_view, timed(cues, position), seekable, captions(captions, style), captions_on, elapsed,
   progress, controls, fill, fullscreen, foot and words (DeckWords, deck.* from the catalog), the app

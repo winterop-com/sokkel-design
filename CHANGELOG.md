@@ -7,6 +7,11 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Records sokkel-ui's deck built as of 3c8e2c0 (its PR 1151): `presenterWindow` opens the
+  presenter's view in a window of its own beside the audience's, drawn from the one deck, the keys
+  heard in either window, a blocked popup leaving the view in the deck. sokkel-ui's `parts.test`
+  pins f083b15 and checks the presentation parts' sizes, paints and layout.
+
 - The presentation parts leave preview: lower-third, chapter-badge, kicker, title-slide,
   statement-slide, quote-slide, slide, steps-slide, comparison-slide, picture-slide, deck and
   deck-player are stable, their sizes, paints, effects and layout checked against sokkel-ui's
