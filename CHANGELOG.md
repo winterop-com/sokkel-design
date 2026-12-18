@@ -7,6 +7,10 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- markdown-view: sokkel-ui partial to built as of 060a176 (its PR 1152): with `allowHtml` its
+  sanitizer drops a style with its content, as it drops a script, so a style's rules are no longer
+  drawn as words. Its drift entry is gone.
+
 - Settles sokkel-egui's proposals f90 to f93 and sokkel-tui's c117 by decision 11's rule (open
   questions, decision 13).
   - dock-layout: where the drag engine starts a drag only on a move, a held tab lifts with the

@@ -116,5 +116,4 @@ diagram as its source in a code block with a copy (f91) and a part inside a sent
 `table`, `input` and `mark` as their words (f93). sokkel-tui, as of 614ade1, partial: it draws it in
 cells as its proposal c13 reads it (`renderers`), a diagram as its source; a part in a sentence is
 not drawn, and allowed HTML is its words with every tag dropped, a script's and a style's content
-kept. sokkel-ui, as of b9f9db6, partial: rehype-sanitize strips a script's content only, so a
-style's rules are drawn as words.
+kept.
