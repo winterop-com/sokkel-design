@@ -14,6 +14,11 @@ own (D4); a change to a part is a line here under its name.
   asked as sokkel-tui's proposal c117. sokkel-tui's `Chrome::foot` became an `Option`, a breaking
   change marked in its changelog.
 
+- scene-canvas: the failed word names the view, as `map.failed` names the map: "The 3D view could
+  not be loaded." (`sceneCanvas.failed`), where it said "The 3D engine could not be loaded.", as f88
+  settled. The pin moves to sokkel-ui b1dce7c, whose catalogs say it (nb and fil translated); every
+  renderer says the catalog's word by its id.
+
 - Records sokkel-tui with its pin at dc8852e (its PRs 118 to 120). Built: chart as of f841942 (the
   zoom's slider of two thumbs under the last panel, its keys and the pointer, the window said and
   held by the app, and the calendar: one month a wall calendar, more their weeks across, the day
