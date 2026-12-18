@@ -15,8 +15,10 @@ own (D4); a change to a part is a line here under its name.
   f8d12ea) and sokkel-tui (as of 7f5db81) always keep the foot row: each has a drift entry in
   patterns/shell, and sokkel-tui's record there goes partial.
 
-- table: a stacked card's leads keep to the title's line, as a title that is not free does, so a
-  lead of two lines (a name over its code) shows its first and never reaches the lines under it.
+- table: a stacked card's lead stands at its own height, at least the title's line, the title
+  centered on it, and a card with leads is as tall as its values take, so a lead taller than the
+  line (a cover, a name over its code) never runs over the lines under it. sokkel-egui draws the
+  leads on a fixed 24 line (as of f8d12ea): a drift entry in parts/table.
 
 - Records sokkel-egui's slides read aloud (its PR 105, 62cce70), the media parts' keys and the scene
   canvas's arrows, states and rotate rings (PR 107, 6bfea0d), and the steps slide's list centered
