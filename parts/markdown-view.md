@@ -113,8 +113,8 @@ its source in the code face (proposal f62), the app's parts by marker, streaming
 the tree read ahead, linkSchemes, resolveUrl, headingOffset and inlineCode after the spec, a
 diagram as its source in a code block with a copy (f91) and a part inside a sentence under its block
 (f92), as the spec allows. Not yet: allowed HTML draws `br` as a space and `blockquote`, `pre`,
-`table`, `input` and `mark` as their words (f93). sokkel-tui, as of 614ade1, partial: it draws it in
-cells as its proposal c13 reads it (`renderers`), a diagram as its source; a part in a sentence is
-not drawn, and allowed HTML is its words with every tag dropped, a script's and a style's content
-kept. sokkel-ui, as of b9f9db6, partial: rehype-sanitize strips a script's content only, so a
+`table`, `input` and `mark` as their words (f93). sokkel-tui, as of 42ad68a, built: it draws it in
+cells as its proposal c13 reads it (`renderers`), a diagram as its source with its copy (f91), a
+part in a sentence under that sentence's block (f92), and allowed HTML in markdown's own looks, a
+script and a style dropped with their content (f93). sokkel-ui, as of b9f9db6, partial: rehype-sanitize strips a script's content only, so a
 style's rules are drawn as words.
