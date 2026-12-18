@@ -228,7 +228,7 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
   column is drawn as a line.
 - **sokkel-egui, a stacked line's name and value 12 apart:** as of af13ff0 the value stands 8 after
   the names.
-- sokkel-tui, as of c350c86: built. Rows reorder on , and . and by a grip's press and drag
+- sokkel-tui, as of 614ade1: built. Rows reorder on , and . and by a grip's press and drag
   (onReorder), F2 and any character but , and . opening a cell where the rows reorder (C29); the
   grip leads the first cell after the select column and before a detail's chevron, and a card's
   title line before its box, muted-foreground at rest and foreground on the hover ground under the
@@ -254,9 +254,13 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
   where it must and above the cell where the window has no room below. Row actions (c57): the inline
   ones, an icon or a label, before the menu button at the row's end, always shown or on hover; a
   shut action faded, its reason in the status line and under its label in the menu; a destructive
-  one in critical-ink; Shift+F10 opening the active row's menu; on cards too.
-- **sokkel-tui, a stacked card's end values:** as of b241950 a card is its first column's title line
-  and a line for each other field, so an end value is drawn as a field line.
+  one in critical-ink; Shift+F10 opening the active row's menu; on cards too. Stacked cards by
+  place (9cecb2b): `Column::stack` takes `StackPlace` `Line`, `Lead`, `End` or `None`; the title is
+  the first column shown that is neither a lead nor an end value; end values stand at the end of
+  the title's line before the actions and the menu, a column apart, together at most half the
+  line, the title cut short; the values of the lines two columns after the column of names
+  (cardLabelGap's 12 px read as the table's own gap between cells); placeholder cards keep a short
+  bar for the end values; the same in the grid view.
 - **sokkel-ui, counts:** formatted with `en-US` in `WORDS`.
 
 ## Group heads
