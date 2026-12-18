@@ -1,7 +1,5 @@
 # Slide
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A free slide: an optional kicker and headline at its top and the rest of the stage the app's, for a chart, a table or a picture of its own. A chart from the charts package goes in as children; the stage is dark in its own theme scope, so the chart reads the dark tokens. The structured spec is [`slide.json`](slide.json).
 
 Sources: sokkel-ui `packages/presentation/src/Slide.tsx`, `packages/presentation/src/slide-look.ts`.
@@ -12,7 +10,7 @@ Sources: sokkel-ui `packages/presentation/src/Slide.tsx`, `packages/presentation
 |---|---|
 | container | The slide, filling the stage, padded 48 on every side, on the terminal ground. A column: the header, then the body taking the rest, 32 apart. |
 | kicker | The small line over the headline, the app's: a kicker part, in the accent, in capitals. |
-| headline | The large line, the app's: text.display (48) at 700 in terminal-foreground, balanced. |
+| headline | The large line, the app's: text.display (48) at 600 in terminal-foreground, balanced. |
 | body | The app's children, filling the rest of the slide (a positioned column, so a chart sized to its box fills it). |
 
 ## Options
@@ -41,11 +39,11 @@ the app's to draw in the stage's look (sokkel-tui's proposal c109).
 
 ## Where each renderer stands
 
-- sokkel-ui: built (preview).
+- sokkel-ui: built.
 - sokkel-egui, as of 62cce70: built. Slide::new() with kicker, headline and body, on the stage's
   canvas (Stage, SlideCanvas and SlideView: 1024 by 576 fitted and centered in the stage, every
   length and type size multiplied by the canvas's scale, proposal f30): padded 48, the kicker and
-  the headline (text.display at 700 in slide.base.rest.headline, balanced) 8 apart at the top, and
+  the headline (text.display at 600 in slide.base.rest.headline, balanced) 8 apart at the top, and
   the body 32 under them, a Ui the app draws in spanning the rest of the slide with the view's
   scale. The stage is the terminal ground in the dark scheme in either scheme, a theme scope of its
   own, rounded by radius-surface. A screen reader reads the kicker and the headline, a heading at

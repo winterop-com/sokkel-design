@@ -1,7 +1,5 @@
 # Picture slide
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A picture filling the slide with a lower third on it, as a documentary names the place on screen: the picture covers the stage (or fits inside it), and a lower-third with the app's kicker and headline slides in over its lower start corner, from the slide's second step when it has two. The structured spec is [`picture-slide.json`](picture-slide.json).
 
 Sources: sokkel-ui `packages/presentation/src/PictureSlide.tsx`, `packages/presentation/src/PictureSlide.shared.ts`, `packages/presentation/src/LowerThird.tsx`, `packages/presentation/src/slide-step.tsx`.
@@ -45,7 +43,7 @@ its foot (sokkel-tui's proposal c111).
 
 ## Where each renderer stands
 
-- sokkel-ui: built (preview).
+- sokkel-ui: built.
 - sokkel-egui, as of d501ba6: built. PictureSlide::new() with texture (a texture the app loaded and
   its size), picture (the app's own drawing in the picture's place), alt, fit, kicker, headline,
   tone, size and open: the picture fills the stage's canvas, covering it cut to its middle

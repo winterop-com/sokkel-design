@@ -7,6 +7,31 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- The presentation parts leave preview: lower-third, chapter-badge, kicker, title-slide,
+  statement-slide, quote-slide, slide, steps-slide, comparison-slide, picture-slide, deck and
+  deck-player are stable, their sizes, paints, effects and layout checked against sokkel-ui's
+  presentation package (its `parts.test`). Every renderer had built each of them with no drift
+  left, and sokkel-egui's proposals f30 to f37 and sokkel-tui's c109 to c114 are settled; the
+  deck's new option below is recorded apart.
+- The presentation parts' weights are the weights sokkel-ui draws: its `font-bold` is the
+  `font-weight-bold` token, 600, and its `font-semibold` the `font-weight-semibold` token, 500,
+  where the specs read them as 700 and 600. lower-third: the kicker 500, the headline 600.
+  chapter-badge: the count's number 600, the title 500. kicker 500. title-slide, slide, steps-slide
+  and comparison-slide's headline 600. statement-slide: the figure and the statement alone 600, the
+  statement under a figure 500. quote-slide: the mark 600, the quote 500, the name 600. steps-slide:
+  the tile's number 600, the step's words 500. comparison-slide: the panel's words 500. Nothing
+  changes on screen: sokkel-ui and sokkel-egui draw the weight tokens already, and a cell draws
+  them bold as before.
+- deck: `presenterWindow`, the presenter view in a window of its own beside the audience's. The
+  presenter view (P, the button, or view presenter) opens it and the deck in the page shows the
+  slide alone; it is the same deck, so both windows show the same slide, step, captions and time;
+  the keys work in either window, F in it putting that window in full screen; closing it goes back
+  to the audience view, and where no window opens (a blocked popup) the presenter view shows in the
+  deck. sokkel-ui opens it with `window.open` and draws into it from the one deck (its
+  rendererSpecific); its record is partial until it lands there. sokkel-egui, which can open a
+  second viewport, is partial with a drift entry. A terminal has one screen: sokkel-tui draws the
+  presenter view in the deck's room, as the option allows, and stays built.
+
 - Records sokkel-tui's table and kiosk built as of 614ade1 (its PR 122). table: a card's columns
   by place (`Column::stack`, `StackPlace` `Line`, `Lead`, `End`, `None`), the title the first
   column that is neither a lead nor an end value, end values at the end of the title's line before

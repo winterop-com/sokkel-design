@@ -1,7 +1,5 @@
 # Steps slide
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 Numbered steps revealed one by one, as a broadcast explainer walks through them: each step's number in a square tile and its text large beside it, the current step's tile in the accent and the others on a raised neutral ground, the steps done shown in full and the ones to come dimmed or hidden. In a deck it follows the slide's step, so a slide of four steps takes four presses; outside one it shows every step. The structured spec is [`steps-slide.json`](steps-slide.json).
 
 Sources: sokkel-ui `packages/presentation/src/StepsSlide.tsx`, `packages/presentation/src/StepsSlide.shared.ts`, `packages/presentation/src/slide-look.ts`, `packages/presentation/src/slide-step.tsx`.
@@ -12,10 +10,10 @@ Sources: sokkel-ui `packages/presentation/src/StepsSlide.tsx`, `packages/present
 |---|---|
 | container | The slide, filling the stage, padded 48 on every side, on the terminal ground. A column: the header, then the list centered in the rest, 32 apart. |
 | kicker | The small line over the headline, the app's: a kicker part, in the accent, in capitals. |
-| headline | The large line, the app's: text.display (48) at 700 in terminal-foreground, balanced. |
+| headline | The large line, the app's: text.display (48) at 600 in terminal-foreground, balanced. |
 | item | A step: its tile, then its text, 24 apart (20 past four steps); the items 16 apart (12 past four). |
-| tile | The step's number, drawn for the eye alone: a square 56 (44 past four steps), rounded by radius-surface, the number at 700 in tabular figures at text.page (text.base past four). |
-| text | The step's words, the app's: text.stat (32) at 600 (text.page past four) in terminal-foreground. |
+| tile | The step's number, drawn for the eye alone: a square 56 (44 past four steps), rounded by radius-surface, the number at 600 in tabular figures at text.page (text.base past four). |
+| text | The step's words, the app's: text.stat (32) at 500 (text.page past four) in terminal-foreground. |
 
 ## Options
 
@@ -52,11 +50,11 @@ offers the same words for the status line, which the app says while what shows t
 
 ## Where each renderer stands
 
-- sokkel-ui: built (preview).
+- sokkel-ui: built.
 - sokkel-egui, as of 24bf3bd: built. StepsSlide::new(items) with kicker, headline, step and later
   (StepsLater::Dimmed or Hidden): each step a tile 56 square (44 past four steps, ROOMY_STEPS)
-  rounded by radius-surface at the canvas's scale, its number at 700 in tabular figures at text.page
-  (text.base past four), the words 24 after it (20) at text.stat at 600 (text.page past four), the
+  rounded by radius-surface at the canvas's scale, its number at 600 in tabular figures at text.page
+  (text.base past four), the words 24 after it (20) at text.stat at 500 (text.page past four), the
   steps 16 apart (12); the steps done raised and in full, the current one's tile in
   steps-slide.base.current.tile's accent, those to come at 40% or hidden in their places; opacity,
   ground and ink eased over motion-base, at once with motion off. It follows the SlideView's step in
