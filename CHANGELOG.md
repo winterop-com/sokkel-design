@@ -20,6 +20,17 @@ own (D4); a change to a part is a line here under its name.
   side with sokkel-ui's Patterns/Sections/Critical in light and dark, it matches, and its entry
   not compared yet is closed.
 
+- Records sokkel-tui's markdown-view built as of 42ad68a (its PR 124), decision 13 drawn: a part
+  whose marker stands in a sentence is drawn under that sentence's block, a blank row below it
+  (f92); allowed HTML is drawn in markdown's own looks, a script and a style dropped with their
+  content, `br` a line break, `blockquote` a quote, `pre` a code block, `table` a table, an `input`
+  checkbox a task's box and `mark` highlighted, any other element its words (f93); a mermaid fence
+  stays its source with its copy (f91). Its two drift entries are removed.
+
+- markdown-view: sokkel-ui partial to built as of 060a176 (its PR 1152): with `allowHtml` its
+  sanitizer drops a style with its content, as it drops a script, so a style's rules are no longer
+  drawn as words. Its drift entry is gone.
+
 - Settles sokkel-egui's proposals f90 to f93 and sokkel-tui's c117 by decision 11's rule (open
   questions, decision 13).
   - dock-layout: where the drag engine starts a drag only on a move, a held tab lifts with the
