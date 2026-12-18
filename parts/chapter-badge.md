@@ -1,7 +1,5 @@
 # Chapter badge
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 Where a long video stands among its chapters, at the picture's upper right: the chapter's number over
 how many there are (3 / 10, the number strong and the count muted), its title letter-spaced in
 capitals in the accent's ink, and under them a bar of one short segment per chapter, those played
@@ -16,8 +14,8 @@ Sources: sokkel-ui `packages/presentation/src/ChapterBadge.tsx`, `ChapterBadge.s
 | Piece | What it is |
 |---|---|
 | container | In the player's overlay at the picture's upper end corner, inset 8 (12 from an `lg` player, 24 from `4xl`), at most half the player from `lg`; `terminal/80`, `radius-surface`, the pop elevation. A renderer whose video player keeps no playhead or publishes no held room is handed the picture's box, the position and the room held at its foot by the app (sokkel-egui's proposal f31). |
-| count | The number at 700 in `terminal-foreground`, then the slash and the count in `terminal-muted`, tabular, on one line. |
-| title | After the count on its baseline: letter-spaced as the eyebrow role (0.18em), in capitals, at 600, in the tone's ink, cut with an ellipsis. Left out of the drawing on a player narrower than `lg`, so the badge keeps to its corner beside a lower third; a screen reader still hears it. |
+| count | The number at 600 in `terminal-foreground`, then the slash and the count in `terminal-muted`, tabular, on one line. |
+| title | After the count on its baseline: letter-spaced as the eyebrow role (0.18em), in capitals, at 500, in the tone's ink, cut with an ellipsis. Left out of the drawing on a player narrower than `lg`, so the badge keeps to its corner beside a lower third; a screen reader still hears it. |
 | segments | One per chapter, 4 tall, `radius-mini`, the same short width each (by size), narrowing together, never below 2: played `terminal-foreground`, playing the tone's mark, to come `terminal-foreground` at 25%. |
 
 ## Options
@@ -50,7 +48,7 @@ says `chapterOf` (sokkel-tui's proposal c112).
 
 ## Where each renderer stands
 
-- sokkel-ui: built (preview). The card blurs what is behind it (`backdrop-blur-sm`), a look the web
+- sokkel-ui: built. The card blurs what is behind it (`backdrop-blur-sm`), a look the web
   draws alone and kept out of every paint: a renderer without a backdrop filter draws the card on
   `terminal/80` alone (sokkel-egui's proposal f31).
 - sokkel-egui, as of d501ba6: built. ChapterBadge::new() with chapters (each its title and start),
@@ -66,7 +64,7 @@ says `chapterOf` (sokkel-tui's proposal c112).
   to come in chapter-badge.base.rest.segments; sm, md and lg as the sizes say. It finds the chapter
   playing with its own chapter_at (the last started) and draws nothing before the first or with no
   chapter at the index; a screen reader hears words.chapterOf with the number, the count and the
-  title. The number is at 700 and the title at 600, as sokkel-ui's code sets them (proposal f33).
+  title. The number is at 600 and the title at 500, as sokkel-ui's code sets them (proposal f33).
 - sokkel-tui, as of 6c966a1: built. As its cells note reads it (c112): ChapterBadge, the card at the
   picture's upper end corner, inset 8, 12 from lg or 24 from 4xl, on
   chapter-badge.<tone>.rest.container's flat ground, a column of padding each side; the count bold
