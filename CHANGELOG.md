@@ -7,6 +7,19 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+## 0.44.0
+
+The contract for the 0.44 release train: sokkel-ui, sokkel-tui and sokkel-egui each release 0.44.0
+against it. A minor because sokkel-tui and sokkel-egui each carry breaking changes, marked in their
+changelogs (sokkel-tui's map layers' new fields, its optional foot and `Column::stack`; new enum
+arms and struct fields in sokkel-egui). The presentation parts leave preview, the rail gains an
+app's own list, a frame may have no foot, a stacked table card reads as a title's line with its
+names and values aligned, the kiosk's foot stays in sight, and allowed HTML in markdown is drawn
+in markdown's own looks. The pin moves to sokkel-ui 060a176, whose tokens and catalogs are those
+of b1dce7c, so only the commit moves in the resolved file. Two small sokkel-egui fixes, an empty
+table's bar and the description list's code row, may land after this tag; they change no part of
+the contract, and go out with sokkel-egui's 0.44.0 if they land before it.
+
 - Records sokkel-egui's markdown-view built as of 74ca5f6 (its PR 132): allowed HTML is drawn in
   markdown's own looks as decision 13 settles f93, `br` a line break (markdown's own hard break now
   one too), `blockquote` a quote, `pre` a code block, `table` a table, an `input` checkbox a task's
