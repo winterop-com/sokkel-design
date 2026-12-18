@@ -141,9 +141,9 @@ last round left open.
   one; a renderer with nowhere to keep them (a terminal) leaves them to the app. sokkel-egui's drift
   (temporary data) stands.
 - **f88: accepted.** The loading and failed states are where the scene stands, the engine's on the
-  web or the app's where the engine is compiled in. The failed word should name the view rather
-  than the engine (`The 3D view could not be loaded.`, as `map.failed` names the map): that lands in
-  sokkel-ui's catalog first and then the pin; until then every renderer says the catalog's.
+  web or the app's where the engine is compiled in. The failed word names the view rather than the
+  engine (`The 3D view could not be loaded.`, as `map.failed` names the map): in sokkel-ui's catalog
+  as of b1dce7c, and the contract's from the pin there on.
 - **f89: accepted.** The rotate tool's view ring (`viewRing`, `warning/25`, as the web's
   `activeTransparent`) and its free ring (`freeRing`, `muted-foreground`) are named pieces with
   paints. The web's free ring is three.js's own gray, which `setColors` does not reach: a gray
