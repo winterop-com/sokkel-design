@@ -105,15 +105,16 @@ A mention's 2 of padding across is a column each side; its 500 weight is not dra
 ## Renderers
 
 sokkel-ui draws it with react-markdown, KaTeX and Mermaid (`rendererSpecific`). sokkel-egui, as of
-304b7c7, partial: a markdown widget of its own, built before this spec; it draws tables, mentions,
+74ca5f6, built: a markdown widget of its own, built before this spec; it draws tables, mentions,
 frontmatter (hidden, shown or as markdown), comments, marks, callout titles and folds, embeds,
 footnotes (raised numbers, the notes at the end with a link back), images (at their own size from
 egui's image loaders, an image inside a sentence as its alt text and address, proposal f63), math as
 its source in the code face (proposal f62), the app's parts by marker, streaming with its caret,
 the tree read ahead, linkSchemes, resolveUrl, headingOffset and inlineCode after the spec, a
 diagram as its source in a code block with a copy (f91) and a part inside a sentence under its block
-(f92), as the spec allows. Not yet: allowed HTML draws `br` as a space and `blockquote`, `pre`,
-`table`, `input` and `mark` as their words (f93). sokkel-tui, as of 42ad68a, built: it draws it in
+(f92) and allowed HTML in markdown's own looks, `br` a line break, `blockquote` a quote, `pre` a
+code block, `table` a table, an `input` checkbox a task's box and `mark` highlighted, other
+elements their words (f93), as the spec allows. sokkel-tui, as of 42ad68a, built: it draws it in
 cells as its proposal c13 reads it (`renderers`), a diagram as its source with its copy (f91), a
 part in a sentence under that sentence's block (f92), and allowed HTML in markdown's own looks, a
 script and a style dropped with their content (f93).
