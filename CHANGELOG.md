@@ -7,6 +7,22 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Records sokkel-egui's frame parts as of its PRs 117, 121, 123 and 127. patterns/shell is built
+  as of 0d60e20: a frame with no foot (`Shell::foot(false)`, the rail's foot cell at the rail's own
+  foot and the page keeping its place), railMode as `Shell::rail_mode` (`RailMode::Hidden`, the
+  drawer from the menu button at every width, and `Collapsed`), and phoneNav tabs
+  (`Shell::phone_nav(PhoneNav::Tabs)`, the rail's first places as a tab bar along a phone's foot);
+  its drift entries "rail modes and phone tabs" and "a frame with no foot" are removed. rail: its
+  places scroll under the head, a strip's too (53abe43). section: a region labelled by its heading,
+  with `Section::heading_id` (e209f1d); its drift entry "labelled by its heading" is removed, and
+  it stays partial for "not compared yet". dialog: `initial_focus` names one of the app's own
+  controls; dropdown-menu: a label inset on its own; both are built as of e209f1d, their drift
+  entries removed. table: a stacked card's lead at its own height, `StackPlace::End` and the values
+  12 after the names (a7d7635); its three stacked-card drift entries are removed, and two are added,
+  "a free title" and "a cover lead". kiosk: the foot held in sight (53abe43), built again; its
+  drift entries "the foot in sight" and "scale" (stale, `KioskScale::Room` drawn since a917ce2) are
+  removed.
+
 - Records sokkel-ui's deck built as of 3c8e2c0 (its PR 1151): `presenterWindow` opens the
   presenter's view in a window of its own beside the audience's, drawn from the one deck, the keys
   heard in either window, a blocked popup leaving the view in the deck. sokkel-ui's `parts.test`

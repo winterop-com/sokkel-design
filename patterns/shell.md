@@ -165,11 +165,15 @@ sections. Actions follow their context: on Runs the button is "New", not "New ru
 
 ## Where the renderers differ from the spec today
 
-- **sokkel-egui:** as of d501ba6, partial. The frame: the rail, the top bar, the status line level
+- **sokkel-egui:** as of 0d60e20, built. The frame: the rail, the top bar, the status line level
   with the rail's foot cell, the banner slot, the bottom strip, the side panel as a column with its
   toggles (each the density's control square, 8 from the window's end), the drawer below 768, the
-  desktop title bar, the palette on Mod+K, settings over the page. Shell::rail(false) is railMode
-  none: no rail, no drawer and no menu button at any width; Shell::collapsed narrows the rail. Below
+  desktop title bar, the palette on Mod+K, settings over the page. railMode as
+  Shell::rail_mode(RailMode): App (as the app holds it, Shell::collapsed), Collapsed (narrowed to
+  its icons at every width it stands in the frame, its mark widening it for the reader until the
+  mode changes, narrowed again once it comes back), Hidden (out of the frame, the top bar's menu
+  button, the density's control square 12 from its start, opening it as the drawer at every width)
+  and None (no rail, no drawer and no menu button at any width; Shell::rail(false) is None). Below
   1024 the open panel is a sheet from the window's end on the scrim; below 768 with
   Shell::panel_strip the side panel's tabs stand at the window's foot under the status line, each a
   Tab stop with its icon and label, a tab raising the panel as a sheet across the window under the
@@ -181,9 +185,21 @@ sections. Actions follow their context: on Runs the button is "New", not "New ru
   field and under a dialog, popup, sheet or drawer unless the binding says otherwise (in_fields,
   in_dialogs); Shell::shortcuts opens the keyboard shortcuts dialog (ShortcutsDialog) on ?, every
   labelled binding grouped, the ungrouped under General, a sequence's presses with then between,
-  then the app's own groups. Not yet: railMode hidden and phoneNav tabs. As of f8d12ea the frame
-  always keeps its foot row, so a frame with no foot shows an empty strip beside the account (its
-  drift entry).
+  then the app's own groups. The foot is optional (Shell::foot(false), since 0d60e20): with none
+  there is no strip and no foot row, the rail's foot cell (ShellPart::RailFoot) at the rail's own
+  foot, the content or the bottom strip reaching the window's bottom edge and ShellPart::Foot not
+  asked for; each part is drawn under an id of its own, so the page keeps its place (its scroll
+  offset) as the foot comes and goes. phoneNav as Shell::phone_nav(PhoneNav::Tabs) with
+  Shell::phone_tabs (4): below 768 the rail's first places that have an icon (a parent that is no
+  place of its own left out) stand as a tab bar along the window's foot, under the status line and
+  the panel's strip: a rule on sidebar, then the tabs spacing-shell-tabs tall, 8 in and 4 apart,
+  each its icon (20) in a 48 by 28 tile over its label in text-xs, the place shown (or a parent
+  holding it) on sidebar-accent in sidebar-accent-foreground with its label medium in foreground, a
+  pressed press's icon in sidebar-primary, a count or the unread dot at the icon's corner, the bar a
+  navigation named by ShellWords::places (shell.places). The Rail drawn in ShellPart::Rail hands the
+  shell its places (drawn unseen while the drawer is shut) and takes the tab pressed on its next
+  draw, its place or a press handed to Rail::presses, so the app names its places once; the whole
+  rail, the account with it, stays in the drawer.
 - **sokkel-tui:** as of b241950, built. The frame on its runtime, with the side panel (a column
   level with the top bar from lg, a sheet below it) and its toggle in the window's top-right corner
   (its glyph glyphs.json's panel-right, c25), below md the panel's strip at the window's foot
