@@ -7,6 +7,15 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- table: sokkel-egui built as of 7e9a022 (its PR 134): an empty table (no rows, neither loading nor
+  failed) whose bar would hold only the Columns button draws no bar, `DataTable::keep_bar` keeping
+  it, as the web's `bar: true`. Its drift entry an empty table's bar is removed (sokkel-tui's
+  stays).
+- description-list: sokkel-ui built to partial as of 060a176, with a drift entry: side by side a
+  row holding a code value is 21 tall, not the list's 20 line, its term and code value standing on
+  one baseline. sokkel-egui, built as of 7e9a022, draws it 20 tall, as the spec sets it (found
+  comparing sections in sokkel-egui's PR 133).
+
 ## 0.44.0
 
 The contract for the 0.44 release train: sokkel-ui, sokkel-tui and sokkel-egui each release 0.44.0

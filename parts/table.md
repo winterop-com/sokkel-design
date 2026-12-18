@@ -212,7 +212,7 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
 
 ## Where the renderers differ from the spec today
 
-- **sokkel-egui:** as of b1b10b5, built. Drawn from the spec: trees, its own loading and failed
+- **sokkel-egui:** as of 7e9a022, built. Drawn from the spec: trees, its own loading and failed
   states, editing, band heads and aggregates, selection by Shift and Cmd/Ctrl with a range in the
   order drawn (group by group, folded groups left out, as the web's), and the chosen look in every
   view; rows dragged out to another part by a grip at their start (`DataTable::drag_grip`, the
@@ -238,7 +238,9 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
   rows and cards, measured as it draws: as a lead (a cover) at the size it draws, at most its
   column's width and at least the title's line, as the title, and as an end value as wide as it
   draws. Story Patterns/Data table stacked free title.
-- **sokkel-egui, an empty table's bar:** the bar is drawn over an empty table.
+  Built since (to 7e9a022, its PR 134): an empty table (no rows, neither loading nor failed) whose
+  bar would hold only the Columns button draws no bar; `DataTable::bar(true)` is the web's bar by
+  default and `DataTable::keep_bar` keeps it over an empty table too, as the web's `bar: true`.
 - sokkel-tui, as of 614ade1: built. Rows reorder on , and . and by a grip's press and drag
   (onReorder), F2 and any character but , and . opening a cell where the rows reorder (C29); the
   grip leads the first cell after the select column and before a detail's chevron, and a card's

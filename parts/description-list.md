@@ -48,6 +48,16 @@ None: every word is the app's.
 
 ## Where each renderer stands
 
-- sokkel-egui: As of fc9d27e: Stacked by default (spec: side, terms 96 wide); no row layout, size sm, termWidth auto, numeric, wide or the missing value's dash; columns only when stacked and kept below md; side has no 12 gap and a long term runs over its value; the value's line is 22, not 20.
+- sokkel-ui, as of 060a176: partial. Drawn from the spec but for a row holding a code value (drift).
+- sokkel-egui, as of 7e9a022: built. Drawn from the spec, `numeric` through a tabular helper (IBM Plex
+  Sans's figures are already one width). A row holding a code value is 20 tall, the list's line.
 - sokkel-tui, as of 248f24e: built. As proposal c11 reads it, at `md` and `sm`: every line one row;
   columns 2 from 90 columns of the list's own width.
+
+## Where the renderers differ from the spec today
+
+- **sokkel-ui, a code value's row:** as of 060a176, side by side a row holding a code value is 21
+  tall, not the list's 20: the term (`text-xs leading-5`) and the value (`font-mono`, its size
+  adjusted to the sans x-height, `leading-5`) stand on one baseline (`items-baseline`), and lining
+  up baselines that sit at different heights in their lines makes the row 21. Found comparing sections in
+  sokkel-egui's PR 133, where the row is 20.
