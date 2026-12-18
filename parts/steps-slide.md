@@ -65,7 +65,7 @@ offers the same words for the status line, which the app says while what shows t
   headline, then the steps as a list inside the stage's group, each item its words (the tile's
   number is the list's own), the current one marked as the current step (AccessKit's aria-current
   step); steps to come hidden in their places are left out.
-- sokkel-tui, as of 7f5db81: partial. As its cells note reads it (c110): StepsSlide, the header, then
+- sokkel-tui, as of c92d0cf: built. As its cells note reads it (c110): StepsSlide, the header, then
   each step's tile a row of number cells (56 px of the canvas, 44 past four steps, and a column each
   side of the number at least) on the item's middle row, done on steps-slide.base.rest.tile and the
   current on steps-slide.base.current.tile, its text bold 24 px (20) on in
@@ -73,11 +73,5 @@ offers the same words for the status line, which the app says while what shows t
   their places (StepsLater::Hidden); without color the current tile in reverse video and steps to
   come dim; the items 16 px (12) apart, none where the stage is short; the step from the deck, or
   step(); outside a deck every step done. In a deck the current step is said in the status line by
-  the deck (Deck::tip, Step 2 of 4). Not yet: a slide given its own step outside a deck offers no
-  words for it.
-
-## Where sokkel-tui differs today
-
-- **The current step outside a deck:** As of 7f5db81, a StepsSlide given its own step (step())
-  outside a deck marks the current step by its accent tile (reverse video without color) alone, and
-  offers no words for the status line; in a deck Deck::tip says it (Step 2 of 4).
+  the deck (Deck::tip, Step 2 of 4). Outside a deck a slide given its own step says it
+  (StepsSlide::tip, the stepOf words, Step 2 of 4) for the status line, as the cells note reads it.

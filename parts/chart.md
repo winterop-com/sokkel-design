@@ -214,7 +214,7 @@ flat in both modes.
   as one label) and its legend's entries. Sunburst and calendar: a sunburst names a slice along its
   ring only where the name fits it, leaving the rest unnamed; a calendar's cells stretch to the room
   (proposal f83).
-- sokkel-tui, as of f6995f7: partial. The time series panel's lines and areas, stacked and stepped
+- sokkel-tui, as of f841942: built. The time series panel's lines and areas, stacked and stepped
   series, the legend hiding series, marks and targets, the tooltip said in the status line, on the
   chart paints (c14). The other kinds as the cells note reads them (C36), in ChartPanel: bars up and
   along, grouped and stacked, in spark-levels and bar-levels eighths (ASCII whole cells, # from
@@ -237,7 +237,19 @@ flat in both modes.
   panel and the moving averages, the fall a shade of its own without color. The zoom's window as the
   app gives it (ChartPanel::zoom, ChartZoom, in percent or by its first and last category): linked
   panels and the candlestick drawn and said for the categories in view alone, each value axis
-  fitting them, the moving averages read from the closes before the window too. Not drawn yet: the
-  zoom's slider and its keys, and the calendar, each as the cells note now reads it (c101, and the
-  calendar's reading of 2026-12-18); not drawn: the kinds the cells note does not read at a panel's
-  size.
+  fitting them, the moving averages read from the closes before the window too. As the cells note
+  reads them with the pin at dc8852e: the zoom's slider of two thumbs in a row under the last
+  panel's categories, the axis in rule, the window rule-heavy in primary, each end a status-dot in
+  ring, each a Tab stop with the focus ring beside it (ChartPanel::zoom_focus, ZoomEnd; reverse
+  video without color); the arrows moving the end with focus a category, PageUp and PageDown the
+  window by its width, Home and End to the axis's ends (ChartPanel::zoom_key); the pointer where the
+  terminal reports it, a drag on an end, on the window or across a panel and Ctrl with the wheel
+  (ChartPanel::zoom_pointer, ZoomGrab); each answering with a window (ChartZoom::Window) the app
+  holds, said in the status line (ChartPanel::say_window, Mon to Fri, words.to). The calendar
+  (ChartKind::Calendar): a heatmap of days in shades' four glyphs in colors.value's token, a day
+  with no figure missing; one month a wall calendar of 34 columns, a day its date then two columns
+  of its shade; more months running their weeks across in seven rows, a day two columns, one where
+  the weeks do not all fit; the day under the pointer said in the status line. Its own: the
+  weekdays' and months' names are sokkel-tui's words (ChartWords::weekdays, months), English unless
+  the app gives its locale's, where the web's come from its locale library. Not drawn: the kinds the
+  cells note does not read at a panel's size.

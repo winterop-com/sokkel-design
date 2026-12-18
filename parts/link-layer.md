@@ -63,10 +63,15 @@ Sources: sokkel-ui `packages/maps/src/LinkLayer.tsx`, `packages/maps/src/geodesy
   mixed in at the head in the dark scheme) on a strip 3 wider than the line, soft across, each from
   its id's phase, the other lines and casings at 0.3; held at 1.2 seconds in while motion is off.
   path, dashed, measure, unit, width, colors, opacity, visible, interactive as the web's.
-- sokkel-tui, as of f6995f7: partial. As proposal c17 reads it: links stepped through cells,
-  straight or along the great circle, dashed, with their measures and arcs, heavier under the pointer
-  or selected, the selected one's measure placed first. The casing, width and opacity as the cells
-  note reads them (c115). Not yet: the flow, the primary tone, colors and group.
+- sokkel-tui, as of bf73cac: built. As proposal c17 reads it: links stepped through cells, straight
+  or along the great circle, dashed, with their measures and arcs, heavier under the pointer or
+  selected, the selected one's measure placed first. As the cells note reads them (c115, with the
+  pin at dc8852e): the width as the light and heavy box; the flow (LinkLayer::flow, Flow::At on the
+  app's clock) as one to three comets of two heavy cells by each link's rate (Link::rate), faster
+  the busier, each from its own point, held 1.2 s in while still; the primary tone (MapTone) and an
+  app's colors (LinkLayer::colors); group selecting every link and zone naming the same thing, a
+  press selecting the group; opacity whole above 0 and nothing at 0; the casing not drawn (principle
+  21).
 
 ## Cells
 

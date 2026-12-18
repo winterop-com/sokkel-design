@@ -61,12 +61,15 @@ cannot blend reads each tone's wash in its flat form: its nearest band (the tone
   dark scheme; a disc turns from north, a sector across its width and on over its trail, each cone
   from its id's FNV phase; held at 0.3 of the turn while motion is off, and asking for frames only
   while the map is in sight. It answers no pointer.
-- sokkel-tui, as of f6995f7: partial. As proposal c17 reads it, over the app's cells: cones and
-  range rings stepped through cells, the rings dashed with their distances on chips, the sweep's beam
+- sokkel-tui, as of bf73cac: built. As proposal c17 reads it, over the app's cells: cones and range
+  rings stepped through cells, the rings dashed with their distances on chips, the sweep's beam
   turning on the app's clock and held three tenths round with motion reduced, a plain cone's fill in
-  24-bit and 256 colors in one wash. The fade over the bands, the sweep's glow and opacity as the
-  cells note reads them (c115). Not yet: a toned cone's wash (its tone's variant), the primary tone
-  and colors.
+  24-bit and 256 colors in one wash. As the cells note reads them (c115, with the pin at dc8852e): a
+  toned cone one wash whatever its bands, its tone's variant in its flat form
+  (coverage-layer.<tone>.rest.container) and its edge the variant's, the primary tone among them
+  (MapTone); a cone in a color the app gives (CoverageLayer::colors) its lines in it and no wash;
+  opacity whole above 0 and nothing at 0; the fade over the bands and the sweep's glow not drawn
+  (principle 21).
 
 ## Cells
 

@@ -325,8 +325,9 @@ bytes, where the web's count UTF-16 units. As of 6c966a1: \d, \w, \b and their o
 ASCII, as ECMAScript's RegExp without the u flag reads them (in a class too, \w without the Kelvin
 sign and the long s where case does not match). A document naming the 2020-12 dialect that the app
 answers none for checked against sokkel-ui's flattened JSON_SCHEMA_2020_12 (json_schema_2020_12,
-the same copy as the contract's vendor/json-schema-2020-12.json, c96), the checker following $dynamicRef and reading
-propertyNames and the uri, uri-reference and regex formats.
+the contract's vendor/json-schema-2020-12.json, fetched with the tokens at the pin since c92d0cf,
+c96), the checker following $dynamicRef and reading propertyNames and the uri, uri-reference and
+regex formats.
 
 ## Folding's keys
 

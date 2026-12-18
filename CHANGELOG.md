@@ -7,6 +7,19 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Records sokkel-tui with its pin at dc8852e (its PRs 118 to 120). Built: chart as of f841942 (the
+  zoom's slider of two thumbs under the last panel, its keys and the pointer, the window said and
+  held by the app, and the calendar: one month a wall calendar, more their weeks across, the day
+  under the pointer said; the weekdays' and months' names its own words, English unless the app
+  gives its locale's), zone-layer, coverage-layer and link-layer as of bf73cac (toned washes from
+  the variants, the primary tone, colors, group, opacity whole above 0, the flow as comets by each
+  link's rate; glows, halos and casings not drawn), rail and steps-slide as of c92d0cf (the fold
+  button's state said as Unfold or Fold, and a slide's own step outside a deck said by stepOf).
+  Their drift entries are removed. code-editor stays built, its meta-schema now the contract's
+  `vendor/json-schema-2020-12.json` fetched at the pin. sokkel-tui's `Zone`, `Link`, `Cone`,
+  `RailWords` and `ChartWords` gained fields and `ChartKind` a kind, a breaking change marked in
+  its changelog: its next release is a new minor.
+
 - shell, status-line, rail: a frame with no foot draws no strip. sokkel-ui stood an empty status
   line beside the rail's foot cell when a shell had a bottom strip and no foot; now there is no foot
   row at all: the rail keeps its foot cell at its own foot (the rail's `docked` is a shell with a
