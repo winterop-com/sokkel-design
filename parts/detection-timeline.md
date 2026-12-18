@@ -65,7 +65,11 @@ default.
 
 ## Where each renderer stands
 
-- sokkel-egui: partial as of f75a8a6.
+- sokkel-egui, as of 6bfea0d: built. DetectionTimeline: lanes, spans, the playhead and the time
+  along the foot. With seekable, the playhead is a slider and the first stop, named words.position
+  (Time shown), its value the time: the arrows move it by step (a second by default), Shift by a
+  tick, PageUp and PageDown by ten steps, Home and End to the ends; a press on a lane seeks there
+  and gives the playhead the focus; then each span, Enter seeking to its start.
 - sokkel-tui, as of 6e84d0f (built): Drawn as its cells note says: lanes row on row with the alerts
   first, spans rounded outward, the playhead as scroll-track, the axis. Tab reaches the playhead
   (with seeking, where a lane is drawn), then each span; Enter on a span seeks to its start; a press
@@ -75,7 +79,3 @@ default.
   its column in reverse video in each lane's row while it has focus, at the start where no time is
   given; the status line says `words.position` and the time shown (`Time shown: 0:40`). Every span
   at full strength, its hover form, as C10 decides for cells.
-
-## Drift
-
-- sokkel-egui, keys: keyboard: the playhead as a slider (the arrows, Shift, PageUp, PageDown, Home and End). As of f75a8a6: not yet.

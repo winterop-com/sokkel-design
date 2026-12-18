@@ -75,7 +75,14 @@ out; sokkel-ui draws every name, the ring round the focused one's chip.
 
 ## Where each renderer stands
 
-- sokkel-egui: partial as of f75a8a6.
+- sokkel-egui, as of 6bfea0d: built. PictureZones: the zones over the app's picture in their tones
+  with their names. The names are a list (with onSelect) of one Tab stop, the focused name or the
+  picked one or the first, the arrows moving along it and stopping at the ends, Home and End to the
+  first and the last, Enter or Space picking or letting go. While drawing, the layer is an
+  application named by words.drawing; the arrows move a cursor ringed in the picture a hundredth of
+  it (Shift, five), its place said (words.cursor); Enter places a point at it and says so
+  (words.placed), or finishes the zone on its last point; Escape gives it up; said in a polite live
+  region.
 - sokkel-tui, as of 6c966a1: built. As its cells note says (c28): regions and lines over the app's
   picture stepped through cells in the box's across and down and glyphs.json's line-rising and
   line-falling, in the tone's edge (picture-zones.<tone>.rest.container), picked in the heavy box's
@@ -101,7 +108,3 @@ out; sokkel-ui draws every name, the ring round the focused one's chip.
   than the one the state last met starts the drawing afresh, as sokkel-ui's does: the points drawn
   so far set aside and the cursor back in the middle cell. The crosshair pointer is not asked for
   (no OSC 22). On the video sheet.
-
-## Drift
-
-- sokkel-egui, keys: keyboard: the zones' names as a list of one tab stop, and the drawing cursor with Enter placing a point at it. As of f75a8a6: not yet.

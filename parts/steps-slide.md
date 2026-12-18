@@ -48,20 +48,18 @@ proposal c110).
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, as of d501ba6: partial. StepsSlide::new(items) with kicker, headline, step and later
+- sokkel-egui, as of 24bf3bd: built. StepsSlide::new(items) with kicker, headline, step and later
   (StepsLater::Dimmed or Hidden): each step a tile 56 square (44 past four steps, ROOMY_STEPS)
   rounded by radius-surface at the canvas's scale, its number at 700 in tabular figures at text.page
   (text.base past four), the words 24 after it (20) at text.stat at 600 (text.page past four), the
   steps 16 apart (12); the steps done raised and in full, the current one's tile in
   steps-slide.base.current.tile's accent, those to come at 40% or hidden in their places; opacity,
   ground and ink eased over motion-base, at once with motion off. It follows the SlideView's step in
-  a deck, or its own step, and shows every step outside one (step_states).
-  - **List placement:** The list stands 32 under the header, as sokkel-ui's StepsSlide laid it out
-    before it centered the list (its justify-center did nothing without flex-1); proposal f33 asked
-    the spec to follow that code, and the spec stands.
-  - **Reading:** The slide's words are painted on the stage, not given to AccessKit, and the
-    current step is not marked as the current one; a screen reader hears the deck's stage, named by
-    the slide's number and title (DeckSlide::title).
+  a deck, or its own step, and shows every step outside one (step_states). The list is centered in
+  the rest of the slide, 32 under the header at the least. A screen reader reads the kicker and the
+  headline, then the steps as a list inside the stage's group, each item its words (the tile's
+  number is the list's own), the current one marked as the current step (AccessKit's aria-current
+  step); steps to come hidden in their places are left out.
 - sokkel-tui, as of 6c966a1: built. As its cells note reads it (c110): StepsSlide, the header, then
   each step's tile a row of number cells (56 px of the canvas, 44 past four steps, and a column each
   side of the number at least) on the item's middle row, done on steps-slide.base.rest.tile and the

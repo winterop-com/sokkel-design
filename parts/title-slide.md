@@ -38,12 +38,11 @@ to bottom (sokkel-tui's proposal c109).
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, as of d501ba6: partial. TitleSlide::new(headline) with kicker and subtitle: the kicker,
+- sokkel-egui, as of 62cce70: built. TitleSlide::new(headline) with kicker and subtitle: the kicker,
   the headline at 1.5 × text.display (72) at 700 with leading 1.25, balanced, and the subtitle at
   text.page in terminal-muted at most four fifths wide, 16 apart, set from the start edge and
-  centered down the slide, at the canvas's scale.
-  - **Reading:** The slide's words are painted on the stage, not given to AccessKit; a screen reader
-    hears the deck's stage, named by the slide's number and title (DeckSlide::title).
+  centered down the slide, at the canvas's scale. A screen reader reads the kicker, the headline (a
+  heading at level 2) and the subtitle in that order, inside the stage's group.
 - sokkel-tui, as of 6c966a1: built. As its cells note reads it (c109): TitleSlide, the kicker, the
   title bold in title-slide.base.rest.headline balanced over the frame, the subtitle plain in
   title-slide.base.rest.subtitle wrapped to four fifths of it, from the frame's start, 16 px apart

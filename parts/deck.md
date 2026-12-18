@@ -93,7 +93,7 @@ Full screen is a request to the app wherever the window is the app's, as anatomy
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, as of d501ba6: partial. Deck::new(id, slides) with stop or default_stop, view or
+- sokkel-egui, as of 62cce70: built. Deck::new(id, slides) with stop or default_stop, view or
   default_view, timed(cues, position), seekable, captions(captions, style), captions_on, elapsed,
   progress, controls, fill, fullscreen, foot and words (DeckWords, deck.* from the catalog), the app
   drawing each slide and its overlay on the stage through a closure given the SlideView (proposal
@@ -114,9 +114,10 @@ Full screen is a request to the app wherever the window is the app's, as anatomy
   press on its start third goes back, elsewhere on. The presenter view: the stage at two thirds and
   the aside beside it from 768, under it narrower, with the next stop as a small stage or a dashed
   box saying words.end, the notes (words.noNotes without), scrolling where the deck fills its room,
-  and the facts (slideOf, stepOf, elapsed from the app's clock).
-  - **Heard as it moves:** egui has no live region: the stage's name says where it stands as the
-    focus reaches it, and a move by a key, a button or a cue is not said (proposal f35).
+  and the facts (slideOf, stepOf, elapsed from the app's clock). A polite live region says where the
+  deck stands (Slide 3 of 8: its title. Step 2 of 4) as it moves, whatever moved it: a key, a button
+  or a cue. The slide's words are read inside the stage's group; a preview stage (the presenter's
+  next stop) is hidden from a screen reader.
 - sokkel-tui, as of 6c966a1: built. As its cells note reads it (c113): Deck, the stage (the largest
   16:9 its room holds) at the top of its room on deck.base.rest.stage in the dark scheme, its
   corners square, letterboxed in the middle with fill and in full screen; the progress line on the

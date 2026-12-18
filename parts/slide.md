@@ -42,15 +42,14 @@ the app's to draw in the stage's look (sokkel-tui's proposal c109).
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, as of d501ba6: partial. Slide::new() with kicker, headline and body, on the stage's
+- sokkel-egui, as of 62cce70: built. Slide::new() with kicker, headline and body, on the stage's
   canvas (Stage, SlideCanvas and SlideView: 1024 by 576 fitted and centered in the stage, every
   length and type size multiplied by the canvas's scale, proposal f30): padded 48, the kicker and
   the headline (text.display at 700 in slide.base.rest.headline, balanced) 8 apart at the top, and
   the body 32 under them, a Ui the app draws in spanning the rest of the slide with the view's
   scale. The stage is the terminal ground in the dark scheme in either scheme, a theme scope of its
-  own, rounded by radius-surface.
-  - **Reading:** The slide's words are painted on the stage, not given to AccessKit; a screen reader
-    hears the deck's stage, named by the slide's number and title (DeckSlide::title).
+  own, rounded by radius-surface. A screen reader reads the kicker and the headline, a heading at
+  level 2 as the web's h2, inside the stage's group, before the body the app draws there.
 - sokkel-tui, as of 6c966a1: built. As its cells note reads it (c109): the stage, the largest 16:9 a
   room holds, centered (stage_rect), wearing the dark scheme in either scheme on
   deck.base.rest.stage; the 1024 by 576 px canvas laid over its cells (Canvas), the padding and the
