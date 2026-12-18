@@ -7,6 +7,12 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Records sokkel-tui's rail as built as of 7f5db81 (its PR 116, the pin at 1b8d8e7): the app's own
+  list's four options as the cells note reads them (a sentence title, a parent's open icon with its
+  fold button, an entry's menu from its more button with no right-click, and the wash alone), with
+  ArrowRight and ArrowLeft folding a parent; its drift entry removed. sokkel-tui's proposal c116
+  asks two readings: the sentence title's column, and the fold button's state in words.
+
 - Records sokkel-tui as of f6995f7 (its PRs 111 to 115). Built: one-time-code-field (a paste's
   separators left out as the input row says), scene-canvas (its frame, states and keys as its cells
   note reads them, the unavailable word the spec's) and code-editor (a document naming the 2020-12
