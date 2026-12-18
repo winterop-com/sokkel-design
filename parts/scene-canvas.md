@@ -16,10 +16,12 @@ Sources: sokkel-ui `packages/scene/src/SceneCanvas.tsx`, `packages/scene/src/Sce
 | object | One of the app's objects: a primitive at unit size (box, sphere, cylinder, cone, plane, torus) sized by its scale, a mesh the app gives, or a group of shapes, each in its CSS color (muted-foreground by default), flat shaded. |
 | outline | The selected object's bounding box, drawn as lines in primary. |
 | handles | three.js's TransformControls on the selected object while the tool is move, rotate or scale: arrows and planes, rings, or boxes, X, Y and Z in axis-x, axis-y and axis-z, the handle under the pointer or in a drag in warning. Pointer only: they take no keys, and the keyboard edits the transform in the app's inspector. |
+| viewRing | The rotate tool's ring about the line of sight, outside the three axis rings (three.js's E): a press on it turns the object about the line from the camera, in warning at a quarter, opaque warning under the pointer or in a drag. |
+| freeRing | The rotate tool's outline of the sphere the axis rings lie on (three.js's XYZE): a press inside it turns the object freely, in muted-foreground, warning under the pointer or in a drag. |
 | announcer | A polite live region, unseen: says the name of the object an arrow key picked. |
 | overlays | The bars over the viewport (its children), each a viewport-overlay, standing above the scene and taking presses only where they draw. |
-| message | In place of the scene when it cannot draw: the unavailable word where the browser has no WebGL, or the failed word with a retry button where three.js did not load; centered, in muted-foreground at text.sm. The overlays are not drawn then. |
-| spinner | Centered while three.js loads, named by the loading word. |
+| message | In place of the scene when it cannot draw: the unavailable word where the platform cannot draw 3D (the browser has no WebGL), or the failed word with a retry button where the scene did not load (the engine on the web, the app's scene where the engine is compiled in); centered, in muted-foreground at text.sm. The overlays are not drawn then. |
+| spinner | Centered while the scene loads (three.js on the web, the app's scene where the engine is compiled in), named by the loading word. |
 
 ## Options
 
@@ -56,9 +58,9 @@ Layout: gridLines `40`, clickSlop `4`, flyDuration `320`.
 - selected: An object selected: its outline in primary, and its handles with a handle tool. Reached by a click, an arrow key in the focused viewport, selected or defaultSelected.
 - dragging: A handle being dragged: the camera holds still and the app hears onTransformChange on every frame.
 - playing: Drawing every frame.
-- loading: three.js loading: the spinner.
+- loading: The scene loading: the spinner. On the web three.js loads by a dynamic import; a renderer whose engine is compiled in has nothing to load inside the canvas, and the state is the app's, set while its meshes or its scene from a file or a server load (sokkel-egui's proposal f88). Reached by the first canvas drawn on the web, until the engine has loaded; where the engine is compiled in, the app saying its scene loads.
 - unavailable: No WebGL: the unavailable message in place of the scene; it never throws.
-- failed: three.js did not load: the failed message and a retry button.
+- failed: The scene did not load: the failed message and a retry button, which asks again. On the web, three.js did not load; where the engine is compiled in, the app's scene did not, the app saying so and hearing the retry (f88). Reached by the engine's import failing on the web; where the engine is compiled in, the app saying its scene failed.
 - focus: Keyboard focus on the viewport: the focus ring; the keys below work, the arrows picking the objects in turn.
 
 ## Paints
@@ -68,6 +70,8 @@ Layout: gridLines `40`, clickSlop `4`, flyDuration `320`.
 - grid at rest: rule `border-strong`. At 45 percent; the X axis in axis-x and the Z axis in axis-z, opaque.
 - outline at rest: edge `primary`.
 - handles at rest: ink `axis-x`. X in axis-x, Y in axis-y, Z in axis-z; the handle under the pointer or dragged in warning.
+- viewRing at rest: ink `warning/25`. Opaque warning under the pointer or in a drag, as three.js's activeTransparent material draws it (sokkel-egui's proposal f89).
+- freeRing at rest: ink `muted-foreground`. Warning under the pointer or in a drag (f89).
 - message at rest: ink `muted-foreground`, text `text.sm`.
 
 ## Keyboard
@@ -97,14 +101,15 @@ whole box is the app's, its cells and the pointer in them handed to the app as a
 in its first and last columns on every row. Loading is `spinner` and the loading word centered;
 unavailable its words wrapped and centered; failed its words, a blank row, then Try again
 (`rotate-cw`), which takes the stop. No overlays while it is not ready. The keys are the spec's, the
-picked object's name said in the status line. The grid, the outline, the handles and the camera are
-the app's (proposal c56).
+picked object's name said in the status line. The grid, the outline, the handles (the view ring and
+the free ring with them) and the camera are the app's (proposal c56).
 
 ## In sokkel-ui only
 
 - three.js is used directly, without react-three-fiber, and loaded by a dynamic import the first time a canvas is drawn; loadSceneEngine fetches it ahead.
 - Colors are read from the tokens where the canvas stands, by painting each on a pixel, and read again when the document's class, data-theme or style changes or the scheme does.
 - The keys answer only when the viewport itself has focus, not a bar inside it, and not with Cmd, Ctrl or Alt held.
+- The rotate tool's free ring is three.js's own gray (#787878), which TransformControls.setColors does not reach; it stands where freeRing's muted-foreground stands, a gray outline a reader sees the same (proposal f89).
 
 ## Where each renderer stands
 
@@ -129,8 +134,8 @@ the app's (proposal c56).
   SceneStatus::Failed the failed word and Try again in place of it, the bars not drawn, the press
   told as retry), as sokkel-tui's canvas is told (sokkel-egui's proposal f88). The handles are drawn
   with egui's painter over the scene, as three draws its gizmo over the depth buffer; the rotate
-  tool's view ring in warning at a quarter and the outline in muted-foreground, which no paint names
-  yet (proposal f89).
+  tool's view ring in warning at a quarter and its free ring in muted-foreground, as viewRing and
+  freeRing paint them (proposal f89).
 - sokkel-tui, as of f6995f7: built. As its cells note reads it (c56): its frame on canvas, corners
   square; ready, the whole box and the pointer in it handed to the app (SceneCanvas::scene_area,
   CanvasEvent::Pointer), the overlays over it; loading with the spinner and its word, unavailable in

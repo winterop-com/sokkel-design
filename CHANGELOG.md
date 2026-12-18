@@ -7,6 +7,39 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Settles the open renderer proposals by decision 11's rule (open questions, decision 12).
+  - code-editor: the contract ships the JSON Schema 2020-12 meta-schema as
+    `vendor/json-schema-2020-12.json`, sokkel-ui's `JSON_SCHEMA_2020_12` written by `resolve.ts`
+    from the pin and held by `--check` (sokkel-tui's c96, item 4; `THIRD_PARTY_NOTICES.md`).
+    `resolveSchema` checks a 2020-12 document against it where the app answers none.
+  - chart: the zoom of linked and the candlestick in cells, a slider of two thumbs under the last
+    panel with its keys (c101), and the calendar in cells, a heatmap of days: one month a wall
+    calendar, more months their weeks across.
+  - zone-layer, coverage-layer: a variant per tone (friend, hostile, neutral, unknown, pending,
+    primary) painting a zone's fill and edge and a cone's nearest band and edge, so each toned wash
+    has a flat form (`zone-layer.<tone>.<state>.container`, `coverage-layer.<tone>.rest.container`);
+    the plain tone stays in `pieces`. zone-layer, coverage-layer and link-layer gain cells notes: a
+    cone one wash, glows, halos, casings and the sweep's glow not drawn, widths as light and heavy
+    lines, the flow as comets on the app's clock, opacity whole above 0 (c115). sokkel-tui's `Link`,
+    `Zone` and `Cone` gain fields for them, a breaking change: the release carrying it moves the
+    train to the next minor.
+  - rail: in cells the sentence title stands in the entries' icon column, as a caps title does, and
+    the fold button's state is said in words, `foldingRail.unfold` or `foldingRail.fold`, not by a
+    chevron glyph (c116).
+  - emoji-picker: without `recent`, where a native renderer keeps recent emoji: the toolkit's store
+    saved between runs (egui's persisted memory), never a temporary one; a terminal leaves them to
+    the app (sokkel-egui's f28).
+  - scene-canvas: the loading and failed states are the app's where the engine is compiled in
+    (f88); the rotate tool's view ring and free ring are named pieces, `viewRing` in `warning/25`
+    and `freeRing` in `muted-foreground` (f89), the web's free ring in three.js's own gray said in
+    rendererSpecific. The failed word naming the view waits on sokkel-ui's catalog.
+  - Renderer states: sokkel-egui section (not a region labelled by its heading for a screen reader)
+    and code-editor (a 2020-12 document unchecked without the app's answer; its stale "not built
+    yet" drift replaced) built to partial; sokkel-tui steps-slide (a slide's own step outside a deck
+    not said) and rail (the fold button's state said by a glyph) built to partial. sokkel-tui's
+    chart, zone-layer, coverage-layer and link-layer stay partial, their drift now what is left to
+    build.
+
 - Records sokkel-egui's rail as built as of f8d12ea (its PR 108, the tokens at 1b8d8e7 by its PR
   106): the app's own list's four options (a sentence title, a parent's open icon with its fold
   button, an entry's menu from its more button and a secondary click, named by `rail.actions`, and

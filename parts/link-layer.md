@@ -64,7 +64,21 @@ Sources: sokkel-ui `packages/maps/src/LinkLayer.tsx`, `packages/maps/src/geodesy
   its id's phase, the other lines and casings at 0.3; held at 1.2 seconds in while motion is off.
   path, dashed, measure, unit, width, colors, opacity, visible, interactive as the web's.
 - sokkel-tui, as of f6995f7: partial. As proposal c17 reads it: links stepped through cells,
-  straight or along the great circle, dashed, with their measures and arcs, heavier under the
-  pointer or selected, the selected one's measure placed first. Not drawn: the casing and width
-  (below a cell) and opacity; not yet: the flow, the primary tone, colors and group. Proposal c115
-  asks for their reading.
+  straight or along the great circle, dashed, with their measures and arcs, heavier under the pointer
+  or selected, the selected one's measure placed first. The casing, width and opacity as the cells
+  note reads them (c115). Not yet: the flow, the primary tone, colors and group.
+
+## Cells
+
+As sokkel-tui's proposal c17 reads a link and c115 its flow. Each link is stepped through cells,
+straight or along the great circle, in its tone's ink (primary for primary; a color the app gives in
+colors as given, and in sixteen colors as colorDepth.ansi16.appColor reads it), dashed two cells of
+three, light at rest and the heavy box under the pointer and selected; width is a line's, below a
+cell, and not read. The casing under a line is not drawn, and a link drawn without it is built
+(principle 21). With flow, each link carries one to three comets by its rate, each a run of two
+cells of the heavy box in the link's tone moving a cell at a time from its start to its end along
+its stepped cells on the app's clock, faster the busier, each link starting at its own point drawn
+from its id; the other lines are drawn as they are, since stepping them back is a blend. While
+motion is reduced the comets hold 1.2 seconds in, as the web holds them. opacity is a blend: the
+layer is drawn whole at any opacity above 0, and not at all at 0. group selects every feature naming
+the same thing, as the web's.

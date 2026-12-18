@@ -56,7 +56,7 @@ fixed.
 
 ```
 sokkel-design/
-    README.md  REVIEW.md  principles.md  specimens.md  specimens.json  open-questions.md  CHANGELOG.md
+    README.md  REVIEW.md  principles.md  specimens.md  specimens.json  open-questions.md  CHANGELOG.md  THIRD_PARTY_NOTICES.md
     index.json                  contract version, renderers, breakpoints, widths, cells, color depth, every part and pattern with its status
     glyphs.json                 each glyph a part draws in cells, Unicode and ASCII, and icons with their Nerd Font form
     sokkel-ui.json              the sokkel-ui commit whose tokens.json and catalogs the contract reads
@@ -68,6 +68,7 @@ sokkel-design/
     parts/      <id>.md + <id>.json, one pair per part in index.json
     patterns/   shell  prompt  kiosk                                (.md + .json)
     tokens/     tokens.resolved.json: the tokens and the paints, for renderers that read no CSS
+    vendor/     json-schema-2020-12.json (the meta-schema a code editor checks a schema against, sokkel-ui's copy at the pin) and nerd-fonts.json
     scripts/    the resolver, verify-colors, check.py, fmt.py (scripts/README.md)
     .github/workflows/contract.yaml   the checks, against the pinned sokkel-ui
     .github/workflows/renderers.yaml  each renderer's recorded state against its default branch
