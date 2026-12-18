@@ -2,7 +2,7 @@
 
 Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
 
-The frame of a wall or kiosk view, for a screen on a wall with nobody at a keyboard: no rail and no top bar, only a head (the mark, the title, quiet actions and a large clock), a row of counters, the stage with an aside beside it, and a strip along the bottom. It fills the height it is given on the app's background and the stage takes all the room the rest leaves. In a narrow room everything stacks and the frame scrolls down, never sideways. The structured spec is [`kiosk.json`](kiosk.json).
+The frame of a wall or kiosk view, for a screen on a wall with nobody at a keyboard: no rail and no top bar, only a head (the mark, the title, quiet actions and a large clock), a row of counters, the stage with an aside beside it, and a strip along the bottom. It fills the height it is given on the app's background and the stage takes all the room the rest leaves. In a narrow room everything stacks and the frame scrolls down, never sideways; in a short room the strip stays in sight at the frame's bottom while the rest scrolls behind it. The structured spec is [`kiosk.json`](kiosk.json).
 
 Sources: sokkel-ui `packages/core/src/components/Kiosk.tsx`.
 
@@ -10,7 +10,7 @@ Sources: sokkel-ui `packages/core/src/components/Kiosk.tsx`.
 
 | Piece | What it is |
 |---|---|
-| frame | The whole height it is given, on background in foreground; inside it, an inner column padded 12 holds the pieces 12 apart, 16 and 16 from a room 768 wide, and grows to the frame's height. What does not fit scrolls down inside it; nothing scrolls sideways. A region named by label. |
+| frame | The whole height it is given, on background in foreground; inside it, an inner column padded 12 holds the pieces 12 apart, 16 and 16 from a room 768 wide, and grows to the frame's height. What does not fit scrolls down inside it, behind the foot; nothing scrolls sideways. A region named by label. |
 | head | One row, centered, 12 apart, wrapping onto more lines 4 apart: the mark, the title taking the room left, then the actions and the clock at its end. |
 | mark | With mark: the app's mark before the title, at its own size. |
 | title | What the wall shows: the page's heading, text.page-title, cut to one line. |
@@ -19,7 +19,7 @@ Sources: sokkel-ui `packages/core/src/components/Kiosk.tsx`.
 | figures | With figures: a row of counters (parts/stat), 12 apart: as many equal columns as fit with none narrower than 144, each row filled to its ends, one column where the room is narrower. |
 | stage | All the room the rest leaves, never under 288 tall; what is put on it, such as a map, fills it edge to edge. |
 | aside | With aside: from 768 of the room, a column beside the stage at its end, 256, 320 or 384 wide and as tall as the stage, scrolling by itself; below it, under the stage at its own height. |
-| foot | With foot: a strip along the bottom, such as an alert ticker (parts/alert-ticker), never shrinking. |
+| foot | With foot: a strip along the bottom, such as an alert ticker (parts/alert-ticker), never shrinking. It stays in sight: in a room too short for the frame it is held at the frame's bottom, on the frame's ground over the gap before it and the padding under it, while the rest scrolls behind it; where everything fits it stands where it would anyway, so nothing moves. |
 
 ## Options
 
@@ -31,7 +31,7 @@ Sources: sokkel-ui `packages/core/src/components/Kiosk.tsx`.
 - `children`: The stage: what fills the room left, such as a map.
 - `aside`: Beside the stage in a wide room, under it in a narrow one.
 - `asideWidth` (`sm`, `md`, `lg`): The aside's width beside the stage: 256, 320 or 384.
-- `foot`: A strip along the bottom, such as an alert ticker.
+- `foot`: A strip along the bottom, such as an alert ticker, in sight while the rest of the frame scrolls.
 - `scale` (`page`, `room`): room sizes the page's root type, and every size and space in rem with it, to the screen while the kiosk is shown: 20 at 1920 by 1080 and 40 at 3840 by 2160, the smaller of the width's and the height's share, never under the browser's own size; page leaves the type as the page has it.
 - `label`: Names the region for a screen reader.
 
@@ -81,11 +81,14 @@ The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (o
   narrower; PageUp, PageDown, Home and End as the keyboard has them, besides the wheel.
 - **The rest:** the actions are icon buttons as a rule, quiet in `muted-foreground` until hovered,
   their names said in the status line while focused; the foot is the rows the app asks for, never
-  shrinking. In the shell's full screen the page stands flush, since the frame pads itself.
+  shrinking, and where the frame is taller than its room it is held at the room's bottom with the
+  blank rows before and under it (at regular) on the frame's ground, a column narrower than the
+  room beside the scroller, while the rest scrolls behind it. In the shell's full screen the page
+  stands flush, since the frame pads itself.
 
 ## Where each renderer stands
 
-- sokkel-egui, as of a917ce2: built. Kiosk after sokkel-ui's (crates/core/src/widgets/kiosk.rs;
+- sokkel-egui, as of a917ce2: partial. Kiosk after sokkel-ui's (crates/core/src/widgets/kiosk.rs;
   stories Patterns/Kiosk, Patterns/Kiosk/Wall and Patterns/Kiosk/Narrow in
   examples/storybook/src/stories/wall.rs). Kiosk::new(id, title) with label, clock, mark(|ui|),
   actions(|ui|), figures(Vec<Stat>), aside(|ui|), aside_width(AsideWidth::Sm|Md|Lg: 256, 320, 384,
@@ -118,7 +121,7 @@ The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (o
   height/864)) at the page's own zoom: 1.25 at 1920 by 1080, 2.5 at 3840 by 2160) while the kiosk is
   drawn, egui's counterpart of the root type; the page's zoom returns the first pass it is not
   drawn. Story Patterns/Kiosk/Room.
-- sokkel-tui, as of 1ede106: built. Drawn as the pattern's cells note says (Kiosk): the head with
+- sokkel-tui, as of 1ede106: partial. Drawn as the pattern's cells note says (Kiosk): the head with
   the app's mark, the title, quiet actions and the clock (one row, the statistic role from md and
   the page role below it; where the ends do not fit, the clock wraps to a second row first, then the
   actions); Stat tiles as counters in equal columns of at least 17, each row filled and even; the
@@ -130,3 +133,9 @@ The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (o
   and the aside beside the stage while the frame fits. It stands in the shell's full screen with the
   page flush (ShellApp::page_flush). scale is taken and room drawn as page: a cell's size is the
   terminal's font (proposal c41).
+- **sokkel-egui, the foot in sight:** as of dbd4a4b the foot is drawn in the frame's ScrollArea
+  after the stage and the aside, so in a short room it scrolls with the rest and stands below the
+  room's bottom until the frame is scrolled to its end.
+- **sokkel-tui, the foot in sight:** as of b241950 the foot is drawn in the frame's scrolled
+  content after the stage and the aside, so in a short room it scrolls with the rest and stands
+  below the room's bottom until the frame is scrolled to its end.
