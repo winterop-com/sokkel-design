@@ -5,9 +5,9 @@
     "status": "stable",
     "renderers": {
         "sokkel-ui": {
-            "state": "partial",
-            "as_of": "e38dfac",
-            "note": "The presenter's own window (presenterWindow) is not built as of e38dfac; it lands in sokkel-ui in this round."
+            "state": "built",
+            "as_of": "3c8e2c0",
+            "note": "presenterWindow as of 3c8e2c0 (sokkel-ui PR 1151): the presenter's view in a window of its own, opened with window.open and drawn from the one deck through a portal."
         },
         "sokkel-egui": {
             "state": "partial",
