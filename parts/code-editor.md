@@ -253,12 +253,9 @@ The cells note in `code-editor.json`, from sokkel-tui's proposal c33 (open quest
 
 ## Where sokkel-egui differs today
 
-As of ebf2a56, partial: built but for the 2020-12 dialect.
-
-- **The 2020-12 dialect without the app's answer:** With no answer for the dialect's own address
-  nothing is checked: the editor's checker reaches for no meta-schema, though the crate carries
-  sokkel-ui's (`json_schema_2020_12`) for an app to give as `schema`. The contract's copy is
-  `vendor/json-schema-2020-12.json` (c96).
+As of 2668f52, built. A document naming the 2020-12 dialect that the app answers none for, or
+with no resolver at all, is checked against the contract's `vendor/json-schema-2020-12.json`, which
+`make tokens` copies in beside the resolved tokens.
 
 ## Where sokkel-tui differs today
 

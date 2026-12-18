@@ -109,19 +109,20 @@ the drag's context, sets `--board-column`, and lays out its children: the column
 sokkel-egui: `Board::show` answers a `BoardResponse` (`moved`, `column_moved`), a card a
 `CardResponse`, a lane a `LaneResponse`. A touch is a pointer with no hold, so a card lifts as soon
 as a finger moves on it and the board scrolls from outside its cards, as a renderer whose drag
-starts at once does (f68); with no live region, each control is named instead (f69); a card carried from the keyboard steps by places, fading in
-its place while the line shows where it lands (f70).
+starts at once does (f68); each step of a carry is said in a polite live region with `dragDrop`'s
+words; a card carried from the keyboard steps by places, fading in its place while the line shows
+where it lands (f70).
 
 ## Drift
 
-sokkel-egui (d501ba6) draws the board: partial. Cards with their code, labels, due date, comment
-and checklist counts and assignee, `titleLines`, selected and locked, the whole card one control
-with its grip and menu after it; columns with the limit, the empty box, the zone's wash, actions,
-foot, locked and label; `canDrop`, `columnWidth`, `align` and moving columns; lanes with their heads
-and fold; the keyboard carry from a grip. A finger drags a card at once (proposal f68), and the
-keyboard carry steps by places (f70). Not yet: the steps of a drag said to a screen reader (egui
-has no live region, so the parts' names stand in: f69); a column's zone does not scroll on its own, its cards cut at the column's foot; the
-due date says `DueText`'s own words, not `words.due` and `words.dueTitle`.
+sokkel-egui (4f29bf3) draws the board: built. Cards with their code, labels, due date in
+`words.due` with `words.dueTitle` on hover, comment and checklist counts and assignee, `titleLines`,
+selected and locked, the whole card one control with its grip and menu after it; columns as tall as
+their cards up to their room, the zone scrolling on its own past it, with the limit, the empty box,
+the zone's wash, actions, foot, locked and label; `canDrop`, `columnWidth`, `align` and moving
+columns; lanes with their heads and fold; the keyboard carry from a grip, each step said in a polite
+live region. A finger drags a card at once (proposal f68), and the keyboard carry steps by places
+(f70).
 
 sokkel-tui (9a69666) draws the board as its cells say: built. Its own: the right button on a card
 with a menu opens the menu, which the web's board does not name.

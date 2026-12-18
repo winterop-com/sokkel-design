@@ -160,7 +160,7 @@ explanation in the status line, a reason on a row under the label (proposals c46
 
 ## Where each renderer stands
 
-- sokkel-egui, as of d501ba6: partial. SchemaForm draws the grid layout and the inline one
+- sokkel-egui, as of 2668f52: built. SchemaForm draws the grid layout and the inline one
   (SchemaFormLayout::Inline: a PropertyGroup of PropertyRows at the small size, each nested object
   a ComponentSection, a boolean a bare Switch, a number scrubbed by dragging its label), its issue
   marks, the gap the marks' strip keeps before the fields (marks, off for an inspector), and the
@@ -168,10 +168,9 @@ explanation in the status line, a reason on a row under the label (proposals c46
   color, a list of two to four numbers; the slider an editable inline SliderField on a number with
   both bounds; references narrowed by x-accept, or answered by the app's search with
   reference_search). An inline row's label carries its description on hover, a star when required
-  and an untitled key in mono. Not yet: a pattern its engine cannot read passes the value, where
-  the spec has the unchecked banner.
-  - **An unreadable pattern:** A pattern its own engine cannot read is passed by: the value counts
-    as matching and no banner shows, so the form fails open.
+  and an untitled key in mono. A pattern its engine cannot read, or one whose test runs out of
+  steps, leaves the value unchecked: one critical issue at the root in the banner, the pattern and
+  why on a line under it, and the form is not sent.
 - sokkel-tui, as of 0b8d41c: built. SchemaForm draws the grid (two columns from 64, nested objects
   boxed with their legend) and the inline rows (property rows, a section per object, bare controls,
   a switch). Strings, long text, numbers, choices and switches, plus the vector, color (with its
