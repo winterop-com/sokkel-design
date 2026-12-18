@@ -212,7 +212,7 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
 
 ## Where the renderers differ from the spec today
 
-- **sokkel-egui:** as of a7d7635, built. Drawn from the spec: trees, its own loading and failed
+- **sokkel-egui:** as of b1b10b5, built. Drawn from the spec: trees, its own loading and failed
   states, editing, band heads and aggregates, selection by Shift and Cmd/Ctrl with a range in the
   order drawn (group by group, folded groups left out, as the web's), and the chosen look in every
   view; rows dragged out to another part by a grip at their start (`DataTable::drag_grip`, the
@@ -230,11 +230,15 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
   apart, together at most half the line, the title giving way 8 before them, centered on the line;
   the title is the first column that is neither a lead nor an end value. A card's line puts its
   value 12 after the column of names (`cardLabelGap`). Story Patterns/Data table stacked card.
+  Built since (to b1b10b5, its PR 130): a free title (`Column::stack_title` with
+  `StackTitle::Free`, the web's `stackTitle: 'free'`) drawn as it is, as tall as it needs (words
+  wrapped, a name over its code never cut, or the app's own slot), 2 over and under it, the card or
+  compact row growing with it, the box, the grip, the tree's control, the end values and the menu
+  at the top of its line and the leads from its top; the app's own `Cell::Slot` drawn in stacked
+  rows and cards, measured as it draws: as a lead (a cover) at the size it draws, at most its
+  column's width and at least the title's line, as the title, and as an end value as wide as it
+  draws. Story Patterns/Data table stacked free title.
 - **sokkel-egui, an empty table's bar:** the bar is drawn over an empty table.
-- **sokkel-egui, a free title:** as of a7d7635 a stacked title is always cut to one line, so it
-  never wraps and end values never stand at the top of its line.
-- **sokkel-egui, a cover lead:** as of a7d7635 a lead the app draws itself (`Cell::Slot`, a cover)
-  is not drawn in stacked rows and cards.
 - sokkel-tui, as of 614ade1: built. Rows reorder on , and . and by a grip's press and drag
   (onReorder), F2 and any character but , and . opening a cell where the rows reorder (C29); the
   grip leads the first cell after the select column and before a detail's chevron, and a card's

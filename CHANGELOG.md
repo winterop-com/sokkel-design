@@ -7,6 +7,19 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Records sokkel-egui's round 12, each read from its code. table built as of b1b10b5 (its PR 130):
+  a free title (`Column::stack_title` with `StackTitle::Free`, the web's `stackTitle: 'free'`)
+  wraps and grows, its end values and menu at the top of its line, and the app's own `Cell::Slot`
+  is drawn in stacked rows and cards, as a cover lead at the size it draws, as the title and as an
+  end value; the drift entries a free title and a cover lead are closed (an empty table's bar
+  stays). deck built as of 9f7f80e (PR 131): `Deck::presenter_window` opens the presenter view in
+  a native window of its own beside the app's (an egui viewport drawn from the same deck, its keys
+  working in either window, F there that window's full screen, closing it going back to the
+  audience view), the presenter view staying in the deck where egui opens no second window; the
+  presenter's own window is closed as drift. section built as of e1a3559 (PR 133): compared side by
+  side with sokkel-ui's Patterns/Sections/Critical in light and dark, it matches, and its entry
+  not compared yet is closed.
+
 - Settles sokkel-egui's proposals f90 to f93 and sokkel-tui's c117 by decision 11's rule (open
   questions, decision 13).
   - dock-layout: where the drag engine starts a drag only on a move, a held tab lifts with the
