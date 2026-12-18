@@ -6,17 +6,17 @@ cell, so the account and the status read as one bar. The structured spec is
 [`status-line.json`](status-line.json).
 
 Sources: sokkel-ui `packages/core/src/components/StatusLine.tsx` (`StatusLine`, `StatusLineProps`,
-`StatusTone`, `StatusItem`), which draws the strip. `Shell.tsx` gives it its room (its `footer`, and
-an empty `StatusLine` beside the rail's foot cell when there is no foot), and `Rail.tsx` the foot
-cell beside it.
+`StatusTone`, `StatusItem`), which draws the strip. `Shell.tsx` gives it its room (its `footer`), and
+`Rail.tsx` the foot cell beside it.
 sokkel-egui: `crates/core/src/widgets/frame.rs` (`StatusLine`, `StatusTone`).
 
 ## When to use
 
 The status line is for live state the reader needs and would otherwise miss: an editor's saving,
 a stream, a connection or a sync, a run in progress, a wall's freshness, and facts that go with
-that state. An app draws one only when it has such state; otherwise the shell gets no foot and the
-rail's foot cell stands alone.
+that state. An app draws one only when it has such state; otherwise the shell gets no foot, and
+draws no strip in its place: the rail keeps its foot cell at its own foot, and the content (or a
+bottom strip, such as a player) reaches the window's bottom edge.
 
 Leave it out when all it would say is:
 

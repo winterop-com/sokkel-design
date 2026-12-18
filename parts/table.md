@@ -36,9 +36,10 @@ The full list is in the JSON. These shape the look:
   placeholder, Search by default, its label, words and `/` key), the rows cut to those whose text
   holds every word typed; an app that keeps the query itself passes `search` instead.
 - A stacked card opens its row from a press anywhere on it, its leads (`stack: 'lead'`) included,
-  unless the press lands on a control in them; a card whose primary value may take more than one
-  line is as tall as its values take, and stacked cards are drawn only in view and a half view
-  either side, placed by their measured heights.
+  unless the press lands on a control in them. The leads keep to the title's line, as a title that
+  is not free does: a lead of two lines, a name over its code, shows its first. A card whose
+  primary value may take more than one line is as tall as its values take, and stacked cards are
+  drawn only in view and a half view either side, placed by their measured heights.
 - A failed read: `error` (the server's words), `status` (what it answered, which picks the
   heading), `problems` (each failure it named) and `onRetry` (Try again).
 - `stackBelow` (576 px **of its own box**, never the window), `minWidth` (768 for a table, `auto`

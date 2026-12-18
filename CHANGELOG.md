@@ -7,6 +7,17 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- shell, status-line, rail: a frame with no foot draws no strip. sokkel-ui stood an empty status
+  line beside the rail's foot cell when a shell had a bottom strip and no foot; now there is no foot
+  row at all: the rail keeps its foot cell at its own foot (the rail's `docked` is a shell with a
+  foot, not one with a bottom strip), and the content, or a bottom strip such as a player, reaches
+  the window's bottom edge. Showing or hiding the foot keeps the page as it is. sokkel-egui (as of
+  f8d12ea) and sokkel-tui (as of 7f5db81) always keep the foot row: each has a drift entry in
+  patterns/shell, and sokkel-tui's record there goes partial.
+
+- table: a stacked card's leads keep to the title's line, as a title that is not free does, so a
+  lead of two lines (a name over its code) shows its first and never reaches the lines under it.
+
 - Records sokkel-egui's slides read aloud (its PR 105, 62cce70), the media parts' keys and the scene
   canvas's arrows, states and rotate rings (PR 107, 6bfea0d), and the steps slide's list centered
   (PR 109, 24bf3bd), each read from its code. Built: slide, title-slide, statement-slide,

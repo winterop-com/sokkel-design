@@ -24,7 +24,7 @@ settings route is `useOverlayRoute` in `hooks/use-overlay-route.ts`. The context
 
 | Region | What it holds |
 |---|---|
-| rail | The app's places at the window's start: [`parts/rail`](../parts/rail.md). Its foot cell (the account) stands level with the foot. `railMode` narrows it (`collapsed`) or hides it behind the top bar's menu button (`hidden`); `none` draws no rail, no drawer and no menu button at any width, for a frame with no places to go, such as an editor's |
+| rail | The app's places at the window's start: [`parts/rail`](../parts/rail.md). Its foot cell (the account) stands level with the foot; with no foot it stays at the rail's own foot. `railMode` narrows it (`collapsed`) or hides it behind the top bar's menu button (`hidden`); `none` draws no rail, no drawer and no menu button at any width, for a frame with no places to go, such as an editor's |
 | top bar | Over the content: [`parts/top-bar`](../parts/top-bar.md). It is as tall as the rail's head, so the two read as one strip across the window. Its rule ends at the rail's edge: the rail's head draws none, in the frame or in the drawer |
 | panel toggle | A side panel's toggle in the window's top-right corner: over the top bar's end while the panel is closed or a sheet, in the panel header's corner while it is a column and open |
 | banner | A state that holds (the server not answering), between the top bar and the content, not scrolling |
@@ -33,7 +33,7 @@ settings route is `useOverlayRoute` in `hooks/use-overlay-route.ts`. The context
 | page | Content at the page inset, its sections ([`parts/section`](../parts/section.md)) a page gap apart |
 | page state | [`parts/page-state`](../parts/page-state.md): loading, failed, empty, or the content |
 | panel | Optional: a right column, a sheet, or tabs in a strip at the foot; a screen may hand its own while it is mounted ([shell-panel](../parts/shell-panel.md)) |
-| foot | Optional: [`parts/status-line`](../parts/status-line.md), one fixed row, level with the rail's foot cell so account and status read as one bar. It draws the strip itself; the shell gives it the room. An app gives one only when it reports live state the reader needs; otherwise the frame has no foot (the status line's "When to use") |
+| foot | Optional: [`parts/status-line`](../parts/status-line.md), one fixed row, level with the rail's foot cell so account and status read as one bar. It draws the strip itself; the shell gives it the room. An app gives one only when it reports live state the reader needs; otherwise the frame has no foot (the status line's "When to use"): no strip and no foot row, the rail's foot cell at the rail's own foot and the content reaching the window's bottom edge. Showing or hiding the foot keeps the page as it is (a renderer that mounts it does not mount it again) |
 | overlays | [`parts/command-palette`](../parts/command-palette.md) (Mod+K, as wide as `paletteWidth`: `sm` by default, `md` or `lg`), [`parts/settings-dialog`](../parts/settings-dialog.md) (`#/settings`), the shortcuts dialog (`?`) in [`parts/dialog`](../parts/dialog.md), the drawer (below 768) |
 
 The places are **data** (the rail's groups), and so are the settings sections and the palette's
@@ -181,8 +181,10 @@ sections. Actions follow their context: on Runs the button is "New", not "New ru
   field and under a dialog, popup, sheet or drawer unless the binding says otherwise (in_fields,
   in_dialogs); Shell::shortcuts opens the keyboard shortcuts dialog (ShortcutsDialog) on ?, every
   labelled binding grouped, the ungrouped under General, a sequence's presses with then between,
-  then the app's own groups. Not yet: railMode hidden and phoneNav tabs.
-- **sokkel-tui:** as of 0b8d41c, built. The frame on its runtime, with the side panel (a column
+  then the app's own groups. Not yet: railMode hidden and phoneNav tabs. As of f8d12ea the frame
+  always keeps its foot row, so a frame with no foot shows an empty strip beside the account (its
+  drift entry).
+- **sokkel-tui:** as of 0b8d41c, partial. The frame on its runtime, with the side panel (a column
   level with the top bar from lg, a sheet below it) and its toggle in the window's top-right corner
   (its glyph glyphs.json's panel-right, c25), below md the panel's strip at the window's foot
   raising the panel as a sheet, the rail narrowed to its icons from lg up to xl (150 columns) while
@@ -192,4 +194,6 @@ sections. Actions follow their context: on Runs the button is "New", not "New ru
   (7d37124, ab44f08). railMode is drawn in its four modes (`Shell::rail_mode`): app, collapsed
   (narrowed to its icons at every width), hidden (the drawer from the menu button at every width)
   and none (no rail, no drawer and no menu button). The sheet the toggle raises below lg stands
-  under the top bar, the toggle over the bar's end (its drift entry).
+  under the top bar, the toggle over the bar's end (its drift entry). Partial since the foot became
+  optional: as of 7f5db81 the shell takes a status line and keeps its row, so there is no frame
+  without a foot (its drift entry).
