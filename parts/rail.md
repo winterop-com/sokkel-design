@@ -159,7 +159,10 @@ label, description and keyword, and a body's title.
   rect the `Shell` gives it, and a width the reader drags is app state the `Shell` is told. A
   collapsed entry's name shows in the library's tooltip. As of ec82cfe a parent that is or holds
   the active entry starts unfolded, and one the active entry later moves to or into unfolds; the
-  unfolded set is kept inside the widget, with no `expanded` held from outside.
+  unfolded set is kept inside the widget, with no `expanded` held from outside. An entry's menu is
+  the library's `DropdownMenu` from its more button and its context form at the pointer on a
+  secondary click, the same `MenuItem`s in both, as the tree's row menu; the item chosen comes back
+  as a `RailAction` (the entry's id and the item's index) for the app to apply.
 
 ## In cells
 
@@ -173,7 +176,7 @@ right-click menu in cells: the more button is the menu's way, as in parts/tree's
 
 ## Where sokkel-egui differs today
 
-As of 7cd68d3, built. collapseWith as Rail::collapse_with(RailCollapse::Mark): the mark toggles in
+As of f8d12ea, built. collapseWith as Rail::collapse_with(RailCollapse::Mark): the mark toggles in
 both states, the drawer and a rail with no mark keep the head's control. A parent that is or holds
 the active entry starts unfolded, and one the active entry later moves to or into unfolds. A
 described entry takes its label and description line heights from the tokens (body and text.help),
@@ -183,7 +186,15 @@ Built since (to ebf2a56): unread dots, a collapsed parent's flyout, resizing by 
 strip, reordering by drag and Alt+arrows, and a pressed entry wearing the accent on its icon alone
 in the expanded and collapsed rail, the strip and the flyout. Built since (to 7cd68d3): the strip
 without labels (labels false) at the collapsed rail's size, each place an icon named in a tooltip,
-its foot stacked at the bottom, and the account's compact face in a strip's foot.
+its foot stacked at the bottom, and the account's compact face in a strip's foot. Built since (to
+f8d12ea), the app's own list's four options: a sentence title
+(`RailGroup::title_style(RailTitleStyle::Sentence)`), a parent's open icon (`RailEntry::open_icon`)
+with its fold button on a parent with a page of its own (`RailEntry::page(false)` for one without,
+folding on a press on its row), an entry's menu (`Rail::actions`, `MenuItem`s through
+`DropdownMenu` as the tree's row menu takes them, `rail.actions`, the same items on a secondary
+click, the chosen item a `RailAction`), and the wash alone (`RailActiveStyle::Wash`, in the flyout
+too); with them `RailEntry::text`, an entry with no mark (collapsed, its initial), and ArrowRight
+and ArrowLeft folding a parent from its row or one of its entries.
 
 - **Link home and expanded:** There is no markHref, so neither the head nor a strip's tile goes
   home; the unfolded set is kept inside the widget, with no expanded held from outside nor
@@ -203,10 +214,3 @@ ArrowLeft folding a parent. Its proposal c116 asks two readings: the sentence ti
 entries' icon column, which is also the caps title's in cells, so "one column further in than a
 caps title" does not hold; and the fold button's state is said by the chevron of its state, as
 `words` has no word for it.
-
-## Not built yet: the app's own list
-
-sokkel-egui (as of ebf2a56) draws none of the four options yet: a group's `titleStyle:
-'sentence'`, a parent's `openIcon` with its fold button, an entry's menu (`actions`, its more
-button, words.actions, and a secondary click), and `activeStyle: 'wash'`. It is recorded in
-`renderers` and `drift`. sokkel-tui draws all four as of 7f5db81.
