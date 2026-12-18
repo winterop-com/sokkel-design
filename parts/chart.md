@@ -101,9 +101,10 @@ dial smaller where its box is less than about twice as wide as it is tall, so it
 sides (sokkel-egui's proposal f82); overlap a sankey's bands by half a point, so no hairline of the
 card shows between them (f83); place a time axis' dates by time and write its labels as the rows
 give them, as many as fit (f85); and draw `smooth` as ECharts' smoothing or as a monotone cubic,
-which never passes above or below the figures it joins (f86). A sunburst's names left out where
-they do not fit, and a calendar's cells stretched, are not among them: the first leaves words out,
-the second changes the kind's look.
+which never passes above or below the figures it joins (f86). A sunburst's names are not left out
+where they do not fit: a slice of 18 degrees or more is named along its ring, as ECharts'
+`minAngle`. A calendar's cells stretch to the room, as ECharts lays out the web's `cellSize`
+`['auto', 'auto']`.
 
 ### Candlestick
 
@@ -188,7 +189,7 @@ flat in both modes.
 - **sokkel-ui:** ECharts on its canvas renderer, its parts loaded as an option first uses them;
   colors resolved from the theme to hex by `useChartLook`, again when the theme changes; a server
   draws the box alone.
-- **sokkel-egui:** draws charts with its painter. As of d501ba6, partial. The look drawn with the
+- **sokkel-egui:** draws charts with its painter. As of 250cd26, built. The look drawn with the
   painter, and all 28 kinds as ChartKinds from rows: bar, line, area, pie, donut, heatmap, scatter,
   histogram, boxplot, waterfall, funnel, bullet, step, range, fan, stream, dual, linked,
   candlestick, radar, rose, gauge, rings, treemap, sunburst, sankey, calendar and parallel, on
@@ -209,11 +210,10 @@ flat in both modes.
   panel, a drag, a pinch or Ctrl and the wheel, opening on zoom; ohlc with its volume panel, and
   averages. The zoom's drag is the chart's and its handles grips 8 wide (f78), a half dial keeps
   within its box (f82), a sankey's bands overlap by half a point (f83), a stream's dates are placed
-  by time (f85) and smooth is a monotone cubic (f86), as Kinds and Options allow. Not yet: label;
-  the chart is no node of its own to a screen reader, which hears its tooltip (its title and rows
-  as one label) and its legend's entries. Sunburst and calendar: a sunburst names a slice along its
-  ring only where the name fits it, leaving the rest unnamed; a calendar's cells stretch to the room
-  (proposal f83).
+  by time (f85) and smooth is a monotone cubic (f86), as Kinds and Options allow. label names the
+  chart, one AccessKit image node (a panel's chart that names none by the panel's title); a sunburst
+  names every slice of 18 degrees or more along its ring; a calendar's cells stretch to the room, as
+  the web's do.
 - sokkel-tui, as of f841942: built. The time series panel's lines and areas, stacked and stepped
   series, the legend hiding series, marks and targets, the tooltip said in the status line, on the
   chart paints (c14). The other kinds as the cells note reads them (C36), in ChartPanel: bars up and
