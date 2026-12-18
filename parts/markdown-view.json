@@ -5,9 +5,9 @@
     "status": "stable",
     "renderers": {
         "sokkel-ui": {
-            "state": "partial",
-            "as_of": "b9f9db6",
-            "note": "Built but for a style's content under allowHtml, drawn as words (its drift entry)."
+            "state": "built",
+            "as_of": "060a176",
+            "note": "allowHtml drops a script and a style with their content (rehype-sanitize with GitHub's schema and strip: ['script', 'style'], its PR 1152)."
         },
         "sokkel-egui": {
             "state": "partial",
@@ -281,12 +281,6 @@
         ]
     },
     "drift": [
-        {
-            "renderer": "sokkel-ui",
-            "what": "a style's content",
-            "spec": "allowHtml: a script and a style dropped with their content.",
-            "today": "As of b9f9db6, rehype-sanitize strips a script's content only (GitHub's schema, strip: ['script']), so a style element's rules are drawn as words."
-        },
         {
             "renderer": "sokkel-egui",
             "what": "allowHtml",
