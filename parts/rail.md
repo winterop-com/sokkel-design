@@ -5,11 +5,14 @@ and a foot cell for the account. Expanded, an entry is its icon and label, with 
 under it when it has one. Collapsed, the rail is its icons alone, each named in a tooltip. As a
 strip, it is a narrow column of icons over short labels, or with `labels={false}` icons alone at
 the collapsed rail's size. Its end edge resizes it, and pulled
-outward expands a collapsed rail. The structured spec is [`rail.json`](rail.json).
+outward expands a collapsed rail. It also lists an app's own things, as a chat or notes app's
+sidebar does: titles as written, folders that open, a menu on each entry, and the place shown on its
+wash alone. The structured spec is [`rail.json`](rail.json).
 
 Sources: sokkel-ui `packages/core/src/components/Rail.tsx` (`Rail`, `RailProps`, `RailGroup`,
 `RailEntry`, `RailWords`/`RAIL_WORDS`, `rowClass`, `iconClass`, `HEAD_BUTTON`, `Strip`,
-`GroupRule`, `COLLAPSED_WIDTH`),
+`GroupRule`, `COLLAPSED_WIDTH`, `RailParent`, `WithMenu`, `MENU_FADE`), `row-menu.tsx` (the
+menu's items, shared with `Tree`),
 `ResizeHandle.tsx` (the edge), `GroupLabel.tsx` (the group title), `Count.tsx` (a count over an
 icon), `RailDrops.tsx` (reordering), `shell-context.ts` (`ShellDrawer`, `ShellRailMode`,
 `ShellFootCell`, `ShellDesktop`), `Shell.tsx` (the drawer and the foot row),
@@ -22,10 +25,14 @@ icon), `RailDrops.tsx` (reordering), `shell-context.ts` (`ShellDrawer`, `ShellRa
 |---|---|
 | frame | The column, the window's full height: `sidebar` ground, a 1px edge at its end |
 | head | As tall as the top bar (`spacing-shell-top`), so the top bar's rule ends level with it. It draws no rule of its own, in the frame or in the drawer. Expanded: the mark and the name (one link home with `markHref`), then the collapse control at its end, or in the drawer the control that closes the drawer. With `collapseWith="mark"` the mark collapses the rail instead, showing the collapse icon under the pointer, the name alone is the link home, and the control at the end is gone (in the drawer, and with no mark, the head is as without it). Collapsed: the mark alone, which expands the rail and shows the expand icon under the pointer |
-| groups | A titled group's title in upper case (`GroupLabel`); a group without a title stands at the top. Collapsed, a rule takes each title's place |
+| groups | A titled group's title in upper case (`GroupLabel`), or with `titleStyle: 'sentence'` as written at the label's size; a group without a title stands at the top. Collapsed, a rule takes each title's place |
+| sentence title | `titleStyle: 'sentence'`: the title as written (sentence case), `text.label` in `muted-foreground`, 20 from the rail's start, level with the entries' marks; for pinned items or projects rather than the app's sections |
 | entry | Mark (an icon, a color `dot`, or nothing in a rail of text), label, optional `description` under the label, and at its end a count, an unread dot or a parent's chevron. The active one wears a 2 wide bar at its start over a wash. An entry with `onSelect` in place of `href` is a press: the same face as a button, pressed while active, changing no address, and marked more quietly than the place shown (pressed) |
 | entryIcon | An expanded entry's mark: its icon, color dot or nothing, in the row's ink; in the accent alone while the entry is a press that is on |
 | parent | An entry with `entries`. Expanded, a chevron at its end folds them under it, lined up under its label. A parent with a page of its own has its own chevron button; one without folds on a press anywhere on its row. Collapsed or in a strip, it opens them in a flyout beside the rail |
+| open icon | A parent's `openIcon` (a folder that opens): drawn in its icon's place while it is unfolded, and no chevron is drawn. On a parent with a page of its own the icon is a button of its own (the fold button), 28 square over the icon's place, 6 from the row's start, named by the parent's label with `aria-expanded`; the link beside it leads to the page |
+| entry menu | With `actions` giving an entry items: a more button (parts/button's ghost xs square, the ellipsis) at the row's end, 4 in (32 in, beside a chevron), shown while the row is pointed at, holds keyboard focus or its menu is open, its count or dot hidden and its words faded under it; a Tab stop after the entry, named "Actions for {item}". It opens the items in parts/dropdown-menu, 192 wide, aligned to its end; a right-click anywhere on the row opens the same items at the pointer. Expanded rows and their children only |
+| wash entry | `activeStyle="wash"`: the place shown on its wash alone, no bar (its room kept), every corner `radius-md` |
 | icon entry | Collapsed, and in a strip without labels: a tile 36 wide and `density.row` tall, its icon alone, a count or dot at its corner, named in a tooltip beside it |
 | edge | `ResizeHandle` along the end edge: an 8 wide hit area, a 2 wide `primary` line while hovered, focused or dragged |
 | foot cell | The account control's cell, `spacing-shell-foot` tall, level with the status line. In a shell with a foot it is drawn in the shell's foot row on the foot's ground (`ShellFootCell`) |
@@ -33,8 +40,9 @@ icon), `RailDrops.tsx` (reordering), `shell-context.ts` (`ShellDrawer`, `ShellRa
 | strip | `variant="strip"`: 72 wide, the workspace's tile at the top, each entry a 36 tile over its 11px label, the foot's items stacked at the bottom. It neither collapses nor resizes. With `labels={false}` it is the collapsed rail's size, for an icon strip beside a sidebar of the app's own: 57 wide, its tile the head's 32, each entry an icon entry named in a tooltip, a parent's flyout and the groups' rules as the collapsed rail draws them (a rule before each group after the first), and still its tile a link to `markHref` and its foot's items stacked at the bottom, 4 apart |
 | strip account | The account (`AccountMenu`) in a strip's foot, with or without labels: its compact face, the avatar alone centered on a square tile as large as the strip's other foot controls, the person's name in the library's tooltip, its menu opening beside the strip, level with its foot. It takes this from the strip (`RailStripFoot`), whatever `collapsed` says |
 
-The places are data (`RailGroup`: `{ id, title?, entries, onReorder? }`; `RailEntry`: `{ id,
-label, description?, icon?, href?, active?, count?, unread?, dot?, keywords?, entries?, drop? }`),
+The places are data (`RailGroup`: `{ id, title?, titleStyle?, entries, onReorder? }`; `RailEntry`:
+`{ id, label, description?, icon?, openIcon?, href?, active?, count?, unread?, dot?, keywords?,
+entries?, drop? }`),
 the same on every target. The command palette lists them too (`placeCommands`).
 
 ## Options
@@ -54,6 +62,12 @@ the same on every target. The command palette lists them too (`placeCommands`).
   reached, the others staying as the reader left them; held from outside, `onExpandedChange` hears
   it. `defaultFlyout` names a flyout open at the start.
 - `body` with `view` (`places` or `body`) and `onViewChange`.
+- A group's `titleStyle`: `caps` (the default), small, upper case and tracked; or `sentence`, as
+  written at the label's size.
+- A parent's `openIcon`: its icon while unfolded, in place of its chevron.
+- `actions(entry)`: an entry's menu items (`DataAction`s, as parts/tree's `actions`), from its more
+  button and a right-click; an entry given nothing, or only separators, has no menu.
+- `activeStyle`: `bar` (the default), the accent bar over the wash; or `wash`, the wash alone.
 - Context made explicit (rule 2):
   - `narrowed`: the shell's `railMode="collapsed"`, `useRailMode`, or an open panel on a window
     under 1280 (`ShellRailMode`). The rail draws collapsed whatever the app holds, and its mark and
@@ -95,10 +109,14 @@ eases over `motion-base` (200 ms) as far as motion allows.
 |---|---|
 | rest | frame: `sidebar`, ink `sidebar-foreground`, edge `border-strong`. mark: `primary` / `primary-foreground`. name: `text.detail-title` tracked -0.025em. group title: `muted-foreground`, `text.badge`. entry: ink `muted-foreground`, no ground. description: `muted-foreground`, `text.help`. count: `foreground` at 500. unread dot: `foreground`. chevron: `muted-foreground`. corner count: `critical` / `critical-foreground` at 500, ringed 2 in `sidebar` |
 | hover | entry, icon entry, collapse control: ground `hover`, ink `foreground`. chevron button: ground `hover`. strip entry: ink `foreground`, its tile `hover`. strip account: ground `hover` |
-| focus (keyboard) | every control of the rail (the home link, the collapse control, the collapsed mark, an expanded, icon or strip entry, a parent's chevron button): the button's own focus look, a 2px `ring` outline 2 off. edge: its line shows |
+| focus (keyboard) | every control of the rail (the home link, the collapse control, the collapsed mark, an expanded, icon or strip entry, a parent's chevron or fold button, an entry's more button): the button's own focus look, a 2px `ring` outline 2 off. edge: its line shows |
 | active | entry: ground `sidebar-accent`, ink `sidebar-accent-foreground` at 450, a 2 wide `sidebar-primary` bar at its start; hover leaves it as it is. Its description: `sidebar-accent-foreground/75`. icon entry and strip tile: `sidebar-accent` / `sidebar-accent-foreground` |
 | pressed | a press entry while active, beside the place shown: no wash and no bar. entry and strip entry: ink `foreground` at 450. entry icon: `sidebar-primary`. icon entry and strip tile: ink `sidebar-primary`, no ground |
 | holding | a parent unfolded over the active entry: ink `foreground` at 450 |
+| sentence title | `muted-foreground`, `text.label`, as written |
+| wash entry | as an entry, but active: ground `sidebar-accent`, ink `sidebar-accent-foreground` at 450, no bar; `radius-md` all round |
+| fold button | the icon in the row's ink (`muted-foreground`; `sidebar-accent-foreground` active, `foreground` holding); hover: ground `hover`, ink `foreground` |
+| more button | `muted-foreground`, parts/button's ghost; hover: ground `hover`, ink `foreground`. Unseen until the row is hovered, holds keyboard focus or its menu is open |
 | open | a collapsed parent or a strip parent while its flyout is open, and the strip's account while its menu is open: ground `hover`. An unfolded parent's chevron turns 90 degrees |
 | collapsed | icons alone; `border-strong` rules in the titles' places |
 | dragging | the edge's line shows |
@@ -108,7 +126,7 @@ eases over `motion-base` (200 ms) as far as motion allows.
 ## Keyboard
 
 - Tab reaches the home link, the head's control, each entry (a parent's row, or its link and its
-  chevron button) and the edge.
+  chevron or fold button), each entry's more button after it, and the edge.
 - Enter follows an entry's link. On a parent without a page of its own it folds or unfolds it, and
   on a collapsed parent it opens the flyout.
 - In the expanded rail, ArrowRight unfolds the focused parent. ArrowLeft folds it, and from one of
@@ -119,13 +137,16 @@ eases over `motion-base` (200 ms) as far as motion allows.
   the narrowest and the widest. Enter, or a double click, puts back `defaultSize`.
 - In a group with `onReorder` inside `RailDrops`, Alt with ArrowUp or ArrowDown moves the focused
   entry a place, and focus stays on it.
-- Escape closes an open flyout. In the drawer it closes the drawer (the shell's).
+- Enter, Space or ArrowDown on an entry's more button opens its menu, focus on the first item.
+- Escape closes an open flyout, and an entry's menu (focus back on its more button). In the drawer
+  it closes the drawer (the shell's).
 
 ## Words
 
 `RAIL_WORDS`: `collapse` "Collapse the navigation", `expand` "Expand the navigation", `resize`
 "Resize the navigation", `unread` "Unread" (the dot's name), `places` "All places" (the row back
-from a body). In the drawer the head's control says the shell's `close`. The app gives its name,
+from a body), `actions` "Actions for {item}" (an entry's more button, `rail.actions`; its
+`messages` entry is null until the pin moves to the sokkel-ui commit that has it). In the drawer the head's control says the shell's `close`. The app gives its name,
 every group title, label, description and keyword, and a body's title.
 
 ## Renderer-specific
@@ -139,6 +160,16 @@ every group title, label, description and keyword, and a body's title.
   collapsed entry's name shows in the library's tooltip. As of ec82cfe a parent that is or holds
   the active entry starts unfolded, and one the active entry later moves to or into unfolds; the
   unfolded set is kept inside the widget, with no `expanded` held from outside.
+
+## In cells
+
+A terminal draws the four as the cells note says: a sentence title as written in muted ink from the
+entries' icon column; an unfolded parent's open icon in its icon's column with no chevron, and on a
+parent with a page of its own that column a stop of its own after the row; the active entry on its
+wash with no bar glyph; and an entry's menu from its more button (the ellipsis in the row's last
+three columns), a Tab stop after the entry, shown while the row has focus, hover or its menu open,
+Enter, Space or Down opening it under the row. A terminal's right button is its own, so there is no
+right-click menu in cells: the more button is the menu's way, as in parts/tree's cells.
 
 ## Where sokkel-egui differs today
 
@@ -163,3 +194,10 @@ its foot stacked at the bottom, and the account's compact face in a strip's foot
 As of 5341188, built, as the cells note says (open questions, C29), with no differences: the strip
 with and without labels, the account's compact face, foot items stacked up from the foot row, the
 link home, and reordering on , and . in a group that reorders.
+
+## Not built yet: the app's own list
+
+sokkel-egui (as of ebf2a56) and sokkel-tui (as of 5341188) draw none of the four options yet: a
+group's `titleStyle: 'sentence'`, a parent's `openIcon` with its fold button, an entry's menu
+(`actions`, its more button, words.actions, and in egui a secondary click), and `activeStyle: 'wash'`.
+Each is recorded in `renderers` and `drift`.

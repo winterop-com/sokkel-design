@@ -7,6 +7,18 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- rail: an app's own list of things (a chat or notes app's sidebar), four options whose defaults keep
+  today's look: a group's `titleStyle` (`caps`, the default, or `sentence`, the title as written at
+  the label's size, 20 from the rail's start); an entry's `openIcon`, a parent's icon while unfolded,
+  drawn in place of its chevron, the icon being the fold button on a parent with a page of its own
+  (`foldButton`); `actions`, an entry's menu from a more button at the row's end (on hover or
+  keyboard focus, a Tab stop after the entry, named by the new word `actions`, "Actions for {item}")
+  and on a right-click, as parts/tree's row menu; and `activeStyle` (`bar`, the default, or `wash`,
+  the active entry on its wash alone, every corner `radius-md`). Cells say what a terminal draws for
+  each, the entry's menu reached by its more button since a terminal has no right-click menu.
+  sokkel-ui partial until its round lands (then built, and `rail.actions` named in `messages`, null
+  until the pin moves); sokkel-egui and sokkel-tui partial, their drift naming the four.
+
 ## 0.43.0
 
 - date-field, time-field, number-field, money-field and color-field: text that does not read makes
