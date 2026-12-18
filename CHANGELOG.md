@@ -7,6 +7,15 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Records sokkel-tui's table and kiosk built as of 614ade1 (its PR 122). table: a card's columns
+  by place (`Column::stack`, `StackPlace` `Line`, `Lead`, `End`, `None`), the title the first
+  column that is neither a lead nor an end value, end values at the end of the title's line before
+  the menu at most half the line, the values of the lines two columns after the names
+  (`cardLabelGap`'s 12 px read as the table's own gap between cells); its drift entry "a stacked
+  card's end values" is removed. kiosk: the foot held in sight at the room's bottom while the
+  frame scrolls; its drift entry is removed and its record goes back to built. sokkel-tui's pin
+  moves to e1cad0b. `Column` gained a public field, a breaking change marked in its changelog.
+
 - kiosk: the foot stays in sight. In a room too short for the frame, the strip along the bottom is
   held at the frame's bottom on the frame's ground, over the gap before it and the padding under
   it, while the rest scrolls behind it; where everything fits nothing moves. On a wall nobody

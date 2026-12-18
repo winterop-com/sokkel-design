@@ -121,7 +121,7 @@ The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (o
   height/864)) at the page's own zoom: 1.25 at 1920 by 1080, 2.5 at 3840 by 2160) while the kiosk is
   drawn, egui's counterpart of the root type; the page's zoom returns the first pass it is not
   drawn. Story Patterns/Kiosk/Room.
-- sokkel-tui, as of 1ede106: partial. Drawn as the pattern's cells note says (Kiosk): the head with
+- sokkel-tui, as of 614ade1: built. Drawn as the pattern's cells note says (Kiosk): the head with
   the app's mark, the title, quiet actions and the clock (one row, the statistic role from md and
   the page role below it; where the ends do not fit, the clock wraps to a second row first, then the
   actions); Stat tiles as counters in equal columns of at least 17, each row filled and even; the
@@ -132,10 +132,10 @@ The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (o
   focus is in it beside the stage (the app names the piece the focus is in), otherwise the frame,
   and the aside beside the stage while the frame fits. It stands in the shell's full screen with the
   page flush (ShellApp::page_flush). scale is taken and room drawn as page: a cell's size is the
-  terminal's font (proposal c41).
+  terminal's font (proposal c41). The foot is held in sight (e1cad0b): where the frame is taller
+  than its room it stands at the room's bottom with the blank row before it and the padding under
+  it on the frame's ground, a column narrower than the room, while the rest scrolls behind it;
+  `KioskState::at`, `shown`, `foot` and `reveal` account for it.
 - **sokkel-egui, the foot in sight:** as of dbd4a4b the foot is drawn in the frame's ScrollArea
   after the stage and the aside, so in a short room it scrolls with the rest and stands below the
   room's bottom until the frame is scrolled to its end.
-- **sokkel-tui, the foot in sight:** as of b241950 the foot is drawn in the frame's scrolled
-  content after the stage and the aside, so in a short room it scrolls with the rest and stands
-  below the room's bottom until the frame is scrolled to its end.
