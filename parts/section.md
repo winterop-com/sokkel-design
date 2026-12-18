@@ -81,16 +81,15 @@ actions, which follow their context.
 
 ## Where sokkel-egui differs today
 
-As of f8d12ea, partial. Boxed and flat: the head at panel-head on its ground with its rule, the title,
-the meta 8 after it, a description the head grows to hold, actions at the end 4 apart, the body
-padded panel-pad or flush; the tones critical (its mark and the 2 critical rule) and graph (the dot
-grid on canvas), fill, and a head whose actions go under the title where it would keep less than 160
-and whose meta drops under it below 96. Not yet: the section as a region labelled by its heading for
-a screen reader.
+As of e209f1d, partial. Boxed and flat: the head at panel-head on its ground with its rule, the
+title, the meta 8 after it, a description the head grows to hold, actions at the end 4 apart, the
+body padded panel-pad or flush; the tones critical (its mark and the 2 critical rule) and graph (the
+dot grid on canvas), fill, and a head whose actions go under the title where it would keep less than
+160 and whose meta drops under it below 96. The section is an AccessKit region labelled by its
+heading (labelled_by the title, a heading at level 2, the section's controls inside the region),
+boxed and flat, and Section::heading_id names the heading's id, as headingId (else the heading has
+one of its own).
 
-- **Labelled by its heading:** As of f8d12ea, the title is painted: the section is no AccessKit node
-  labelled by it, and there is no headingId, so a screen reader hears no region and no heading
-  (principle 25: partial).
 - **Not compared yet:** As of 1a87987, built from the spec (partial) but not yet compared side by
   side with sokkel-ui's specimens.
 

@@ -1,7 +1,5 @@
 # Deck
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A slide deck for a talk someone gives and an explainer that plays to a narration, from one set of slides. Each slide is laid out on a 16:9 stage at one size and scaled to the room the deck has, so its type keeps its share from a phone to a wall; the stage is dark in either scheme. Driven live, it goes on a step or a slide at a key, goes full screen, and shows a presenter view with the next slide, the speaker notes and the time; played timed, a cue at each second sets the slide and step, and captions run under the slide in the viewer's caption settings. A progress line runs along the stage's foot. The structured spec is [`deck.json`](deck.json).
 
 Sources: sokkel-ui `packages/presentation/src/Deck.tsx`, `packages/presentation/src/Deck.shared.ts`, `packages/presentation/src/slide-step.tsx`, `packages/presentation/src/slide-look.ts`, `packages/core/src/components/media/captions.ts`, `packages/core/src/lib/fullscreen.ts`.
@@ -17,6 +15,7 @@ Sources: sokkel-ui `packages/presentation/src/Deck.tsx`, `packages/presentation/
 | progress | A line 4 tall along the stage's foot, terminal-foreground/15, filled in terminal-accent as far through the deck's steps as it stands. |
 | controls | Under the stage: previous and next, the counter (3 / 8, the number in terminal-foreground), and at the end the captions toggle (when the deck has captions), the presenter view toggle and full screen; ghost icon buttons at sm. Where the window's full screen and the viewer's caption settings are the app's (a native window, a terminal), F, C and their buttons ask the app, and the deck draws as the app says (sokkel-egui's proposal f36, sokkel-tui's c113). Hidden in the audience's full screen, where a press on the stage goes on and a press in its start third goes back. |
 | presenter | The presenter view: the stage at two thirds and an aside at one third from a deck as wide as 3xl (stacked under it narrower): the next stop as a small stage (or a dashed box saying End of the deck), the notes in a scrolling column at text.base, the reading size: the aside is a third of the deck, where page-sized type would hold a few words a line, and the presenter reads the notes close up on their own screen, and a facts line (Slide 3 of 8, Step 1 of 2, Elapsed 12:34 from the app's clock). |
+| presenterWindow | The presenter's own window, with presenterWindow: the presenter view filling a window of its own, the stage at two thirds and the aside as in the deck (stacked under it in a narrow window), the controls under them, on the page's ground in the page's theme and scheme, titled Presenter view (words.presenter). It is the same deck, not a copy, so the slide, the step, the captions, the notes and the time are the same in both windows at once. The deck's keys work in either window. In it, F puts that window in full screen, and the presenter view's button, P, or closing the window by its own means go back to the audience view; the deck going away closes it. A screen reader hears where the deck stands in it as in the deck. |
 
 ## Options
 
@@ -28,6 +27,7 @@ Sources: sokkel-ui `packages/presentation/src/Deck.tsx`, `packages/presentation/
 - `defaultStep`: The step shown first when the deck holds it.
 - `onStepChange`: Heard with the step as it changes.
 - `view` (`audience`, `presenter`): The audience's view, the slide alone, or the presenter's, with the next slide, the notes and the time; with defaultView and onViewChange.
+- `presenterWindow`: Whether the presenter view opens in a window of its own, beside the audience's: the presenter view (P, the button, or view presenter) opens it, and the deck in the page shows the slide alone for the audience; closing the window goes back to the audience view. Where no window opens (a browser blocking it), the presenter view shows in the deck, as it does without this option. A renderer with no second window (a terminal) draws the presenter view in the deck. Default false.
 - `cues`: For timed playback: a slide and step at each second, in order.
 - `position`: The seconds into the narration, from the app's clock or a media element; with cues, the cue in force sets the slide and step.
 - `onSeek`: Asked for a second when a key or a button moves a timed deck: the next or the previous cue's start, the first or the last.
@@ -42,7 +42,7 @@ Sources: sokkel-ui `packages/presentation/src/Deck.tsx`, `packages/presentation/
 ## States
 
 - rest: The audience view: the stage and the controls.
-- presenter: The presenter view.
+- presenter: The presenter view: in the deck, or with presenterWindow in a window of its own beside the audience's, the deck then showing the slide alone.
 - fullscreen: The deck fills the screen; for the audience, the stage alone.
 - timed: The cue in force sets the slide and step; the keys and buttons ask for a seek, and are off with no onSeek.
 
@@ -52,8 +52,8 @@ Sources: sokkel-ui `packages/presentation/src/Deck.tsx`, `packages/presentation/
 - ArrowLeft, ArrowUp, PageUp, Shift+Space: Goes back a step, or to the previous slide's last step; timed, seeks to the previous cue.
 - Home: Goes to the first slide.
 - End: Goes to the last slide's last step.
-- F: Goes in and out of full screen.
-- P: Switches between the audience's and the presenter's view.
+- F: Goes in and out of full screen: in the presenter's window, that window's.
+- P: Switches between the audience's and the presenter's view; with presenterWindow, opens and closes the presenter's window. From either window.
 - C: Turns the captions on and off, kept in the viewer's caption settings.
 
 ## Words
@@ -85,6 +85,7 @@ go by the typed character; Shift+Space goes back only where the terminal reports
 draws no ring round the stage and says where it stands in the status line. The caption in force is
 in `caption-white`, at most 85 percent of the stage and two rows, a row above the progress line.
 From 91 columns the presenter view sets the aside beside a stage at two thirds; narrower, under it.
+presenterWindow does not apply: a terminal has one screen, so the presenter view stays in the deck's room.
 A terminal app owns its screen, so `f` asks the app to give the deck its whole room (sokkel-tui's
 proposal c113).
 
@@ -92,8 +93,10 @@ Full screen is a request to the app wherever the window is the app's, as anatomy
 
 ## Where each renderer stands
 
-- sokkel-ui: built (preview).
-- sokkel-egui, as of 62cce70: built. Deck::new(id, slides) with stop or default_stop, view or
+- sokkel-ui, as of 3c8e2c0: built. presenterWindow as of 3c8e2c0 (sokkel-ui PR 1151): the
+  presenter's view in a window of its own, opened with window.open and drawn from the one deck
+  through a portal.
+- sokkel-egui, as of 62cce70: partial (the presenter's own window, below). Deck::new(id, slides) with stop or default_stop, view or
   default_view, timed(cues, position), seekable, captions(captions, style), captions_on, elapsed,
   progress, controls, fill, fullscreen, foot and words (DeckWords, deck.* from the catalog), the app
   drawing each slide and its overlay on the stage through a closure given the SlideView (proposal
@@ -138,3 +141,32 @@ Full screen is a request to the app wherever the window is the app's, as anatomy
   elapsed from the app's clock); the slide's and the deck's overlays; foot rows for the app; slide,
   step and view held in DeckState, onViewChange as DeckEvent::View. The captions' and the
   presenter's glyphs are glyphs.json's captions and presenter as of this round.
+
+## Where sokkel-egui differs today
+
+- **The presenter's own window:** With presenterWindow, the presenter view opens in a window of its
+  own beside the audience's, kept in step with the deck, the keys working in either window, closing
+  it going back to the audience view. As of 62cce70, the presenter view is drawn in the deck alone.
+  egui can open a second native window (a viewport, eframe's `show_viewport_immediate` or
+  `show_viewport_deferred`), so it is not forced to (principle 25: partial).
+
+## Renderer-specific
+
+- **sokkel-ui:** the canvas is `w-256 h-144`, scaled with a transform by a ResizeObserver, and a
+  container, so a lower third's and a chapter badge's container queries read the canvas. The
+  captions' settings are the ones `VideoPlayer`'s captions menu keeps; C turns them off with track
+  null, as the menu does. A key with a modifier, a key in a field or slider, and Space on a button
+  or link are left alone. The deck owns no media element: `DeckPlayer` composes it with
+  `AudioPlayer`.
+- **sokkel-ui:** `presenterWindow` opens the presenter's window with `window.open` in the press that
+  asks (a browser opens a window only from a press), and draws the presenter view into it through a
+  React portal from the one deck: the page's stylesheets and its root's attributes (theme, scheme,
+  language, direction) are carried into the window and followed as they change, and the deck's keys
+  are heard on its document. `window.open` answering null (a blocked popup) leaves the presenter
+  view in the deck. The window's `pagehide`, by its close button or its own reload, goes back to the
+  audience view, and the deck leaving the presenter view or unmounting closes it.
+- **sokkel-egui:** `Deck::show` takes what the deck must know of each slide and a closure that draws
+  slide `index` on the stage at the `SlideView` it is given (proposal f35). A native window's full
+  screen and the viewer's caption settings are the app's, answered in `DeckResponse` (proposal f36).
+- **sokkel-tui:** a terminal has one screen and no second window: `presenterWindow` does not apply,
+  and the presenter view is drawn in the deck's room (principle 25).

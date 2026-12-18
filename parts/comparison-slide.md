@@ -1,7 +1,5 @@
 # Comparison slide
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 Before and after, side by side: two panels on a raised ground with an arrow in the accent between them, the after panel marked by an accent bar down its start edge. In a deck slide of two steps the before panel shows alone first and the after panel comes in at the second. The structured spec is [`comparison-slide.json`](comparison-slide.json).
 
 Sources: sokkel-ui `packages/presentation/src/ComparisonSlide.tsx`, `packages/presentation/src/ComparisonSlide.shared.ts`, `packages/presentation/src/slide-look.ts`, `packages/presentation/src/slide-step.tsx`.
@@ -12,8 +10,8 @@ Sources: sokkel-ui `packages/presentation/src/ComparisonSlide.tsx`, `packages/pr
 |---|---|
 | container | The slide, filling the stage, padded 48 on every side, on the terminal ground. A column: the header, then the panels centered in the rest, 32 apart. |
 | kicker | The small line over the headline, the app's: a kicker part, in the accent, in capitals. |
-| headline | The large line, the app's: text.display (48) at 700 in terminal-foreground, balanced. |
-| panel | Before or after: on terminal-foreground/10, rounded by radius-surface, padded 32; its label a kicker (Before muted, After in the accent) over the app's words at text.stat (32), 600. The two take equal shares, 24 from the arrow. |
+| headline | The large line, the app's: text.display (48) at 600 in terminal-foreground, balanced. |
+| panel | Before or after: on terminal-foreground/10, rounded by radius-surface, padded 32; its label a kicker (Before muted, After in the accent) over the app's words at text.stat (32), 500. The two take equal shares, 24 from the arrow. |
 | arrow | Between them, drawn for the eye alone: an arrow 48 in terminal-accent, pointing to the after panel (mirrored right to left). |
 | bar | The after panel's start edge: 4 wide in terminal-accent. |
 
@@ -44,13 +42,13 @@ after panel and the arrow keep their places undrawn (sokkel-tui's proposal c110)
 
 ## Where each renderer stands
 
-- sokkel-ui: built (preview).
+- sokkel-ui: built.
 - sokkel-egui, as of 62cce70: built. ComparisonSlide::new(before, after) with kicker, headline,
   revealed and words (ComparisonSlideWords, comparisonSlide.before and comparisonSlide.after from
   the catalog): the panels centered in the room under the header, equal shares 24 from a 48
   ArrowRight in terminal-accent, each on comparison-slide.base.rest.panel rounded by radius-surface
   at the canvas's scale and padded 32, a kicker label (Before in terminal-muted, After in the
-  accent) 16 over the words at text.stat at 600, balanced; the after panel's start edge a 4 bar in
+  accent) 16 over the words at text.stat at 500, balanced; the after panel's start edge a 4 bar in
   the accent. The after panel and the arrow fade in over motion-base from a two-step slide's second
   step, or as revealed says, at once with motion off. A screen reader reads the kicker and the
   headline (a heading at level 2), then each side as a section, its label a heading at level 3 over

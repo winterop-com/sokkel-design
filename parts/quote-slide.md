@@ -1,7 +1,5 @@
 # Quote slide
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A quotation on its own slide: a large opening mark in the accent, the words as large as a headline over most of the stage's width, and who said it under them, the name strong and the role muted. The structured spec is [`quote-slide.json`](quote-slide.json).
 
 Sources: sokkel-ui `packages/presentation/src/QuoteSlide.tsx`, `packages/presentation/src/slide-look.ts`.
@@ -12,9 +10,9 @@ Sources: sokkel-ui `packages/presentation/src/QuoteSlide.tsx`, `packages/present
 |---|---|
 | container | The slide, filling the stage, padded 48 on every side, on the terminal ground. A figure, its pieces stacked 20 apart and centered from top to bottom. |
 | kicker | The small line over the headline, the app's: a kicker part, in the accent, in capitals. |
-| mark | The opening quotation mark, drawn for the eye alone: 2.5 × text.display at 700 in terminal-accent, its box 1.25 × text.display tall so the words sit close under it. |
-| quote | The words, the app's, a blockquote: text.display (48) at 600 in terminal-foreground, balanced, at most five sixths wide. |
-| credit | Who said it, the app's: the name at text.page (24), 700, in terminal-foreground, and the role after it at text.base in terminal-muted. |
+| mark | The opening quotation mark, drawn for the eye alone: 2.5 × text.display at 600 in terminal-accent, its box 1.25 × text.display tall so the words sit close under it. |
+| quote | The words, the app's, a blockquote: text.display (48) at 500 in terminal-foreground, balanced, at most five sixths wide. |
+| credit | Who said it, the app's: the name at text.page (24), 600, in terminal-foreground, and the role after it at text.base in terminal-muted. |
 
 ## Options
 
@@ -40,11 +38,11 @@ a column after it, on the next row where they do not fit (sokkel-tui's proposal 
 
 ## Where each renderer stands
 
-- sokkel-ui: built (preview).
+- sokkel-ui: built.
 - sokkel-egui, as of 62cce70: built. QuoteSlide::new(quote) with name, role and kicker, stacked 20
-  apart and centered down the slide: the opening mark at 2.5 × text.display at 700 in
+  apart and centered down the slide: the opening mark at 2.5 × text.display at 600 in
   terminal-accent in a box 1.25 × text.display tall, the words close under it; the quote at
-  text.display at 600, balanced, at most five sixths wide; the credit, the name at text.page and the
+  text.display at 500, balanced, at most five sixths wide; the credit, the name at text.page and the
   role 12 after it at text.base in terminal-muted. A screen reader reads it as a figure inside the
   stage's group: the kicker, a blockquote holding the quote, and a figure caption holding the name
   and the role; the opening mark is drawn for the eye alone.

@@ -1,7 +1,5 @@
 # Deck player
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A deck played to a narration: the deck, timed by its cues, with the core's audio player as a card under it. The player's position drives the slide and step, a key or a deck button seeks the narration, and the captions run under the slide. The structured spec is [`deck-player.json`](deck-player.json).
 
 Sources: sokkel-ui `packages/presentation/src/DeckPlayer.tsx`, `packages/presentation/src/DeckPlayer.shared.ts`, `packages/presentation/src/Deck.tsx`, `packages/core/src/components/media/AudioPlayer.tsx`.
@@ -45,7 +43,7 @@ same cues; `k` is the contract's play key (Keys).
 
 ## Where each renderer stands
 
-- sokkel-ui: built (preview). K is heard on a wrapper round the deck (`deckPlayerPlays` names the
+- sokkel-ui: built. K is heard on a wrapper round the deck (`deckPlayerPlays` names the
   key), so it plays while the deck has the keys and a field inside keeps it.
 - sokkel-egui, as of d501ba6: built. DeckPlayer::new(deck, cues, &mut position, &mut playing) with
   duration, waveform and words (deckPlayer.narration): the deck timed at the narration's position

@@ -179,7 +179,7 @@ right-click menu in cells: the more button is the menu's way, as in parts/tree's
 
 ## Where sokkel-egui differs today
 
-As of f8d12ea, built. collapseWith as Rail::collapse_with(RailCollapse::Mark): the mark toggles in
+As of 53abe43, built. collapseWith as Rail::collapse_with(RailCollapse::Mark): the mark toggles in
 both states, the drawer and a rail with no mark keep the head's control. A parent that is or holds
 the active entry starts unfolded, and one the active entry later moves to or into unfolds. A
 described entry takes its label and description line heights from the tokens (body and text.help),
@@ -193,11 +193,16 @@ its foot stacked at the bottom, and the account's compact face in a strip's foot
 f8d12ea), the app's own list's four options: a sentence title
 (`RailGroup::title_style(RailTitleStyle::Sentence)`), a parent's open icon (`RailEntry::open_icon`)
 with its fold button on a parent with a page of its own (`RailEntry::page(false)` for one without,
-folding on a press on its row), an entry's menu (`Rail::actions`, `MenuItem`s through
-`DropdownMenu` as the tree's row menu takes them, `rail.actions`, the same items on a secondary
-click, the chosen item a `RailAction`), and the wash alone (`RailActiveStyle::Wash`, in the flyout
-too); with them `RailEntry::text`, an entry with no mark (collapsed, its initial), and ArrowRight
-and ArrowLeft folding a parent from its row or one of its entries.
+folding on a press on its row), an entry's menu (`Rail::actions`, `MenuItem`s through `DropdownMenu`
+as the tree's row menu takes them, `rail.actions`, the same items on a secondary click, the chosen
+item a `RailAction`), and the wash alone (`RailActiveStyle::Wash`, in the flyout too); with them
+`RailEntry::text`, an entry with no mark (collapsed, its initial), and ArrowRight and ArrowLeft
+folding a parent from its row or one of its entries. Built since (to 0d60e20): the places scroll
+under the head while they are taller than the rail (an egui ScrollArea; the head stays, a strip's
+foot stays under them, 12 under the last group inside the scroller, over a body they take at most
+half the rail, the body the rest; a strip with labels the same, as of 53abe43), and the shell's rail
+mode narrows the rail (RailMode::Collapsed) with its mark widening it for the reader, and takes the
+phone's tab bar's places from it (PhoneNav::Tabs, patterns/shell).
 
 - **Link home and expanded:** There is no markHref, so neither the head nor a strip's tile goes
   home; the unfolded set is kept inside the widget, with no expanded held from outside nor

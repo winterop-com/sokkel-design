@@ -1,7 +1,5 @@
 # Title slide
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A deck's opening slide: a kicker, a headline half again as large as the display size, and a muted subtitle under it, stacked at the stage's start and centered from top to bottom. The structured spec is [`title-slide.json`](title-slide.json).
 
 Sources: sokkel-ui `packages/presentation/src/TitleSlide.tsx`, `packages/presentation/src/slide-look.ts`.
@@ -12,7 +10,7 @@ Sources: sokkel-ui `packages/presentation/src/TitleSlide.tsx`, `packages/present
 |---|---|
 | container | The slide, filling the stage, padded 48 on every side, on the terminal ground. Its lines stacked 16 apart and centered from top to bottom. |
 | kicker | The small line over the headline, the app's: a kicker part, in the accent, in capitals. |
-| headline | The title, the app's: 1.5 × text.display (72) at 700, leading tight, balanced, in terminal-foreground. |
+| headline | The title, the app's: 1.5 × text.display (72) at 600, leading tight, balanced, in terminal-foreground. |
 | subtitle | Under it, the app's: text.page (24) in terminal-muted, at most four fifths of the slide wide. |
 
 ## Options
@@ -37,9 +35,9 @@ to bottom (sokkel-tui's proposal c109).
 
 ## Where each renderer stands
 
-- sokkel-ui: built (preview).
+- sokkel-ui: built.
 - sokkel-egui, as of 62cce70: built. TitleSlide::new(headline) with kicker and subtitle: the kicker,
-  the headline at 1.5 × text.display (72) at 700 with leading 1.25, balanced, and the subtitle at
+  the headline at 1.5 × text.display (72) at 600 with leading 1.25, balanced, and the subtitle at
   text.page in terminal-muted at most four fifths wide, 16 apart, set from the start edge and
   centered down the slide, at the canvas's scale. A screen reader reads the kicker, the headline (a
   heading at level 2) and the subtitle in that order, inside the stage's group.

@@ -23,6 +23,52 @@ own (D4); a change to a part is a line here under its name.
   allowances: a diagram as its source with a copy (f91), a part inside a sentence drawn under its
   block (f92), and allowed HTML in markdown's own looks (f93).
 
+- Records sokkel-egui's frame parts as of its PRs 117, 121, 123 and 127. patterns/shell is built
+  as of 0d60e20: a frame with no foot (`Shell::foot(false)`, the rail's foot cell at the rail's own
+  foot and the page keeping its place), railMode as `Shell::rail_mode` (`RailMode::Hidden`, the
+  drawer from the menu button at every width, and `Collapsed`), and phoneNav tabs
+  (`Shell::phone_nav(PhoneNav::Tabs)`, the rail's first places as a tab bar along a phone's foot);
+  its drift entries "rail modes and phone tabs" and "a frame with no foot" are removed. rail: its
+  places scroll under the head, a strip's too (53abe43). section: a region labelled by its heading,
+  with `Section::heading_id` (e209f1d); its drift entry "labelled by its heading" is removed, and
+  it stays partial for "not compared yet". dialog: `initial_focus` names one of the app's own
+  controls; dropdown-menu: a label inset on its own; both are built as of e209f1d, their drift
+  entries removed. table: a stacked card's lead at its own height, `StackPlace::End` and the values
+  12 after the names (a7d7635); its three stacked-card drift entries are removed, and two are added,
+  "a free title" and "a cover lead". kiosk: the foot held in sight (53abe43), built again; its
+  drift entries "the foot in sight" and "scale" (stale, `KioskScale::Room` drawn since a917ce2) are
+  removed.
+
+- Records sokkel-ui's deck built as of 3c8e2c0 (its PR 1151): `presenterWindow` opens the
+  presenter's view in a window of its own beside the audience's, drawn from the one deck, the keys
+  heard in either window, a blocked popup leaving the view in the deck. sokkel-ui's `parts.test`
+  pins f083b15 and checks the presentation parts' sizes, paints and layout.
+
+- The presentation parts leave preview: lower-third, chapter-badge, kicker, title-slide,
+  statement-slide, quote-slide, slide, steps-slide, comparison-slide, picture-slide, deck and
+  deck-player are stable, their sizes, paints, effects and layout checked against sokkel-ui's
+  presentation package (its `parts.test`). Every renderer had built each of them with no drift
+  left, and sokkel-egui's proposals f30 to f37 and sokkel-tui's c109 to c114 are settled; the
+  deck's new option below is recorded apart.
+- The presentation parts' weights are the weights sokkel-ui draws: its `font-bold` is the
+  `font-weight-bold` token, 600, and its `font-semibold` the `font-weight-semibold` token, 500,
+  where the specs read them as 700 and 600. lower-third: the kicker 500, the headline 600.
+  chapter-badge: the count's number 600, the title 500. kicker 500. title-slide, slide, steps-slide
+  and comparison-slide's headline 600. statement-slide: the figure and the statement alone 600, the
+  statement under a figure 500. quote-slide: the mark 600, the quote 500, the name 600. steps-slide:
+  the tile's number 600, the step's words 500. comparison-slide: the panel's words 500. Nothing
+  changes on screen: sokkel-ui and sokkel-egui draw the weight tokens already, and a cell draws
+  them bold as before.
+- deck: `presenterWindow`, the presenter view in a window of its own beside the audience's. The
+  presenter view (P, the button, or view presenter) opens it and the deck in the page shows the
+  slide alone; it is the same deck, so both windows show the same slide, step, captions and time;
+  the keys work in either window, F in it putting that window in full screen; closing it goes back
+  to the audience view, and where no window opens (a blocked popup) the presenter view shows in the
+  deck. sokkel-ui opens it with `window.open` and draws into it from the one deck (its
+  rendererSpecific); its record is partial until it lands there. sokkel-egui, which can open a
+  second viewport, is partial with a drift entry. A terminal has one screen: sokkel-tui draws the
+  presenter view in the deck's room, as the option allows, and stays built.
+
 - Records sokkel-tui's table and kiosk built as of 614ade1 (its PR 122). table: a card's columns
   by place (`Column::stack`, `StackPlace` `Line`, `Lead`, `End`, `None`), the title the first
   column that is neither a lead nor an end value, end values at the end of the title's line before
