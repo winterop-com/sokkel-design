@@ -7,6 +7,12 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Records sokkel-egui's rail as built as of f8d12ea (its PR 108, the tokens at 1b8d8e7 by its PR
+  106): the app's own list's four options (a sentence title, a parent's open icon with its fold
+  button, an entry's menu from its more button and a secondary click, named by `rail.actions`, and
+  the wash alone), with a parent without a page of its own folding on its row, an entry with no
+  mark, and ArrowRight and ArrowLeft folding a parent; its drift entry removed.
+
 - Records sokkel-egui's slides read aloud (its PR 105, 62cce70), the media parts' keys and the scene
   canvas's arrows, states and rotate rings (PR 107, 6bfea0d), and the steps slide's list centered
   (PR 109, 24bf3bd), each read from its code. Built: slide, title-slide, statement-slide,
