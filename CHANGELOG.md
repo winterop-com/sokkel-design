@@ -7,6 +7,15 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Records sokkel-egui's round 10, each read from its code: the dock layout's places, icons, holds
+  and windows (its PR 110, d2c60e2), the one-time code's paste and required word (PR 112, 0b26f25),
+  the field's note as a part (PR 113, 21583d9), the repeated group's lifted copy, finger hold and
+  keyboard pick-up (PR 114, d3f6de8), and the emoji picker's recent emoji kept between runs as f28
+  settled, with one Tab stop in its grid and its tabs (PR 115, af13ff0). Built: one-time-code-field,
+  text-field, repeated-group and emoji-picker. dock-layout stays partial: a docked tab held still
+  under a finger lifts with its first move after the hold, and two running copies of the app share
+  the remembered layout only through what eframe saves (sokkel-egui's proposal f90, new).
+
 - Records sokkel-tui with its pin at dc8852e (its PRs 118 to 120). Built: chart as of f841942 (the
   zoom's slider of two thumbs under the last panel, its keys and the pointer, the window said and
   held by the app, and the calendar: one month a wall calendar, more their weeks across, the day
