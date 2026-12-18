@@ -37,7 +37,7 @@ innermost block written across it, or the first after it, is scrolled into view,
 | table | Scrolls sideways inside itself; cells with a 1px `border` edge, 10 across and 4 down; the head row on `muted`, its text a column head (one step above the cells); a head row of empty cells left out; code in a cell stays on one line, the cells' prose wrapping instead |
 | code in a sentence | `chip` on `muted` (default), `plain`, or `wash` (on `secondary`, no fill in a table) |
 | fence | The code block in the `code-*` colors, with a copy. Built in: bash, css, diff, html, javascript, jq, json, jsx, markdown, python, rust, sql, tsx, typescript, xml, yaml, and ansi output |
-| diagram | A `mermaid` fence in the theme's colors, a pie's slices and an xychart's bars and lines in `chart-1` to `chart-5` in order, in its frame: a diagram and source toggle, a copy and an expand into a window. Bad source shows the source and `failed`; while streaming, the source |
+| diagram | A `mermaid` fence in the theme's colors, a pie's slices and an xychart's bars and lines in `chart-1` to `chart-5` in order, in its frame: a diagram and source toggle, a copy and an expand into a window. Bad source shows the source and `failed`; while streaming, the source. A renderer with no diagram engine draws the fence as its source, a code block with its copy and no toggle or expand (sokkel-egui's proposal f91) |
 | math | `$...$`, `\(...\)`, `$$...$$`, `\[...\]` and a `math` fence; a lone `$` is math only as Pandoc reads it; a formula that does not parse is its source in the failed ink. A renderer without TeX layout draws a formula as its source in the code face, a display formula as a code block without a copy button (sokkel-egui's proposal f62) |
 | link | `primary-ink`, underlined; in-page links stay, `onLink` keeps the app's own, others open a new tab; a scheme not allowed draws the words |
 | `[[link]]` | With `links`: followed through `onOpen`, the heading after a chevron, a missing note at 60 percent |
@@ -48,9 +48,10 @@ innermost block written across it, or the first after it, is scrolled into view,
 | callout | `[!kind]` on its first line: the kind's wash, edge, icon and title. The title is the rest of the marker's line, or the kind's word. `-` folds it closed and `+` open, the title then the fold's control with a chevron |
 | frontmatter | A YAML block at the top whose lines read as properties: `hide` (default), `show` as YAML code above the text, or `markdown` |
 | comment | `<!-- ... -->`: never drawn, HTML allowed or not |
+| HTML | With `allowHtml`, sanitized by GitHub's schema, a script and a style dropped with their content. A renderer with no HTML layout of its own draws what is kept in markdown's own looks: `b`, `strong` bold; `i`, `em` italic; `del`, `s`, `strike` struck; `code`, `kbd`, `samp`, `tt` code; `mark` highlighted; `a` with an `href` a link held to `linkSchemes`; `img` with a `src` an image; `h1` to `h6` headings; `hr` a rule; `ul`, `ol`, `li` a list; an `input` checkbox a task's box; `blockquote` a quote; `pre` a code block; `table` a table; `br` a line break. An element markdown has no look for (`sup`, `sub`, `ins`, `q`, `details` open, `dl`, `div`, `span` and the like) is its words, a block element's a block of their own (sokkel-egui's proposal f93) |
 | `==words==` | A highlight on `warning/25` in the text's own ink |
 | search match | With `highlight`: on `primary/15` in `primary-ink`, outside code and math |
-| part | `<!-- part:ID -->`: the app's part, a block on its own line (12 above and below), inline in a sentence |
+| part | `<!-- part:ID -->`: the app's part, a block on its own line (12 above and below), inline in a sentence. A renderer that cannot set a part among a line's words draws one in a sentence under that sentence's block (a paragraph, a list item, a table), 12 below it (sokkel-egui's proposal f92) |
 | footnotes | References as superscript links; the notes at the end, each with a link back |
 | caret | With `caret` while streaming: a 6 by 16 `foreground` block after the last words, pulsing |
 
@@ -109,7 +110,11 @@ frontmatter (hidden, shown or as markdown), comments, marks, callout titles and 
 footnotes (raised numbers, the notes at the end with a link back), images (at their own size from
 egui's image loaders, an image inside a sentence as its alt text and address, proposal f63), math as
 its source in the code face (proposal f62), the app's parts by marker, streaming with its caret,
-the tree read ahead, linkSchemes, resolveUrl, headingOffset and inlineCode after the spec. Not yet,
-proposed as allowances: a diagram is its source in a code block with a copy (proposal f91), a part
-inside a sentence is drawn under its block (f92), and allowed HTML is drawn as markdown's own looks,
-other elements as their words (f93). sokkel-tui draws it in cells as its proposal c13 reads it (`renderers`).
+the tree read ahead, linkSchemes, resolveUrl, headingOffset and inlineCode after the spec, a
+diagram as its source in a code block with a copy (f91) and a part inside a sentence under its block
+(f92), as the spec allows. Not yet: allowed HTML draws `br` as a space and `blockquote`, `pre`,
+`table`, `input` and `mark` as their words (f93). sokkel-tui, as of 614ade1, partial: it draws it in
+cells as its proposal c13 reads it (`renderers`), a diagram as its source; a part in a sentence is
+not drawn, and allowed HTML is its words with every tag dropped, a script's and a style's content
+kept. sokkel-ui, as of b9f9db6, partial: rehype-sanitize strips a script's content only, so a
+style's rules are drawn as words.

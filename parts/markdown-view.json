@@ -4,16 +4,20 @@
     "kind": "part",
     "status": "stable",
     "renderers": {
-        "sokkel-ui": {"state": "built", "as_of": "b9f9db6"},
+        "sokkel-ui": {
+            "state": "partial",
+            "as_of": "b9f9db6",
+            "note": "Built but for a style's content under allowHtml, drawn as words (its drift entry)."
+        },
         "sokkel-egui": {
             "state": "partial",
             "as_of": "304b7c7",
-            "note": "A markdown widget of its own (Markdown): tables drawn after this spec, and mentions (lib/mentions ported as sokkel_egui::mentions); a YAML frontmatter left out or shown as YAML code above the text (Markdown::frontmatter; splitFrontmatter and the properties read), HTML and %% comments hidden, ==words== marked on warning/25, a callout's title from its marker line and its fold with - or +, the further markers drawn as the nearest kind, and ![[Note#Heading]] alone on its lines drawn by the app one level deep behind the 2 wide border-strong rule (Markdown::embed, markdownSection), else the link in a 1px frame. line: the innermost block across the line, else the next, scrolled into view, marked on warning/10 for 2 s and focused, once per line and text. Built since (to d501ba6): footnotes, each [^label] a raised number in the order first cited, the notes listed at the text's end each ending in its link back (words footnote_back, Back to reference {number}), a press scrolling to the note or back; images, a paragraph of images drawn through egui's image loaders at their own size and at most the view's width (Markdown::images, on by default), an image inside a sentence, or any with images(false), as its alt text and address (proposal f63). Built since (to 304b7c7): frontmatter hide, show or markdown (frontmatter_mode); math as its source in the code face, a display formula a code block without a copy (f62), math(false) for plain dollars; link_schemes (never javascript, vbscript or data; // only with no list), resolve_url, heading_offset (h5 and h6 in body text), inline_code chip, plain or wash (bare in a table cell); parts and part_marker (a block part 12 above and below at the full width); streaming with the caret (still when motion is off); allow_html (a sanitized subset); tree (mdast); balanced parentheses in link addresses. Not yet, proposed as allowances: a diagram is its source in a code block with a copy (f91); a part in a sentence is drawn under its block (f92); allowed HTML is drawn as markdown's looks and other elements as their words (f93)."
+            "note": "A markdown widget of its own (Markdown): tables drawn after this spec, and mentions (lib/mentions ported as sokkel_egui::mentions); a YAML frontmatter left out or shown as YAML code above the text (Markdown::frontmatter; splitFrontmatter and the properties read), HTML and %% comments hidden, ==words== marked on warning/25, a callout's title from its marker line and its fold with - or +, the further markers drawn as the nearest kind, and ![[Note#Heading]] alone on its lines drawn by the app one level deep behind the 2 wide border-strong rule (Markdown::embed, markdownSection), else the link in a 1px frame. line: the innermost block across the line, else the next, scrolled into view, marked on warning/10 for 2 s and focused, once per line and text. Built since (to d501ba6): footnotes, each [^label] a raised number in the order first cited, the notes listed at the text's end each ending in its link back (words footnote_back, Back to reference {number}), a press scrolling to the note or back; images, a paragraph of images drawn through egui's image loaders at their own size and at most the view's width (Markdown::images, on by default), an image inside a sentence, or any with images(false), as its alt text and address (proposal f63). Built since (to 304b7c7): frontmatter hide, show or markdown (frontmatter_mode); math as its source in the code face, a display formula a code block without a copy (f62), math(false) for plain dollars; link_schemes (never javascript, vbscript or data; // only with no list), resolve_url, heading_offset (h5 and h6 in body text), inline_code chip, plain or wash (bare in a table cell); parts and part_marker (a block part 12 above and below at the full width); streaming with the caret (still when motion is off); allow_html (a sanitized subset); tree (mdast); balanced parentheses in link addresses. As the spec allows: a diagram is its source in a code block with a copy (f91); a part in a sentence is drawn under its block (f92). Not yet: allowed HTML draws br as a space and blockquote, pre, table, input and mark as their words (f93, its drift entry)."
         },
         "sokkel-tui": {
-            "state": "built",
-            "as_of": "0b43cef",
-            "note": "line (v0.14.0): the innermost block across the line, else the first after it, scrolled into view and marked on reached for 2 seconds; in cells the block is no stop of its own, so focus leaves the stops and the next Tab goes to the first stop at the block. The mentionMe piece."
+            "state": "partial",
+            "as_of": "614ade1",
+            "note": "line (v0.14.0): the innermost block across the line, else the first after it, scrolled into view and marked on reached for 2 seconds; in cells the block is no stop of its own, so focus leaves the stops and the next Tab goes to the first stop at the block. The mentionMe piece. Not yet: a part whose marker stands in a sentence, and allowed HTML in markdown's own looks with a script's and a style's content dropped (its drift entries)."
         }
     },
     "summary": "A markdown text drawn as prose: GitHub-flavored markdown (headings, emphasis, lists and tasks, quotes, rules, tables, footnotes, links, images, fenced code) with callouts, math, diagrams, the app's own parts, links between notes and tags, and notes as a vault writes them (frontmatter, comments, titled and folded callouts, highlights, embeds). Raw HTML is shown as typed unless the app allows it, and then it is sanitized. Text other people wrote is held to what the app allows: images off, the link schemes it lists, headings moved under the page's own. Every color and size is the theme's, so code, callouts and diagrams follow the theme and scheme around them. A text is read once into its tree (markdown/README.md), and the tree is drawn: given a tree read elsewhere, such as on a server, the view draws it as it would the text.",
@@ -48,7 +52,7 @@
         "tableHead": "A head cell: on muted with a 1px border edge, its text a table's column head.",
         "inlineCode": "Code in a sentence in the code face: as a chip on muted (chip, the default), as the face alone (plain), or on a faint wash with no fill in a table (wash).",
         "codeBlock": "A fence: the code block, highlighted in the code-* colors in the language the fence names, with a copy button (codeBlock.copy, then codeBlock.copied). Built in: bash, css, diff, html, javascript, jq, json, jsx, markdown, python, rust, sql, tsx, typescript, xml and yaml, and ansi output; others are added by the app.",
-        "diagram": "A mermaid fence: the diagram in the theme's colors, a pie's slices and an xychart's bars and lines in chart-1 to chart-5 in order, in a frame with a toggle between diagram and source (diagram, source), a copy (copy, copied) and an expand into a window (expand, close; in its place meanwhile, away). Drawn whole, shrunk to fit the frame's width at any width; in the window as large as it allows, its labels never under text.2xs, panning where the window is narrower. Source that does not parse shows its source and failed. While streaming, the source until the text completes.",
+        "diagram": "A mermaid fence: the diagram in the theme's colors, a pie's slices and an xychart's bars and lines in chart-1 to chart-5 in order, in a frame with a toggle between diagram and source (diagram, source), a copy (copy, copied) and an expand into a window (expand, close; in its place meanwhile, away). Drawn whole, shrunk to fit the frame's width at any width; in the window as large as it allows, its labels never under text.2xs, panning where the window is narrower. Source that does not parse shows its source and failed. While streaming, the source until the text completes. A renderer with no diagram engine draws the fence as its source: a code block with its copy (codeBlock's words), no toggle and no expand, there being nothing to toggle to (sokkel-egui's proposal f91).",
         "math": "LaTeX: $...$ and \\(...\\) in a sentence, $$...$$, \\[...\\] and a math fence on their own lines, scrolled sideways inside itself when wide. A lone $ is math only as Pandoc reads it, so prices stay prices. A formula that does not parse is its source in the failed ink. A renderer without TeX layout draws a formula as its source in the code face, a display formula as a code block without a copy button (sokkel-egui's proposal f62).",
         "link": "A link in primary-ink, underlined 2 below. A link to a place in the page stays in it, one the app answers for (onLink) stays in the app, any other opens in a new tab. A link whose scheme is not allowed is drawn as its words.",
         "wikiLink": "With links: [[Note]], [[Note|words]] and [[Note#Heading]] as links the app follows (onOpen), the heading after a chevron; with href, each carries the address it returns, a plain press following it through onOpen and a press with a modifier key or the middle button left to the browser, else #; a link to a note that does not exist drawn at 60 percent. Never read inside code.",
@@ -64,7 +68,7 @@
         "mark": "==words==: a highlight on warning/25 in the text's own ink.",
         "searchMark": "With highlight: each place the words stand, in any case and outside code and math, on primary/15 in primary-ink.",
         "reached": "The block a line opened at: on warning/10 with small rounded corners, for 2 seconds; it keeps the focus after.",
-        "part": "<!-- part:ID -->: the app's own part for that ID, a block on a line of its own (12 above and below) and inline in a sentence; nothing where the app has none.",
+        "part": "<!-- part:ID -->: the app's own part for that ID, a block on a line of its own (12 above and below) and inline in a sentence; nothing where the app has none. A renderer that cannot set a part among a line's words draws one whose marker stands in a sentence under the block that sentence is in (a paragraph, a list item, a table), 12 below it at the block's width, the sentence's words closing over the marker (sokkel-egui's proposal f92).",
         "footnotes": "Footnote references as superscript links, and the notes listed at the end, each with a link back.",
         "caret": "With caret while streaming: a 6 by 16 block in foreground after the last words, pulsing.",
         "mentionMe": "A mention naming the reader (me): as mention, on warning/20 in foreground."
@@ -101,7 +105,7 @@
         "allowHtml": {
             "type": "boolean",
             "default": false,
-            "does": "Reads raw HTML and sanitizes it; off, it is shown as typed. Comments are never drawn either way."
+            "does": "Reads raw HTML and sanitizes it (GitHub's schema), a script and a style dropped with their content; off, it is shown as typed. Comments are never drawn either way. A renderer with no HTML layout of its own draws what the sanitizer keeps in markdown's own looks: b and strong bold; i and em italic; del, s and strike struck; code, kbd, samp and tt as code; mark highlighted; a with an href a link held to linkSchemes; img with a src an image; h1 to h6 headings; hr a rule; ul, ol and li a list; an input checkbox a task's box; blockquote a quote; pre a code block; table, with its rows and cells, a table; br a line break. An element markdown has no look for (sup, sub, ins, q, var, details and summary, open, dl, dt and dd, ruby, div, span, p, section) is its words, a block element's words a block of their own (sokkel-egui's proposal f93)."
         },
         "images": {
             "type": "boolean",
@@ -265,27 +269,37 @@
         ],
         "sokkel-egui": [
             "Math is left as written in the code face, egui having no TeX layout (proposal f62).",
-            "An image inside a sentence is its alt text and address, an egui galley holding glyphs only; a paragraph of images alone draws the images at their own size from egui's image loaders, which the app installs (proposal f63)."
-        ]
+            "An image inside a sentence is its alt text and address, an egui galley holding glyphs only; a paragraph of images alone draws the images at their own size from egui's image loaders, which the app installs (proposal f63).",
+            "A mermaid fence is its source, a code block with its copy button, as every fence is drawn: egui has no diagram layout and the renderer carries no mermaid engine (proposal f91).",
+            "A part whose marker stands in a sentence is drawn under the block the sentence is in, 12 below it, an egui galley holding glyphs only (proposal f92).",
+            "Allowed HTML is read line by line into markdown before the text is parsed (Markdown::allow_html), egui having no layout of HTML's own (proposal f93)."
+        ],
+        "sokkel-tui": ["A mermaid fence is its source in a fence's box with its copy: a cell draws no diagram."]
     },
     "drift": [
         {
-            "renderer": "sokkel-egui",
-            "what": "diagram",
-            "spec": "anatomy.diagram: a mermaid fence drawn as its diagram.",
-            "today": "As of 304b7c7, a diagram is its source in a code block with a copy button; egui has no diagram layout (proposal f91)."
-        },
-        {
-            "renderer": "sokkel-egui",
-            "what": "a part in a sentence",
-            "spec": "parts: an app's part by its marker drawn where the marker stands, in a sentence too.",
-            "today": "As of 304b7c7, a block part is drawn in place; a marker inside a sentence draws its part under that block, as an egui line cannot hold a widget (proposal f92)."
+            "renderer": "sokkel-ui",
+            "what": "a style's content",
+            "spec": "allowHtml: a script and a style dropped with their content.",
+            "today": "As of b9f9db6, rehype-sanitize strips a script's content only (GitHub's schema, strip: ['script']), so a style element's rules are drawn as words."
         },
         {
             "renderer": "sokkel-egui",
             "what": "allowHtml",
-            "spec": "allowHtml: the sanitized HTML drawn as the browser draws it.",
-            "today": "As of 304b7c7, allowed HTML is drawn as markdown's own looks (b, i, code, a, br and the like) and other elements as their words; script and style are dropped (proposal f93)."
+            "spec": "allowHtml: in markdown's own looks without an HTML layout: br a line break, blockquote a quote, pre a code block, table a table, an input checkbox a task's box, mark highlighted, a block element's words a block of their own.",
+            "today": "As of 304b7c7, br is a space, and blockquote, pre, table, input and mark are their words; a block element's tags part the blocks only on a line of tags alone, so <p>a</p><p>b</p> on one line runs together (proposal f93)."
+        },
+        {
+            "renderer": "sokkel-tui",
+            "what": "a part in a sentence",
+            "spec": "part: inline in a sentence, or under its block where a part cannot stand among a line's words.",
+            "today": "As of 614ade1, a part whose marker stands on a line of its own is drawn in its rows; one whose marker stands in a sentence is not drawn."
+        },
+        {
+            "renderer": "sokkel-tui",
+            "what": "allowHtml",
+            "spec": "allowHtml: a script and a style dropped with their content; what the sanitizer keeps drawn in markdown's own looks.",
+            "today": "As of 614ade1, every tag is dropped and its words kept, a script's and a style's content with them; no element is drawn in markdown's look (strip_tags)."
         }
     ],
     "cells": {"note": "A mention's 2 of padding across is a column each side; its 500 weight is not drawn bold."}

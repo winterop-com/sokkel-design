@@ -268,7 +268,10 @@ tooltip's words, and a disabled control's reason (principle 13), in the status l
 control has keyboard focus, and its keys after them. A field's issues are said there the same way
 while its control has focus. **Why.** A tip under a pointer that never moves is never seen, and a
 reason no one can read is a dead end. **Renderer.** The status line takes the focused control's tip
-in its note's place and gives the note back when focus moves on.
+in its note's place and gives the note back when focus moves on. In a frame with no foot, the
+status line stands over the content's foot rows while it has something to say (a tip, a reason, a
+field's issues, a key sequence's note, what a move said), over the page and under the sheets, the
+drawer and the dialogs; the page keeps its rows and its place (patterns/shell's cells note).
 
 ### 24. One catalog translates every renderer
 
@@ -296,7 +299,7 @@ web holds it in the part (an open settings dialog, a legend's hidden series, a n
 events answered through the app's own values in place of callbacks (sokkel-egui's proposal f80);
 the app's work where the renderer has no platform for it (a recording, a microphone, a file
 export, full screen); files dropped over the window; a touch screen learned from the first touch;
-math drawn as its source; emoji sequences left out where text is not shaped; a layout read a pass
+math or a diagram drawn as its source; a part in a sentence drawn under its block; allowed HTML drawn in markdown's own looks; a held drag lifting with its first move where the drag engine starts on a move; a remembered layout shared by the app's own windows; emoji sequences left out where text is not shaped; a layout read a pass
 late; its own story paths. Never allowed: showing a reader fewer words or states, or reaching them
 with less: what a screen reader hears, a keyboard stop, a word or a state the spec names. Those
 stay drift, and the part stays partial for that renderer until they are drawn. **Why.** A contract
