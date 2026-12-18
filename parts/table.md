@@ -19,8 +19,8 @@ columns button draws no bar, unless `bar` is true. Under it the **head** row, wh
 **rows**: a select box, the cells (the first stays put while rows scroll sideways, led by a row's
 **grip** while the rows reorder) and a menu button at the end. **Group heads**, a row's
 **detail**, **placeholder** rows, the **empty** line or the **failure**, and the **foot** (count,
-pager, Load more). Stacked, each row is a **card**: leads, the title, a labeled line per column, and
-the secondary facts on its last line, each named after its value when its column's `stackLabel` is
+pager, Load more). Stacked, each row is a **card**: its title's line (leads, the title, the **end
+values** and its menu), a labeled line per column, and the secondary facts on its last line, each named after its value when its column's `stackLabel` is
 `true` or a word ("3 runs"), or said whole when it is a function ("1 run", "No runs").
 
 ## Options
@@ -41,6 +41,13 @@ The full list is in the JSON. These shape the look:
   code) never reaches the lines under it. A card with leads, or whose primary value may take more
   than one line, is as tall as its values take, and stacked cards are drawn only in view and a half
   view either side, placed by their measured heights.
+- A stacked card reads in two parts. Its title's line: the leads, the title, then the end values
+  (`stack: 'end'`, a state or an amount) at the line's end before the menu, each as wide as it is
+  up to half the line, the title giving way; on a free title's line they stand at its top, with the
+  menu. A press on a control in an end value is the control's. Then its labeled lines: the names in
+  a column as wide as the widest (at most 192), each value 12 after it, so every value starts at
+  one edge. The row's name is the title, never a lead: a lead is a mark, a box or a cover, and a
+  name in a lead leaves the next column floating beside it as the title.
 - A failed read: `error` (the server's words), `status` (what it answered, which picks the
   heading), `problems` (each failure it named) and `onRetry` (Try again).
 - `stackBelow` (576 px **of its own box**, never the window), `minWidth` (768 for a table, `auto`
@@ -51,7 +58,8 @@ The full list is in the JSON. These shape the look:
   tall as the table head).
 - Columns: `width` (a grid track, or `content`: as wide as its widest cell and its head on one line
   up to `maxWidth`, 320 by default, and never narrower than its head's longest word), `align`,
-  `sortValue`, `hideable`, `resizable`, `stack` (`lead`, `line`, `primary`, `secondary`, `none`),
+  `sortValue`, `hideable`, `resizable`, `stack` (`lead`, `end`, `line`, `primary`, `secondary`,
+  `none`; the title is the first column that is neither `lead` nor `end`),
   `stackLabel` (a line's name, `false` for none; a secondary fact is unnamed unless `true` or a
   word, when the name follows the value as a unit does; a word is said in the name's place; a
   function of the cell's value and the row says the whole fact, value and name, so the name can
@@ -92,8 +100,8 @@ The table's controls are buttons and inputs at their sizes, so they follow the d
 heights; below 768 the square `xs` ones keep their size and take a finger's hit area, and a stacked
 card's edit field and its open editor stand at least a finger tall. Fixed at both:
 select column 40, sort arrow 14, a resized column at least 64, row grip 22. Cards pad 12 x and 8 y,
-with a title line 24 and lines 20 (primary 22, facts 24); a line that edits is 36, a finger and 4
-(48) below 768, and the cards are placed at the height it is drawn at. A stacked line's name is at most 192. A
+with a title line 24 and lines 20 (primary 22, facts 24), a line's name 12 before its value; a
+line that edits is 36, a finger and 4 (48) below 768, and the cards are placed at the height it is drawn at. A stacked line's name is at most 192. A
 placeholder bar is 12 tall at 60 percent of its cell. Text is `text.body` in rows and
 `text.column-head` in the head, one text step above the cells (16 / 24 at 450 over 15 / 22).
 
@@ -216,6 +224,10 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
 - **sokkel-egui, an empty table's bar:** the bar is drawn over an empty table.
 - **sokkel-egui, a lead taller than the title's line:** as of f8d12ea the leads stand on a fixed 24
   line, so a taller lead runs past it.
+- **sokkel-egui, a stacked card's end values:** as of af13ff0 `StackPlace` has no `End`, so such a
+  column is drawn as a line.
+- **sokkel-egui, a stacked line's name and value 12 apart:** as of af13ff0 the value stands 8 after
+  the names.
 - sokkel-tui, as of c350c86: built. Rows reorder on , and . and by a grip's press and drag
   (onReorder), F2 and any character but , and . opening a cell where the rows reorder (C29); the
   grip leads the first cell after the select column and before a detail's chevron, and a card's
@@ -243,6 +255,8 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
   ones, an icon or a label, before the menu button at the row's end, always shown or on hover; a
   shut action faded, its reason in the status line and under its label in the menu; a destructive
   one in critical-ink; Shift+F10 opening the active row's menu; on cards too.
+- **sokkel-tui, a stacked card's end values:** as of b241950 a card is its first column's title line
+  and a line for each other field, so an end value is drawn as a field line.
 - **sokkel-ui, counts:** formatted with `en-US` in `WORDS`.
 
 ## Group heads
