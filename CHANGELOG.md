@@ -7,6 +7,17 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- kiosk: the foot stays in sight. In a room too short for the frame, the strip along the bottom is
+  held at the frame's bottom on the frame's ground, over the gap before it and the padding under
+  it, while the rest scrolls behind it; where everything fits nothing moves. On a wall nobody
+  scrolls, so a strip below the room's bottom was never read. sokkel-ui draws it as of f0af875 (its
+  PR 1144). sokkel-egui (as of dbd4a4b) and sokkel-tui (as of b241950) scroll the foot with the
+  rest: each has a drift entry in patterns/kiosk, and both records there go partial.
+
+- description-list: an InlineValue, a read-only value beside editable ones, reaches into the gap as
+  an InlineEdit's value does, so its text starts where a plain value's does. sokkel-ui renamed its
+  slot from `inline-value` to `inline-edit-value` in f0af875 so the one rule matches both.
+
 - Records sokkel-tui's shell built as of b241950 (its PR 121): a frame with no foot draws no strip
   and no foot row, the content reaching the window's bottom edge and the rail's foot cell at the
   rail's own foot, the page kept in place as the foot comes and goes; its drift entry is removed. A
