@@ -111,7 +111,7 @@ reason, and the body.
 
 ## Where sokkel-egui differs today
 
-As of d501ba6, partial. Drawn: the box at sm to xl widths held to the window, the edge and
+As of e209f1d, built. Drawn: the box at sm to xl widths held to the window, the edge and
 elevation-dialog, title and description, the header bar under the title, a body that scrolls, the
 status line, the footer band with its note at the start and the issue count before the verbs, the
 phone sheet (fit_on_phone keeps a DialogShell a box), the corner close, dismissible and
@@ -122,10 +122,9 @@ dialog it opened stands over it, from the frame after that one opens (proposal f
 Cancel, Back, an other answer, actions as many as given (ShellAnswer::Action by place), the confirm
 shut with why, and the confirm busy with busy-release and Stop waiting (ShellAnswer::StopWaiting);
 the verbs in one row while they fit, else a line each with the confirm's on top. ConfirmDialog with
-busy-release. Not yet: initialFocus given as one of the app's controls.
-
-- **Initial focus:** The body's first control takes it, or the confirm with focus_confirm; no other
-  control of the app's can be named to take it.
+busy-release. initialFocus given one of the app's own controls: Dialog::initial_focus and
+DialogShell::initial_focus take its id and give it the focus on opening, in place of the first
+control or the confirm.
 
 ## Where sokkel-tui differs today
 

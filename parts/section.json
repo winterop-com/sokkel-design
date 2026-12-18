@@ -7,8 +7,8 @@
         "sokkel-ui": {"state": "built", "as_of": "97f92d8"},
         "sokkel-egui": {
             "state": "partial",
-            "as_of": "f8d12ea",
-            "note": "Boxed and flat: the head at panel-head on its ground with its rule, the title, the meta 8 after it, a description the head grows to hold, actions at the end 4 apart, the body padded panel-pad or flush; the tones critical (its mark and the 2 critical rule) and graph (the dot grid on canvas), fill, and a head whose actions go under the title where it would keep less than 160 and whose meta drops under it below 96. Not yet: the section as a region labelled by its heading for a screen reader (the title is painted, and there is no headingId)."
+            "as_of": "e209f1d",
+            "note": "Boxed and flat: the head at panel-head on its ground with its rule, the title, the meta 8 after it, a description the head grows to hold, actions at the end 4 apart, the body padded panel-pad or flush; the tones critical (its mark and the 2 critical rule) and graph (the dot grid on canvas), fill, and a head whose actions go under the title where it would keep less than 160 and whose meta drops under it below 96. The section is an AccessKit region labelled by its heading (labelled_by the title, a heading at level 2, the section's controls inside the region), boxed and flat, and Section::heading_id names the heading's id, as headingId (else the heading has one of its own)."
         },
         "sokkel-tui": {
             "state": "built",
@@ -210,12 +210,6 @@
         ]
     },
     "drift": [
-        {
-            "renderer": "sokkel-egui",
-            "what": "labelled by its heading",
-            "spec": "The section is a region labelled by its heading, whose id is headingId or one of its own.",
-            "today": "As of f8d12ea, the title is painted: the section is no AccessKit node labelled by it, and there is no headingId, so a screen reader hears no region and no heading (principle 25: partial)."
-        },
         {
             "renderer": "sokkel-egui",
             "what": "not compared yet",

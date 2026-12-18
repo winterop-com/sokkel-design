@@ -212,7 +212,7 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
 
 ## Where the renderers differ from the spec today
 
-- **sokkel-egui:** as of d501ba6, built. Drawn from the spec: trees, its own loading and failed
+- **sokkel-egui:** as of a7d7635, built. Drawn from the spec: trees, its own loading and failed
   states, editing, band heads and aggregates, selection by Shift and Cmd/Ctrl with a range in the
   order drawn (group by group, folded groups left out, as the web's), and the chosen look in every
   view; rows dragged out to another part by a grip at their start (`DataTable::drag_grip`, the
@@ -220,14 +220,21 @@ head, the columns menu, a stacked line and the resize handle's name) and each ro
   actions (`MenuItem::inline`) on every row with `inline_actions_always`, as well as on hover; a
   labeled one an xs ghost button with its label (`MenuItem::inline_label`); a shut one
   (`disabled_because`) faded, taking no press, its reason in its tooltip; stacked rows and cards
-  carry them on the title line before the menu's button.
+  carry them on the title line before the menu's button. Built since (to a7d7635): a stacked row's
+  lead at its own height, at least the title's line (a name over its code and two lines of words
+  measured as drawn): on a labeled card the title's line grows to its tallest lead, the title, the
+  box, the grip, the tree's control and the menu on its middle, the card as tall as its values take;
+  in the compact layout (`Table::stacked_row`) the lead stands from the line's top and the row grows
+  where the lead is taller than the title and its facts. `StackPlace::End` puts a column at the end
+  of the title's line before the menu (and the row's own actions), each value as wide as it is, 8
+  apart, together at most half the line, the title giving way 8 before them, centered on the line;
+  the title is the first column that is neither a lead nor an end value. A card's line puts its
+  value 12 after the column of names (`cardLabelGap`). Story Patterns/Data table stacked card.
 - **sokkel-egui, an empty table's bar:** the bar is drawn over an empty table.
-- **sokkel-egui, a lead taller than the title's line:** as of f8d12ea the leads stand on a fixed 24
-  line, so a taller lead runs past it.
-- **sokkel-egui, a stacked card's end values:** as of af13ff0 `StackPlace` has no `End`, so such a
-  column is drawn as a line.
-- **sokkel-egui, a stacked line's name and value 12 apart:** as of af13ff0 the value stands 8 after
-  the names.
+- **sokkel-egui, a free title:** as of a7d7635 a stacked title is always cut to one line, so it
+  never wraps and end values never stand at the top of its line.
+- **sokkel-egui, a cover lead:** as of a7d7635 a lead the app draws itself (`Cell::Slot`, a cover)
+  is not drawn in stacked rows and cards.
 - sokkel-tui, as of 614ade1: built. Rows reorder on , and . and by a grip's press and drag
   (onReorder), F2 and any character but , and . opening a cell where the rows reorder (C29); the
   grip leads the first cell after the select column and before a detail's chevron, and a card's

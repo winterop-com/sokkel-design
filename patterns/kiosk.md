@@ -88,7 +88,7 @@ The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (o
 
 ## Where each renderer stands
 
-- sokkel-egui, as of a917ce2: partial. Kiosk after sokkel-ui's (crates/core/src/widgets/kiosk.rs;
+- sokkel-egui, as of 53abe43: built. Kiosk after sokkel-ui's (crates/core/src/widgets/kiosk.rs;
   stories Patterns/Kiosk, Patterns/Kiosk/Wall and Patterns/Kiosk/Narrow in
   examples/storybook/src/stories/wall.rs). Kiosk::new(id, title) with label, clock, mark(|ui|),
   actions(|ui|), figures(Vec<Stat>), aside(|ui|), aside_width(AsideWidth::Sm|Md|Lg: 256, 320, 384,
@@ -120,7 +120,10 @@ The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (o
   scale(KioskScale::Room) zooms the whole window by kiosk_room_scale (max(1, min(width/1536,
   height/864)) at the page's own zoom: 1.25 at 1920 by 1080, 2.5 at 3840 by 2160) while the kiosk is
   drawn, egui's counterpart of the root type; the page's zoom returns the first pass it is not
-  drawn. Story Patterns/Kiosk/Room.
+  drawn. Story Patterns/Kiosk/Room. The foot is held in sight (53abe43): where the frame is taller
+  than its room it stands at the room's bottom with the gap before it and the padding under it on
+  the frame's ground, while the rest scrolls behind it; where everything fits it stands where it
+  would anyway.
 - sokkel-tui, as of 614ade1: built. Drawn as the pattern's cells note says (Kiosk): the head with
   the app's mark, the title, quiet actions and the clock (one row, the statistic role from md and
   the page role below it; where the ends do not fit, the clock wraps to a second row first, then the
@@ -136,6 +139,3 @@ The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (o
   than its room it stands at the room's bottom with the blank row before it and the padding under
   it on the frame's ground, a column narrower than the room, while the rest scrolls behind it;
   `KioskState::at`, `shown`, `foot` and `reveal` account for it.
-- **sokkel-egui, the foot in sight:** as of dbd4a4b the foot is drawn in the frame's ScrollArea
-  after the stage and the aside, so in a short room it scrolls with the rest and stands below the
-  room's bottom until the frame is scrolled to its end.
