@@ -11,6 +11,24 @@ an empty `StatusLine` beside the rail's foot cell when there is no foot), and `R
 cell beside it.
 sokkel-egui: `crates/core/src/widgets/frame.rs` (`StatusLine`, `StatusTone`).
 
+## When to use
+
+The status line is for live state the reader needs and would otherwise miss: an editor's saving,
+a stream, a connection or a sync, a run in progress, a wall's freshness, and facts that go with
+that state. An app draws one only when it has such state; otherwise the shell gets no foot and the
+rail's foot cell stands alone.
+
+Leave it out when all it would say is:
+
+- "All changes saved" where no editor or draft waits to be saved, as in an app whose writes are
+  single presses (a message sent, a star, a move), each of which shows its own outcome;
+- counts the rail or the page already shows, such as unread messages beside a list that marks
+  them;
+- a note that never changes, or settings the reader chose and can see in Settings.
+
+A part that shows its own state (a composer's draft saved, a call's length on the call) keeps
+saying it there, not in the foot.
+
 ## Anatomy
 
 | Piece | What it is |

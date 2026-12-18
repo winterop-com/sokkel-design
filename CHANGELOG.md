@@ -7,6 +7,13 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- status-line, shell: guidance on when an app draws a status line. The shell's foot is optional,
+  and parts/status-line gains a "When to use" section: only for live state the reader needs (an
+  editor's saving, a stream, a connection or a sync, a run in progress, a wall's freshness);
+  never only "All changes saved" where nothing waits to be saved, counts the rail or the page
+  already shows, or a note that never changes; otherwise the frame has no foot. No option, size or
+  paint changes. As sokkel-ui's examples follow it from winterop-com/sokkel-ui#1146.
+
 - Records sokkel-tui as of f6995f7 (its PRs 111 to 115). Built: one-time-code-field (a paste's
   separators left out as the input row says), scene-canvas (its frame, states and keys as its cells
   note reads them, the unavailable word the spec's) and code-editor (a document naming the 2020-12
