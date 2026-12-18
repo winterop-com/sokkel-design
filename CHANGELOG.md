@@ -7,6 +7,13 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Records sokkel-tui's shell built as of b241950 (its PR 121): a frame with no foot draws no strip
+  and no foot row, the content reaching the window's bottom edge and the rail's foot cell at the
+  rail's own foot, the page kept in place as the foot comes and goes; its drift entry is removed. A
+  focused control's tip is then said in a status line over the content's foot rows while it lasts,
+  asked as sokkel-tui's proposal c117. sokkel-tui's `Chrome::foot` became an `Option`, a breaking
+  change marked in its changelog.
+
 - Records sokkel-egui's round 10, each read from its code: the dock layout's places, icons, holds
   and windows (its PR 110, d2c60e2), the one-time code's paste and required word (PR 112, 0b26f25),
   the field's note as a part (PR 113, 21583d9), the repeated group's lifted copy, finger hold and

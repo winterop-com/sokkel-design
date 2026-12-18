@@ -184,7 +184,7 @@ sections. Actions follow their context: on Runs the button is "New", not "New ru
   then the app's own groups. Not yet: railMode hidden and phoneNav tabs. As of f8d12ea the frame
   always keeps its foot row, so a frame with no foot shows an empty strip beside the account (its
   drift entry).
-- **sokkel-tui:** as of 0b8d41c, partial. The frame on its runtime, with the side panel (a column
+- **sokkel-tui:** as of b241950, built. The frame on its runtime, with the side panel (a column
   level with the top bar from lg, a sheet below it) and its toggle in the window's top-right corner
   (its glyph glyphs.json's panel-right, c25), below md the panel's strip at the window's foot
   raising the panel as a sheet, the rail narrowed to its icons from lg up to xl (150 columns) while
@@ -194,6 +194,9 @@ sections. Actions follow their context: on Runs the button is "New", not "New ru
   (7d37124, ab44f08). railMode is drawn in its four modes (`Shell::rail_mode`): app, collapsed
   (narrowed to its icons at every width), hidden (the drawer from the menu button at every width)
   and none (no rail, no drawer and no menu button). The sheet the toggle raises below lg stands
-  under the top bar, the toggle over the bar's end (its drift entry). Partial since the foot became
-  optional: as of 7f5db81 the shell takes a status line and keeps its row, so there is no frame
-  without a foot (its drift entry).
+  under the top bar, the toggle over the bar's end (its drift entry). The foot is optional
+  (`Chrome::foot`): with none there is no strip and no foot row, the content reaching the window's
+  bottom edge and the rail's foot cell at the rail's own foot, and the page keeps its place as the
+  foot comes and goes. A focused control's tip, which a terminal says in the status line
+  (principle 23), is then said in a status line over the content's foot rows while it lasts
+  (sokkel-tui's proposal c117).
