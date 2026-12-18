@@ -35,6 +35,14 @@ Sources: sokkel-ui `packages/maps/src/ZoneLayer.tsx`, `packages/maps/src/tone.ts
 - hover: The pointer is over the zone: its inside deepens and its edge thickens.
 - selected: The map's selected zone, or a zone of the selected thing: edged in the selection color over a halo, its label marked.
 
+## Tones
+
+Each tone is a variant (friend, hostile, neutral, unknown, pending, primary), so a renderer that
+cannot blend reads each tone's wash in its flat form: its solid fill (the tone at 18, 24 under the
+pointer and 30 selected) and its edge (map-selection selected), keyed
+`zone-layer.<tone>.<state>.container`. A plain zone's are `pieces.fill` and `pieces.edge`
+(sokkel-tui's proposal c115).
+
 ## Where each renderer stands
 
 - sokkel-egui, as of bf83556: built. ZoneLayer (sokkel-egui-maps), a MapLayer holding its zones,
@@ -53,12 +61,22 @@ Sources: sokkel-ui `packages/maps/src/ZoneLayer.tsx`, `packages/maps/src/tone.ts
   MapPopup finds it by point_of.
 - sokkel-tui, as of f6995f7: partial. As proposal c17 reads it and its cells note says: the edge
   stepped through cells, light at rest and heavy under the pointer or selected, dashed two cells of
-  three, hatched in any tone, a plain zone's fill in 24-bit and 256 colors, its label kept whole
-  under later layers' lines, the selected one's placed first and ringed. Not drawn: a toned zone's
-  solid fill (no resolved color), the glow and the selected halo, and opacity, each a blend; not
-  yet: the primary tone, colors and group. Proposal c115 asks for their reading.
+  three, hatched in any tone, a plain zone's fill in 24-bit and 256 colors, its label kept whole under
+  later layers' lines, the selected one's placed first and ringed. The glow, the halo and opacity as
+  the cells note reads them (c115). Not yet: a toned zone's wash (its tone's variant), the primary
+  tone, colors and group.
 
 ## Cells
 
-In sixteen colors a zone draws no fill: its edge and hatching carry it, and the map under it stays
-read (colorDepth.ansi16.mapWash).
+As sokkel-tui's proposal c17 reads a zone and c115 its washes. The edge is stepped through cells,
+light at rest and the heavy box under the pointer and selected, whatever its width (1.5, 2 or 2.5);
+dashed two cells of three. A solid fill is the zone's wash in its flat form over card, in 24-bit and
+256 colors: a plain zone's zone-layer.base.<state>.fill, a toned zone's
+zone-layer.<tone>.<state>.container (friend, hostile, neutral, unknown, pending and primary), at
+rest, under the pointer and selected; a zone in a color the app gives in colors has no resolved flat
+form, so it lays no wash, its edge and hatching carrying it. Hatched in its tone's edge in any tone.
+The glow and the selected zone's halo are blurs and lines under a line, below a cell: not drawn in
+cells, and a zone drawn without them is built, as principle 21 says of a pulse drawn still. opacity
+is a blend: the layer is drawn whole at any opacity above 0, and not at all at 0. group selects
+every feature naming the same thing, as the web's. In sixteen colors a zone draws no fill: its edge
+and hatching carry it, and the map under it stays read (colorDepth.ansi16.mapWash).

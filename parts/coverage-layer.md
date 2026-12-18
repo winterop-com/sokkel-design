@@ -36,6 +36,13 @@ Sources: sokkel-ui `packages/maps/src/CoverageLayer.tsx`, `packages/maps/src/geo
 - sweeping: The beam turning round each cone.
 - still: The beam held three tenths of the way round its turn.
 
+## Tones
+
+Each tone is a variant (friend, hostile, neutral, unknown, pending, primary), so a renderer that
+cannot blend reads each tone's wash in its flat form: its nearest band (the tone at 28) and its edge
+(at 55), keyed `coverage-layer.<tone>.rest.container`. A plain cone's are `pieces.cone` and
+`pieces.edge` (sokkel-tui's proposal c115).
+
 ## Where each renderer stands
 
 - sokkel-egui, as of d22cf9d: built. CoverageLayer after sokkel-ui's, a MapLayer given to
@@ -55,13 +62,22 @@ Sources: sokkel-ui `packages/maps/src/CoverageLayer.tsx`, `packages/maps/src/geo
   from its id's FNV phase; held at 0.3 of the turn while motion is off, and asking for frames only
   while the map is in sight. It answers no pointer.
 - sokkel-tui, as of f6995f7: partial. As proposal c17 reads it, over the app's cells: cones and
-  range rings stepped through cells, the rings dashed with their distances on chips, the sweep's
-  beam turning on the app's clock and held three tenths round with motion reduced, a plain cone's
-  fill in 24-bit and 256 colors. Not drawn: a toned cone's fill (no resolved color), the fade over
-  its bands, the sweep's glow and opacity, each a blend; not yet: the primary tone and colors.
-  Proposal c115 asks for their reading.
+  range rings stepped through cells, the rings dashed with their distances on chips, the sweep's beam
+  turning on the app's clock and held three tenths round with motion reduced, a plain cone's fill in
+  24-bit and 256 colors in one wash. The fade over the bands, the sweep's glow and opacity as the
+  cells note reads them (c115). Not yet: a toned cone's wash (its tone's variant), the primary tone
+  and colors.
 
 ## Cells
 
-In sixteen colors a coverage cone draws no fill: its edges carry it, and the map under it stays read
-(colorDepth.ansi16.mapWash).
+As sokkel-tui's proposal c17 reads a cone and c115 its wash. Cones and range rings are stepped
+through cells, the rings dashed with their distances on chips. A cone is one wash whatever bands
+says, its nearest band's flat form over card, since a cell cannot fade: a plain cone's
+coverage-layer.base.rest.cone, a toned cone's coverage-layer.<tone>.rest.container (friend, hostile,
+neutral, unknown, pending and primary), in 24-bit and 256 colors; a cone in a color the app gives in
+colors has no resolved flat form, so it lays no wash, its edges carrying it. The sweep's beam is a
+light line in the sweep's tone turning on the app's clock, held three tenths round while motion is
+reduced; its glow behind the beam is a blur below a cell, not drawn, and a sweep drawn without it is
+built (principle 21). opacity is a blend: the layer is drawn whole at any opacity above 0, and not
+at all at 0. In sixteen colors a coverage cone draws no fill: its edges carry it, and the map under
+it stays read (colorDepth.ansi16.mapWash).

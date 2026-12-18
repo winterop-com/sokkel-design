@@ -163,9 +163,21 @@ and c36 (open questions, C36):
 - **Dual, linked and candlestick** (c101): the end's figures after the plot without a grid; a linked
   panel's name in a row over it and its own axis; a candle one column, its wick the box's `down` and
   its body in eighths, the volume a panel of a quarter in its candle's flat tone.
-- **Left out:** radar, rose, rings, sunburst, treemap, sankey and parallel at a panel's size;
-  calendar follows the heatmap. The zoom of linked and the candlestick waits for a reading: the
-  web's answers the pointer alone. Open (c101): a slider of two thumbs in cells, or the app's.
+- **Zoom** (c101): linked's and the candlestick's window as a slider of two thumbs in a row under
+  the last panel: the axis in `rule`, the window `rule-heavy` in `primary`, each end a `status-dot`
+  in `ring` and a Tab stop after the legend. The arrows move the end with focus a category, PageUp
+  and PageDown the window whole by its own width, Home and End the end to the axis's first or last
+  category; where the terminal reports the pointer, a drag on an end, on the window or across a
+  panel, and Ctrl and the wheel. The status line says the window (`Mon to Fri`, `words.to`); the app
+  holds the window the chart hands it. The web's zoom answers the pointer alone; in cells the keys
+  are its way.
+- **Calendar:** a heatmap of days in `shades`' four glyphs in `colors.value`'s token (`chart-2`),
+  the week from Monday. One month as a wall calendar: the weekdays' letters over seven columns, a
+  day four columns (its date in two, then two of its shade), weeks down, 34 columns. More months run
+  their weeks across: seven rows, the letters before them, the months' short names over them, a day
+  two columns (one where the weeks do not all fit at two); no lines between months. A day with no
+  figure is `missing`; the day under the pointer is said (`2026-03-04  runs 12`).
+- **Left out:** radar, rose, rings, sunburst, treemap, sankey and parallel at a panel's size.
 
 sokkel-ui's `BarGauge`, a stage-2 panel with no spec yet, reads in cells as a row a reading: the name,
 the track in the meter's track paint, the bar in `bar-levels` in its step color, the figure after it,
@@ -225,6 +237,7 @@ flat in both modes.
   panel and the moving averages, the fall a shade of its own without color. The zoom's window as the
   app gives it (ChartPanel::zoom, ChartZoom, in percent or by its first and last category): linked
   panels and the candlestick drawn and said for the categories in view alone, each value axis
-  fitting them, the moving averages read from the closes before the window too. Not drawn: the
-  zoom's slider and its keys, whose reading in cells is open (c101); calendar, which waits for a
-  month's reading in cells; and the kinds the cells note does not read at a panel's size.
+  fitting them, the moving averages read from the closes before the window too. Not drawn yet: the
+  zoom's slider and its keys, and the calendar, each as the cells note now reads it (c101, and the
+  calendar's reading of 2026-12-18); not drawn: the kinds the cells note does not read at a panel's
+  size.

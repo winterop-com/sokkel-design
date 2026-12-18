@@ -35,6 +35,13 @@ and `hooks/use-stored.ts`.
 `autoFocus` (on); `onOpenChange`; `defaultQuery`. `EmojiPickerPopover` adds `trigger` or `anchor`,
 `open`, `defaultOpen`, `onOpenChange`, `side` (`top`), `align` (`start`) and `closeOnPick` (on).
 
+**Where recent emoji are kept.** Without `recent` the picker keeps them, and the tone, under
+`storeKey` where its platform keeps an app's state between runs: the browser's storage on the web;
+in a native renderer, the toolkit's own store that is saved between runs (egui's persisted memory,
+saved where the app turns on eframe's persistence), never a temporary one the next run loses. A
+renderer whose platform keeps no state for it (a terminal) leaves them to the app, which holds
+`recent` and the tone and hears each change (sokkel-egui's proposal f28).
+
 **Lazy.** The data set loads the first time a picker is drawn (a popover's trigger starts it as the
 pointer reaches it or it takes focus), and keeps only the emoji the fonts draw as one colored glyph.
 The first drawing holds 400 emoji; the rest follow a frame later, at once when a key or a tab asks.

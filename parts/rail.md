@@ -159,13 +159,19 @@ label, description and keyword, and a body's title.
   rect the `Shell` gives it, and a width the reader drags is app state the `Shell` is told. A
   collapsed entry's name shows in the library's tooltip. As of ec82cfe a parent that is or holds
   the active entry starts unfolded, and one the active entry later moves to or into unfolds; the
-  unfolded set is kept inside the widget, with no `expanded` held from outside.
+  unfolded set is kept inside the widget, with no `expanded` held from outside. An entry's menu is
+  the library's `DropdownMenu` from its more button and its context form at the pointer on a
+  secondary click, the same `MenuItem`s in both, as the tree's row menu; the item chosen comes back
+  as a `RailAction` (the entry's id and the item's index) for the app to apply.
 
 ## In cells
 
 A terminal draws the four as the cells note says: a sentence title as written in muted ink from the
-entries' icon column; an unfolded parent's open icon in its icon's column with no chevron, and on a
-parent with a page of its own that column a stop of its own after the row; the active entry on its
+entries' icon column, the column a caps title starts in too; an unfolded parent's open icon in its
+icon's column with no chevron, and on a parent with a page of its own that column a stop of its own
+after the row, the status line saying the parent's label and what Enter does to it in words,
+`foldingRail.unfold` (Unfold) while folded and `foldingRail.fold` (Fold) while open, since a chevron
+glyph alone says a symbol, not a state (sokkel-tui's proposal c116); the active entry on its
 wash with no bar glyph; and an entry's menu from its more button (the ellipsis in the row's last
 three columns), a Tab stop after the entry, shown while the row has focus, hover or its menu open,
 Enter, Space or Down opening it under the row. A terminal's right button is its own, so there is no
@@ -173,7 +179,7 @@ right-click menu in cells: the more button is the menu's way, as in parts/tree's
 
 ## Where sokkel-egui differs today
 
-As of 7cd68d3, built. collapseWith as Rail::collapse_with(RailCollapse::Mark): the mark toggles in
+As of f8d12ea, built. collapseWith as Rail::collapse_with(RailCollapse::Mark): the mark toggles in
 both states, the drawer and a rail with no mark keep the head's control. A parent that is or holds
 the active entry starts unfolded, and one the active entry later moves to or into unfolds. A
 described entry takes its label and description line heights from the tokens (body and text.help),
@@ -183,7 +189,15 @@ Built since (to ebf2a56): unread dots, a collapsed parent's flyout, resizing by 
 strip, reordering by drag and Alt+arrows, and a pressed entry wearing the accent on its icon alone
 in the expanded and collapsed rail, the strip and the flyout. Built since (to 7cd68d3): the strip
 without labels (labels false) at the collapsed rail's size, each place an icon named in a tooltip,
-its foot stacked at the bottom, and the account's compact face in a strip's foot.
+its foot stacked at the bottom, and the account's compact face in a strip's foot. Built since (to
+f8d12ea), the app's own list's four options: a sentence title
+(`RailGroup::title_style(RailTitleStyle::Sentence)`), a parent's open icon (`RailEntry::open_icon`)
+with its fold button on a parent with a page of its own (`RailEntry::page(false)` for one without,
+folding on a press on its row), an entry's menu (`Rail::actions`, `MenuItem`s through
+`DropdownMenu` as the tree's row menu takes them, `rail.actions`, the same items on a secondary
+click, the chosen item a `RailAction`), and the wash alone (`RailActiveStyle::Wash`, in the flyout
+too); with them `RailEntry::text`, an entry with no mark (collapsed, its initial), and ArrowRight
+and ArrowLeft folding a parent from its row or one of its entries.
 
 - **Link home and expanded:** There is no markHref, so neither the head nor a strip's tile goes
   home; the unfolded set is kept inside the widget, with no expanded held from outside nor
@@ -191,7 +205,7 @@ its foot stacked at the bottom, and the account's compact face in a strip's foot
 
 ## Where sokkel-tui differs today
 
-As of 7f5db81, built, as the cells note says (open questions, C29), with no differences: the strip
+As of 7f5db81, partial, as the cells note says (open questions, C29): the strip
 with and without labels, the account's compact face, foot items stacked up from the foot row, the
 link home, and reordering on , and . in a group that reorders. Built since, with the pin at 1b8d8e7,
 the app's own list's four options: a sentence title (`RailTitleStyle::Sentence`), a parent's open
@@ -199,14 +213,9 @@ icon (`RailEntry::open_icon`) with its fold button on a parent with a page of it
 (`RailEntry::own_page`, `ShellApp::fold`), an entry's menu from its more button
 (`RailEntry::actions`, `ShellApp::rail_action`, `rail.actions`, no right-click), and the wash alone
 (`RailActiveStyle::Wash`); with them the rows' hover ground, the holding parent, and ArrowRight and
-ArrowLeft folding a parent. Its proposal c116 asks two readings: the sentence title stands in the
-entries' icon column, which is also the caps title's in cells, so "one column further in than a
-caps title" does not hold; and the fold button's state is said by the chevron of its state, as
-`words` has no word for it.
+ArrowLeft folding a parent. The sentence title stands in the entries' icon column, as the cells
+note now says (its proposal c116).
 
-## Not built yet: the app's own list
-
-sokkel-egui (as of ebf2a56) draws none of the four options yet: a group's `titleStyle:
-'sentence'`, a parent's `openIcon` with its fold button, an entry's menu (`actions`, its more
-button, words.actions, and a secondary click), and `activeStyle: 'wash'`. It is recorded in
-`renderers` and `drift`. sokkel-tui draws all four as of 7f5db81.
+- **The fold button's state in words:** As of 7f5db81, the status line says the parent's label and
+  the chevron of its state (`chevron-down` open, `chevron-right` folded), a symbol rather than a word;
+  the cells note asks for Unfold or Fold (`foldingRail.unfold`, `foldingRail.fold`) (c116).

@@ -45,6 +45,11 @@ the raised tile, the current on the accent (reverse video without color). The te
 keep their rows undrawn. Where the stage is short the rows between steps go first (sokkel-tui's
 proposal c110).
 
+The current step is marked for a reader in words, not by its tile alone: in a deck the status line
+says it while the deck has focus, deck's `stepOf` after the slide (`Slide 3 of 8: The plan. Step 2
+of 4`), the terminal's form of `aria-current`; a steps slide given its own step outside a deck
+offers the same words for the status line, which the app says while what shows the slide has focus.
+
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
@@ -60,11 +65,19 @@ proposal c110).
   headline, then the steps as a list inside the stage's group, each item its words (the tile's
   number is the list's own), the current one marked as the current step (AccessKit's aria-current
   step); steps to come hidden in their places are left out.
-- sokkel-tui, as of 6c966a1: built. As its cells note reads it (c110): StepsSlide, the header, then
+- sokkel-tui, as of 7f5db81: partial. As its cells note reads it (c110): StepsSlide, the header, then
   each step's tile a row of number cells (56 px of the canvas, 44 past four steps, and a column each
   side of the number at least) on the item's middle row, done on steps-slide.base.rest.tile and the
   current on steps-slide.base.current.tile, its text bold 24 px (20) on in
   steps-slide.base.rest.text, wrapped; steps to come in the paints' faded later forms, or hidden in
   their places (StepsLater::Hidden); without color the current tile in reverse video and steps to
   come dim; the items 16 px (12) apart, none where the stage is short; the step from the deck, or
-  step(); outside a deck every step done.
+  step(); outside a deck every step done. In a deck the current step is said in the status line by
+  the deck (Deck::tip, Step 2 of 4). Not yet: a slide given its own step outside a deck offers no
+  words for it.
+
+## Where sokkel-tui differs today
+
+- **The current step outside a deck:** As of 7f5db81, a StepsSlide given its own step (step())
+  outside a deck marks the current step by its accent tile (reverse video without color) alone, and
+  offers no words for the status line; in a deck Deck::tip says it (Step 2 of 4).
