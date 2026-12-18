@@ -191,13 +191,22 @@ its foot stacked at the bottom, and the account's compact face in a strip's foot
 
 ## Where sokkel-tui differs today
 
-As of 5341188, built, as the cells note says (open questions, C29), with no differences: the strip
+As of 7f5db81, built, as the cells note says (open questions, C29), with no differences: the strip
 with and without labels, the account's compact face, foot items stacked up from the foot row, the
-link home, and reordering on , and . in a group that reorders.
+link home, and reordering on , and . in a group that reorders. Built since, with the pin at 1b8d8e7,
+the app's own list's four options: a sentence title (`RailTitleStyle::Sentence`), a parent's open
+icon (`RailEntry::open_icon`) with its fold button on a parent with a page of its own
+(`RailEntry::own_page`, `ShellApp::fold`), an entry's menu from its more button
+(`RailEntry::actions`, `ShellApp::rail_action`, `rail.actions`, no right-click), and the wash alone
+(`RailActiveStyle::Wash`); with them the rows' hover ground, the holding parent, and ArrowRight and
+ArrowLeft folding a parent. Its proposal c116 asks two readings: the sentence title stands in the
+entries' icon column, which is also the caps title's in cells, so "one column further in than a
+caps title" does not hold; and the fold button's state is said by the chevron of its state, as
+`words` has no word for it.
 
 ## Not built yet: the app's own list
 
-sokkel-egui (as of ebf2a56) and sokkel-tui (as of 5341188) draw none of the four options yet: a
-group's `titleStyle: 'sentence'`, a parent's `openIcon` with its fold button, an entry's menu
-(`actions`, its more button, words.actions, and in egui a secondary click), and `activeStyle: 'wash'`.
-Each is recorded in `renderers` and `drift`.
+sokkel-egui (as of ebf2a56) draws none of the four options yet: a group's `titleStyle:
+'sentence'`, a parent's `openIcon` with its fold button, an entry's menu (`actions`, its more
+button, words.actions, and a secondary click), and `activeStyle: 'wash'`. It is recorded in
+`renderers` and `drift`. sokkel-tui draws all four as of 7f5db81.
