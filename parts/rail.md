@@ -167,8 +167,11 @@ label, description and keyword, and a body's title.
 ## In cells
 
 A terminal draws the four as the cells note says: a sentence title as written in muted ink from the
-entries' icon column; an unfolded parent's open icon in its icon's column with no chevron, and on a
-parent with a page of its own that column a stop of its own after the row; the active entry on its
+entries' icon column, the column a caps title starts in too; an unfolded parent's open icon in its
+icon's column with no chevron, and on a parent with a page of its own that column a stop of its own
+after the row, the status line saying the parent's label and what Enter does to it in words,
+`foldingRail.unfold` (Unfold) while folded and `foldingRail.fold` (Fold) while open, since a chevron
+glyph alone says a symbol, not a state (sokkel-tui's proposal c116); the active entry on its
 wash with no bar glyph; and an entry's menu from its more button (the ellipsis in the row's last
 three columns), a Tab stop after the entry, shown while the row has focus, hover or its menu open,
 Enter, Space or Down opening it under the row. A terminal's right button is its own, so there is no
@@ -202,7 +205,7 @@ and ArrowLeft folding a parent from its row or one of its entries.
 
 ## Where sokkel-tui differs today
 
-As of 7f5db81, built, as the cells note says (open questions, C29), with no differences: the strip
+As of 7f5db81, partial, as the cells note says (open questions, C29): the strip
 with and without labels, the account's compact face, foot items stacked up from the foot row, the
 link home, and reordering on , and . in a group that reorders. Built since, with the pin at 1b8d8e7,
 the app's own list's four options: a sentence title (`RailTitleStyle::Sentence`), a parent's open
@@ -210,7 +213,9 @@ icon (`RailEntry::open_icon`) with its fold button on a parent with a page of it
 (`RailEntry::own_page`, `ShellApp::fold`), an entry's menu from its more button
 (`RailEntry::actions`, `ShellApp::rail_action`, `rail.actions`, no right-click), and the wash alone
 (`RailActiveStyle::Wash`); with them the rows' hover ground, the holding parent, and ArrowRight and
-ArrowLeft folding a parent. Its proposal c116 asks two readings: the sentence title stands in the
-entries' icon column, which is also the caps title's in cells, so "one column further in than a
-caps title" does not hold; and the fold button's state is said by the chevron of its state, as
-`words` has no word for it.
+ArrowLeft folding a parent. The sentence title stands in the entries' icon column, as the cells
+note now says (its proposal c116).
+
+- **The fold button's state in words:** As of 7f5db81, the status line says the parent's label and
+  the chevron of its state (`chevron-down` open, `chevron-right` folded), a symbol rather than a word;
+  the cells note asks for Unfold or Fold (`foldingRail.unfold`, `foldingRail.fold`) (c116).

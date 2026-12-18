@@ -100,6 +100,60 @@ and sokkel-tui's c114 (CHANGELOG, contract 0.43.0). The other questions settled 
 - A deck's presenter notes are at `text.base` (the code's), the reason in deck's anatomy.
 - A steps slide's current step reaches a screen reader (`aria-current="step"` on the web).
 
+### 12. The second round under decision 11 (2026-12-18)
+
+Delegated by the owner and decided by decision 11's rule: sokkel-tui's proposals c96 (item 4), c101,
+c115 and c116, sokkel-egui's f28, f88 and f89, the chart's calendar in cells, and two records the
+last round left open.
+
+- **c96, item 4: accepted.** The contract ships the JSON Schema 2020-12 meta-schema as
+  `vendor/json-schema-2020-12.json`, sokkel-ui's `JSON_SCHEMA_2020_12` written out by `resolve.ts`
+  from the pinned commit and held by `--check`, so every renderer's code editor checks a schema
+  against the same copy (`THIRD_PARTY_NOTICES.md`, BSD 3-Clause). sokkel-tui's copy is the same.
+  sokkel-egui's editor checks nothing for the dialect where the app answers none, which the spec
+  already asked: its code editor is partial.
+- **c101: accepted.** The zoom of linked and the candlestick is in cells a slider of two thumbs under
+  the last panel, each end a Tab stop, the arrows moving it a category, PageUp and PageDown the
+  window whole by its width, Home and End to the axis's ends, the pointer where the terminal reports
+  it; the status line says the window. The web binds no key to its zoom; in cells the keys are its
+  way. The window stays the app's (`parts/chart`'s cells note).
+- **The chart's calendar in cells: settled.** A heatmap of days in `shades` in `colors.value`'s token:
+  one month a wall calendar (a day four columns, its date then two of its shade), more months their
+  weeks across (a day two columns, one where they do not fit), the names of weekdays and months from
+  the renderer's locale library, the day under the pointer said.
+- **c115: accepted** as recommended. A toned zone's and cone's wash is a variant per tone (friend,
+  hostile, neutral, unknown, pending, primary), resolved with its flat form over `card`, as C28
+  settled picture zones'; a cone is one wash, its nearest band's, whatever `bands`; glows, the
+  selected zone's halo, a link's casing and the sweep's glow are not drawn in cells and a layer
+  without them is built (principle 21); widths are light and heavy box lines; the flow is comets of
+  two cells on the app's clock; opacity draws the layer whole above 0 and not at 0. A color the app
+  gives lays no wash. sokkel-tui's `Link`, `Zone` and `Cone` gain fields for it (the primary tone,
+  `colors`, `group`, the flow's `rate`), a change that breaks code building them field by field:
+  the release that carries it moves the train to the next minor (decision 3). No release now.
+- **c116: the column accepted, the glyph not.** The sentence title stands in the entries' icon
+  column, the caps title's column in cells too; the parenthetical is gone. The fold button's state
+  said by a chevron glyph gives a reader a symbol, not a state, so the status line says what Enter
+  does in words, `foldingRail.unfold` (Unfold) or `foldingRail.fold` (Fold), from the catalog; until
+  sokkel-tui says them its rail is partial.
+- **f28: settled, spec text only.** Without `recent`, the emoji picker keeps them where its platform
+  keeps an app's state between runs: the browser's storage, or a native toolkit's persisted store
+  (egui's persisted memory, saved where the app turns on eframe's persistence), never a temporary
+  one; a renderer with nowhere to keep them (a terminal) leaves them to the app. sokkel-egui's drift
+  (temporary data) stands.
+- **f88: accepted.** The loading and failed states are where the scene stands, the engine's on the
+  web or the app's where the engine is compiled in. The failed word should name the view rather
+  than the engine (`The 3D view could not be loaded.`, as `map.failed` names the map): that lands in
+  sokkel-ui's catalog first and then the pin; until then every renderer says the catalog's.
+- **f89: accepted.** The rotate tool's view ring (`viewRing`, `warning/25`, as the web's
+  `activeTransparent`) and its free ring (`freeRing`, `muted-foreground`) are named pieces with
+  paints. The web's free ring is three.js's own gray, which `setColors` does not reach: a gray
+  outline a reader sees the same, said in rendererSpecific.
+- **parts/section, sokkel-egui: partial.** The section is no region labelled by its heading for a
+  screen reader: a reader gets less, so the drift keeps the part partial.
+- **parts/steps-slide, sokkel-tui: partial.** In a deck the deck's status line says the step
+  (`Step 2 of 4`), the terminal's form of the mark; a slide given its own step outside a deck offers
+  no words for it.
+
 ## Findings that need a call
 
 These were found while writing the specs. Nothing was changed.

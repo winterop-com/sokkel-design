@@ -234,9 +234,12 @@ The cells note in `code-editor.json`, from sokkel-tui's proposal c33 (open quest
   document where the pattern can match a line break (`\s`, `\W`, `\D`, `\n`, `\r`, `[^`), else a
   line at a time; a match across lines drawn on `searchMatch` in each line's part of it. The query's
   and the replacement's `\n`, `\r`, `\t` and `\\` are the characters they name.
+- **The 2020-12 dialect** (c96): a document naming it that the app answers none for is checked
+  against the copy of the meta-schema the contract ships, `vendor/json-schema-2020-12.json`
+  (sokkel-ui's `JSON_SCHEMA_2020_12`, written by `resolve.ts` from the pinned commit), so every
+  renderer checks against the same one.
 - **Open** (c96): a word of its own for the `oneOf` more than one branch passes; whether the pauses
-  become values the contract names; whether the contract ships the 2020-12 meta-schema as a file a
-  renderer pins. (c108): whether `offsets` name the unit each renderer counts, as the web's are
+  become values the contract names. (c108): whether `offsets` name the unit each renderer counts, as the web's are
   UTF-16 code units and a Rust renderer's bytes of UTF-8.
 
 ## Renderer notes
@@ -250,7 +253,12 @@ The cells note in `code-editor.json`, from sokkel-tui's proposal c33 (open quest
 
 ## Where sokkel-egui differs today
 
-As of 1a87987 there is no code editor.
+As of ebf2a56, partial: built but for the 2020-12 dialect.
+
+- **The 2020-12 dialect without the app's answer:** With no answer for the dialect's own address
+  nothing is checked: the editor's checker reaches for no meta-schema, though the crate carries
+  sokkel-ui's (`json_schema_2020_12`) for an app to give as `schema`. The contract's copy is
+  `vendor/json-schema-2020-12.json` (c96).
 
 ## Where sokkel-tui differs today
 
@@ -317,7 +325,7 @@ bytes, where the web's count UTF-16 units. As of 6c966a1: \d, \w, \b and their o
 ASCII, as ECMAScript's RegExp without the u flag reads them (in a class too, \w without the Kelvin
 sign and the long s where case does not match). A document naming the 2020-12 dialect that the app
 answers none for checked against sokkel-ui's flattened JSON_SCHEMA_2020_12 (json_schema_2020_12,
-carried until the contract ships one, c96), the checker following $dynamicRef and reading
+the same copy as the contract's vendor/json-schema-2020-12.json, c96), the checker following $dynamicRef and reading
 propertyNames and the uri, uri-reference and regex formats.
 
 ## Folding's keys

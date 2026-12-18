@@ -14,12 +14,16 @@ pins (open questions, D1). The TypeScript scripts run with bun and need no insta
   Every combination a spec paints is resolved, whether or not its `states` lists it.
   From the same commit it writes `messages/en.json`: every package's English catalog
   (`packages/<package>/messages/en.json`) as one, each word's ICU message by its id, which the
-  specs' `messages` name and `check.py` holds them to.
+  specs' `messages` name and `check.py` holds them to; and `vendor/json-schema-2020-12.json`, the
+  JSON Schema 2020-12 meta-schema flattened into one object as sokkel-ui carries it
+  (`JSON_SCHEMA_2020_12`), the copy every renderer's code editor checks a schema against
+  (`THIRD_PARTY_NOTICES.md`).
   - `bun scripts/resolve.ts`: from the pinned commit, fetched over git into `.sokkel-ui/` (ignored).
   - `bun scripts/resolve.ts --ref main`: moves the pin to a branch, tag or commit, then resolves.
   - `bun scripts/resolve.ts --from ../sokkel-ui`: from a sokkel-ui checkout as it stands, its
     uncommitted changes included; the pin is left as it is.
-  - `--check` with either: fails when the file is not what the tokens and the specs make.
+  - `--check` with either: fails when the file is not what the tokens and the specs make, or the
+    catalog or the meta-schema is not the commit's.
   It fails on a token it cannot settle that `index.json`'s `tokens.cssOnly` does not list.
 - `verify-colors.ts --from <sokkel-ui>`: draws the checkout's generated CSS (`bun run tokens` there)
   in Chromium and compares every color token, every elevation and every paint's colors in the
