@@ -68,19 +68,19 @@ places, is open (sokkel-tui's proposal c68).
 ## Where each renderer stands
 
 - sokkel-ui: built (preview), with input-otp's one input under the places.
-- sokkel-egui, as of 586f905: partial. OneTimeCodeField: the field's label, hint, description, help
-  and the required star over the places, density.control square in the code face at text.base, a
-  group's places sharing their edges with its ends rounded by radius-control, groups 8 apart with a
-  dash between, the row wrapping between groups; the active place in ring with a 3 ring at 50
-  percent and a blinking caret while it is empty; length, groups and characters, a character not
-  taken not typed; one focus stop reading the typing, an IME's commit and a paste into the places,
-  its caret kept at the code's end, Backspace taking the last; a paste taken whole when each of its
-  characters is, spaces left out, and refused otherwise; complete answers onComplete; error and issues said under the places, or behind the mark
+- sokkel-egui, as of 0b26f25: built. OneTimeCodeField: the field's label, hint, description, help
+  and the required star, or with required_mark the word after the label, over the places,
+  density.control square in the code face at text.base, a group's places sharing their edges with
+  its ends rounded by radius-control, groups 8 apart with a dash between, the row wrapping between
+  groups; the active place in ring with a 3 ring at 50 percent and a blinking caret while it is
+  empty; length, groups and characters, a character not taken not typed; one focus stop reading the
+  typing, an IME's commit and a paste into the places, its caret kept at the code's end, Backspace
+  taking the last; a paste taken whole when each of its characters is, its separators left out (any
+  space, the hyphen, the dashes U+2010 to U+2015 and the minus sign, code_from_paste), and refused
+  otherwise; complete answers onComplete; error and issues said under the places, or behind the mark
   (issues_marked), every place edged critical while a critical issue stands; reason shutting it,
   saying why on hover, focus and a tap and as its description; enabled and auto_focus. No
-  one-time-code hint or number pad is asked of the platform (proposal f13). Not yet: requiredMark
-  word (a required field shows the star alone); a paste's dashes left out.
-  - **A paste's dashes:** Only the spaces are left out, so a code pasted as 123-456 is refused.
+  one-time-code hint or number pad is asked of the platform (proposal f13).
 - sokkel-tui, as of f6995f7: built. As its cells note reads it (c68): a place its character centered
   in 3 columns, a group 4n + 1 columns with the places' shared edges, the minus between groups,
   wrapping between them; the active place's edges in ring (critical while invalid), reverse video
