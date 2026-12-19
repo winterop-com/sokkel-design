@@ -179,7 +179,7 @@ right-click menu in cells: the more button is the menu's way, as in parts/tree's
 
 ## Where sokkel-egui differs today
 
-As of 53abe43, built. collapseWith as Rail::collapse_with(RailCollapse::Mark): the mark toggles in
+As of 82ee4f5, built. collapseWith as Rail::collapse_with(RailCollapse::Mark): the mark toggles in
 both states, the drawer and a rail with no mark keep the head's control. A parent that is or holds
 the active entry starts unfolded, and one the active entry later moves to or into unfolds. A
 described entry takes its label and description line heights from the tokens (body and text.help),
@@ -202,11 +202,9 @@ under the head while they are taller than the rail (an egui ScrollArea; the head
 foot stays under them, 12 under the last group inside the scroller, over a body they take at most
 half the rail, the body the rest; a strip with labels the same, as of 53abe43), and the shell's rail
 mode narrows the rail (RailMode::Collapsed) with its mark widening it for the reader, and takes the
-phone's tab bar's places from it (PhoneNav::Tabs, patterns/shell).
-
-- **Link home and expanded:** There is no markHref, so neither the head nor a strip's tile goes
-  home; the unfolded set is kept inside the widget, with no expanded held from outside nor
-  onExpandedChange.
+phone's tab bar's places from it (PhoneNav::Tabs, patterns/shell). Built since (to 82ee4f5): markHref
+as Rail::home, the head's mark and name and a strip's tile one link home; expanded and
+onExpandedChange as Rail::expanded, held by the app.
 
 ## Where sokkel-tui differs today
 

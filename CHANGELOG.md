@@ -12,6 +12,15 @@ own (D4); a change to a part is a line here under its name.
   dashboard panels' `decimals` setting it to one step of the last place written. Its drift entries
   minStep and decimals' least step are removed; sokkel-egui's and sokkel-tui's stay.
 
+- filter-bar: sokkel-egui as of 82ee4f5 (its PR 140): the fields menu and a set's values always
+  hold their search, and a chip removed by its keys gives the focus to the next chip, or to Add
+  after the last. Its drift entries search past eight rows only and focus after a keyboard remove are
+  removed, with the part's prose's three older sokkel-egui differences (all built since).
+- filter-chip: sokkel-egui built as of 82ee4f5 (its PR 140): order picked and an option's row drawn
+  by the app. Its drift entry no order picked, no option row is removed; the part has none left.
+- rail: sokkel-egui built as of 82ee4f5 (its PR 140): markHref as a link home on the head's mark and
+  name and a strip's tile, and expanded with onExpandedChange held by the app. Its drift entry link
+  home and expanded is removed; the part has none left.
 - alert-ticker: sokkel-egui moves on every interval with motion off, as the spec asks (as of a917ce2).
   Its drift entry reduced motion (holds still) is removed; the one on the system's setting stays.
 - board-item-panel: sokkel-egui built as of 8aa9603 (its PR 138): the description wraps as
