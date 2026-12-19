@@ -7,6 +7,10 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- call-bar: sokkel-egui as of e97984e (its PR 137): the tray gives its first reaction the focus as it
+  opens, however it was opened, a press too, the ring shown only under keyboard focus. Its drift
+  entry tray focus, kept by decision 14, is removed; the part has none left.
+
 - chart: `minStep`, the least step between the value axis' ticks and grid lines, kept where charts
   share one scale, and a two-axis chart's `axes.left` and `axes.right` each take their own. With 1, a
   value axis over counts from 0 to 1 ticks at 0 and 1, never at 0.2, 0.4 and on. sokkel-ui (as of
