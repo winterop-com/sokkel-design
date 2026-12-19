@@ -183,6 +183,11 @@ sokkel-ui adds them under the real title, from the fixtures in `specimens.json`.
 | Charts/Frame/Legend list | full | the legend as a wrapped row, one series switched off: hollow swatch, struck label, 60 percent |
 | Charts/Frame/Legend table | full | the legend as a table of each series' min, max, avg and current |
 | Patterns/Dashboard panels/Time series | full | lines over fading areas, percentiles with a dashed threshold line in critical and a legend table, stacked areas, and steps |
+| Patterns/Dashboard panels/Variables bar | full | variables as labeled chips, two choosing from a list and one a toggle, then the range and the refresh at the bar's end |
+| Patterns/Dashboard panels/Time range | full | the picker open: presets with the chosen one on secondary, the custom column over two months, Apply waiting |
+| Patterns/Dashboard panels/Range with times | full | a custom span with times: its ends in primary, the days between on muted, Start time and End time, Apply ready |
+| Patterns/Dashboard panels/Range limits | full | max and maxDays: the longer presets turned off, the longest words, the days after max shut |
+| Patterns/Dashboard panels/Rows | full | an open row over its dense grid of tiles; a collapsed row with its count |
 | Charts/Scorecard/Solid | pair | thresholdLegend as one strip (bar layout) under a scorecard |
 | Patterns/Feedback/Banner | full | a critical banner with actions and the dismiss, a warning one, and an info one with actions: each tone's wash, its rule under it and its ink |
 | Patterns/Feedback/Problem | pair | problems with a title, a detail with code, the technical words folded away, and actions |
@@ -219,6 +224,9 @@ sokkel-ui adds them under the real title, from the fixtures in `specimens.json`.
 | Patterns/Cards/Plain | full | item cards at rest: title, description, meta |
 | Patterns/Cards/Selectable | pair | item cards to choose from, one chosen |
 | Patterns/Drag and drop/Sortable grid | pair | a grid of tiles in the reader's order |
+| Patterns/Drag and drop/Dashboard | full | arranging: each panel in its dashed outline, the grip, size and remove in its head |
+| Patterns/Drag and drop/Widget palette | full | the palette over the arranged grid, the dashed end after the last panel |
+| Patterns/Drag and drop/Edit mode | pair with Edit pressed | Reset shut at the default, Cancel and Done, the panels arranged with configure |
 | Patterns/Prompt dialog/Open | full | the prompt asking for one value, open |
 | Patterns/Prompt dialog/Validation | pair | the prompt refusing a value, its message under the field |
 | Patterns/Prompt dialog/Secret | pair | the prompt asking for a secret, its value hidden |

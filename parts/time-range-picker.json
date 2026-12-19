@@ -114,7 +114,7 @@
     "states": {
         "rest": {"means": "The trigger naming the range."},
         "open": {
-            "means": "The popover open at the trigger's end, focus on the chosen preset.",
+            "means": "The popover open at the trigger's end, focus on the chosen preset, or on the first while the range is a custom span.",
             "reached": "a press on the trigger, open, or defaultOpen"
         },
         "hover": {
@@ -182,7 +182,7 @@
     "keyboard": [
         {
             "keys": ["Enter", "Space"],
-            "does": "Opens the popover, focus on the chosen preset.",
+            "does": "Opens the popover, focus on the chosen preset, or on the first while the range is a custom span.",
             "when": "the trigger has focus"
         },
         {
@@ -254,7 +254,7 @@
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "The popover is Base UI's Popover, its initial focus the chosen preset; the calendar is react-day-picker in range mode, loaded with its date library when the trigger is first pointed at or focused, and the time fields with it when times is on.",
+            "The popover is Base UI's Popover, its initial focus the chosen preset (with none chosen, the first tabbable, the first preset); the calendar is react-day-picker in range mode, loaded with its date library when the trigger is first pointed at or focused, and the time fields with it when times is on.",
             "A preset turned off keeps aria-disabled rather than disabled, so it stays in the Tab order and a screen reader hears why (aria-describedby the longest span).",
             "presetSpan gives the days a preset covers (its own from and to, or its days ending on today, or on max where that falls before it), presetFits whether they keep to the limits, rangeFits whether a span does and closedDays the days the calendar shuts; an app resolves an applied preset to the same days with presetSpan.",
             "The calendar's own max counts nights, so maxDays 14 is given as 13."

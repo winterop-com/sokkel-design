@@ -114,7 +114,12 @@
             "radiusMax": 10
         },
         "end": {"gap": 6, "icon": 16, "text": "text.sm", "radius": "radius-surface"},
-        "preview": {"padX": 12, "padY": 10, "text": "text.sm", "radius": "radius-surface"}
+        "preview": {
+            "padX": 12,
+            "padY": 10,
+            "radius": "radius-surface",
+            "note": "Its text in the preview's paint (text.sm at weight 450)."
+        }
     },
     "layout": {
         "aimWidth": {"value": 2, "note": "The landing line's width."},
