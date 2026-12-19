@@ -58,4 +58,5 @@ A terminal has no file picker: add asks the app for files, which may offer a pat
 
 ## Where sokkel-egui differs today
 
-As of 1a87987 there is no message composer.
+As of 8aa9603, built (since 52bb81b), the empty Send and its chevron in muted-foreground. Nothing
+differs.
