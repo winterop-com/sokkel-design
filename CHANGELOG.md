@@ -7,6 +7,23 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- one-time-code-field, phone-number, code-readout, countdown, swatch-picker, reference-field and
+  schema-form leave preview: they are stable, their sizes, paints, effects and layout checked
+  against sokkel-ui's components (its `parts.test`). Every renderer had built each of them with no
+  drift left.
+- code-readout, countdown and swatch-picker: their medium weight is the one sokkel-ui draws. Its
+  `font-medium` is the `font-weight-medium` token, 450, where the specs read it as 500.
+  code-readout: the expired word 450. countdown: the time 450. swatch-picker: the chosen name 450.
+  Nothing changes on screen: sokkel-egui draws the token already (`Weight::Medium`), and a cell
+  draws neither 450 nor 500 bold.
+- reference-field: the clear and pick buttons gain the `hover` state sokkel-ui and sokkel-egui
+  draw: washed in `hover`, the glyph in `foreground`. The buttons stand on `field`. A disabled field
+  is on `input/50` at `disabled-opacity` with the cursor `not-allowed`, as sokkel-ui and
+  sokkel-egui draw it. The field's ink stays `foreground`, as the other fields' and sokkel-egui's:
+  sokkel-ui's field set none of its own and took the ink of what held it, which on a popover in some
+  themes is not foreground; its field now sets it.
+- swatch-picker: `disabled` states its effect, as sokkel-ui draws it: `disabled-opacity` and the
+  cursor `not-allowed` on each tile.
 - The field and money parts leave preview: number-field, money-field, money-choice-field, money,
   line-items, slider-field, vector-field, property-row and segmented are stable, their sizes,
   paints, effects and layout checked against sokkel-ui (its `parts.test`). Every renderer had built

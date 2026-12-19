@@ -1,7 +1,5 @@
 # Schema form
 
-Status: preview. Specified in full, as it stands with the inline layout and the widgets this round adds; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting the new parts of it.
-
 A form drawn from a JSON Schema: a field for each property in the schema's order, labeled by its title (or its key in mono), its description as help, checked against the schema as it is filled in, each issue said by a colored edge and a mark at the end of its input. Strings, numbers, choices, switches, nested objects, lists, records, sets of choices, maps of scalars and choices of scalar types each get a control; anything else is edited as JSON. Some fields take a built-in widget the schema picks (a vector, a color, a slider, a reference). It lays its fields out as a form's grid, or as an inspector's compact rows. The structured spec is [`schema-form.json`](schema-form.json).
 
 Sources: sokkel-ui `packages/core/src/components/schema/SchemaForm.tsx`, `packages/core/src/components/schema/SchemaForm.shared.ts`, `packages/core/src/components/schema/MapField.tsx`, `packages/core/src/components/schema/issues.ts`.
