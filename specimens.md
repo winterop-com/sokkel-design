@@ -227,6 +227,16 @@ sokkel-ui adds them under the real title, from the fixtures in `specimens.json`.
 | Patterns/Data/Dense | pair | size sm in a narrow inspector |
 | Patterns/States/Unfoldable | full | rows that unfold to their detail, one open |
 | Primitives/Inputs/Choice list/Described | full | choices with a description under each, one chosen |
+| Primitives/Inputs/Checkbox field/Plain | full | boxes with their labels, one ticked, one disabled |
+| Primitives/Inputs/Checkbox field/List | full | a titled list of boxes, each with a line under its label |
+| Primitives/Inputs/Checkbox field/Colored | pair | toggles with kind color dots, the label quiet while unticked |
+| Primitives/Inputs/Checkbox field/Steps | pair | a checklist, the done step struck through and quiet |
+| Primitives/Inputs/Checkbox field/Shut | pair; with focus | boxes shut with a reason, said in the tooltip on focus |
+| Primitives/Inputs/Checkbox field/Critical | full | the acknowledgement a destructive step waits on |
+| Primitives/Inputs/Checkbox/Variants | full | the bare box unchecked, checked, indeterminate, with a label |
+| Primitives/Inputs/Switch field/Plain | full; with focus | settings on and off, a help mark with keyboard focus |
+| Primitives/Inputs/Switch field/Reason | full | settings shut with a reason under the label |
+| Primitives/Inputs/Switch/Variants | full | the bare switch off and on, at md and sm |
 | Patterns/API link/Methods | full | an API path under each method |
 | Patterns/Validation/Counts | full | issue counts: errors, warnings, both |
 | Patterns/Server menu/Up | full | the server menu closed, the server up |
