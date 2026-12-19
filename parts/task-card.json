@@ -37,17 +37,23 @@
     },
     "standsOn": {"default": "background"},
     "options": {
-        "title": {"type": "node", "does": "What the task is: Follow, Investigate, Report."},
+        "title": {
+            "type": "node",
+            "does": "What the task is: Follow, Investigate, Report. A renderer may take it as text, as it may each end's name: the spec names no control in them (Tab reaches the actions alone), so a reader sees and hears the same words (open questions, decision 15)."
+        },
         "code": {"type": "text", "does": "Its id."},
         "state": {
             "values": ["pending", "executing", "paused", "done", "failed"],
             "does": "Its state, as a chip in its tone."
         },
-        "startedAt": {"type": "text", "does": "When it started; the elapsed time counts from here."},
-        "endedAt": {"type": "text", "does": "When it ended; the elapsed time stops here."},
+        "startedAt": {
+            "type": "instant",
+            "does": "When it started, an instant (absolute time, read as each platform holds one: a Date, milliseconds since the epoch or an ISO 8601 instant on the web, milliseconds since the epoch in egui); the elapsed time counts from here (open questions, decision 15)."
+        },
+        "endedAt": {"type": "instant", "does": "When it ended, an instant; the elapsed time stops here."},
         "now": {
-            "type": "text",
-            "does": "The moment it counts to while it runs; without it, a shared clock while executing."
+            "type": "instant",
+            "does": "The instant it counts to while it runs; without it, a shared clock while executing."
         },
         "elapsed": {"type": "number", "does": "Its elapsed time in ms, in place of startedAt."},
         "from": {"type": "node", "does": "Who or what does it: a name and a glyph."},
@@ -113,12 +119,11 @@
         "to": "What it is done to.",
         "actions": "The actions' labels and the confirm's question."
     },
-    "drift": [
-        {
-            "renderer": "sokkel-egui",
-            "what": "times",
-            "spec": "startedAt, endedAt and now as times (a date, ms or ISO 8601 text).",
-            "today": "As of 7b1be9c, started_at, ended_at, now and elapsed are milliseconds (i64), as Freshness takes them; the title, from and to are plain text rather than any node."
-        }
-    ]
+    "rendererSpecific": {
+        "sokkel-egui": [
+            "TaskCard::started_at, ended_at, now and elapsed take milliseconds (i64), as Freshness and Countdown take an instant; an app holding one as text parses it.",
+            "The title and each end's name are text (TaskCard::new's title, TaskEnd::new), each end's glyph a Lucide icon in a color or a TrackGlyph (TaskEnd::glyph, TaskEnd::track)."
+        ]
+    },
+    "drift": []
 }

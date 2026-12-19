@@ -27,7 +27,7 @@ Sources: sokkel-ui `packages/core/src/components/Kiosk.tsx`.
 - `title`: What the wall shows.
 - `clock`: The time, drawn large at the head's end.
 - `actions`: Quiet buttons at the head's end, before the clock.
-- `figures`: A row of counters under the head, each a stat.
+- `figures`: A row of counters under the head, each a stat. A renderer may take the stats themselves rather than a node and lay them out as the anatomy says: the tiles a reader sees are the same, and what is not a stat goes on the stage, the aside or the foot (open questions, decision 15).
 - `children`: The stage: what fills the room left, such as a map.
 - `aside`: Beside the stage in a wide room, under it in a narrow one.
 - `asideWidth` (`sm`, `md`, `lg`): The aside's width beside the stage: 256, 320 or 384.

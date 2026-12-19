@@ -16,7 +16,7 @@ Sources: sokkel-ui `packages/core/src/components/calendar/RepeatField.tsx`, `pac
 
 ## Options
 
-- `value`: The rule (its frequency, interval, weekdays, last day or count), or null for an event that does not repeat; held from outside with onValueChange.
+- `value`: The rule (its frequency, interval, weekdays, last day or count), or null for an event that does not repeat; held from outside with onValueChange. A renderer holds the rule in its platform's own types (its last day and the first as days, the interval a whole number, 1 for every one), and its repeat module may give the days a rule falls on, the app putting the first start's time of day on them: the field a reader sees and what it can choose are the same (open questions, decision 15).
 - `first`: The event's first start, which the ready rules are named from.
 - `weekStartsOn` (`0` or `1`; `"1"` by default): The weekday the toggles and the last day's calendar start on: 1 for Monday, 0 for Sunday.
 - `today`: The day the last day's calendar marks as today.

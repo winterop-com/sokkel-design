@@ -16,7 +16,7 @@ Sources: sokkel-ui `packages/core/src/components/ui/tooltip.tsx` (`Tooltip`, `To
 
 | Piece | What it is |
 |---|---|
-| trigger | The control it speaks for; below 768 it takes a finger's hit area, centered, keeping its drawn size. The hit area is the trigger's own, given by the part that draws it (parts/button and the other parts that draw a trigger), not something the tooltip adds |
+| trigger | The control it speaks for; below 768 it takes a finger's hit area, centered, keeping its drawn size. The hit area is the trigger's own, given by the part that draws it (parts/button and the other parts that draw a trigger), not something the tooltip adds. The web's `TooltipTrigger` gives one to an element the app hands it; where a tooltip is laid on its trigger after the trigger was drawn and sensed, as in immediate mode, it cannot, and a trigger the app draws itself takes its finger hit area as the library's own controls do (open questions, decision 15) |
 | box | The line on the `foreground` ground in the `background` ink, as wide as its words up to 320, then wrapping; above the trigger by default, 6 away, centered, so the arrow clears the trigger |
 | arrow | A 10 square turned 45 degrees at the box's edge toward the trigger, in the box's ground |
 | keys | A key cap after the words, on a wash of the background over the box |
@@ -83,7 +83,7 @@ which never say anything said nowhere else.
   so it cannot widen what the trigger takes; the library's controls take a finger on a phone
   themselves (proposal f2).
 
-## Where sokkel-egui differs today
+## Where sokkel-egui stands
 
 As of d501ba6, built. Drawn: the inverted box (12 by 6, radius-md, text.help, at most 320) 6 from
 its trigger, its arrow a 10 square turned 45 degrees in tooltip.base.rest.arrow's ground, its center
@@ -91,8 +91,4 @@ its trigger, its arrow a 10 square turned 45 degrees in tooltip.base.rest.arrow'
 tap with tip-hold; side (top, bottom, left, right, inline-start, inline-end) and align with
 fallbacks, top by default, key caps, delay group, Escape. The finger hit area is the trigger's own:
 the library's controls take one, and a trigger the app draws has what the app gives it (proposal
-f2).
-
-- **Finger hit area:** The library's controls take a finger themselves (a button grows to
-  spacing-finger; IconButton's xs keeps its size with a finger-square hit area); a trigger the app
-  draws has what the app gives it, since the tooltip cannot widen it (proposal f2).
+f2, accepted in open questions, decision 15).

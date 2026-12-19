@@ -288,7 +288,7 @@
             "renderer": "sokkel-egui",
             "what": "a date is typed as text",
             "spec": "anatomy.editor: a date's is a date field.",
-            "today": "As of c1d312d, a date field's value is a text input taking YYYY-MM-DD, not a date picker."
+            "today": "As of ef28444, a date's value, and a between's From and To, are an Input taking YYYY-MM-DD, with no calendar to pick a day from; the library's DateField (parts/date-field) has one but the editor does not use it (open questions, decision 15)."
         }
     ]
 }
