@@ -1,7 +1,5 @@
 # Map search
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A place search over a map, beside the go-to field: what is typed goes to the app's own search (the app brings the geocoder), the places it finds are listed under the field, and choosing one flies the map there, framing a place's bounds or going to its position, holding the camera from then on. The structured spec is [`map-search.json`](map-search.json).
 
 Sources: sokkel-ui `packages/maps/src/MapSearch.tsx`, `packages/core/src/components/Search.tsx`.
