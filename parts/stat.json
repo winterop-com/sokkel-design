@@ -133,13 +133,5 @@
             "emphasis is border-[color-mix(in_oklab,var(--stat-tone)_55%,transparent)], --stat-tone being the dot.",
             "The value is measured in the browser (a Range's width against its row's, in each step until one fits) and stays whitespace-nowrap. Before it is measured, as in server rendering, the tile, an inline-size container (@container/stat), guesses the step by its own width alone: @max-[12rem]/stat, @max-[8rem]/stat and @max-[5.5rem]/stat variants."
         ]
-    },
-    "drift": [
-        {
-            "renderer": "sokkel-egui",
-            "what": "the change's direction",
-            "spec": "The arrow by direction (up, down, across when flat), else down for a leading - or −.",
-            "today": "As of 2cd5396: down only for a leading -, no direction."
-        }
-    ]
+    }
 }

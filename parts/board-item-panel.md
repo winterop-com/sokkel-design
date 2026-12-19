@@ -59,7 +59,7 @@ and in all),
 
 ## Where sokkel-egui differs today
 
-As of e774c88, built. BoardItemPanel after sokkel-ui's, standing on the side panel's sidebar with no
+As of 8aa9603, built. BoardItemPanel after sokkel-ui's, standing on the side panel's sidebar with no
 ground of its own: a head (PaneHeader at PaneHeaderSize::Lg) padded 16 across and 12 down, at least
 density.panel-head tall, a 1 rule in border under it, holding in a column 8 apart the code in the
 code face at text.xs in muted-foreground, cut short; the title in the detail-title role in
@@ -85,4 +85,5 @@ BoardItemPanelResponse::checklist_change) for the app to keep, as onChecklistCha
 (ring, 2 wide, 2 off) from the keyboard only, as a press gives no focus. Without it every step is
 read only: row, box and words once at disabled-opacity, out of Tab's reach, the cursor not-allowed.
 Every word is a field of BoardItemPanelWords (description, fields, activity, checklist) and
-BoardChecklistWords (title a closure of done and total, progress).
+BoardChecklistWords (title a closure of done and total, progress). The description wraps as
+text-pretty does, and the bar shows no tooltip. Nothing differs.
