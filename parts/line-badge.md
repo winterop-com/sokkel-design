@@ -52,6 +52,8 @@ Side padding 1 column. One row at every size, the code centered in semibold at e
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 5532f68: no such part.
+- sokkel-egui, as of cc609fb: built. LineBadge: the code in semibold on the hue's ground
+  (chart-N-badge, kind-<hue>-ink) in the page's background, or a line's own color with on-fill or
+  the app's ink; its name said after the code and shown on hover.
 - sokkel-tui, as of c927669: built. As its cells note says; a line's own color through
   colorDepth.ansi16.appColor (reverse video).

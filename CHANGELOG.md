@@ -7,6 +7,41 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- axis-gizmo: sokkel-egui built as of cc609fb (its PR 136): the ends' letters in on-fill. Its drift
+  entry the ends' letters is removed; the part has none left.
+- call-bar: sokkel-egui as of cc609fb (its PR 136): the controls wrap into centered rows only where
+  the narrow room cannot hold them; bound keys are listed in the shortcuts dialog under
+  words.shortcutGroup and said as aria-keyshortcuts; the moved device lists' submenus and the
+  reactions' full list are cornered as the open bar. Its drift entries no shortcuts dialog, no wrap,
+  and submenus and full list corners are removed.
+- call-stage: sokkel-egui as of cc609fb (its PR 136): the room under the last row follows the bar's
+  height in the same frame. Its drift entry bar room one frame late is removed.
+- camera-wall: sokkel-egui built as of cc609fb (its PR 136): an asleep camera shows its poster at 60
+  percent under the wake. Its drift entry asleep picture is removed; the part has none left.
+- departure-board: sokkel-egui as of cc609fb (its PR 136): a row reads as the web's (a late one's
+  planned time then its new one, the track's number alone), the badge shows its line's name on
+  hover, the mark on warning-ink. Its drift entries what a row says, line badge in a row, the mark,
+  and tone, statusWord, fit and more (built as of a917ce2) are removed.
+- line-badge: sokkel-egui built as of cc609fb (its PR 136): its hues on kind-<hue>-ink and
+  chart-N-badge. Its drift entries not built yet (built as of 44257e1) and the kind hues' ground are
+  removed; the part has none left.
+- link-layer: sokkel-egui built as of cc609fb (its PR 136): a link's chip yields to track and zone
+  labels through the map's label registry by rank. Its drift entry is removed; the part has none
+  left.
+- playback-timeline: sokkel-egui built as of cc609fb (its PR 136): the ticks and the readout read a
+  zone's clock, following a change of its offset inside the axis, the day in the app's words and
+  order. Its drift entry zone as an offset is removed; the part has none left.
+- track-card: sokkel-egui as of cc609fb (its PR 136): washed while the pointer is anywhere over the
+  card, its affiliation chip included. Its drift entry hover wash only over the card itself is
+  removed.
+- track-layer: sokkel-egui as of cc609fb (its PR 136): the cluster on foreground mixed 86 percent
+  into card, no ripple while the window is minimized or covered. Its drift entries ripple while
+  hidden and a cluster's ground are removed.
+- track-roster: sokkel-egui built as of cc609fb (its PR 136): the sort menu is the table's
+  SortChoices, names sort without case and figures by their value, the count is the filtered tracks'
+  before the search while a filter is set, rows settle in the same frame. Its four drift entries are
+  removed; the part has none left.
+
 - description-list: sokkel-ui built as of ebd3130 (its PR 1155): side by side and in a row, a term
   beside its value stands on the xs line (16) inside the value's 20, their baselines lined up, so
   every such row, a code value's included, is 20 tall, the list's line. The anatomy's term says so.
