@@ -10,8 +10,8 @@ The structured spec is [`tree-select.json`](tree-select.json).
 
 Sources: sokkel-ui `packages/core/src/components/TreeSelect.tsx` (`TreeSelect`, `TreeSelectProps`,
 `TreeSelectWords`, `TREE_SELECT_WORDS`), `Tree.tsx` (the rows, their keys, loading and search),
-`ui/popover.tsx`, `ui/input.tsx`, `ui/checkbox-look.tsx`, `Highlight.tsx`, `lib/issue-edge.ts` and
-`lib/popup.ts`.
+`ui/popover.tsx`, `ui/popover-engine.ts`, `ui/input.tsx`, `ui/checkbox-look.tsx`, `Highlight.tsx`,
+`lib/issue-edge.ts` and `lib/popup.ts`.
 
 ## Anatomy
 

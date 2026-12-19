@@ -7,6 +7,13 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- call-bar, emoji-picker, issue-count, reaction-bar, time-range-picker, tour and tree-select: their
+  sokkel-ui sources add `ui/popover-engine.ts`, where Base UI's popover now comes from since
+  sokkel-ui d57a6e5 (its PR 1181) fetches it after the page is drawn. dropdown-menu's add
+  `ui/deferred.tsx` and `ui/deferred.shared.ts`, which now hold the fetching and the stand-in's
+  handover that moved out of `ui/deferred-menu.tsx`, and `ui/deferred-menu.shared.ts`, whose
+  `standInOpens` decides which keys open the menu from its stand-in. Nothing the specs say changes.
+
 ## 0.46.0
 
 The contract for the 0.46 release train: sokkel-ui, sokkel-tui and sokkel-egui each release 0.46.0

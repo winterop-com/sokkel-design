@@ -9,7 +9,8 @@ hold a range to the days an app can show. The structured spec is
 Sources: sokkel-ui `packages/core/src/components/dashboard/TimeRange.tsx` (`TimeRangePicker`,
 `RangePreset`, `TimeRangeValue`, `TimeRangeWords`), `TimeRange.shared.ts` (`DEFAULT_PRESETS`,
 `TIME_RANGE_WORDS`, `rangeLabel`, `presetSpan`, `presetFits`, `rangeFits`, `closedDays`),
-`range-times.tsx` (`RangeTimes`), `ui/calendar.tsx`, `ui/popover.tsx`, `TimeField.tsx`.
+`range-times.tsx` (`RangeTimes`), `ui/calendar.tsx`, `ui/popover.tsx`,
+`ui/popover-engine.ts`, `TimeField.tsx`.
 
 ## Anatomy
 
