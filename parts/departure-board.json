@@ -7,8 +7,8 @@
         "sokkel-ui": {"state": "built", "as_of": "0c39160"},
         "sokkel-egui": {
             "state": "built",
-            "as_of": "cc609fb",
-            "note": "DepartureBoard after sokkel-ui's layout: one grid for the head and rows, 7 columns from 672 of its own width and 4 below it, sides 12 widening to 16 from 768. The board is a region, its rows a list, and each row one list item that says the whole departure: time (a late one's planned time, then its new one), line, destination, the track's number, stops or note, operator, then the status, as the web's row reads; the line's badge shows its name on hover. A departure's tone draws its time, mark, word and note in warning-ink or critical-ink (the critical mark pulsing with the live pulse, still with motion off), giving on-time rows the mark; status_word replaces the board's word. fit fills the height given and draws the rows that fit (rows_that_fit), then 'and N more' (words.more) counting more."
+            "as_of": "4b5ff68",
+            "note": "DepartureBoard after sokkel-ui's layout: one grid for the head and rows, 7 columns from 672 of its own width and 4 below it, sides 12 widening to 16 from 768. The board is a region, its rows a list, and each row one list item that says the whole departure: time (a late one's planned time, then its new one), line, destination, the track's number, stops or note, operator, then the status, as the web's row reads; the line's badge shows its name on hover. A departure's tone draws its time, mark, word and note in warning-ink or critical-ink (the critical mark pulsing with the live pulse, still with motion reduced (the app's or the system's)), giving on-time rows the mark; status_word replaces the board's word. fit fills the height given and draws the rows that fit (rows_that_fit), then 'and N more' (words.more) counting more."
         },
         "sokkel-tui": {
             "state": "built",

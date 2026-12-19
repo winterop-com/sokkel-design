@@ -60,11 +60,15 @@ Sources: sokkel-ui `packages/core/src/components/AlertTicker.tsx`, `packages/cor
 
 ## Where each renderer stands
 
-- sokkel-egui, as of a917ce2: built. The slide eases up 8 and fades in over motion-base with
-  motion-ease; the critical dot pulses as animate-live; both are still with motion off. The app
-  holds the index through .index(&mut usize), and the response's moved and selected stand for
-  onIndexChange and onSelect (.selectable(true)). With motion off it still moves on every interval,
-  the next alert swapped in place.
+- sokkel-egui, as of 4b5ff68: built. The slide eases up 8 and fades in over motion-base with
+  motion-ease; the critical dot pulses as animate-live; both are still with motion reduced (the
+  app's or the system's). The app holds the index through .index(&mut usize), and the response's
+  moved and selected stand for onIndexChange and onSelect (.selectable(true)). With motion reduced
+  it still moves on every interval, the next alert swapped in place. Built since (to 4b5ff68):
+  Motion::System reads the system's reduced-motion setting (macOS's
+  accessibilityDisplayShouldReduceMotion, Windows' client area animations, GNOME's
+  enable-animations, the browser's prefers-reduced-motion on wasm) where it sets egui's animation
+  time, when first installed and at most every five seconds after.
 - sokkel-tui, as of 1ede106: built. As proposal c15 reads it (no cells note): one row on card in its
   border-strong edge glyphs; the slide stepped in a column at a time on the app's clock, the alert
   swapped in whole where motion is reduced (reduced_motion); the critical pulse drawn still

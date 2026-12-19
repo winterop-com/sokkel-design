@@ -7,6 +7,18 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- alert-ticker: sokkel-egui as of 4b5ff68 (its PR 144): `Motion::System` reads the system's
+  reduced-motion setting (macOS, Windows, GNOME, the browser's on wasm) where `install` sets egui's
+  animation time, so the slide and the pulse hold still when the system asks for less. Its drift
+  entry reduced motion is removed; the part has none left. The sokkel-egui records that say how a
+  part stills say the system's reduced motion too, as of 4b5ff68: comparison-slide, coverage-layer,
+  departure-board, freshness, link-layer, lower-third, map-follow, markdown-view, scene-canvas,
+  status-line, status-wall, steps-slide, task-card, toast and track-layer (open questions, decision
+  15's follow-up).
+- filter-bar: sokkel-egui as of 47cc88d (its PR 145): a date's value, and a between's From and To,
+  are a bare DateField with its calendar, the filter's text read as a day and written back as
+  YYYY-MM-DD, today from the system clock or `FilterBar::today`. Its drift entry a date is typed as
+  text is removed; sokkel-egui has none left on the part.
 - chart and time-series-panel: sokkel-egui built as of d355ad9 (its PR 142) and sokkel-tui as of
   e0a6987 (its PR 130). sokkel-egui: `ChartSpec::min_step` on every value axis a spec draws, linked
   panels sharing one scale too, `ChartAxis::min_step` for each axis of a two-axis chart, and

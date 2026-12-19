@@ -45,7 +45,7 @@ cannot blend reads each tone's wash in its flat form: its nearest band (the tone
 
 ## Where each renderer stands
 
-- sokkel-egui, as of d22cf9d: built. CoverageLayer after sokkel-ui's, a MapLayer given to
+- sokkel-egui, as of 4b5ff68: built. CoverageLayer after sokkel-ui's, a MapLayer given to
   MapView::show_with (which draws layers over the areas and under the routes and markers, their
   labels over the markers): each SensorCone { id, lat, lon, range, bearing, width, tone } cut into
   bands (6) from the sensor out, each a ring of triangles (a fan for the nearest) along
@@ -59,8 +59,8 @@ cannot blend reads each tone's wash in its flat form: its nearest band (the tone
   }) a fan in steps of 2 degrees and 6 rings behind the beam, each vertex lit 0.6 x glow + 0.7 x
   edge (edge 1.2 degrees) and 0.45 dimmer toward the range, white mixed in by half the edge in the
   dark scheme; a disc turns from north, a sector across its width and on over its trail, each cone
-  from its id's FNV phase; held at 0.3 of the turn while motion is off, and asking for frames only
-  while the map is in sight. It answers no pointer.
+  from its id's FNV phase; held at 0.3 of the turn while motion is reduced (the app's or the
+  system's), and asking for frames only while the map is in sight. It answers no pointer.
 - sokkel-tui, as of bf73cac: built. As proposal c17 reads it, over the app's cells: cones and range
   rings stepped through cells, the rings dashed with their distances on chips, the sweep's beam
   turning on the app's clock and held three tenths round with motion reduced, a plain cone's fill in
