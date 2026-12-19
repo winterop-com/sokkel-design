@@ -5,7 +5,7 @@ One work item of a board as a side panel's tab holds it, in two parts that work 
 and its labels. Its description, fields, checklist and activity follow, each a section of its own
 (as parts/detail-pane draws them), drawn only when given. `BoardChecklist` is the checklist as such
 a section: its heading says the steps done of the steps in all, a bar fills as far, and each step is
-a checkbox field that ticks it, a done step's words struck through and quiet. The checklist is held
+a checkbox field ([parts/checkbox-field](checkbox-field.md)) that ticks it, a done step's words struck through and quiet. The checklist is held
 from outside: a tick calls `onStepChange`, and without it the steps are read only. The structured
 spec is [`board-item-panel.json`](board-item-panel.json).
 
@@ -27,7 +27,7 @@ Sources: sokkel-ui `packages/core/src/components/board/BoardItemPanel.tsx` (`Boa
 | description | `text.sm` on lines 24 tall |
 | progress | A track 4 tall in `muted`, fully round, named `words.checklist.progress` |
 | fill | The track's fill in `primary`, as far as the steps done |
-| step | A checkbox field: 8 across, 6 down and up, 10 between box and words, `radius-control`, `text.sm`; the steps reach 4 into the padding |
+| step | [parts/checkbox-field](checkbox-field.md)'s row with quiet checked: 8 across, 6 down and up, 10 between box and words, `radius-control`, `text.sm`; the steps reach 4 into the padding |
 | box | 16 square, `radius-sm`, an `input` edge; checked, `primary` with a 14 check in `primary-foreground` |
 
 ## Options

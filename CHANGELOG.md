@@ -27,6 +27,16 @@ own (D4); a change to a part is a line here under its name.
   its anatomy said and sokkel-egui and sokkel-tui draw it; the paint gave it outside. sokkel-ui drew
   it outside, where the canvas over the box and any container that clips the viewport hid it, and
   as of {UIFIX} (its PR 1167) draws it on a layer over the canvas, inside the box.
+- checkbox-field and switch-field: new, stable, specified as sokkel-ui draws `CheckboxField` (with
+  `CheckboxList` and the bare box, `Checkbox` and `PlainCheckbox`) and `SwitchField` (with the bare
+  `Switch` at md and sm), each the whole row its label, with their stories as specimens (open
+  questions, decision 16: parts of their own, text-field's frame unchanged). sokkel-ui built, its
+  help mark wearing the controls' focus outline as of eb1edd1 (its PR 1163); sokkel-egui
+  partial on both; sokkel-tui missing the checkbox field and partial on the switch field, its
+  cells from proposal c46. renderer-symbols names sokkel-egui's `Checkbox` for the checkbox field.
+- board-item-panel: a step is parts/checkbox-field's row with quiet checked, its box and label that
+  part's. component-section: its box is parts/checkbox-field's box, bare, where it named
+  yes-no-field's, which has none.
 - gauge-panel, bar-gauge, heatmap-panel: new, stable. The chart family's second stage (open
   questions, the chart family, staged), specified as sokkel-ui draws `GaugePanel` with the gauge
   kind's five dials, `BarGauge`, and `HeatmapPanel` with the heatmap kind's cells and scale, their
