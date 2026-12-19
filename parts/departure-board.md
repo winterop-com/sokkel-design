@@ -1,7 +1,5 @@
 # Departure board
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A station's departures as its board shows them: a head with the title and the clock, then one row a departure with its time, line, destination, status, track and the stops it calls at. The structured spec is [`departure-board.json`](departure-board.json).
 
 Sources: sokkel-ui `packages/core/src/components/DepartureBoard.tsx`.

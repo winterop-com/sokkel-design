@@ -1,7 +1,5 @@
 # Service notice
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A notice of trouble on a line, as a traffic page lists them: an incident, work under way or work planned, its stretch and times, unfolding into what happens, the lines and stations it may touch, and links out. The structured spec is [`service-notice.json`](service-notice.json).
 
 Sources: sokkel-ui `packages/core/src/components/ServiceNotice.tsx`.

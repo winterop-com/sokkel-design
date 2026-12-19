@@ -32,7 +32,7 @@ Sources: sokkel-ui `packages/core/src/components/calendar/Agenda.tsx`, `packages
 
 ## Paints
 
-- head at rest: ground `background`, ink `foreground`, rule `border`.
+- head at rest: ground `background`, ink `inherit`, rule `border`.
 - head at today: ink `primary-ink`.
 - empty at rest: ink `muted-foreground`.
 
