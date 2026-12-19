@@ -258,6 +258,6 @@ flat in both modes.
   the app gives its locale's, where the web's come from its locale library. Not drawn: the kinds the
   cells note does not read at a panel's size.
 
-`minStep` is new in this round, and every renderer is partial on it until it lands (drift):
-sokkel-ui as of 8306db3, sokkel-egui as of 250cd26 and sokkel-tui as of f841942 tick a value axis
-at its round steps however fine, so counts from 0 to 1 tick at fractions.
+`minStep`: sokkel-ui built it as of 5cfbc94 (its PR 1158). sokkel-egui as of 250cd26 and
+sokkel-tui as of f841942 are partial on it (drift): they tick a value axis at its round steps
+however fine, so counts from 0 to 1 tick at fractions.

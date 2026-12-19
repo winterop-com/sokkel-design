@@ -4,11 +4,7 @@
     "kind": "part",
     "status": "stable",
     "renderers": {
-        "sokkel-ui": {
-            "state": "partial",
-            "as_of": "8306db3",
-            "note": "Drawn from the spec but for decimals' least step (drift)."
-        },
+        "sokkel-ui": {"state": "built", "as_of": "5cfbc94"},
         "sokkel-egui": {
             "state": "partial",
             "as_of": "250cd26",
@@ -238,12 +234,6 @@
         ]
     },
     "drift": [
-        {
-            "renderer": "sokkel-ui",
-            "what": "decimals' least step",
-            "spec": "decimals: the value axis never ticks closer than one step of the last place written (1 for 0 places).",
-            "today": "As of 8306db3: decimals writes the figures alone; the value axis ticks at ECharts' own steps, so counts from 0 to 1 with decimals 0 tick at 0.2, 0.4 and on."
-        },
         {
             "renderer": "sokkel-egui",
             "what": "decimals' least step",

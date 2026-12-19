@@ -11,6 +11,11 @@ own (D4); a change to a part is a line here under its name.
   paints, pending in `chip.status-pending` and executing in `chip.status-running`; its drift entry
   pending's chip is removed (proposal c13, item 4). chip: sokkel-tui as of ebfa6e0 and sokkel-egui
   as of 43beebd (its PR 139) draw a status chip from those variants.
+- chart and time-series-panel: sokkel-ui built as of 5cfbc94 (its PR 1158): `minStep` as ECharts'
+  `minInterval` on every value axis a spec draws and as the least step of shared scales, and the
+  dashboard panels' `decimals` setting it to one step of the last place written. Its drift entries
+  minStep and decimals' least step are removed; sokkel-egui's and sokkel-tui's stay.
+
 - filter-bar: sokkel-egui as of 82ee4f5 (its PR 140): the fields menu and a set's values always
   hold their search, and a chip removed by its keys gives the focus to the next chip, or to Add
   after the last. Its drift entries search past eight rows only and focus after a keyboard remove are
