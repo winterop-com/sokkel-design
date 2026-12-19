@@ -7,6 +7,22 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- dashboard-grid, dashboard-row, dashboard-arrange, variables-bar, time-range-picker,
+  refresh-control (new, stable): charts stage 3, the dashboard around the panels, as sokkel-ui
+  9f4ff04 draws it. The grid's twelve columns and its widths by its own width (wide from 896,
+  tablet-wide from 672) and its dense gap; a collapsible row of panels with its count; arranging
+  (the outline, the tools, the drag and its landing line, the palette and the end) and edit mode
+  (Edit, Reset, Cancel, Done over a draft); the variables as labeled chips with the range and the
+  refresh at the bar's end; the range picker's presets, custom span, `times`, `clock`, `min`,
+  `max`, `maxDays`, a preset's `days`, `from` and `to`, `presetSpan` and `presetFits`, and words
+  `timeRange.*` with `longest`; the refresh control's group, pause, intervals and `useRefresh`.
+  sokkel-egui and sokkel-tui recorded as they stand: built, partial with drift, or missing.
+- dashboard-panel: its cells width points to parts/dashboard-grid, which reads the spans wide from
+  107 columns (896 px) and tablet-wide from 80 (672 px), the widths sokkel-ui's container queries
+  use; the note had said 122 (1024 px) and 76 (640 px). sokkel-tui's reading is drift on the grid.
+- schema: a message id may hold a hyphen after its first dot (`dashboardArrange.spans.two-thirds`).
+- open-questions: stage 3 of the chart family is specified, and the scope row for the range picker
+  is answered.
 - one-time-code-field, phone-number, code-readout, countdown, swatch-picker, reference-field and
   schema-form leave preview: they are stable, their sizes, paints, effects and layout checked
   against sokkel-ui's components (its `parts.test`). Every renderer had built each of them with no
