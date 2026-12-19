@@ -1420,7 +1420,6 @@
         {
             "id": "Patterns/Dashboard panels/Targets",
             "part": "stat-panel",
-            "new": true,
             "matrix": "full",
             "canvas": [1280, 320],
             "shows": "Readings toward a target: the meter under each value, the reading filled in, a tick at the target and its value written out; one over its target, one with its own range, one with no data and no meter."

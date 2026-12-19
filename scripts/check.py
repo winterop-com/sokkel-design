@@ -305,7 +305,18 @@ said = re.search(r'That is (\d+) stories across the full matrix \((\d+) captures
 want_said = [len(full_ids), full_c, pair_n, pair_c, full_c + pair_c]
 if said is None or [int(n) for n in said.groups()] != want_said:
     problems.append(f"specimens.md: its count ({' '.join(said.group(0).split()) if said else 'not found'}) is not the list's: {want_said[0]} stories ({want_said[1]}), {want_said[2]} pair captures ({want_said[3]}), {want_said[4]} per side")
-md_paths = {re.sub(r' \(new\)$', '', p) for p in re.findall(r'^\| ((?:[^|/]+/)+[^|]+?) \|', specimens_md, re.M)}
+md_rows = re.findall(r'^\| ((?:[^|/]+/)+[^|]+?) \|', specimens_md, re.M)
+md_paths = {re.sub(r' \(new\)$', '', p) for p in md_rows}
+# The new specimens (stories sokkel-ui has yet to add): the rows marked (new) and the number the prose gives are the list's.
+new_ids = {s['id'] for s in spec['specimens'] if s.get('new')}
+md_new = {p[:-len(' (new)')] for p in md_rows if p.endswith(' (new)')}
+for p in sorted(new_ids - md_new): problems.append(f'specimens.md: {p} is new in specimens.json but not marked (new) in the list')
+for p in sorted(md_new - new_ids): problems.append(f'specimens.md: {p} is marked (new) in the list but not new in specimens.json')
+NUMBER_WORDS = {w: n for n, w in enumerate('no one two three four five six seven eight nine ten'.split())}
+for said_new in re.findall(r'(\w+) (?:is|are) \*\*new\*\*|the (\w+) new ones?\b', specimens_md, re.I):
+    word = next(w for w in said_new if w).lower()
+    if NUMBER_WORDS.get(word, int(word) if word.isdigit() else -1) != len(new_ids):
+        problems.append(f"specimens.md: it says {word} new, but specimens.json marks {len(new_ids)} new")
 for p in sorted({s['id'] for s in spec['specimens']} - md_paths): problems.append(f'specimens.md: {p} is in specimens.json but not in the list')
 for p in sorted(md_paths - {s['id'] for s in spec['specimens']}): problems.append(f'specimens.md: {p} is in the list but not in specimens.json')
 print('specimens:', len(spec['specimens']), 'entries;', len({s['id'] for s in spec['specimens']}), 'story paths;', full_c + pair_c, 'captures per side')

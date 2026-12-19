@@ -7,6 +7,9 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- specimens: `Patterns/Dashboard panels/Targets` is no longer `new`, since sokkel-ui has the story, so
+  three stay new, as `specimens.md` says. `check.py` holds the entries marked `new` to the rows
+  marked (new) in `specimens.md` and to the number of new ones its prose gives.
 - specimens: recounted, 169 stories across the full matrix (2028 captures) and 135 pair captures
   (270), 2298 per side; the count had stood at 1916 since b83d0ba. `specimens.md` lists the six
   paths it lacked (the board's cards, columns and swimlanes, and three toasts), and `check.py`
