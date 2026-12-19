@@ -223,8 +223,8 @@ proposals c13 (item 4), c25 (item 3) and c41 (item 7) behind three of them.
   does not force that, and a reader sees another color than the web's, so it stays drift. The
   contract should resolve a status chip's paint for every status in `index.json`'s `statuses`
   (sokkel-ui's `StatusChip` washes each at 15 percent in its ink), laid flat over `card` as the
-  chip's tones are. Open: whether those paints are chip variants per status or a status chip's own
-  pieces, and their names, for the next round; no token is needed.
+  chip's tones are. Open then: whether those paints are chip variants per status or a status chip's
+  own pieces, and their names; settled below.
 - **parts/coverage-layer, the sweep (sokkel-egui): accepted.** egui's painter has no shading per
   pixel, so the glow behind the beam is worked at a mesh's vertices, every 2 degrees and 6 rings,
   and blended between them, the leading edge keeping its own vertices so it stays sharp: the glow a
@@ -272,6 +272,23 @@ Principle 25's allowances name the accepted ones. sokkel-tui has no drift left o
 shell, nor sokkel-egui on coverage-layer, zone-layer, map-compass, track-card, call-stage and
 departure-board; sokkel-tui's task-card entry and sokkel-egui's call-bar and track-layer entries
 stand. Every renderer state stays as it was (each of these parts is built).
+
+**Follow-up, the status chip's paints (2026-12-19).** They are chip variants, named as the hues
+are: by the color they wear. A status whose color is one of the chip's tones (good, critical,
+warning, info, neutral) wears that tone's variant, whose paints `StatusChip` shares already; each
+run color has its own, `status-succeeded` to `status-completed-with-errors` (the `status-*` token's
+name), at rest only, its wash at 15 percent behind its ink, skipped a dashed edge at 50, as
+`StatusChip`'s `CHIP` draws them in both schemes. They resolve with every chip's paint, flat over
+`background` and over the chip's `alsoStandsOn` (`card` among them), so a terminal reads
+`chip.status-pending.rest.container`'s `flatOn.card` and mixes nothing. `index.json`'s `statuses`
+names each color's variant in a new `chip` field, and `check.py` fails one that does not resolve. A
+status chip is never removed, so the chip's new `variantsWithout` keeps the remove button's paints
+off these variants. Chip variants rather than pieces of a part of its own: open questions'
+scope table already counts `StatusChip` as specified by `parts/chip`, and both other renderers draw
+a status chip with their chip. The contrast check found three of them under 4.5:1 in tray's light
+scheme (`status-pending-ink` 3.68, `status-completed-with-errors-ink` 3.71, `status-waiting-ink`
+4.48 on their wash); sokkel-ui moved those inks a step darker (#1157) and the contract pins it. No
+new token.
 
 ## Findings that need a call
 
