@@ -58,9 +58,9 @@ value axis never ticks closer than one step of the last place, with or without `
   fills, step, stacking, dashed references, min and max, thresholds and a target; the legend as
   ChartLegend, a table whose names hide and emphasize their series, or none. ThresholdLegend stands
   in the core; file and fullscreen are the app's, as the frame's options allow (proposal f77).
-- **decimals' least step** is new in this round, and every renderer is partial on it until it
-  lands (drift): sokkel-ui as of 8306db3, sokkel-egui as of 250cd26 and sokkel-tui as of 64f4b19
-  write the figures to `decimals` but tick the value axis at its round steps however fine.
+- **decimals' least step:** sokkel-ui built it as of 5cfbc94 (its PR 1158). sokkel-egui as of
+  250cd26 and sokkel-tui as of 64f4b19 are partial on it (drift): they write the figures to
+  `decimals` but tick the value axis at its round steps however fine.
 - **sokkel-tui:** built as of 64f4b19 but for decimals' least step (above): lines in braille, one series' area in blocks, stacked and
   stepped series, dashed references, the legend as a row or a table, as the cells notes here say.
 

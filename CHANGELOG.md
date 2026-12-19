@@ -7,6 +7,11 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- chart and time-series-panel: sokkel-ui built as of 5cfbc94 (its PR 1158): `minStep` as ECharts'
+  `minInterval` on every value axis a spec draws and as the least step of shared scales, and the
+  dashboard panels' `decimals` setting it to one step of the last place written. Its drift entries
+  minStep and decimals' least step are removed; sokkel-egui's and sokkel-tui's stay.
+
 - chip: a status chip's paint for every status in `index.json`'s `statuses`, closing decision 14's
   open item (open questions, decision 14's follow-up). Variants `status-succeeded`,
   `status-failed`, `status-running`, `status-queued`, `status-pending`, `status-waiting`,
