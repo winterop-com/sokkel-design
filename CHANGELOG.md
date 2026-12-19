@@ -7,6 +7,12 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- command-palette: sokkel-egui built as of ef28444 (its PR 141): See all, a failed search's words over
+  Retry, the debounce with the stale results' wait, and a result's words marked. Its drift entry not
+  built yet is removed; the part has none left.
+- text-field: sokkel-egui compared side by side with sokkel-ui's stories in light and dark as of
+  ef28444 (its PR 141): nothing differs. Its drift entry not compared yet is removed; the part has
+  none left.
 - task-card: sokkel-tui as of ebfa6e0 (its PR 129) draws the state's chip from the status chip
   paints, pending in `chip.status-pending` and executing in `chip.status-running`; its drift entry
   pending's chip is removed (proposal c13, item 4). chip: sokkel-tui as of ebfa6e0 and sokkel-egui
