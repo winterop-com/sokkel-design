@@ -4,7 +4,7 @@
     "kind": "part",
     "status": "stable",
     "renderers": {
-        "sokkel-ui": {"state": "partial", "as_of": "ff3cd6f", "note": "Drawn from the spec but for ribbon (drift)."},
+        "sokkel-ui": {"state": "built", "as_of": "19a5a2b"},
         "sokkel-egui": {
             "state": "partial",
             "as_of": "82ee4f5",
@@ -760,12 +760,6 @@
         ]
     },
     "drift": [
-        {
-            "renderer": "sokkel-ui",
-            "what": "ribbon",
-            "spec": "ribbon: a press while active wears its piece's active paints, and no place, parent or flyout row is marked as shown; the place keeps aria-current.",
-            "today": "As of ff3cd6f: Rail has no ribbon; the place shown keeps its wash beside an active press, which wears the accent on its icon alone, so with the sidebar folded the place is the one marked entry."
-        },
         {
             "renderer": "sokkel-egui",
             "what": "ribbon",

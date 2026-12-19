@@ -111,11 +111,6 @@ column). The app gives the title, the label and the content.
 - **sokkel-egui:** `SubNav::new(id, &mut width).show(ui, top, body)`; the app holds the width, and
   the top row is a closure in place of `title`, `search` and `actions`.
 
-## Where sokkel-ui differs today
-
-- **Open and its fold:** as of ff3cd6f, `SubNav` has no `open`; a drag past `minSize` stops there,
-  and ArrowLeft at the narrowest does nothing.
-
 ## Where sokkel-egui differs today
 
 As of ec8e76b, partial. `SubNav` draws the column on `sidebar` with its `border-strong` rule at the

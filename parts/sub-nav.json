@@ -4,11 +4,7 @@
     "kind": "part",
     "status": "stable",
     "renderers": {
-        "sokkel-ui": {
-            "state": "partial",
-            "as_of": "ff3cd6f",
-            "note": "Drawn from the spec but for open and its fold (drift)."
-        },
+        "sokkel-ui": {"state": "built", "as_of": "19a5a2b"},
         "sokkel-egui": {
             "state": "partial",
             "as_of": "ec8e76b",
@@ -173,9 +169,9 @@
     },
     "messages": {
         "resize": {"id": "subNav.resize", "en": "Resize the column"},
-        "show": null,
-        "folded": null,
-        "unfolded": null
+        "show": {"id": "subNav.show", "en": "Show the column"},
+        "folded": {"id": "subNav.folded", "en": "Column hidden"},
+        "unfolded": {"id": "subNav.unfolded", "en": "Column shown"}
     },
     "appText": {
         "title": "The column's heading.",
@@ -194,12 +190,6 @@
         ]
     },
     "drift": [
-        {
-            "renderer": "sokkel-ui",
-            "what": "open and its fold",
-            "spec": "open with onOpenChange: a drag of the edge below foldBelow previews the fold and a release folds the column; ArrowLeft at the narrowest folds it; the closed edge opens it; each said in a live region; the width kept and eased.",
-            "today": "As of ff3cd6f: SubNav has no open; a drag past minSize stops at minSize, and ArrowLeft at the narrowest does nothing."
-        },
         {
             "renderer": "sokkel-egui",
             "what": "open and its fold",

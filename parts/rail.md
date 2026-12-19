@@ -206,12 +206,6 @@ Enter, Space or Down opening it under the row. A terminal's right button is its 
 right-click menu in cells: the more button is the menu's way, as in parts/tree's cells. In a ribbon a
 press while active takes the cells of the active entry in its form, and no place is marked.
 
-## Where sokkel-ui differs today
-
-- **Ribbon:** as of ff3cd6f, Rail has no `ribbon`; the place shown keeps its wash beside an active
-  press, which wears the accent on its icon alone, so with the sidebar folded the place is the one
-  marked entry.
-
 ## Where sokkel-egui differs today
 
 As of 82ee4f5, built. collapseWith as Rail::collapse_with(RailCollapse::Mark): the mark toggles in

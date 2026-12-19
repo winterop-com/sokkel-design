@@ -7,6 +7,12 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- rail and sub-nav: sokkel-ui built as of 19a5a2b (its PR 1173): Rail's `ribbon`, and SubNav's
+  `open`, `defaultOpen` and `onOpenChange` with the fold from its edge (a drag below half of
+  `minSize`, ArrowLeft at the narrowest), its closed edge and its live region. Its drift entries are
+  removed and its records go back to built; sokkel-egui's and sokkel-tui's stay. The pin moves to
+  that commit, bringing `subNav.show`, `subNav.folded` and `subNav.unfolded` into messages/en.json,
+  and sub-nav's `messages` names them.
 - rail: `ribbon`, for an editor's ribbon, a strip whose presses switch a sidebar beside it. The
   presses carry the selection: a press while active wears its piece's active paints (an icon
   entry's or a strip tile's wash, an expanded row's wash and bar) in place of the pressed ones, with
