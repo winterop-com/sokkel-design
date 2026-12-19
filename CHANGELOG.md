@@ -7,6 +7,14 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- chart and time-series-panel: sokkel-egui built as of d355ad9 (its PR 142) and sokkel-tui as of
+  e0a6987 (its PR 130). sokkel-egui: `ChartSpec::min_step` on every value axis a spec draws, linked
+  panels sharing one scale too, `ChartAxis::min_step` for each axis of a two-axis chart, and
+  `TimeSeriesPanel::decimals` setting it to one step of the last place written. sokkel-tui:
+  `ChartPanel::min_step` and `right_min_step`, the least step one step of the last place `decimals`
+  writes where neither is set, `TimeSeriesPanel` alike. Their drift entries minStep and decimals'
+  least step are removed; neither part has drift left.
+
 - Settles the drift sokkel-egui had left that its platform or its API may explain, with its
   proposal f2, by decision 11's rule (open questions, decision 15).
   - freshness: a renderer that draws every mark in one pass may have each read the clock as it is

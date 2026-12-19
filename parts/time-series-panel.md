@@ -52,16 +52,16 @@ value axis never ticks closer than one step of the last place, with or without `
 
 ## Where the renderers differ from the spec today
 
-- **sokkel-egui:** as of 250cd26, built but for decimals' least step (below). TimeSeriesPanel in the chart frame: title, subtitle,
+- **sokkel-egui:** as of d355ad9, built. TimeSeriesPanel in the chart frame: title, subtitle,
   info, actions, figure, stale, the failed state with its technical details and Retry, empty and
   loading; the data view (data, default_data, view held by the app); lines over gradient or solid
   fills, step, stacking, dashed references, min and max, thresholds and a target; the legend as
   ChartLegend, a table whose names hide and emphasize their series, or none. ThresholdLegend stands
   in the core; file and fullscreen are the app's, as the frame's options allow (proposal f77).
-- **decimals' least step:** sokkel-ui built it as of 5cfbc94 (its PR 1158). sokkel-egui as of
-  250cd26 and sokkel-tui as of 64f4b19 are partial on it (drift): they write the figures to
-  `decimals` but tick the value axis at its round steps however fine.
-- **sokkel-tui:** built as of 64f4b19 but for decimals' least step (above): lines in braille, one series' area in blocks, stacked and
+- **decimals' least step:** built by every renderer: sokkel-ui as of 5cfbc94 (its PR 1158),
+  sokkel-egui as of d355ad9 (its PR 142, `TimeSeriesPanel::decimals` through `min_step_of`) and
+  sokkel-tui as of e0a6987 (its PR 130): a panel of counts with `decimals` 0 ticks at whole figures.
+- **sokkel-tui:** built as of e0a6987: lines in braille, one series' area in blocks, stacked and
   stepped series, dashed references, the legend as a row or a table, as the cells notes here say.
 
 ## Marks
