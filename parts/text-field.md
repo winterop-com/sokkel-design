@@ -126,7 +126,8 @@ its end, its label naming it in the status line (proposal c46).
 
 ## Where the renderers differ from the spec today
 
-sokkel-egui, as of 21583d9, built: TextField over Field, the frame every field shares: the label (in
+sokkel-egui, as of ef28444, built and compared side by side with sokkel-ui's stories in light and
+dark, nothing differing: TextField over Field, the frame every field shares: the label (in
 the code face with mono_label), required with the star, said as words.required, or with requiredMark
 word after the label; the hint, in the code face and never translated with key_hint; the note after
 it, its words (note) or a part the app draws (note_ui: a badge, a docs link), 8 after the label on

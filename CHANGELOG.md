@@ -7,6 +7,12 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- command-palette: sokkel-egui built as of ef28444 (its PR 141): See all, a failed search's words over
+  Retry, the debounce with the stale results' wait, and a result's words marked. Its drift entry not
+  built yet is removed; the part has none left.
+- text-field: sokkel-egui compared side by side with sokkel-ui's stories in light and dark as of
+  ef28444 (its PR 141): nothing differs. Its drift entry not compared yet is removed; the part has
+  none left.
 - chart and time-series-panel: sokkel-ui built as of 5cfbc94 (its PR 1158): `minStep` as ECharts'
   `minInterval` on every value axis a spec draws and as the least step of shared scales, and the
   dashboard panels' `decimals` setting it to one step of the last place written. Its drift entries

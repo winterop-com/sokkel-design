@@ -162,14 +162,14 @@ The app gives every group's and command's words, and a rejection's own words.
 
 ## Where sokkel-egui differs today
 
-As of 5a45415, `CommandPalette` matches the spec's ends (Home and End too), rows, search icon, empty,
-edge and shadow, list, and matching: fuzzy is cmdk 1.1.1's `commandScore`, ported and checked
-against sokkel-ui's to 1e-9, beside terms and the app's own score. A command's promise (busy and
-held open, the Running row, Stop waiting after busy-release), the app's search, `width`, and Mod+K
-closing the open palette are built. Not built yet: `meta` and `metaTone`, hint tones, `code`,
-`mono`, sequences, `kind`, verbs and the foot, two-line rows, disabled commands, `description`,
-`wrap`, ranks, the touch screen's Close, finger rows below 768, and the words `title` and `close`;
-a refused command's line is not reported.
+As of ef28444, built. `CommandPalette` matches the spec's ends (Home and End too), rows, search icon,
+empty, edge and shadow, list, and matching: fuzzy is cmdk 1.1.1's `commandScore`, ported and
+checked against sokkel-ui's to 1e-9, beside terms and the app's own score. A command's promise (busy
+and held open, the Running row, Stop waiting after busy-release), `width`, Mod+K closing the open
+palette, `meta` and `metaTone`, hint tones, `code`, `mono`, sequences, `kind`, verbs and the foot,
+two-line rows, disabled commands, `description`, `wrap`, ranks, the touch screen's Close, finger
+rows below 768, the words, the refused line, and the app's search with its debounce, its wait, its
+failure with Retry, See all and the query's words marked are built. Nothing differs.
 
 ## Where sokkel-tui differs today
 
