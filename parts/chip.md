@@ -1,8 +1,8 @@
 # Chip
 
-A short value as a chip: a tag on a job, a state that has no run color, a value that is absent. Its tone says how it reads: neutral, a semantic color's wash with its own ink, outline (a hairline edge) or absent (dashed, muted). hue gives it a category's color instead, from the chart palette or a kind color. It may be a button (onSelect, a toggle with selected), a link (href), a menu's trigger (menu), and may end in a remove button (onRemove). No press on it reaches a row or a card around it. A badge says how loud a value is; a chip is a value that can be pressed, chosen, removed or opened. The structured spec is [`chip.json`](chip.json).
+A short value as a chip: a tag on a job, a state that has no run color, a value that is absent. Its tone says how it reads: neutral, a semantic color's wash with its own ink, outline (a hairline edge) or absent (dashed, muted). hue gives it a category's color instead, from the chart palette or a kind color. It may be a button (onSelect, a toggle with selected), a link (href), a menu's trigger (menu), and may end in a remove button (onRemove). No press on it reaches a row or a card around it. A badge says how loud a value is; a chip is a value that can be pressed, chosen, removed or opened. A status chip (sokkel-ui's StatusChip) is a chip that says a state: its status's paint is the chip variant index.json's `statuses` name for its color (`chip`), a tone for good, critical, warning, info and neutral, else the run color's own `status-*` variant, its wash at 15 percent behind its ink (skipped a dashed edge at 50). The structured spec is [`chip.json`](chip.json).
 
-Sources: sokkel-ui `packages/core/src/components/Chip.tsx`, `packages/core/src/lib/kind.ts (KIND_CHIP)`.
+Sources: sokkel-ui `packages/core/src/components/Chip.tsx`, `packages/core/src/lib/kind.ts (KIND_CHIP)`, `packages/core/src/components/StatusChip.tsx (CHIP)`.
 
 ## Anatomy
 
@@ -81,10 +81,21 @@ Sources: sokkel-ui `packages/core/src/components/Chip.tsx`, `packages/core/src/l
 - hue-pink at selected: ground `kind-pink-ink/20`, edge `kind-pink-ink`, ink `kind-pink-ink`.
 - hue-teal at selected: ground `kind-teal-ink/20`, edge `kind-teal-ink`, ink `kind-teal-ink`.
 - hue-violet at selected: ground `kind-violet-ink/20`, edge `kind-violet-ink`, ink `kind-violet-ink`.
+- status-succeeded at rest: ground `status-succeeded/15`, ink `status-succeeded-ink`.
+- status-failed at rest: ground `status-failed/15`, ink `status-failed-ink`.
+- status-running at rest: ground `status-running/15`, ink `status-running-ink`.
+- status-queued at rest: ground `status-queued/15`, ink `status-queued-ink`.
+- status-pending at rest: ground `status-pending/15`, ink `status-pending-ink`.
+- status-waiting at rest: ground `status-waiting/15`, ink `status-waiting-ink`.
+- status-cancelled at rest: ground `status-cancelled/15`, ink `status-cancelled-ink`.
+- status-skipped at rest: edge `status-skipped/50`, ink `status-skipped-ink`. The edge is dashed.
+- status-completed-with-errors at rest: ground `status-completed-with-errors/15`, ink `status-completed-with-errors-ink`.
 - face at rest: underline `False`.
 - face at hover: underline `True`.
 - remove at rest: ink `inherit`, opacity `0.7`.
 - remove at hover: ground `hover`, opacity `1`.
+
+The status variants have no remove button (`variantsWithout`): a status chip is never removed, so its remove paints are not resolved.
 
 ## Keyboard
 
