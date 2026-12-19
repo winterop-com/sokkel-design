@@ -10,7 +10,11 @@
         "markdown-view": {"symbols": ["Markdown"], "reason": "The widget is Markdown."},
         "prompt": {"symbols": ["PromptDialog"], "reason": "The pattern is drawn by PromptDialog, as in sokkel-ui."},
         "table": {"symbols": ["DataTable"], "reason": "The widget is DataTable."},
-        "tooltip": {"symbols": ["tooltip"], "reason": "A function on a Response, egui's own idiom for a tooltip."}
+        "tooltip": {"symbols": ["tooltip"], "reason": "A function on a Response, egui's own idiom for a tooltip."},
+        "variables-bar": {
+            "symbols": ["variable_select", "variable_toggle"],
+            "reason": "Functions that draw one variable's chip each; the app lays them in its row."
+        }
     },
     "sokkel-tui": {
         "chart": {
@@ -24,6 +28,14 @@
         "filter-chip": {
             "symbols": ["FilterBar"],
             "reason": "Drawn by the filter bar, which owns its chips' state; there is no chip type of its own."
+        },
+        "dashboard-grid": {
+            "symbols": ["grid"],
+            "reason": "A function that lays the panels' areas by their spans, not a widget type."
+        },
+        "dashboard-arrange": {
+            "symbols": ["Arranged"],
+            "reason": "The arranged grid's tools a panel's head draws; the app keeps the layout."
         }
     }
 }
