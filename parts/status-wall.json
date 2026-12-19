@@ -7,8 +7,8 @@
         "sokkel-ui": {"state": "built", "as_of": "a80f717"},
         "sokkel-egui": {
             "state": "built",
-            "as_of": "8aa9603",
-            "note": "StatusWall with StatusTile, as sokkel-ui draws them. The down dot and glow breathe with the shared live pulse and are held still when motion is off. A tile is a button with selectable/selected or a link with href; Enter and Space press a button, Enter alone follows a link. fill and columns as status_wall_columns (sokkel-ui's statusWallColumns). Built since (to 8aa9603): StatusTile::detail_lines, the web's detailLines: the detail takes that many lines before it is cut with an ellipsis, the row as tall as its tallest tile."
+            "as_of": "4b5ff68",
+            "note": "StatusWall with StatusTile, as sokkel-ui draws them. The down dot and glow breathe with the shared live pulse and are held still when motion is reduced (the app's or the system's). A tile is a button with selectable/selected or a link with href; Enter and Space press a button, Enter alone follows a link. fill and columns as status_wall_columns (sokkel-ui's statusWallColumns). Built since (to 8aa9603): StatusTile::detail_lines, the web's detailLines: the detail takes that many lines before it is cut with an ellipsis, the row as tall as its tallest tile."
         },
         "sokkel-tui": {
             "state": "built",

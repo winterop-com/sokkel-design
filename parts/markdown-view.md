@@ -105,7 +105,7 @@ A mention's 2 of padding across is a column each side; its 500 weight is not dra
 ## Renderers
 
 sokkel-ui draws it with react-markdown, KaTeX and Mermaid (`rendererSpecific`). sokkel-egui, as of
-74ca5f6, built: a markdown widget of its own, built before this spec; it draws tables, mentions,
+4b5ff68, built: a markdown widget of its own, built before this spec; it draws tables, mentions,
 frontmatter (hidden, shown or as markdown), comments, marks, callout titles and folds, embeds,
 footnotes (raised numbers, the notes at the end with a link back), images (at their own size from
 egui's image loaders, an image inside a sentence as its alt text and address, proposal f63), math as

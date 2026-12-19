@@ -347,6 +347,19 @@ Principle 25's allowances name the accepted ones. sokkel-egui has no drift left 
 repeat-field, task-card, tooltip and the kiosk; its alert-ticker and filter-bar entries stand.
 Every renderer state stays as it was (each of these parts is built).
 
+**Follow-up, both closed (2026-12-19).** sokkel-egui did what closes each. As of 4b5ff68 (its PR
+144) `install` reads the system's reduced-motion setting for `Motion::System` (macOS's
+`accessibilityDisplayShouldReduceMotion`, Windows' client area animations, GNOME's
+`enable-animations` as best it can, the browser's `prefers-reduced-motion` on wasm) where it sets
+egui's animation time, when first installed and at most every five seconds after, so every part
+that holds still with motion off holds still when the system asks for less; the records that say
+how a part stills (alert-ticker, comparison-slide, coverage-layer, departure-board, freshness,
+link-layer, lower-third, map-follow, markdown-view, scene-canvas, status-line, status-wall,
+steps-slide, task-card, toast, track-layer) say so as of it. As of 47cc88d (its PR 145) the filter
+bar's editor draws a date's value, and a between's From and To, with a bare `DateField` and its
+calendar, the filter's text read as a day and written back as `YYYY-MM-DD`, today from the system
+clock or `FilterBar::today`. Both drift entries are removed; neither part has drift left.
+
 ## Findings that need a call
 
 These were found while writing the specs. Nothing was changed.

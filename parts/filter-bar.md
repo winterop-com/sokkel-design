@@ -167,15 +167,19 @@ focus-ring-end in ring in the column beside its ends (T4); on a remove, inside t
 ## Where each renderer stands
 
 - sokkel-ui, as of 2035b63: built.
-- sokkel-egui, as of 82ee4f5: built. FilterBar with FilterField (text, set, number with its unit,
+- sokkel-egui, as of 47cc88d: built. FilterBar with FilterField (text, set, number with its unit,
   date) and Filter, each filter a FilterChip whose editor is the field's operators as a segmented
   Compare over the value; Filter with list-filter or plus alone, and Clear all, one piece wrapping
   together, in filter-bar.base.<state>.add and .clear; the fields menu and a set's values always
-  with their search, the ticked values leading (words.noField, words.empty); Enter in a value's
-  field closes the editor, an editor closed empty takes its filter away; a chip removed by its keys
-  gives the focus to the next chip, or to Add after the last; words from filterBar.* in the app's Catalog (remove,
-  label and operator said); keyboard focus rings each chip's face and remove, Add and Clear all. The
-  track roster's bar holds it.
+  with their search, the ticked values leading (words.noField, words.empty); a date's value, and a
+  between's From and To, each a bare DateField with its calendar (Alt and the down arrow open it),
+  the filter's text read as a day and written back as YYYY-MM-DD, today from FilterBar::today or the
+  system clock; Enter in a value's field closes the editor, a day picked leaves it open, an editor
+  closed empty takes its filter away; a chip removed by its keys gives the focus to the next chip,
+  or to Add after the last; words from filterBar.* in the app's Catalog (remove, label and operator
+  said); keyboard focus rings each chip's face and remove, Add and Clear all. The track roster's bar
+  holds it. Built since (to 47cc88d): a date's value and range drawn with DateField and its
+  calendar.
 - sokkel-tui, as of a8f6518: built. FilterBar on text, set, number and date fields with each type's
   operators (or the field's own): the chips (parts/filter-chip), Add (list-filter and Filter, the
   icon left out in ASCII; plus alone with filters, addMore in the status line) and Clear all in
@@ -188,9 +192,6 @@ focus-ring-end in ring in the column beside its ends (T4); on a remove, inside t
 
 ## Where the renderers differ today
 
-- sokkel-egui, a date is typed as text: As of ef28444, a date's value, and a between's From and To,
-  are an Input taking YYYY-MM-DD, with no calendar to pick a day from; the library's DateField
-  (parts/date-field) has one but the editor does not use it (open questions, decision 15).
 - sokkel-tui, set fields only, no search: As of 08d710e, only set fields: no text, number or date
   editor; no search row over more than eight fields or values (Up, Down and a typed letter reach a
   row). The spec: anatomy.editor; cells.pieces.editor and search.

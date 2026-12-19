@@ -64,7 +64,7 @@ proposal c111).
 - sokkel-ui: built. The card blurs what is behind it (`backdrop-blur-sm`), a look the web
   draws alone and kept out of every paint: a renderer without a backdrop filter draws the card on
   `terminal/80` alone (sokkel-egui's proposal f31).
-- sokkel-egui, as of d501ba6: built. LowerThird::new(headline) with kicker, tone, size, open,
+- sokkel-egui, as of 4b5ff68: built. LowerThird::new(headline) with kicker, tone, size, open,
   span(from, to, position) and held, drawn over a picture's rect at a scale (show(ui, picture,
   scale): 1 over a video; show_on over a slide's canvas): the card at the lower start corner, inset
   8, 12 from lg or 24 from 4xl, at most three quarters of the picture from lg, on
@@ -74,9 +74,9 @@ proposal c111).
   and the padding with the picture's width as the sizes say. It shows as open says, else while the
   position is from from up to, not into, to, else always, LowerThirdResponse::changed telling the
   app once as the span shows and hides it; it slides 16 in from its start edge and fades over
-  motion-base, at once with motion off, kept above held (the deck's captions on a stage), and is
-  named to a screen reader by its kicker and headline while shown. The kicker is at 500 and the
-  headline at 600, as sokkel-ui's code sets them (proposal f33).
+  motion-base, at once with motion reduced (the app's or the system's), kept above held (the deck's
+  captions on a stage), and is named to a screen reader by its kicker and headline while shown. The
+  kicker is at 500 and the headline at 600, as sokkel-ui's code sets them (proposal f33).
 - sokkel-tui, as of 6c966a1: built. As its cells note reads it (c111): LowerThird, the card at the
   picture's lower start corner, inset 8, 12 from lg or 24 from 4xl, on
   lower-third.<tone>.rest.container's flat ground, padded by size and the player's width; the bar a

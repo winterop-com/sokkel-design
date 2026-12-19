@@ -7,8 +7,8 @@
         "sokkel-ui": {"state": "built", "as_of": "b05ad7e"},
         "sokkel-egui": {
             "state": "built",
-            "as_of": "8aa9603",
-            "note": "One line in text.help with tabular figures (egui's tabular_job); the live dot pulses as animate-live and is still with motion off; the tooltip's time is written in the app's locale (or Freshness::locale) on Freshness::zone's wall clock (UTC without one), as Intl.DateTimeFormat's medium forms for the locales the library knows (freshness_time_in); without now it reads the system clock and asks egui to repaint as often as the age needs."
+            "as_of": "4b5ff68",
+            "note": "One line in text.help with tabular figures (egui's tabular_job); the live dot pulses as animate-live and is still with motion reduced (the app's or the system's); the tooltip's time is written in the app's locale (or Freshness::locale) on Freshness::zone's wall clock (UTC without one), as Intl.DateTimeFormat's medium forms for the locales the library knows (freshness_time_in); without now it reads the system clock and asks egui to repaint as often as the age needs."
         },
         "sokkel-tui": {
             "state": "built",

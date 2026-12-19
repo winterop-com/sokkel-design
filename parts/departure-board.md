@@ -71,16 +71,15 @@ Side padding 1 column, pieces 1 column apart. Glyphs: `box`, `triangle-alert`, `
 
 ## Where each renderer stands
 
-- sokkel-egui, as of cc609fb: built. DepartureBoard after sokkel-ui's layout: one grid for the head
+- sokkel-egui, as of 4b5ff68: built. DepartureBoard after sokkel-ui's layout: one grid for the head
   and rows, 7 columns from 672 of its own width and 4 below it, sides 12 widening to 16 from 768.
   The board is a region, its rows a list, and each row one list item that says the whole departure:
   time (a late one's planned time, then its new one), line, destination, the track's number, stops
   or note, operator, then the status, as the web's row reads; the badge shows its line's name on
-  hover. A
-  departure's tone draws its time, mark, word and note in warning-ink or critical-ink (the critical
-  mark pulsing with the live pulse, still with motion off), giving on-time rows the mark;
-  status_word replaces the board's word. fit fills the height given and draws the rows that fit
-  (rows_that_fit), then 'and N more' (words.more) counting more.
+  hover. A departure's tone draws its time, mark, word and note in warning-ink or critical-ink (the
+  critical mark pulsing with the live pulse, still with motion reduced (the app's or the system's)),
+  giving on-time rows the mark; status_word replaces the board's word. fit fills the height given
+  and draws the rows that fit (rows_that_fit), then 'and N more' (words.more) counting more.
 - sokkel-tui, as of 1ede106: built. As its cells note says, with the replacement-bus and middle-dot
   glyphs. A tone inks the time, word, mark and note in warning-ink or critical-ink (info or
   triangle-alert; the critical pulse drawn still, principle 21); statusWord takes the word's place;
