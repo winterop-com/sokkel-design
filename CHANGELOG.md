@@ -7,6 +7,18 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- chart: `minStep`, the least step between the value axis' ticks and grid lines, kept where charts
+  share one scale, and a two-axis chart's `axes.left` and `axes.right` each take their own. With 1, a
+  value axis over counts from 0 to 1 ticks at 0 and 1, never at 0.2, 0.4 and on. sokkel-ui (as of
+  8306db3), sokkel-egui (as of 250cd26) and sokkel-tui (as of f841942) tick at their round steps
+  however fine: each has a drift entry, and the three records go partial.
+- time-series-panel: `decimals` also sets the value axis' least step, one step of the last place
+  written (1 for 0 places, 0.1 for 1), with or without `format`, so a panel of counts ticks at whole
+  figures. Every renderer writes the figures to `decimals` but ticks at its round steps: a drift
+  entry each, and the three records go partial.
+- open questions: `TimeRangePicker`'s `min`, `max` and `maxDays` and `RangePreset`'s `days` noted
+  beside `times` and `clock`, for when the dashboard's time range enters the contract (stage 3).
+
 - Settles the drift sokkel-tui and sokkel-egui had left that a renderer's platform may explain,
   with sokkel-tui's proposals c13 (item 4), c25 (item 3) and c41 (item 7), by decision 11's rule
   (open questions, decision 14).

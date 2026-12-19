@@ -37,7 +37,7 @@ ECharts takes no classes, so a renderer and a test read the chart's look where s
 | plot | Fills its box, no ground of its own; the grid keeps 4 at the start and foot, 10 at the end and top |
 | axis line | The category or time axis' line, 1 wide in `border`; a value axis draws none; no ticks |
 | axis label | `chart-text-size`, `muted-foreground`; a value axis hides overlapping labels; an axis name `chart-text-size-small` |
-| grid line | Across at each value step, 1 wide, `border` 65 percent into `card` (oklab) |
+| grid line | Across at each value step, 1 wide, `border` 65 percent into `card` (oklab); the steps never closer than `minStep` |
 | series | In order: the spec's `colors`, its `palette`, the theme's order `chart-2`, `chart-3`, `chart-4`, `kind-teal`, `kind-pink`, `kind-green`, `kind-blue`, `chart-5`. A line 1.5 wide, points 5 on hover; an area fading 40 to 4 percent of `card`; bars at most 28 wide, corners 0.4 of the radius; points 7 at 85 percent |
 | reference | A dashed series, 1.25 wide, no area |
 | step line | A scale's steps after the first, dashed across in their color (`muted-foreground` by default), the figure at the end in `chart-text-size-small` |
@@ -57,7 +57,11 @@ ECharts takes no classes, so a renderer and a test read the chart's look where s
 `kind` (the 28 kinds `KINDS` holds), `label`, `rows` and the fields a kind reads with `fieldNames`,
 `palette` (the theme's order by default), `colors` (a token per name, `name/45` with an alpha),
 `statuses` (`true`: each run state in `status-<state>`; or an app's `StatusMap`), `steps`, `marks`, `targets` (lines across at values, dashed, their label and value at the end, the value axis reaching each),
-`format` with `unit`, `hidden` and `hovered` (state a renderer may hold with the spec or beside it,
+`format` with `unit`, `minStep` (the least step between the value axis' ticks and grid lines, kept
+where charts share one scale: 1 for counts, so whole figures from 0 to 1 tick at 0 and 1, never at
+0.2 and 0.4; a two-axis chart's `axes.left` and `axes.right` each take their own, the spec's where
+they set none; sokkel-ui sets ECharts' `minInterval`, and `niceExtent`'s least step in `scales.ts`
+where charts share a scale), `hidden` and `hovered` (state a renderer may hold with the spec or beside it,
 as long as the frame or the app's legend keeps them; an emphasis the legend answers may show a pass
 later: sokkel-egui's proposal f75), `words` (a word the app gives stands over the catalog's, one left
 at its English default read from the catalog: principle 24, f87). The candlestick reads `ohlc` (`{ open, high, low,
@@ -189,7 +193,7 @@ flat in both modes.
 - **sokkel-ui:** ECharts on its canvas renderer, its parts loaded as an option first uses them;
   colors resolved from the theme to hex by `useChartLook`, again when the theme changes; a server
   draws the box alone.
-- **sokkel-egui:** draws charts with its painter. As of 250cd26, built. The look drawn with the
+- **sokkel-egui:** draws charts with its painter. As of 250cd26, built but for `minStep` (below). The look drawn with the
   painter, and all 28 kinds as ChartKinds from rows: bar, line, area, pie, donut, heatmap, scatter,
   histogram, boxplot, waterfall, funnel, bullet, step, range, fan, stream, dual, linked,
   candlestick, radar, rose, gauge, rings, treemap, sunburst, sankey, calendar and parallel, on
@@ -214,7 +218,7 @@ flat in both modes.
   chart, one AccessKit image node (a panel's chart that names none by the panel's title); a sunburst
   names every slice of 18 degrees or more along its ring; a calendar's cells stretch to the room, as
   the web's do.
-- sokkel-tui, as of f841942: built. The time series panel's lines and areas, stacked and stepped
+- sokkel-tui, as of f841942: built but for `minStep` (below). The time series panel's lines and areas, stacked and stepped
   series, the legend hiding series, marks and targets, the tooltip said in the status line, on the
   chart paints (c14). The other kinds as the cells note reads them (C36), in ChartPanel: bars up and
   along, grouped and stacked, in spark-levels and bar-levels eighths (ASCII whole cells, # from
@@ -253,3 +257,7 @@ flat in both modes.
   weekdays' and months' names are sokkel-tui's words (ChartWords::weekdays, months), English unless
   the app gives its locale's, where the web's come from its locale library. Not drawn: the kinds the
   cells note does not read at a panel's size.
+
+`minStep` is new in this round, and every renderer is partial on it until it lands (drift):
+sokkel-ui as of 8306db3, sokkel-egui as of 250cd26 and sokkel-tui as of f841942 tick a value axis
+at its round steps however fine, so counts from 0 to 1 tick at fractions.
