@@ -87,7 +87,6 @@
     },
     "sizes": {
         "list": {"gap": 2},
-        "title": {"text": "text.sm"},
         "row": {"padX": 8, "padY": 6, "gap": 10, "radius": "radius-control", "text": "text.sm"},
         "critical": {"padX": 12, "padY": 10, "note": "The row in the critical tone."},
         "box": {"height": 16, "width": 16, "icon": 14, "radius": "radius-sm"},
