@@ -7,6 +7,11 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- task-card: sokkel-tui as of ebfa6e0 (its PR 129) draws the state's chip from the status chip
+  paints, pending in `chip.status-pending` and executing in `chip.status-running`; its drift entry
+  pending's chip is removed (proposal c13, item 4). chip: sokkel-tui as of ebfa6e0 and sokkel-egui
+  as of 43beebd (its PR 139) draw a status chip from those variants.
+
 - call-bar: sokkel-egui as of e97984e (its PR 137): the tray gives its first reaction the focus as it
   opens, however it was opened, a press too, the ring shown only under keyboard focus. Its drift
   entry tray focus, kept by decision 14, is removed; the part has none left.

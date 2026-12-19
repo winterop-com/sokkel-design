@@ -73,9 +73,8 @@ Sources: sokkel-ui `packages/core/src/components/TaskCard.tsx`, `packages/core/s
   TaskCardResponse::chosen says the action run. The card is an article named by its title, the title
   a heading; the line is said as one label (Patrol 7 to Contact 14) and the elapsed time with its
   word (Elapsed 18:00). Each end's glyph is a TrackGlyph (TaskEnd::track) or a Lucide icon.
-- sokkel-tui, as of 876c158: built. As proposal c13 reads it, with the actions and the confirm
-  (Keep). The state is a status chip: the chip in the state's tone on card's flatOn ground with the
-  state's status dot before its word (Chip::dot), executing's dot drawn still (principle 21);
-  executing wears info's chip (status-running is info in every theme), pending the neutral chip (no
-  resolved status-pending wash: the contract is to resolve one, an open item, open questions,
-  decision 14).
+- sokkel-tui, as of ebfa6e0: built. As proposal c13 reads it, with the actions and the confirm
+  (Keep). The state is a status chip (Chip::status): the chip variant its color names in
+  index.json's statuses on card's flatOn ground, pending chip.status-pending and executing
+  chip.status-running, paused, done and failed their tones', with the state's status dot before its
+  word (Chip::dot), executing's dot drawn still (principle 21).
