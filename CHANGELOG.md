@@ -7,6 +7,13 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- dropdown-menu: sokkel-egui's proposal f46 settled under decision 11's rule (open questions,
+  decision 15's follow-up). A trigger the app draws itself takes its finger hit area as the
+  library's own do, as f2 has it for the tooltip, which immediate mode forces; the triggers
+  sokkel-egui's parts drew by hand took none, which it did not, and as of 8bca380 (its PR 149) each
+  is sensed with a finger square on a phone (`finger_hit`), the menu standing by the trigger as
+  drawn. Written in the trigger's anatomy and rendererSpecific; no drift entry is left.
+
 ## 0.45.0
 
 The contract for the 0.45 release train: sokkel-ui, sokkel-tui and sokkel-egui each release 0.45.0

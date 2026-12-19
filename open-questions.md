@@ -360,6 +360,21 @@ bar's editor draws a date's value, and a between's From and To, with a bare `Dat
 calendar, the filter's text read as a day and written back as `YYYY-MM-DD`, today from the system
 clock or `FilterBar::today`. Both drift entries are removed; neither part has drift left.
 
+**Follow-up, f46 (2026-12-19).** sokkel-egui's proposal f46 asks the same of the dropdown menu's
+trigger as f2 of the tooltip's, read against sokkel-egui's main (7ad17d7). For a trigger the app
+draws itself, f2's ruling holds: `DropdownMenu` is shown for a `Response` already sensed and cannot
+widen it, which immediate mode forces, and sokkel-ui's `DropdownMenuTrigger` gives one to any
+element; accepted, written in the trigger's anatomy. But f46's ground, that the library's triggers
+take a finger themselves, held only for `Button` and `IconButton`: the triggers its parts drew by
+hand (the board card's, item card's and stat panel's menus, the table's card, list and row actions,
+the tree's and the rail's actions, the reaction bar's add button, the video player's quality) were
+20 to 32 across with no finger on a phone, where the web's `DropdownMenuTrigger` gives each one.
+egui does not force that and a reader with a finger gets less, so it was drift; it closes when
+every one of them is sensed with a finger square on a phone. Built as of 8bca380 (its PR 149):
+`finger_hit` senses each with a finger square centered on it below 768, keeping its drawn size,
+and is public so an app's own trigger takes one the same way; the popup stands by the trigger's
+drawn rect, not a wider hit area. No drift entry is left; f46 is answered.
+
 ## Findings that need a call
 
 These were found while writing the specs. Nothing was changed.
