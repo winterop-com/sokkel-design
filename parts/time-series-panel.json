@@ -4,14 +4,18 @@
     "kind": "part",
     "status": "stable",
     "renderers": {
-        "sokkel-ui": {"state": "built", "as_of": "0c39160"},
+        "sokkel-ui": {
+            "state": "partial",
+            "as_of": "8306db3",
+            "note": "Drawn from the spec but for decimals' least step (drift)."
+        },
         "sokkel-egui": {
-            "state": "built",
+            "state": "partial",
             "as_of": "250cd26",
             "note": "TimeSeriesPanel in the chart frame: title, subtitle, info and actions; figure (a PanelFigure 4 after the title, on its own line under it when the two do not fit); stale and stale_since (the clock and since when in warning ink after the title, none once failed); failed or error with technical and retry (the failure with its technical details and Retry centered in the chart's height, the legend left out; show_response answers ChartPanelResponse::retry); empty; loading (after 300 ms the chart dims under the sliding bar and takes no presses). The data view: data (on by default), default_data, and view held by the app with ChartPanelResponse::view; Data in the head, seen while the pointer is over the frame or it holds focus and keeping its room as the web's opacity-0 button does, shows each series' figure at each time as a table in the chart's place under words.category, series and value, and Chart brings the chart back. The chart is one image node named by the title. Lines over gradient or solid fills, step, stacking, dashed references; min and max fix the value axis; thresholds dashed with their figures at their ends; a target with its label and value, the axis reaching it. The legend as ChartLegend (a press hides a series, hover or focus emphasizes it), a table with legend_table whose names are buttons that hide and emphasize their series (the name struck through in muted ink, its swatch hollow, its figures muted, a missing figure the dash), or none. ThresholdLegend stands in the core, drawn by the app beside the panel; the frame's menu and expanded come from PanelMenu (expandable, expanded). file and fullscreen are the app's, as options.frame allows (proposal f77)."
         },
         "sokkel-tui": {
-            "state": "built",
+            "state": "partial",
             "as_of": "64f4b19",
             "note": "Lines in braille, one series' area in blocks, stacked and stepped series, dashed references, the legend row or table; as the cells notes here say."
         }
@@ -66,7 +70,11 @@
             "sokkel-ui": "TimeSeriesPanelProps marks (ChartTarget)"
         },
         "unit": {"type": "text", "does": "Written after each figure."},
-        "decimals": {"type": "number", "does": "Places each figure is written with; format writes them instead."},
+        "decimals": {
+            "type": "number",
+            "does": "Places each figure is written with; format writes them instead. The value axis never ticks closer than one step of the last place, with or without format (parts/chart's minStep: 1 for 0 places, 0.1 for 1), so a panel of counts with 0 ticks at whole figures.",
+            "sokkel-ui": "TimeSeriesPanelProps decimals; panelFormat sets the chart's minStep from it (minStepOf in dashboard/series.shared.ts)"
+        },
         "min": {"type": "number", "does": "Where the value axis starts; max where it ends."},
         "labelEvery": {"type": "number", "does": "Labels every nth time on the axis; ECharts picks when left out."},
         "legend": {
@@ -228,5 +236,25 @@
             "ThresholdLegend's words are a private default object in ThresholdLegend.tsx (WORDS, ThresholdWords); a band's range writes its values with formatValue (en-US grouping) and the unit, or the app's format.",
             "The threshold lines ride on an unseen series of their own (markSeries), so hiding a series in the legend never takes them with it."
         ]
-    }
+    },
+    "drift": [
+        {
+            "renderer": "sokkel-ui",
+            "what": "decimals' least step",
+            "spec": "decimals: the value axis never ticks closer than one step of the last place written (1 for 0 places).",
+            "today": "As of 8306db3: decimals writes the figures alone; the value axis ticks at ECharts' own steps, so counts from 0 to 1 with decimals 0 tick at 0.2, 0.4 and on."
+        },
+        {
+            "renderer": "sokkel-egui",
+            "what": "decimals' least step",
+            "spec": "decimals: the value axis never ticks closer than one step of the last place written (1 for 0 places).",
+            "today": "As of 250cd26: not built; decimals writes the figures alone, and the value axis ticks at its round steps however fine."
+        },
+        {
+            "renderer": "sokkel-tui",
+            "what": "decimals' least step",
+            "spec": "decimals: the value axis never ticks closer than one step of the last place written (1 for 0 places).",
+            "today": "As of 64f4b19: not built; decimals writes the figures alone, and the value axis' figures fall at its round steps however fine."
+        }
+    ]
 }
