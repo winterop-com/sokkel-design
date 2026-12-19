@@ -13,6 +13,10 @@ own (D4); a change to a part is a line here under its name.
 - text-field: sokkel-egui compared side by side with sokkel-ui's stories in light and dark as of
   ef28444 (its PR 141): nothing differs. Its drift entry not compared yet is removed; the part has
   none left.
+- task-card: sokkel-tui as of ebfa6e0 (its PR 129) draws the state's chip from the status chip
+  paints, pending in `chip.status-pending` and executing in `chip.status-running`; its drift entry
+  pending's chip is removed (proposal c13, item 4). chip: sokkel-tui as of ebfa6e0 and sokkel-egui
+  as of 43beebd (its PR 139) draw a status chip from those variants.
 - chart and time-series-panel: sokkel-ui built as of 5cfbc94 (its PR 1158): `minStep` as ECharts'
   `minInterval` on every value axis a spec draws and as the least step of shared scales, and the
   dashboard panels' `decimals` setting it to one step of the last place written. Its drift entries

@@ -288,7 +288,9 @@ scope table already counts `StatusChip` as specified by `parts/chip`, and both o
 a status chip with their chip. The contrast check found three of them under 4.5:1 in tray's light
 scheme (`status-pending-ink` 3.68, `status-completed-with-errors-ink` 3.71, `status-waiting-ink`
 4.48 on their wash); sokkel-ui moved those inks a step darker (#1157) and the contract pins it. No
-new token.
+new token. sokkel-tui draws them as of ebfa6e0 (its PR 129), its task card's pending chip in
+`status-pending`'s own wash, so task-card's drift entry goes and c13 item 4 is answered; sokkel-egui
+reads them as of 43beebd (its PR 139) in place of its own mix.
 
 ## Findings that need a call
 
