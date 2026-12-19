@@ -1,7 +1,5 @@
 # Map note
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A short instruction or state over a map, in a corner: on the card's ground with the shadow the map's own controls have, so it reads over any basemap, and announced as a status as it changes. A note under the map, out of the way, is the map's own notes. The structured spec is [`map-note.json`](map-note.json).
 
 Sources: sokkel-ui `packages/maps/src/MapNote.tsx`.

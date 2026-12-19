@@ -1,7 +1,5 @@
 # Map layer toggle
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A button among a map's controls that shows or hides one layer: the layer's icon on the controls' card ground and shadow, pressed while the layer is shown, so its state reads at a glance over any basemap, the layer's name as its tooltip. For many layers with their opacity, a layer list is the panel. The structured spec is [`map-layer-toggle.json`](map-layer-toggle.json).
 
 Sources: sokkel-ui `packages/maps/src/MapLayerToggle.tsx`, `packages/maps/src/control.tsx`.

@@ -183,7 +183,23 @@ sokkel-ui adds them under the real title, from the fixtures in `specimens.json`.
 | Charts/Frame/Legend list | full | the legend as a wrapped row, one series switched off: hollow swatch, struck label, 60 percent |
 | Charts/Frame/Legend table | full | the legend as a table of each series' min, max, avg and current |
 | Patterns/Dashboard panels/Time series | full | lines over fading areas, percentiles with a dashed threshold line in critical and a legend table, stacked areas, and steps |
+| Patterns/Dashboard panels/Variables bar | full | variables as labeled chips, two choosing from a list and one a toggle, then the range and the refresh at the bar's end |
+| Patterns/Dashboard panels/Time range | full | the picker open: presets with the chosen one on secondary, the custom column over two months, Apply waiting |
+| Patterns/Dashboard panels/Range with times | full | a custom span with times: its ends in primary, the days between on muted, Start time and End time, Apply ready |
+| Patterns/Dashboard panels/Range limits | full | max and maxDays: the longer presets turned off, the longest words, the days after max shut |
+| Patterns/Dashboard panels/Rows | full | an open row over its dense grid of tiles; a collapsed row with its count |
 | Charts/Scorecard/Solid | pair | thresholdLegend as one strip (bar layout) under a scorecard |
+| Patterns/Dashboard panels/Gauges | full | gauge panels on arcs: the threshold steps as a band outside each arc, the reading filled and written in its step's color with a word under it |
+| Patterns/Dashboard panels/Gauges | full | a bar gauge beside the dials: a row a reading, the name, a gradient bar in its step's color and the figure |
+| Charts/Gauges/Ring | pair | the ring dial: a full circle from the top, the figure on the center with its label under it |
+| Charts/Gauges/Half | pair | the half dial for a row of stat tiles, the steps' band outside it |
+| Charts/Gauges/Bands | pair | the bands dial: the steps' colors as the arc itself and a pointer at the reading in its color |
+| Charts/Gauges/Needle | pair | the needle dial: the steps as a thin band, ticks with round figures, the needle over its anchor and the figure under it |
+| Patterns/Dashboard panels/Heatmap | full | heatmap panels: runs by hour and duration on the one-token warning scale and on a scale of several tokens, and runs by weekday and hour with the first row at the top; the scale beside each grid |
+| Charts/Heatmap/By hour | pair | runs per hour and duration, each cell shaded from the card toward warning, the scale at the end |
+| Charts/Bars/Stacked | pair | bars stacked by run state in each state's status color, parted by the card's edge, the stack rounded at its top alone |
+| Charts/Bars/Quiet | pair | quiet bars: no value axis and no grid lines, the runs named in the code face under them |
+| Charts/Area/Stacked | pair | stacked areas, each its color at 55 percent over the card under its line |
 | Patterns/Feedback/Banner | full | a critical banner with actions and the dismiss, a warning one, and an info one with actions: each tone's wash, its rule under it and its ink |
 | Patterns/Feedback/Problem | pair | problems with a title, a detail with code, the technical words folded away, and actions |
 | Patterns/Side panel/Tabs | full | a run's Details, Log and Outputs as the panel's tabs, the log shown |
@@ -219,6 +235,9 @@ sokkel-ui adds them under the real title, from the fixtures in `specimens.json`.
 | Patterns/Cards/Plain | full | item cards at rest: title, description, meta |
 | Patterns/Cards/Selectable | pair | item cards to choose from, one chosen |
 | Patterns/Drag and drop/Sortable grid | pair | a grid of tiles in the reader's order |
+| Patterns/Drag and drop/Dashboard | full | arranging: each panel in its dashed outline, the grip, size and remove in its head |
+| Patterns/Drag and drop/Widget palette | full | the palette over the arranged grid, the dashed end after the last panel |
+| Patterns/Drag and drop/Edit mode | pair with Edit pressed | Reset shut at the default, Cancel and Done, the panels arranged with configure |
 | Patterns/Prompt dialog/Open | full | the prompt asking for one value, open |
 | Patterns/Prompt dialog/Validation | pair | the prompt refusing a value, its message under the field |
 | Patterns/Prompt dialog/Secret | pair | the prompt asking for a secret, its value hidden |

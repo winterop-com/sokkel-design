@@ -3,8 +3,11 @@
 The look every chart kind shares. A chart takes rows, a `kind` that says how to draw them and the
 fields to read, and draws in the theme it sits in: quiet axes, grid lines across the value axis,
 series in the theme's categorical order, a tooltip on the popover's look, dashed lines at a scale's
-steps and at marked categories, and a legend beside it that hides and emphasizes series. The kinds
-are listed, not specified one by one yet; the frame around a chart (title, menu, export, expand,
+steps and at marked categories, and a legend beside it that hides and emphasizes series. Bar, line
+and area add no pieces of their own beyond this spec, so their options are here; the gauge's dial
+is [parts/gauge-panel](gauge-panel.md)'s and the heatmap's cells and scale
+[parts/heatmap-panel](heatmap-panel.md)'s; the other kinds are listed, not specified one by one
+yet. The frame around a chart (title, menu, export, expand,
 data view, loading, empty, failed) is [parts/dashboard-panel](dashboard-panel.md). The structured
 spec is [`chart.json`](chart.json).
 
@@ -98,7 +101,31 @@ quartile, `high` High, `outlier` Outlier, `ofFirst` of first, `target` Target, `
 bar, line, area, donut, pie, heatmap, scatter, histogram, boxplot, waterfall, funnel, bullet, radar,
 rose, gauge, rings, dual, treemap, sunburst, sankey, calendar, parallel, stream, step, range, fan,
 linked, candlestick. Each reads the look above; what each draws of its own is for later rounds
-(open-questions.md), save the candlestick's, below.
+(open-questions.md), save bar, line and area (nothing of their own, below), the gauge
+([parts/gauge-panel](gauge-panel.md)), the heatmap ([parts/heatmap-panel](heatmap-panel.md)) and
+the candlestick, below.
+
+### Bar, line and area
+
+The chart family's second stage (open questions, the chart family, staged). These kinds add no
+pieces of their own: they draw the `series`, axes, grid, step and mark lines, tooltip and legend
+above, and read these options (`kinds/categories.ts` `bar`, `lines`):
+
+- **`stack`** (`stacked`, `percent`) and **`stacks`**: bars and areas on each other, or as shares
+  of each category's total, the value axis then 0 to 100 in quarters and the figures in percent.
+- **Bar:** `horizontal` (bars lying, the categories down the start from the top); `gap` (`tight`
+  for a histogram's bars, 6 percent of a band apart and up to 400 wide; stacked bars stand 24
+  percent apart); `baseline` (a bar of zero a line 1 tall). Each bar, or each stack, is rounded at
+  its far end alone (`markCorner`), and stacked bars are parted by a 1 wide edge in `card`.
+- **Line and area:** `fill` (`solid`, the color at 15 percent over the card, 55 stacked;
+  `gradient`, fading from 40 to 4 percent, 55 to 30 stacked; `none`), `smooth`, `fit` (the value
+  axis fitted to the figures) and `dashed` (a reference, 1.25 wide, no area).
+- **All three:** `quiet`, no value axis and no grid lines, the categories in the code face.
+
+Their panels: [parts/time-series-panel](time-series-panel.md) draws `area`, `line` and `step`;
+`BarPanel` waits for stage 4. In cells, `percent`, `stacks`, `gap`, `quiet`, `baseline`, `smooth`
+and a line's `fit` have no reading yet. Specimens: Charts/Bars/Stacked and Quiet,
+Charts/Area/Stacked.
 
 A renderer that paints the kinds itself, from the numbers ECharts lays them out by, may draw a half
 dial smaller where its box is less than about twice as wide as it is tall, so it keeps within its
@@ -142,17 +169,15 @@ and c36 (open questions, C36):
   too; the first, `█`, keeps its eighths at a free end, the others end on whole cells.
 - **Waterfall:** bars at most 5 columns, rises `good`, falls `critical`, the total `chart-2`, joined
   by `dashed-across` in `muted-foreground`.
-- **Gauge:** the figure in its step's color, the name, the stat tile's meter with the steps as a band
-  of `rule` and the scale's ends, for every dial shape.
-- **Heatmap:** a row a series, a band of columns a category; one token in `shades`' four glyphs, several
-  tokens the first's two shades then a whole block each; `showScale` a row under the axis.
+- **Gauge and heatmap:** as [parts/gauge-panel](gauge-panel.md)'s and
+  [parts/heatmap-panel](heatmap-panel.md)'s cells say.
 - **Donut and pie:** a bar of the slices in `bar-levels`, the donut's total over it, the legend with
   figures under it.
 - **Funnel:** a row a stage, a centered bar of whole blocks, its figure and share of the first after;
   every stage in `chart-2` or its own.
 - **The legend:** a hidden entry in `legendItem`'s faded ink with `swatch-hollow`.
-- **Said in the status line:** a waterfall's change and total, a heatmap's cell, a slice's share, a
-  stage's share of the first.
+- **Said in the status line:** a waterfall's change and total, a slice's share, a stage's share of
+  the first; a heatmap's cell as parts/heatmap-panel says.
 - **Scatter** (c98): points two by two braille dots on two value axes, the later group over the
   earlier in a shared cell; a point's size said, not drawn.
 - **Histogram** (c98): bins cut as `binsFor` cuts them, bars up a bin a band, filling it; groups
@@ -184,9 +209,7 @@ and c36 (open questions, C36):
   figure is `missing`; the day under the pointer is said (`2026-03-04  runs 12`).
 - **Left out:** radar, rose, rings, sunburst, treemap, sankey and parallel at a panel's size.
 
-sokkel-ui's `BarGauge`, a stage-2 panel with no spec yet, reads in cells as a row a reading: the name,
-the track in the meter's track paint, the bar in `bar-levels` in its step color, the figure after it,
-flat in both modes.
+sokkel-ui's `BarGauge`, a dashboard panel that draws no chart, is [parts/bar-gauge](bar-gauge.md).
 
 ## Where the renderers differ from the spec today
 

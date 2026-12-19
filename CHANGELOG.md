@@ -27,7 +27,71 @@ own (D4); a change to a part is a line here under its name.
   its anatomy said and sokkel-egui and sokkel-tui draw it; the paint gave it outside. sokkel-ui drew
   it outside, where the canvas over the box and any container that clips the viewport hid it, and
   as of {UIFIX} (its PR 1167) draws it on a layer over the canvas, inside the box.
-
+- gauge-panel, bar-gauge, heatmap-panel: new, stable. The chart family's second stage (open
+  questions, the chart family, staged), specified as sokkel-ui draws `GaugePanel` with the gauge
+  kind's five dials, `BarGauge`, and `HeatmapPanel` with the heatmap kind's cells and scale, their
+  stories as specimens. The terminal's readings of the gauge, the bar gauge and the heatmap (C36, 6
+  to 8) moved out of chart's `cells` into theirs. sokkel-ui built (its parts.test adapters, and
+  `BarGauge` now taking `error`, `technical`, `onRetry` and `stale`); sokkel-egui and sokkel-tui
+  partial, with their drift.
+- chart: bar, line and area add no pieces of their own, so their options are here: `stack`
+  (`stacked`, `percent`), `stacks`, `horizontal`, `gap`, `quiet`, `baseline`, `fill`, `smooth`,
+  `fit` and `dashed`, with the stacked bars' edge, the tight and stacked gaps and the baseline's
+  height in `layout`. sokkel-egui partial as of ec8e76b8, with drift on the options it lacks.
+- dashboard-grid, dashboard-row, dashboard-arrange, variables-bar, time-range-picker,
+  refresh-control (new, stable): charts stage 3, the dashboard around the panels, as sokkel-ui
+  9f4ff04 draws it. The grid's twelve columns and its widths by its own width (wide from 896,
+  tablet-wide from 672) and its dense gap; a collapsible row of panels with its count; arranging
+  (the outline, the tools, the drag and its landing line, the palette and the end) and edit mode
+  (Edit, Reset, Cancel, Done over a draft); the variables as labeled chips with the range and the
+  refresh at the bar's end; the range picker's presets, custom span, `times`, `clock`, `min`,
+  `max`, `maxDays`, a preset's `days`, `from` and `to`, `presetSpan` and `presetFits`, and words
+  `timeRange.*` with `longest`; the refresh control's group, pause, intervals and `useRefresh`.
+  sokkel-egui and sokkel-tui recorded as they stand: built, partial with drift, or missing.
+- dashboard-panel: its cells width points to parts/dashboard-grid, which reads the spans wide from
+  107 columns (896 px) and tablet-wide from 80 (672 px), the widths sokkel-ui's container queries
+  use; the note had said 122 (1024 px) and 76 (640 px). sokkel-tui's reading is drift on the grid.
+- schema: a message id may hold a hyphen after its first dot (`dashboardArrange.spans.two-thirds`).
+- open-questions: stage 3 of the chart family is specified, and the scope row for the range picker
+  is answered.
+- one-time-code-field, phone-number, code-readout, countdown, swatch-picker, reference-field and
+  schema-form leave preview: they are stable, their sizes, paints, effects and layout checked
+  against sokkel-ui's components (its `parts.test`). Every renderer had built each of them with no
+  drift left.
+- code-readout, countdown and swatch-picker: their medium weight is the one sokkel-ui draws. Its
+  `font-medium` is the `font-weight-medium` token, 450, where the specs read it as 500.
+  code-readout: the expired word 450. countdown: the time 450. swatch-picker: the chosen name 450.
+  Nothing changes on screen: sokkel-egui draws the token already (`Weight::Medium`), and a cell
+  draws neither 450 nor 500 bold.
+- reference-field: the clear and pick buttons gain the `hover` state sokkel-ui and sokkel-egui
+  draw: washed in `hover`, the glyph in `foreground`. The buttons stand on `field`. A disabled field
+  is on `input/50` at `disabled-opacity` with the cursor `not-allowed`, as sokkel-ui and
+  sokkel-egui draw it. The field's ink stays `foreground`, as the other fields' and sokkel-egui's:
+  sokkel-ui's field set none of its own and took the ink of what held it, which on a popover in some
+  themes is not foreground; its field now sets it.
+- swatch-picker: `disabled` states its effect, as sokkel-ui draws it: `disabled-opacity` and the
+  cursor `not-allowed` on each tile.
+- The field and money parts leave preview: number-field, money-field, money-choice-field, money,
+  line-items, slider-field, vector-field, property-row and segmented are stable, their sizes,
+  paints, effects and layout checked against sokkel-ui (its `parts.test`). Every renderer had built
+  each of them with no drift left; the one difference the checks found is below.
+- line-items: the labels, the sums and the total are in the ink of what holds them (`inherit`, as
+  money's sum is), where the spec gave `foreground`, and the total is at 500, the
+  `font-weight-semibold` token sokkel-ui's `font-semibold` draws, where the spec read it as 600.
+  sokkel-ui is unchanged. sokkel-egui already draws the total at `Weight::Semibold`, and a cell
+  draws it bold as before. The lines' flat ink is the page's foreground on the background and a
+  card, but not on a popover in every theme (darkroom's dark), and sokkel-egui draws them in
+  `foreground` whatever ink holds them: a drift entry, so its record is partial.
+- The map, transit, calendar and call parts leave preview: map-area, map-layer-toggle, map-note,
+  map-search, line-badge, departure-board, service-notice, agenda, repeat-field,
+  series-scope-dialog and call-stage are stable, their sizes, paints and layout checked against
+  sokkel-ui (its `parts.test`, which skipped them while they were preview; the map area's area
+  read from its style layers, the call stage's least column width from its grid). Every renderer
+  had built each of them with no drift left, and the renderers' proposals they cite (sokkel-egui's
+  f10 to f12, sokkel-tui's c41 and c73 to c76) are already written into them.
+- agenda: the day's head takes the ink around it (`inherit`), as sokkel-ui draws it, where the spec
+  gave `foreground`. Its flat form is the page's foreground, so nothing changes on screen, and
+  sokkel-egui and sokkel-tui, which draw the page's ink, stay built.
 - dropdown-menu: sokkel-egui's proposal f46 settled under decision 11's rule (open questions,
   decision 15's follow-up). A trigger the app draws itself takes its finger hit area as the
   library's own do, as f2 has it for the tooltip, which immediate mode forces; the triggers

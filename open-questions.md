@@ -1112,7 +1112,9 @@ and legend notes and `cells.note`), its `hidden` state, `glyphs.json` and `index
   pieces of its own (Scope, the chart family, staged). That stage is not specified yet, so a part
   written for one renderer's cells reading tonight would run ahead of the web's spec; the reading
   waits in chart's cells and moves into the stage-2 spec (likely its own part, as stat-panel and
-  time-series-panel are) when that stage lands.
+  time-series-panel are) when that stage lands. **Landed (2026-12-19):** stage 2 made it
+  `parts/bar-gauge`, which holds the reading now; the gauge's (6) and the heatmap's (8) moved into
+  `parts/gauge-panel` and `parts/heatmap-panel`.
 - **8, a heatmap:** sokkel-tui's reading, with the several-token scale refined. A row a series, a
   band of columns a category, a column apart where the band is 3 or wider; a one-token scale (the
   web's ramp from the card in seven steps) in `shades`' four glyphs in that token, yes: the glyph's
@@ -1442,7 +1444,7 @@ contract.
 | `NetworkGraph`'s `layout="force"`, `GraphCanvas`'s `onNodeDrag` | No graph part is specified | Same question for the graph add-on |
 | A chart spec's `statuses` | **Decided:** charts enter the contract (owner, 2026-11-17). `parts/chart` covers `statuses` | Done; the rest of the family is staged below |
 | `CheckboxField`'s `dot` and `quiet` | No checkbox or field-family part beyond `text-field` | Should `text-field`'s frame grow a checkbox and switch field (their label, help, `dot` and `quiet`), or should they be a part of their own? `board-item-panel` names `quiet` through its checklist meanwhile |
-| `TimeRangePicker`'s `times` and `clock`; its `min`, `max` and `maxDays` (2026-12-19: the calendar offers no day outside them or further from a first day than `maxDays` reach, a preset reaching back further is turned off, the longest span said as `timeRange.longest`), with `RangePreset`'s `days` | No range part yet; `parts/date-field` (stable) now holds the date field it opens | Specify the range picker with the dashboard's time range (charts, stage 3 below)? |
+| `TimeRangePicker`'s `times` and `clock`; its `min`, `max` and `maxDays` (2026-12-19: the calendar offers no day outside them or further from a first day than `maxDays` reach, a preset reaching back further is turned off, the longest span said as `timeRange.longest`), with `RangePreset`'s `days` | **Specified:** `parts/time-range-picker`, with the dashboard's time range (charts, stage 3 below); `parts/date-field` holds the calendar it opens | Done |
 | `CodeEditor`'s `onFollowLink`, `activeLine: 'always'` and required-key snippets | `parts/code-editor` (stable) | Done |
 | `Chip` (its tones, hues, sizes, toggles, removal and menu), with `StatusChip`, `FilterChip` and `TagChips` | **Specified:** `parts/chip`; `FilterChip` and `FilterBar` are `parts/filter-chip` and `parts/filter-bar` (C31) | Done |
 | `Tree`'s `openOnChoose`; `TrackList`'s `href` and windowing | None of these is specified | Leave them out until an egui or terminal app needs one? |
@@ -1469,16 +1471,28 @@ later stage stands on.
 | Stage | Parts | State |
 |---|---|---|
 | 1 | `chart` (the look every kind shares: axes, grid, the series palette and `statuses`, the tooltip, the legend, the missing dash), `dashboard-panel` (the frame: head, tools and menu, states), `stat-panel` (with thresholds and the target meter), `time-series-panel` (series, fills, threshold lines and `ThresholdLegend`) | Specified, stable |
-| 2 | The kinds egui needs next, one spec each where a kind adds pieces of its own: bar, line, area, gauge (`GaugePanel`, `BarGauge`), heatmap (`HeatmapPanel`) | To come |
-| 3 | The dashboard around the panels: `DashboardGrid`, `DashboardRow`, arranging and editing, `VariablesBar`, the time range (`TimeRange`, `TimeRangePicker`), refreshing | To come |
+| 2 | The kinds egui needs next, one spec each where a kind adds pieces of its own: `gauge-panel` (`GaugePanel` and the gauge kind's five dials), `bar-gauge` (`BarGauge`), `heatmap-panel` (`HeatmapPanel` and the heatmap kind's cells and scale); bar, line and area add no pieces, so their options (`stack`, `stacks`, `horizontal`, `gap`, `quiet`, `baseline`, `fill`, `smooth`, `fit`, `dashed`) are in `chart` | Specified, stable |
+| 3 | The dashboard around the panels: `dashboard-grid` (`DashboardGrid`), `dashboard-row` (`DashboardRow`), `dashboard-arrange` (`DashboardArrange` and its edit mode, `useDashboardEdit` and `DashboardEditActions`), `variables-bar` (`VariablesBar`), `time-range-picker` (`TimeRangePicker` with its presets and limits), `refresh-control` (`RefreshControl`, `useRefresh`) | Specified, stable |
 | 4 | The other kinds and panels: donut, pie, scatter, histogram, boxplot, waterfall, funnel, bullet, radar (`RadarPanel`), rose, rings, dual (`ComboPanel`), treemap, sunburst, sankey, calendar, parallel, stream, step, range, fan, linked; `ChartPanel`'s data view and export, `ChartGrid`, `ScoreTable`, `BarPanel` | To come |
 
 Each stage is specified as sokkel-ui draws it, with its stories as specimens, and egui and the
 terminal record their states as they build.
 
+Stage 3 is in (2026-12-19), as sokkel-ui 9f4ff04 draws it, its stories in `specimens.json`. The
+grid has a part of its own, so its widths are said once: a span reads the grid's own width wide
+from 896 px and tablet-wide from 672 (Tailwind's `@4xl` and `@2xl` containers), which in cells are
+107 and 80 columns. dashboard-panel's cells note had read them as 1024 px (122 columns) and 640 px
+(76); it now points to the grid's, and sokkel-tui's reading is drift on `parts/dashboard-grid`.
+sokkel-egui has built the grid and draws the rest in part (its drift says what is left) but the
+row; sokkel-tui has the grid and the arranged tools, and none of the rest. Neither is building them
+now. The new parts have no cells reading but the grid's and the arranged tools' (C35): the row, the
+palette and the end, the variables bar, the range picker and the refresh control wait for
+sokkel-tui's proposal. A message id may now hold a hyphen after its first dot
+(`dashboardArrange.spans.two-thirds`), as the catalogs key the spans by their names.
+
 The terminal read the kinds of stages 2 and 4 that a cell can hold ahead of their specs (C36):
-those readings are in chart's `cells`, and `BarGauge`'s waits there for stage 2's spec rather than
-a part of its own.
+stage 2's readings are in the gauge, bar gauge and heatmap panels' `cells` now, and stage 4's stay
+in chart's `cells`.
 
 ## Tokens the specs ask for
 

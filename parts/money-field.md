@@ -42,7 +42,7 @@ without decimals), and a bound as money writes it (`Enter $500.00 or less`, `Use
 
 ## Where each renderer stands
 
-- sokkel-ui: built (preview), as NumberField with `places` set to the exponent.
+- sokkel-ui: built, as NumberField with `places` set to the exponent.
 - sokkel-egui, as of ff63c38: built. MoneyField: parts/number-field's NumberField in major units
   with places at the currency's exponent, its value, min, max and step in minor units (the step one
   whole unit by default), written and read in the locale's marks in tabular figures, the currency's
