@@ -7,6 +7,19 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+## 0.46.0
+
+The contract for the 0.46 release train: sokkel-ui, sokkel-tui and sokkel-egui each release 0.46.0
+against it. The chart family's second and third stages are specified (the gauge, bar gauge and
+heatmap panels, then the dashboard around them: its grid, rows, arranging, variables bar, time range
+picker and refresh control), checkbox-field and switch-field are parts of their own (decision 16),
+sub-nav is new and the rail gains `ribbon`, and the 39 parts and patterns that were preview are
+stable, so none is left in preview. Decisions 15 and 16 are written into the parts with their
+follow-ups, and `check.py` recounts the specimens and holds `specimens.md` to the list. The pin
+moves to sokkel-ui 3a3557a, whose tokens are those of 707f354, so only the commit moves in the
+resolved file; messages/en.json carries the sub-nav's three new words (`subNav.show`,
+`subNav.folded`, `subNav.unfolded`).
+
 - specimens: `Patterns/Dashboard panels/Targets` is no longer `new`, since sokkel-ui has the story, so
   three stay new, as `specimens.md` says. `check.py` holds the entries marked `new` to the rows
   marked (new) in `specimens.md` and to the number of new ones its prose gives.
