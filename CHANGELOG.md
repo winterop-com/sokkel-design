@@ -7,6 +7,22 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- one-time-code-field, phone-number, code-readout, countdown, swatch-picker, reference-field and
+  schema-form leave preview: they are stable, their sizes, paints, effects and layout checked
+  against sokkel-ui's components (its `parts.test`). Every renderer had built each of them with no
+  drift left.
+- code-readout, countdown and swatch-picker: their medium weight is the one sokkel-ui draws. Its
+  `font-medium` is the `font-weight-medium` token, 450, where the specs read it as 500.
+  code-readout: the expired word 450. countdown: the time 450. swatch-picker: the chosen name 450.
+  Nothing changes on screen: sokkel-egui draws the token already (`Weight::Medium`), and a cell
+  draws neither 450 nor 500 bold.
+- reference-field: the field's ink is `inherit`, the page's, as sokkel-ui sets none of its own,
+  where the spec gave `foreground`. On a page they are the same color. The clear and pick buttons
+  gain the `hover` state sokkel-ui and sokkel-egui draw: washed in `hover`, the glyph in
+  `foreground`. The buttons stand on `field`. A disabled field is on `input/50` at
+  `disabled-opacity` with the cursor `not-allowed`, as sokkel-ui and sokkel-egui draw it.
+- swatch-picker: `disabled` states its effect, as sokkel-ui draws it: `disabled-opacity` and the
+  cursor `not-allowed` on each tile.
 - dropdown-menu: sokkel-egui's proposal f46 settled under decision 11's rule (open questions,
   decision 15's follow-up). A trigger the app draws itself takes its finger hit area as the
   library's own do, as f2 has it for the tooltip, which immediate mode forces; the triggers

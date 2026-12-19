@@ -1,7 +1,5 @@
 # One-time code field
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A short code typed into its places, such as the one-time code a sign-in sends: a field with
 [text-field](text-field.md)'s label, hint, description, help and issues, holding a row of places, one
 character each, read from one input. It takes digits only by default, with the number keyboard on a

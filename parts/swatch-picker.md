@@ -1,7 +1,5 @@
 # Swatch picker
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 One of a few pictures to choose, such as a sky, a basemap or a backdrop: a tile each, its picture over its name, as many to a row as the box holds, the chosen one ringed in primary. It is a radio group: the arrow keys move between the tiles and choose, and Tab enters at the chosen one. sokkel-ui's SwatchPicker; the maps add-on's BasemapGallery is one, three to a row. The structured spec is [`swatch-picker.json`](swatch-picker.json).
 
 Sources: sokkel-ui `packages/core/src/components/SwatchPicker.tsx`, `packages/core/src/components/SwatchPicker.shared.ts`, `packages/maps/src/BasemapSwitcher.tsx`.
@@ -13,7 +11,7 @@ Sources: sokkel-ui `packages/core/src/components/SwatchPicker.tsx`, `packages/co
 | grid | The tiles in rows, each at least the size's width (sm 64, md 88, lg 128) and sharing the row's rest evenly, 6 apart. A radio group, named by label. |
 | tile | One picture: its image over its name, 4 inside and 4 between, corners radius-md; a radio of the group. |
 | image | The picture, 4 by 3 as wide as the tile within its padding, corners radius-mini, covering its box: an image's address drawn as an image, or the app's node. A 1 wide foreground/15 ring around it; chosen, a 2 wide primary ring. |
-| name | The picture's label on one line, cut with an ellipsis, in muted-foreground; chosen, in foreground at 500. text.2xs at sm, text.xs at md and lg. |
+| name | The picture's label on one line, cut with an ellipsis, in muted-foreground; chosen, in foreground at 450. text.2xs at sm, text.xs at md and lg. |
 
 ## Options
 
@@ -37,9 +35,9 @@ Layout: gridGap `6`, imageRadius `radius-mini`.
 
 - rest: A picture not chosen.
 - hover: The pointer over a tile: washed.
-- chosen: The chosen picture: its image ringed in primary, its name in foreground at 500.
+- chosen: The chosen picture: its image ringed in primary, its name in foreground at 450.
 - focus: Keyboard focus on a tile: the focus ring around it.
-- disabled: Shut: at disabled-opacity, taking no press.
+- disabled: Shut: at disabled-opacity, taking no press. Effect on tile: opacity `disabled-opacity`, cursor `not-allowed`.
 
 ## Paints
 
@@ -78,7 +76,7 @@ picture's (proposal c50).
   tile each, the picture 4 by 3 with radius-mini and a 1 ring of foreground at 15 percent (an image
   egui loads, or painted by the app), its name on one line in muted-foreground, cut; as many to a
   row as the size's least width holds (sm 64, md 88, lg 128) sharing the rest, 6 apart, or columns
-  given; the chosen one ringed 2 in primary, its name in foreground at 500; the hover wash; a radio
+  given; the chosen one ringed 2 in primary, its name in foreground at 450; the hover wash; a radio
   group named by label, Tab reaching the chosen tile (the first when none is), the arrows moving and
   choosing with wrapping, a press choosing; enabled(false) at disabled-opacity, taking no press.
   value is the app's (&mut Option<String>).

@@ -1,7 +1,5 @@
 # Reference field
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 Points at one object or asset, such as a texture, a clip or a prefab in a scene: its icon and name in a field, a button that clears it, and a pick button that opens a search list of the things it can point at (parts' async select list, over options or a search the app answers), narrowed to the kinds it accepts. Inside a drag area it also takes a thing dropped on it, such as an asset grid's tile or a listing's row, of a kind it accepts: while one is over it, its edge is dashed in primary and it says what dropping sets. The structured spec is [`reference-field.json`](reference-field.json).
 
 Sources: sokkel-ui `packages/core/src/components/ReferenceField.tsx`, `packages/core/src/components/ReferenceField.shared.ts`, `packages/core/src/components/reference-field-drop.tsx`, `packages/core/src/components/AsyncSelect.tsx`.
@@ -10,11 +8,11 @@ Sources: sokkel-ui `packages/core/src/components/ReferenceField.tsx`, `packages/
 
 | Piece | What it is |
 |---|---|
-| field | The box at its size (md: density.control tall, a finger below 768; sm: density.control-sm, a finger below 768; xs: density.control-xs), on field with a 1 wide input edge, corners radius-control, 8 in at the start and 2 at the end (6 and 1 at xs), 6 between its pieces at md, 4 at sm and 2 at xs. Its text is text.sm at md and text.xs at sm and xs, and 16 below 768 at every size, as the other inputs'. The invalid edge with invalid. |
+| field | The box at its size (md: density.control tall, a finger below 768; sm: density.control-sm, a finger below 768; xs: density.control-xs), on field with a 1 wide input edge, corners radius-control, 8 in at the start and 2 at the end (6 and 1 at xs), 6 between its pieces at md, 4 at sm and 2 at xs. Its text is text.sm at md and text.xs at sm and xs, and 16 below 768 at every size, as the other inputs'. The invalid edge with invalid; disabled, on input at 50 percent, at disabled-opacity, the cursor not-allowed. |
 | icon | With renderIcon: the thing's icon, 16 (14 at xs), in muted-foreground, before its name. |
 | name | What it points at on one line in text.sm, cut with an ellipsis; words.none in muted-foreground while it points at nothing; words.drop with the dragged thing's name while one it takes is over it. |
-| clear | While it points at something: a button density.control-xs square, corners radius-sm, with an X 14 in muted-foreground (foreground on hover), named words.clear; it points the field at nothing. |
-| pick | A button density.control-xs square, corners radius-sm, with a crosshair 14 in muted-foreground, named words.pick: it opens the search list under the field, at least as wide as it, the thing chosen checked; choosing one points the field at it. |
+| clear | While it points at something: a button density.control-xs square, corners radius-sm, with an X 14 in muted-foreground (on hover, washed in hover and the X in foreground), named words.clear; it points the field at nothing. |
+| pick | A button density.control-xs square, corners radius-sm, with a crosshair 14 in muted-foreground (on hover, washed in hover and the crosshair in foreground), named words.pick: it opens the search list under the field, at least as wide as it, the thing chosen checked; choosing one points the field at it. |
 | dropOver | While a thing it takes is dragged over it: the edge dashed in primary on accent, its ink accent-foreground, the dragged thing's icon and words.drop with its name. |
 
 ## Options
@@ -41,19 +39,23 @@ Sources: sokkel-ui `packages/core/src/components/ReferenceField.tsx`, `packages/
 ## States
 
 - rest: Pointing at something, or at nothing.
+- hover: The pointer over the clear or the pick button: washed in hover, its glyph in foreground.
 - focus: Keyboard focus on the clear or the pick button: the focus outline around it.
 - dropOver: A thing it takes dragged over it: the edge dashed in primary on accent.
 - invalid: The invalid edge.
-- disabled: Shut: at disabled-opacity, no clear button, no list, no drop.
+- disabled: Shut: at disabled-opacity, no clear button, no list, no drop. Effect on field: opacity `disabled-opacity`, cursor `not-allowed`.
 
 ## Paints
 
-- field at rest: ground `field`, edge `input`, ink `foreground`.
+- field at rest: ground `field`, edge `input`, ink `inherit`. The page's ink, foreground on the page.
 - field at dropOver: ground `accent`, edge `primary`, ink `accent-foreground`. The edge dashed.
+- field at disabled: ground `input/50`.
 - icon at rest: ink `muted-foreground`.
 - clear at rest: ink `muted-foreground`.
+- clear at hover: ground `hover`, ink `foreground`.
 - clear at focus: ring `ring` focus-ring-width wide.
 - pick at rest: ink `muted-foreground`.
+- pick at hover: ground `hover`, ink `foreground`.
 - pick at focus: ring `ring` focus-ring-width wide.
 
 ## Keyboard
