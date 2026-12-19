@@ -7,6 +7,10 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- specimens: recounted, 169 stories across the full matrix (2028 captures) and 135 pair captures
+  (270), 2298 per side; the count had stood at 1916 since b83d0ba. `specimens.md` lists the six
+  paths it lacked (the board's cards, columns and swimlanes, and three toasts), and `check.py`
+  recounts the list and fails when the count in either file, or the Markdown list, falls behind.
 - rail and sub-nav: sokkel-ui built as of 19a5a2b (its PR 1173): Rail's `ribbon`, and SubNav's
   `open`, `defaultOpen` and `onOpenChange` with the fold from its edge (a drag below half of
   `minSize`, ArrowLeft at the narrowest), its closed edge and its live region. Its drift entries are

@@ -80,6 +80,12 @@ sokkel-ui adds them under the real title, from the fixtures in `specimens.json`.
 | Primitives/Inputs/Select/States | full | disabled, invalid with its placeholder, no options yet |
 | Primitives/Inputs/Select/Quiet | full | the quiet trigger at default and sm |
 | Primitives/Inputs/Select/Open | full; pair at 390; pair with a row highlighted | the list open with the chosen row's check; at 390 finger-tall rows; a row under the pointer |
+| Patterns/Board/Cards | full | cards from a title alone to the fullest: a code, labels, a due date overdue and due today, a finished one, the selected card |
+| Patterns/Board/Columns | full | an empty column with its words, one under its limit, one past its limit in the warning tone; each with its Add item foot |
+| Apps/Board/Swimlanes | pair | the board in lanes by project, each lane's header with its fold button and count |
+| Primitives/Feedback/Toast/Plain | full | a toast with no type, its description and the close |
+| Primitives/Feedback/Toast/Error With Action | full | an error toast with its mark, its description and an outline action |
+| Primitives/Feedback/Toast/Stacked | full | three toasts stacked, the loading one in front and two peeking behind it, smaller |
 | Primitives/Inputs/Select field/Icons and details | full | an option's icon in the trigger |
 | Primitives/Inputs/Select field/Two-line options | full | the chosen option's detail in the trigger |
 | Themes/Theme picker/Basic | full | the theme select with the chosen theme's swatch |
@@ -265,8 +271,11 @@ sokkel-ui adds them under the real title, from the fixtures in `specimens.json`.
 | Primitives/Display/Group label/Over groups | full | labels over groups of entries, as a rail and a panel set them |
 | Primitives/Display/Group label/On surfaces | full | the label on the page, a card, a well and an inset |
 
-That is 140 stories across the full matrix (1680 captures) and 118 captures across the pair matrix
-(236), **1916 per side**.
+That is 169 stories across the full matrix (2028 captures) and 135 captures across the pair matrix
+(270), **2298 per side**. A story counts once in the full matrix however many entries name it; a
+pair entry, and each `also` of any entry, counts a capture per name in its `each`, or one without
+it. `check.py` recounts them from `specimens.json` and fails when its `count`, this sentence or this
+list falls behind.
 
 ## How a state is reached
 

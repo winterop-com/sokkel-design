@@ -39,7 +39,8 @@ pins (open questions, D1). The TypeScript scripts run with bun and need no insta
   sokkel-ui has built), each word's message id and English against `messages/en.json`, the status vocabulary, its `standsOn` and `alsoStandsOn` (opaque surfaces in every theme), its `cells` and the glyphs
   they name, `index.json`'s `renderers`, `cells` and `colorDepth`, and `glyphs.json`'s forms, and
   that the resolved file was made from
-  the pinned commit. Run it as `uv run --with jsonschema python scripts/check.py`.
+  the pinned commit. It recounts the specimens from `specimens.json` and fails when its `count`, the
+  count `specimens.md` states or that file's list of story paths falls behind. Run it as `uv run --with jsonschema python scripts/check.py`.
 - `renderers.py --egui <sokkel-egui> --tui <sokkel-tui> --ui <sokkel-ui>` (or `SOKKEL_EGUI`,
   `SOKKEL_TUI`, `SOKKEL_UI`): holds each part's and pattern's `renderers` records to the renderers'
   code. For each id it looks for the public symbol a renderer draws it with, the id in PascalCase
