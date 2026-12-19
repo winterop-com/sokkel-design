@@ -1,7 +1,5 @@
 # Viewport overlay
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 Floating pieces pinned to a corner or the middle of an edge of the box they stand in, a scene-canvas's children or any positioned box: a tool bar, the axis gizmo, a view bar. They keep two spacing steps from the edges and never take more room than the box less that inset. With bar they are drawn as one floating bar on the popover's ground, a toolbar when it has a label. Pieces in it open their tooltips into the viewport, away from the edge, and run the way the bar runs. sokkel-ui's ViewportOverlay, in the scene add-on. The structured spec is [`viewport-overlay.json`](viewport-overlay.json).
 
 Sources: sokkel-ui `packages/scene/src/ViewportOverlay.tsx`, `packages/scene/src/ViewportOverlay.shared.ts`, `src/stories/scene/ViewportOverlay.stories.tsx`, `src/stories/scene/SceneCanvas.stories.tsx`.

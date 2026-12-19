@@ -1,7 +1,5 @@
 # Component section
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 One component of the thing an inspector shows, such as a light or an audio source: a header with a chevron that folds the body, an optional box that turns the component on and off, the component's icon and title, and its more menu, over the component's rows. A press anywhere on the header folds it, save on the box and the menu. While the component is off its title is muted and its body dimmed, still there to edit. sokkel-ui's ComponentSection, beside InspectorSection, which stays a plain titled section. The structured spec is [`component-section.json`](component-section.json).
 
 Sources: sokkel-ui `packages/core/src/components/Inspector.tsx`, `packages/core/src/components/Inspector.shared.ts`.
@@ -14,7 +12,7 @@ Sources: sokkel-ui `packages/core/src/components/Inspector.tsx`, `packages/core/
 | chevron | The fold button, 20 square, corners radius-sm: a chevron 14 in muted-foreground pointing right while folded and down while open, turning over motion-fast. Named by the title; it says whether the body is shown (aria-expanded). |
 | box | With enabled or defaultEnabled: [parts/checkbox-field](checkbox-field.md)'s box, bare, named words.enabled, ticked while the component is on. |
 | icon | The component's icon, 14, in muted-foreground. |
-| title | The component's name on one line in text.xs at 500, cut with an ellipsis; foreground while on, muted-foreground while off. |
+| title | The component's name on one line in text.xs at 450, cut with an ellipsis; foreground while on, muted-foreground while off. |
 | menu | With menu: a ghost icon button square at xs with a horizontal ellipsis, named words.menu, that opens parts/dropdown-menu with the menu's entries (a label with its icon, destructive in the critical tone, disabled shut) and its separators, aligned to its end, 192 wide. |
 | body | The component's rows under the header, 8 in at the sides, 6 over and 8 under, 4 apart; at disabled-opacity while the component is off. Hidden while folded. |
 | section | The whole: the header over the body, a border rule under it. |
@@ -51,7 +49,7 @@ Sources: sokkel-ui `packages/core/src/components/Inspector.tsx`, `packages/core/
 - chevron at rest: ink `muted-foreground`.
 - chevron at focus: ring `ring` focus-ring-width wide.
 - icon at rest: ink `muted-foreground`.
-- title at rest: ink `foreground`, text `text.xs`, weight `500`.
+- title at rest: ink `foreground`, text `text.xs`, weight `450`.
 - title at off: ink `muted-foreground`.
 - section at rest: rule `border`. 1 wide under the body, or under the header while folded.
 

@@ -1,7 +1,5 @@
 # Shell panel
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A screen's side panel handed to the shell while the screen is mounted, in place of the app's own
 panel, as a screen draws its own top bar. The screen keeps its detail with its state, and the shell
 stands it as its right column from `lg` and as its sheet below it, with the toggle in the window's
