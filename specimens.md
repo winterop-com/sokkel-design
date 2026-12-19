@@ -184,6 +184,17 @@ sokkel-ui adds them under the real title, from the fixtures in `specimens.json`.
 | Charts/Frame/Legend table | full | the legend as a table of each series' min, max, avg and current |
 | Patterns/Dashboard panels/Time series | full | lines over fading areas, percentiles with a dashed threshold line in critical and a legend table, stacked areas, and steps |
 | Charts/Scorecard/Solid | pair | thresholdLegend as one strip (bar layout) under a scorecard |
+| Patterns/Dashboard panels/Gauges | full | gauge panels on arcs: the threshold steps as a band outside each arc, the reading filled and written in its step's color with a word under it |
+| Patterns/Dashboard panels/Gauges | full | a bar gauge beside the dials: a row a reading, the name, a gradient bar in its step's color and the figure |
+| Charts/Gauges/Ring | pair | the ring dial: a full circle from the top, the figure on the center with its label under it |
+| Charts/Gauges/Half | pair | the half dial for a row of stat tiles, the steps' band outside it |
+| Charts/Gauges/Bands | pair | the bands dial: the steps' colors as the arc itself and a pointer at the reading in its color |
+| Charts/Gauges/Needle | pair | the needle dial: the steps as a thin band, ticks with round figures, the needle over its anchor and the figure under it |
+| Patterns/Dashboard panels/Heatmap | full | heatmap panels: runs by hour and duration on the one-token warning scale and on a scale of several tokens, and runs by weekday and hour with the first row at the top; the scale beside each grid |
+| Charts/Heatmap/By hour | pair | runs per hour and duration, each cell shaded from the card toward warning, the scale at the end |
+| Charts/Bars/Stacked | pair | bars stacked by run state in each state's status color, parted by the card's edge, the stack rounded at its top alone |
+| Charts/Bars/Quiet | pair | quiet bars: no value axis and no grid lines, the runs named in the code face under them |
+| Charts/Area/Stacked | pair | stacked areas, each its color at 55 percent over the card under its line |
 | Patterns/Feedback/Banner | full | a critical banner with actions and the dismiss, a warning one, and an info one with actions: each tone's wash, its rule under it and its ink |
 | Patterns/Feedback/Problem | pair | problems with a title, a detail with code, the technical words folded away, and actions |
 | Patterns/Side panel/Tabs | full | a run's Details, Log and Outputs as the panel's tabs, the log shown |
