@@ -12,7 +12,7 @@
         },
         "sokkel-tui": {
             "state": "built",
-            "as_of": "876c158",
+            "as_of": "e996bdf",
             "note": "As proposal c13 reads it, with the actions and the confirm (Keep). The state is a status chip: the chip in the state's tone on card's flatOn ground with the state's status dot before its word (Chip::dot), executing's dot drawn still (principle 21); executing wears info's chip (status-running is info in every theme), pending the neutral chip (no resolved status-pending wash; asked)."
         }
     },
@@ -114,12 +114,6 @@
         "actions": "The actions' labels and the confirm's question."
     },
     "drift": [
-        {
-            "renderer": "sokkel-tui",
-            "what": "not built yet",
-            "spec": "This spec.",
-            "today": "As of f137bfe, as proposal c13 reads it, with the actions and the confirm (Keep). Not yet: the state as a status chip; it is drawn as its dot and word."
-        },
         {
             "renderer": "sokkel-egui",
             "what": "times",

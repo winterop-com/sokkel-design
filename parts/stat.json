@@ -12,7 +12,7 @@
         },
         "sokkel-tui": {
             "state": "built",
-            "as_of": "1ede106",
+            "as_of": "e996bdf",
             "note": "As proposal c11 reads it: the change's arrows are arrow-up and arrow-down, arrow-right when flat (direction; else down for a leading - or U+2212), emphasis an opaque edge in the dot's color, a tile's focus its edge in ring."
         }
     },
@@ -140,12 +140,6 @@
             "what": "the change's direction",
             "spec": "The arrow by direction (up, down, across when flat), else down for a leading - or −.",
             "today": "As of 2cd5396: down only for a leading -, no direction."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "the change's direction",
-            "spec": "direction, flat drawn as arrow-right.",
-            "today": "As of 58c5083: down for a leading - or −; no direction."
         }
     ]
 }

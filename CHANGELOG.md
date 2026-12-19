@@ -7,6 +7,21 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- segmented, status-wall, text-field, section: sokkel-tui built as of e996bdf (its PR 127).
+  segmented's `optionWidth` content (`Segmented::option_width`); status-wall's `detailLines`
+  (`StatusTile::detail_lines`); text-field and section compared side by side with sokkel-ui's
+  stories, text-field gaining `issuePlacement` below and `reason`, section's head wrapping as the
+  web's pane header does (the meta under a title left less than 12 columns, the actions under it
+  where it would keep less than 20). Their drift entries optionWidth, detailLines and not compared
+  yet are removed.
+- sokkel-tui's stale drift entries removed, each already built and drawn on sokkel-tui's main (as of
+  e996bdf): alert-ticker's reduced motion (it moves on every interval, the next alert swapped in
+  whole), dashboard-panel's head figure, departure-board's tone, statusWord, fit and more, stat's
+  and stat-panel's direction and flat change, status-wall's fill and columns, and the "not built
+  yet" entries of component-section, repeated-group (its drag grip, `RepeatedDrag`),
+  swatch-picker, task-card (its state as a status chip), transform-space, transform-tools and
+  viewport-overlay. sokkel-tui's entries left: task-card's pending chip, kiosk's scale and the
+  shell's sheet.
 - axis-gizmo: sokkel-egui built as of cc609fb (its PR 136): the ends' letters in on-fill. Its drift
   entry the ends' letters is removed; the part has none left.
 - call-bar: sokkel-egui as of cc609fb (its PR 136): the controls wrap into centered rows only where
