@@ -7,6 +7,23 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- rail: `ribbon`, for an editor's ribbon, a strip whose presses switch a sidebar beside it. The
+  presses carry the selection: a press while active wears its piece's active paints (an icon
+  entry's or a strip tile's wash, an expanded row's wash and bar) in place of the pressed ones, with
+  `aria-pressed`, and no place, parent or flyout row is marked as shown, so with the sidebar folded
+  nothing is. The place shown keeps `aria-current`, which a reader hears apart from a press. Off by
+  default. sokkel-ui (as of ff3cd6f), sokkel-egui (as of ec8e76b) and sokkel-tui (as of f668d06)
+  have no ribbon: a drift entry each, and the three records go partial.
+- sub-nav: new, stable, specified as sokkel-ui draws `SubNav` (the second column beside the rail),
+  with `open`, `defaultOpen` and `onOpenChange`, opt-in through `onOpenChange`: a drag of its edge
+  below `foldBelow` (half of `minSize`, 96) previews the fold, fading the column to 0.4, and a
+  release folds it; ArrowLeft at the narrowest folds it from the keyboard, focus staying on the
+  closed edge, whose Enter, Space or ArrowRight open it again; each fold and opening through the
+  edge said in a live region (`show`, `folded` and `unfolded` are new words, their message ids named
+  once sokkel-ui's catalog holds them); the width kept and eased as far as motion allows. sokkel-ui
+  (as of ff3cd6f) is partial until the fold lands, a drift entry; sokkel-egui (as of ec8e76b) is
+  partial, with no fold, no line, keys or reset on its edge, and no title, actions or `from`;
+  sokkel-tui is missing.
 - The editor parts leave preview: shell-panel, pane-tabs, dock-layout, tree, asset-grid,
   component-section, scene-canvas, viewport-overlay, axis-gizmo, transform-tools, transform-space
   and the kiosk pattern are stable, their sizes, paints, effects and layout checked against
