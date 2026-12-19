@@ -167,12 +167,13 @@ focus-ring-end in ring in the column beside its ends (T4); on a remove, inside t
 ## Where each renderer stands
 
 - sokkel-ui, as of 2035b63: built.
-- sokkel-egui, as of c1d312d: built. FilterBar with FilterField (text, set, number with its unit,
+- sokkel-egui, as of 82ee4f5: built. FilterBar with FilterField (text, set, number with its unit,
   date) and Filter, each filter a FilterChip whose editor is the field's operators as a segmented
   Compare over the value; Filter with list-filter or plus alone, and Clear all, one piece wrapping
-  together, in filter-bar.base.<state>.add and .clear; the fields menu and a set's values with a
-  search past eight rows (words.noField, words.empty); Enter in a value's field closes the editor,
-  an editor closed empty takes its filter away; words from filterBar.* in the app's Catalog (remove,
+  together, in filter-bar.base.<state>.add and .clear; the fields menu and a set's values always
+  with their search, the ticked values leading (words.noField, words.empty); Enter in a value's
+  field closes the editor, an editor closed empty takes its filter away; a chip removed by its keys
+  gives the focus to the next chip, or to Add after the last; words from filterBar.* in the app's Catalog (remove,
   label and operator said); keyboard focus rings each chip's face and remove, Add and Clear all. The
   track roster's bar holds it.
 - sokkel-tui, as of a8f6518: built. FilterBar on text, set, number and date fields with each type's
@@ -187,18 +188,8 @@ focus-ring-end in ring in the column beside its ends (T4); on a remove, inside t
 
 ## Where the renderers differ today
 
-- sokkel-egui, no search over the lists: As of e774c88, the fields menu lists every field and a
-  set's editor every value as check boxes, with no search and no words.noField or words.empty when a
-  search matches nothing. The spec: anatomy.fieldsMenu, anatomy.editor: a search over the fields and
-  over a set's values.
-- sokkel-egui, colors and words not from the contract: As of e774c88, the chips' colors are tokens
-  and color_at at the call, plus with filters is an IconButton in its own ink rather than muted, and
-  the words are FilterBarWords' fixed English with the operators in operator_word: words.remove,
-  words.label and words.operator are unsaid, and a number field has no unit. The spec:
-  parts/filter-chip's paints; pieces add and clear; words and messages.
-- sokkel-egui, no focus outline on a chip: As of e774c88, a chip's face and its clear take focus by
-  Tab and act on Enter (egui's click sense) but draw no focus outline, and Enter in an editor's
-  value field does not close it. The spec: keyboard.
+- sokkel-egui, a date is typed as text: As of c1d312d, a date field's value is a text input taking
+  YYYY-MM-DD, not a date picker.
 - sokkel-tui, set fields only, no search: As of 08d710e, only set fields: no text, number or date
   editor; no search row over more than eight fields or values (Up, Down and a typed letter reach a
   row). The spec: anatomy.editor; cells.pieces.editor and search.

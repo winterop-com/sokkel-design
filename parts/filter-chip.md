@@ -148,7 +148,7 @@ own, from sokkel-tui's proposal c61.
 ## Where each renderer stands
 
 - sokkel-ui, as of 2035b63: built.
-- sokkel-egui, as of 97bfeb9: built. FilterChip as the spec draws it: unset on the field's ground
+- sokkel-egui, as of 82ee4f5: built. FilterChip as the spec draws it: unset on the field's ground
   with a chevron, set saying its operator and value (192 at most, an ellipsis, the whole on hover)
   on accent with the remove button, an icon before the facet; options with a single choice headed by
   Any (radio rows, a pick closing it) or multiple (check rows), a popover with a search past eight
@@ -158,8 +158,9 @@ own, from sokkel-tui's proposal c61.
   app's Catalog; Tab reaches the face and the remove; keyboard focus on the face rings the chip
   outside its edge from filter-chip.<unset|set>.focus.container and takes the focus, focus+hover and
   focus+open faces, and on the remove rings it inside itself from filter-chip.base.focus.remove
-  (c31); ArrowDown opens a menu, Escape closes it onto the face. The filter bar draws its chips with
-  it.
+  (c31); ArrowDown opens a menu, Escape closes it onto the face. Order picked
+  (FilterChipOrder::Picked) and an option's row drawn by the app (option_row). The filter bar draws
+  its chips with it.
 - sokkel-tui, as of c350c86: built. Drawn as the filter bar's chips (FilterBar): unset or set in
   filter-chip.<unset|set>.rest.container's flat paints (the set edge primary/40 laid over accent),
   the facet and operator quiet, the value cut at 23 columns, the remove in
@@ -167,9 +168,3 @@ own, from sokkel-tui's proposal c61.
   editor is open and hover.face under the pointer; focus rings as the cells note says. FilterChip on
   its own (c61), drawn as the filter bar's chips: options, Any, radio or check rows, a search past
   eight values, the app's editor or onOpen, clear, +{count}.
-
-## Where the renderers differ today
-
-- sokkel-egui, no order picked, no option row: As of c1d312d, the chosen values are always in the
-  options' order (no order: picked), and an option is a value and its label with an optional mark
-  painted before it, not a row the app draws in its place. The spec: options: order, options (row).
