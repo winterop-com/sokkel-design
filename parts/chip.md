@@ -124,9 +124,11 @@ its cells yet (sokkel-tui's proposal c61).
 
 ## Where each renderer stands
 
-- sokkel-tui, as of c350c86: built. As proposal c11 reads it, with the remove and the selected chip,
+- sokkel-tui, as of ebfa6e0: built. As proposal c11 reads it, with the remove and the selected chip,
   at sm and md; absent's dashed edge drawn whole in border-strong. Its own dropdown menu under the
-  chip (c61).
-- sokkel-egui, as of 237b5f8: built. Drawn from the resolved chip paints: tones, hues, both sizes
-  (`ChipSize::Sm`, the default, and `Md`), the faces, the remove button and the keys. Its dash is 3
-  on 3, and words.remove a string (a function of the words is sokkel-ui's).
+  chip (c61). A status chip (`Chip::status`) wears the variant index.json's statuses name, with no
+  selected paint and no remove button.
+- sokkel-egui, as of 43beebd: built. Drawn from the resolved chip paints: tones, hues, the status
+  variants (`ChipTone::Status`, a state no map knows in neutral's), both sizes (`ChipSize::Sm`, the
+  default, and `Md`), the faces, the remove button and the keys. Its dash is 3 on 3, and
+  words.remove a string (a function of the words is sokkel-ui's).

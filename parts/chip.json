@@ -7,13 +7,13 @@
         "sokkel-ui": {"state": "built", "as_of": "a59a263"},
         "sokkel-egui": {
             "state": "built",
-            "as_of": "237b5f8",
-            "note": "Drawn from the resolved chip paints: tones, hues, both sizes (ChipSize::Sm, the default, and Md), the faces, the remove button and the keys. Its dash is 3 on 3, and words.remove a string (a function of the words is sokkel-ui's)."
+            "as_of": "43beebd",
+            "note": "Drawn from the resolved chip paints: tones, hues, the status variants (ChipTone::Status, a state no map knows in neutral's), both sizes (ChipSize::Sm, the default, and Md), the faces, the remove button and the keys. Its dash is 3 on 3, and words.remove a string (a function of the words is sokkel-ui's)."
         },
         "sokkel-tui": {
             "state": "built",
-            "as_of": "c350c86",
-            "note": "As proposal c11 reads it, with the remove and the selected chip, at sm and md; absent's dashed edge drawn whole in border-strong. Its own dropdown menu under the chip (c61)."
+            "as_of": "ebfa6e0",
+            "note": "As proposal c11 reads it, with the remove and the selected chip, at sm and md; absent's dashed edge drawn whole in border-strong. Its own dropdown menu under the chip (c61). A status chip (Chip::status) wears the variant index.json's statuses name, with no selected paint and no remove button."
         }
     },
     "summary": "A short value as a chip: a tag on a job, a state that has no run color, a value that is absent. Its tone says how it reads: neutral, a semantic color's wash with its own ink, outline (a hairline edge) or absent (dashed, muted). hue gives it a category's color instead, from the chart palette or a kind color. It may be a button (onSelect, a toggle with selected), a link (href), a menu's trigger (menu), and may end in a remove button (onRemove). No press on it reaches a row or a card around it. A badge says how loud a value is; a chip is a value that can be pressed, chosen, removed or opened. A status chip (sokkel-ui's StatusChip) is a chip that says a state: its status's paint is the chip variant index.json's `statuses` name for its color (`chip`), a tone for good, critical, warning, info and neutral, else the run color's own `status-*` variant, its wash at 15 percent behind its ink (skipped a dashed edge at 50).",
