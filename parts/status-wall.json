@@ -7,8 +7,8 @@
         "sokkel-ui": {"state": "built", "as_of": "a80f717"},
         "sokkel-egui": {
             "state": "built",
-            "as_of": "a917ce2",
-            "note": "StatusWall with StatusTile, as sokkel-ui draws them. The down dot and glow breathe with the shared live pulse and are held still when motion is off. A tile is a button with selectable/selected or a link with href; Enter and Space press a button, Enter alone follows a link. fill and columns as status_wall_columns (sokkel-ui's statusWallColumns)."
+            "as_of": "8aa9603",
+            "note": "StatusWall with StatusTile, as sokkel-ui draws them. The down dot and glow breathe with the shared live pulse and are held still when motion is off. A tile is a button with selectable/selected or a link with href; Enter and Space press a button, Enter alone follows a link. fill and columns as status_wall_columns (sokkel-ui's statusWallColumns). Built since (to 8aa9603): StatusTile::detail_lines, the web's detailLines: the detail takes that many lines before it is cut with an ellipsis, the row as tall as its tallest tile."
         },
         "sokkel-tui": {
             "state": "built",
@@ -185,19 +185,5 @@
             "The status color reaches the edge, the rule, the glow and the series as the tile's --wall-tone.",
             "The pulse is the animate-live utility, stilled where motion is reduced or turned off."
         ]
-    },
-    "drift": [
-        {
-            "renderer": "sokkel-egui",
-            "what": "fill and columns",
-            "spec": "fill lets the tiles given share the row; columns caps a row at that many.",
-            "today": "No fill or columns: a row keeps its empty places."
-        },
-        {
-            "renderer": "sokkel-egui",
-            "what": "detailLines",
-            "spec": "detailLines lets the detail take that many lines before it is cut.",
-            "today": "As of a917ce2: the detail is always one line."
-        }
-    ]
+    }
 }

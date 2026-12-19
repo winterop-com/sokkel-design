@@ -113,16 +113,13 @@ the button is "New", not "New job"; an item's face may be shorter than the label
 
 ## Where sokkel-egui differs today
 
-As of 7cd68d3, built. The title in text.page-title, the count on its baseline, the code right under
+As of 8aa9603, built. The title in text.page-title, the count on its baseline, the code right under
 it (or standing as the title when there is none), the description 4 down at 65ch, chips and meta, a
 MetaLine, back, title and description edited in place, actions wrapping 12 under; the trail over the
 title, or stated for the shell's top bar (trail_in_top, in_shell; proposal f4); the aside, the lead,
 items folding into More from the last with primary and words_only, actions_fill, single_line, and
-the words trail, more and moreWays.
-
-- **Meta line:** Chips and meta words stand 8 under what is above, on one row that never wraps; a
-  MetaLine stands 6 under.
-- **Back size:** 28 square at every density and on a phone.
+the words trail, more and moreWays. The chips and the meta stand 6 under and wrap 4 apart; the back
+button is control-sm square, a finger square on a phone. Nothing differs.
 
 ## Where sokkel-tui differs today
 

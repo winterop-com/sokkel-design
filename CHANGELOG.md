@@ -12,6 +12,34 @@ own (D4); a change to a part is a line here under its name.
   dashboard panels' `decimals` setting it to one step of the last place written. Its drift entries
   minStep and decimals' least step are removed; sokkel-egui's and sokkel-tui's stay.
 
+- alert-ticker: sokkel-egui moves on every interval with motion off, as the spec asks (as of a917ce2).
+  Its drift entry reduced motion (holds still) is removed; the one on the system's setting stays.
+- board-item-panel: sokkel-egui built as of 8aa9603 (its PR 138): the description wraps as
+  text-pretty does, and the bar shows no tooltip of its percent. Its drift entries description wraps
+  greedily and bar's percent in a tooltip are removed; the part has none left.
+- freshness: sokkel-egui as of 8aa9603 (its PR 138): the tooltip's time in the app's locale or the
+  mark's, on its zone's wall clock (Freshness::locale, Freshness::zone). Its drift entry the
+  tooltip's time is removed.
+- kiosk: sokkel-egui as of 8aa9603 (its PR 138): without a label the frame is no named region. Its
+  drift entry region named by the title is removed.
+- message-composer: sokkel-egui built as of 8aa9603 (its PR 138): the empty Send and its chevron in
+  muted-foreground. Its drift entries not built yet (built as of 52bb81b) and an empty send and
+  chevron are removed; the part has none left.
+- page-header: sokkel-egui built as of 8aa9603 (its PR 138): the chips and the meta 6 under, wrapping
+  4 apart; the back button control-sm square, a finger square on a phone. Its drift entries meta line
+  and back size are removed; the part has none left.
+- repeat-field: sokkel-egui as of 8aa9603 (its PR 138): the weekday toggles a group named by On, and
+  a disabled field's number and date fields on the disabled ground. Its drift entries weekdays not a
+  named group and disabled fields keep their ground are removed.
+- segmented: sokkel-egui built as of 8aa9603 (its PR 138): optionWidth content. Its drift entries
+  optionWidth and the chosen segment's ground in dark (input/50 already) are removed; the part has
+  none left.
+- stat: sokkel-egui built as of a917ce2: the change's direction. Its drift entry is removed; the part
+  has none left.
+- status-wall: sokkel-egui built as of 8aa9603 (its PR 138): a tile's detailLines. Its drift entries
+  detailLines and fill and columns (built as of a917ce2) are removed; the part has none left.
+- task-card: sokkel-egui as of 8aa9603 (its PR 138): the facts said as a description list. Its drift
+  entry facts said is removed.
 - call-bar: sokkel-egui as of e97984e (its PR 137): the tray gives its first reaction the focus as it
   opens, however it was opened, a press too, the ring shown only under keyboard focus. Its drift
   entry tray focus, kept by decision 14, is removed; the part has none left.

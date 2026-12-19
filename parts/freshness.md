@@ -40,9 +40,10 @@ Sources: sokkel-ui `packages/core/src/components/Freshness.tsx`, `packages/core/
 
 ## Where each renderer stands
 
-- sokkel-egui, as of e5bcd38: built. One line in text.help with tabular figures (egui's
+- sokkel-egui, as of 8aa9603: built. One line in text.help with tabular figures (egui's
   tabular_job); the live dot pulses as animate-live and is still with motion off; the tooltip's time
-  is on the UTC clock in en-US medium form; without now it reads the system clock and asks egui to
+  is in the app's locale (or Freshness::locale) on Freshness::zone's wall clock, UTC without one, as
+  Intl's medium forms (freshness_time_in); without now it reads the system clock and asks egui to
   repaint as often as the age needs.
 - sokkel-tui, as of f137bfe: built. As proposal c15 reads it: one row, stale's dot hollow
   (sokkel-tui's own glyph), the live pulse drawn still (principle 21); the tooltip said in the status
