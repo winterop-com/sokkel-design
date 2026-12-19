@@ -193,7 +193,7 @@ flat in both modes.
 - **sokkel-ui:** ECharts on its canvas renderer, its parts loaded as an option first uses them;
   colors resolved from the theme to hex by `useChartLook`, again when the theme changes; a server
   draws the box alone.
-- **sokkel-egui:** draws charts with its painter. As of 250cd26, built but for `minStep` (below). The look drawn with the
+- **sokkel-egui:** draws charts with its painter. As of d355ad9, built. The look drawn with the
   painter, and all 28 kinds as ChartKinds from rows: bar, line, area, pie, donut, heatmap, scatter,
   histogram, boxplot, waterfall, funnel, bullet, step, range, fan, stream, dual, linked,
   candlestick, radar, rose, gauge, rings, treemap, sunburst, sankey, calendar and parallel, on
@@ -218,7 +218,7 @@ flat in both modes.
   chart, one AccessKit image node (a panel's chart that names none by the panel's title); a sunburst
   names every slice of 18 degrees or more along its ring; a calendar's cells stretch to the room, as
   the web's do.
-- sokkel-tui, as of f841942: built but for `minStep` (below). The time series panel's lines and areas, stacked and stepped
+- sokkel-tui, as of e0a6987: built. The time series panel's lines and areas, stacked and stepped
   series, the legend hiding series, marks and targets, the tooltip said in the status line, on the
   chart paints (c14). The other kinds as the cells note reads them (C36), in ChartPanel: bars up and
   along, grouped and stacked, in spark-levels and bar-levels eighths (ASCII whole cells, # from
@@ -258,6 +258,9 @@ flat in both modes.
   the app gives its locale's, where the web's come from its locale library. Not drawn: the kinds the
   cells note does not read at a panel's size.
 
-`minStep`: sokkel-ui built it as of 5cfbc94 (its PR 1158). sokkel-egui as of 250cd26 and
-sokkel-tui as of f841942 are partial on it (drift): they tick a value axis at its round steps
-however fine, so counts from 0 to 1 tick at fractions.
+`minStep` is built by every renderer: sokkel-ui as of 5cfbc94 (its PR 1158), sokkel-egui as of
+d355ad9 (its PR 142: `ChartSpec::min_step` on every value axis a spec draws, linked panels sharing
+one scale too, and `ChartAxis::min_step` for each axis of a two-axis chart) and sokkel-tui as of
+e0a6987 (its PR 130: `ChartPanel::min_step` and `right_min_step`; where neither is set, the least
+step is one step of the last place `decimals` writes, as a terminal axis writes its figures to
+`decimals`). Counts from 0 to 1 tick at 0 and 1 in all three.
