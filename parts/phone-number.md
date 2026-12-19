@@ -1,7 +1,5 @@
 # Phone number
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A phone number as a value: written as given, in tabular figures and never broken across lines, after a
 phone glyph, and a `tel:` link that calls it on a phone, named "Call" and the number for a screen
 reader. It is the value of a [description list](description-list.md)'s fact, a table's cell or a card's

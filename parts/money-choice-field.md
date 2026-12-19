@@ -40,7 +40,7 @@ c66).
 
 ## Where each renderer stands
 
-- sokkel-ui: built (preview).
+- sokkel-ui: built.
 - sokkel-egui, as of 586f905: built. MoneyChoiceField: the field's label, hint, description and help
   over one Segmented choice at md with fill (and variant), each sum written with trim, then Other
   (words.other); with Other a MoneyField labeled words.amount 12 under the choices, held to min and

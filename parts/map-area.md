@@ -1,7 +1,5 @@
 # Map area
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A tool to draw an area on a map and then adjust it by hand, in the selection's ink: a box dragged out corner to corner, or a circle dragged out from its center, then handles that move its edges, move it whole or set its radius, by pointer, touch and keyboard. The area is handed to the app as its outline's positions and its bounding box. The structured spec is [`map-area.json`](map-area.json).
 
 Sources: sokkel-ui `packages/maps/src/MapArea.tsx`, `packages/maps/src/MapArea.shared.ts`, `packages/maps/src/control.tsx`.

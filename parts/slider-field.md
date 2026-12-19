@@ -1,7 +1,5 @@
 # Slider field
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A number chosen on a slider, its value written out in figures beside it or, with editable, in a number box that can be typed in; stacked under its name, or inline in a row that names it. The structured spec is [`slider-field.json`](slider-field.json).
 
 Sources: sokkel-ui `packages/core/src/components/SliderField.tsx`, `packages/core/src/components/ui/slider.tsx`, `packages/core/src/components/NumberField.tsx`.

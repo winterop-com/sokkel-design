@@ -61,7 +61,7 @@ is not ASCII (`€`, `£`, `¥`) is written as the currency's code (`EUR 72.50`)
 
 ## Where each renderer stands
 
-- sokkel-ui: built (preview). The sums are written by `formatMoney` in `lib/money` on `Intl.NumberFormat`.
+- sokkel-ui: built. The sums are written by `formatMoney` in `lib/money` on `Intl.NumberFormat`.
 - sokkel-egui, as of 586f905: built. Money: value, was (the former struck through in
   muted-foreground 6 before the sum, the sum then in foreground, words.was to a screen reader),
   exponent, display, sign, trim and locale, in tabular figures on one line. Sums are written by

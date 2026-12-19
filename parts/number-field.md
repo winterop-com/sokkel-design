@@ -1,7 +1,5 @@
 # Number field
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A number typed in, written in one format with its unit before or after it, stepped by the arrow keys or a stepper, and with scrub dragged from its label; at xs, sm or md. The structured spec is [`number-field.json`](number-field.json).
 
 Sources: sokkel-ui `packages/core/src/components/NumberField.tsx`, `packages/core/src/components/NumberField.shared.ts`, `packages/core/src/components/entry.tsx`, `packages/core/src/components/entry.shared.ts`, `packages/core/src/lib/numbers.ts`, `packages/core/src/hooks/use-scrub.ts`, `packages/core/src/hooks/use-scrub.shared.ts`.
