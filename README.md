@@ -99,6 +99,7 @@ section c).
 | `cells` | Optional: the part in a cell grid. `rows`, `padX`, `padY`, `gap` in rows and columns (or `{ regular, compact }`), how its `width` is found, what `density` changes, the same by `sizes` and `pieces`, and the `glyphs` it draws (names in `glyphs.json`) |
 | `states` | Every state: what it means, how it is reached, and its part-wide effect (opacity, ring, offset, focusable) |
 | `variants` / `pieces` | A paint map per variant (button) or per anatomy piece (text field, table): `state -> { ground, edge, ink, ring, ... }`. A state left out paints as `rest` |
+| `variantsWithout` | Optional: by piece, the variants that never draw it (a status chip has no remove button), which get no paints of a piece in their ink |
 | `keyboard` | A list of `{ keys, does, when }` |
 | `words` | `key -> English default`, the same keys in every renderer; a count takes `{ "one": ..., "other": ... }` |
 | `messages` | For every word, by its key: `{ id, en, with? }`, its message id in sokkel-ui's catalogs and its English there as an ICU MessageFormat string (`with` the values a word fixes where it is one form of a message that takes more, as a select's other branch); `null` where the catalog holds no message for it. See "Words by message id" |
@@ -248,7 +249,8 @@ A mix such as `mix(secondary, foreground 5%)` resolves to one opaque color the s
   too.
 - **A piece in its variant's ink:** a piece of a part with variants whose ink is `inherit` (the
   chip's remove button) is also keyed by each variant, over each state that variant paints, the variant's state joined first:
-  `chip.good.rest.remove`, `chip.good.selected+hover.remove`.
+  `chip.good.rest.remove`, `chip.good.selected+hover.remove`; a variant `variantsWithout` names for
+  the piece is left out (`chip.status-pending` has no remove).
   Its `inherit` is the variant's ink, its `flat` is laid over the variant's flat ground (kept in
   `paintSources` as `under`), and at an opacity below 1 `solid` holds every color field drawn at it
   over that ground, `solidOn[surface]` the same over another surface. A renderer that cannot blend

@@ -752,7 +752,7 @@ function darkText(o: Json): string {
 
 const KNOWN_KEYS = new Set([
     '$schema', 'id', 'kind', 'status', 'renderers', 'summary', 'sources', 'anatomy', 'standsOn', 'alsoStandsOn', 'options', 'sizes', 'layout', 'cells',
-    'states', 'variants', 'pieces', 'breakpoints', 'routes', 'keyboard', 'words', 'messages', 'samples', 'appText', 'rendererSpecific', 'drift',
+    'states', 'variants', 'pieces', 'variantsWithout', 'breakpoints', 'routes', 'keyboard', 'words', 'messages', 'samples', 'appText', 'rendererSpecific', 'drift',
 ])
 
 function sourceLink(repo: string, path: string): string {
