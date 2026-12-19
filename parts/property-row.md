@@ -1,7 +1,5 @@
 # Property row
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A compact row of an inspector: a property's name in a label column whose width the rows' group sets, so every control starts at the same line, and its control filling the rest. The structured spec is [`property-row.json`](property-row.json).
 
 Sources: sokkel-ui `packages/core/src/components/PropertyRow.tsx`, `packages/core/src/components/PropertyRow.shared.ts`, `packages/core/src/components/property-row-scrub.ts`, `packages/core/src/hooks/use-scrub.ts`.
