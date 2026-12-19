@@ -7,6 +7,17 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- gauge-panel, bar-gauge, heatmap-panel: new, stable. The chart family's second stage (open
+  questions, the chart family, staged), specified as sokkel-ui draws `GaugePanel` with the gauge
+  kind's five dials, `BarGauge`, and `HeatmapPanel` with the heatmap kind's cells and scale, their
+  stories as specimens. The terminal's readings of the gauge, the bar gauge and the heatmap (C36, 6
+  to 8) moved out of chart's `cells` into theirs. sokkel-ui built (its parts.test adapters, and
+  `BarGauge` now taking `error`, `technical`, `onRetry` and `stale`); sokkel-egui and sokkel-tui
+  partial, with their drift.
+- chart: bar, line and area add no pieces of their own, so their options are here: `stack`
+  (`stacked`, `percent`), `stacks`, `horizontal`, `gap`, `quiet`, `baseline`, `fill`, `smooth`,
+  `fit` and `dashed`, with the stacked bars' edge, the tight and stacked gaps and the baseline's
+  height in `layout`. sokkel-egui partial as of ec8e76b8, with drift on the options it lacks.
 - dashboard-grid, dashboard-row, dashboard-arrange, variables-bar, time-range-picker,
   refresh-control (new, stable): charts stage 3, the dashboard around the panels, as sokkel-ui
   9f4ff04 draws it. The grid's twelve columns and its widths by its own width (wide from 896,

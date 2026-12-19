@@ -1521,6 +1521,83 @@
             "shows": "ThresholdLegend as one strip (bar layout) under a scorecard."
         },
         {
+            "id": "Patterns/Dashboard panels/Gauges",
+            "part": "gauge-panel",
+            "matrix": "full",
+            "canvas": [1280, 720],
+            "shows": "Gauge panels on arcs: the threshold steps as a band outside each arc, the reading filled and written in its step's color with a word under it."
+        },
+        {
+            "id": "Patterns/Dashboard panels/Gauges",
+            "part": "bar-gauge",
+            "matrix": "full",
+            "canvas": [1280, 720],
+            "shows": "A bar gauge beside the dials: a row a reading, the name, a gradient bar in its step's color and the figure."
+        },
+        {
+            "id": "Charts/Gauges/Ring",
+            "part": "gauge-panel",
+            "matrix": "pair",
+            "canvas": [1280, 720],
+            "shows": "The ring dial: a full circle from the top, the figure on the center with its label under it."
+        },
+        {
+            "id": "Charts/Gauges/Half",
+            "part": "gauge-panel",
+            "matrix": "pair",
+            "canvas": [1280, 720],
+            "shows": "The half dial for a row of stat tiles, the steps' band outside it."
+        },
+        {
+            "id": "Charts/Gauges/Bands",
+            "part": "gauge-panel",
+            "matrix": "pair",
+            "canvas": [1280, 720],
+            "shows": "The bands dial: the steps' colors as the arc itself and a pointer at the reading in its color."
+        },
+        {
+            "id": "Charts/Gauges/Needle",
+            "part": "gauge-panel",
+            "matrix": "pair",
+            "canvas": [1280, 720],
+            "shows": "The needle dial: the steps as a thin band, ticks with round figures, the needle over its anchor and the figure under it."
+        },
+        {
+            "id": "Patterns/Dashboard panels/Heatmap",
+            "part": "heatmap-panel",
+            "matrix": "full",
+            "canvas": [1280, 720],
+            "shows": "Heatmap panels: runs by hour and duration on the one-token warning scale and on a scale of several tokens, and runs by weekday and hour with the first row at the top; the scale beside each grid."
+        },
+        {
+            "id": "Charts/Heatmap/By hour",
+            "part": "heatmap-panel",
+            "matrix": "pair",
+            "canvas": [1280, 720],
+            "shows": "Runs per hour and duration, each cell shaded from the card toward warning, the scale at the end."
+        },
+        {
+            "id": "Charts/Bars/Stacked",
+            "part": "chart",
+            "matrix": "pair",
+            "canvas": [1280, 720],
+            "shows": "Bars stacked by run state in each state's status color, parted by the card's edge, the stack rounded at its top alone."
+        },
+        {
+            "id": "Charts/Bars/Quiet",
+            "part": "chart",
+            "matrix": "pair",
+            "canvas": [1280, 720],
+            "shows": "Quiet bars: no value axis and no grid lines, the runs named in the code face under them."
+        },
+        {
+            "id": "Charts/Area/Stacked",
+            "part": "chart",
+            "matrix": "pair",
+            "canvas": [1280, 720],
+            "shows": "Stacked areas, each its color at 55 percent over the card under its line."
+        },
+        {
             "id": "Patterns/Feedback/Banner",
             "part": "banner",
             "matrix": "full",

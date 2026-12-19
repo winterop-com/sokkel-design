@@ -1112,7 +1112,9 @@ and legend notes and `cells.note`), its `hidden` state, `glyphs.json` and `index
   pieces of its own (Scope, the chart family, staged). That stage is not specified yet, so a part
   written for one renderer's cells reading tonight would run ahead of the web's spec; the reading
   waits in chart's cells and moves into the stage-2 spec (likely its own part, as stat-panel and
-  time-series-panel are) when that stage lands.
+  time-series-panel are) when that stage lands. **Landed (2026-12-19):** stage 2 made it
+  `parts/bar-gauge`, which holds the reading now; the gauge's (6) and the heatmap's (8) moved into
+  `parts/gauge-panel` and `parts/heatmap-panel`.
 - **8, a heatmap:** sokkel-tui's reading, with the several-token scale refined. A row a series, a
   band of columns a category, a column apart where the band is 3 or wider; a one-token scale (the
   web's ramp from the card in seven steps) in `shades`' four glyphs in that token, yes: the glyph's
@@ -1469,7 +1471,7 @@ later stage stands on.
 | Stage | Parts | State |
 |---|---|---|
 | 1 | `chart` (the look every kind shares: axes, grid, the series palette and `statuses`, the tooltip, the legend, the missing dash), `dashboard-panel` (the frame: head, tools and menu, states), `stat-panel` (with thresholds and the target meter), `time-series-panel` (series, fills, threshold lines and `ThresholdLegend`) | Specified, stable |
-| 2 | The kinds egui needs next, one spec each where a kind adds pieces of its own: bar, line, area, gauge (`GaugePanel`, `BarGauge`), heatmap (`HeatmapPanel`) | To come |
+| 2 | The kinds egui needs next, one spec each where a kind adds pieces of its own: `gauge-panel` (`GaugePanel` and the gauge kind's five dials), `bar-gauge` (`BarGauge`), `heatmap-panel` (`HeatmapPanel` and the heatmap kind's cells and scale); bar, line and area add no pieces, so their options (`stack`, `stacks`, `horizontal`, `gap`, `quiet`, `baseline`, `fill`, `smooth`, `fit`, `dashed`) are in `chart` | Specified, stable |
 | 3 | The dashboard around the panels: `dashboard-grid` (`DashboardGrid`), `dashboard-row` (`DashboardRow`), `dashboard-arrange` (`DashboardArrange` and its edit mode, `useDashboardEdit` and `DashboardEditActions`), `variables-bar` (`VariablesBar`), `time-range-picker` (`TimeRangePicker` with its presets and limits), `refresh-control` (`RefreshControl`, `useRefresh`) | Specified, stable |
 | 4 | The other kinds and panels: donut, pie, scatter, histogram, boxplot, waterfall, funnel, bullet, radar (`RadarPanel`), rose, rings, dual (`ComboPanel`), treemap, sunburst, sankey, calendar, parallel, stream, step, range, fan, linked; `ChartPanel`'s data view and export, `ChartGrid`, `ScoreTable`, `BarPanel` | To come |
 
@@ -1489,8 +1491,8 @@ sokkel-tui's proposal. A message id may now hold a hyphen after its first dot
 (`dashboardArrange.spans.two-thirds`), as the catalogs key the spans by their names.
 
 The terminal read the kinds of stages 2 and 4 that a cell can hold ahead of their specs (C36):
-those readings are in chart's `cells`, and `BarGauge`'s waits there for stage 2's spec rather than
-a part of its own.
+stage 2's readings are in the gauge, bar gauge and heatmap panels' `cells` now, and stage 4's stay
+in chart's `cells`.
 
 ## Tokens the specs ask for
 

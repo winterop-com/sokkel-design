@@ -25,6 +25,14 @@
             "symbols": ["FilterBar"],
             "reason": "Drawn by the filter bar, which owns its chips' state; there is no chip type of its own."
         },
+        "gauge-panel": {
+            "symbols": ["ChartPanel"],
+            "reason": "Drawn by ChartPanel with ChartKind::Gauge, as the cells read it; there is no panel type of its own."
+        },
+        "heatmap-panel": {
+            "symbols": ["ChartPanel"],
+            "reason": "Drawn by ChartPanel with ChartKind::Heatmap; there is no panel type of its own."
+        },
         "dashboard-grid": {
             "symbols": ["grid"],
             "reason": "A function that lays the panels' areas by their spans, not a widget type."
