@@ -87,6 +87,13 @@ st = index.get('statuses', {})
 for name, look in st.get('colors', {}).items():
     for field in ('color', 'ink'):
         if look.get(field) not in colors: problems.append(f"index.json: statuses.colors.{name}.{field} {look.get(field)} is not a color in every resolved theme and scheme")
+    # A status chip's paint: the chip variant it names, resolved at rest in every theme and scheme.
+    chip_key = f"chip.{look.get('chip')}.rest.container"
+    for th, schemes in RESOLVED.get('paints', {}).items():
+        missing = [sc for sc, paints in schemes.items() if chip_key not in paints]
+        if missing:
+            problems.append(f"index.json: statuses.colors.{name}.chip {look.get('chip')} is not a chip variant resolved in {th} {'/'.join(missing)} ({chip_key})")
+            break
 for family in ('run', 'health'):
     for state, color in st.get(family, {}).items():
         if state.startswith('$'): continue
@@ -218,6 +225,10 @@ for f in sorted(list((ROOT / 'parts').glob('*.json')) + list((ROOT / 'patterns')
                 for s in state.split('+'):
                     if s not in single: problems.append(f'{name}: {group}.{piece}: state {s} not listed')
                 paint_ok(paint, f'{name}: {group}.{piece}.{state}')
+    for piece, without in d.get('variantsWithout', {}).items():
+        if piece not in d.get('pieces', {}): problems.append(f'{name}: variantsWithout.{piece} is not a piece with paints')
+        for variant in without:
+            if variant not in d.get('variants', {}): problems.append(f'{name}: variantsWithout.{piece} {variant} is not a variant')
     for k, v in d.get('sizes', {}).items():
         for key, val in v.items():
             if key == 'text': text_ok(val, f'{name}: sizes.{k}.text')

@@ -34,7 +34,9 @@
  * (`chip.good.selected+hover.remove`). There `inherit` is the variant's ink, `flat` is laid over the
  * variant's flat ground (`source.under` keeps that ground's expression), and where the piece has an
  * opacity below 1, `solid` holds every color field drawn at it over that ground, as CSS draws the
- * piece at opacity, and `solidOn` the same over each other surface.
+ * piece at opacity, and `solidOn` the same over each other surface. A variant the spec's
+ * `variantsWithout` names for the piece never draws it (a status chip has no remove button) and
+ * gets none of these.
  */
 import { Evaluator, hex, px, type Color, type Vars } from './resolve-tokens.ts'
 
@@ -74,6 +76,8 @@ export interface Spec {
     alsoStandsOn?: Record<string, string[]>
     /** The scheme the part wears in either scheme: its paints resolve in it under both. */
     scheme?: 'dark'
+    /** By piece, the variants that never draw it: no paints of it in their ink. */
+    variantsWithout?: Record<string, string[]>
 }
 
 export interface ResolvedRing {
@@ -424,6 +428,7 @@ export function paintsOf(specs: Spec[], vars: Vars, dark: boolean): Record<strin
             if (spec.variants === undefined || piece === 'container') continue
             if (!Object.values(map).some((paint) => COLORS.some((field) => paint[field] === 'inherit'))) continue
             for (const variant of Object.keys(spec.variants)) {
+                if (spec.variantsWithout?.[piece]?.includes(variant)) continue
                 const containers = paintKeys(spec).filter((one) => one.key.startsWith(`${spec.id}.${variant}.`) && one.piece === 'container' && !one.overlay)
                 for (const { key: container, maps, state: at } of containers) {
                     const under = compose(spec, maps, at, 'container', dark)
