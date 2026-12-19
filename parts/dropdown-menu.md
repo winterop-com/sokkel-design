@@ -19,7 +19,7 @@ Sources: sokkel-ui `packages/core/src/components/ui/dropdown-menu.tsx` (`Dropdow
 
 | Piece | What it is |
 |---|---|
-| trigger | The control that opens it, most often a button or an icon button; below 768 a finger's hit area, centered. The hit area is the trigger's own, given by the part that draws it (parts/button), not something the menu adds (sokkel-egui's proposal f46) |
+| trigger | The control that opens it, most often a button or an icon button; below 768 a finger's hit area, centered, the menu standing by the trigger as drawn. The hit area is the trigger's own, given by the part that draws it (parts/button), not something the menu adds (sokkel-egui's proposal f46); a trigger the app draws itself where the menu comes after it is sensed, as in immediate mode, takes one as the library's own do (decision 15) |
 | popup | The box under the trigger, 4 away, its start level with the trigger's; padded 4, in every popup's look; as wide as its widest row, at least the trigger and 128, at most the window less 32; scrolling when taller than the room |
 | item | An action: its icon, its label, and the keys that do the same at its end |
 | check item | A check row or a radio row: its check in the gutter, 6 from its start, while it is on |
@@ -93,7 +93,10 @@ the trigger's name.
   look (`lib/popup`), rows and highlight.
 - **sokkel-egui:** `DropdownMenu::new(&items).show(&trigger)` returns the index pressed;
   `MenuItem` is an action, a label or a separator; `end()` lines the menu's end up with the trigger's.
-  `tint`, `hint`, `id` and `keywords` serve the palette and the board.
+  `tint`, `hint`, `id` and `keywords` serve the palette and the board. The menu is shown for a
+  trigger already sensed and cannot widen it: every trigger the library draws takes a finger itself
+  (`Button`, `IconButton`, and `finger_hit` for the ones its parts draw by hand, which an app's own
+  trigger uses too), and the popup stands by the trigger's drawn rect (proposal f46, decision 15).
 
 ## In cells
 
@@ -104,7 +107,7 @@ are one item (proposal c57).
 
 ## Where sokkel-egui differs today
 
-As of e209f1d, built. Drawn: action rows a control tall (a finger on a phone), 6 in, icon and label,
+As of 8bca380, built. Drawn: action rows a control tall (a finger on a phone), 6 in, icon and label,
 the icon in the row's ink, keys tracked 0.1em or a hint at the end, labels, separators, destructive
 and disabled rows (destructive/20 under a destructive row in the dark), the accent highlight, the
 popup look, start, center or end alignment, side (MenuSide: top, bottom, left, right, inline-start,
@@ -116,8 +119,9 @@ row, and submenus at the row's end with the chosen value before the chevron (Men
 keys: ArrowDown, ArrowUp, Enter and Space on the trigger open it on its first (last) row, the arrows
 stop at the ends, Home, End and typing move among the rows, ArrowRight and ArrowLeft go into and out
 of a submenu, and Escape gives the focus back to the trigger, each row one focus stop on egui's own
-menu focus (proposal f45). The trigger's finger hit area is the trigger's: the library's buttons
-take one (proposal f46). A label inset on its own (MenuItem::label(..).inset(true),
+menu focus (proposal f45). The trigger's finger hit area is the trigger's: every trigger the
+library draws takes one on a phone (its buttons, and `finger_hit` for the ones its parts draw by
+hand), and the menu stands by the trigger as drawn (proposal f46, decision 15). A label inset on its own (MenuItem::label(..).inset(true),
 MenuItem::InsetLabel), stepped in 28 as the gutter does (story Primitives/Menus/Dropdown
 menu/Inset).
 
