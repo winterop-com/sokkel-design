@@ -19,7 +19,7 @@
     "anatomy": {
         "row": "The group: the head over the grid, 6 apart.",
         "head": "The head row, 28 tall, its pieces 8 apart: the toggle, the rule, then the app's actions.",
-        "toggle": "The button that opens and collapses the row: the chevron, the title and the count, 4 apart, 6 padding at its end, radius-md corners, text.sm at weight 500; it narrows before the rule does, the title cut short.",
+        "toggle": "The button that opens and collapses the row: the chevron, the title and the count, 4 apart, 6 padding at its end, radius-md corners, text.sm at weight 450; it narrows before the rule does, the title cut short.",
         "chevron": "A 16 chevron in muted-foreground pointing down while open, turned a quarter toward the title (pointing at it) while collapsed.",
         "title": "The row's title, cut short at the end.",
         "count": "While collapsed and given count: words.panels (3 panels), 4 after the title, in text.xs at weight 400 and muted-foreground. Hidden while open.",
@@ -51,9 +51,8 @@
         "head": {"height": 28, "gap": 8},
         "toggle": {
             "gap": 4,
-            "text": "text.sm",
             "radius": "radius-md",
-            "note": "6 padding at its end only; the text at weight 500."
+            "note": "6 padding at its end only; its text in the toggle's paint (text.sm at weight 450)."
         },
         "chevron": {"icon": 16},
         "count": {"text": "text.xs", "note": "4 after the title."}
@@ -79,7 +78,7 @@
     },
     "pieces": {
         "toggle": {
-            "rest": {"text": "text.sm", "weight": 500, "radius": "radius-md", "note": "In the ink of the page."},
+            "rest": {"text": "text.sm", "weight": 450, "radius": "radius-md", "note": "In the ink of the page."},
             "hover": {"ink": "foreground"},
             "focus": {"ring": {"color": "ring", "width": "focus-ring-width"}}
         },

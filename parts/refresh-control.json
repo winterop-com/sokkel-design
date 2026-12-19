@@ -58,7 +58,7 @@
             "icon": 14,
             "note": "parts/button ghost at sm; the refresh and the pause square on their icon with sm's padding."
         },
-        "interval": {"padX": 8, "text": "text.xs"}
+        "interval": {"padX": 8}
     },
     "layout": {
         "menuWidth": {"value": 144, "note": "The interval menu's popup."},
@@ -83,7 +83,7 @@
         "group": {"rest": {"edge": "border", "radius": "radius-control"}},
         "pause": {"rest": {"rule": "border", "note": "The rule before it."}},
         "interval": {
-            "rest": {"rule": "border", "text": "text.xs", "note": "The rule before it; tabular figures."},
+            "rest": {"rule": "border", "text": "text.xs", "weight": 450, "note": "The rule before it; tabular figures."},
             "paused": {"ink": "muted-foreground"}
         },
         "chevron": {"rest": {"ink": "muted-foreground"}}

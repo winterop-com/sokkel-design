@@ -42,7 +42,7 @@
         "remove": "With removable: a button (x) named words.remove that takes the panel out of the layout.",
         "aim": "Where a dragged panel or widget lands beside a panel: a 2 wide line in primary with round ends, the panel's height, 6 outside its start or end, by which half the pointer is over.",
         "end": "While arranging with a palette: a place after the last panel across the whole grid, at least 56 tall, a dashed 1px border-strong edge at radius-surface, a plus (16) 6 before words.end in text.sm and muted-foreground, centered. Aimed, its edge primary on primary at 5 percent, its ink foreground.",
-        "preview": "What follows the pointer while a panel is dragged: a card of the panel's size, its name at the top in text.sm at weight 500, 12 across and 10 down, at least 40 tall, a border-strong edge at radius-surface on card with elevation-pop under it.",
+        "preview": "What follows the pointer while a panel is dragged: a card of the panel's size, its name at the top in text.sm at weight 450, 12 across and 10 down, at least 40 tall, a border-strong edge at radius-surface on card with elevation-pop under it.",
         "announcement": "Said to a screen reader after a keyboard move: words.moved with the panel's new place, counted from 1.",
         "editActions": "The page header's edit buttons (parts/button at sm, or md): Edit (outline, a pencil) after the page's other actions and before its primary one; while editing, those hidden, Reset (ghost, a turning-back arrow; shut with words.isDefault while the layout is the default), Cancel (outline) and Done (default, a check)."
     },
@@ -110,13 +110,13 @@
             "height": "density.control-xs",
             "width": "density.control-xs",
             "icon": 12,
-            "note": "Its corners radius-control, at most 10."
+            "radius": "radius-control",
+            "radiusMax": 10
         },
         "end": {"gap": 6, "icon": 16, "text": "text.sm", "radius": "radius-surface"},
         "preview": {"padX": 12, "padY": 10, "text": "text.sm", "radius": "radius-surface"}
     },
     "layout": {
-        "outlineOffset": {"value": 2, "note": "How far outside a panel its dashed outline stands while arranging."},
         "aimWidth": {"value": 2, "note": "The landing line's width."},
         "aimOffset": {
             "value": 6,
@@ -168,7 +168,7 @@
         "place": {
             "rest": {"note": "No outline while not arranging."},
             "arranging": {
-                "edge": "border-strong",
+                "ring": {"color": "border-strong", "width": 1, "offset": 2},
                 "radius": "radius-surface",
                 "note": "A dashed outline, 1 wide, 2 outside the panel."
             }
@@ -189,7 +189,7 @@
                 "ground": "card",
                 "edge": "border-strong",
                 "text": "text.sm",
-                "weight": 500,
+                "weight": 450,
                 "radius": "radius-surface",
                 "note": "elevation-pop under it."
             }

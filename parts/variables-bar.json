@@ -23,7 +23,7 @@
     "anatomy": {
         "bar": "A row of the variables, then the end, 6 apart, wrapping onto more lines where it is narrow.",
         "variable": "One variable as a chip: density.control-sm tall (at least a finger below md, its height then the select's), a 1px border edge at radius-control on field, clipping, text.xs; the label, then its control.",
-        "label": "The variable's name, the control's label: 8 across on secondary, in muted-foreground at weight 500, a 1px border rule at its end.",
+        "label": "The variable's name, the control's label: 8 across on secondary, in muted-foreground at weight 450, a 1px border rule at its end.",
         "select": "A dropdown variable's control: parts/select's trigger at sm, bare (no edge, no ground, no corners), the chip's whole height, at least 96 wide, 8 before the value and 6 after the chevron, text.xs; its focus a 1px ring inside the chip.",
         "choices": "The select's popup (parts/select's), lined up with the trigger's start rather than over the chosen item, its items in text.xs.",
         "toggle": "A toggle variable's control: a small switch (switch-width-sm by switch-height-sm), 8 in from either side.",
@@ -46,7 +46,7 @@
             "radius": "radius-control",
             "phoneMinHeight": "spacing-finger"
         },
-        "label": {"padX": 8, "text": "text.xs"},
+        "label": {"padX": 8},
         "select": {
             "minWidth": 96,
             "text": "text.xs",
@@ -78,8 +78,9 @@
                 "ground": "secondary",
                 "ink": "muted-foreground",
                 "rule": "border",
-                "weight": 500,
-                "note": "The rule 1 wide at its end."
+                "weight": 450,
+                "note": "The rule 1 wide at its end.",
+                "text": "text.xs"
             }
         },
         "select": {

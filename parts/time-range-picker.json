@@ -27,12 +27,13 @@
         "trigger": "parts/button outline at sm: a calendar-range icon, the range's name (a preset's, or the custom span written by words.range), and a chevron in muted-foreground, 6 apart.",
         "popover": "The popover at the trigger's end, on the popup's look (parts/select's popup), no padding of its own: the presets, then the custom column.",
         "presets": "A column 160 wide, padded 6, its presets 2 apart, a 1px border rule at its end.",
-        "preset": "One preset: a row 32 tall, 8 across, radius-md, text.sm, the name at its start (a default preset's from words.lastHours or words.lastDays, an app's own as given). The chosen one on secondary at weight 500; a hovered one on hover. A preset that would reach outside min, max or maxDays is turned off: faded to disabled-opacity, the cursor not-allowed, still reached by Tab and described by the longest span where it is too long.",
+        "preset": "One preset: a row 32 tall, 8 across, radius-md, text.sm, the name at its start (a default preset's from words.lastHours or words.lastDays, an app's own as given). The chosen one on secondary at weight 450; a hovered one on hover. A preset that would reach outside min, max or maxDays is turned off: faded to disabled-opacity, the cursor not-allowed, still reached by Tab and described by the longest span where it is too long.",
         "custom": "The custom column beside the presets, from sm (640) up; below it the popover holds the presets alone.",
-        "heading": "Over the calendar: words.custom at weight 500 at its start and, with maxDays, words.longest at its end, 12 apart on one baseline, in text.xs and muted-foreground, 12 across and 10 over.",
+        "heading": "Over the calendar: words.custom at weight 450 at its start and, with maxDays, words.longest at its end, 12 apart on one baseline, in text.xs and muted-foreground, 12 across and 10 over.",
         "calendar": "parts/date-field's calendar over two months, side by side from md, picking a span: its first and last day filled primary at radius-md, the days between on muted in foreground with square corners, today marked, the defaultMonth first. Days before min and after max are shut, and once a first day is picked alone so is every day further from it than maxDays reach, on either side.",
         "times": "With times: the start and end times, two parts/time-field fields side by side 12 apart, words.start and words.end their labels, on the clock given, padded 12 across and 10 down under a 1px border rule; the whole of the span's days (00:00 to 23:59) until one is changed.",
-        "foot": "Under the calendar, a 1px border rule, then Apply (parts/button default at sm) at its end, padded 8. Apply waits, shut and faded, until a span is picked that keeps to the limits, and with times ends after it starts.",
+        "foot": "Under the calendar: a 1px border rule, then Apply at its end, padded 8.",
+        "apply": "Apply: parts/button default at sm. It waits, shut and faded with the cursor not-allowed, until a span is picked that keeps to the limits, and with times ends after it starts.",
         "spinner": "In the calendar's place while it loads, the first time: a spinner in muted-foreground in a box 424 by 288."
     },
     "standsOn": {"default": "background", "popover": "popover", "preset": "popover", "heading": "popover"},
@@ -86,7 +87,7 @@
         }
     },
     "sizes": {
-        "trigger": {"height": "density.control-sm", "gap": 6, "text": "text.xs", "icon": 14},
+        "trigger": {"height": "density.control-sm", "gap": 6, "icon": 14},
         "presets": {"width": 160, "padX": 6, "padY": 6, "gap": 2},
         "preset": {"height": 32, "padX": 8, "text": "text.sm", "radius": "radius-md"},
         "heading": {
@@ -125,7 +126,7 @@
             "on": "keyboard",
             "reached": "Tab, or the popover opening"
         },
-        "chosen": {"means": "The preset the value names: secondary at weight 500.", "reached": "value is that preset"},
+        "chosen": {"means": "The preset the value names: secondary at weight 450.", "reached": "value is that preset"},
         "off": {
             "means": "A preset that would reach outside min, max or maxDays: faded and taking no press, described by words.longest where it is too long.",
             "reached": "min, max or maxDays",
@@ -134,7 +135,7 @@
         "waiting": {
             "means": "Apply before a span that keeps to the limits is picked: shut and faded, the cursor not-allowed.",
             "reached": "no span, one outside the limits, or with times an end not after the start",
-            "effect": {"piece": "foot", "opacity": "disabled-opacity", "cursor": "not-allowed"}
+            "effect": {"piece": "apply", "opacity": "disabled-opacity", "cursor": "not-allowed"}
         },
         "picked": {
             "means": "A span in the calendar: its ends filled primary, the days between on muted.",
@@ -146,9 +147,7 @@
         }
     },
     "pieces": {
-        "trigger": {
-            "rest": {"text": "text.xs", "note": "parts/button's outline paints; its chevron in muted-foreground."}
-        },
+        "trigger": {"rest": {"note": "parts/button's outline paints at sm; its chevron in muted-foreground."}},
         "popover": {
             "rest": {
                 "ground": "popover",
@@ -162,23 +161,23 @@
         "preset": {
             "rest": {"text": "text.sm", "radius": "radius-md"},
             "hover": {"ground": "hover"},
-            "chosen": {"ground": "secondary", "weight": 500},
+            "chosen": {"ground": "secondary", "weight": 450},
             "focus": {"ring": {"color": "ring", "width": "focus-ring-width"}},
             "off": {"opacity": "disabled-opacity"}
         },
-        "heading": {"rest": {"ink": "muted-foreground", "text": "text.xs", "note": "words.custom at weight 500."}},
+        "heading": {"rest": {"ink": "muted-foreground", "text": "text.xs", "note": "words.custom at weight 450."}},
         "calendar": {
             "rest": {"note": "parts/date-field's calendar paints."},
             "picked": {
                 "ground": "primary",
                 "ink": "primary-foreground",
-                "radius": "radius-md",
-                "note": "The span's first and last day; the days between on muted in foreground, square."
+                "note": "The span's first and last day, at radius-md (the calendar's cell radius); the days between on muted in foreground, square."
             }
         },
         "times": {"rest": {"rule": "border", "note": "The rule over the fields."}},
-        "foot": {"rest": {"rule": "border", "note": "The rule over Apply."}, "waiting": {"opacity": "disabled-opacity"}},
-        "spinner": {"rest": {"ink": "muted-foreground"}}
+        "foot": {"rest": {"rule": "border", "note": "The rule over Apply."}},
+        "spinner": {"rest": {"ink": "muted-foreground"}},
+        "apply": {"rest": {"note": "parts/button's default paints at sm."}, "waiting": {"opacity": "disabled-opacity"}}
     },
     "keyboard": [
         {
