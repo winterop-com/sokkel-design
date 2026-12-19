@@ -16,13 +16,25 @@ own (D4); a change to a part is a line here under its name.
   code-readout: the expired word 450. countdown: the time 450. swatch-picker: the chosen name 450.
   Nothing changes on screen: sokkel-egui draws the token already (`Weight::Medium`), and a cell
   draws neither 450 nor 500 bold.
-- reference-field: the field's ink is `inherit`, the page's, as sokkel-ui sets none of its own,
-  where the spec gave `foreground`. On a page they are the same color. The clear and pick buttons
-  gain the `hover` state sokkel-ui and sokkel-egui draw: washed in `hover`, the glyph in
-  `foreground`. The buttons stand on `field`. A disabled field is on `input/50` at
-  `disabled-opacity` with the cursor `not-allowed`, as sokkel-ui and sokkel-egui draw it.
+- reference-field: the clear and pick buttons gain the `hover` state sokkel-ui and sokkel-egui
+  draw: washed in `hover`, the glyph in `foreground`. The buttons stand on `field`. A disabled field
+  is on `input/50` at `disabled-opacity` with the cursor `not-allowed`, as sokkel-ui and
+  sokkel-egui draw it. The field's ink stays `foreground`, as the other fields' and sokkel-egui's:
+  sokkel-ui's field set none of its own and took the ink of what held it, which on a popover in some
+  themes is not foreground; its field now sets it.
 - swatch-picker: `disabled` states its effect, as sokkel-ui draws it: `disabled-opacity` and the
   cursor `not-allowed` on each tile.
+- The field and money parts leave preview: number-field, money-field, money-choice-field, money,
+  line-items, slider-field, vector-field, property-row and segmented are stable, their sizes,
+  paints, effects and layout checked against sokkel-ui (its `parts.test`). Every renderer had built
+  each of them with no drift left; the one difference the checks found is below.
+- line-items: the labels, the sums and the total are in the ink of what holds them (`inherit`, as
+  money's sum is), where the spec gave `foreground`, and the total is at 500, the
+  `font-weight-semibold` token sokkel-ui's `font-semibold` draws, where the spec read it as 600.
+  sokkel-ui is unchanged. sokkel-egui already draws the total at `Weight::Semibold`, and a cell
+  draws it bold as before. The lines' flat ink is the page's foreground on the background and a
+  card, but not on a popover in every theme (darkroom's dark), and sokkel-egui draws them in
+  `foreground` whatever ink holds them: a drift entry, so its record is partial.
 - The map, transit, calendar and call parts leave preview: map-area, map-layer-toggle, map-note,
   map-search, line-badge, departure-board, service-notice, agenda, repeat-field,
   series-scope-dialog and call-stage are stable, their sizes, paints and layout checked against

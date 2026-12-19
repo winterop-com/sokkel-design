@@ -47,7 +47,7 @@ Sources: sokkel-ui `packages/core/src/components/ReferenceField.tsx`, `packages/
 
 ## Paints
 
-- field at rest: ground `field`, edge `input`, ink `inherit`. The page's ink, foreground on the page.
+- field at rest: ground `field`, edge `input`, ink `foreground`.
 - field at dropOver: ground `accent`, edge `primary`, ink `accent-foreground`. The edge dashed.
 - field at disabled: ground `input/50`.
 - icon at rest: ink `muted-foreground`.

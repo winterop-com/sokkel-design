@@ -136,12 +136,7 @@
     },
     "pieces": {
         "field": {
-            "rest": {
-                "ground": "field",
-                "edge": "input",
-                "ink": "inherit",
-                "note": "The page's ink, foreground on the page."
-            },
+            "rest": {"ground": "field", "edge": "input", "ink": "foreground"},
             "dropOver": {"ground": "accent", "edge": "primary", "ink": "accent-foreground", "note": "The edge dashed."},
             "disabled": {"ground": "input/50"}
         },

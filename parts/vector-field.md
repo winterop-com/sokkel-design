@@ -1,7 +1,5 @@
 # Vector field
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 Two, three or four numbers in one row, as an inspector writes a position, a rotation or a scale: each axis a number field behind a tag in its axis color, which a drag sideways scrubs. The structured spec is [`vector-field.json`](vector-field.json).
 
 Sources: sokkel-ui `packages/core/src/components/VectorField.tsx`, `packages/core/src/components/VectorField.shared.ts`, `packages/core/src/hooks/use-scrub.ts`, `packages/core/src/hooks/use-scrub.shared.ts`, `packages/core/src/components/NumberField.tsx`.
