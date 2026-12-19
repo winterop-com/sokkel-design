@@ -4,7 +4,7 @@
     "kind": "part",
     "status": "stable",
     "renderers": {
-        "sokkel-ui": {"state": "partial", "as_of": "8306db3", "note": "Drawn from the spec but for minStep (drift)."},
+        "sokkel-ui": {"state": "built", "as_of": "5cfbc94"},
         "sokkel-egui": {
             "state": "partial",
             "as_of": "250cd26",
@@ -510,12 +510,6 @@
         ]
     },
     "drift": [
-        {
-            "renderer": "sokkel-ui",
-            "what": "minStep",
-            "spec": "minStep: the value axis never ticks closer than it, on shared scales too.",
-            "today": "As of 8306db3: ChartSpec has no minStep; a value axis ticks at ECharts' own steps (0.2 apart over 0 to 1), and shareScales' niceExtent picks steps below 1."
-        },
         {
             "renderer": "sokkel-egui",
             "what": "minStep",
