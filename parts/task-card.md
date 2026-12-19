@@ -77,4 +77,5 @@ Sources: sokkel-ui `packages/core/src/components/TaskCard.tsx`, `packages/core/s
   (Keep). The state is a status chip: the chip in the state's tone on card's flatOn ground with the
   state's status dot before its word (Chip::dot), executing's dot drawn still (principle 21);
   executing wears info's chip (status-running is info in every theme), pending the neutral chip (no
-  resolved status-pending wash; asked).
+  resolved status-pending wash: the contract is to resolve one, an open item, open questions,
+  decision 14).

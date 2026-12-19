@@ -12,7 +12,7 @@ Sources: sokkel-ui `packages/core/src/components/DepartureBoard.tsx`.
 |---|---|
 | container | A card rounded by radius-surface, its head and rows on one grid so each column lines up down the board. |
 | head | A band in primary: the title in semibold, a second title beside it lighter (such as the same word in another language), the track column's head over the track column, and the clock at the end in tabular figures. |
-| row | One departure, the rows a rule apart: the time (a late one struck through over its new time), the line's badge (parts/line-badge), the destination (struck through when cancelled), the status said in warning-ink with its mark, the track, and the stops it calls at in muted-foreground, which a troubled departure's note takes the place of, in warning-ink. |
+| row | One departure, the rows a rule apart: the time (a late one struck through over its new time), the line's badge (parts/line-badge), the destination (struck through when cancelled), the status said in warning-ink with its mark, the track, and the stops it calls at in muted-foreground, which a troubled departure's note takes the place of, in warning-ink. A renderer that cannot give a row's pieces nodes of their own may say a row as one, its name the row's words in the web's order, joined by commas (open questions, decision 14). |
 | mark | A round mark in warning-ink, its glyph in background, beside a status that changes the journey: a triangle when cancelled, a bus when replaced, an i when the track changed. |
 | empty | Under the head, said in muted-foreground when nothing leaves. |
 | status | The status said in warning-ink in its own column, before its mark; in a narrow room said only to a screen reader. |

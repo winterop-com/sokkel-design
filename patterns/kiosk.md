@@ -32,7 +32,7 @@ Sources: sokkel-ui `packages/core/src/components/Kiosk.tsx`.
 - `aside`: Beside the stage in a wide room, under it in a narrow one.
 - `asideWidth` (`sm`, `md`, `lg`): The aside's width beside the stage: 256, 320 or 384.
 - `foot`: A strip along the bottom, such as an alert ticker, in sight while the rest of the frame scrolls.
-- `scale` (`page`, `room`): room sizes the page's root type, and every size and space in rem with it, to the screen while the kiosk is shown: 20 at 1920 by 1080 and 40 at 3840 by 2160, the smaller of the width's and the height's share, never under the browser's own size; page leaves the type as the page has it.
+- `scale` (`page`, `room`): room sizes the page's root type, and every size and space in rem with it, to the screen while the kiosk is shown: 20 at 1920 by 1080 and 40 at 3840 by 2160, the smaller of the width's and the height's share, never under the browser's own size; page leaves the type as the page has it. In cells a cell's size is the reader's terminal's font, so room is drawn as page (the cells note; sokkel-tui's proposal c41, open questions, decision 14).
 - `label`: Names the region for a screen reader.
 
 ## Sizes
@@ -135,7 +135,8 @@ The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (o
   focus is in it beside the stage (the app names the piece the focus is in), otherwise the frame,
   and the aside beside the stage while the frame fits. It stands in the shell's full screen with the
   page flush (ShellApp::page_flush). scale is taken and room drawn as page: a cell's size is the
-  terminal's font (proposal c41). The foot is held in sight (e1cad0b): where the frame is taller
-  than its room it stands at the room's bottom with the blank row before it and the padding under
-  it on the frame's ground, a column narrower than the room, while the rest scrolls behind it;
-  `KioskState::at`, `shown`, `foot` and `reveal` account for it.
+  terminal's font, as the cells note allows (proposal c41, open questions, decision 14). The foot
+  is held in sight (e1cad0b): where the frame is taller than its room it stands at the room's bottom
+  with the blank row before it and the padding under it on the frame's ground, a column narrower
+  than the room, while the rest scrolls behind it; `KioskState::at`, `shown`, `foot` and `reveal`
+  account for it.

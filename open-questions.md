@@ -194,6 +194,85 @@ sokkel-tui's c117.
   is nothing to say. Written in principle 23 and patterns/shell's cells note. sokkel-tui's shell
   stays built.
 
+### 14. The fourth round under decision 11 (2026-12-19)
+
+Delegated by the owner and decided by decision 11's rule: the drift entries sokkel-tui and
+sokkel-egui had left that a renderer's platform may explain, each read against the part's spec and
+the renderer's code on its main (sokkel-tui e996bdf, sokkel-egui cc609fb), with sokkel-tui's
+proposals c13 (item 4), c25 (item 3) and c41 (item 7) behind three of them.
+
+- **patterns/kiosk, scale (sokkel-tui, c41 item 7): accepted.** A cell's size is the reader's
+  terminal's font, which the renderer cannot set, so `room` is drawn as `page`, every piece in the
+  same cells; a wall's terminal takes a larger font for its distance, as the clock's cells note
+  already says. The cells note said so since c41; `options.scale` now says it too, and the drift
+  entry goes. sokkel-tui takes `KioskScale::Room` and draws it as `Page`.
+- **patterns/shell, the sheet (sokkel-tui, c25 item 3): accepted.** Below lg the sheet the panel
+  toggle raises stands in the content's rows, under the top bar and the banner and down to the
+  status line, the window's width less 6 columns from its end, the top bar's row under the scrim
+  with the toggle over its end. sokkel-ui's sheet runs the window's full height with the toggle
+  over its head's end, which keeps 48 for it; in cells the reader sees the same panel, head and
+  toggle, in the same corner, and reaches them by the same keys, the head's columns going to its
+  tabs (side-panel's cells already keep 1 column at the head's end over the page), and the sheet the
+  strip raises stands under the top bar on the web too. The panel's content has the top bar's rows
+  fewer and scrolls through them; nothing in it is left out. Written in the shell's cells note; its
+  drift entry goes.
+- **parts/task-card, pending's chip (sokkel-tui, c13 item 4): drift kept, the paint to add.** A
+  terminal mixes nothing (principle 20), but the resolver can: the contract resolves no chip paint
+  for a status's wash outside the five tones, so pending wears the neutral chip, whose ground and
+  ink differ from `status-pending/15` and `status-pending-ink` in the dark schemes. The platform
+  does not force that, and a reader sees another color than the web's, so it stays drift. The
+  contract should resolve a status chip's paint for every status in `index.json`'s `statuses`
+  (sokkel-ui's `StatusChip` washes each at 15 percent in its ink), laid flat over `card` as the
+  chip's tones are. Open: whether those paints are chip variants per status or a status chip's own
+  pieces, and their names, for the next round; no token is needed.
+- **parts/coverage-layer, the sweep (sokkel-egui): accepted.** egui's painter has no shading per
+  pixel, so the glow behind the beam is worked at a mesh's vertices, every 2 degrees and 6 rings,
+  and blended between them, the leading edge keeping its own vertices so it stays sharp: the glow a
+  reader sees fades as the web's. Written in the sweep's anatomy and rendererSpecific.
+- **parts/zone-layer, the glow (sokkel-egui): accepted.** egui has no blur, so the glow is nine
+  faint lines from 18 to 2 wide along the edge moved outward, strongest along its middle, its steps
+  faintly visible: a soft line round the zone in its tone, as the web's. Written in the glow's
+  anatomy and rendererSpecific.
+- **parts/map-compass, the map that does not turn (sokkel-egui): accepted.** walkers, the map
+  engine, draws north up and has no rotation, so sokkel-egui makes no map with `rotate`; the spec
+  already keeps the needle up and a press at north for such a map. The engine forces it, and the
+  compass shows and does what the spec gives a map that does not turn. Written in the summary and
+  rendererSpecific.
+- **parts/track-card, the thumbnail (sokkel-egui): accepted.** egui clips only to rectangles, so
+  the picture's corners are rounded by painting the ground beneath over them (card, the hover wash
+  under the pointer, the parent's ground unframed): the same rounded picture. sokkel-ui's thumbnail
+  given as an address is a picture with no words, so a screen reader hears nothing less.
+- **parts/track-card, the detail (sokkel-egui): accepted.** The detail is a string drawn in the
+  detail's look (`text.help`, `muted-foreground`, tabular figures): the one quiet line sokkel-ui
+  draws its node as, so a reader sees and hears the same words.
+- **parts/call-bar, the tray's focus (sokkel-egui): drift kept.** Opened by a press, the tray
+  leaves the focus where it was rather than on its first reaction, so that no ring is drawn. egui
+  does not force that: sokkel-egui's own `focus_visible` draws a ring only after a key, as the web's
+  `:focus-visible` does, so the first reaction can take the focus on a press and wear no ring. A
+  reader who opens the tray by a press and goes on with the arrows starts nowhere where the web's
+  starts on the first reaction, which reaches it with less. Opened from the keys or by a screen
+  reader's action, the focus goes to the first reaction already.
+- **parts/call-stage, presses on the overlay (sokkel-egui): accepted.** An egui ui has no
+  pointer-events-none, so the overlay holds only what senses no press, pictures and words, and a
+  press still reaches the tile under it; what the reader sees and can do is unchanged. Written in
+  the overlay's anatomy and rendererSpecific.
+- **parts/departure-board, tabular figures (sokkel-egui): accepted.** Principle 3 already allows a
+  renderer that cannot pick a face's tabular figures to draw its own; sokkel-egui does better, each
+  digit in a slot as wide as the widest. The entry was stale; it goes, and rendererSpecific says it.
+- **parts/departure-board, a row said as one (sokkel-egui): accepted.** Each row is one list item
+  named by its words joined by commas, in the words and order sokkel-ui's row reads, so a screen
+  reader hears the same departure. Written in the row's anatomy and rendererSpecific; there was no
+  drift entry.
+- **parts/track-layer, clusters gathered on the screen (sokkel-egui): drift kept.** Not in this
+  round: gathering on the screen in the order given, and fitting the map to a cluster's tracks at
+  once, gives other clusters and another move than the web's supercluster and its eased expansion
+  zoom. A port of the web's clustering is the renderer's to do; the entry stands.
+
+Principle 25's allowances name the accepted ones. sokkel-tui has no drift left on the kiosk and the
+shell, nor sokkel-egui on coverage-layer, zone-layer, map-compass, track-card, call-stage and
+departure-board; sokkel-tui's task-card entry and sokkel-egui's call-bar and track-layer entries
+stand. Every renderer state stays as it was (each of these parts is built).
+
 ## Findings that need a call
 
 These were found while writing the specs. Nothing was changed.

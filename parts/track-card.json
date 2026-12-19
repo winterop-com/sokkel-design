@@ -44,9 +44,15 @@
             "does": "Its color and its chip."
         },
         "heading": {"type": "number", "does": "Turns the glyph."},
-        "thumbnail": {"type": "node", "does": "A picture at the start."},
+        "thumbnail": {
+            "type": "node",
+            "does": "A picture at the start. A renderer that clips only to rectangles may round the picture's corners by painting the ground beneath over them (open questions, decision 14)."
+        },
         "states": {"type": "rows", "does": "Chips for its states: a word, or a word in a tone."},
-        "detail": {"type": "node", "does": "One quiet line, such as speed and heading."},
+        "detail": {
+            "type": "node",
+            "does": "One quiet line, such as speed and heading. A renderer may take it as text, drawn in the detail's look: the line a reader sees is the same (open questions, decision 14)."
+        },
         "updatedAt": {"type": "text", "does": "When it was last heard from; the freshness is drawn only with it."},
         "onAffiliationChange": {"type": "callback", "does": "Makes the affiliation chip a menu of the affiliations."},
         "onSelect": {"type": "callback", "does": "Makes the whole card one control."},
@@ -102,21 +108,12 @@
     "rendererSpecific": {
         "sokkel-ui": [
             "With onSelect a button covers the card under its pieces; the affiliation chip stands over it as its own control."
+        ],
+        "sokkel-egui": [
+            "thumbnail is a closure painting into the 40 square on muted; egui clips only to rectangles, so the corners are rounded by painting over them in the ground beneath (card, the hover wash under the pointer, or the parent's ground when unframed). sokkel-ui's thumbnail given as a picture's address is a picture with no words (alt empty), so a screen reader hears the same.",
+            "detail is a string, drawn at text.help in muted-foreground with tabular figures: the one quiet line sokkel-ui draws its node as."
         ]
     },
-    "drift": [
-        {
-            "renderer": "sokkel-egui",
-            "what": "thumbnail is painted",
-            "spec": "thumbnail: a picture at the start (a node), 40 square, rounded by radius-control, its picture covering it.",
-            "today": "As of 9ef4ec4, a closure painting into the 40 square; the corners are rounded by painting over them in the ground beneath (card, or background when unframed), because egui clips only to rectangles."
-        },
-        {
-            "renderer": "sokkel-egui",
-            "what": "detail is text",
-            "spec": "detail: a node, one quiet line.",
-            "today": "As of 9ef4ec4, a string, drawn at text.help in muted-foreground with tabular figures."
-        }
-    ],
+    "drift": [],
     "samples": {"changeAffiliation": [{"with": {"affiliation": "Hostile"}, "says": "Affiliation: Hostile. Change"}]}
 }
