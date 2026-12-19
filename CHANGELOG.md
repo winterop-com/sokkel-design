@@ -7,6 +7,16 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- The map, transit, calendar and call parts leave preview: map-area, map-layer-toggle, map-note,
+  map-search, line-badge, departure-board, service-notice, agenda, repeat-field,
+  series-scope-dialog and call-stage are stable, their sizes, paints and layout checked against
+  sokkel-ui (its `parts.test`, which skipped them while they were preview; the map area's area
+  read from its style layers, the call stage's least column width from its grid). Every renderer
+  had built each of them with no drift left, and the proposals they name (f10 to f12, c73 to c76)
+  are written into them.
+- agenda: the day's head takes the ink around it (`inherit`), as sokkel-ui draws it, where the spec
+  gave `foreground`. Its flat form is the page's foreground, so nothing changes on screen, and
+  sokkel-egui and sokkel-tui, which draw the page's ink, stay built.
 - dropdown-menu: sokkel-egui's proposal f46 settled under decision 11's rule (open questions,
   decision 15's follow-up). A trigger the app draws itself takes its finger hit area as the
   library's own do, as f2 has it for the tooltip, which immediate mode forces; the triggers

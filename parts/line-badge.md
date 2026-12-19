@@ -1,7 +1,5 @@
 # Line badge
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A transit line's code in its color: a small solid block, as a departure board, a timetable or a notice names a line. The structured spec is [`line-badge.json`](line-badge.json).
 
 Sources: sokkel-ui `packages/core/src/components/LineBadge.tsx`.
