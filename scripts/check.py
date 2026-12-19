@@ -285,7 +285,30 @@ resolved_total = sum(len(s) for th in RESOLVED.get('paints', {}).values() for s 
 print(json.dumps(summary))
 print(f"contract {index.get('version')}; sokkel-ui at {pin['commit'][:12]}; paints per theme and scheme: {total}; resolved: {resolved_total}")
 spec = json.load(open(ROOT / 'specimens.json'))
-print('specimens:', len(spec['specimens']), 'entries;', len({s['id'] for s in spec['specimens']}), 'story paths')
+# The specimens' count, recounted: a story once in the full matrix however many entries name it; a capture per
+# name in `each` (or one) for a pair entry and for each `also`; times each matrix's appearances.
+def captures(entry): return len(entry['each']) if isinstance(entry.get('each'), list) else 1
+full_ids = {s['id'] for s in spec['specimens'] if s['matrix'] == 'full'}
+full_ids |= {s['id'] for s in spec['specimens'] for a in s.get('also', []) if a.get('matrix', 'pair') == 'full'}
+pair_n = sum(captures(s) for s in spec['specimens'] if s['matrix'] == 'pair')
+pair_n += sum(captures(a) for s in spec['specimens'] for a in s.get('also', []) if a.get('matrix', 'pair') == 'pair')
+looks = {m: len(v['themes']) * len(v['schemes']) * len(v['densities']) for m, v in spec['matrices'].items()}
+full_c, pair_c = len(full_ids) * looks['full'], pair_n * looks['pair']
+want_count = {
+    'full': f"{len(full_ids)} stories x {looks['full']} appearances = {full_c}",
+    'pair': f"{pair_n} captures x {looks['pair']} appearances = {pair_c}",
+    'perSide': full_c + pair_c,
+}
+if spec.get('count') != want_count: problems.append(f"specimens.json: count is {spec.get('count')}, but the list makes {want_count}")
+specimens_md = (ROOT / 'specimens.md').read_text()
+said = re.search(r'That is (\d+) stories across the full matrix \((\d+) captures\) and (\d+) captures across the pair matrix\s+\((\d+)\), \*\*(\d+) per side\*\*', specimens_md)
+want_said = [len(full_ids), full_c, pair_n, pair_c, full_c + pair_c]
+if said is None or [int(n) for n in said.groups()] != want_said:
+    problems.append(f"specimens.md: its count ({' '.join(said.group(0).split()) if said else 'not found'}) is not the list's: {want_said[0]} stories ({want_said[1]}), {want_said[2]} pair captures ({want_said[3]}), {want_said[4]} per side")
+md_paths = {re.sub(r' \(new\)$', '', p) for p in re.findall(r'^\| ((?:[^|/]+/)+[^|]+?) \|', specimens_md, re.M)}
+for p in sorted({s['id'] for s in spec['specimens']} - md_paths): problems.append(f'specimens.md: {p} is in specimens.json but not in the list')
+for p in sorted(md_paths - {s['id'] for s in spec['specimens']}): problems.append(f'specimens.md: {p} is in the list but not in specimens.json')
+print('specimens:', len(spec['specimens']), 'entries;', len({s['id'] for s in spec['specimens']}), 'story paths;', full_c + pair_c, 'captures per side')
 print('markdown fixtures:', len(trees_json))
 print('problems:', len(problems))
 for p in problems: print(' -', p)
