@@ -85,7 +85,7 @@ state, its wake and the facts from sokkel-tui's proposal c38 (open questions, C3
 
 ## Where each renderer stands
 
-- sokkel-egui: built as of 345b863, the asleep state, facts and controls included. It has no poster: an asleep tile dims the picture the app draws to 60 percent.
+- sokkel-egui: built as of cc609fb, the asleep state, facts and controls included. An asleep camera shows its poster (Camera::poster) at 60 percent under the wake; without one, the picture its feed draws, dimmed the same.
 - sokkel-tui, as of 83a2c31: built. Drawn as its cells note says: 16:9 tiles at min, the focused two
   by two from 80 columns, the state and detections chips (the count alone where the phrase has no
   room), enlarge, the name row, the alert and focus rings, offline's video-off, and the hover wash

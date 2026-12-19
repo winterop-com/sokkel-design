@@ -59,7 +59,7 @@ Sources: sokkel-ui `packages/core/src/components/PlaybackTimeline.tsx`, `package
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 2a1cd53: built. PlaybackTimeline after sokkel-ui's: a box on card edged in
+- sokkel-egui, as of cc609fb: built. PlaybackTimeline after sokkel-ui's: a box on card edged in
   border, rounded by radius-surface; the bar over a border rule, padded 8 across and 4 down, holds
   Step back, Play or Pause and Step forward as ghost IconButtons at sm 4 apart (Play and Step
   forward shut while live), the readout in the code face at text.help (Live in good-ink, else the
@@ -70,7 +70,9 @@ Sources: sokkel-ui `packages/core/src/components/PlaybackTimeline.tsx`, `package
   with the ticks' lines in border, one bar per bin 80 percent of its width as tall as its count of
   the tallest (primary/55 up to the time shown, muted-foreground/30 after), a hatch in border past
   the live edge and its line in primary; then a 32 row of the ticks' labels in the code face at
-  text.2xs in muted-foreground (the day at the clock's midnight, else HH:MM) and the LIVE chip on
+  text.2xs in muted-foreground (the day at the clock's midnight, else HH:MM, on the clock of the
+  zone given, PlaybackTimeline::zone, a change of its offset inside the axis followed, the day in
+  PlaybackTimelineWords::months and day) and the LIVE chip on
   primary, pinned inside the axis at either end. The playhead is a 2 line down the strip with a 10
   knob at its top edged 2 in card, foreground or good while live; it is a slider named by label (or
   Time shown) in the tab order, and a press or drag on the axis moves it and focuses it, letting go

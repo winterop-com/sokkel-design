@@ -71,10 +71,12 @@ Side padding 1 column, pieces 1 column apart. Glyphs: `box`, `triangle-alert`, `
 
 ## Where each renderer stands
 
-- sokkel-egui, as of a917ce2: built. DepartureBoard after sokkel-ui's layout: one grid for the head
+- sokkel-egui, as of cc609fb: built. DepartureBoard after sokkel-ui's layout: one grid for the head
   and rows, 7 columns from 672 of its own width and 4 below it, sides 12 widening to 16 from 768.
   The board is a region, its rows a list, and each row one list item that says the whole departure:
-  time, line, destination, Track and its number, stops or note, operator, then the status. A
+  time (a late one's planned time, then its new one), line, destination, the track's number, stops
+  or note, operator, then the status, as the web's row reads; the badge shows its line's name on
+  hover. A
   departure's tone draws its time, mark, word and note in warning-ink or critical-ink (the critical
   mark pulsing with the live pulse, still with motion off), giving on-time rows the mark;
   status_word replaces the board's word. fit fills the height given and draws the rows that fit

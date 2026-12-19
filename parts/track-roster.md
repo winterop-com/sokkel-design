@@ -48,13 +48,15 @@ Sources: sokkel-ui `packages/core/src/components/TrackRoster.tsx`, `packages/cor
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 27a4934: built. TrackRoster after sokkel-ui's: a DataTable in its list look
+- sokkel-egui, as of cc609fb: built. TrackRoster after sokkel-ui's: a DataTable in its list look
   with no column heads, its rows unframed TrackCards as tall as their cards (6 over and under each,
   inside the row's 8), under the affiliations' heads friend, hostile, neutral, unknown, pending,
   each head a dot 8 across in track-<affiliation>, its name and its count, a press folding the
   group. The bar holds the search over names and ids (placeholder Search, reached by /), the count
-  and the sort menu (Name, Affiliation, Kind, Last heard: the freshest first, from three hidden
-  columns only the sort reads), and under them the FilterBar on the affiliation (each option with
+  and the sort menu (the table's SortChoices: As given, Name, Affiliation, Kind, Last heard: the
+  freshest first, from three hidden columns only the sort reads, then Ascending and Descending;
+  names sorted without case, figures by their value; the count the filtered tracks' before the
+  search while a filter is set), and under them the FilterBar on the affiliation (each option with
   its dot), the kinds there are (each with its glyph) and the states (track_filter_fields).
   selected() is drawn as the table's chosen row and said as selected; a press or Enter reports
   another; one changed from outside unfolds its group and scrolls into view, the focus staying where

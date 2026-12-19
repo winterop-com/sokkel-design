@@ -78,7 +78,10 @@ the view's direction (proposal c55).
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 512295a: no such part.
+- sokkel-egui, as of cc609fb: built. AxisGizmo in the add-on crate sokkel-egui-scene: the six ends
+  drawn farthest first on a popover face, the positive ends lettered in on-fill on their axis color,
+  each end a button that looks down its axis, reached by Tab farthest first, and the view's name
+  under it.
 - sokkel-tui, as of 9a69666: built. The spec's projection on a disc of cells, the ends and axis
   lines, the view's word under it, Tab farthest first, Enter, Space or a press let go on an end
   looks down its axis, hover. Its own (c88): the face dragged turns the camera as an orbit does, 15
