@@ -1686,6 +1686,80 @@
             "shows": "Choices with a description under each, one chosen."
         },
         {
+            "id": "Primitives/Inputs/Checkbox field/Plain",
+            "part": "checkbox-field",
+            "matrix": "full",
+            "canvas": [480, 160],
+            "shows": "Boxes with their labels, one ticked, one disabled."
+        },
+        {
+            "id": "Primitives/Inputs/Checkbox field/List",
+            "part": "checkbox-field",
+            "matrix": "full",
+            "canvas": [480, 240],
+            "shows": "A titled list of boxes, each with a line under its label."
+        },
+        {
+            "id": "Primitives/Inputs/Checkbox field/Colored",
+            "part": "checkbox-field",
+            "matrix": "pair",
+            "canvas": [480, 160],
+            "shows": "Toggles with kind color dots, the label quiet while unticked."
+        },
+        {
+            "id": "Primitives/Inputs/Checkbox field/Steps",
+            "part": "checkbox-field",
+            "matrix": "pair",
+            "canvas": [480, 160],
+            "shows": "A checklist, the done step struck through and quiet."
+        },
+        {
+            "id": "Primitives/Inputs/Checkbox field/Shut",
+            "part": "checkbox-field",
+            "matrix": "pair",
+            "canvas": [480, 200],
+            "each": ["focus"],
+            "steps": [{"do": "keyFocus", "target": "the first checkbox"}],
+            "shows": "Boxes shut with a reason; with keyboard focus the first says it in its tooltip."
+        },
+        {
+            "id": "Primitives/Inputs/Checkbox field/Critical",
+            "part": "checkbox-field",
+            "matrix": "full",
+            "canvas": [480, 120],
+            "shows": "The acknowledgement a destructive step waits on, in the critical tone."
+        },
+        {
+            "id": "Primitives/Inputs/Checkbox/Variants",
+            "part": "checkbox-field",
+            "matrix": "full",
+            "canvas": [720, 160],
+            "shows": "The bare box unchecked, checked, indeterminate and with a label."
+        },
+        {
+            "id": "Primitives/Inputs/Switch field/Plain",
+            "part": "switch-field",
+            "matrix": "full",
+            "canvas": [480, 160],
+            "each": ["focus"],
+            "steps": [{"do": "keyFocus", "target": "the help mark"}],
+            "shows": "Settings on and off, one with a help mark; with keyboard focus the help mark wears the focus outline and says its words."
+        },
+        {
+            "id": "Primitives/Inputs/Switch field/Reason",
+            "part": "switch-field",
+            "matrix": "full",
+            "canvas": [480, 200],
+            "shows": "Settings shut with a reason under the label, in place of the help mark."
+        },
+        {
+            "id": "Primitives/Inputs/Switch/Variants",
+            "part": "switch-field",
+            "matrix": "full",
+            "canvas": [720, 160],
+            "shows": "The bare switch off and on, at md and sm."
+        },
+        {
             "id": "Patterns/API link/Methods",
             "part": "api-link",
             "matrix": "full",

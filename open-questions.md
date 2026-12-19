@@ -375,6 +375,42 @@ every one of them is sensed with a finger square on a phone. Built as of 8bca380
 and is public so an app's own trigger takes one the same way; the popup stands by the trigger's
 drawn rect, not a wider hit area. No drift entry is left; f46 is answered.
 
+### 16. Checkbox and switch fields: parts of their own (2026-12-19)
+
+Approved by the owner for this round, the scope table's question decided as recommended:
+`CheckboxField` and `SwitchField` are each a part of their own, `parts/checkbox-field` and
+`parts/switch-field`, and `parts/text-field`'s frame does not grow.
+
+- **Not text-field's frame.** sokkel-ui draws neither through `Field`. Each is one row that is all
+  label, the control beside the words rather than under a label row, with no help line under the
+  control, no issue mark and no required mark; `CheckboxField`'s `dot` is a kind color before the
+  label, not the required mark, and its `description` and `SwitchField`'s `explain` are not the
+  frame's help. Growing the frame would give every renderer of text-field two layouts it does not
+  draw, and specifying them as sokkel-ui draws them would not fit it.
+- **Two parts, not one.** They share only the row that is all label. The box leads and the switch
+  ends the row; a description under the label against a help mark beside it; `tone`, `dot`,
+  `quiet`, `indeterminate` and a reason said in a tooltip with the box still a stop, against `note`
+  and a reason said on a line with the switch disabled. One part would be a set of pieces each drawn
+  for one of them. As every other field family is (number-field, date-field, yes-no-field), each is
+  named by its component, which `renderers.py` reads, and both other renderers already name their
+  switch field `SwitchField`.
+- **The bare control is the part's piece.** The box (sokkel-ui's `Checkbox` and the field's
+  `PlainCheckbox`, one look) and the track and thumb (`Switch`, at md and sm) are specified once,
+  with their invalid state, focus and hit area, and the parts that draw one bare name it from there:
+  board-item-panel's steps, component-section's box (it named yes-no-field's, which has none),
+  and the table's, tree's and schema form's in time.
+- **One fix in sokkel-ui.** `SwitchField`'s help mark set no focus style, so keyboard focus drew the
+  browser's outline in `ring/50`, as FilterChip's did (C31). It now wears the focus outline every
+  control wears (sokkel-ui #1163, eb1edd1), and the spec gives it so; nothing else differed.
+
+Specified as sokkel-ui draws them, stable, with their stories as specimens, and sokkel-ui's parts
+test holds both. sokkel-egui is partial on both: its `Checkbox` with `field()` lacks the
+description, the critical tone, the kind dot, quiet unchecked and the reason, and its
+`SwitchField` the note and the reason, its help mark no Tab stop, its switch said as a checkbox.
+sokkel-tui draws no checkbox field (missing) and its `SwitchField` as its proposal c46 read it,
+partial where it cuts the label and the reason to one row and quiets a shut field's label. Neither
+renderer is building them now; the drift says what is left.
+
 ## Findings that need a call
 
 These were found while writing the specs. Nothing was changed.
@@ -1441,7 +1477,7 @@ contract.
 | `CountryLayer` (maps): countries filled by a value per ISO 3166-1 alpha-3 code; `MapView`'s `export` control, `fallbackBasemap` and `handle`; `Basemap`'s `geometry` | No map part is specified; the README's order puts add-ons (charts, maps) at step 7, "to come" | Should the maps add-on enter the contract (a `map-view` part with its controls, words and basemap fallback first, the layers after), and when? |
 | `NetworkGraph`'s `layout="force"`, `GraphCanvas`'s `onNodeDrag` | No graph part is specified | Same question for the graph add-on |
 | A chart spec's `statuses` | **Decided:** charts enter the contract (owner, 2026-11-17). `parts/chart` covers `statuses` | Done; the rest of the family is staged below |
-| `CheckboxField`'s `dot` and `quiet` | No checkbox or field-family part beyond `text-field` | Should `text-field`'s frame grow a checkbox and switch field (their label, help, `dot` and `quiet`), or should they be a part of their own? `board-item-panel` names `quiet` through its checklist meanwhile |
+| `CheckboxField`'s `dot` and `quiet` | **Decided** (decision 16): parts of their own, `parts/checkbox-field` (with `CheckboxList` and the bare box) and `parts/switch-field` (with the bare switch); `text-field`'s frame does not grow, and `board-item-panel`'s steps name `parts/checkbox-field` | Done |
 | `TimeRangePicker`'s `times` and `clock`; its `min`, `max` and `maxDays` (2026-12-19: the calendar offers no day outside them or further from a first day than `maxDays` reach, a preset reaching back further is turned off, the longest span said as `timeRange.longest`), with `RangePreset`'s `days` | No range part yet; `parts/date-field` (stable) now holds the date field it opens | Specify the range picker with the dashboard's time range (charts, stage 3 below)? |
 | `CodeEditor`'s `onFollowLink`, `activeLine: 'always'` and required-key snippets | `parts/code-editor` (stable) | Done |
 | `Chip` (its tones, hues, sizes, toggles, removal and menu), with `StatusChip`, `FilterChip` and `TagChips` | **Specified:** `parts/chip`; `FilterChip` and `FilterBar` are `parts/filter-chip` and `parts/filter-bar` (C31) | Done |
