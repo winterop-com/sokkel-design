@@ -12,8 +12,8 @@ own (D4); a change to a part is a line here under its name.
   series-scope-dialog and call-stage are stable, their sizes, paints and layout checked against
   sokkel-ui (its `parts.test`, which skipped them while they were preview; the map area's area
   read from its style layers, the call stage's least column width from its grid). Every renderer
-  had built each of them with no drift left, and the proposals they name (f10 to f12, c73 to c76)
-  are written into them.
+  had built each of them with no drift left, and the renderers' proposals they cite (sokkel-egui's
+  f10 to f12, sokkel-tui's c41 and c73 to c76) are already written into them.
 - agenda: the day's head takes the ink around it (`inherit`), as sokkel-ui draws it, where the spec
   gave `foreground`. Its flat form is the page's foreground, so nothing changes on screen, and
   sokkel-egui and sokkel-tui, which draw the page's ink, stay built.
