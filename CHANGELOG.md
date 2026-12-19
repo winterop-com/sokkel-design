@@ -7,6 +7,16 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- The field and money parts leave preview: number-field, money-field, money-choice-field, money,
+  line-items, slider-field, vector-field, property-row and segmented are stable, their sizes,
+  paints, effects and layout checked against sokkel-ui (its `parts.test`). Every renderer had built
+  each of them with no drift left; the one difference the checks found is below.
+- line-items: the labels, the sums and the total are in the ink of what holds them (`inherit`, as
+  money's sum is), where the spec gave `foreground`, and the total is at 500, the
+  `font-weight-semibold` token sokkel-ui's `font-semibold` draws, where the spec read it as 600.
+  sokkel-ui is unchanged. sokkel-egui already draws the total at `Weight::Semibold`, and a cell
+  draws it bold as before; sokkel-egui draws the lines in `foreground` whatever ink holds them, a
+  drift entry, so its record is partial.
 - dropdown-menu: sokkel-egui's proposal f46 settled under decision 11's rule (open questions,
   decision 15's follow-up). A trigger the app draws itself takes its finger hit area as the
   library's own do, as f2 has it for the tooltip, which immediate mode forces; the triggers
