@@ -1,7 +1,5 @@
 # Pane tabs
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A pane's own tab strip, for any side of a workspace: the tabs in small capitals, the shown one in the
 foreground over a line in the primary ink, then at the strip's end an add button, a more button with
 the pane's menu, and the app's own end controls. It holds which tab shows, and either draws the shown

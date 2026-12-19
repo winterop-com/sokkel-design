@@ -7,6 +7,27 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- The editor parts leave preview: shell-panel, pane-tabs, dock-layout, tree, asset-grid,
+  component-section, scene-canvas, viewport-overlay, axis-gizmo, transform-tools, transform-space
+  and the kiosk pattern are stable, their sizes, paints, effects and layout checked against
+  sokkel-ui (its `parts.test`, which skipped them while they were preview). Every renderer had
+  built each of them with no drift left, and no open question names them.
+- The editor parts' paints are what sokkel-ui draws where the specs read it otherwise, as the
+  checks found. component-section: the title at 450 (the `font-weight-medium` token, sokkel-ui's
+  `font-medium`), where it said 500. transform-space: the button at 450, where it said 500, in the
+  ink of the bar it stands in (`inherit`, popover-foreground in a viewport-overlay's bar), where it
+  said foreground. transform-tools: a tool at rest in the bar's ink (`inherit`), where it said
+  foreground. asset-grid: a tile at rest in its surface's ink (`inherit`), where it said
+  foreground. axis-gizmo: an end's letter at 500 (`font-weight-semibold`), where it said 600, and
+  its focus ring against the end, with no offset. sokkel-egui draws each of these already (the
+  medium and semibold weight tokens, foreground where its surface's ink is foreground, the gizmo's
+  ring flush on the end), and a cell draws the weights as before, so nothing changes on screen
+  there.
+- scene-canvas: the viewport's focus ring is inside it, `focus-ring-offset` in (`inset` all), as
+  its anatomy said and sokkel-egui and sokkel-tui draw it; the paint gave it outside. sokkel-ui drew
+  it outside, where the canvas over the box and any container that clips the viewport hid it, and
+  as of {UIFIX} (its PR 1167) draws it on a layer over the canvas, inside the box.
+
 - dropdown-menu: sokkel-egui's proposal f46 settled under decision 11's rule (open questions,
   decision 15's follow-up). A trigger the app draws itself takes its finger hit area as the
   library's own do, as f2 has it for the tooltip, which immediate mode forces; the triggers

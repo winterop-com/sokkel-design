@@ -1,7 +1,5 @@
 # Transform tools
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 The tool bar of a 3D viewport: select, move, rotate, scale and rect as icon buttons, one pressed. Each is named in a tooltip with the key that picks it in a scene-canvas (Q, W, E, R). tools offers fewer. Inside a scene-canvas and without value it shows and sets the canvas's own tool, so the keys and the bar agree; elsewhere it holds the tool itself or follows value. sokkel-ui's TransformTools, in the scene add-on, on the core's toggle group. The structured spec is [`transform-tools.json`](transform-tools.json).
 
 Sources: sokkel-ui `packages/scene/src/TransformTools.tsx`, `packages/scene/src/TransformTools.shared.ts`, `packages/core/src/components/ui/toggle-group.tsx`, `src/stories/scene/TransformTools.stories.tsx`.
@@ -39,7 +37,7 @@ Layout: gap `2`.
 
 ## Paints
 
-- tool at rest: ground `none`, ink `foreground`, radius `radius-control`.
+- tool at rest: ground `none`, ink `inherit`, radius `radius-control`. The bar's ink, popover-foreground in a viewport-overlay's bar.
 - tool at hover: ground `hover`, ink `foreground`.
 - tool at pressed: ground `primary/15`, ink `primary-ink`.
 - tool at focus: ring `ring` focus-ring-width wide.

@@ -1,7 +1,5 @@
 # Axis gizmo
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 The axes of a 3D viewport, turned as its camera is: X, Y and Z in their axis colors with their letters, the opposite ends faint, the nearer drawn over the farther, on a round face. Pressing an end looks down that axis (Right, Left, Top, Bottom, Front, Back), and the view's name stands under the gizmo, Perspective while the camera is off the axes. Inside a scene-canvas it follows the canvas's camera and turns it; elsewhere it holds the view itself or follows view. sokkel-ui's AxisGizmo, in the scene add-on. The structured spec is [`axis-gizmo.json`](axis-gizmo.json).
 
 Sources: sokkel-ui `packages/scene/src/AxisGizmo.tsx`, `packages/scene/src/AxisGizmo.shared.ts`, `src/stories/scene/AxisGizmo.stories.tsx`.
@@ -12,7 +10,7 @@ Sources: sokkel-ui `packages/scene/src/AxisGizmo.tsx`, `packages/scene/src/AxisG
 |---|---|
 | face | A disc 70 across in its own units (74 with its margin), drawn at the size's width: popover at 70 percent with a 1px edge in border. A group named by the label word. |
 | axis | From the center to each positive end's circle, 72 percent of the way: a 2 wide line in the axis's color. |
-| end | Each positive end 26 out from the center as the camera sees it: a circle of radius 7.5 in the axis's color with a 1px popover edge, its letter (X, Y, Z) in background at text.2xs, 600, centered. A button named by its view's word. |
+| end | Each positive end 26 out from the center as the camera sees it: a circle of radius 7.5 in the axis's color with a 1px popover edge, its letter (X, Y, Z) in on-fill at text.2xs, 500, centered. A button named by its view's word. |
 | opposite | Each negative end: a circle of radius 5 in the axis's color at 40 percent, no letter; 70 percent on hover. A button named by its view's word. |
 | label | Under the face, 4 below: the view's word in muted-foreground at text.2xs on popover at 90 percent with a 1px border edge, corners radius-mini, 6 in at its sides. A polite live region. Hidden with hideLabel. |
 
@@ -41,7 +39,7 @@ Layout: reach `26`, labelGap `4`.
 ## Paints
 
 - face at rest: ground `popover/70`, edge `border`.
-- end at rest: ground `axis-x`, ink `background`, text `text.2xs`, weight `600`. X in axis-x, Y in axis-y, Z in axis-z.
+- end at rest: ground `axis-x`, ink `on-fill`, text `text.2xs`, weight `500`. X in axis-x, Y in axis-y, Z in axis-z.
 - end at focus: ring `ring` focus-ring-width wide.
 - opposite at rest: ground `axis-x`, opacity `0.4`. In its axis's color, as the end.
 - opposite at hover: opacity `0.7`.

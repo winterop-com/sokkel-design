@@ -1,7 +1,5 @@
 # Scene canvas
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A 3D viewport drawn by three.js, the one engine for every 3D scene: the app's objects on a ground grid, kept in step with the app's data by id, in the theme's colors. A click picks an object and a click on nothing clears the selection; the selected object wears a box and, with the move, rotate or scale tool, three.js's handles in world or local space, snapping on request. A drag on a handle tells the app on every frame and once at its end; a drag elsewhere turns the camera, a right drag pans and the wheel zooms. It draws only when something changes, and every frame while playing. The bars over it are viewport-overlay, with transform-tools, transform-space and axis-gizmo in them, which follow the canvas when given no value of their own. sokkel-ui's SceneCanvas, in the scene add-on. The structured spec is [`scene-canvas.json`](scene-canvas.json).
 
 Sources: sokkel-ui `packages/scene/src/SceneCanvas.tsx`, `packages/scene/src/SceneCanvas.shared.ts`, `packages/scene/src/engine.ts`, `packages/scene/src/context.ts`, `src/stories/scene/SceneCanvas.stories.tsx`.
@@ -66,7 +64,7 @@ Layout: gridLines `40`, clickSlop `4`, flyDuration `320`.
 ## Paints
 
 - viewport at rest: ground `canvas`.
-- viewport at focus: ring `ring` focus-ring-width wide.
+- viewport at focus: ring `ring`, `focus-ring-width` wide, `focus-ring-offset` in, inside the viewport.
 - grid at rest: rule `border-strong`. At 45 percent; the X axis in axis-x and the Z axis in axis-z, opaque.
 - outline at rest: edge `primary`.
 - handles at rest: ink `axis-x`. X in axis-x, Y in axis-y, Z in axis-z; the handle under the pointer or dragged in warning.

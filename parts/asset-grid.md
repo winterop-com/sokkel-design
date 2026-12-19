@@ -1,7 +1,5 @@
 # Asset grid
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A project's assets, such as a scene's materials, clips, scripts and prefabs, as tiles as many to a row as the box holds, or as a list. A tile is its picture, or its kind's icon where it has none, over its name. A press chooses a tile alone, Cmd (Ctrl) adds or takes one away, and Shift chooses the run from the last tile pressed, in the order shown; a double-click or Enter opens it. A tile drags out to a target elsewhere on the page, such as a reference field or a viewport. AssetTile is one tile, drawn alone. The structured spec is [`asset-grid.json`](asset-grid.json).
 
 Sources: sokkel-ui `packages/core/src/components/AssetGrid.tsx`, `packages/core/src/components/AssetGrid.shared.ts`, `packages/core/src/lib/range-select.ts`, `packages/core/src/components/FileList.tsx`.
@@ -50,7 +48,7 @@ Layout: tiles at least `tileSize` (88) wide, `6` apart; the bar's controls `6` a
 
 ## Paints
 
-- tile at rest: ground `none`, edge `none`, ink `foreground`.
+- tile at rest: ground `none`, edge `none`, ink `inherit`. The surface's ink.
 - tile at hover: ground `hover`.
 - tile at selected: ground `primary/12`, edge `primary/50`, ink `primary-ink`.
 - tile at selected+hover: ground `primary/18`, edge `primary/50`, ink `primary-ink`.

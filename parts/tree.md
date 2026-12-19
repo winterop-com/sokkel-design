@@ -1,7 +1,5 @@
 # Tree
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A hierarchy a reader opens a level at a time (regions, folders, teams, a scene's objects): one row
 per visible node, indented by its level, with a toggle on each branch, the node's icon, its label and
 a short fact at its end. It chooses one row, several (with checkboxes, or as an editor's hierarchy

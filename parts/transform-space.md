@@ -1,7 +1,5 @@
 # Transform space
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 The switch between world and local axes for a viewport's handles: one button that says which is in use, World with a globe or Local with a box, and switches to the other when pressed; drawn pressed while local. Inside a scene-canvas and without value it shows and sets the canvas's space; elsewhere it holds the space itself or follows value. sokkel-ui's TransformSpace, in the scene add-on, on the core's toggle. The structured spec is [`transform-space.json`](transform-space.json).
 
 Sources: sokkel-ui `packages/scene/src/TransformSpace.tsx`, `packages/scene/src/TransformSpace.shared.ts`, `packages/core/src/components/ui/toggle.tsx`, `src/stories/scene/TransformTools.stories.tsx`.
@@ -34,7 +32,7 @@ Sources: sokkel-ui `packages/scene/src/TransformSpace.tsx`, `packages/scene/src/
 
 ## Paints
 
-- button at rest: ground `none`, ink `foreground`, weight `500`, radius `radius-control`.
+- button at rest: ground `none`, ink `inherit`, weight `450`, radius `radius-control`. The bar's ink, popover-foreground in a viewport-overlay's bar.
 - button at hover: ground `hover`.
 - button at pressed: ground `muted`.
 - button at focus: ring `ring` focus-ring-width wide.
