@@ -505,6 +505,8 @@
         {"id": "group-label", "file": "parts/group-label.json", "status": "stable"},
         {"id": "unfoldable", "file": "parts/unfoldable.json", "status": "stable"},
         {"id": "choice-list", "file": "parts/choice-list.json", "status": "stable"},
+        {"id": "checkbox-field", "file": "parts/checkbox-field.json", "status": "stable"},
+        {"id": "switch-field", "file": "parts/switch-field.json", "status": "stable"},
         {"id": "badge", "file": "parts/badge.json", "status": "stable"},
         {"id": "chip", "file": "parts/chip.json", "status": "stable"},
         {"id": "filter-chip", "file": "parts/filter-chip.json", "status": "stable"},
