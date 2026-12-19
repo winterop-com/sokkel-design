@@ -34,7 +34,7 @@
     "options": {
         "value": {
             "type": "rows",
-            "does": "The rule (its frequency, interval, weekdays, last day or count), or null for an event that does not repeat; held from outside with onValueChange."
+            "does": "The rule (its frequency, interval, weekdays, last day or count), or null for an event that does not repeat; held from outside with onValueChange. A renderer holds the rule in its platform's own types (its last day and the first as days, the interval a whole number, 1 for every one), and its repeat module may give the days a rule falls on, the app putting the first start's time of day on them: the field a reader sees and what it can choose are the same (open questions, decision 15)."
         },
         "first": {"type": "text", "does": "The event's first start, which the ready rules are named from."},
         "weekStartsOn": {
@@ -198,14 +198,12 @@
         "lastDay": [{"with": {"date": "2027-03-03"}, "says": "March 3, 2027"}],
         "withEnd": [{"with": {"line": "Every day", "end": "10 times"}, "says": "Every day, 10 times"}]
     },
-    "drift": [
-        {
-            "renderer": "sokkel-egui",
-            "what": "value holds days, not times",
-            "spec": "value: the rule (its frequency, interval, weekdays, last day or count), which the calendar's repeat module turns into the times it falls on.",
-            "today": "As of e5f7b5b, RepeatRule holds until as a Day and interval as a whole number (1 for every one) rather than a YYYY-MM-DD string and an optional interval, and first is a Day; repeat_days gives the days a rule falls on, not times at the first one's time of day, so an app puts the time on itself."
-        }
-    ],
+    "rendererSpecific": {
+        "sokkel-egui": [
+            "RepeatRule holds until as a Day and interval as a u32 (1 for every one), and first is a Day; repeat_days gives the days a rule falls on from a first Day, and an app puts its time of day on them, where sokkel-ui's repeatDates gives Dates at the first start's time."
+        ]
+    },
+    "drift": [],
     "cells": {
         "note": "Its select, number and date fields are those parts' cells. The number field's stepper has no cell form: Up and Down step it. A weekday toggle is a one-row control 4 columns wide between edge glyphs, a column apart; round has no cell form. Two columns of fields from the small width."
     }

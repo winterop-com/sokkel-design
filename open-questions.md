@@ -292,6 +292,61 @@ new token. sokkel-tui draws them as of ebfa6e0 (its PR 129), its task card's pen
 `status-pending`'s own wash, so task-card's drift entry goes and c13 item 4 is answered; sokkel-egui
 reads them as of 43beebd (its PR 139) in place of its own mix.
 
+### 15. The fifth round under decision 11 (2026-12-19)
+
+Delegated by the owner and decided by decision 11's rule: the drift entries sokkel-egui had left
+that its platform or its API may explain, each read against the part's spec and sokkel-egui's code
+on its main (ef28444), with sokkel-egui's proposal f2 behind one of them.
+
+- **parts/alert-ticker, the system's reduced motion (sokkel-egui): drift kept.** egui and winit
+  report no reduced-motion setting, so `Motion::System` moves as `Motion::On` does and only the
+  app's `Motion::Off` holds the slide and stills the pulse. The system does have the setting, and
+  the renderer can read it where egui does not; a reader who asked their system for less motion
+  gets it on the web and not here unless they ask the app too, which is less. What closes it:
+  sokkel-egui reads the system's setting for `Motion::System` (macOS's
+  `accessibilityDisplayShouldReduceMotion`, Windows' client area animation setting, GNOME's
+  `enable-animations`, the browser's `prefers-reduced-motion` on wasm) once, where `still` and the style's
+  `animation_time` are set, so every part that stills under reduced motion follows it, not only the
+  ticker. The entry stands on the ticker as the record for them all.
+- **parts/freshness, the shared clock (sokkel-egui): accepted.** Without `now` each mark reads the
+  system clock as it is drawn and asks for a pass after its own tick; egui joins the asks into one
+  repaint and draws every mark in it, so the marks change on the same frame, as the web's one timer
+  per period has them. The reads are microseconds apart within the pass, and the words change only
+  at whole seconds and minutes, so what a reader sees is the same. Written in `options.now` and
+  rendererSpecific.
+- **parts/repeat-field, a value of days (sokkel-egui): accepted.** Only the Rust API's types
+  differ: `RepeatRule` holds its last day and the first as days and its interval as a whole number
+  (1 for every one), and `repeat_days` gives the days a rule falls on, the app putting its first
+  start's time of day on them. The field, its choices and its line are the same. Written in
+  `options.value` and rendererSpecific.
+- **parts/task-card, times and text (sokkel-egui): accepted.** `startedAt`, `endedAt` and `now` are
+  instants, the option type decision 11 gave the countdown (f15), which egui holds as milliseconds.
+  The title and each end's name are text: on the web a node could hold a link, but the spec names
+  no control in them (Tab reaches the actions alone), so a reader sees and hears the same words, as
+  decision 14 took the track card's detail as text. Written in the options and rendererSpecific.
+- **parts/tooltip, the finger hit area (sokkel-egui, f2): accepted.** The spec already made the hit
+  area the trigger's own, given by the part that draws it, as f2 asked. What was left is a trigger
+  the app draws itself: sokkel-ui's `TooltipTrigger` gives an element the app hands it the area,
+  but an egui tooltip is laid on a `Response` after its trigger was drawn and sensed and cannot
+  widen it, which immediate mode forces. Every trigger the library draws takes a finger itself, so
+  the app's own control takes one as they do. Written in the trigger's anatomy; f2 is answered.
+- **patterns/kiosk, figures as stats (sokkel-egui): accepted.** `figures` takes the stats
+  themselves and lays them out in the anatomy's columns; the spec already asks for a row of stats,
+  the tiles drawn are the same, and what is not a stat goes on the stage, the aside or the foot.
+  Written in `options.figures` and rendererSpecific.
+- **parts/filter-bar, a date typed as text (sokkel-egui): drift kept.** The web's editor is the
+  browser's date input, which offers a calendar to pick a day from as well as typing; sokkel-egui's
+  is a text input taking `YYYY-MM-DD`. The value is the same, but a reader with a pointer gets no
+  calendar, which is less, and egui does not force it: the library's own `DateField`
+  (parts/date-field) types the same `YYYY-MM-DD` with its calendar beside it, Alt and the down
+  arrow opening it. What closes it: the editor draws a date's value, and a between's From and To,
+  with `DateField`, reading the filter's text as a `Day` and writing it back as `YYYY-MM-DD`, with
+  today from the system clock or an option for the bar's app.
+
+Principle 25's allowances name the accepted ones. sokkel-egui has no drift left on freshness,
+repeat-field, task-card, tooltip and the kiosk; its alert-ticker and filter-bar entries stand.
+Every renderer state stays as it was (each of these parts is built).
+
 ## Findings that need a call
 
 These were found while writing the specs. Nothing was changed.

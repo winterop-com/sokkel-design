@@ -36,7 +36,10 @@
         "title": {"type": "node", "does": "What the wall shows."},
         "clock": {"type": "node", "does": "The time, drawn large at the head's end."},
         "actions": {"type": "node", "does": "Quiet buttons at the head's end, before the clock."},
-        "figures": {"type": "node", "does": "A row of counters under the head, each a stat."},
+        "figures": {
+            "type": "node",
+            "does": "A row of counters under the head, each a stat. A renderer may take the stats themselves rather than a node and lay them out as the anatomy says: the tiles a reader sees are the same, and what is not a stat goes on the stage, the aside or the foot (open questions, decision 15)."
+        },
         "children": {"type": "node", "does": "The stage: what fills the room left, such as a map."},
         "aside": {"type": "node", "does": "Beside the stage in a wide room, under it in a narrow one."},
         "asideWidth": {
@@ -167,14 +170,10 @@
             "The stage's content is laid over the stage's box (absolute, inset 0) as a column whose children each take the room, so a map needs no height of its own.",
             "The frame is h-full: its parent gives it a height, such as h-svh for a whole screen.",
             "The foot is sticky at the bottom of the frame's scroller, on bg-background, reaching over the gap before it and the padding under it (negative margins given back as padding, at 12 and 16 from @3xl), so nothing moves where everything fits."
+        ],
+        "sokkel-egui": [
+            "figures takes Stat values (Vec<Stat>) and draws each as a tile through StatTiles, in the anatomy's columns; the pressed one comes back as KioskResponse.figure."
         ]
     },
-    "drift": [
-        {
-            "renderer": "sokkel-egui",
-            "what": "figures are stats",
-            "spec": "options.figures: a node, a row of counters each a stat.",
-            "today": "figures takes Stat values and draws each as a tile (Stat::tile through StatTiles); anything other than a Stat goes on the stage, the aside or the foot."
-        }
-    ]
+    "drift": []
 }

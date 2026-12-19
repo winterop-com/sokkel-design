@@ -7,6 +7,20 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- Settles the drift sokkel-egui had left that its platform or its API may explain, with its
+  proposal f2, by decision 11's rule (open questions, decision 15).
+  - freshness: a renderer that draws every mark in one pass may have each read the clock as it is
+    drawn, for the shared clock. repeat-field: the rule may be held in the platform's own types,
+    its repeat module giving days. task-card: `startedAt`, `endedAt` and `now` are instants, and
+    the title and each end's name may be text. tooltip: a trigger the app draws itself takes its
+    finger hit area where the tooltip comes after the trigger is sensed (f2). kiosk: `figures` may
+    take the stats themselves. sokkel-egui's drift entries for each (the shared clock, value holds
+    days, times, finger hit area, figures are stats) are removed; none of these parts has drift
+    left, and each has its rendererSpecific or its trigger's anatomy.
+  - alert-ticker: sokkel-egui's reduced motion stays drift (it can read the system's setting where
+    egui does not). filter-bar: sokkel-egui's date typed as text stays drift (its own DateField has
+    the calendar the web's date input offers).
+
 - command-palette: sokkel-egui built as of ef28444 (its PR 141): See all, a failed search's words over
   Retry, the debounce with the stale results' wait, and a result's words marked. Its drift entry not
   built yet is removed; the part has none left.

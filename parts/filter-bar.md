@@ -188,8 +188,9 @@ focus-ring-end in ring in the column beside its ends (T4); on a remove, inside t
 
 ## Where the renderers differ today
 
-- sokkel-egui, a date is typed as text: As of c1d312d, a date field's value is a text input taking
-  YYYY-MM-DD, not a date picker.
+- sokkel-egui, a date is typed as text: As of ef28444, a date's value, and a between's From and To,
+  are an Input taking YYYY-MM-DD, with no calendar to pick a day from; the library's DateField
+  (parts/date-field) has one but the editor does not use it (open questions, decision 15).
 - sokkel-tui, set fields only, no search: As of 08d710e, only set fields: no text, number or date
   editor; no search row over more than eight fields or values (Up, Down and a typed letter reach a
   row). The spec: anatomy.editor; cells.pieces.editor and search.

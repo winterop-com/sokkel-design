@@ -19,12 +19,12 @@ Sources: sokkel-ui `packages/core/src/components/TaskCard.tsx`, `packages/core/s
 
 ## Options
 
-- `title`: What the task is: Follow, Investigate, Report.
+- `title`: What the task is: Follow, Investigate, Report. A renderer may take it as text, as it may each end's name: the spec names no control in them (Tab reaches the actions alone), so a reader sees and hears the same words (open questions, decision 15).
 - `code`: Its id.
 - `state` (`pending`, `executing`, `paused`, `done`, `failed`): Its state, as a chip in its tone.
-- `startedAt`: When it started; the elapsed time counts from here.
-- `endedAt`: When it ended; the elapsed time stops here.
-- `now`: The moment it counts to while it runs; without it, a shared clock while executing.
+- `startedAt`: When it started, an instant (absolute time, read as each platform holds one: a Date, milliseconds since the epoch or an ISO 8601 instant on the web, milliseconds since the epoch in egui); the elapsed time counts from here (open questions, decision 15).
+- `endedAt`: When it ended, an instant; the elapsed time stops here.
+- `now`: The instant it counts to while it runs; without it, a shared clock while executing.
 - `elapsed`: Its elapsed time in ms, in place of startedAt.
 - `from`: Who or what does it: a name and a glyph.
 - `to`: What it is done to: a name and a glyph.
