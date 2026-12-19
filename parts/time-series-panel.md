@@ -37,7 +37,10 @@ private `WORDS`.
 ## Options
 
 `x`, `series` (`{ name, values, color?, stack?, dashed? }`), `fill` (`none`, `gradient`, `solid`),
-`stacked`, `step`, `thresholds`, `unit`, `decimals`, `format`, `min`, `max`, `labelEvery`, `legend`
+`stacked`, `step`, `thresholds`, `unit`, `decimals` (the places each figure is written with; the
+value axis never ticks closer than one step of the last place, with or without `format`, as
+[parts/chart](chart.md)'s `minStep`: 1 for 0 places, so a panel of counts ticks at whole figures),
+`format`, `min`, `max`, `labelEvery`, `legend`
 (`list`, `table`, `none`), `legendStats`, `span` (`sixth`, `quarter`, `third`, `half`,
 `two-thirds`, `full`), and the frame's own (parts/dashboard-panel). `ThresholdLegend`: `layout`
 (`list`, `bar`), `labels`, `title`, `unit`, `decimals`, `format`, `noData`.
@@ -49,13 +52,16 @@ private `WORDS`.
 
 ## Where the renderers differ from the spec today
 
-- **sokkel-egui:** as of 250cd26, built. TimeSeriesPanel in the chart frame: title, subtitle,
+- **sokkel-egui:** as of 250cd26, built but for decimals' least step (below). TimeSeriesPanel in the chart frame: title, subtitle,
   info, actions, figure, stale, the failed state with its technical details and Retry, empty and
   loading; the data view (data, default_data, view held by the app); lines over gradient or solid
   fills, step, stacking, dashed references, min and max, thresholds and a target; the legend as
   ChartLegend, a table whose names hide and emphasize their series, or none. ThresholdLegend stands
   in the core; file and fullscreen are the app's, as the frame's options allow (proposal f77).
-- **sokkel-tui:** built as of 64f4b19: lines in braille, one series' area in blocks, stacked and
+- **decimals' least step** is new in this round, and every renderer is partial on it until it
+  lands (drift): sokkel-ui as of 8306db3, sokkel-egui as of 250cd26 and sokkel-tui as of 64f4b19
+  write the figures to `decimals` but tick the value axis at its round steps however fine.
+- **sokkel-tui:** built as of 64f4b19 but for decimals' least step (above): lines in braille, one series' area in blocks, stacked and
   stepped series, dashed references, the legend as a row or a table, as the cells notes here say.
 
 ## Marks
