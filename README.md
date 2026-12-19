@@ -395,7 +395,7 @@ From the egui side (proposal, section a). Each step is a spec here first, then a
 | 4 | Select, Dialog with SettingsDialog, DropdownMenu, Tooltip, CommandPalette | `parts/select`, `parts/dropdown-menu`, `parts/tooltip`, `parts/dialog` (with ConfirmDialog), `parts/settings-dialog`, `parts/command-palette` (stable); the settings route in `patterns/shell` |
 | 5 | The field family: number, date and select fields | `parts/text-field` (stable) sets the frame they share; `parts/select` holds the select field's control; `parts/date-field` (stable) |
 | 6 | Toast, Callout, Banner | `parts/banner` (stable); toast and callout to come |
-| 7 | Add-ons (charts, maps), as the patterns ask | Charts begun: `parts/chart`, `parts/dashboard-panel`, `parts/stat-panel`, `parts/time-series-panel`, `parts/gauge-panel`, `parts/bar-gauge`, `parts/heatmap-panel` (stable); the rest of the family is staged in `open-questions.md`. Maps to come |
+| 7 | Add-ons (charts, maps), as the patterns ask | Charts begun: `parts/chart`, `parts/dashboard-panel`, `parts/stat-panel`, `parts/time-series-panel`, `parts/gauge-panel`, `parts/bar-gauge`, `parts/heatmap-panel` and the dashboard around them, `parts/dashboard-grid`, `parts/dashboard-row`, `parts/dashboard-arrange`, `parts/variables-bar`, `parts/time-range-picker`, `parts/refresh-control` (stable); the rest of the family is staged in `open-questions.md`. Maps to come |
 | - | The code editor | `parts/code-editor` (stable) |
 
 Button is drafted first because every step uses it. Text field sets the frame the whole field family

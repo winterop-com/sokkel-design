@@ -1,0 +1,96 @@
+# Time range picker
+
+The range a dashboard covers. A trigger names the current range and opens a popover: a column of
+presets beside a calendar for a custom span. A preset applies at once; a custom span applies with
+Apply. With `times`, a custom span starts and ends at a time of day. `min`, `max` and `maxDays`
+hold a range to the days an app can show. The structured spec is
+[`time-range-picker.json`](time-range-picker.json).
+
+Sources: sokkel-ui `packages/core/src/components/dashboard/TimeRange.tsx` (`TimeRangePicker`,
+`RangePreset`, `TimeRangeValue`, `TimeRangeWords`), `TimeRange.shared.ts` (`DEFAULT_PRESETS`,
+`TIME_RANGE_WORDS`, `rangeLabel`, `presetSpan`, `presetFits`, `rangeFits`, `closedDays`),
+`range-times.tsx` (`RangeTimes`), `ui/calendar.tsx`, `ui/popover.tsx`, `TimeField.tsx`.
+
+## Anatomy
+
+| Piece | What it is |
+|---|---|
+| trigger | parts/button outline at sm: calendar-range, the range's name, a chevron in `muted-foreground`, 6 apart |
+| popover | The popup's look at the trigger's end, no padding: presets, then the custom column |
+| presets | 160 wide, padded 6, 2 apart, a `border` rule at its end |
+| preset | 32 tall, 8 across, `radius-md`, `text.sm`; chosen on `secondary` at 450; hovered on `hover`; turned off at `disabled-opacity` |
+| custom | Beside the presets from sm (640) |
+| heading | `words.custom` at 450, and with `maxDays` `words.longest` at its end, 12 apart, `text.xs`, `muted-foreground`, 12 across and 10 over |
+| calendar | parts/date-field's calendar over two months (side by side from md): the span's ends filled `primary`, the days between on `muted` |
+| times | With `times`: two parts/time-field fields 12 apart, `words.start` and `words.end`, 12 across and 10 down under a `border` rule |
+| foot | A `border` rule, then Apply at its end, padded 8 |
+| apply | parts/button default at sm; waits, faded, until a span keeps to the limits |
+| spinner | In the calendar's place while it loads: 424 by 288, `muted-foreground` |
+
+## The presets and the limits
+
+- A relative preset (`days`, or a default one's own: the last hour is `1 / 24`) ends on `today`, or
+  on `max` where that falls before today, and keeps its length (`presetSpan`).
+- An absolute preset (`from` and `to`) covers its own days.
+- A preset is turned off where it would reach a day before `min`, after `max`, or more days than
+  `maxDays` (`presetFits`), never shortened. It stays reachable by Tab, and one longer than
+  `maxDays` is described by `words.longest`.
+- The calendar shuts the days outside `min` and `max`, and once a first day is picked alone, every
+  day further from it than `maxDays` reach (`closedDays`).
+- With `times`, a custom span is the whole of its days (00:00 to 23:59) until a time is changed, and
+  Apply waits for an end after the start.
+
+## Options
+
+`value` (a preset's id, or `from` and `to`), `onValueChange`, `presets` (the default presets when
+left out), `defaultMonth`, `today`, `times`, `clock` (24 or 12), `min`, `max`, `maxDays`, `open`
+(with `defaultOpen` and `onOpenChange`), `words`.
+
+## States and tokens
+
+| State | Paint |
+|---|---|
+| rest | the trigger |
+| open | the popover, focus on the chosen preset, or on the first while the range is a custom span |
+| hover | a preset on `hover` |
+| focus (keyboard) | a preset: the focus outline in `ring`, `focus-ring-width`, no offset |
+| chosen | the preset on `secondary` at 450 |
+| off | a preset at `disabled-opacity`, the cursor not-allowed |
+| waiting | Apply at `disabled-opacity`, the cursor not-allowed |
+| picked | the span's ends on `primary` in `primary-foreground`, the days between on `muted` |
+| loading | the spinner in the calendar's place |
+
+## Keyboard
+
+- Enter or Space on the trigger opens the popover, focus on the chosen preset, or on the first while the range is a custom span.
+- Tab moves through the presets, the calendar, the time fields and Apply.
+- Enter or Space on a preset applies it and closes; on one turned off, nothing.
+- The arrows move the calendar's day; Enter or Space picks it (parts/date-field's calendar).
+- Enter or Space on Apply applies the span and closes; while it waits, nothing.
+- Escape closes without applying, focus back on the trigger.
+
+## In cells
+
+No cells reading yet; it waits for sokkel-tui's proposal.
+
+## Words
+
+`custom` Custom range, `apply` Apply, `start` Start time, `end` End time, `between` {from} to {to},
+`lastHours` Last hour, Last {count} hours, `lastDays` Last day, Last {count} days, `longest` At
+most {count} day(s). Message ids `timeRange.*`. A custom span is written in the app's locale by
+`rangeLabel` (Oct 3 to Oct 17, 2026; with times Oct 3, 09:00 to Oct 17, 2026, 17:30), its ends
+joined by `between`.
+
+## Where sokkel-egui differs today
+
+Partial as of ec8e76b: `TimeRangePicker` draws the trigger, the presets and, with `custom`, the
+calendar over two months with Apply. Left:
+
+- **Times and the clock:** a custom span is whole days only.
+- **The limits:** no `min`, `max` or `maxDays`; every day is offered and every preset is on.
+- **The presets and words:** a preset is an id and a label; `TimeRangeWords` holds `custom` and
+  `apply` alone.
+
+## Where sokkel-tui differs today
+
+Missing as of f668d06: no range picker.

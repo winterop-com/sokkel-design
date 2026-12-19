@@ -1479,6 +1479,41 @@
             "shows": "Lines over fading areas, percentiles with a dashed threshold line in critical and a legend table, stacked areas, and steps."
         },
         {
+            "id": "Patterns/Dashboard panels/Variables bar",
+            "part": "variables-bar",
+            "matrix": "full",
+            "canvas": [1280, 200],
+            "shows": "Variables as labeled chips, two choosing from a list and one a toggle, then the range picker's trigger and the refresh control at the bar's end."
+        },
+        {
+            "id": "Patterns/Dashboard panels/Time range",
+            "part": "time-range-picker",
+            "matrix": "full",
+            "canvas": [1280, 480],
+            "shows": "The picker open at its trigger's end: the presets with the chosen one on secondary, the custom column over two months, today marked, Apply waiting."
+        },
+        {
+            "id": "Patterns/Dashboard panels/Range with times",
+            "part": "time-range-picker",
+            "matrix": "full",
+            "canvas": [1280, 480],
+            "shows": "A custom span with times: its ends picked in primary, the days between on muted, Start time and End time under the calendar, Apply ready."
+        },
+        {
+            "id": "Patterns/Dashboard panels/Range limits",
+            "part": "time-range-picker",
+            "matrix": "full",
+            "canvas": [1280, 480],
+            "shows": "max and maxDays: the presets longer than 14 days turned off, the longest words at the heading's end, the days after max shut."
+        },
+        {
+            "id": "Patterns/Dashboard panels/Rows",
+            "part": "dashboard-row",
+            "matrix": "full",
+            "canvas": [1280, 400],
+            "shows": "An open row over its dense grid of tiles, its rule to the end; a collapsed row with its count."
+        },
+        {
             "id": "Charts/Scorecard/Solid",
             "part": "time-series-panel",
             "matrix": "pair",
@@ -1817,6 +1852,29 @@
             "matrix": "pair",
             "canvas": [960, 480],
             "shows": "A grid of tiles in the reader's order."
+        },
+        {
+            "id": "Patterns/Drag and drop/Dashboard",
+            "part": "dashboard-arrange",
+            "matrix": "full",
+            "canvas": [1280, 720],
+            "shows": "Arranging: every panel in its dashed outline with the grip, size and remove in its head, a span of each width."
+        },
+        {
+            "id": "Patterns/Drag and drop/Widget palette",
+            "part": "dashboard-arrange",
+            "matrix": "full",
+            "canvas": [1280, 800],
+            "shows": "The palette of widgets over the arranged grid, and the dashed end after the last panel."
+        },
+        {
+            "id": "Patterns/Drag and drop/Edit mode",
+            "part": "dashboard-arrange",
+            "matrix": "pair",
+            "canvas": [1280, 480],
+            "each": ["editing"],
+            "steps": [{"do": "click", "target": "button:Edit"}],
+            "shows": "Edit pressed: Reset shut while the layout is the default, Cancel and Done in Edit's place, the panels arranged with configure among their tools."
         },
         {
             "id": "Patterns/Prompt dialog/Open",
