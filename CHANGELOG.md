@@ -7,6 +7,10 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- call-bar: sokkel-egui as of e97984e (its PR 137): the tray gives its first reaction the focus as it
+  opens, however it was opened, a press too, the ring shown only under keyboard focus. Its drift
+  entry tray focus, kept by decision 14, is removed; the part has none left.
+
 - chip: a status chip's paint for every status in `index.json`'s `statuses`, closing decision 14's
   open item (open questions, decision 14's follow-up). Variants `status-succeeded`,
   `status-failed`, `status-running`, `status-queued`, `status-pending`, `status-waiting`,
