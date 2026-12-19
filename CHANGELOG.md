@@ -19,6 +19,30 @@ own (D4); a change to a part is a line here under its name.
 - open questions: `TimeRangePicker`'s `min`, `max` and `maxDays` and `RangePreset`'s `days` noted
   beside `times` and `clock`, for when the dashboard's time range enters the contract (stage 3).
 
+- Settles the drift sokkel-tui and sokkel-egui had left that a renderer's platform may explain,
+  with sokkel-tui's proposals c13 (item 4), c25 (item 3) and c41 (item 7), by decision 11's rule
+  (open questions, decision 14).
+  - patterns/kiosk: `scale` in cells is the terminal's font, `room` drawn as `page` (c41). Its
+    sokkel-tui drift entry scale is removed.
+  - patterns/shell: in cells the sheet the panel toggle raises below lg stands under the top bar and
+    the banner, down to the status line, the toggle over the bar's end and the sheet's head keeping
+    1 column (c25). Its sokkel-tui drift entry the sheet is removed; the shell has none left.
+  - task-card: sokkel-tui's pending chip stays drift; the contract is to resolve a status chip's
+    paint for every status, an open item (c13).
+  - coverage-layer: a renderer with no shading per pixel may work the sweep's glow at a mesh's
+    vertices. zone-layer: one with no blur may draw the glow as stacked lines. map-compass: a map
+    engine that cannot turn makes no map with rotate, the needle staying up. track-card: the
+    thumbnail's corners may be rounded by painting over them, and the detail taken as text in its
+    look. call-stage: where presses cannot pass through it, the overlay holds only what senses no
+    press. departure-board: a row may be said as one node, its words in the web's order. sokkel-egui's
+    drift entries for each (the sweep's glow, the glow as stacked lines, the map does not turn,
+    thumbnail is painted, detail is text, overlay presses, tabular figures) are removed, and each
+    part has its rendererSpecific.
+  - call-bar: sokkel-egui's tray focus stays drift (its own focus_visible lets a press focus the
+    first reaction without a ring). track-layer: sokkel-egui's clusters gathered on the screen stay
+    drift, a port of the web's clustering.
+  - Principle 25's allowances name the new ones.
+
 - segmented, status-wall, text-field, section: sokkel-tui built as of e996bdf (its PR 127).
   segmented's `optionWidth` content (`Segmented::option_width`); status-wall's `detailLines`
   (`StatusTile::detail_lines`); text-field and section compared side by side with sokkel-ui's

@@ -10,7 +10,7 @@ Sources: sokkel-ui `packages/core/src/components/CallStage.tsx`.
 |---|---|
 | container | The stage: on terminal, its ink terminal-foreground, its content clipped to it. It wears the dark scheme in either scheme (scheme dark): its own paints are the dark scheme's, and so are those of every part drawn in it, the call tiles and the call bar, so they draw as on a dark page on a light one too. As tall as its tiles and the bar and rounded by radius-surface, with no edge; or with fill as tall as its container, square, its tiles scrolling under the bar, and then it takes focus to scroll (words.label) with the focus ring inside its edge. |
 | tiles | The call tiles, in the order given, in equal columns 8 apart with 12 around them: two columns for up to four people, three for up to nine, four past that, and fewer while a column would be narrower than the column's least width (sizes.column.width, 160), down to one. |
-| overlay | What the app draws over the tiles and under the bar, such as captions or a reaction just given; it takes no presses. |
+| overlay | What the app draws over the tiles and under the bar, such as captions or a reaction just given; it takes no presses. Where a toolkit cannot let presses through what it draws over the tiles, the overlay holds only what senses no press, pictures and words, so a press still reaches the tile under it (open questions, decision 14). |
 | bar | The call bar, 12 in from the stage's sides and foot. It stands after the tiles, so they keep the bar's own height and 12 more under their last row (the stage's 12 at its foot below it), and while a filled stage scrolls it stays 12 above the foot, over the tiles. |
 
 ## Options

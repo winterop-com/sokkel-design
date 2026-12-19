@@ -75,7 +75,11 @@ Below md, with `panelStrip`, the panel's tabs stand in a strip at the window's f
 line: a rule row, then the tabs, each its icon over its label, in side-panel's paints as the web's
 strip wears them (`side-panel.base.rest.panel` for the strip's ground and rule,
 `side-panel.base.<state>.tab` for a tab). The panel toggle is three columns and draws glyphs.json's
-`panel-right`. The shell's `cells.pieces` hold both.
+`panel-right`. The shell's `cells.pieces` hold both. Below lg the sheet the toggle raises stands in
+the content's rows, under the top bar and the banner and down to the status line, the window's width
+less 6 columns from its end, over the rail and the page under the scrim; the top bar's row stays under
+the scrim with the toggle over its end, in the window's corner as on the web, so the sheet's head keeps
+1 column at its end rather than 6 (sokkel-tui's proposal c25, open questions, decision 14).
 
 ## Tokens
 
@@ -210,7 +214,8 @@ sections. Actions follow their context: on Runs the button is "New", not "New ru
   (7d37124, ab44f08). railMode is drawn in its four modes (`Shell::rail_mode`): app, collapsed
   (narrowed to its icons at every width), hidden (the drawer from the menu button at every width)
   and none (no rail, no drawer and no menu button). The sheet the toggle raises below lg stands
-  under the top bar, the toggle over the bar's end (its drift entry). The foot is optional
+  under the top bar, the toggle over the bar's end, as the cells note allows (open questions,
+  decision 14). The foot is optional
   (`Chrome::foot`): with none there is no strip and no foot row, the content reaching the window's
   bottom edge and the rail's foot cell at the rail's own foot, and the page keeps its place as the
   foot comes and goes. What the status line would say (a focused control's tip, which a terminal
