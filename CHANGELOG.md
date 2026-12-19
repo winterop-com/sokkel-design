@@ -7,6 +7,18 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+## 0.45.0
+
+The contract for the 0.45 release train: sokkel-ui, sokkel-tui and sokkel-egui each release 0.45.0
+against it. A minor because sokkel-tui and sokkel-egui each carry breaking changes, marked in their
+changelogs (sokkel-tui's `StatusTile::detail_lines` and `TaskState::chip` giving a status's color;
+new struct fields in sokkel-egui, `ChartSpec` and `ChartAxis`'s `min_step` among them). A status
+chip has a paint for every status, a chart's value axis has a least step that a time series panel's
+`decimals` sets, and the drift sokkel-egui and sokkel-tui had left is built, or settled by decision
+11's rule (decisions 14 and 15). The pin moves to sokkel-ui 1409dc3, whose tokens are those of
+707f354, so only the commit moves in the resolved file; its catalog gains `timeRange.longest`
+(the time range's longest span), which messages/en.json now carries.
+
 - alert-ticker: sokkel-egui as of 4b5ff68 (its PR 144): `Motion::System` reads the system's
   reduced-motion setting (macOS, Windows, GNOME, the browser's on wasm) where `install` sets egui's
   animation time, so the slide and the pulse hold still when the system asks for less. Its drift
