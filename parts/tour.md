@@ -2,7 +2,7 @@
 
 A guided tour of a page: one step at a time, each a card beside the part of the page it is about, that part cut out of a dimmed page and outlined. The structured spec is [`tour.json`](tour.json).
 
-Sources: sokkel-ui `packages/core/src/components/Tour.tsx`, `packages/core/src/components/ui/popover.tsx`.
+Sources: sokkel-ui `packages/core/src/components/Tour.tsx`, `packages/core/src/components/ui/popover.tsx`, `packages/core/src/components/ui/popover-engine.ts`.
 
 ## Anatomy
 

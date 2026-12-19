@@ -10,8 +10,10 @@ Sources: sokkel-ui `packages/core/src/components/ui/dropdown-menu.tsx` (`Dropdow
 `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuItem` with `variant` and `inset`,
 `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuLabel`,
 `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuSub`, `DropdownMenuSubTrigger`,
-`DropdownMenuSubContent`, `GUTTER`, `ROW_HEIGHT`), `ui/deferred-menu.tsx` and `ui/menu-engine.ts`
-(Base UI's menu, fetched after the page is drawn, and the trigger's stand-in until then),
+`DropdownMenuSubContent`, `GUTTER`, `ROW_HEIGHT`), `ui/deferred-menu.tsx`, `ui/deferred-menu.shared.ts`
+and `ui/menu-engine.ts` (Base UI's menu, fetched after the page is drawn, and the trigger's stand-in
+until then), `ui/deferred.tsx` and `ui/deferred.shared.ts` (the fetching and the stand-in's handover
+the menus share with the popover),
 `lib/popup.ts` (`POPUP`, the look every popup wears), `lib/finger.ts` and `lib/focus.ts`. sokkel-egui: `crates/core/src/widgets/menu.rs`
 (`DropdownMenu`, `MenuItem`, `action_row`).
 

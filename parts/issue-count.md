@@ -2,7 +2,7 @@
 
 A form's issues as one control beside its verb: a figure for each kind, the errors that stop the submit in the critical ink and the warnings in the warning ink, on the tint of the worst. Pressing it opens the issues right there, each naming its field, and choosing one goes to that field and opens its mark. Nothing is drawn at zero. A dialog takes it in its count slot, beside its verbs. The structured spec is [`issue-count.json`](issue-count.json).
 
-Sources: sokkel-ui `packages/core/src/components/IssueMark.tsx (IssueCount, ISSUE_COUNT_WORDS)`, `packages/core/src/components/ui/popover.tsx`.
+Sources: sokkel-ui `packages/core/src/components/IssueMark.tsx (IssueCount, ISSUE_COUNT_WORDS)`, `packages/core/src/components/ui/popover.tsx`, `packages/core/src/components/ui/popover-engine.ts`.
 
 ## Anatomy
 
