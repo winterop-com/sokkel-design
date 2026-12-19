@@ -86,7 +86,7 @@ Its select, number and date fields are those parts' cells. The number field's st
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 237b5f8: built. RepeatField after sokkel-ui's, its parts 12 apart: the choice,
+- sokkel-egui, as of 8aa9603: built. RepeatField after sokkel-ui's, its parts 12 apart: the choice,
   a Select in a Field under Repeats, its options the ready rules named from the first day (Does not
   repeat, Every day, Every weekday, Every week on Thursday, Every month on the 3rd, Every year on
   December 3) and Custom. With Custom, two Columns from 160 (min sm) as a fields grid: Every, a
@@ -101,8 +101,9 @@ Its select, number and date fields are those parts' cells. The number field's st
   from week_start) or a NumberField of 1 to 999 times with its stepper; a ready rule keeps the end
   it had, On a day starts a month after the first day and After at 10. Under them the rule in one
   line in the body role, ink from repeat-field.base.rest.summary, words.describe then words.withEnd
-  with endsCount or endsUntil over lastDay, a Status node with a polite live region. disabled fades
-  the whole at disabled-opacity and takes no input. Every word is a field of RepeatFieldWords (the
+  with endsCount or endsUntil over lastDay, a Status node with a polite live region. The weekday
+  toggles are a group named by On. disabled fades the whole at disabled-opacity and takes no input,
+  the number and date fields on the disabled ground. Every word is a field of RepeatFieldWords (the
   phrases as closures), with the number and date fields' own words inside. The repeat module comes
   with it: RepeatRule, repeat_line, describe_repeat, repeat_days and ordinal. The phrases in
   repeatField.*'s en-US words: Every year on December 3, March 3, 2027, and weekdays listed with a

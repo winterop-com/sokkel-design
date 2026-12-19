@@ -83,11 +83,11 @@ the line, and index.json carries no width class of its own.
 
 ## Where sokkel-egui and sokkel-tui differ today
 
-- sokkel-egui, as of d7f1c5d: built. Segmented draws the four variants, sm and md (a grid two
+- sokkel-egui, as of 8aa9603: built. Segmented draws the four variants, sm and md (a grid two
   wide below breakpoint-md), dots, icons and icon-only options, counts, a hint on any option on
   hover and keyboard focus, off options that stay focusable, fill and wrapping, disabled on the
   whole control, the group's name, the track thumb's node shadow and the focus outline over its
-  neighbours.
+  neighbours, and optionWidth content (SegmentedOptionWidth::Content).
 - sokkel-tui, as of e4527df: built. Segmented: track, tint, outline and solid at sm and md, dots,
   counts, icons, an icon alone, off options, fill, wrapping onto even rows, focus ring, disabled. md
   below breakpoint-md as its cells note reads it (c77): the app gives the window's width class, and

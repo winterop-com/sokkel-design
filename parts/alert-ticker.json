@@ -127,12 +127,6 @@
             "what": "reduced motion",
             "spec": "held: motion reduced",
             "today": "As of e5bcd38, egui cannot read the system's reduced-motion setting: the ticker holds and stills its pulse only when the app's Motion is Off (with Motion::System it runs)."
-        },
-        {
-            "renderer": "sokkel-egui",
-            "what": "reduced motion",
-            "spec": "Where motion is reduced it still moves on every interval, the new alert swapped in place without the slide.",
-            "today": "Holds still where motion is reduced."
         }
     ],
     "samples": {

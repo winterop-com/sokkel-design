@@ -88,7 +88,7 @@ The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (o
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 53abe43: built. Kiosk after sokkel-ui's (crates/core/src/widgets/kiosk.rs;
+- sokkel-egui, as of 8aa9603: built. Kiosk after sokkel-ui's (crates/core/src/widgets/kiosk.rs;
   stories Patterns/Kiosk, Patterns/Kiosk/Wall and Patterns/Kiosk/Narrow in
   examples/storybook/src/stories/wall.rs). Kiosk::new(id, title) with label, clock, mark(|ui|),
   actions(|ui|), figures(Vec<Stat>), aside(|ui|), aside_width(AsideWidth::Sm|Md|Lg: 256, 320, 384,
@@ -108,7 +108,7 @@ The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (o
   tall as the stage and in a ScrollArea of its own, below 768 under the stage at its own height, and
   the foot along the bottom at its own height. The mark's, the actions', a stacked aside's and the
   foot's sizes are measured as drawn and the pass is laid out again (request_discard) when they
-  change. The frame is a region named by label (the title without one). PageUp, PageDown, Home and
+  change. The frame is a region named by label; without one it is no named region. PageUp, PageDown, Home and
   End scroll it, as the pattern's keyboard says (open questions, C39), since egui's ScrollArea has
   no paging keys: after the pieces are drawn the kiosk takes each key still unconsumed (a widget
   that takes one consumes it; a focused text field keeps Home and End), while nothing is focused or
