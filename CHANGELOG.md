@@ -26,7 +26,7 @@ own (D4); a change to a part is a line here under its name.
 - scene-canvas: the viewport's focus ring is inside it, `focus-ring-offset` in (`inset` all), as
   its anatomy said and sokkel-egui and sokkel-tui draw it; the paint gave it outside. sokkel-ui drew
   it outside, where the canvas over the box and any container that clips the viewport hid it, and
-  as of {UIFIX} (its PR 1167) draws it on a layer over the canvas, inside the box.
+  as of d33af32 (its PR 1167) draws it on a layer over the canvas, inside the box.
 - checkbox-field and switch-field: new, stable, specified as sokkel-ui draws `CheckboxField` (with
   `CheckboxList` and the bare box, `Checkbox` and `PlainCheckbox`) and `SwitchField` (with the bare
   `Switch` at md and sm), each the whole row its label, with their stories as specimens (open
