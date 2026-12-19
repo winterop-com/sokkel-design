@@ -23,9 +23,9 @@ Sources: sokkel-ui `packages/core/src/components/TrackCard.tsx`, `packages/core/
 - `kind` (`vessel`, `aircraft`, `vehicle`, `sensor`, `satellite`, `other`): Its glyph.
 - `affiliation` (`friend`, `hostile`, `neutral`, `unknown`, `pending`): Its color and its chip.
 - `heading`: Turns the glyph.
-- `thumbnail`: A picture at the start.
+- `thumbnail`: A picture at the start. A renderer that clips only to rectangles may round the picture's corners by painting the ground beneath over them (open questions, decision 14).
 - `states`: Chips for its states: a word, or a word in a tone.
-- `detail`: One quiet line, such as speed and heading.
+- `detail`: One quiet line, such as speed and heading. A renderer may take it as text, drawn in the detail's look: the line a reader sees is the same (open questions, decision 14).
 - `updatedAt`: When it was last heard from; the freshness is drawn only with it.
 - `onAffiliationChange`: Makes the affiliation chip a menu of the affiliations.
 - `onSelect`: Makes the whole card one control.

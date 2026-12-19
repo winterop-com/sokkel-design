@@ -13,7 +13,7 @@
         "sokkel-tui": {
             "state": "built",
             "as_of": "614ade1",
-            "note": "Drawn as the pattern's cells note says (Kiosk): the head with the app's mark, the title, quiet actions and the clock (one row, the statistic role from md and the page role below it; where the ends do not fit, the clock wraps to a second row first, then the actions); Stat tiles as counters in equal columns of at least 17, each row filled and even; the stage taking the rows left, at least 8; the aside beside it from md's 90 columns of the frame's own room at 30, 38 or 46 columns, scrolling by itself, or under it stacked; the foot. Below 90 columns it stacks and scrolls down, never sideways. The wheel scrolls what is under it; PageUp, PageDown, Home and End, where the focused stop does not take them, scroll the aside while the focus is in it beside the stage (the app names the piece the focus is in), otherwise the frame, and the aside beside the stage while the frame fits. It stands in the shell's full screen with the page flush (ShellApp::page_flush). scale is taken and room drawn as page: a cell's size is the terminal's font (proposal c41). The foot held in sight (sokkel-design e1cad0b, as of 614ade1): where the frame is taller than its room the foot is drawn at the room's bottom, the blank row before it and the padding under it on the frame's ground, a column narrower than the room beside the scroller, while the rest scrolls behind it; where the frame fits nothing moves. KioskState::foot says where it stands, KioskState::at hands a press on it to the foot's cells and one on the blank rows to nothing, KioskState::shown cuts what scrolls to the rows over it, and KioskState::reveal and reveal_in_aside bring a stop into view clear of it."
+            "note": "Drawn as the pattern's cells note says (Kiosk): the head with the app's mark, the title, quiet actions and the clock (one row, the statistic role from md and the page role below it; where the ends do not fit, the clock wraps to a second row first, then the actions); Stat tiles as counters in equal columns of at least 17, each row filled and even; the stage taking the rows left, at least 8; the aside beside it from md's 90 columns of the frame's own room at 30, 38 or 46 columns, scrolling by itself, or under it stacked; the foot. Below 90 columns it stacks and scrolls down, never sideways. The wheel scrolls what is under it; PageUp, PageDown, Home and End, where the focused stop does not take them, scroll the aside while the focus is in it beside the stage (the app names the piece the focus is in), otherwise the frame, and the aside beside the stage while the frame fits. It stands in the shell's full screen with the page flush (ShellApp::page_flush). scale is taken and room drawn as page: a cell's size is the terminal's font, as the cells note allows (proposal c41, open questions, decision 14). The foot held in sight (sokkel-design e1cad0b, as of 614ade1): where the frame is taller than its room the foot is drawn at the room's bottom, the blank row before it and the padding under it on the frame's ground, a column narrower than the room beside the scroller, while the rest scrolls behind it; where the frame fits nothing moves. KioskState::foot says where it stands, KioskState::at hands a press on it to the foot's cells and one on the blank rows to nothing, KioskState::shown cuts what scrolls to the rows over it, and KioskState::reveal and reveal_in_aside bring a stop into view clear of it."
         }
     },
     "summary": "The frame of a wall or kiosk view, for a screen on a wall with nobody at a keyboard: no rail and no top bar, only a head (the mark, the title, quiet actions and a large clock), a row of counters, the stage with an aside beside it, and a strip along the bottom. It fills the height it is given on the app's background and the stage takes all the room the rest leaves. In a narrow room everything stacks and the frame scrolls down, never sideways; in a short room the strip stays in sight at the frame's bottom while the rest scrolls behind it.",
@@ -51,7 +51,7 @@
         "scale": {
             "values": ["page", "room"],
             "default": "page",
-            "does": "room sizes the page's root type, and every size and space in rem with it, to the screen while the kiosk is shown: 20 at 1920 by 1080 and 40 at 3840 by 2160, the smaller of the width's and the height's share, never under the browser's own size; page leaves the type as the page has it."
+            "does": "room sizes the page's root type, and every size and space in rem with it, to the screen while the kiosk is shown: 20 at 1920 by 1080 and 40 at 3840 by 2160, the smaller of the width's and the height's share, never under the browser's own size; page leaves the type as the page has it. In cells a cell's size is the reader's terminal's font, so room is drawn as page (the cells note; sokkel-tui's proposal c41, open questions, decision 14)."
         },
         "label": {"type": "text", "does": "Names the region for a screen reader."}
     },
@@ -181,12 +181,6 @@
             "what": "region named by the title",
             "spec": "options.label: names the region for a screen reader.",
             "today": "Without a label the region is named by the title rather than left unnamed, so a screen reader always has a name for it."
-        },
-        {
-            "renderer": "sokkel-tui",
-            "what": "scale",
-            "spec": "scale room sizes the type to the screen.",
-            "today": "No scale: the type stays at the page size."
         }
     ]
 }

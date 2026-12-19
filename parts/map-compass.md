@@ -1,6 +1,6 @@
 # Map compass
 
-A compass among a map's buttons: its needle points north as the map is turned, and a press turns the map back to north. A map turns only when it is made with rotate; without it the needle stays up. The structured spec is [`map-compass.json`](map-compass.json).
+A compass among a map's buttons: its needle points north as the map is turned, and a press turns the map back to north. A map turns only when it is made with rotate; without it the needle stays up. A map engine that cannot turn makes no map with rotate, so its compass's needle stays up and a press leaves it north (open questions, decision 14). The structured spec is [`map-compass.json`](map-compass.json).
 
 Sources: sokkel-ui `packages/maps/src/MapCompass.tsx`, `packages/maps/src/control.tsx`.
 

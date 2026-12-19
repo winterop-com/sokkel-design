@@ -13,7 +13,7 @@
         "sokkel-tui": {
             "state": "built",
             "as_of": "e996bdf",
-            "note": "As proposal c13 reads it, with the actions and the confirm (Keep). The state is a status chip: the chip in the state's tone on card's flatOn ground with the state's status dot before its word (Chip::dot), executing's dot drawn still (principle 21); executing wears info's chip (status-running is info in every theme), pending the neutral chip (no resolved status-pending wash; asked)."
+            "note": "As proposal c13 reads it, with the actions and the confirm (Keep). The state is a status chip: the chip in the state's tone on card's flatOn ground with the state's status dot before its word (Chip::dot), executing's dot drawn still (principle 21); executing wears info's chip (status-running is info in every theme), pending the neutral chip (no resolved status-pending wash: the contract is to resolve one, an open item, open questions, decision 14)."
         }
     },
     "summary": "One task on a board: what it is and its state as a chip in its tone, its elapsed time at the head's end, a line from who does it to what it is done to with their glyphs, optional facts, and a row of actions; a destructive action asks first.",
