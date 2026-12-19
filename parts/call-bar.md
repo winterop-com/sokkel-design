@@ -79,7 +79,7 @@ parts/reaction-bar's, passed through `words.reactionBar`.
 
 ## Where sokkel-egui differs today
 
-As of e7c2d1e, built. CallBar after sokkel-ui's, the controls offered by builder (microphone(muted)
+As of cc609fb, built. CallBar after sokkel-ui's, the controls offered by builder (microphone(muted)
 with microphones(lists), camera(off) with cameras(lists), share(sharing), react(true) with reactions
 and recent, hand(raised), more(items), leave(true)); what a press or a key asks for comes back in
 CallBarResponse (muted, camera_off, sharing, hand_raised, reaction, device as (list id, device id),
@@ -106,9 +106,12 @@ holds the moved controls, a separator, then the app's rows (CallBarItem, check r
 toggle, with their icons). One menu is open at a time, held by the bar (default_open_menu) or the
 app (open_menu, as openMenu with onOpenMenuChange). The reactions toggle opens the ReactionBar
 unframed in the bar's own surface 6 above the controls, its full list 12 above (ReactionBar gains
-picker_offset and focus_first); a press outside the bar closes it. Left and Right move between the
+picker_offset, picker_corners and focus_first); a press outside the bar closes it. Left and Right move between the
 controls, chevrons included, stopping at the ends; Enter and Space press; Escape closes the open
 menu or the tray with the focus back on its trigger. shortcuts(CallBarShortcuts::default()) binds
 Mod+D and Mod+E (CALL_BAR_SHORTCUTS; Cmd on a Mac, Ctrl elsewhere, heard in a text field too),
-written by call_bar_keys as the device writes keys. Focus rings under keyboard focus only. Every
-word is a field of CallBarWords.
+written by call_bar_keys as the device writes keys, lists them in the ShortcutsDialog
+(offer_bindings) under words.shortcut_group and says them as aria-keyshortcuts (Meta+D, Control+D).
+The controls wrap into centered rows 8 apart only where even the narrow room cannot hold them in
+one; the moved device lists' submenus and the reactions' full list are cornered as the open bar is.
+Focus rings under keyboard focus only. Every word is a field of CallBarWords.
