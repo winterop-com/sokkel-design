@@ -1,7 +1,5 @@
 # Code readout
 
-Status: preview. New in its round and specified in full, as it landed; its sizes, paints and layout may still move, and renderers other than sokkel-ui may wait before porting it.
-
 A short code shown to be read out or typed by hand elsewhere, such as a pairing or a pickup code: large
 in the code face, its characters spaced and, with `group`, set in groups, its label over it, a button
 that copies it at the label's end, and a note under it. A screen reader hears it one character at a
@@ -17,7 +15,7 @@ Sources: sokkel-ui `packages/core/src/components/CodeReadout.tsx`, `CodeReadout.
 | container | A column, 4 apart. |
 | tile | With `variant="tile"`: on `card` with a `border-strong` edge, `radius-surface`, padded 16, in `card-foreground`. |
 | label | What the code is for: plain, `text.xs` in `muted-foreground`; in a tile, `text.label` in `foreground`. |
-| expired | `words.expired` beside the label, `text.xs` at 500 in `muted-foreground`. |
+| expired | `words.expired` beside the label, `text.xs` at 450 in `muted-foreground`. |
 | copy | The copy button (`CopyButton`, ghost, xs) at the label row's end; none when expired or `copy` is false. |
 | code | The code in the code face, letters spaced widest, tabular: `text.statistic`, or `text.statistic-hero` at `lg`; groups half a character apart, each on one line. `faint` when expired. Said one character at a time. |
 | note | A line under the code in `muted-foreground`: `text.xs`, or `text.help` in a tile. |
@@ -53,7 +51,7 @@ status line says `words.copy`, then `words.copied` (sokkel-tui's proposal c70).
 
 - sokkel-ui: built (preview).
 - sokkel-egui, as of 586f905: built. CodeReadout: a column, the label (text.xs in muted-foreground,
-  or the label's text in foreground as a tile) wrapping with words.expired after it at 500, the copy
+  or the label's text in foreground as a tile) wrapping with words.expired after it at 450, the copy
   button at the label row's end (an xs IconButton, Copy then Check, words.copy then words.copied for
   1.5 s), the code in the code face spaced widest in tabular figures at text.statistic
   (text.statistic-hero at lg), 4 more above it in a tile, in groups of group half a character apart
