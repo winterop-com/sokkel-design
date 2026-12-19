@@ -12,7 +12,7 @@
         },
         "sokkel-tui": {
             "state": "built",
-            "as_of": "1ede106",
+            "as_of": "e996bdf",
             "note": "As its cells note says, with the replacement-bus and middle-dot glyphs. A tone inks the time, word, mark and note in warning-ink or critical-ink (info or triangle-alert; the critical pulse drawn still, principle 21); statusWord takes the word's place; fit draws the rows that fit, then a rule and a row 'and N more' in muted-foreground, counting more (proposal c41)."
         }
     },
@@ -169,12 +169,6 @@
         },
         {
             "renderer": "sokkel-egui",
-            "what": "tone, statusWord, fit and more",
-            "spec": "A departure's tone and statusWord; fit with the line saying how many more.",
-            "today": "No tone or statusWord; every row drawn."
-        },
-        {
-            "renderer": "sokkel-tui",
             "what": "tone, statusWord, fit and more",
             "spec": "A departure's tone and statusWord; fit with the line saying how many more.",
             "today": "No tone or statusWord; every row drawn."
