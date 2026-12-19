@@ -23,6 +23,27 @@ own (D4); a change to a part is a line here under its name.
 - schema: a message id may hold a hyphen after its first dot (`dashboardArrange.spans.two-thirds`).
 - open-questions: stage 3 of the chart family is specified, and the scope row for the range picker
   is answered.
+- The field and money parts leave preview: number-field, money-field, money-choice-field, money,
+  line-items, slider-field, vector-field, property-row and segmented are stable, their sizes,
+  paints, effects and layout checked against sokkel-ui (its `parts.test`). Every renderer had built
+  each of them with no drift left; the one difference the checks found is below.
+- line-items: the labels, the sums and the total are in the ink of what holds them (`inherit`, as
+  money's sum is), where the spec gave `foreground`, and the total is at 500, the
+  `font-weight-semibold` token sokkel-ui's `font-semibold` draws, where the spec read it as 600.
+  sokkel-ui is unchanged. sokkel-egui already draws the total at `Weight::Semibold`, and a cell
+  draws it bold as before. The lines' flat ink is the page's foreground on the background and a
+  card, but not on a popover in every theme (darkroom's dark), and sokkel-egui draws them in
+  `foreground` whatever ink holds them: a drift entry, so its record is partial.
+- The map, transit, calendar and call parts leave preview: map-area, map-layer-toggle, map-note,
+  map-search, line-badge, departure-board, service-notice, agenda, repeat-field,
+  series-scope-dialog and call-stage are stable, their sizes, paints and layout checked against
+  sokkel-ui (its `parts.test`, which skipped them while they were preview; the map area's area
+  read from its style layers, the call stage's least column width from its grid). Every renderer
+  had built each of them with no drift left, and the renderers' proposals they cite (sokkel-egui's
+  f10 to f12, sokkel-tui's c41 and c73 to c76) are already written into them.
+- agenda: the day's head takes the ink around it (`inherit`), as sokkel-ui draws it, where the spec
+  gave `foreground`. Its flat form is the page's foreground, so nothing changes on screen, and
+  sokkel-egui and sokkel-tui, which draw the page's ink, stay built.
 - dropdown-menu: sokkel-egui's proposal f46 settled under decision 11's rule (open questions,
   decision 15's follow-up). A trigger the app draws itself takes its finger hit area as the
   library's own do, as f2 has it for the tooltip, which immediate mode forces; the triggers
