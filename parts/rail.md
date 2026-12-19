@@ -7,7 +7,8 @@ strip, it is a narrow column of icons over short labels, or with `labels={false}
 the collapsed rail's size. Its end edge resizes it, and pulled
 outward expands a collapsed rail. It also lists an app's own things, as a chat or notes app's
 sidebar does: titles as written, folders that open, a menu on each entry, and the place shown on its
-wash alone. The structured spec is [`rail.json`](rail.json).
+wash alone. As an editor's ribbon (`ribbon`), the presses that switch a sidebar beside it carry the
+selection, and no place is marked. The structured spec is [`rail.json`](rail.json).
 
 Sources: sokkel-ui `packages/core/src/components/Rail.tsx` (`Rail`, `RailProps`, `RailGroup`,
 `RailEntry`, `RailWords`/`RAIL_WORDS`, `rowClass`, `iconClass`, `HEAD_BUTTON`, `Strip`,
@@ -27,7 +28,7 @@ icon), `RailDrops.tsx` (reordering), `shell-context.ts` (`ShellDrawer`, `ShellRa
 | head | As tall as the top bar (`spacing-shell-top`), so the top bar's rule ends level with it. It draws no rule of its own, in the frame or in the drawer. Expanded: the mark and the name (one link home with `markHref`), then the collapse control at its end, or in the drawer the control that closes the drawer. With `collapseWith="mark"` the mark collapses the rail instead, showing the collapse icon under the pointer, the name alone is the link home, and the control at the end is gone (in the drawer, and with no mark, the head is as without it). Collapsed: the mark alone, which expands the rail and shows the expand icon under the pointer |
 | groups | A titled group's title in upper case (`GroupLabel`), or with `titleStyle: 'sentence'` as written at the label's size; a group without a title stands at the top. Collapsed, a rule takes each title's place |
 | sentence title | `titleStyle: 'sentence'`: the title as written (sentence case), `text.label` in `muted-foreground`, 20 from the rail's start, level with the entries' marks; for pinned items or projects rather than the app's sections |
-| entry | Mark (an icon, a color `dot`, or nothing in a rail of text), label, optional `description` under the label, and at its end a count, an unread dot or a parent's chevron. The active one wears a 2 wide bar at its start over a wash. An entry with `onSelect` in place of `href` is a press: the same face as a button, pressed while active, changing no address, and marked more quietly than the place shown (pressed) |
+| entry | Mark (an icon, a color `dot`, or nothing in a rail of text), label, optional `description` under the label, and at its end a count, an unread dot or a parent's chevron. The active one wears a 2 wide bar at its start over a wash. An entry with `onSelect` in place of `href` is a press: the same face as a button, pressed while active, changing no address, and marked more quietly than the place shown (pressed). In a ribbon a press while active is marked as the place shown would be, and no place is marked |
 | entryIcon | An expanded entry's mark: its icon, color dot or nothing, in the row's ink; in the accent alone while the entry is a press that is on |
 | parent | An entry with `entries`. Expanded, a chevron at its end folds them under it, lined up under its label. A parent with a page of its own has its own chevron button; one without folds on a press anywhere on its row. Collapsed or in a strip, it opens them in a flyout beside the rail |
 | open icon | A parent's `openIcon` (a folder that opens): drawn in its icon's place while it is unfolded, and no chevron is drawn. On a parent with a page of its own the icon is a button of its own (the fold button), 28 square over the icon's place, 6 from the row's start, named by the parent's label with `aria-expanded`; the link beside it leads to the page |
@@ -68,6 +69,7 @@ the same on every target. The command palette lists them too (`placeCommands`).
 - `actions(entry)`: an entry's menu items (`DataAction`s, as parts/tree's `actions`), from its more
   button and a right-click; an entry given nothing, or only separators, has no menu.
 - `activeStyle`: `bar` (the default), the accent bar over the wash; or `wash`, the wash alone.
+- `ribbon`: an editor's ribbon (off by default), below.
 - Context made explicit (rule 2):
   - `narrowed`: the shell's `railMode="collapsed"`, `useRailMode`, or an open panel on a window
     under 1280 (`ShellRailMode`). The rail draws collapsed whatever the app holds, and its mark and
@@ -78,6 +80,32 @@ the same on every target. The command palette lists them too (`placeCommands`).
     under any bottom strip; in a shell with no foot it stays in the rail.
   - `trafficLights`: a desktop window with its title bar hidden (`ShellDesktop`). The head leaves
     `spacing-traffic-lights` at its start and drags the window.
+
+## Ribbon
+
+An editor keeps a strip at the window's start, most often without labels, whose presses switch a
+sidebar beside it: Pages, Search and Tags, each an entry with `onSelect` and `active` while its
+column shows, with a place or two among them, such as Home. Without `ribbon` the place shown wears
+the wash and an active press the accent on its icon alone, both at once, as a rail of places with a
+press or two beside them needs. In a ribbon readers take the washed place for the selection: with
+the sidebar folded it is the one marked entry, and pressing it opens nothing.
+
+With `ribbon` the presses carry the selection. A press while active wears the active paints of its
+piece in place of the pressed ones: an icon entry's and a strip tile's wash, an expanded row's wash
+and bar (or the wash alone with `activeStyle="wash"`), with `aria-pressed`. No place is marked as
+shown, whatever its `active` says, nor a parent, a collapsed parent or a flyout's row holding it:
+each is drawn at rest, hover and focus as ever. With the sidebar folded nothing is marked; with
+Pages open, Pages alone is.
+
+The place shown keeps `aria-current="page"` in a ribbon. The attribute is still true, and a screen
+reader says it as "current page", a different thing from a press's "pressed", so the confusion the
+ribbon takes away, two marks seen as one selection, does not reach a reader that hears them; taking
+it away would hide where the reader is. A renderer with no such attribute says the place as its
+platform says the current one.
+
+Use it for a rail whose presses fold a column beside it; leave it off for a rail of places, and for
+one with a press or two beside its places, where the place shown is the selection. Any variant takes
+it, though an editor's ribbon is most often a strip without labels.
 
 ## Sizes
 
@@ -110,9 +138,9 @@ eases over `motion-base` (200 ms) as far as motion allows.
 | rest | frame: `sidebar`, ink `sidebar-foreground`, edge `border-strong`. mark: `primary` / `primary-foreground`. name: `text.detail-title` tracked -0.025em. group title: `muted-foreground`, `text.badge`. entry: ink `muted-foreground`, no ground. description: `muted-foreground`, `text.help`. count: `foreground` at 500. unread dot: `foreground`. chevron: `muted-foreground`. corner count: `critical` / `critical-foreground` at 500, ringed 2 in `sidebar` |
 | hover | entry, icon entry, collapse control: ground `hover`, ink `foreground`. chevron button: ground `hover`. strip entry: ink `foreground`, its tile `hover`. strip account: ground `hover` |
 | focus (keyboard) | every control of the rail (the home link, the collapse control, the collapsed mark, an expanded, icon or strip entry, a parent's chevron or fold button, an entry's more button): the button's own focus look, a 2px `ring` outline 2 off. edge: its line shows |
-| active | entry: ground `sidebar-accent`, ink `sidebar-accent-foreground` at 450, a 2 wide `sidebar-primary` bar at its start; hover leaves it as it is. Its description: `sidebar-accent-foreground/75`. icon entry and strip tile: `sidebar-accent` / `sidebar-accent-foreground` |
-| pressed | a press entry while active, beside the place shown: no wash and no bar. entry and strip entry: ink `foreground` at 450. entry icon: `sidebar-primary`. icon entry and strip tile: ink `sidebar-primary`, no ground |
-| holding | a parent unfolded over the active entry: ink `foreground` at 450 |
+| active | entry: ground `sidebar-accent`, ink `sidebar-accent-foreground` at 450, a 2 wide `sidebar-primary` bar at its start; hover leaves it as it is. Its description: `sidebar-accent-foreground/75`. icon entry and strip tile: `sidebar-accent` / `sidebar-accent-foreground`. In a ribbon, a press while active, and never a place |
+| pressed | a press entry while active, beside the place shown, outside a ribbon: no wash and no bar. entry and strip entry: ink `foreground` at 450. entry icon: `sidebar-primary`. icon entry and strip tile: ink `sidebar-primary`, no ground |
+| holding | a parent unfolded over the active entry, outside a ribbon: ink `foreground` at 450 |
 | sentence title | `muted-foreground`, `text.label`, as written |
 | wash entry | as an entry, but active: ground `sidebar-accent`, ink `sidebar-accent-foreground` at 450, no bar; `radius-md` all round |
 | fold button | the icon in the row's ink (`muted-foreground`; `sidebar-accent-foreground` active, `foreground` holding); hover: ground `hover`, ink `foreground` |
@@ -152,7 +180,7 @@ label, description and keyword, and a body's title.
 ## Renderer-specific
 
 - **sokkel-ui:** entries and the home link are `Link`, drawn as the app's `LinkProvider` says, and
-  the active entry says `aria-current="page"`. Tooltips are the library's one (`parts/tooltip`) and
+  the active entry says `aria-current="page"`, in a ribbon too, where it is drawn at rest. Tooltips are the library's one (`parts/tooltip`) and
   flyouts Base UI's popover, and a flyout opened from the keyboard focuses its first entry. Reordering loads the drag engine only inside
   `RailDrops`. A body stays mounted while hidden. In a desktop window the head is a drag region.
 - **sokkel-egui:** there are no URLs, so a press sets the app's active place. The rail fills the
@@ -175,7 +203,14 @@ glyph alone says a symbol, not a state (sokkel-tui's proposal c116); the active 
 wash with no bar glyph; and an entry's menu from its more button (the ellipsis in the row's last
 three columns), a Tab stop after the entry, shown while the row has focus, hover or its menu open,
 Enter, Space or Down opening it under the row. A terminal's right button is its own, so there is no
-right-click menu in cells: the more button is the menu's way, as in parts/tree's cells.
+right-click menu in cells: the more button is the menu's way, as in parts/tree's cells. In a ribbon a
+press while active takes the cells of the active entry in its form, and no place is marked.
+
+## Where sokkel-ui differs today
+
+- **Ribbon:** as of ff3cd6f, Rail has no `ribbon`; the place shown keeps its wash beside an active
+  press, which wears the accent on its icon alone, so with the sidebar folded the place is the one
+  marked entry.
 
 ## Where sokkel-egui differs today
 
@@ -206,6 +241,9 @@ phone's tab bar's places from it (PhoneNav::Tabs, patterns/shell). Built since (
 as Rail::home, the head's mark and name and a strip's tile one link home; expanded and
 onExpandedChange as Rail::expanded, held by the app.
 
+- **Ribbon:** as of ec8e76b, not built: Rail has no ribbon, so the place shown keeps its wash beside
+  an active press (`RailEntry::press`), which wears the accent on its icon alone.
+
 ## Where sokkel-tui differs today
 
 As of c92d0cf, built, as the cells note says (open questions, C29): the strip with and without
@@ -219,3 +257,6 @@ options: a sentence title (`RailTitleStyle::Sentence`), a parent's open icon
 ArrowLeft folding a parent. The sentence title stands in the entries' icon column, as the cells note
 now says (its proposal c116). With the pin at dc8852e the fold button's state is said in words: the
 parent's label and Unfold or Fold (`foldingRail.unfold`, `foldingRail.fold`).
+
+- **Ribbon:** as of f668d06, not built: the rail has no ribbon, so the place shown keeps its wash
+  beside an active press (`RailEntry::press`), which wears `sidebar-primary` on its icon alone.
