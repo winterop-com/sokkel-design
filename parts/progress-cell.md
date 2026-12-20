@@ -94,6 +94,3 @@ faded form. A terminal has no progressbar role: the count is what is read.
   `progressCountChars`.
 - sokkel-egui, as of 9938192: missing.
 - sokkel-tui, as of 042d86b: missing.
-- sokkel-gpui, a renderer not yet listed in `renderers`: built as `ProgressCell`, from the proposal
-  this spec settles. It differs from this spec in the count's role (`text.sm`, where the spec has
-  `text.xs`) and the gap at compact density (6, where the spec keeps 8).
