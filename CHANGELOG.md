@@ -7,6 +7,16 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- markdown-view: `links.label(target, heading)`, the words a `[[link]]` with no label of its own
+  shows, such as a note's title for its path, so `[[runbooks/sync-inventory]]` reads "Syncing the
+  inventory". A link's own label (`[[target|words]]`) wins and the function is not asked; none or
+  empty words keep the link's own. `target` is what stands before the link's first `#`, trimmed and
+  as written, a vault's prefix included (`harbor:runbooks/sync-inventory`), and `heading` what
+  stands after it, or none, as the tree's `wikiLink` and `embed` hold them. The words are drawn as
+  text, never read as markdown or HTML, and a note embed drawn as its framed link takes them too.
+  `onOpen`, `href`, `exists` and `embed` still get the target. sokkel-ui is partial until its round
+  lands; sokkel-egui (as of 4b5ff68) and sokkel-tui (as of 42ad68a) are partial, a drift entry
+  each.
 - call-bar, emoji-picker, issue-count, reaction-bar, time-range-picker, tour and tree-select: their
   sokkel-ui sources add `ui/popover-engine.ts`, where Base UI's popover now comes from since
   sokkel-ui d57a6e5 (its PR 1181) fetches it after the page is drawn. dropdown-menu's add
