@@ -40,11 +40,11 @@ innermost block written across it, or the first after it, is scrolled into view,
 | diagram | A `mermaid` fence in the theme's colors, a pie's slices and an xychart's bars and lines in `chart-1` to `chart-5` in order, in its frame: a diagram and source toggle, a copy and an expand into a window. Bad source shows the source and `failed`; while streaming, the source. A renderer with no diagram engine draws the fence as its source, a code block with its copy and no toggle or expand (sokkel-egui's proposal f91) |
 | math | `$...$`, `\(...\)`, `$$...$$`, `\[...\]` and a `math` fence; a lone `$` is math only as Pandoc reads it; a formula that does not parse is its source in the failed ink. A renderer without TeX layout draws a formula as its source in the code face, a display formula as a code block without a copy button (sokkel-egui's proposal f62) |
 | link | `primary-ink`, underlined; in-page links stay, `onLink` keeps the app's own, others open a new tab; a scheme not allowed draws the words |
-| `[[link]]` | With `links`: followed through `onOpen`, the heading after a chevron, a missing note at 60 percent |
+| `[[link]]` | With `links`: followed through `onOpen`, the heading after a chevron, a missing note at 60 percent; one with no label of its own shows the words `label` gives, as text |
 | `#tag` | With `onTag`: a chip on `primary/12` |
 | `@handle` | With `mentions`, naming one of its people: a chip on `primary/12` in `primary-ink`, on `warning/20` in `foreground` when it names the reader (`me`, the piece mentionMe); a button with `onOpen`. Never inside code, links or math |
 | image | Its own size, at most the view's width; with `images` off its alt text and address, nothing fetched. A renderer that cannot set a picture in a line of text draws an image among words as its alt text and address, and a paragraph of images alone as the images (sokkel-egui's proposal f63) |
-| `![[...]]` | A note through `links.embed`, set off by a 2 wide `border-strong` rule, else its link in a 1px `border` frame; an image file as an image (`|300` a width, `|300x200` both, other words its alt); any other file a link. Never a stray `!` |
+| `![[...]]` | A note through `links.embed`, set off by a 2 wide `border-strong` rule, else its link in a 1px `border` frame, its words `label`'s where it has no label of its own; an image file as an image (`|300` a width, `|300x200` both, other words its alt); any other file a link. Never a stray `!` |
 | callout | `[!kind]` on its first line: the kind's wash, edge, icon and title. The title is the rest of the marker's line, or the kind's word. `-` folds it closed and `+` open, the title then the fold's control with a chevron |
 | frontmatter | A YAML block at the top whose lines read as properties: `hide` (default), `show` as YAML code above the text, or `markdown` |
 | comment | `<!-- ... -->`: never drawn, HTML allowed or not |
@@ -92,6 +92,19 @@ marker leaves a quote. Each box is 12 across and 10 down, its icon 16 and 10 fro
 and `highlight` marks a search's words: together they draw a backlink's line in the row that opens
 its note.
 
+`links.label(target, heading)` gives the words a `[[link]]` with no label of its own shows, such as
+a note's title for its path: `[[runbooks/sync-inventory]]` reads "Syncing the inventory". It is not
+asked for a link with a label (`[[runbooks/sync-inventory|the runbook]]` keeps its words), and none
+or empty words keep the link's own, the target with the heading after a chevron. `target` is what
+stands before the link's first `#`, trimmed and as written, so a vault's prefix stays in it
+(`harbor:runbooks/sync-inventory` in `[[harbor:runbooks/sync-inventory#Retries]]`), and `heading`
+what stands after that `#`, trimmed (`Retries`), or none: the tree's `target` and `heading` on its
+`wikiLink` or `embed`. An embed holds no label in the tree, so its words are its own where they
+are not the target's (with the heading after a chevron). The words are drawn as text, never read as markdown or HTML, in a note
+embed's framed link too and with `live={false}`. Only the words drawn change: `onOpen`, `href`,
+`exists` and `embed` still get the target (`packages/core/src/components/markdown-view.tsx`,
+`MarkdownLinks.label`).
+
 ## Words
 
 The callouts' titles: `note`, `tip`, `important`, `warning`, `caution` (`markdown.*`). A fence's copy
@@ -117,4 +130,5 @@ code block, `table` a table, an `input` checkbox a task's box and `mark` highlig
 elements their words (f93), as the spec allows. sokkel-tui, as of 42ad68a, built: it draws it in
 cells as its proposal c13 reads it (`renderers`), a diagram as its source with its copy (f91), a
 part in a sentence under that sentence's block (f92), and allowed HTML in markdown's own looks, a
-script and a style dropped with their content (f93).
+script and a style dropped with their content (f93). sokkel-ui draws `links.label` as of 6cc9f2e;
+sokkel-egui and sokkel-tui are partial until they do, a drift entry each.
