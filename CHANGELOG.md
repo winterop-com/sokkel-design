@@ -7,6 +7,8 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- progress-cell: sokkel-ui built as of 5208266 (its PR 1186), the commit its main holds, where the
+  record named the branch commit 5c66397. sokkel-egui and sokkel-tui stay missing.
 - progress-cell (preview, new): how far a thing with counted steps has come, small enough for a
   table's cell: a track 4 tall on `muted` and the count after it (`2/3`) in the code face at
   `text.xs`, 8 apart. Partial in `primary` (`tone` `good` paints it good), `good` once every step is
