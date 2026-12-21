@@ -7,6 +7,17 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- progress-cell (preview, new): how far a thing with counted steps has come, small enough for a
+  table's cell: a track 4 tall on `muted` and the count after it (`2/3`) in the code face at
+  `text.xs`, 8 apart. Partial in `primary` (`tone` `good` paints it good), `good` once every step is
+  done, `critical` with `failed`; the count in `muted-foreground`, `faint` with nothing done and
+  `critical-ink` when failed; `quiet` fades the whole cell to `disabled-opacity`. `countChars` gives
+  a column's cells one room for the count so the bars line up; nothing changes at compact density. A
+  column sorts by the share done, a thing with no steps as 0. A progressbar named by
+  `progressRing.label` and valued by `downloadButton.progress` ("2 of 3"), so it adds no message.
+  A part of its own rather than a meter option or a table cell kind: it reads a count, not a share
+  against bounds, and stands in a table's `cell` as the chip does. sokkel-ui built as of 5c66397;
+  sokkel-egui and sokkel-tui missing.
 - markdown-view: sokkel-ui built as of 6cc9f2e (its PR 1189): `MarkdownLinks.label` gives the
   words a `[[link]]` with no label of its own, and a note embed drawn as its framed link, shows, as
   a text node. Its record goes back to built; sokkel-egui's and sokkel-tui's stay partial, a drift

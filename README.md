@@ -19,7 +19,7 @@ computed, rating, money, money choice, one-time code, choice list, segmented, se
 filter bar, swatch picker,
 reference field, schema form), overlays (dropdown
 menu, tooltip, dialog, settings dialog, series scope dialog, command palette), data (table, tree, JSON
-tree, description list, money, line items, phone number, code readout, countdown, markdown view, code editor, sortable grid, asset grid, item card, task card, badge,
+tree, description list, progress cell, money, line items, phone number, code readout, countdown, markdown view, code editor, sortable grid, asset grid, item card, task card, badge,
 chip, stat, meter, issue count, API link, problem), messaging and calls (composer, message composer,
 letter, emoji picker, reaction bar, notification inbox, call bar, call stage, call tile), time (run
 timeline, clip timeline, playback timeline, agenda), the chart family (chart, dashboard panel, stat
