@@ -130,5 +130,5 @@ code block, `table` a table, an `input` checkbox a task's box and `mark` highlig
 elements their words (f93), as the spec allows. sokkel-tui, as of 42ad68a, built: it draws it in
 cells as its proposal c13 reads it (`renderers`), a diagram as its source with its copy (f91), a
 part in a sentence under that sentence's block (f92), and allowed HTML in markdown's own looks, a
-script and a style dropped with their content (f93). None of the three draws `links.label` yet:
-sokkel-ui's round brings it, and sokkel-egui and sokkel-tui are partial with a drift entry each.
+script and a style dropped with their content (f93). sokkel-ui draws `links.label` as of 6cc9f2e;
+sokkel-egui and sokkel-tui are partial until they do, a drift entry each.
