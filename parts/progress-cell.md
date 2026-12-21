@@ -90,7 +90,7 @@ faded form. A terminal has no progressbar role: the count is what is read.
 
 ## Where each renderer stands
 
-- sokkel-ui, as of 5c66397: built (preview), `ProgressCell` with `progressShare`, `progressState` and
+- sokkel-ui, as of 5208266: built (preview), `ProgressCell` with `progressShare`, `progressState` and
   `progressCountChars`.
 - sokkel-egui, as of 9938192: missing.
 - sokkel-tui, as of 042d86b: missing.
