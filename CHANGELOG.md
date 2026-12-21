@@ -7,6 +7,10 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- markdown-view: sokkel-ui built as of 6cc9f2e (its PR 1189): `MarkdownLinks.label` gives the
+  words a `[[link]]` with no label of its own, and a note embed drawn as its framed link, shows, as
+  a text node. Its record goes back to built; sokkel-egui's and sokkel-tui's stay partial, a drift
+  entry each.
 - markdown-view: `links.label(target, heading)`, the words a `[[link]]` with no label of its own
   shows, such as a note's title for its path, so `[[runbooks/sync-inventory]]` reads "Syncing the
   inventory". A link's own label (`[[target|words]]`) wins and the function is not asked; none or
