@@ -7,6 +7,11 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- bar-gauge, gauge-panel, heatmap-panel and dashboard-grid: sokkel-tui built as of 23c7545 (its PR
+  138): a gauge panel and a heatmap panel of their own, `formatValue`'s places where `decimals` is
+  left out, `format`, the missing figure in the first step's color, the bar gauge's figure 5 wide at
+  least, the heatmap's first row at the bottom and its scale from 0, and the grid's widths at 107
+  and 80 columns. Their sokkel-tui drift is closed.
 - progress-cell, checkbox-field and refresh-control: sokkel-tui built as of 4ecc77c (its PR 136).
   The progress cell's quiet pieces with no `faded.quiet` form (good, done, zero, failed) keep their
   color, dimmed (sokkel-tui's proposal c118); the refresh control is read in cells as sokkel-tui's
