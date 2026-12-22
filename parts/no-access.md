@@ -29,9 +29,9 @@ leave), so every app says it the same way and an app adds only its own way on.
 | title | `words.title`, the page's h1, in `text.page-title`. |
 | reason | `reason`, else `words.reason`, at `text.sm` in `muted-foreground`, its lines balanced. |
 | account | A card as wide as the column: `card`, a `border` edge, `radius-surface`, padded 16 by 12, the avatar 12 before the account's lines, set from the start. |
-| avatar | 36 round on `primary`: the account's initial in `primary-foreground` at `text.sm`, weight 600, the picture over it once loaded. |
+| avatar | 36 round on `primary`: the account's initial in `primary-foreground` at `text.sm`, weight 500, the picture over it once loaded. |
 | signedInAs | `words.signedInAs` in `text.help`, `muted-foreground`. |
-| name | `account`, weight 500, cut short on one line. |
+| name | `account`, weight 450, cut short on one line. |
 | detail | With `detail`: one line at `text.xs` in `muted-foreground`, cut short. |
 | actions | A row as wide as the column (the card's width), 8 apart, wrapping and centered: the action, then Sign out. |
 | action | The app's own way on, as given. |

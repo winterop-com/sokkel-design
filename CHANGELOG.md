@@ -13,7 +13,7 @@ own (D4); a change to a part is a line here under its name.
   tile on `muted`, the title (`noAccess.title`) in `text.page-title` over the reason (the app's, or
   `noAccess.reason`) at `text.sm` in `muted-foreground`, the account card (`card`, a `border` edge,
   `radius-surface`, padded 16 by 12) with a 36 round avatar on `primary`, `noAccess.signedInAs`,
-  the name at weight 500 and the detail, then the row of ways on: the app's `action`, then Sign out
+  the name at weight 450 and the detail, then the row of ways on: the app's `action`, then Sign out
   (`noAccess.signOut`, `parts/button` outline at md, busy with `busy`). The row is the card's width,
   so an action that takes the full width (a form) is as wide as the card, with Sign out wrapping
   under it, as sokkel-ui draws it from ae0a646 (its row was as narrow as its content before).
