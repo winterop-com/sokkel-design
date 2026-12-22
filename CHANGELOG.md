@@ -7,6 +7,10 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- progress-cell, checkbox-field and refresh-control: sokkel-tui built as of 4ecc77c (its PR 136).
+  The progress cell's quiet pieces with no `faded.quiet` form (good, done, zero, failed) keep their
+  color, dimmed (sokkel-tui's proposal c118); the refresh control is read in cells as sokkel-tui's
+  proposal c119 says, its spec having no `cells` note yet.
 - no-access (preview, new): the full-window screen for an account that is signed in but cannot use
   the app, drawn outside the shell: the app's bar (`parts/top-bar` as AppBar draws it, the mark and
   the name, no palette), and centered under it in a column at most 448 wide, 24 apart, a 48 icon
