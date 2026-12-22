@@ -2,7 +2,7 @@
 
 How fresh a reading is, as a console says it of a track or a sensor: Live while it is just in, then 3 s ago, 2 min ago, quieter once stale and in the warning tone once lost, the time of the reading in its tooltip. Every mark reads one shared clock. The structured spec is [`freshness.json`](freshness.json).
 
-Sources: sokkel-ui `packages/core/src/components/Freshness.tsx`, `packages/core/src/hooks/use-clock.ts`.
+Sources: sokkel-ui `packages/core/src/components/Freshness.tsx`, `packages/core/src/hooks/use-clock.ts`, `packages/core/src/lib/dates.ts`.
 
 ## Anatomy
 
@@ -11,7 +11,7 @@ Sources: sokkel-ui `packages/core/src/components/Freshness.tsx`, `packages/core/
 | container | One line, never wrapping, in tabular figures, text.help; a dot 6 square before the words, 6 apart, while live, stale or lost. |
 | words | Live under the live threshold; then the largest whole unit: seconds, minutes, hours, days, each with ago; No data with no reading. |
 | dot | Live: good, pulsing. Stale: hollow, edged in faint. Lost: warning. Recent: none. |
-| tooltip | Updated and the time of the reading, its date too once a day old. |
+| tooltip | Updated and the time of the reading, its date too once a day old, the date before the time and joined as the locale's short date and time join (Nov 17, 2026, 11:00:00 AM in English). |
 
 ## Options
 

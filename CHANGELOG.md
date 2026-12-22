@@ -7,6 +7,13 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- freshness, playback-timeline and run-timeline: a date and a time written together are joined by
+  the mark the locale's short date and time use, each written apart in the locale's words and
+  order: Nov 17, 11:00:00 in English and 17. nov., 11:00:00 in Norwegian in every browser, where
+  Intl alone joins them as Nov 17 at 11:00:00 in Safari (the system's locale data on macOS). A long
+  or full date keeps its locale's own joining. The freshness tooltip's form is stated (Nov 17, 2026,
+  11:00:00 AM). sokkel-ui built as of e152d5d (dateTimeWriter in lib/dates). The pin moves to
+  sokkel-ui e152d5d, whose tokens are those of main, so only the commit moves in the resolved file.
 - bar-gauge, gauge-panel, heatmap-panel and dashboard-grid: sokkel-tui built as of 23c7545 (its PR
   138): a gauge panel and a heatmap panel of their own, `formatValue`'s places where `decimals` is
   left out, `format`, the missing figure in the first step's color, the bar gauge's figure 5 wide at
