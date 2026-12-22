@@ -7,6 +7,13 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+## 0.46.1
+
+A patch of the contract: progress-cell is new, in preview, a bar and its count for a table's
+progress column, and markdown-view gains `links.label`, the words a link with no label of its own
+shows. Both add to what the contract says and change nothing an app already uses. The pin moves to
+sokkel-ui aabcbdf, whose tokens are those of 3a3557a, so only the commit moves in the resolved file.
+
 - progress-cell: sokkel-ui built as of 5208266 (its PR 1186), the commit its main holds, where the
   record named the branch commit 5c66397. sokkel-egui and sokkel-tui stay missing.
 - progress-cell (preview, new): how far a thing with counted steps has come, small enough for a
