@@ -11,9 +11,9 @@ It has the same shape as sokkel-api: one contract, an implementation per stack, 
 them. The contract decides and each renderer stays idiomatic. When a renderer drifts, a check fails
 in that renderer's CI before any app sees it.
 
-It covers one hundred and thirty parts and three patterns, each listed in `index.json` with its status. The
+It covers one hundred and fifty-four parts and three patterns, each listed in `index.json` with its status. The
 parts fall into families: the button, the frame (rail, top bar, status line, page header, section,
-page state, side panel, shell panel, pane tabs, dock layout, banner, detail pane, board item panel, server menu, group label, unfoldable,
+page state, no-access screen, side panel, shell panel, pane tabs, dock layout, banner, detail pane, board item panel, server menu, group label, unfoldable,
 tour, component section), fields (text, secret, yes/no, date, time, number, slider, color, vector, tags, repeat,
 computed, rating, money, money choice, one-time code, choice list, segmented, select, tree select, period picker, repeated group, property row, filter chip and
 filter bar, swatch picker,

@@ -7,6 +7,19 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- no-access (preview, new): the full-window screen for an account that is signed in but cannot use
+  the app, drawn outside the shell: the app's bar (`parts/top-bar` as AppBar draws it, the mark and
+  the name, no palette), and centered under it in a column at most 448 wide, 24 apart, a 48 icon
+  tile on `muted`, the title (`noAccess.title`) in `text.page-title` over the reason (the app's, or
+  `noAccess.reason`) at `text.sm` in `muted-foreground`, the account card (`card`, a `border` edge,
+  `radius-surface`, padded 16 by 12) with a 36 round avatar on `primary`, `noAccess.signedInAs`,
+  the name at weight 450 and the detail, then the row of ways on: the app's `action`, then Sign out
+  (`noAccess.signOut`, `parts/button` outline at md, busy with `busy`). The row is the card's width,
+  so an action that takes the full width (a form) is as wide as the card, with Sign out wrapping
+  under it, as sokkel-ui draws it from ae0a646 (its row was as narrow as its content before).
+  sokkel-ui built as of ae0a646; sokkel-egui and sokkel-tui missing. The pin moves to sokkel-ui
+  ae0a646, whose tokens are those of main, so only the commit moves in the resolved file.
+
 ## 0.46.1
 
 A patch of the contract: progress-cell is new, in preview, a bar and its count for a table's
