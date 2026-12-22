@@ -7,6 +7,10 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- time-range-picker: sokkel-tui built as of a68d7cd (its PR 140), read in cells as sokkel-tui's
+  proposals c130 to c133 say: no lead icon, as glyphs.json has no `calendar-range`; Tab keeps to
+  the popover as the tui's other layers do; a single picked day applies as a one-day span, as
+  react-day-picker's range does in sokkel-ui.
 - freshness, playback-timeline and run-timeline: a date and a time written together are joined by
   the mark the locale's short date and time use, each written apart in the locale's words and
   order: Nov 17, 11:00:00 in English and 17. nov., 11:00:00 in Norwegian in every browser, where
