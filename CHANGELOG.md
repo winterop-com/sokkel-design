@@ -7,6 +7,10 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- time-range-picker: sokkel-tui built as of a68d7cd (its PR 140), read in cells as sokkel-tui's
+  proposals c130 to c133 say: no lead icon, as glyphs.json has no `calendar-range`; Tab keeps to
+  the popover as the tui's other layers do; a single picked day applies as a one-day span, as
+  react-day-picker's range does in sokkel-ui.
 - rail: a narrow column, collapsed or a strip (with or without labels), whose places are taller
   than it scrolls with no scroll bar taking its width and never sideways, its entries keeping their
   width, and fades its top and bottom edges where more waits (anatomy `scrollFade`; layout
