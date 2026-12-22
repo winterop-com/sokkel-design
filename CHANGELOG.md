@@ -7,6 +7,12 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- rail: a narrow column, collapsed or a strip (with or without labels), whose places are taller
+  than it scrolls with no scroll bar taking its width and never sideways, its entries keeping their
+  width, and fades its top and bottom edges where more waits (anatomy `scrollFade`; layout
+  `scrollFade` 40, `scrollFadeReveal` 96, `scrollPadding` 40). The expanded rail keeps its scroll
+  bar. sokkel-ui built as of 85750d2; sokkel-egui and sokkel-tui drift on it. The pin moves to
+  sokkel-ui 85750d2.
 - freshness, playback-timeline and run-timeline: a date and a time written together are joined by
   the mark the locale's short date and time use, each written apart in the locale's words and
   order: Nov 17, 11:00:00 in English and 17. nov., 11:00:00 in Norwegian in every browser, where
