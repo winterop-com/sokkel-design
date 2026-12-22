@@ -39,6 +39,7 @@ icon), `RailDrops.tsx` (reordering), `shell-context.ts` (`ShellDrawer`, `ShellRa
 | foot cell | The account control's cell, `spacing-shell-foot` tall, level with the status line. In a shell with a foot it is drawn in the shell's foot row on the foot's ground (`ShellFootCell`) |
 | body | With `body`, app content in place of the groups (a tree with its search), under a row back to the places ("All places"); with `places: 'above'`, under the places, both shown at once and no row back |
 | strip | `variant="strip"`: 72 wide, the workspace's tile at the top, each entry a 36 tile over its 11px label, the foot's items stacked at the bottom. It neither collapses nor resizes. With `labels={false}` it is the collapsed rail's size, for an icon strip beside a sidebar of the app's own: 57 wide, its tile the head's 32, each entry an icon entry named in a tooltip, a parent's flyout and the groups' rules as the collapsed rail draws them (a rule before each group after the first), and still its tile a link to `markHref` and its foot's items stacked at the bottom, 4 apart |
+| scroll fade | A narrow column, collapsed or a strip (with or without labels), whose places are taller than it: it scrolls by wheel, touch and keyboard with no scroll bar taking its width and never sideways, each entry keeping its width. Its top edge fades out while more waits above and its bottom edge while more waits below, each fade growing in as the column leaves that end, and a place reached by keyboard scrolls clear of the fades. The fade is a mask, with no color of its own. The expanded rail keeps the platform's scroll bar |
 | strip account | The account (`AccountMenu`) in a strip's foot, with or without labels: its compact face, the avatar alone centered on a square tile as large as the strip's other foot controls, the person's name in the library's tooltip, its menu opening beside the strip, level with its foot. It takes this from the strip (`RailStripFoot`), whatever `collapsed` says |
 
 The places are data (`RailGroup`: `{ id, title?, titleStyle?, entries, onReorder? }`; `RailEntry`:
@@ -129,7 +130,9 @@ icon, so its label stands under the parent's, and 22 in a rail of text. The chev
 4 from the row's end. A count over an icon is 16 tall, fully round, 11 text at 500, and 99+ above
 99. The unread dot is 8. The edge moves 16 a press. A flyout is at least 176 wide, 12 beside a
 collapsed rail or a strip without labels (8 beside a labeled strip). A tooltip is the library's one (`parts/tooltip`), 8 away. The width
-eases over `motion-base` (200 ms) as far as motion allows.
+eases over `motion-base` (200 ms) as far as motion allows. A narrow column that scrolls fades 40 at each edge (at most 12
+percent of its height), each fade full once the column is 96 from that end, and keeps 40 at either
+end clear when a place reached by keyboard scrolls into view.
 
 ## States and tokens
 
@@ -237,6 +240,8 @@ onExpandedChange as Rail::expanded, held by the app.
 
 - **Ribbon:** as of ec8e76b, not built: Rail has no ribbon, so the place shown keeps its wash beside
   an active press (`RailEntry::press`), which wears the accent on its icon alone.
+- **Scroll fade:** as of 06f234b, not built: the places scroll in a vertical egui ScrollArea (never
+  sideways), with the scroll bar the app's egui style draws and no edge fade.
 
 ## Where sokkel-tui differs today
 
@@ -254,3 +259,5 @@ parent's label and Unfold or Fold (`foldingRail.unfold`, `foldingRail.fold`).
 
 - **Ribbon:** as of f668d06, not built: the rail has no ribbon, so the place shown keeps its wash
   beside an active press (`RailEntry::press`), which wears `sidebar-primary` on its icon alone.
+- **Scroll fade:** as of ce4d82d, not built: the places do not scroll; rows that reach the foot
+  are not drawn, and nothing shows that more waits below.
