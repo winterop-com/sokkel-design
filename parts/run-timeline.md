@@ -88,7 +88,8 @@ app's `StatusProvider` may change at run time; it is not a spec paint (principle
 - **sokkel-ui:** the axis is measured with a ResizeObserver (640 until it is); the drag runs on the
   library's one drag engine, whose layer is fetched the first time a timeline with `onShift` is
   drawn; a mouse or pen drags after 4 px, a touch after a 300 ms hold; the shift is said to a screen
-  reader.
+  reader; a run's day and time are written apart and joined by the mark the locale's short date and
+  time use (`dateTimeWriter`), Nov 17, 14:00 in every browser.
 
 ## Where sokkel-egui differs today
 
