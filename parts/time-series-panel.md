@@ -30,6 +30,7 @@ private `WORDS`.
 | chart | 192 tall by default; `area`, `line` with `fill: 'none'`, `step` with `step` |
 | series | A line over an area fading 40 to 4 percent (`gradient`), at 15 percent (`solid`), or none; stacked, solid at 55 |
 | reference | A `dashed` series: a dashed line 1.25 wide, no area |
+| lone point | A figure with a null or the edge on both sides: a dot, as [parts/chart](chart.md)'s `lonePoint`, so a series with one figure still shows |
 | threshold line | Each threshold after the first, dashed 1 wide across at its value, in its color, its figure at the end |
 | legend | `list` (parts/chart's entries), `table` (`legendStats`: min, max, avg, current) or `none` |
 | threshold legend | A list (12 swatches rounded `radius-mini` with a 1 wide `foreground/15` inset ring, 16 apart) or a bar (one strip 8 tall, bands 1 apart, values under the joins); `text.xs`; a title at 450; a hatched `muted` swatch for no data |

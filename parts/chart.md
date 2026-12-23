@@ -43,6 +43,7 @@ ECharts takes no classes, so a renderer and a test read the chart's look where s
 | grid line | Across at each value step, 1 wide, `border` 65 percent into `card` (oklab); the steps never closer than `minStep` |
 | series | In order: the spec's `colors`, its `palette`, the theme's order `chart-2`, `chart-3`, `chart-4`, `kind-teal`, `kind-pink`, `kind-green`, `kind-blue`, `chart-5`. A line 1.5 wide, points 5 on hover; an area fading 40 to 4 percent of `card`; bars at most 28 wide, corners 0.4 of the radius; points 7 at 85 percent |
 | reference | A dashed series, 1.25 wide, no area |
+| lone point | A figure with none before or after it on a line, which has nothing to join it to: a dot 5 across in the series' color, always shown, in every kind that draws a line |
 | step line | A scale's steps after the first, dashed across in their color (`muted-foreground` by default), the figure at the end in `chart-text-size-small` |
 | mark line | A mark, dashed down at its category, its label at the top |
 | axis pointer | A dashed `muted-foreground` line, or a 14 percent shade behind bars |
@@ -53,7 +54,7 @@ ECharts takes no classes, so a renderer and a test read the chart's look where s
 | candleRise, candleFall | The candlestick's mark: a body from open to close, 60 percent of the band and at most 14 wide, edged 1 wide, and a wick 1 wide from low to high; a rise (closing at or above its open) in `good`, a fall in `critical` |
 | ohlcBar | `ohlc.style` `bars`: a line 1.5 wide from low to high, a tick left at the open and right at the close, each 30 percent of the band and at most 7 long |
 | volumeRise, volumeFall | `ohlc.volume`: a bar per category in a panel under the candles, a quarter of the height, in its candle's color 45 percent into `card` (oklab) |
-| average | A moving average of the closes, a line 1.25 wide with no points, in its series color |
+| average | A moving average of the closes, a line 1.25 wide with no points but a lone one, in its series color |
 
 ## Options
 
