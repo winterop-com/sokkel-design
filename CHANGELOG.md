@@ -9,8 +9,12 @@ own (D4); a change to a part is a line here under its name.
 
 - chart and time-series-panel: a lone point, a figure on a line with none before or after it, is a
   dot 5 across, always shown, in every kind that draws a line (`lonePoint`), so a series with one
-  figure no longer looks empty. sokkel-tui already
-  plots it, save on some dashed lines; that and sokkel-egui's are in drift.
+  figure no longer looks empty. sokkel-ui draws it as of ea2e535 (its PR 1206) and sokkel-egui as
+  of ed5558c (its PR 164); sokkel-tui plots it, save on some dashed lines, in drift.
+- gauge-panel, heatmap-panel, sub-nav, dashboard-arrange, checkbox-field, switch-field, line-items
+  and markdown-view: sokkel-egui built as of ed5558c (its PR 164), and dashboard-row and
+  variables-bar as of 4f501a1 (its PR 163). rail: its `ribbon` built, `scrollFade` stays in drift.
+  time-range-picker: partial, the calendar's arrow keys and loading in drift.
 - progress-cell, refresh-control and bar-gauge: sokkel-egui built as of c65728c (its PR 162): the
   progress cell in a data table's cell, the refresh arrow turning while a refresh runs with the
   interval in the catalog's words, and the bar gauge's frame options, basic mode and format. Their

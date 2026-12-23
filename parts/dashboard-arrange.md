@@ -77,18 +77,13 @@ comes. Message ids `dashboardArrange.*` and `dashboardEdit.*`.
 
 ## Where sokkel-egui differs today
 
-Partial as of ec8e76b: `DashboardArrange`, `DashboardEdit` and `DashboardEditActions` draw the
-outline, the tools, the drag with its line, the arrows on a focused grip, the palette, the end and
-the edit buttons. Left:
-
-- **The keyboard pick-up:** Enter, Space and Escape do nothing on a grip, and Enter and Space on a
-  widget both add it at the end.
-- **The move said:** `DashboardArrangeWords` has neither `moved` nor `palette`.
+Built as of ed5558c: the keyboard pick-up on a grip and a widget, and the move said. See
+`renderers` in [`dashboard-arrange.json`](dashboard-arrange.json).
 
 ## Where sokkel-tui differs today
 
-Partial as of f668d06: `Arranged` hands each panel's head the arranged tools as dashboard-panel's
-cells note reads them. Left:
+Partial as of 86b0984; see `renderers` and `drift` in
+[`dashboard-arrange.json`](dashboard-arrange.json). Left:
 
-- **The palette, the end and the outline:** not drawn.
-- **Edit mode:** none; the app keeps the layout itself.
+- **The Edit and Reset icons:** words only, as glyphs.json has no pencil and no rotate-ccw.
+- **The drag's preview:** a pointer drag moves the panel live, with none.

@@ -113,18 +113,10 @@ column). The app gives the title, the label and the content.
 
 ## Where sokkel-egui differs today
 
-As of ec8e76b, partial. `SubNav` draws the column on `sidebar` with its `border-strong` rule at the
-end, 8 across and 12 down, a top row and the content 12 apart, the content scrolling; the edge is an
-8 wide hit area whose drag sets the width between 192 and 400, said as a slider named Resize the
-column.
-
-- **Open and its fold:** not built; `SubNav` has no `open`, and a drag past 192 stops there.
-- **The edge:** it draws no line (the cursor alone changes), takes no keyboard focus, and has no
-  reset.
-- **Title, actions and from:** the top row is the app's closure, with no title or actions of the
-  column's own and no name for a screen reader; the column is drawn at every width.
+Built as of ed5558c: the title, actions and `from`, the edge with its line, keys and reset, and
+`open` with its fold. See `renderers` in [`sub-nav.json`](sub-nav.json).
 
 ## Where sokkel-tui differs today
 
-As of f668d06, missing: there is no sub navigation column, and a screen draws its own list beside
-the rail.
+Built as of ce4d82d: read in cells as its proposal c126 says. See `renderers` in
+[`sub-nav.json`](sub-nav.json).
