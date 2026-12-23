@@ -6,9 +6,9 @@
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "19a5a2b"},
         "sokkel-egui": {
-            "state": "partial",
-            "as_of": "ec8e76b",
-            "note": "SubNav (widgets/panes.rs): the column on sidebar with its border-strong rule at the end, 8 across and 12 down, a top row and the content 12 apart, the content scrolling; the edge an 8 wide hit area whose drag sets the width between 192 and 400, said as a slider named Resize the column. The width is the app's (&mut f32), as a held size. Not drawn: the edge's line, its keys and its reset, the title, actions beside a search, from, and open with its fold (drift)."
+            "state": "built",
+            "as_of": "ed5558c",
+            "note": "SubNav (widgets/panes.rs): the column on sidebar with its border-strong rule at the end, 8 across and 12 down, the top row and the content 12 apart, the content scrolling. title (a group label, named as a heading, the column's name, Role::Complementary) or label; the top row 4 in, its items 4 apart: the title 4 in, the search (show's top) taking the room, actions at its end 2 apart; show_content without a search. from (SubNavFrom: always, md, lg by default, xl) against the window's width: below it nothing is drawn and SubNavResponse::shown is false. The edge an 8 wide hit area straddling the rule, a slider named words.resize with its value, min and max; a 2 wide primary line while hovered, focused or dragged; a drag sets the width under the pointer between 192 and 400 (range), the arrows 16 a press, Home and End to the ends, Enter or a double press back to default_size (240). With open (the app's &mut bool, as open with onOpenChange): a drag whose width under the pointer falls below half the narrowest holds the column at its narrowest at 0.4 (eased over motion-base) and a release folds it at the width it had before the drag; a fresh ArrowLeft at the narrowest folds it (its repeats stop there); folded, the closed edge is a focusable stop the pointer passes through, named words.show, whose Enter, Space or ArrowRight opens it, the focus kept on the edge; words.folded and words.unfolded said in a polite live region; SubNavResponse::open_changed. The box eases its width over motion-base (at once with motion off), the column keeping its width inside it; folded, the content is not drawn and takes no focus. resizable, SubNavWords."
         },
         "sokkel-tui": {
             "state": "built",
@@ -186,27 +186,7 @@
             "Below from the column and its edge are display none (hidden md:flex and the like), so a column shown from lg takes no room on a phone."
         ],
         "sokkel-egui": [
-            "SubNav::new(id, &mut width).show(ui, top, body): the app holds the width; the top row is a closure in place of title, search and actions."
+            "SubNav::new(id, &mut width) with title, label, actions, from, open and range; show(ui, search, body) or show_content(ui, body): the app holds the width and, with open, whether it is shown."
         ]
-    },
-    "drift": [
-        {
-            "renderer": "sokkel-egui",
-            "what": "open and its fold",
-            "spec": "open with onOpenChange: a drag of the edge below foldBelow previews the fold and a release folds the column; ArrowLeft at the narrowest folds it; the closed edge opens it; each said in a live region; the width kept and eased.",
-            "today": "As of ec8e76b: not built; SubNav has no open, and a drag past 192 stops there."
-        },
-        {
-            "renderer": "sokkel-egui",
-            "what": "the edge",
-            "spec": "The edge's 2 wide primary line while hovered, focused or dragged; the arrows, Home, End and Enter on it, and a double click putting back the width it started at.",
-            "today": "As of ec8e76b: the edge draws no line (the cursor alone changes), takes no keyboard focus, and has no reset."
-        },
-        {
-            "renderer": "sokkel-egui",
-            "what": "title, actions and from",
-            "spec": "title (a group label, the column's name) or search at the top with actions at its end; from, the breakpoint the column is drawn from.",
-            "today": "As of ec8e76b: the top row is the app's closure, with no title or actions of the column's own and no name for a screen reader; the column is drawn at every width."
-        }
-    ]
+    }
 }

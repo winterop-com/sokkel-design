@@ -52,8 +52,10 @@ No cells reading yet; it waits for sokkel-tui's proposal.
 
 ## Where sokkel-egui differs today
 
-Missing as of ec8e76b: no dashboard row.
+Built as of 4f501a1: `DashboardRow`; the chevron turns at once, with no turning motion. See
+`renderers` in [`dashboard-row.json`](dashboard-row.json).
 
 ## Where sokkel-tui differs today
 
-Missing as of f668d06: no dashboard row.
+Built as of 61a05d1: read in cells as its proposal c122 says. See `renderers` in
+[`dashboard-row.json`](dashboard-row.json).

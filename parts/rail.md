@@ -234,13 +234,12 @@ under the head while they are taller than the rail (an egui ScrollArea; the head
 foot stays under them, 12 under the last group inside the scroller, over a body they take at most
 half the rail, the body the rest; a strip with labels the same, as of 53abe43), and the shell's rail
 mode narrows the rail (RailMode::Collapsed) with its mark widening it for the reader, and takes the
-phone's tab bar's places from it (PhoneNav::Tabs, patterns/shell). Built since (to 82ee4f5): markHref
+phone's tab bar's places from it (PhoneNav::Tabs, patterns/shell). Built since (to ed5558c): the
+ribbon as Rail::ribbon. Built since (to 82ee4f5): markHref
 as Rail::home, the head's mark and name and a strip's tile one link home; expanded and
 onExpandedChange as Rail::expanded, held by the app.
 
-- **Ribbon:** as of ec8e76b, not built: Rail has no ribbon, so the place shown keeps its wash beside
-  an active press (`RailEntry::press`), which wears the accent on its icon alone.
-- **Scroll fade:** as of 06f234b, not built: the places scroll in a vertical egui ScrollArea (never
+- **Scroll fade:** as of ed5558c, not built: the places scroll in a vertical egui ScrollArea (never
   sideways), with the scroll bar the app's egui style draws and no edge fade.
 
 ## Where sokkel-tui differs today
@@ -257,7 +256,5 @@ ArrowLeft folding a parent. The sentence title stands in the entries' icon colum
 now says (its proposal c116). With the pin at dc8852e the fold button's state is said in words: the
 parent's label and Unfold or Fold (`foldingRail.unfold`, `foldingRail.fold`).
 
-- **Ribbon:** as of f668d06, not built: the rail has no ribbon, so the place shown keeps its wash
-  beside an active press (`RailEntry::press`), which wears `sidebar-primary` on its icon alone.
 - **Scroll fade:** as of ce4d82d, not built: the places do not scroll; rows that reach the foot
   are not drawn, and nothing shows that more waits below.

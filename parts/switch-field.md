@@ -94,11 +94,6 @@ in `faint` (sixteen colors: as without color, in `faint`). From sokkel-tui's pro
 
 ## Where the renderers differ from the spec today
 
-- sokkel-egui, as of ec8e76b: partial. `SwitchField` and `Switch` draw the row, the label, the help
-  mark, the track and thumb in both schemes and sizes, and `enabled(false)`. It takes no note and no
-  reason; its help mark is not a Tab stop and its words show on hover alone; the label does not wrap;
-  `enabled(false)` dims the label too; the switch says itself a checkbox; a bare switch senses its
-  track alone.
-- sokkel-tui, as of f668d06: partial. As its cells read it, but the label and the reason are one row
-  each, cut with an ellipsis, the note left out where it does not fit, and a shut field's label is in
-  `muted-foreground`.
+- sokkel-egui, as of ed5558c: built. `SwitchField` and `Switch`, said to a screen reader as a
+  switch.
+- sokkel-tui, as of b0432de: built. As its cells read it, a long label and the reason wrapping.

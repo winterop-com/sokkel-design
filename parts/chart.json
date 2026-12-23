@@ -4,7 +4,7 @@
     "kind": "part",
     "status": "stable",
     "renderers": {
-        "sokkel-ui": {"state": "built", "as_of": "3ff17a4"},
+        "sokkel-ui": {"state": "built", "as_of": "ea2e535"},
         "sokkel-egui": {
             "state": "partial",
             "as_of": "ec8e76b8",
@@ -605,12 +605,6 @@
             "what": "smooth",
             "spec": "line and area drawn smooth.",
             "today": "LineChart has no smoothing; smooth is read by range, fan, dual and parallel alone."
-        },
-        {
-            "renderer": "sokkel-egui",
-            "what": "lone point",
-            "spec": "A figure on a line with none before or after it is a dot, always shown (anatomy lonePoint).",
-            "today": "As of c65728c, a run of one point draws nothing (LineChart, and draw_line in line_kinds.rs)."
         },
         {
             "renderer": "sokkel-tui",

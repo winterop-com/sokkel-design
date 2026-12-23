@@ -84,14 +84,13 @@ joined by `between`.
 
 ## Where sokkel-egui differs today
 
-Partial as of ec8e76b: `TimeRangePicker` draws the trigger, the presets and, with `custom`, the
-calendar over two months with Apply. Left:
+Partial as of ed5558c: the trigger, the presets, the calendar over two months, times, limits and
+words are built. Left:
 
-- **Times and the clock:** a custom span is whole days only.
-- **The limits:** no `min`, `max` or `maxDays`; every day is offered and every preset is on.
-- **The presets and words:** a preset is an id and a label; `TimeRangeWords` holds `custom` and
-  `apply` alone.
+- **The calendar's arrow keys:** a day is picked with the pointer alone.
+- **Loading:** no loading state; the calendar is always drawn.
 
 ## Where sokkel-tui differs today
 
-Missing as of f668d06: no range picker.
+Built as of a68d7cd: read in cells as its proposals c130 to c133 say. See `renderers` in
+[`time-range-picker.json`](time-range-picker.json).

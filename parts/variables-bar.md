@@ -49,11 +49,10 @@ None of its own: the labels and choices are the app's.
 
 ## Where sokkel-egui differs today
 
-Partial as of ec8e76b: `variable_select` and `variable_toggle` draw one chip each as the web's.
-Left:
-
-- **The bar:** none; the app lays the chips and places the range and the refresh itself.
+Built as of 4f501a1: `VariablesBar`, with the end's controls. See `renderers` in
+[`variables-bar.json`](variables-bar.json).
 
 ## Where sokkel-tui differs today
 
-Missing as of f668d06: no variables bar.
+Built as of 61a05d1: read in cells as its proposal c123 says. See `renderers` in
+[`variables-bar.json`](variables-bar.json).

@@ -105,9 +105,5 @@ terminal draws it. Under the pointer the row is on hover's flat ground; the crit
 
 ## Where the renderers differ from the spec today
 
-- sokkel-egui, as of ec8e76b: partial. `Checkbox` with `field()` draws the row, the box, the label,
-  `indeterminate`, `quiet_checked`, hover and `enabled(false)`; `checkbox_list` the list's title.
-  It has no description, critical tone, kind dot (its `mark` paints a 16 square of the app's), quiet
-  unchecked or reason; its list's boxes are 0 apart, and a box without `field()` senses no more than
-  itself and its label.
-- sokkel-tui, as of f668d06: missing.
+- sokkel-egui, as of ed5558c: built. `Checkbox` with `field()`, and `checkbox_list` for the list.
+- sokkel-tui, as of 4ecc77c: built, in cells.

@@ -6,9 +6,9 @@
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "9f4ff04"},
         "sokkel-egui": {
-            "state": "partial",
-            "as_of": "ec8e76b",
-            "note": "variable_select and variable_toggle draw one variable each as the bar's chip: control-sm tall on field in a 1px border at radius-control, the label 8 across on secondary in text.xs at medium weight and muted-foreground with a border rule after it, then a bare small Select at least 96 wide or a small Switch 8 in from either side. What drift names is left."
+            "state": "built",
+            "as_of": "4f501a1",
+            "note": "VariablesBar (crates/core/src/widgets/variables.rs) with Variable::select and Variable::toggle: the chips 6 apart, wrapping onto more lines where the bar is narrow, and end's controls 6 apart at the end of the last line, pushed there however short it is, taking a line of their own at its end where they do not fit after the last chip and wrapping among themselves where wider than the bar; VariablesBarResponse::changed names the variable that changed. Each chip (also alone as variable_select and variable_toggle): density.control-sm tall and at least spacing-finger on a phone (below 768), on field in a 1px border at radius-control; the label 8 across on secondary in text.xs at weight 450 and muted-foreground with a border rule after it; a bare small Select at least 96 wide, its value 8 in and its chevron's room after it, its popup under the trigger at its start, its focus a 1px ring inside; or a small Switch 8 in from either side."
         },
         "sokkel-tui": {
             "state": "built",
@@ -109,13 +109,5 @@
             "The label is a label element for the select's trigger or the switch, so a press on the name focuses the control and a screen reader names it.",
             "The select's popup opens with alignItemWithTrigger off, under the trigger at its start, as a menu does, rather than over the chosen item."
         ]
-    },
-    "drift": [
-        {
-            "renderer": "sokkel-egui",
-            "what": "the bar",
-            "spec": "bar: the variables 6 apart, wrapping, with the end's controls at the end of the last line, 6 apart.",
-            "today": "As of ec8e76b, there is no bar: variable_select and variable_toggle each draw one chip where the app lays it, and the app places the range and the refresh itself."
-        }
-    ]
+    }
 }

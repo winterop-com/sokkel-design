@@ -41,7 +41,7 @@ c67).
 ## Where each renderer stands
 
 - sokkel-ui: built.
-- sokkel-egui, as of 586f905: partial. LineItems: two columns in the body text, the labels wrapping in
+- sokkel-egui, as of ed5558c: built. LineItems: two columns in the body text, the labels wrapping in
   the room the sums' column (as wide as the widest) leaves 16 across, a detail under a label in the
   help text and muted-foreground, lines 6 apart, a credit in good-ink with the minus sign; after a
   rule in border 10 under the last line, the total (the lines' sum, the one given, or none with
@@ -53,9 +53,3 @@ c67).
   before it, a sum never wrapped but cut where the labels would have under a third; the total after
   a rule row, bold; the note wrapping under it; a credit in good-ink with the minus sign. Sums as
   money writes them (c64).
-
-## Drift
-
-- sokkel-egui, the lines' ink: the spec draws the labels, the sums and the total in the ink of what
-  holds them, as money's sum; as of ec8e76b sokkel-egui draws them in `foreground` whatever ink the
-  ui around them holds.

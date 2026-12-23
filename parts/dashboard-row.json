@@ -5,7 +5,11 @@
     "status": "stable",
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "9f4ff04"},
-        "sokkel-egui": {"state": "missing", "as_of": "ec8e76b"},
+        "sokkel-egui": {
+            "state": "built",
+            "as_of": "4f501a1",
+            "note": "DashboardRow (crates/core/src/widgets/dashboard_row.rs): the head 28 tall of the toggle, a rule and the actions 8 apart, the panels 6 under it in a DashboardGrid of their own, dense by default (dense). The toggle: a 16 chevron in muted-foreground, turned a quarter to point at the title while collapsed (at once, with no turning motion), the title in text.sm at weight 450 in foreground, cut short at its end before the rule gives way, and while collapsed and given count the count 4 after it in text.xs and muted-foreground from DashboardRowWords (dashboardRow.panels, its plural forms, the count grouped as en-US writes it); 6 at its end; its focus outline in ring focus-ring-width wide with no offset; Enter or Space on it, or a press, opens or collapses the row. Open held by the row from default_open (true) or by the app with open; DashboardRowResponse says open and toggled. The rule 1 tall in border runs from 8 after the toggle to 8 before the actions; the actions at the head's end. AccessKit hears the toggle as a button expanded or collapsed, named by the title and, while collapsed, the count."
+        },
         "sokkel-tui": {
             "state": "built",
             "as_of": "61a05d1",
@@ -116,6 +120,5 @@
             "The count is in the toggle, hidden while open, so a screen reader names a collapsed row with what it holds.",
             "The chevron turns a quarter (-rotate-90) on Tailwind's transition-transform."
         ]
-    },
-    "drift": []
+    }
 }
