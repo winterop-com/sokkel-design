@@ -7,6 +7,10 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- dashboard-arrange: sokkel-tui partial as of 86b0984 (its PR 142): edit mode, the widget palette,
+  the end drop zone, each place's outline and the keyboard pick-up, read in cells as sokkel-tui's
+  proposals c124 and c125 say. Edit and Reset stay words only, as glyphs.json has no pencil and no
+  rotate-ccw, and a pointer drag still moves the panel live with no preview; both are in drift.
 - dashboard-row and variables-bar: sokkel-tui built as of 61a05d1 (its PR 137), read in cells as
   sokkel-tui's proposals c122 and c123 say.
 - sub-nav: sokkel-tui built as of ce4d82d (its PR 139), read in cells as sokkel-tui's proposal
