@@ -7,6 +7,8 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- dashboard-row and variables-bar: sokkel-tui built as of 61a05d1 (its PR 137), read in cells as
+  sokkel-tui's proposals c122 and c123 say.
 - sub-nav: sokkel-tui built as of ce4d82d (its PR 139), read in cells as sokkel-tui's proposal
   c126 says, the spec having no `cells` note yet. switch-field and markdown-view: sokkel-tui built
   as of b0432de (its PR 141), the switch field's long label and reason wrapping and a shut label
