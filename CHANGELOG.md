@@ -9,6 +9,11 @@ own (D4); a change to a part is a line here under its name.
 
 - dashboard-row and variables-bar: sokkel-tui built as of 61a05d1 (its PR 137), read in cells as
   sokkel-tui's proposals c122 and c123 say.
+- sub-nav: sokkel-tui built as of ce4d82d (its PR 139), read in cells as sokkel-tui's proposal
+  c126 says, the spec having no `cells` note yet. switch-field and markdown-view: sokkel-tui built
+  as of b0432de (its PR 141), the switch field's long label and reason wrapping and a shut label
+  keeping its ink, and markdown links' `links.label`. rail: sokkel-tui's `ribbon` built as of
+  b0432de; `scrollFade` stays in drift.
 - time-range-picker: sokkel-tui built as of a68d7cd (its PR 140), read in cells as sokkel-tui's
   proposals c130 to c133 say: no lead icon, as glyphs.json has no `calendar-range`; Tab keeps to
   the popover as the tui's other layers do; a single picked day applies as a one-day span, as
