@@ -7,6 +7,10 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- progress-cell, refresh-control and bar-gauge: sokkel-egui built as of c65728c (its PR 162): the
+  progress cell in a data table's cell, the refresh arrow turning while a refresh runs with the
+  interval in the catalog's words, and the bar gauge's frame options, basic mode and format. Their
+  sokkel-egui drift entries are removed.
 - dashboard-arrange: sokkel-tui partial as of 86b0984 (its PR 142): edit mode, the widget palette,
   the end drop zone, each place's outline and the keyboard pick-up, read in cells as sokkel-tui's
   proposals c124 and c125 say. Edit and Reset stay words only, as glyphs.json has no pencil and no
