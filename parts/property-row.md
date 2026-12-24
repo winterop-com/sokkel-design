@@ -67,3 +67,4 @@ no cell form) and inks it `foreground` under the pointer; the hint is said in th
 - sokkel-tui, as of fb4d3f3: built. PropertyGroup and PropertyRow: shared label column, label cut
   with ellipsis, required star, scrub handle, press on label focuses the control, hint in the status
   line.
+- sokkel-gpui, as of 07075b4: built.

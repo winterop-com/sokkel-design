@@ -53,3 +53,6 @@ Sources: sokkel-ui `packages/core/src/components/VideoFollow.tsx`, `packages/cor
   flat ground; the region handed to the app in the picture's shares, eased over motion-base, the
   overlay's marks scaled to it. Lost, the crosshair takes primary's stepped-back form whatever the
   affiliation, as C10 decides.
+- sokkel-gpui, as of 07075b4: built. gpui blurs no part of a window, so the ground is drawn on its
+  paint alone, with no blur of what is behind it. Video is an image the app hands in, a new one for
+  each frame.

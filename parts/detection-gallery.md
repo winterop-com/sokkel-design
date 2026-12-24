@@ -56,3 +56,4 @@ Sources: sokkel-ui `packages/core/src/components/DetectionGallery.tsx`, `package
   rows (sokkel-tui's reading; the note names none), and the hover wash under the rows beneath the
   crop, selected keeping its own, reverse video in sixteen colors. The crop and its playing preview
   are the app's.
+- sokkel-gpui, as of 07075b4: built. Video is an image the app hands in, a new one for each frame.

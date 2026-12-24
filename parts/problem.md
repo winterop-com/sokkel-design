@@ -71,3 +71,10 @@ the card, the popover and the sidebar, not over the tone's tint. Open: a `flatOn
 - sokkel-tui, as of fe1be36: built. As its cells note says; the technical row under the pointer with
   its chevron and words in foreground (Problem::hovers, technical_hovered), the box's ground kept
   (c105).
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- Announced: gpui has no live region: the part has the role (alert or status) and is read when a
+  reader comes to it, but nothing says it as it appears.

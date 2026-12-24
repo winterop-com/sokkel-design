@@ -87,3 +87,11 @@ Partial as of 86b0984; see `renderers` and `drift` in
 
 - **The Edit and Reset icons:** words only, as glyphs.json has no pencil and no rotate-ccw.
 - **The drag's preview:** a pointer drag moves the panel live, with none.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- The drag preview: a card of the panel's name follows the pointer, not of its size.
+- A move said: gpui has no live region: the words stand on an element of the status role, which a
+  screen reader does not say by itself.

@@ -7,6 +7,14 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- renderers: sokkel-gpui (gpui, winterop-com/sokkel-gpui) is the fourth, in `index.json`, in every
+  part's and pattern's `renderers` and `sources`, and in the schema, which now requires its record.
+  Read at 07075b4, it has 109 of the 157 built (the shell with them), 46 partial with what is left
+  in `drift`, and the kiosk and the prompt missing. Most of the partial ones lack what a screen reader hears:
+  gpui has no live region, so what appears or changes is not said, and a field shut for a reason has
+  a keyboard stop with no name. No part changes, so the version stays.
+- `scripts/renderers.py` also fails when a path in a part's `sources` is no file in that renderer's
+  checkout. date-field's for sokkel-egui and markdown-view's for sokkel-ui are corrected.
 - chart and time-series-panel: a lone point, a figure on a line with none before or after it, is a
   dot 5 across, always shown, in every kind that draws a line (`lonePoint`), so a series with one
   figure no longer looks empty. sokkel-ui draws it as of ea2e535 (its PR 1206) and sokkel-egui as

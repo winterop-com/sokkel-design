@@ -58,3 +58,4 @@ without decimals), and a bound as money writes it (`Enter $500.00 or less`, `Use
   minor unit said with numberField.places (numberField.whole for a currency without decimals) and a
   bound with its currency, from the number field's places and bound words. The locale as money's
   (c64).
+- sokkel-gpui, as of 07075b4: built.

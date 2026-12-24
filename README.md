@@ -4,9 +4,9 @@
 > adhering to similar designs."
 
 Web, Tauri and Electron apps already share one renderer: sokkel-ui, where every example is one web
-app in `web/`, `electron/` and `tauri/` shells. egui is the native one, sokkel-egui, and ratatui the
-terminal one, sokkel-tui. sokkel-design is the contract the three renderers implement: the tokens,
-the rules and the parts' specs, written once.
+app in `web/`, `electron/` and `tauri/` shells. The native ones are sokkel-egui, on egui, and sokkel-gpui, on
+gpui, and ratatui is the terminal one, sokkel-tui. sokkel-design is the contract the four renderers
+implement: the tokens, the rules and the parts' specs, written once.
 It has the same shape as sokkel-api: one contract, an implementation per stack, and a check between
 them. The contract decides and each renderer stays idiomatic. When a renderer drifts, a check fails
 in that renderer's CI before any app sees it.
@@ -36,7 +36,8 @@ sokkel-ui's ICU catalogs (`messages/en.json`), so one translation serves every r
 checks its components against a pinned copy of the specs (`src/parts.test.ts`); sokkel-egui builds
 its widgets from them and takes its resolved tokens and paints from `tokens/tokens.resolved.json`;
 sokkel-tui does the same in a terminal, reading the paints' opaque forms, each part's cells and
-`glyphs.json`. Each part says how far each renderer has built it (`renderers`).
+`glyphs.json`; sokkel-gpui builds its widgets from the specs and embeds the resolved tokens and paints
+and the English catalog. Each part says how far each renderer has built it (`renderers`).
 
 ## Layers
 
@@ -88,7 +89,7 @@ section c).
 | Key | Holds |
 |---|---|
 | `id`, `kind`, `status` | `button`; `part` or `pattern`; `stable` or `preview` (see "Versions and status") |
-| `renderers` | For `sokkel-ui`, `sokkel-egui` and `sokkel-tui`: `{ state, as_of, note }`, state `missing`, `partial` or `built`, as of a commit of that renderer's repository. `built` means drawn from the spec with nothing left in `drift` |
+| `renderers` | For `sokkel-ui`, `sokkel-egui`, `sokkel-tui` and `sokkel-gpui`: `{ state, as_of, note }`, state `missing`, `partial` or `built`, as of a commit of that renderer's repository. `built` means drawn from the spec with nothing left in `drift` |
 | `sources` | The files each renderer draws it from today, by repo |
 | `anatomy` | Each named piece and what it is; paint and sizes refer to these names |
 | `standsOn` | The surface each piece (or variant) stands on, `default` for the rest: an opaque color token, which the resolver lays the paints over for a renderer that cannot blend |
@@ -165,7 +166,7 @@ dates `{count, number}` and `{at, date, ::MMMd}`. The resolver writes them as on
 `messages/en.json`, from the pinned commit; each spec's `messages` names each word's id and its
 English as the catalog holds it, and `check.py` fails an id the catalog lacks, English that is not
 the catalog's, and a word with no entry. Renderers key their strings by these ids and read the same
-catalogs, an app's translation spread over the English one, so one translation serves all three
+catalogs, an app's translation spread over the English one, so one translation serves them all
 (principle 24). A word whose catalog entry is missing (`null`) is a phrase that formats rather than
 says; `open-questions.md` lists them.
 
@@ -261,36 +262,37 @@ A mix such as `mix(secondary, foreground 5%)` resolves to one opaque color the s
 sokkel-ui keeps drawing with CSS, where its classes say the same expressions (`hover:bg-primary/80`),
 and its parts test checks that each paint expression has the class it expects. sokkel-egui reads
 `paints` and drops its own `color_at` and gamma blends for anything a spec paints; sokkel-tui reads
-their opaque forms.
+their opaque forms; sokkel-gpui reads `paints` and blends them itself.
 
 ## How each renderer consumes it
 
-| | sokkel-ui (React, CSS) | sokkel-egui (Rust, egui) | sokkel-tui (Rust, ratatui) |
-|---|---|---|---|
-| Tokens | `scripts/build-tokens.ts` writes `tokens.css`, `themes/*.css` and `theme-list.ts` from `tokens.json`; the browser settles `var()`, `color-mix()` and `calc()` | sokkel-design's resolver settles every value to plain sRGB hex, px, numbers, ms, easing curves, elevation layers and text roles in `tokens/tokens.resolved.json`, which `tokens.rs` embeds | The same resolved file, at a pinned sokkel-design commit; colors from the paints' `flat` and `faded` forms, at the terminal's depth (`colorDepth`) |
-| Parts | Components keep their idiom (Tailwind classes, Base UI). A test reads `parts/*.json` and checks what can be read from code: words equal the component's defaults, each word's message id and its English in the catalogs, each paint expression's class, the sizes in its class strings, the keys it binds | Widgets read sizes and words from the spec and colors from `paints`, so most drift cannot be written; kittest checks state paint and keys | Widgets read words and keys from the spec, rows and columns from `cells`, glyphs from `glyphs.json`; tests draw into a buffer |
-| Words | `LocaleProvider` and `useWords`: a part's own `words`, then the app's catalog, then English | Each word looked up by its message id in the app's catalog over `messages/en.json`, formatted by an ICU MessageFormat library in the app's locale | The same as egui |
-| Specimens | The story at each specimen's path, captured by Playwright | The egui story at the same path, captured by egui_kittest | The same path drawn into a buffer at the check sizes, as text and SVG |
+| | sokkel-ui (React, CSS) | sokkel-egui (Rust, egui) | sokkel-tui (Rust, ratatui) | sokkel-gpui (Rust, gpui) |
+|---|---|---|---|---|
+| Tokens | `scripts/build-tokens.ts` writes `tokens.css`, `themes/*.css` and `theme-list.ts` from `tokens.json`; the browser settles `var()`, `color-mix()` and `calc()` | sokkel-design's resolver settles every value to plain sRGB hex, px, numbers, ms, easing curves, elevation layers and text roles in `tokens/tokens.resolved.json`, which `tokens.rs` embeds | The same resolved file, at a pinned sokkel-design commit; colors from the paints' `flat` and `faded` forms, at the terminal's depth (`colorDepth`) | The same resolved file, copied by `make tokens` and embedded, which `tokens.rs` reads; colors from `paints`, blended by gpui |
+| Parts | Components keep their idiom (Tailwind classes, Base UI). A test reads `parts/*.json` and checks what can be read from code: words equal the component's defaults, each word's message id and its English in the catalogs, each paint expression's class, the sizes in its class strings, the keys it binds | Widgets read sizes and words from the spec and colors from `paints`, so most drift cannot be written; kittest checks state paint and keys | Widgets read words and keys from the spec, rows and columns from `cells`, glyphs from `glyphs.json`; tests draw into a buffer | Widgets read colors from `paints` and words from the catalog; their sizes are written from the spec, and a saved picture of each story is compared in its tests |
+| Words | `LocaleProvider` and `useWords`: a part's own `words`, then the app's catalog, then English | Each word looked up by its message id in the app's catalog over `messages/en.json`, formatted by an ICU MessageFormat library in the app's locale | The same as egui | Each word looked up by its message id in the app's catalog over the embedded English; plurals know `=n`, `one` and `other`, and numbers and days inside a message are in American English |
+| Specimens | The story at each specimen's path, captured by Playwright | The egui story at the same path, captured by egui_kittest | The same path drawn into a buffer at the check sizes, as text and SVG | Stories of its own, drawn without a window and compared with saved pictures; they are not at the specimens' paths yet |
 
 **Drift checks.**
 
 | Side | Check | Fails when |
 |---|---|---|
 | sokkel-design | `check.py` (schema, references, words, message ids, samples, statuses, renderers, surfaces, cells, glyphs) | A part file breaks the schema, names a token the pinned sokkel-ui lacks, paints a state the part does not list, or leaves a counted or templated word without samples; a word has no message id, or one the pinned catalogs lack, or English that is not the catalog's; a stable part sokkel-ui has not built; a piece stands on a surface that is not opaque in every theme; a part names a glyph `glyphs.json` lacks; the index's cells or color depth are incomplete; the resolved file was made from another commit than the pin |
-| sokkel-design | `renderers.py` (CI, `.github/workflows/renderers.yaml`: daily, on main and on pull requests, against each renderer's default branch) | A part or pattern is recorded missing for a renderer whose code has its public symbol (the id in PascalCase, `pub struct`, `enum`, `fn` or `type` in Rust, an exported component in sokkel-ui, or the names `scripts/renderer-symbols.json` gives). On a pull request only the parts it changes fail; one recorded built or partial with no symbol is a warning |
+| sokkel-design | `renderers.py` (CI, `.github/workflows/renderers.yaml`: daily, on main and on pull requests, against each renderer's default branch) | A part or pattern is recorded missing for a renderer whose code has its public symbol (the id in PascalCase, `pub struct`, `enum`, `fn` or `type` in Rust, an exported component in sokkel-ui, or the names `scripts/renderer-symbols.json` gives), or a path in its `sources` is no file there. On a pull request only the parts it changes fail; one recorded built or partial with no symbol is a warning |
 | sokkel-design | `resolve --check`, `verify-colors` (CI, `.github/workflows/contract.yaml`) | The resolved file (tokens and paints) is not what the pinned `tokens.json` and the specs make, or `messages/en.json` is not the pinned catalogs; a resolved token color, paint color (its flat and faded forms included) or elevation is off from Chromium's by more than 2/255 (81216 today: 16 themes, both schemes) |
 | sokkel-ui | `bun run tokens --check` | The CSS is not what `tokens.json` makes |
 | sokkel-ui | `parts.test.ts` | A component's word default or sample, a word's message id or its English in the catalog, paint class, size or key binding is not the spec's |
 | sokkel-egui | `make tokens-check` (exists) | The embedded resolved file is not the contract's |
 | sokkel-egui | `tests/parts.rs` (new) | A widget's measured size, state paint or key handling is not the spec's |
 | sokkel-tui | `make tokens-check` (exists) | The embedded resolved file is not the contract's at the pinned commit |
+| sokkel-gpui | none yet: `make tokens` copies the resolved file and the catalog from a checkout beside it | Nothing fails when its copy is behind the contract |
 | Every renderer | Specimens | Nothing fails automatically. The side-by-side page shows each pair for the eye |
 
 **How a change flows.** A token changes in sokkel-ui's `tokens.json` (until 1.0, see D1), and a
 part spec or a principle changes here, in a PR with a changelog line under the version it ships in.
 The pin moves to that sokkel-ui commit (`bun scripts/resolve.ts --ref <ref>`), which writes the
 resolved file again. Each renderer then takes the new version: sokkel-ui moves its `design/` pin,
-sokkel-egui and sokkel-tui take the resolved file, and each runs its checks. A widget or component that no longer
+sokkel-egui, sokkel-tui and sokkel-gpui take the resolved file, and each runs its checks. A widget or component that no longer
 matches fails its own check in its own repo. The renderer is then fixed, or the spec is questioned
 here. The renderers regenerate their specimens, and the side-by-side shows what changed. A renderer
 that builds or finishes a part moves that part's `renderers` entry here, to its own commit.

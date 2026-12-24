@@ -63,3 +63,4 @@ same cues; `k` is the contract's play key (Keys).
   muted-foreground, the time 0:42 / 3:10, and the app's waveform in spark-levels (rule-heavy without
   one) in primary up to the position and border after it; duration and waveform. The pause glyph is
   its own until glyphs.json holds one.
+- sokkel-gpui, as of 07075b4: built. The app plays the sound; the part keeps the clock.

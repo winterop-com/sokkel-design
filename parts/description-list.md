@@ -55,3 +55,4 @@ None: every word is the app's.
   Sans's figures are already one width). A row holding a code value is 20 tall, the list's line.
 - sokkel-tui, as of 248f24e: built. As proposal c11 reads it, at `md` and `sm`: every line one row;
   columns 2 from 90 columns of the list's own width.
+- sokkel-gpui, as of 07075b4: built.

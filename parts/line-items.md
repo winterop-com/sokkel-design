@@ -53,3 +53,4 @@ c67).
   before it, a sum never wrapped but cut where the labels would have under a third; the total after
   a rule row, bold; the note wrapping under it; a credit in good-ink with the minus sign. Sums as
   money writes them (c64).
+- sokkel-gpui, as of 07075b4: built.

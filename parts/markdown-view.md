@@ -132,3 +132,13 @@ cells as its proposal c13 reads it (`renderers`), a diagram as its source with i
 part in a sentence under that sentence's block (f92), and allowed HTML in markdown's own looks, a
 script and a style dropped with their content (f93). `links.label` is drawn by
 sokkel-ui as of 6cc9f2e, sokkel-tui as of b0432de and sokkel-egui as of ed5558c.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- Named entities: the common named entities and every numeric one are decoded; a rarer name is drawn
+  as written.
+- A formula and a diagram are drawn as their source.
+- An image among words is its alt text and address, and a part among words stands under them.
+- The link back from a footnote is named in English, as no message holds it.

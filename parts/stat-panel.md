@@ -85,3 +85,9 @@ contrast round draws it: from the tone's ink to 80 percent of it over the foregr
 of the way in light, from 45 to 34 percent of the tone over the background in dark.
 
 sokkel-tui draws it in cells as of 64f4b19, as the cells notes here say (proposal c4).
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: built.
+
+- A stale mark on a filled tile is in the tile's own ink.

@@ -77,3 +77,4 @@ is not ASCII (`€`, `£`, `¥`) is written as the currency's code (`EUR 72.50`)
   ASCII forms. A terminal has no Intl: its locale data is its own, en-US (the default), en-GB,
   nb-NO, sv-SE, da-DK, de-DE and fr-FR, another tag read as en-US; only English writes the
   currencies' names, another locale naming a currency by its code.
+- sokkel-gpui, as of 07075b4: built.

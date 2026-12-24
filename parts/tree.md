@@ -138,3 +138,13 @@ pointer rule; proposals c84 and c85).
   the right button opening the row menu, Ctrl and Shift with a press adding one or a run; its
   visible rows the places a thing carried by the keyboard from another part reaches
   (Tree::carry_targets, c94).
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- `onRename` from a promise: a name is refused at once alone.
+- Moves and refusals said: gpui has no live region: the words stand on an element of the status
+  role, which a screen reader does not say by itself.
+- A row's words are cut before its actions, not faded, as gpui has no mask.
+- The app holds the levels loaded.

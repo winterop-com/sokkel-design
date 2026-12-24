@@ -66,3 +66,10 @@ Left:
 ## Where sokkel-tui differs today
 
 Missing as of f668d06: no refresh control.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- A hidden window: it refreshes on its interval in a hidden window too, as gpui does not tell a
+  window that it is hidden.

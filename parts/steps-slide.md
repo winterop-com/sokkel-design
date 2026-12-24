@@ -73,3 +73,5 @@ offers the same words for the status line, which the app says while what shows t
   step(); outside a deck every step done. In a deck the current step is said in the status line by
   the deck (Deck::tip, Step 2 of 4). Outside a deck a slide given its own step says it
   (StepsSlide::tip, the stepOf words, Step 2 of 4) for the status line, as the cells note reads it.
+- sokkel-gpui, as of 07075b4: partial. The current step marked: each step is a list item with its
+  place among them; the step being told is marked by its color and tile alone.

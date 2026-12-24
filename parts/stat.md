@@ -84,3 +84,4 @@ inline-size container (`@container/stat`), guesses the step by its own width alo
 - sokkel-tui, as of 1ede106: built. As proposal c11 reads it: the change's arrows are arrow-up and
   arrow-down, arrow-right when flat (direction; else down for a leading - or U+2212), emphasis an
   opaque edge in the dot's color, a tile's focus its edge in ring.
+- sokkel-gpui, as of 07075b4: built.

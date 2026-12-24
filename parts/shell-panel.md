@@ -61,3 +61,4 @@ as a column (sokkel-tui's proposal c72).
   width and its words; while one is handed the toggle is drawn and named words.hide or words.show;
   with open the screen holds it and hears onOpenChange, else the shell holds it, open from lg, for
   as long as the same id is handed; the column 40 wide. defaultOpen is the app's own flag.
+- sokkel-gpui, as of 07075b4: built.

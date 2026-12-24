@@ -171,3 +171,11 @@ is known from its first touch, and a mention row shows initials, MentionPerson c
   cut, a column apart and wrapping, in rows over the files and the text; with onRemoveContext each
   ends in its x and is a Tab stop before the files, Enter, Space, Delete, Backspace or a press on
   its x removing it; inline, any opens the pill.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- The corners eased: the corners change at once.
+- The app records and transcribes, and hands in how far it is (Dictation) and the players of what is
+  attached.

@@ -286,3 +286,12 @@ group's own case (a group is named by its value): one text step above the rows i
 weaker than them (`GROUP_HEAD_TEXT` in `lib/table.ts`), principle 3. A stacked card's labels are not
 column heads: each labels one value beside it, so they stay `text.xs` in `muted-foreground`, the
 size of that value.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- The stacked list: stackLabel is a text, and the two others are not built.
+- `expandLabel`, `inSection` and `actionButton`: not built.
+- Loading: six placeholder rows are drawn, however tall the view.
+- Words said: none of them is said.

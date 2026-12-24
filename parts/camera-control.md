@@ -77,3 +77,4 @@ In sokkel-ui (`CameraControl.tsx`) the pad keeps the arrows held in the order pr
   onHome (`home(false)`) the home button is off and no stop, and Home does nothing; Enter or Space
   on a zoom button zooms while its presses keep coming. A held button is drawn in its hover paint;
   without color the held state does not show.
+- sokkel-gpui, as of 07075b4: built.

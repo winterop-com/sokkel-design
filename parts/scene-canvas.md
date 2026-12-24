@@ -142,3 +142,7 @@ the free ring with them) and the camera are the app's (proposal c56).
   overlays while not ready; the spec's keys (Q, W, E and R, F, Escape, the arrows with the picked
   name said in the status line, Enter). The scene, its grid, outline and handles and the camera are
   the app's in cells.
+- sokkel-gpui, as of 07075b4: partial. The object picked, said: gpui has no live region: the words
+  stand on an element of the status role, which a screen reader does not say by itself. The scene is
+  drawn off screen by a wgpu device of the crate's own and painted as a picture. The mouse, the
+  wheel, a trackpad's pinch and the keys turn the camera; a finger does not.

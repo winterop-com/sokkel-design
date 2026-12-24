@@ -97,3 +97,10 @@ not, both tones, the diagnostic with code chips, the problems with a hanging ind
 its arrow, words; the mark at 10, `headingLevel` as an AccessKit heading level
 (`heading_level(PageStateHeading::H1)` or `H2`), loading said politely, and a failure said as an
 alert (a status in the warning tone). No difference is left.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- Announced: gpui has no live region: the part has the role (alert or status) and is read when a
+  reader comes to it, but nothing says it as it appears.

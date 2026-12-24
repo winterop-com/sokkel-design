@@ -37,8 +37,8 @@ if not re.match(r'^\d+\.\d+\.\d+$', str(index.get('version', ''))):
 for e in jsonschema.Draft202012Validator(paints_schema).iter_errors(RESOLVED.get('paints', {})):
     problems.append(f'tokens.resolved.json paints: {"/".join(map(str, e.path))}: {e.message[:160]}')
 
-if renderer_ids != ['sokkel-ui', 'sokkel-egui', 'sokkel-tui']:
-    problems.append(f'index.json: renderers {renderer_ids} are not sokkel-ui, sokkel-egui and sokkel-tui, the keys every part\'s renderers holds')
+if renderer_ids != ['sokkel-ui', 'sokkel-egui', 'sokkel-tui', 'sokkel-gpui']:
+    problems.append(f'index.json: renderers {renderer_ids} are not sokkel-ui, sokkel-egui, sokkel-tui and sokkel-gpui, the keys every part\'s renderers holds')
 cells = index.get('cells', {})
 cb = cells.get('breakpoints', {})
 for key in ('pxPerColumn', 'pxPerRow'):

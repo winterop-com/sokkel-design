@@ -152,6 +152,11 @@ Full screen is a request to the app wherever the window is the app's, as anatomy
   elapsed from the app's clock); the slide's and the deck's overlays; foot rows for the app; slide,
   step and view held in DeckState, onViewChange as DeckEvent::View. The captions' and the
   presenter's glyphs are glyphs.json's captions and presenter as of this round.
+- sokkel-gpui, as of 07075b4: partial. Where the deck stands, said as it moves: gpui has no live
+  region: the words stand on an element of the status role, which a screen reader does not say by
+  itself. gpui scales no element, so a slide is drawn at its room's size, every length on it through
+  SlideView::px, and its lines break as at 1024 by 576. Full screen is the app's to give: F and its
+  button ask through on_fullscreen_change.
 
 ## Renderer-specific
 

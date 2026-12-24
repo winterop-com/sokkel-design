@@ -58,3 +58,4 @@ flag (sokkel-tui's proposal c74).
   video in sixteen colors, and without color its face in reverse video with focus the ring's typed
   glyphs beside it; Enter or Space turns it, its name said in the status line. visible is the app's
   to hold.
+- sokkel-gpui, as of 07075b4: built.

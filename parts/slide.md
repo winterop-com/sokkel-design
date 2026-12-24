@@ -55,3 +55,5 @@ the app's to draw in the stage's look (sokkel-tui's proposal c109).
   and balanced in slide.base.rest.headline, the body under them and 32 px on the app's to draw in
   the stage's look (Slide::content, Slide::body, Slide::look), told the deck's step; SlideContent,
   what a deck draws on its stage.
+- sokkel-gpui, as of 07075b4: built. gpui scales no element, so a slide is drawn at its room's size,
+  every length on it through SlideView::px, and its lines break as at 1024 by 576.

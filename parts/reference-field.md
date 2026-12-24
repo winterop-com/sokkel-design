@@ -110,3 +110,4 @@ Down on the last thing asks again. The web's rule over that line is no row (prop
   and Searching, the spinner and Loading more, Nothing matches. in muted-foreground, or The search
   did not answer. in critical-ink with rotate-cw and Try again at its end, which a press, Enter with
   nothing listed or Down on the last thing asks again; its words the async select's (asyncSelect.*).
+- sokkel-gpui, as of 07075b4: built.

@@ -142,3 +142,9 @@ the button, Enter alone following it (`Button::follows` hands the address to the
 address in the status line, and the shut button with `reason` or `busy`. A terminal has no new tab
 or screen reader to name a link, so a link reads the main button alone, a middle click opening
 nothing (proposal c79); the cells note on `href` says what stands in.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- `href`: no href: a button takes a press alone, and the app opens the address.

@@ -76,3 +76,6 @@ the keyboard a card never leaves its grid (proposal c93).
   faint there, the status line its label, and is handed out (SortEvent::Carry, Drop) with what it
   carries (SortableGrid::drag_data) for the app to give the part under the pointer; back over the
   grid it is sorted again.
+- sokkel-gpui, as of 07075b4: partial. A move said: gpui has no live region: the words stand on an
+  element of the status role, which a screen reader does not say by itself. The other cards move
+  aside at once, without a glide.

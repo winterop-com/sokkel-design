@@ -132,3 +132,4 @@ its cells yet (sokkel-tui's proposal c61).
   variants (`ChipTone::Status`, a state no map knows in neutral's), both sizes (`ChipSize::Sm`, the
   default, and `Md`), the faces, the remove button and the keys. Its dash is 3 on 3, and
   words.remove a string (a function of the words is sokkel-ui's).
+- sokkel-gpui, as of 07075b4: built.

@@ -93,3 +93,5 @@ a handle is the terminal's (sokkel-tui's proposal c76).
   without color; the handles swatch and status-dot, focus the ring's glyphs beside them; a cell an
   arrow's step, three columns and two rows the larger; Enter in the middle; a drag once it leaves
   its cell.
+- sokkel-gpui, as of 07075b4: built. The map is a small one of the crate's own (Web Mercator, raster
+  tiles or outlines), as gpui has no map engine.

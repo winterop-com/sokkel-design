@@ -182,3 +182,4 @@ explanation in the status line, a reason on a row under the label (proposals c46
   control while an issue shows, its ring beside it, its issues' words in the status line; Enter,
   Space or a press opens the issue popover under it, Enter there puts the fix in and focus goes back
   to the control, Escape closes it.
+- sokkel-gpui, as of 07075b4: built.

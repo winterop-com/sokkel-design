@@ -60,3 +60,9 @@ A terminal has no file picker: add asks the app for files, which may offer a pat
 
 As of 8aa9603, built (since 52bb81b), the empty Send and its chevron in muted-foreground. Nothing
 differs.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: built.
+
+- A formula and a diagram in the preview are drawn as their source.

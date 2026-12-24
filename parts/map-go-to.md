@@ -56,3 +56,4 @@ Sources: sokkel-ui `packages/maps/src/MapGoTo.tsx`, `packages/maps/src/geodesy.t
   critical-ink, 4 in and 4 down, wrapping; typing clears it.
 - sokkel-tui, as of f137bfe: built. As proposal c17 reads it: one row, the card's 1 px ring left out
   beside the field's own edge, the issue a second row in critical-ink.
+- sokkel-gpui, as of 07075b4: built.
