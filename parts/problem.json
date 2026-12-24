@@ -15,7 +15,7 @@
             "as_of": "fe1be36",
             "note": "As its cells note says; the technical row under the pointer with its chevron and words in foreground (Problem::hovers, technical_hovered), the box's ground kept (c105)."
         },
-        "sokkel-gpui": {"state": "partial", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "23f1dd5"}
     },
     "summary": "Something that went wrong, said for a person in a box of its own in the content: what happened in one sentence after the tone's mark, then where and what a right value looks like, with machine words marked by backticks drawn in the code face. The raw message a program produced (a validator's, a stack trace) is folded away under Technical details, for whoever needs it, and the app's actions follow. An error or a warning, on the tone's faint wash with a rule in the tone at its start.",
     "sources": {
@@ -188,12 +188,5 @@
             "ProblemLine, which Problem also exports, says a problem in one line with no box; it is not this part."
         ]
     },
-    "drift": [
-        {
-            "renderer": "sokkel-gpui",
-            "what": "announced",
-            "spec": "anatomy.box: announced as an alert for an error, politely for a warning.",
-            "today": "As of 07075b4, gpui has no live region: the part has the role (alert or status) and is read when a reader comes to it, but nothing says it as it appears."
-        }
-    ]
+    "drift": []
 }

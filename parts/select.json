@@ -11,7 +11,7 @@
             "note": "Select: the field trigger at density.control (control-sm with small, a finger tall on a phone), as wide as what it shows, the widest of widest, a width given, or the row where the row justifies; quiet and bare; the value or the placeholder with its lead (icons, swatches, dots, rows of dots), codes and chosen_detail, and the chevron; the input edge, and the ring edge with a 1px ring under keyboard focus, nothing of its own while open; no look under the pointer in light and input/50 in dark; invalid (or the field's worst tone) with its edge and the 3 ring on focus; disabled, faded and out of the tab order; read_only; reason. The list on the popup look, padded 4, at least 144 wide, laid over the trigger with the chosen row level with the value when a pointer opened it and the list has room, else under it 4 away (align_item_with_trigger, end); rows a control tall, the label 6 in and the check 8 from the end, lit in the accent; icons, details at the end or below, disabled options; groups named over their rows with a rule between; scroll arrows; mono. The keys: Enter, Space and the arrows open it with the chosen row highlighted; the arrows, Home, End and typing move the highlight; Enter and Space choose; Escape closes; typing on the closed trigger chooses. The trigger keeps the focus while the select holds the highlight (proposal f17)."
         },
         "sokkel-tui": {"state": "built", "as_of": "64f4b19", "note": "With swatches, details and alignItemWithTrigger."},
-        "sokkel-gpui": {"state": "partial", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "23f1dd5"}
     },
     "summary": "One value chosen from a list: a trigger that shows the chosen option, or the placeholder, with a chevron at its end, and the list it opens: rows padded 4 in from its edge, each with an optional lead (an icon, or a theme's swatch) 8 before the label, a quiet detail at the row's end or under the label, and a check on the chosen one; groups under labels, separators between them, and arrows that scroll a long list. As a field it wears the text field's frame (parts/text-field): the label, the help and the issue mark.",
     "sources": {
@@ -428,12 +428,5 @@
             "egui's popup takes no keyboard focus: the trigger keeps it while the list is open, and the select holds the highlighted row, which the arrows, Home, End and typing move and Enter or Space chooses. AccessKit has an active descendant, but egui gives a widget no way to name one, so a screen reader hears a row only as the pointer or a press reaches it. The list opens on a press's release (egui's toggle) and is laid out unseen in the frame it opens, so it shows a frame after the press (proposal f17)."
         ]
     },
-    "drift": [
-        {
-            "renderer": "sokkel-gpui",
-            "what": "alignItemWithTrigger",
-            "spec": "options.alignItemWithTrigger: the list opens with the chosen row over the trigger.",
-            "today": "As of 07075b4, the list always opens under its trigger."
-        }
-    ]
+    "drift": []
 }

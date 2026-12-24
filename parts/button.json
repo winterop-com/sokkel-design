@@ -15,7 +15,7 @@
             "as_of": "1e1f151",
             "note": "Every variant and state, icon buttons, inGroup; one row at every size (xs, sm, md, lg) with the edge glyphs and the focus ring beside its ends; square (Button::square) for an icon alone, as an icon button always is; href (Button::href) drawn as the button, Enter alone following it (Button::follows, the address for the app) and its address in the status line, the shut button with reason or busy."
         },
-        "sokkel-gpui": {"state": "partial", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "23f1dd5"}
     },
     "summary": "A button: words, an icon and words, or an icon alone named by its label. A button that cannot act says why; a busy one keeps its place and its focus.",
     "sources": {
@@ -368,12 +368,5 @@
             "egui gives a widget the focus on a press too and does not say how the focus came, so the library remembers whether the last press was a key's or the pointer's and draws the ring only after a key; a focus the app gives before anything is pressed shows it, as a browser does (proposal f47)."
         ]
     },
-    "drift": [
-        {
-            "renderer": "sokkel-gpui",
-            "what": "href",
-            "spec": "options.href: a link drawn as a button, which a screen reader names a link.",
-            "today": "As of 07075b4, no href: a button takes a press alone, and the app opens the address."
-        }
-    ]
+    "drift": []
 }

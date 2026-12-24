@@ -285,7 +285,7 @@ their opaque forms; sokkel-gpui reads `paints` and blends them itself.
 | sokkel-egui | `make tokens-check` (exists) | The embedded resolved file is not the contract's |
 | sokkel-egui | `tests/parts.rs` (new) | A widget's measured size, state paint or key handling is not the spec's |
 | sokkel-tui | `make tokens-check` (exists) | The embedded resolved file is not the contract's at the pinned commit |
-| sokkel-gpui | none yet: `make tokens` copies the resolved file and the catalog from a checkout beside it | Nothing fails when its copy is behind the contract |
+| sokkel-gpui | `make tokens-check` (CI) | The embedded resolved file or the English words are not those on this repository's main |
 | Every renderer | Specimens | Nothing fails automatically. The side-by-side page shows each pair for the eye |
 
 **How a change flows.** A token changes in sokkel-ui's `tokens.json` (until 1.0, see D1), and a

@@ -15,7 +15,7 @@
             "as_of": "f137bfe",
             "note": "As proposal c11 reads it: one stop, the arrows choosing; the radio is status-dot chosen and grid-dot not, glyphs.json having no radio."
         },
-        "sokkel-gpui": {"state": "partial", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "23f1dd5"}
     },
     "summary": "Pick one of a few choices, each a row with its radio, its name and a line saying what choosing it means. The whole row is pressable and the chosen one is filled, so the choice reads at a glance where a bare radio would be easy to miss.",
     "sources": {
@@ -114,12 +114,5 @@
             "readOnly is Base UI's RadioGroup readOnly, which sets aria-readonly and data-readonly on the group and keeps a press, the arrows and Space from choosing."
         ]
     },
-    "drift": [
-        {
-            "renderer": "sokkel-gpui",
-            "what": "readOnly said",
-            "spec": "options.readOnly: the list says it is read only to assistive technology.",
-            "today": "As of 07075b4, a press, the arrows and Space leave the choice as it is, but nothing tells a screen reader so."
-        }
-    ]
+    "drift": []
 }
