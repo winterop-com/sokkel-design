@@ -52,3 +52,4 @@ a column after it, on the next row where they do not fit (sokkel-tui's proposal 
   terminal-foreground and the role plain in quote-slide.base.rest.credit a column after it, on the
   next row where the two do not fit; 20 px apart and centered from top to bottom. The mark is its
   own until glyphs.json holds one.
+- sokkel-gpui, as of 07075b4: built.

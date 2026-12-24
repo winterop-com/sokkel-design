@@ -98,3 +98,9 @@ cell last reached, and the tabs one, the current tab, the arrows walking them an
 first and the last; a cell's or a tab's focus outline drawn inside it in ring at focus-ring-offset.
 The data set is in the crate, so no loading or failed state is drawn.
 
+## Where sokkel-gpui differs today
+
+As of 07075b4: built.
+
+- The emoji are in the crate, so nothing loads and nothing fails.
+- The app keeps the recent emoji and the skin tone between runs (EmojiMemory), as gpui has no store.

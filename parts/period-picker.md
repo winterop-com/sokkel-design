@@ -96,3 +96,10 @@ the catalog (PeriodWords).
 
 sokkel-tui, as of f137bfe: built. As its cells note says; the typed input's issue is said once the
 text is not empty (c12).
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- The typed input's place: in a field, the field's help stands between the select and the typed
+  input.

@@ -73,3 +73,4 @@ Side padding 1 column, tiles 1 column apart. Its corners square: a cell grid rou
   the first or the last row. Every word is a field of CallStageWords.
 - sokkel-tui, as of 7a57efe: built. In sixteen colors the stage and the call bar wear the dark scheme
   (colorDepth.ansi16.darkScheme), so the bar stays dark in a light terminal.
+- sokkel-gpui, as of 07075b4: built.

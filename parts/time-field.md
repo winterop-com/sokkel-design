@@ -97,3 +97,11 @@ start.
   stays on the input or the pick button (proposal f22).
 - sokkel-tui, as of f137bfe: built. As its cells note says, the zone a column before the buttons; Down
   opens the list (c12).
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- A shut field's name and reason: the tooltip shows the reason, but the keyboard stop around the
+  field has neither a role nor a name, so a screen reader that lands on it hears neither the label
+  nor the reason.

@@ -86,3 +86,5 @@ the view's direction (proposal c55).
   degrees a column across and 30 a row up and down, short of the poles, counted from the turn the
   press found and handed out (GizmoEvent::Turn) for the app to give back as orientation with the
   view persp.
+- sokkel-gpui, as of 07075b4: partial. The view said as it changes: gpui has no live region: the
+  words stand on an element of the status role, which a screen reader does not say by itself.

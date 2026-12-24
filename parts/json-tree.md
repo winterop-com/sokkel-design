@@ -71,3 +71,9 @@ and `focus-ring-end` in `ring` beside a node or the step. Density changes nothin
   step underlines in `primary-ink`; the step names itself as a button. Words from the catalog
   (`jsonTree.*`) unless given (`JsonTreeWords`).
 - sokkel-tui, as of f137bfe: built. As its cells note says.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: built.
+
+- A long string wraps at its words.

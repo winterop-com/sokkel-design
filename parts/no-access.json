@@ -14,7 +14,8 @@
             "state": "missing",
             "as_of": "042d86b",
             "note": "No no-access screen; an app draws its own outside the shell."
-        }
+        },
+        "sokkel-gpui": {"state": "partial", "as_of": "07075b4"}
     },
     "summary": "The full-window screen for an account that is signed in but cannot use the app, drawn outside the shell: the app's bar with its mark and name, and under it, centered in a column 448 wide at most, an icon over the title (No access) and the reason why, a card saying who is signed in, and a row with Sign out and the app's own way on, such as asking for access or a form. The row is the card's width, so an action that takes the full width (a form) is as wide as the card, with Sign out under it.",
     "sources": {
@@ -23,6 +24,10 @@
             "packages/core/src/components/NoAccess.shared.ts",
             "packages/core/src/components/AppBar.tsx",
             "packages/core/src/components/ui/button.tsx"
+        ],
+        "sokkel-gpui": [
+            "crates/core/src/widgets/frame/no_access.rs (NoAccess)",
+            "examples/storybook/src/stories/frame/screens.rs (no access)"
         ]
     },
     "anatomy": {
@@ -146,7 +151,14 @@
             "AppBar draws the bar with palette false and the name as a trail of one crumb; with desktop it is a window drag region."
         ]
     },
-    "drift": [],
+    "drift": [
+        {
+            "renderer": "sokkel-gpui",
+            "what": "desktop",
+            "spec": "options.desktop: in a desktop window the top bar drags the window and leaves room for its buttons.",
+            "today": "As of 07075b4, no desktop option: the screen's top bar neither moves the window nor leaves room for the traffic lights."
+        }
+    ],
     "cells": {
         "padX": 2,
         "gap": 1,

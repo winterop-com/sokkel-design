@@ -356,7 +356,7 @@ function home() {
         ['tokens.html', 'Tokens', 'Every theme in light and dark: colors, type, spacing, corners, elevations, motion.'],
         ['parts/index.html', 'Parts and patterns', 'One spec per part: anatomy, options, sizes, states, paints, keys and words, and how far each renderer has built it.'],
         ['cells.html', 'Cells', 'For a renderer in a terminal: the grid in columns, color depths, text roles and glyphs.'],
-        ['specimens.html', 'Specimens', 'The story paths both renderers draw, compared by eye.'],
+        ['specimens.html', 'Specimens', 'The story paths the renderers draw, compared by eye.'],
         ['open-questions.html', 'Open questions', 'The decisions taken and the findings that still need a call.'],
         ['changelog.html', 'Changelog', 'What each contract version changed, part by part.'],
     ]

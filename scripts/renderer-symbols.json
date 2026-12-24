@@ -45,5 +45,6 @@
             "symbols": ["Arranged"],
             "reason": "The arranged grid's tools a panel's head draws; the app keeps the layout."
         }
-    }
+    },
+    "sokkel-gpui": {"dropdown-menu": {"symbols": ["Menu"], "reason": "The widget is Menu, with MenuItem for its rows."}}
 }

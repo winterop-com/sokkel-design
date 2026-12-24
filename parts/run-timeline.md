@@ -103,3 +103,11 @@ puts the runs back.
 
 In sixteen colors the chosen lane draws no wash, its start edge carrying the choice, so its runs
 keep their states' colors (colorDepth.ansi16.stateWash).
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- A shift said: gpui has no live region: the shift is told to the app, and words.shifted is not
+  said.
+- gpui does not tell a finger from a pointer, so a finger drags at once, with no hold before it.

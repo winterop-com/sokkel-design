@@ -137,3 +137,9 @@ the closed trigger chooses. The trigger keeps the focus while the select holds t
 ## Where sokkel-tui differs today
 
 Built as of 64f4b19, with swatches, details and `alignItemWithTrigger`.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- `alignItemWithTrigger`: the list always opens under its trigger.

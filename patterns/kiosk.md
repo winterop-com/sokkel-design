@@ -138,3 +138,4 @@ The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (o
   with the blank row before it and the padding under it on the frame's ground, a column narrower
   than the room, while the rest scrolls behind it; `KioskState::at`, `shown`, `foot` and `reveal`
   account for it.
+- sokkel-gpui, as of 07075b4: missing.

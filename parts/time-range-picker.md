@@ -94,3 +94,9 @@ words are built. Left:
 
 Built as of a68d7cd: read in cells as its proposals c130 to c133 say. See `renderers` in
 [`time-range-picker.json`](time-range-picker.json).
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- Loading: no loading state: the calendar is in the crate and always drawn.

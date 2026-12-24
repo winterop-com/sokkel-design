@@ -79,3 +79,4 @@ Pieces 1 column apart. Glyphs: `status-dot`, `arrow-up-right`. An unfoldable who
   address.
 - sokkel-tui, as of c927669: built. As its cells note says: times two columns apart, a focused link's
   ring in ring, arrow-up-right.
+- sokkel-gpui, as of 07075b4: built.

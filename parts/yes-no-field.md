@@ -68,3 +68,11 @@ before its word) follow after a gap of 1.
   order with Clear shut; reason.
 - sokkel-tui, as of f137bfe: built. As its cells note says; disabled, the answer is told by its bold
   alone, the chosen option having no faded form (c12).
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- A shut field's name and reason: the tooltip shows the reason, but the keyboard stop around the
+  field has neither a role nor a name, so a screen reader that lands on it hears neither the label
+  nor the reason.

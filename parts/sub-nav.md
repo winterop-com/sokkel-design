@@ -120,3 +120,9 @@ Built as of ed5558c: the title, actions and `from`, the edge with its line, keys
 
 Built as of ce4d82d: read in cells as its proposal c126 says. See `renderers` in
 [`sub-nav.json`](sub-nav.json).
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- A fold said: gpui has no live region: neither word is said.

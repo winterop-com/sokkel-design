@@ -80,3 +80,4 @@ Sources: sokkel-ui `packages/core/src/components/ItemCard.tsx`, `packages/core/s
 - sokkel-egui: As of fc9d27e: Always a control; no titleLines cap or hover text; no media, icon tile, menu or href; selected is a 2px stroke with no check; the status one line and the description not capped; facts split the width equally rather than fitting columns of at least 80.
 - sokkel-tui, as of f137bfe: built. As proposal c13 reads it: selected the edge in primary, keyboard
   focus the edge in ring, the menu a stop of its own.
+- sokkel-gpui, as of 07075b4: built.

@@ -62,3 +62,4 @@ after panel and the arrow keep their places undrawn (sokkel-tui's proposal c110)
   a column of bar-levels' half block in comparison-slide.base.rest.bar; before it is revealed
   (revealed, else the deck slide's second step) the after panel and the arrow undrawn, their places
   kept; words before and after (ComparisonSlideWords).
+- sokkel-gpui, as of 07075b4: built.

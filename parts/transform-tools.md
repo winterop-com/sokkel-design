@@ -79,3 +79,4 @@ character typed (proposal c51).
   focus along it, wrapping, Enter or Space picks.
 - sokkel-tui, as of 3c101e9: built. In the scene crate: three-column toggles down or across, keys Q
   W E R.
+- sokkel-gpui, as of 07075b4: built.

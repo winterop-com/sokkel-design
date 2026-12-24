@@ -109,3 +109,10 @@ trims and snap with the card and landing, drops, zoom and fit, narrow headers an
 As of ad6784e, built, as the cells note says (open questions, C27), with no differences. The icons
 are drawn in their Unicode or ASCII forms, as every sokkel-tui icon is, since it has no Nerd Font
 set yet.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- What a change did, said: gpui has no live region: the change is told to the app through its
+  callbacks, and none of these words is said.

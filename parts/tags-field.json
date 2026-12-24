@@ -10,7 +10,8 @@
             "state": "built",
             "as_of": "e14b359",
             "note": "The field frame wrapping its chips and input to more rows; the suggestions a box under it."
-        }
+        },
+        "sokkel-gpui": {"state": "partial", "as_of": "07075b4"}
     },
     "summary": "Several short values typed into one field, each a chip: Enter or a comma adds one, Backspace in an empty input takes the last off, and suggestions are offered as the viewer types.",
     "sources": {
@@ -18,6 +19,10 @@
             "packages/core/src/components/TagsField.tsx",
             "packages/core/src/components/Chip.tsx",
             "packages/core/src/components/Field.tsx"
+        ],
+        "sokkel-gpui": [
+            "crates/core/src/widgets/values/tags_field.rs (TagsField)",
+            "examples/storybook/src/stories/values/tags.rs (Tags field)"
         ]
     },
     "anatomy": {
@@ -138,7 +143,14 @@
             "The suggestions are a list in the field's own box, not a portal, on layer-popover (z-popover), in the popup look of lib/popup; the input keeps focus and names the marked row (aria-activedescendant)."
         ]
     },
-    "drift": [],
+    "drift": [
+        {
+            "renderer": "sokkel-gpui",
+            "what": "a shut field's name and reason",
+            "spec": "options.reason: the field shut for a reason stays in the tab order as one group named by its label, and says the reason.",
+            "today": "As of 07075b4, the tooltip shows the reason, but the keyboard stop around the field has neither a role nor a name, so a screen reader that lands on it hears neither the label nor the reason."
+        }
+    ],
     "cells": {
         "padX": 1,
         "gap": 1,

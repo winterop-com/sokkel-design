@@ -119,3 +119,10 @@ drag carrying the panel live over the others; the size menu a dropdown of the wi
 offers, the panel's own chosen, lined up at the tool's end; a narrow head giving the stale mark, the
 actions and the tools a second row, the panel's own tools left out first; none of them in the
 expanded dialog.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- A move said: gpui has no live region: the words stand on an element of the status role, which a
+  screen reader does not say by itself.

@@ -161,3 +161,11 @@ invalid ring (`invalid-ring`, `invalid-ring-width`) on focus only, in both schem
 Built as of 248f24e: the frame, the issue mark and its popover, multiline, `inRow`, busy (its spinner
 in `text-field.base.rest.spinner`, Enter and Escape calling nothing until it is done) and read only.
 A masked control is parts/secret-field's.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- A shut field's name and reason: the tooltip shows the reason, but the keyboard stop around the
+  field has neither a role nor a name, so a screen reader that lands on it hears neither the label
+  nor the reason.

@@ -103,3 +103,11 @@ open column 12 apart; the 500 ms motion, stilled when motion is off, and the swi
 by words.region, F6 to the newest toast, Tab and Escape, priority (high is an alert dialog), timers
 held on hover and focus. A high priority toast is also said through a hidden alert, its title then
 its description, while the focus is outside the toasts.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- Announced: gpui has no live region: a toast is read once F6 or the pointer reaches it, and nothing
+  says it as it arrives.
+- It is swiped away with the pointer, down or toward the end, as gpui tells no finger from it.

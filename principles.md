@@ -1,7 +1,7 @@
 # Principles
 
 These are the rules every renderer keeps, whatever its toolkit: sokkel-ui (React), sokkel-egui
-(egui) and sokkel-tui (ratatui, in a terminal). They are lifted from sokkel-ui's
+(egui), sokkel-tui (ratatui, in a terminal) and sokkel-gpui (gpui). They are lifted from sokkel-ui's
 `AGENTS.md` and `docs/plan.md` and rewritten for any renderer. Each one gives the rule, why it holds,
 and how a renderer honors it.
 
@@ -279,9 +279,9 @@ drawer and the dialogs; the page keeps its rows and its place (patterns/shell's 
 `callBar.leave`), and its English is an ICU MessageFormat string in sokkel-ui's catalogs, which the
 contract carries as `messages/en.json` at the pinned commit. Each spec's `messages` names the id
 and the English of each of its words. Renderers key their strings by these ids and read the same
-ICU catalogs, an app's translation spread over the English one, so one translation serves all
-three. A word a part takes from another part keeps that part's id (`field.required`), so it is
-translated once. A word the app gives a part stands over the catalog's; where a renderer cannot
+ICU catalogs, an app's translation spread over the English one, so one translation serves
+every renderer. A word a part takes from another part keeps that part's id (`field.required`), so it
+is translated once. A word the app gives a part stands over the catalog's; where a renderer cannot
 tell a word the app gave from the English default it holds (a words struct filled with English),
 a word still at its English default is read from the catalog (sokkel-egui's proposal f87). **Why.** An app that ships in another language translates the library once, not
 once per renderer, and a renderer's words cannot drift from the web's. **Renderer.** sokkel-ui
@@ -289,6 +289,8 @@ resolves words through `LocaleProvider` and `useWords` (a part's own `words`, th
 then English). sokkel-egui and sokkel-tui look each word up by its id in the catalog the app gives,
 falling back to `messages/en.json`, and format it with an ICU MessageFormat library in the app's
 locale (plurals by the locale's rules, `{count, number}` grouped as the locale groups).
+sokkel-gpui looks them up the same way and does not format them by locale yet: a plural knows `=n`,
+`one` and `other`, and numbers and days inside a message are written as American English writes them.
 
 ### 25. A native renderer reaches the same meaning its own way
 
@@ -304,6 +306,6 @@ late; its own story paths. Never allowed: showing a reader fewer words or states
 with less: what a screen reader hears, a keyboard stop, a word or a state the spec names. Those
 stay drift, and the part stays partial for that renderer until they are drawn. **Why.** A contract
 that asked every renderer to work as a browser does would hold native renderers to what their
-platform cannot do; one that let them leave out what a reader needs would let three renderers mean
-three things. **Renderer.** Read the allowance in the part's text before calling a difference
+platform cannot do; one that let them leave out what a reader needs would let the renderers mean
+different things. **Renderer.** Read the allowance in the part's text before calling a difference
 drift; a difference the text does not allow is drift, recorded with what is drawn today.

@@ -332,3 +332,14 @@ Mod+. folds the block at the caret and Mod+Shift+. unfolds it; Mod+Alt+. folds e
 Mod+Alt+Shift+. unfolds them (`FOLD_KEYS` in `CodeEditor.tsx`). CodeMirror's bracket keys,
 Ctrl+Shift+[ and ] and Ctrl+Alt+[ and ], stay as the second keys, as principle 17 asks of a part that
 offers a bracket.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- `doc`: not built: each editor has a text and a history of its own.
+- `phrases`: the words of the find bar are always English.
+- Mod+Alt+G: no key goes to a line, as macOS keeps the chord; the app calls reveal.
+- Markdown's strong words and headings are not bold, as a style in gpui-base's editor cannot change
+  the face.
+- With the line numbers off, a line with a problem has no dot, as the gutter goes with them.

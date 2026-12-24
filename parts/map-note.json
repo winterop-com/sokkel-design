@@ -14,10 +14,14 @@
             "state": "built",
             "as_of": "d7c4a6c",
             "note": "As its cells note reads it (c73): in its corner, one row a line of its words wrapping at the map's width less two columns, a column of pad across, the app's icon a column before the words, on the note's flat ground with its ring as the one-row edge down every row; no shadow. Its words are said by the app's own means."
-        }
+        },
+        "sokkel-gpui": {"state": "partial", "as_of": "07075b4"}
     },
     "summary": "A short instruction or state over a map, in a corner: on the card's ground with the shadow the map's own controls have, so it reads over any basemap, and announced as a status as it changes. A note under the map, out of the way, is the map's own notes.",
-    "sources": {"sokkel-ui": ["packages/maps/src/MapNote.tsx"]},
+    "sources": {
+        "sokkel-ui": ["packages/maps/src/MapNote.tsx"],
+        "sokkel-gpui": ["crates/maps/src/note.rs (MapNote)", "examples/storybook/src/stories/maps/tools.rs (Map tools)"]
+    },
     "anatomy": {
         "note": "A box in its corner, the top left by default: card ground, rounded by radius-control, padded 8 across and 4 down, the surface's elevation and a 1 ring in foreground at 10 percent; the app's words in text.xs in card-foreground, wrapping.",
         "icon": "The app's mark before the words, 14 square in muted-foreground, 6 apart; hidden from a screen reader."
@@ -68,5 +72,12 @@
             "role=status, so a screen reader says the note as it changes; portalled into the corner's stack, under what stands there before it."
         ]
     },
-    "drift": []
+    "drift": [
+        {
+            "renderer": "sokkel-gpui",
+            "what": "announced as it changes",
+            "spec": "summary: the note is announced as a status as it changes.",
+            "today": "As of 07075b4, gpui has no live region: the words stand on an element of the status role, which a screen reader does not say by itself."
+        }
+    ]
 }

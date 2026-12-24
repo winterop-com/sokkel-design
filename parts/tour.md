@@ -52,3 +52,4 @@ Sources: sokkel-ui `packages/core/src/components/Tour.tsx`, `packages/core/src/c
 - sokkel-egui: built as of f75a8a6.
 - sokkel-tui, as of f137bfe: built. As proposal c15 reads it: the dim the layers' scrim, the spotlight
   a box in primary round the target, the card 38 columns; Tab moves between its buttons.
+- sokkel-gpui, as of 07075b4: built.

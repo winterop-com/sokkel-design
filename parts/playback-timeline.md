@@ -86,3 +86,4 @@ Sources: sokkel-ui `packages/core/src/components/PlaybackTimeline.tsx`, `package
   rows of spark-levels; the zone is an offset from UTC. Shift with an arrow moves the playhead a
   tick's step where the terminal reports it; PageUp, PageDown, Home and End are the spec's own (ten
   steps, the start, live), so by the cell rule the tick is Shift with the arrow alone.
+- sokkel-gpui, as of 07075b4: built.

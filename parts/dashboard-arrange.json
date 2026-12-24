@@ -14,7 +14,8 @@
             "state": "partial",
             "as_of": "86b0984",
             "note": "Arranged hands each DashboardPanel's head the arranged grid's tools as dashboard-panel's cells note reads them (C35): the grip, configure where the app gives it, the size menu and remove, the grip moving its panel a place on the arrows and on , and ., ArrangeWords::moved said in the status line, a press and drag carrying it live over the others (arranged_step, arranged_drag). While arranging, place_outline draws each place as a dashed box over the panel's own edge in the outline's paint, a carried place faded whole; WidgetPalette's one-row chips over the grid add a widget at the end on Enter, pick it up on Space and carry it on a drag, Add {widget} said in the status line; EndZone stands three dashed rows after the last panel, in primary while aimed; aim_line draws the landing line beside the panel aimed at. Enter or Space on a grip picks the panel up (ArrangeCarry, PanelEvent::Lift), the arrows move the aim, Space or Enter puts it down with ArrangeWords::moved said and Escape puts it back. DashboardEdit keeps the edits in a draft behind Edit; while editing, Reset (shut with isDefault while the layout is the default), Cancel and Done stand as the page header's buttons (DashboardEdit::actions), and Done gives back the draft only where it differs. Read in cells as sokkel-tui's proposals c124 and c125 say. What drift names is left."
-        }
+        },
+        "sokkel-gpui": {"state": "partial", "as_of": "07075b4"}
     },
     "summary": "A dashboard whose panels the reader arranges, and its edit mode. While arranging, every panel stands in a dashed outline and its head holds the arranged grid's tools (dashboard-panel's anatomy): a grip that drags it, a configure button where the app gives one, a menu of the widths the grid offers and remove. A dragged panel fades in its place under a card of its name that follows the pointer, and a line at a panel's side shows where it lands. With the grip focused the arrows move the panel a place, said to a screen reader, and Enter or Space picks it up to carry. A palette of widgets above the grid adds a panel where one is dropped, or at the end when pressed, and a dashed place after the last panel takes a drop at the end. Every change comes back as the layout, an order of id and span to keep. Edit mode holds the changes in a draft behind the page's Edit button: Done keeps them, Cancel throws them away and Reset puts the dashboard as it comes in the draft.",
     "sources": {
@@ -26,6 +27,10 @@
             "packages/core/src/components/dashboard/panel-tools.tsx",
             "packages/core/src/components/DragDrop.tsx",
             "packages/core/src/components/DragSource.tsx"
+        ],
+        "sokkel-gpui": [
+            "crates/charts/src/dashboard/arrange.rs (DashboardArrange)",
+            "examples/storybook/src/stories/charts/dashboard.rs (Dashboard arrange)"
         ]
     },
     "anatomy": {
@@ -311,6 +316,18 @@
             "what": "the drag preview",
             "spec": "preview: a card of the panel's size and name follows the pointer while a panel is dragged, its place at 40 percent.",
             "today": "As of 86b0984, a pointer drag on a grip still moves the panel live over the others (C35) and draws no preview card."
+        },
+        {
+            "renderer": "sokkel-gpui",
+            "what": "the drag preview",
+            "spec": "preview: a card of the panel's size and name follows the pointer while a panel is dragged.",
+            "today": "As of 07075b4, a card of the panel's name follows the pointer, not of its size."
+        },
+        {
+            "renderer": "sokkel-gpui",
+            "what": "a move said",
+            "spec": "anatomy.announcement: words.moved is said to a screen reader after a keyboard move.",
+            "today": "As of 07075b4, gpui has no live region: the words stand on an element of the status role, which a screen reader does not say by itself."
         }
     ]
 }

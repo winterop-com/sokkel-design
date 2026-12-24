@@ -83,3 +83,6 @@ picked keeps the alpha the value had. One row at `xs`, `sm` and `md` (proposal c
   PageUp and PageDown step a tenth. Alpha as #rrggbbaa (c62): the percent after the hex, an alpha
   row in the picker, the swatch drawn whole, as a checkerboard would mix colors; the sizes xs, sm
   and md, one row each.
+- sokkel-gpui, as of 07075b4: partial. A shut field's name and reason: the tooltip shows the reason,
+  but the keyboard stop around the field has neither a role nor a name, so a screen reader that
+  lands on it hears neither the label nor the reason.

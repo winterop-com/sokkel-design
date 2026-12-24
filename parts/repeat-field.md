@@ -111,3 +111,6 @@ Its select, number and date fields are those parts' cells. The number field's st
 - sokkel-tui, as of 248f24e: built. The end words: endsCount, endsUntil, lastDay and withEnd. The
   phrases in repeatField.*'s en-US words: Every year on December 3, March 3, 2027, and weekdays
   listed with a comma before and (Monday, Wednesday, and Friday).
+- sokkel-gpui, as of 07075b4: partial. The rule said as it changes: gpui has no live region: the
+  words stand on an element of the status role, which a screen reader does not say by itself. The
+  weekdays in the rule are joined with an English "and", as no message holds a list.

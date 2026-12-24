@@ -103,3 +103,11 @@ following, Space or Enter picks it up and puts it down, Escape puts it back; a p
 picks it up and a drag over another row's box moves it there. As proposal c13 reads the sortable
 grid: no 40 percent lift, the held row moving through the group with its box edged in ring; the
 grip's name and each move (Item 2 moved to 1 of 3) said in the status line.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- Why a move is shut: the reason shows in the tooltip and is not in what the button tells a screen
+  reader.
+- The other rows move aside at once, without a glide.

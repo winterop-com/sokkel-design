@@ -94,3 +94,4 @@ faded form. A terminal has no progressbar role: the count is what is read.
   `progressCountChars`.
 - sokkel-egui, as of 9938192: missing.
 - sokkel-tui, as of 042d86b: missing.
+- sokkel-gpui, as of 07075b4: built.

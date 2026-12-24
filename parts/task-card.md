@@ -79,3 +79,4 @@ Sources: sokkel-ui `packages/core/src/components/TaskCard.tsx`, `packages/core/s
   index.json's statuses on card's flatOn ground, pending chip.status-pending and executing
   chip.status-running, paused, done and failed their tones', with the state's status dot before its
   word (Chip::dot), executing's dot drawn still (principle 21).
+- sokkel-gpui, as of 07075b4: built.

@@ -107,3 +107,10 @@ terminal draws it. Under the pointer the row is on hover's flat ground; the crit
 
 - sokkel-egui, as of ed5558c: built. `Checkbox` with `field()`, and `checkbox_list` for the list.
 - sokkel-tui, as of 4ecc77c: built, in cells.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- The reason as a description: the reason shows in the tooltip on hover and focus and is not in what
+  the box tells a screen reader.

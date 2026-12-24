@@ -92,3 +92,11 @@ from outside; Alt+ArrowDown opening the calendar, and the calendar's keys (the a
 PageDown, Home, End, Enter, Space, and Escape closing it with the focus on the pick button) taken by
 the field while the focus stays where it was (proposal f22). The calendar draws on the frame it
 opens, with no spinner (proposal f23).
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- A shut field's name and reason: the tooltip shows the reason, but the keyboard stop around the
+  field has neither a role nor a name, so a screen reader that lands on it hears neither the label
+  nor the reason.

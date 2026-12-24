@@ -66,3 +66,4 @@ Sources: sokkel-ui `packages/core/src/components/IssueMark.tsx (IssueCount, ISSU
 - sokkel-tui, as of f137bfe: built. As proposal c11 reads it: between the figures the box's upright
   line in the face's edge (the warnings' 25 percent rule has no paint); the list a box on popover
   above the face.
+- sokkel-gpui, as of 07075b4: built.

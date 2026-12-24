@@ -14,7 +14,8 @@
             "state": "built",
             "as_of": "b0432de",
             "note": "Switch and SwitchField as this spec's cells read them (proposal c46): the track in columns with the thumb a status-dot at its end, without color the dot and rule, focus-ring glyphs beside it, shut on muted and faint; the row's label, the note a column on in faint, the switch at the row's end, a press anywhere on the row turning it, explain said in the status line while it has focus, a reason on a row under the label in muted-foreground; an issue's mark after the switch for a schema form's boolean. The label wraps onto the rows under it where it does not fit before the switch, the note after its last line or under it, the reason wrapping on the rows under the label (SwitchField::rows); the switch centered down the rows as sokkel-ui centers it, a press anywhere on them turning it; given fewer rows than it takes (the schema form's grid gives one) the last row is cut with the ellipsis. Shut or disabled, the label keeps its ink; the track alone says it cannot be turned."
-        }
+        },
+        "sokkel-gpui": {"state": "partial", "as_of": "07075b4"}
     },
     "summary": "An on/off setting: its label and the switch at the row's end. The whole row is the label, so a press anywhere on it turns the switch. What it does, where the label alone does not say, is a help mark beside the label whose words show on hover or focus, rather than a line under it; a short note such as default can follow the label. A reason turns the switch off and says why in a line under the label, where it is read without hovering. The switch itself is the one every part draws, bare where a row of properties or a toolbar names it, at md or sm.",
     "sources": {
@@ -26,7 +27,11 @@
             "src/stories/primitives/Switch.stories.tsx"
         ],
         "sokkel-egui": ["crates/core/src/widgets/fields.rs", "crates/core/src/widgets/switch.rs"],
-        "sokkel-tui": ["crates/core/src/switch.rs"]
+        "sokkel-tui": ["crates/core/src/switch.rs"],
+        "sokkel-gpui": [
+            "crates/core/src/widgets/values/switch.rs (SwitchField, Switch)",
+            "examples/storybook/src/stories/values/checks.rs (Switch field)"
+        ]
     },
     "anatomy": {
         "row": "The field, the whole of it its label, so a press anywhere on it turns the switch: the words at its start and the switch at its end, 16 apart at least, centered down the row; at least density.control tall, as wide as its room.",
@@ -185,5 +190,13 @@
             "The switch is Base UI's Switch (primitives/switch), a span with role switch and a hidden input; it takes aria-invalid for the invalid state, and readOnly, which keeps a press from turning it and has no look of its own.",
             "The help mark is a button inside the label, so a press on it does not turn the switch."
         ]
-    }
+    },
+    "drift": [
+        {
+            "renderer": "sokkel-gpui",
+            "what": "the reason as a description",
+            "spec": "anatomy.reason: the reason is the switch's description to a screen reader.",
+            "today": "As of 07075b4, the reason is drawn under the label as text of its own and is not in what the switch tells a screen reader."
+        }
+    ]
 }

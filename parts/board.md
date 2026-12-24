@@ -126,3 +126,9 @@ live region. A finger drags a card at once (proposal f68), and the keyboard carr
 
 sokkel-tui (9a69666) draws the board as its cells say: built. Its own: the right button on a card
 with a menu opens the menu, which the web's board does not name.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: built.
+
+- gpui does not tell a finger from a pointer, so a finger drags at once, with no hold before it.

@@ -67,3 +67,7 @@ the status slot is one row over the footer while a failure is said.
   five words and the keys, a box sized to its content at every width, paste and the pointer. A
   secret is parts/secret-field, masked with its Show and Hide reveal a stop of its own after the
   input (Enter or Space on it turns it, Enter in the input submits), read only while busy.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: missing.

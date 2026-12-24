@@ -67,3 +67,10 @@ the top bar while it shows, and no row while there is none.
 - sokkel-tui, as of f137bfe: built. One row as its cells note says: the tone's mark or the app's icon,
   the app's actions as sm outline buttons and the dismiss at the row's end, stops after the top bar's;
   its words by message id. Below 256 px the words are cut, not wrapped.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- Announced: gpui has no live region: the part has the role (alert or status) and is read when a
+  reader comes to it, but nothing says it as it appears.

@@ -69,6 +69,7 @@ pointer and 30 selected) and its edge (map-selection selected), keyed
   group selecting every zone and link naming the same thing, a press selecting the group; opacity
   whole above 0 and nothing at 0 (ZoneLayer::opacity); the glow and the halo not drawn (principle
   21); no fill in sixteen colors.
+- sokkel-gpui, as of 07075b4: built.
 
 ## Cells
 

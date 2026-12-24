@@ -102,3 +102,12 @@ it has focus. Sealed, the row is `key-round`, eight `mask` glyphs and the set wo
 - sokkel-tui, as of 248f24e: built. As its cells note says: the mask, the reveal, sealed with Replace
   and Cancel; Replace stands a column before the control's end, and setWhen is Set {when} with the
   app's relative time in its place (c12).
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- A shut field's name and reason: the tooltip shows the reason, but the keyboard stop around the
+  field has neither a role nor a name, so a screen reader that lands on it hears neither the label
+  nor the reason.
+- How long ago the secret was set is in the sentence, with no tooltip of the exact moment.

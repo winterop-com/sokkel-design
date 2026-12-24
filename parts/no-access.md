@@ -98,3 +98,5 @@ row of its own. The icon, the avatar and Sign out's icon are left out until `gly
 - sokkel-ui, as of ae0a646: built (preview), `NoAccess`.
 - sokkel-egui, as of 9938192: missing.
 - sokkel-tui, as of 042d86b: missing.
+- sokkel-gpui, as of 07075b4: partial. `desktop`: no desktop option: the screen's top bar neither
+  moves the window nor leaves room for the traffic lights.

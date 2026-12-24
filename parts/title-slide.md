@@ -45,3 +45,4 @@ to bottom (sokkel-tui's proposal c109).
   title bold in title-slide.base.rest.headline balanced over the frame, the subtitle plain in
   title-slide.base.rest.subtitle wrapped to four fifths of it, from the frame's start, 16 px apart
   and centered from top to bottom, on the stage's canvas.
+- sokkel-gpui, as of 07075b4: built.

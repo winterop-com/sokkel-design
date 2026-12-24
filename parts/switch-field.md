@@ -97,3 +97,10 @@ in `faint` (sixteen colors: as without color, in `faint`). From sokkel-tui's pro
 - sokkel-egui, as of ed5558c: built. `SwitchField` and `Switch`, said to a screen reader as a
   switch.
 - sokkel-tui, as of b0432de: built. As its cells read it, a long label and the reason wrapping.
+
+## Where sokkel-gpui differs today
+
+As of 07075b4: partial.
+
+- The reason as a description: the reason is drawn under the label as text of its own and is not in
+  what the switch tells a screen reader.
