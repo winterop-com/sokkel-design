@@ -11,7 +11,7 @@
             "note": "Drawn: the 896 by 704 box held to the window, the head with its close (and Back) at density.control-sm, a finger on a phone, the column with search, group titles and entries (a focus ring, the foreground under the pointer), the pane with headings, a section's lead and foot, and rows (trailing from 512, else below; notes; rules between), the footer, and the phone list and section with Back (phone_start); the search narrows the column to the sections with a match and the pane to the shown section's matching rows, held by the dialog or by the app (proposal f6); Reset to defaults asks through a ConfirmDialog over a nested shade, for the shown section or every setting (reset_scope); every word the spec names. Settings is open state the app holds, not a route, and going back is the app's back stack (proposal f49)."
         },
         "sokkel-tui": {"state": "built", "as_of": "64f4b19"},
-        "sokkel-gpui": {"state": "partial", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "23f1dd5"}
     },
     "summary": "An app's preferences as one large dialog over the page it was opened from, on its own route (principle 9): a head with the title and a close; the sections in a column under their group titles, with a search over every setting at its top; the shown section's rows beside it, scrolling on their own; and a footer with Reset to defaults for the shown section, a note that changes are kept as they are made, and Done. Below 768 it fills the screen, and the column is a list of sections to go into.",
     "sources": {
@@ -368,12 +368,5 @@
         ],
         "sokkel-gpui": ["Which section is open is the app's state; there is no route."]
     },
-    "drift": [
-        {
-            "renderer": "sokkel-gpui",
-            "what": "saved, announced",
-            "spec": "anatomy.saved: the footer's note is announced as a status.",
-            "today": "As of 07075b4, gpui has no live region: the words stand on an element of the status role, which a screen reader does not say by itself."
-        }
-    ]
+    "drift": []
 }

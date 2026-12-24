@@ -15,7 +15,7 @@
             "as_of": "f6995f7",
             "note": "As its cells note reads it (c56): its frame on canvas, corners square; ready, the whole box and the pointer in it handed to the app (SceneCanvas::scene_area, CanvasEvent::Pointer), the overlays over it; loading with the spinner and its word, unavailable in the spec's words, failed with Try again taking the stop; keyboard focus as focus-ring-start and focus-ring-end in its first and last columns (none by a press, reverse video without color); no overlays while not ready; the spec's keys (Q, W, E and R, F, Escape, the arrows with the picked name said in the status line, Enter). The scene, its grid, outline and handles and the camera are the app's in cells."
         },
-        "sokkel-gpui": {"state": "partial", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "23f1dd5"}
     },
     "summary": "A 3D viewport drawn by three.js, the one engine for every 3D scene: the app's objects on a ground grid, kept in step with the app's data by id, in the theme's colors. A click picks an object and a click on nothing clears the selection; the selected object wears a box and, with the move, rotate or scale tool, three.js's handles in world or local space, snapping on request. A drag on a handle tells the app on every frame and once at its end; a drag elsewhere turns the camera, a right drag pans and the wheel zooms. It draws only when something changes, and every frame while playing. The bars over it are viewport-overlay, with transform-tools, transform-space and axis-gizmo in them, which follow the canvas when given no value of their own. sokkel-ui's SceneCanvas, in the scene add-on.",
     "sources": {
@@ -298,12 +298,5 @@
             "The mouse, the wheel, a trackpad's pinch and the keys turn the camera; a finger does not."
         ]
     },
-    "drift": [
-        {
-            "renderer": "sokkel-gpui",
-            "what": "the object picked, said",
-            "spec": "anatomy.announcer: a polite live region says the name of the object an arrow key picked.",
-            "today": "As of 07075b4, gpui has no live region: the words stand on an element of the status role, which a screen reader does not say by itself."
-        }
-    ]
+    "drift": []
 }

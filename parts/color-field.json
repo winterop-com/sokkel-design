@@ -15,7 +15,7 @@
             "as_of": "c350c86",
             "note": "As proposal c12 reads it: the area and the hue as rows of words the arrows change (a gradient is a mix), the swatches eight to a row; Down opens the picker, PageUp and PageDown step a tenth. Alpha as #rrggbbaa (c62): the percent after the hex, an alpha row in the picker, the swatch drawn whole, as a checkerboard would mix colors; the sizes xs, sm and md, one row each."
         },
-        "sokkel-gpui": {"state": "partial", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "23f1dd5"}
     },
     "summary": "A color typed (six or three hex digits after #, or rgb(r, g, b)) or picked, kept as #rrggbb, or as #rrggbbaa with alpha: a field with a swatch of the color at its end that opens a picker of saturation and brightness, hue, alpha with alpha, and swatches.",
     "sources": {
@@ -168,12 +168,5 @@
         "glyphs": ["edge-start", "edge-end", "circle-alert", "triangle-alert", "focus-ring-start", "focus-ring-end"],
         "note": "rows counts the label and the control; bare, the control alone. The area and the hue are not written here yet. The frame and its bare form from sokkel-tui's proposal, section c46; alpha and the sizes from section c62."
     },
-    "drift": [
-        {
-            "renderer": "sokkel-gpui",
-            "what": "a shut field's name and reason",
-            "spec": "options.reason: the field shut for a reason stays in the tab order as one group named by its label, and says the reason.",
-            "today": "As of 07075b4, the tooltip shows the reason, but the keyboard stop around the field has neither a role nor a name, so a screen reader that lands on it hears neither the label nor the reason."
-        }
-    ]
+    "drift": []
 }

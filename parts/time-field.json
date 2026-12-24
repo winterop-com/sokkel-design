@@ -15,7 +15,7 @@
             "as_of": "f137bfe",
             "note": "As its cells note says, the zone a column before the buttons; Down opens the list (c12)."
         },
-        "sokkel-gpui": {"state": "partial", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "23f1dd5"}
     },
     "summary": "A time of day typed on a 24 or a 12-hour clock, with a list of times beside it to pick from. The value is a time on the wall clock with no zone, HH:mm (or HH:mm:ss with seconds), on either clock. 930, 9.30 and 9:30 pm all read, and what reads is written again in the field's clock once the field is left; text that is not a time makes the value null and is said by the issue mark once the field is left. A time outside min and max is kept and said at once, with an action that puts in the bound, and the list offers only the times between them, every step minutes. zone names the zone the time is read in after the input. An optional field that holds a time empties with a clear button. The label, help and issue mark are parts/text-field's: a form never changes height (principle 12).",
     "sources": {
@@ -375,12 +375,5 @@
             "egui's popup takes no focus: while the list is open the field takes its keys before the input reads them and moves a place of its own that the list rings, the focus staying where it was; a screen reader hears the ringed time as the list's option (proposal f22)."
         ]
     },
-    "drift": [
-        {
-            "renderer": "sokkel-gpui",
-            "what": "a shut field's name and reason",
-            "spec": "options.reason: the field shut for a reason stays in the tab order as one group named by its label, and says the reason.",
-            "today": "As of 07075b4, the tooltip shows the reason, but the keyboard stop around the field has neither a role nor a name, so a screen reader that lands on it hears neither the label nor the reason."
-        }
-    ]
+    "drift": []
 }

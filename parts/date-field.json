@@ -15,7 +15,7 @@
             "as_of": "f137bfe",
             "note": "As proposal c12 reads it: the pick is chevron-down (no calendar icon), Down opens the calendar, a shut day in faint; the month and weekday names are sokkel-tui's words, which the spec does not have."
         },
-        "sokkel-gpui": {"state": "partial", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "23f1dd5"}
     },
     "summary": "A date typed in one format, with a calendar beside it to pick from. The value is a day with no time and no zone, YYYY-MM-DD, whatever format the field is written in. What is typed is read by that format alone (a pasted ISO date always reads) and written in it again once the field is left; text that is not a date makes the value null and is said by the field's issue mark once the field is left. A date outside min and max is kept and said at once, with an action that puts in the bound, and the calendar offers none. An optional field that holds a date empties with a clear button. The field's label, help and issue mark are parts/text-field's: a form never changes height (principle 12).",
     "sources": {
@@ -371,12 +371,5 @@
             "The calendar is part of the library and draws on the frame it opens, so the spinner and the calendar's loading are never drawn. Whether they move to rendererSpecific.sokkel-ui is open (proposal f23)."
         ]
     },
-    "drift": [
-        {
-            "renderer": "sokkel-gpui",
-            "what": "a shut field's name and reason",
-            "spec": "options.reason: the field shut for a reason stays in the tab order as one group named by its label, and says the reason.",
-            "today": "As of 07075b4, the tooltip shows the reason, but the keyboard stop around the field has neither a role nor a name, so a screen reader that lands on it hears neither the label nor the reason."
-        }
-    ]
+    "drift": []
 }

@@ -15,7 +15,7 @@
             "as_of": "4ecc77c",
             "note": "CheckboxField, CheckboxList and the bare Checkbox (crates/core/src/checkbox_field.rs) as the cells note reads them: a column of padding either side; the box (checkbox-on in primary while ticked, checkbox-mixed in primary while indeterminate, checkbox-off in muted-foreground, three columns in ASCII), a column, then the label in the body role wrapping under itself and the description on the rows under it in the help role and muted-foreground; the dot (status-dot in the kind color, then a column); quiet in muted-foreground, crossed out as well while ticked with Quiet::Checked; the critical tone in a box of critical/30's flat edge a column in on critical/4's flat ground with no hover wash; hover's flat ground under the pointer; focus-ring-start and focus-ring-end in ring either side of the box. Disabled or shut: the box and the words in faint; a shut box (reason) stays a stop, Space, Enter and a press doing nothing, its reason said in the status line (CheckboxField::tip); a disabled one is passed over (is_stop). A press anywhere on its rows ticks it (CheckboxField::pointer, CheckboxList::pointer); the list's title one row in the label role, no row between fields. The bare box marked invalid in invalid's flat edge, its ring in invalid+focus's. On the gallery's checks sheet."
         },
-        "sokkel-gpui": {"state": "partial", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "23f1dd5"}
     },
     "summary": "A checkbox with its label beside it and, where the label alone does not say enough, a line under it. The whole row is the label, so a press anywhere on it ticks the box. A dot in a kind color can lead the label, for toggles that each stand for a colored thing such as a calendar, and the label can be quiet in one state: while unticked for such a toggle, while ticked and struck through for a step that is done. The critical tone frames the row for an acknowledgement a destructive step waits on. A reason shuts the box and says why, as a shut button does. A titled list groups the fields. The box itself is the checkbox every part draws, bare where a row or a cell names it.",
     "sources": {
@@ -223,12 +223,5 @@
             "CheckboxList is a fieldset whose legend is its title."
         ]
     },
-    "drift": [
-        {
-            "renderer": "sokkel-gpui",
-            "what": "the reason as a description",
-            "spec": "options.reason: the reason is the box's description to a screen reader.",
-            "today": "As of 07075b4, the reason shows in the tooltip on hover and focus and is not in what the box tells a screen reader."
-        }
-    ]
+    "drift": []
 }

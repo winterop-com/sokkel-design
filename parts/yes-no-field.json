@@ -15,7 +15,7 @@
             "as_of": "f137bfe",
             "note": "As its cells note says; disabled, the answer is told by its bold alone, the chosen option having no faded form (c12)."
         },
-        "sokkel-gpui": {"state": "partial", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "23f1dd5"}
     },
     "summary": "A question answered yes or no that may also be left unanswered: Yes and No side by side, neither chosen until one is, and Clear beside them once answered, which takes the answer back, so an optional question never has to keep a No it was not given. While unanswered it says so. A required question has no Clear, and yesOnly offers Yes alone, for a question that keeps no No. The label, help and issue mark are parts/text-field's: a form never changes height (principle 12).",
     "sources": {
@@ -256,12 +256,5 @@
             "The issue mark is placed at the end of the row holding the choice, which keeps 36 at its end for it."
         ]
     },
-    "drift": [
-        {
-            "renderer": "sokkel-gpui",
-            "what": "a shut field's name and reason",
-            "spec": "options.reason: the field shut for a reason stays in the tab order as one group named by its label, and says the reason.",
-            "today": "As of 07075b4, the tooltip shows the reason, but the keyboard stop around the field has neither a role nor a name, so a screen reader that lands on it hears neither the label nor the reason."
-        }
-    ]
+    "drift": []
 }
