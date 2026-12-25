@@ -13,6 +13,10 @@ own (D4); a change to a part is a line here under its name.
   `onBack`), and the app's own order (`filter` `given`). sokkel-gpui draws it; the others are partial.
 - shell: what sokkel-gpui adds for an app: a held panel that keeps its column past the sheet, a window
   that is no phone, and whether something hangs open.
+- page-state: `line`, one quiet line with no box and no padding where a section's rows would be.
+  text-field: `onSubmit` on a text area, with `submitKey` `enter` or `modEnter`. table: an icon
+  before a cell's text (`layout.cellIcon`). sokkel-gpui draws all three; the others are partial in
+  the first two.
 - rail: the mark, the icons and the labels stand still while the rail collapses and expands, its edge
   passing over them (`layout.widthEase`). With `trafficLights` a rail that collapses is toggled
   by its mark in both states, with a tooltip, and is 81 wide collapsed: the mark and the icons stand
