@@ -415,9 +415,9 @@ renderer is building them now; the drift says what is left.
 
 Decided by the owner as recommended:
 
-- **sokkel-egui is frozen.** sokkel-gpui is the native renderer that is built. sokkel-egui stays as it
-  is: its states in the specs keep saying what it draws, a new spec records it as it stands, and
-  nothing new is built there until the owner opens it again.
+- **sokkel-egui is deprecated.** sokkel-gpui is the native renderer. sokkel-egui stays as it is, at
+  contract 0.46.0: its states in the specs keep saying what it draws, a new spec records it as
+  missing, and nothing new is built there.
 - **The 24 entries of sokkel-ui without a spec wait for a use.** No example app uses them (a terminal,
   a permission table, sign-up pages, a carousel and the like). One gets its spec, and its part in
   sokkel-gpui, when an app needs it.
