@@ -411,6 +411,17 @@ sokkel-tui draws no checkbox field (missing) and its `SwitchField` as its propos
 partial where it cuts the label and the reason to one row and quiets a shut field's label. Neither
 renderer is building them now; the drift says what is left.
 
+### 17. Which native renderer is built, and the web's parts without a spec (2026-12-25)
+
+Decided by the owner as recommended:
+
+- **sokkel-egui is frozen.** sokkel-gpui is the native renderer that is built. sokkel-egui stays as it
+  is: its states in the specs keep saying what it draws, a new spec records it as it stands, and
+  nothing new is built there until the owner opens it again.
+- **The 24 entries of sokkel-ui without a spec wait for a use.** No example app uses them (a terminal,
+  a permission table, sign-up pages, a carousel and the like). One gets its spec, and its part in
+  sokkel-gpui, when an app needs it.
+
 ## Findings that need a call
 
 These were found while writing the specs. Nothing was changed.
