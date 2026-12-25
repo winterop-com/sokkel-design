@@ -1,6 +1,9 @@
 {
     "$description": "The symbols scripts/renderers.py looks for where a renderer does not draw a part or pattern under its id in PascalCase (command-palette, CommandPalette). symbols lists the names, any one of which counts; null means the renderer draws it with no symbol of its own, so its record is not checked. Keep it to what the code needs, each with its reason.",
-    "sokkel-ui": {"prompt": {"symbols": ["PromptDialog"], "reason": "The pattern is drawn by PromptDialog."}},
+    "sokkel-ui": {
+        "prompt": {"symbols": ["PromptDialog"], "reason": "The pattern is drawn by PromptDialog."},
+        "key-caps": {"symbols": ["Kbd"], "reason": "Kbd is a cap and KbdGroup their row."}
+    },
     "sokkel-egui": {
         "checkbox-field": {
             "symbols": ["Checkbox"],

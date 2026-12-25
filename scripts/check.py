@@ -183,7 +183,8 @@ for f in sorted(list((ROOT / 'parts').glob('*.json')) + list((ROOT / 'patterns')
     elif entry.get('status') != d['status']: problems.append(f"{name}: status {d['status']}, index.json says {entry.get('status')}")
     if d['status'] not in ('stable', 'preview'): problems.append(f"{name}: status {d['status']}: nothing in the contract is a draft")
     ren = d.get('renderers', {})
-    if ren.get('sokkel-ui', {}).get('state') == 'missing':
+    # A preview part may start in a native renderer, for what only a program on the desktop does; stable is as sokkel-ui draws it.
+    if d['status'] == 'stable' and ren.get('sokkel-ui', {}).get('state') == 'missing':
         problems.append(f"{name}: {d['status']}, and sokkel-ui has not built it (renderers)")
     named = set(d['anatomy']) | set(d.get('variants', {})) | set(d.get('pieces', {})) | {'default'}
     for piece, surface in d.get('standsOn', {}).items():

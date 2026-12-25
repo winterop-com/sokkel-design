@@ -7,6 +7,12 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- settings-page, hotkey-field and key-caps (preview, new): an app's settings filling a window of their
+  own, with dense rows that follow the density in a quiet card and an error on a setting; a field that
+  records keys and leaves it to the app which may be had; and the key caps by themselves. sokkel-gpui
+  builds them this round; sokkel-ui has key-caps (`Kbd`).
+- A preview part may start in a native renderer: `check.py` fails a `missing` sokkel-ui record on a
+  stable part only.
 - rail: the mark, the icons and the labels stand still while the rail collapses and expands, its edge
   passing over them (`layout.widthEase`). With `trafficLights` one collapse control stands right
   after the window's buttons in both states (`layout.collapseBesideLights`), and the mark is the link

@@ -11,14 +11,14 @@ It has the same shape as sokkel-api: one contract, an implementation per stack, 
 them. The contract decides and each renderer stays idiomatic. When a renderer drifts, a check fails
 in that renderer's CI before any app sees it.
 
-It covers one hundred and fifty-four parts and three patterns, each listed in `index.json` with its status. The
+It covers one hundred and fifty-seven parts and three patterns, each listed in `index.json` with its status. The
 parts fall into families: the button, the frame (rail, top bar, status line, page header, section,
 page state, no-access screen, side panel, shell panel, pane tabs, dock layout, banner, detail pane, board item panel, server menu, group label, unfoldable,
 tour, component section), fields (text, secret, yes/no, date, time, number, slider, color, vector, tags, repeat,
-computed, rating, money, money choice, one-time code, choice list, segmented, select, tree select, period picker, repeated group, property row, filter chip and
+computed, rating, money, money choice, one-time code, hotkey, choice list, segmented, select, tree select, period picker, repeated group, property row, filter chip and
 filter bar, swatch picker,
 reference field, schema form), overlays (dropdown
-menu, tooltip, dialog, settings dialog, series scope dialog, command palette), data (table, tree, JSON
+menu, tooltip, key caps, dialog, settings dialog, settings page, series scope dialog, command palette), data (table, tree, JSON
 tree, description list, progress cell, money, line items, phone number, code readout, countdown, markdown view, code editor, sortable grid, asset grid, item card, task card, badge,
 chip, stat, meter, issue count, API link, problem), messaging and calls (composer, message composer,
 letter, emoji picker, reaction bar, notification inbox, call bar, call stage, call tile), time (run
@@ -347,7 +347,10 @@ follow. `preview` is a part new in its round: specified in full, as it landed (i
 sizes, paints and keys), but its sizes, paints and layout may still move while its looks settle.
 sokkel-ui's `parts.test` holds a preview part to its words, messages, options, keys and routes only,
 and the other renderers may wait before porting it. It becomes `stable` with a changelog line once
-its looks settle. Preview is never a reason to leave any of the spec out. Whether a renderer has
+its looks settle. Preview is never a reason to leave any of the spec out. A preview part may start in
+a native renderer, with sokkel-ui recorded `missing`, where it is for what only a program on the
+desktop does (settings in a window of their own, keys heard in every program); it cannot be `stable`
+before sokkel-ui draws it. Whether a renderer has
 built a part and compared it side by side is not its status: that is the part's `renderers` and
 `drift`, which say what is built and what is not compared yet.
 
