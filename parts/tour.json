@@ -11,7 +11,7 @@
             "as_of": "f137bfe",
             "note": "As proposal c15 reads it: the dim the layers' scrim, the spotlight a box in primary round the target, the card 38 columns; Tab moves between its buttons."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "A guided tour of a page: one step at a time, each a card beside the part of the page it is about, that part cut out of a dimmed page and outlined.",
     "sources": {

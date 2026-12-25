@@ -85,4 +85,4 @@ scrubs its axis a step a column, as the number field's label does (proposal c44)
 - sokkel-tui, as of fb4d3f3: built. VectorField: 2 to 4 axes behind their tags, wrapping below 10
   columns an axis, Tab between axes, tag scrub, an emptied axis keeps its number, precision, read
   only, disabled.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

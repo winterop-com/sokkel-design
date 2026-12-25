@@ -129,6 +129,6 @@ with a menu opens the menu, which the web's board does not name.
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: built.
+As of e224d77: built.
 
-- gpui does not tell a finger from a pointer, so a finger drags at once, with no hold before it.
+- A finger drags a card at once, as gpui has no drag after a hold.

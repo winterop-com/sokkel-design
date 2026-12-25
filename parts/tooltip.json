@@ -15,7 +15,11 @@
             "as_of": "64f4b19",
             "note": "Said in the status line while its trigger has keyboard focus (principle 23)."
         },
-        "sokkel-gpui": {"state": "partial", "as_of": "23f1dd5"}
+        "sokkel-gpui": {
+            "state": "built",
+            "as_of": "e224d77",
+            "note": "Tooltip::tap shows it by a tap. Only gpui's iOS and web platforms tell a finger from a pointer, so it works there."
+        }
     },
     "summary": "The library's one tooltip: a short line about a control, in a small inverted box beside it with an arrow toward it, shown once the pointer has rested on the control for 500 ms or at once while it has keyboard focus, and gone when both leave. It names an icon button, says why a control is off (a button's reason), names a collapsed rail's entries, and can add the key that does the same. A touch screen has no hover: there a tap on a shut button shows its reason (tap), held tip-hold or until the next press.",
     "sources": {
@@ -180,12 +184,5 @@
             "The tooltip is laid on a Response after its trigger was laid out and sensed, so it cannot widen what the trigger takes; the library's controls take a finger on a phone themselves (proposal f2)."
         ]
     },
-    "drift": [
-        {
-            "renderer": "sokkel-gpui",
-            "what": "tap",
-            "spec": "options.tap: a tap by touch or pen on the trigger shows the box too, and it stays up for tip-hold.",
-            "today": "As of 23f1dd5, not built: a finger shows the box by resting on the trigger."
-        }
-    ]
+    "drift": []
 }

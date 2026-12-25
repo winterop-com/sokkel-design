@@ -11,7 +11,7 @@
             "as_of": "e14b359",
             "note": "One row of stars a column apart; a fraction shown rounds to the nearest whole star, the words keep the figure."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "A rating in stars: chosen as a radio group, or shown, filled to the fraction an average has.",
     "sources": {

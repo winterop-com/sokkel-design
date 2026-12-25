@@ -15,7 +15,7 @@
             "as_of": "23c7545",
             "note": "GaugePanel (crates/core/src/dashboard/chart.rs), a panel type of its own in the dashboard panel's frame, for every dial shape, as the cells here read it: the figure in the statistic role in its step's color with the unit a column after it, the label (GaugePanel::label) in gauge-panel's label ink under it, a blank row, a track of rule-heavy filled to the figure and in the meter's track paint past it, the steps' colors as a row of rule (one band in the dial's color without thresholds) and the scale's ends; where the body is short the blank row goes first, then the label, the band and the ends. range (0 and 100 by default), color (chart-2), unit, decimals (formatValue's places when left out, format_figure) and format (FigureFormat, writing the figure and the ends). No figure is the dash in the first step's color over an empty track. GaugePanel::say says the label and figure in the status line."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "A dashboard panel of one reading on a dial from min to max: a thick arc filled to the reading in the color of the threshold step it reaches, the steps' colors as a thin band outside it, and the figure written in the middle in that color with an optional word under it. It stands in the dashboard panel's frame (parts/dashboard-panel) and draws parts/chart's gauge kind, whose dial shapes (arc, ring, half, bands and needle) this spec gives for a chart of that kind too. A null reading writes the dash over an empty arc. On a phone a gauge's figure is written smaller in a shorter body, and gauges stand two to a row of a narrow grid.",
     "sources": {

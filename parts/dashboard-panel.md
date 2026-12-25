@@ -122,7 +122,4 @@ expanded dialog.
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
-
-- A move said: gpui has no live region: the words stand on an element of the status role, which a
-  screen reader does not say by itself.
+As of e224d77: built.

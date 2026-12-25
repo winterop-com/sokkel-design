@@ -106,8 +106,6 @@ keep their states' colors (colorDepth.ansi16.stateWash).
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
+As of e224d77: built.
 
-- A shift said: gpui has no live region: the shift is told to the app, and words.shifted is not
-  said.
-- gpui does not tell a finger from a pointer, so a finger drags at once, with no hold before it.
+- A finger drags at once, as gpui has no drag after a hold.

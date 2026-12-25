@@ -100,7 +100,8 @@ The data set is in the crate, so no loading or failed state is drawn.
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: built.
+As of e224d77: built.
 
 - The emoji are in the crate, so nothing loads and nothing fails.
-- The app keeps the recent emoji and the skin tone between runs (EmojiMemory), as gpui has no store.
+- The app keeps the recent emoji and the skin tone between runs (`EmojiMemory`), as gpui has no
+  store.

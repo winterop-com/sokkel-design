@@ -108,5 +108,4 @@ out; sokkel-ui draws every name, the ring round the focused one's chip.
   than the one the state last met starts the drawing afresh, as sokkel-ui's does: the points drawn
   so far set aside and the cursor back in the middle cell. The crosshair pointer is not asked for
   (no OSC 22). On the video sheet.
-- sokkel-gpui, as of 07075b4: partial. The cursor said: gpui has no live region: the words stand on
-  an element of the status role, which a screen reader does not say by itself.
+- sokkel-gpui, as of e224d77: built.

@@ -34,4 +34,4 @@ None: every word is the app's.
 - sokkel-egui: As of fc9d27e, drawn from this spec.
 - sokkel-tui, as of f137bfe: built. As proposal c11 reads it: one row in capitals, the tracking not
   drawn.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

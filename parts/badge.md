@@ -54,4 +54,4 @@ None: every word is the app's.
 - sokkel-tui, as of f137bfe: built. As proposal c11 reads it: one row, the edge in the pad cells, a
   link badge a stop. kindOf is a 32-bit FNV-1a hash of the name modulo six (blue, green, jade, pink,
   teal, violet), a hash the spec does not name.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

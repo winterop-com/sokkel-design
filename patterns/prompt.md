@@ -70,4 +70,6 @@ the status slot is one row over the footer while a failure is said.
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: missing.
+As of e224d77: built.
+
+- It is `PromptDialog`, drawn while open; the app says `busy` and `failed` itself.

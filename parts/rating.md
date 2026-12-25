@@ -50,4 +50,4 @@ Sources: sokkel-ui `packages/core/src/components/Rating.tsx`.
 ## Where each renderer stands
 
 - sokkel-egui: built as of f75a8a6.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

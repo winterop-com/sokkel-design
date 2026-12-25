@@ -15,7 +15,7 @@
             "as_of": "c350c86",
             "note": "Drawn from the spec in cells, and the center slot (c59): its controls in the bar's middle, centered; below md on a row of their own."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "The thin bar over the content: a search field at its start, the trail to the current screen, the button that opens the command palette, and the screen's actions at its end. On a phone the trail keeps its last crumb and the palette's button is an icon.",
     "sources": {

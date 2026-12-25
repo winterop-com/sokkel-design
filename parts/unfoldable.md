@@ -65,4 +65,4 @@ None: every word is the app's.
 - sokkel-egui: As of fc9d27e: Its heading starts at 26 and its content at 22 (the row does not reach 4 past the column); no summary or wrapSummary, controlled open, static row or phoneMinHeight; the ink is foreground, not what it stands on. Forced, the chevron, hover and the 30 height match.
 - sokkel-tui, as of f137bfe: built. As proposal c11 reads it: the row's pad columns hold the focus
   ring; the content is the app's.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

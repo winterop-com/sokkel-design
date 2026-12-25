@@ -56,4 +56,4 @@ Sources: sokkel-ui `packages/core/src/components/TrackGlyph.tsx`, `packages/core
   story is Patterns/Track card/Glyphs, as sokkel-ui groups it.
 - sokkel-tui, as of f137bfe: built. As proposal c17 reads it: one cell at every size, an aircraft's
   triangle turned in eight ways.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

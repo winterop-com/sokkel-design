@@ -79,4 +79,5 @@ The speaking ring is a box in good round the tile's outermost cells, the picture
 - sokkel-tui, as of 7a57efe: built. The six color variants and plain. In sixteen colors the tile
   stands on terminal and the initials alone carry the color; inks on ansi-black keep their index
   (onBlack).
-- sokkel-gpui, as of 07075b4: built. Video is an image the app hands in, a new one for each frame.
+- sokkel-gpui, as of e224d77: built. The video is an image the app hands in, a new one for each
+  frame.

@@ -140,6 +140,7 @@ Built as of 64f4b19, with swatches, details and `alignItemWithTrigger`.
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
+As of e224d77: built.
 
-- `alignItemWithTrigger`: the list always opens under its trigger.
+- A list of more than 200 rows opens under its trigger, as does one opened by the keyboard or by the
+  app.

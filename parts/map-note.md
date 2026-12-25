@@ -47,5 +47,4 @@ proposal c73).
   of its words wrapping at the map's width less two columns, a column of pad across, the app's icon
   a column before the words, on the note's flat ground with its ring as the one-row edge down every
   row; no shadow. Its words are said by the app's own means.
-- sokkel-gpui, as of 07075b4: partial. Announced as it changes: gpui has no live region: the words
-  stand on an element of the status role, which a screen reader does not say by itself.
+- sokkel-gpui, as of e224d77: built.

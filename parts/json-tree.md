@@ -74,6 +74,6 @@ and `focus-ring-end` in `ring` beside a node or the step. Density changes nothin
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: built.
+As of e224d77: built.
 
-- A long string wraps at its words.
+- A long string wraps at its words, not at any character.

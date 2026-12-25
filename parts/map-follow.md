@@ -53,4 +53,4 @@ Sources: sokkel-ui `packages/maps/src/MapFollow.tsx`.
   scheme, as the map's other overlays do.
 - sokkel-tui, as of f137bfe: built. As proposal c17 reads it: one row, the crosshair in map-selection,
   the release x; the view itself is the app's.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

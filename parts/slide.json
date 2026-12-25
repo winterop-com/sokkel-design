@@ -15,7 +15,7 @@
             "as_of": "6c966a1",
             "note": "As its cells note reads it (c109): the stage, the largest 16:9 a room holds, centered (stage_rect), wearing the dark scheme in either scheme on deck.base.rest.stage; the 1024 by 576 px canvas laid over its cells (Canvas), the padding and the gaps keeping their share of it; Slide, the kicker and the headline at the top, the headline bold and balanced in slide.base.rest.headline, the body under them and 32 px on the app's to draw in the stage's look (Slide::content, Slide::body, Slide::look), told the deck's step; SlideContent, what a deck draws on its stage."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "A free slide: an optional kicker and headline at its top and the rest of the stage the app's, for a chart, a table or a picture of its own. A chart from the charts package goes in as children; the stage is dark in its own theme scope, so the chart reads the dark tokens.",
     "sources": {

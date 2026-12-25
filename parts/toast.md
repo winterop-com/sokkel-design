@@ -106,8 +106,6 @@ its description, while the focus is outside the toasts.
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
+As of e224d77: built.
 
-- Announced: gpui has no live region: a toast is read once F6 or the pointer reaches it, and nothing
-  says it as it arrives.
 - It is swiped away with the pointer, down or toward the end, as gpui tells no finger from it.

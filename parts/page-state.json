@@ -11,7 +11,7 @@
             "note": "Loading, refused, missing, not answering, a part refused and empty, framed or not, both tones, the diagnostic with code chips, the problems with a hanging indent, Try again with its arrow, words; the mark at 10, headingLevel as an AccessKit heading level, loading said politely, failure said as an alert (status for warning)."
         },
         "sokkel-tui": {"state": "built", "as_of": "64f4b19"},
-        "sokkel-gpui": {"state": "built", "as_of": "23f1dd5"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "The states a read lands in, kept distinct all the way to the screen: loading, failed, empty, and the content. A failure is headed by what the server answered, with its diagnostic and the problems it named under the heading and Try again; a failed read of secondary data is a warning about part of the page. Drawn in a box of its own, or unframed inside a panel.",
     "sources": {

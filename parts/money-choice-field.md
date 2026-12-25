@@ -52,4 +52,4 @@ c66).
   with Other the money field under the choices, a blank row apart at regular and none at compact,
   labeled words.amount; Enter or Space on Other moving the focus into it, Tab running on into it and
   Shift+Tab back to Other.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

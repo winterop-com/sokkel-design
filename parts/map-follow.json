@@ -15,7 +15,7 @@
             "as_of": "f137bfe",
             "note": "As proposal c17 reads it: one row, the crosshair in map-selection, the release x; the view itself is the app's."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "Keeps a map centered on one moving thing, such as the selected track, while it is drawn: each new position is eased to and the camera is held, and a banner in a corner says what is followed, with a button that lets it go. Dragging the map lets it go too. A map without its size yet is gone in to once it has it, and when the follow ends the map eases back to its bounds or its layers, unless the reader moved it meanwhile.",
     "sources": {

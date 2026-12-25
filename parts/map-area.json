@@ -15,7 +15,7 @@
             "as_of": "fe1be36",
             "note": "As its cells note reads it (c76): the button a map button with square-dashed or circle-dashed, pressed while drawing, its drawing ground in reverse video in sixteen colors; the edge a heavy line in map-selection, a box in the heavy box glyphs and a circle's 64 steps through cells, no casing; the inside's flat ground but in sixteen colors and without color; the handles swatch and status-dot, focus the ring's glyphs beside them; a cell an arrow's step, three columns and two rows the larger; Enter in the middle; a drag once it leaves its cell."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "A tool to draw an area on a map and then adjust it by hand, in the selection's ink: a box dragged out corner to corner, or a circle dragged out from its center, then handles that move its edges, move it whole or set its radius, by pointer, touch and keyboard. The area is handed to the app as its outline's positions and its bounding box.",
     "sources": {

@@ -110,7 +110,4 @@ terminal draws it. Under the pointer the row is on hover's flat ground; the crit
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
-
-- The reason as a description: the reason shows in the tooltip on hover and focus and is not in what
-  the box tells a screen reader.
+As of e224d77: built.

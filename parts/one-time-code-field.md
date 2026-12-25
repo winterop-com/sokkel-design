@@ -86,7 +86,6 @@ places, is open (sokkel-tui's proposal c68).
   places do not take not typed, a paste taken whole with its separators left out (any space, the
   hyphen, the dashes U+2010 to U+2015 and the minus sign, code_from_paste), or refused; the issues
   as lines below or behind the mark; reason under the label. autoFocus is the app's.
-- sokkel-gpui, as of 07075b4: partial. The reason as a description: the tooltip shows the reason,
-  but the keyboard stop around the field has neither a role nor a name, so a screen reader that
-  lands on it hears neither the label nor the reason. The caret stays after the last character: a
-  character typed fills the next place, and Backspace takes the last one away.
+- sokkel-gpui, as of e224d77: built. The arrows, Home and End take the caret from place to place and
+  the character there is typed over; Shift with an arrow chooses no run of them. A whole code pasted
+  over a whole one is a new code.

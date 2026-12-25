@@ -99,7 +99,4 @@ text is not empty (c12).
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
-
-- The typed input's place: in a field, the field's help stands between the select and the typed
-  input.
+As of e224d77: built.

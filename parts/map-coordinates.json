@@ -15,7 +15,7 @@
             "as_of": "f137bfe",
             "note": "As proposal c17 reads it: one row, the scale bar in box glyphs with its words after it, the position at least 21 columns."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "Where the pointer is on a map, latitude first with each hemisphere's letter, or Offscreen while it is off the map, after a scale bar of a round length that follows the zoom. It stands in a corner, the bottom left by default.",
     "sources": {

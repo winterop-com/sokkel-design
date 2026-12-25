@@ -59,4 +59,4 @@ toolbar for a screen reader, is not drawn (proposal c54).
 - sokkel-egui: As of 512295a: no such part; the bars are ordinary widgets over a paint callback there.
 - sokkel-tui, as of 3c101e9: built. The 8 placements, down or across, wrapping, lined up with the
   edge, bare or in a floating bar with a rounded edge on popover.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

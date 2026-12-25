@@ -15,7 +15,7 @@
             "as_of": "23c7545",
             "note": "HeatmapPanel (crates/core/src/dashboard/chart.rs), a panel type of its own over the chart's heatmap kind, as the cells here read it: [x, y, figure] cells summed, a row of y, its name before it in muted-foreground, the first at the bottom by default (FirstRow::Top puts it at the top); a band of columns an x, a column apart where the band is 3 or wider; the x axis under it, as many labels as fit; the scale warning by default, from 0 to the largest figure, in shades' four glyphs in that token, lightest lowest (several tokens the first's two light shades, then each a whole block; without color the shades); a missing cell the missing glyph; the scale's row shown by default (show_scale): the low figure, each level and the high figure. decimals (formatValue's places when left out) and format (FigureFormat). HeatmapPanel::cell_at and say_cell say 08, slow  1.5 in the status line."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "A dashboard panel of a heatmap: a value for each pair of x and y categories, such as runs per hour and duration, drawn as a grid of cells each shaded by its figure from the card toward a scale's color, with the scale beside the grid and its ends written. The scale names one color token, shaded from the card to it, or several, stepped through. It stands in the dashboard panel's frame (parts/dashboard-panel) and draws parts/chart's heatmap kind, whose cells and scale this spec gives for a chart of that kind too. A pair with no figure draws no cell.",
     "sources": {

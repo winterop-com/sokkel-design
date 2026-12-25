@@ -15,7 +15,7 @@
             "as_of": "f137bfe",
             "note": "As proposal c17 reads it: the great circle dashed through cells, its ends status-dot, its measure a chip on the row above the middle."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "A ruler over a map: while it is on, a press sets its first point, the line follows the pointer to where a second press sets the other, and a chip at the line's middle says the distance along the great circle and the bearing from the first point. Its button stands among the map's own.",
     "sources": {

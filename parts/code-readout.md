@@ -63,4 +63,4 @@ status line says `words.copy`, then `words.copied` (sokkel-tui's proposal c70).
   md, a cell having one size) with groups a column apart and wrapping between them, the note; the
   tile in border-strong on card; the copy button the one stop, Enter or Space handing the app the
   code, the status line saying words.copy, then words.copied. Its copy glyph is glyphs.json's copy.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

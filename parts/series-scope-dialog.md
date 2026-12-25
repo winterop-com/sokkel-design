@@ -64,4 +64,4 @@ The dialog at sm, a box at every width; the choices a choice list without descri
   an answer; every opening starts over from default_scope. Every word is a field of
   SeriesScopeDialogWords, Cancel's among them.
 - sokkel-tui, as of edd2ec6: built. Enter on a choice confirms a change, never a delete.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

@@ -112,7 +112,4 @@ set yet.
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
-
-- What a change did, said: gpui has no live region: the change is told to the app through its
-  callbacks, and none of these words is said.
+As of e224d77: built.

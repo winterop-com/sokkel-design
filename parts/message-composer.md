@@ -63,6 +63,6 @@ differs.
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: built.
+As of e224d77: built.
 
-- A formula and a diagram in the preview are drawn as their source.
+- The preview is a markdown-view, so a diagram in it is its source.

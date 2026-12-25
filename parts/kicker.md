@@ -40,4 +40,4 @@ cut with the ellipsis where the room is narrower. The 0.18em letter spacing is n
   (500 bold in a cell) in kicker.<tone>.rest.container's ink, the four tones, cut with the ellipsis
   where the room is narrower; the 0.18em letter spacing is not drawn. Every slide layout's kicker is
   it, and the lower third's and the chapter badge's titles read the same.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

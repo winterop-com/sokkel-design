@@ -57,4 +57,4 @@ c51).
 
 - sokkel-egui: As of 512295a: no such part.
 - sokkel-tui, as of 3c101e9: built. World or Local button, in the scene crate.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

@@ -100,7 +100,4 @@ alert (a status in the warning tone). No difference is left.
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
-
-- Announced: gpui has no live region: the part has the role (alert or status) and is read when a
-  reader comes to it, but nothing says it as it appears.
+As of e224d77: built.

@@ -47,4 +47,4 @@ Sources: sokkel-ui `packages/maps/src/MapCompass.tsx`, `packages/maps/src/contro
   reset_north as a closure of the bearing.
 - sokkel-tui, as of f137bfe: built. As proposal c17 reads it: a one-row button three columns wide, the
   needle one of eight arrows in critical.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

@@ -168,4 +168,4 @@ own, from sokkel-tui's proposal c61.
   editor is open and hover.face under the pointer; focus rings as the cells note says. FilterChip on
   its own (c61), drawn as the filter bar's chips: options, Any, radio or check rows, a search past
   eight values, the app's editor or onOpen, clear, +{count}.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

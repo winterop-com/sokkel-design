@@ -76,4 +76,4 @@ Sources: sokkel-ui `packages/core/src/components/ServerMenu.tsx`, `packages/core
 - sokkel-tui, as of f137bfe: built. As proposal c15 reads it: the face a ghost button at sm, the menu
   the dropdown's popup, the tooltip said in the status line; well, down and checking by circle-check,
   circle-alert and rotate-cw (no plug glyph); the checking pulse drawn still (principle 21).
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

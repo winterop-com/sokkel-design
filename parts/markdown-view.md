@@ -135,10 +135,12 @@ sokkel-ui as of 6cc9f2e, sokkel-tui as of b0432de and sokkel-egui as of ed5558c.
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
+As of e224d77: partial.
 
-- Named entities: the common named entities and every numeric one are decoded; a rarer name is drawn
-  as written.
-- A formula and a diagram are drawn as their source.
+- A diagram is drawn as its source, a code block: what draws Mermaid's in Rust adds 25 MB to a
+  program.
+- A formula is laid out after KaTeX's rules and painted in KaTeX's faces.
 - An image among words is its alt text and address, and a part among words stands under them.
-- The link back from a footnote is named in English, as no message holds it.
+- The link back from a footnote is named in English unless the app gives `back_name`, as no message
+  holds it.
+- A text of more than 100 rows draws only those in sight.

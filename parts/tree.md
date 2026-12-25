@@ -141,10 +141,7 @@ pointer rule; proposals c84 and c85).
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
+As of e224d77: built.
 
-- `onRename` from a promise: a name is refused at once alone.
-- Moves and refusals said: gpui has no live region: the words stand on an element of the status
-  role, which a screen reader does not say by itself.
-- A row's words are cut before its actions, not faded, as gpui has no mask.
+- While a row's actions show, its words are cut before them, not faded, as gpui has no mask.
 - The app holds the levels loaded.

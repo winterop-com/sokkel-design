@@ -11,7 +11,7 @@
             "as_of": "e14b359",
             "note": "Two rows: the label and the value, then the track in rule-heavy with the indicator over the share in whole columns."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "How much of something there is on a known scale, as a bar: a disk filled, a quota used, a battery left. With bounds the bar takes a tone: good, warning or critical.",
     "sources": {

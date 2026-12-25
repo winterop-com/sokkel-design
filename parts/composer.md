@@ -174,8 +174,7 @@ is known from its first touch, and a mention row shows initials, MentionPerson c
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
+As of e224d77: built.
 
-- The corners eased: the corners change at once.
-- The app records and transcribes, and hands in how far it is (Dictation) and the players of what is
-  attached.
+- The app records and transcribes, and hands in how far it is (`Dictation`) and the players of what
+  is attached.
