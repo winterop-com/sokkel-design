@@ -42,7 +42,8 @@ the warning tone, else "The server refused this read".
   without).
 - `headingLevel`: `p` (default), `h2` for a part under the page's heading, `h1` where the state
   stands in for a whole page, so the page still has its heading.
-- `frame` (default true), `words`.
+- `frame` (default true); `line`: no box and no padding, one quiet line where a section's rows
+  would be, under a heading that is there already ("No links yet." in a side panel). `words`.
 
 ## Sizes
 
@@ -50,6 +51,7 @@ the warning tone, else "The server refused this read".
 |---|---|
 | Frame | pad 16 across and 24 down, 12 between its pieces, `radius-surface`, `text.body`. Its pieces set at the top; loading centers them |
 | Unframed | pad `density.panel-pad` (12 / 8) across and 12 down, 12 between its pieces |
+| Line | no pad: the room it stands in pads it |
 | Spinner, mark | 16; the mark 2 down, its center level with the heading's first line |
 | Lines | the heading, the diagnostic and the problems 4 apart; 12 more to Try again |
 | Problems | padded 16 at the start, the discs hanging in it |
@@ -90,13 +92,17 @@ line or its own empty state.
   when Try again was pressed (`retry(true)`). A richer empty state, and the content, are the app's
   own drawing in the state's place (such as `Empty`).
 
+## Where sokkel-ui differs today
+
+`line` is not built: `frame={false}` keeps a panel's padding.
+
 ## Where sokkel-egui differs today
 
 Built as of 9bb6d83: loading, refused, missing, not answering, a part refused and empty, framed or
 not, both tones, the diagnostic with code chips, the problems with a hanging indent, Try again with
 its arrow, words; the mark at 10, `headingLevel` as an AccessKit heading level
 (`heading_level(PageStateHeading::H1)` or `H2`), loading said politely, and a failure said as an
-alert (a status in the warning tone). No difference is left.
+alert (a status in the warning tone). `line` is not built.
 
 ## Where sokkel-gpui differs today
 
