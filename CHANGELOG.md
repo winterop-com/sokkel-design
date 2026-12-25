@@ -7,6 +7,12 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- command-palette: `inPage`, the palette as the whole of a launcher's window, with `onQuery`,
+  `onHeight`, `folded` and `mark`; and, there and over the page, a row's second action on Tab (`tab`),
+  the active row told (`onActive`, `startAt`), what was chosen before over the list (`trail`,
+  `onBack`), and the app's own order (`filter` `given`). sokkel-gpui draws it; the others are partial.
+- shell: what sokkel-gpui adds for an app: a held panel that keeps its column past the sheet, a window
+  that is no phone, and whether something hangs open.
 - rail: the mark, the icons and the labels stand still while the rail collapses and expands, its edge
   passing over them (`layout.widthEase`). With `trafficLights` a rail that collapses is toggled
   by its mark in both states, with a tooltip, and is 81 wide collapsed: the mark and the icons stand
