@@ -4,7 +4,7 @@
 > adhering to similar designs."
 
 Web, Tauri and Electron apps already share one renderer: sokkel-ui, where every example is one web
-app in `web/`, `electron/` and `tauri/` shells. The native ones are sokkel-egui, on egui, and sokkel-gpui, on
+app in `web/`, `electron/` and `tauri/` shells. The native ones are sokkel-egui, on egui (deprecated since 2026-12-25), and sokkel-gpui, on
 gpui, and ratatui is the terminal one, sokkel-tui. sokkel-design is the contract the four renderers
 implement: the tokens, the rules and the parts' specs, written once.
 It has the same shape as sokkel-api: one contract, an implementation per stack, and a check between
