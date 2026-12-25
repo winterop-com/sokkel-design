@@ -25,7 +25,7 @@ icon), `RailDrops.tsx` (reordering), `shell-context.ts` (`ShellDrawer`, `ShellRa
 | Piece | What it is |
 |---|---|
 | frame | The column, the window's full height: `sidebar` ground, a 1px edge at its end |
-| head | As tall as the top bar (`spacing-shell-top`), so the top bar's rule ends level with it. It draws no rule of its own, in the frame or in the drawer. Expanded: the mark and the name (one link home with `markHref`), then the collapse control at its end, or in the drawer the control that closes the drawer. With `collapseWith="mark"` the mark collapses the rail instead, showing the collapse icon under the pointer, the name alone is the link home, and the control at the end is gone (in the drawer, and with no mark, the head is as without it). Collapsed: the mark alone, which expands the rail and shows the expand icon under the pointer |
+| head | As tall as the top bar (`spacing-shell-top`), so the top bar's rule ends level with it. It draws no rule of its own, in the frame or in the drawer. Expanded: the mark and the name (one link home with `markHref`), then the collapse control at its end, or in the drawer the control that closes the drawer. With `collapseWith="mark"` the mark collapses the rail instead, showing the collapse icon under the pointer, the name alone is the link home, and the control at the end is gone (in the drawer, and with no mark, the head is as without it). Collapsed: the mark alone, which expands the rail and shows the expand icon under the pointer. As a toggle the mark has a tooltip beside it with its name |
 | groups | A titled group's title in upper case (`GroupLabel`), or with `titleStyle: 'sentence'` as written at the label's size; a group without a title stands at the top. Collapsed, a rule takes each title's place |
 | sentence title | `titleStyle: 'sentence'`: the title as written (sentence case), `text.label` in `muted-foreground`, 20 from the rail's start, level with the entries' marks; for pinned items or projects rather than the app's sections |
 | entry | Mark (an icon, a color `dot`, or nothing in a rail of text), label, optional `description` under the label, and at its end a count, an unread dot or a parent's chevron. The active one wears a 2 wide bar at its start over a wash. An entry with `onSelect` in place of `href` is a press: the same face as a button, pressed while active, changing no address, and marked more quietly than the place shown (pressed). In a ribbon a press while active is marked as the place shown would be, and no place is marked |
@@ -80,11 +80,12 @@ the same on every target. The command palette lists them too (`placeCommands`).
   - `docked`: a shell with a foot (`ShellFootCell`). The foot cell stands in the shell's foot row,
     under any bottom strip; in a shell with no foot it stays in the rail.
   - `trafficLights`: a desktop window with its title bar hidden (`ShellDesktop`). The head leaves
-    `spacing-traffic-lights` at its start and drags the window. The collapse control stands right
-    after that room in both states, collapsing the rail and expanding it, so it never moves; over a
-    collapsed rail it stands over the top bar's start. The mark, in a row 40 tall just below the
-    head, is the link home in both states. With `collapseWith="mark"`, and in a strip, there is no
-    such control.
+    `spacing-traffic-lights` at its start and drags the window. The mark and the name stand
+    in a row 40 tall just below the head. In a rail that collapses the mark is the toggle in both
+    states, as with `collapseWith="mark"`, and the name alone is the link home: nothing stands
+    beside the window's buttons. What the rail holds stands 12 further in, and collapsed it is 81
+    wide, so the mark and the icons are centered under the buttons in both states and the edge runs
+    straight up past them.
 
 ## Ribbon
 
@@ -124,7 +125,7 @@ it, though an editor's ribbon is most often a strip without labels.
 | Strip account without labels | 32 | 28 | `density.control` square, `radius-md`; the avatar 24, round |
 | Foot cell | 46 | 46 | `spacing-shell-foot` |
 
-Fixed at both densities: the rail 240 wide (200 to 360), 57 collapsed (3.5rem and its edge), 72 as
+Fixed at both densities: the rail 240 wide (200 to 360), 57 collapsed (3.5rem and its edge; 81 under a window's buttons), 72 as
 a strip, 57 as a strip without labels (its tile 32, as the head's). Groups pad 8 across, entries 4 apart. A group title has 16 above it, a 20 line and 6 below,
 8 in (16 from the rail's start), in `text.badge`, upper case and tracked 0.025em. A collapsed rail
 keeps the same room and centers its 1px rule in that 20 line. A group without a title at the top
@@ -163,7 +164,7 @@ end clear when a place reached by keyboard scrolls into view.
 
 ## Keyboard
 
-- Tab reaches the home link, the head's control (first of all beside a window's buttons), each entry (a parent's row, or its link and its
+- Tab reaches the home link, the head's control, each entry (a parent's row, or its link and its
   chevron or fold button), each entry's more button after it, and the edge.
 - Enter follows an entry's link. On a parent without a page of its own it folds or unfolds it, and
   on a collapsed parent it opens the flyout.
@@ -219,7 +220,7 @@ press while active takes the cells of the active entry in its form, and no place
 ## Where sokkel-egui differs today
 
 As of ed5558c, not built: what the rail holds standing still while its width eases, and with
-`trafficLights` the one collapse control beside the window's buttons in both states.
+`trafficLights` the mark as the toggle and the rail centered under the window's buttons.
 
 As of 82ee4f5, built. collapseWith as Rail::collapse_with(RailCollapse::Mark): the mark toggles in
 both states, the drawer and a rail with no mark keep the head's control. A parent that is or holds
