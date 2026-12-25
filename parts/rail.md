@@ -80,7 +80,11 @@ the same on every target. The command palette lists them too (`placeCommands`).
   - `docked`: a shell with a foot (`ShellFootCell`). The foot cell stands in the shell's foot row,
     under any bottom strip; in a shell with no foot it stays in the rail.
   - `trafficLights`: a desktop window with its title bar hidden (`ShellDesktop`). The head leaves
-    `spacing-traffic-lights` at its start and drags the window.
+    `spacing-traffic-lights` at its start and drags the window. The collapse control stands right
+    after that room in both states, collapsing the rail and expanding it, so it never moves; over a
+    collapsed rail it stands over the top bar's start. The mark, in a row 40 tall just below the
+    head, is the link home in both states. With `collapseWith="mark"`, and in a strip, there is no
+    such control.
 
 ## Ribbon
 
@@ -130,7 +134,10 @@ icon, so its label stands under the parent's, and 22 in a rail of text. The chev
 4 from the row's end. A count over an icon is 16 tall, fully round, 11 text at 500, and 99+ above
 99. The unread dot is 8. The edge moves 16 a press. A flyout is at least 176 wide, 12 beside a
 collapsed rail or a strip without labels (8 beside a labeled strip). A tooltip is the library's one (`parts/tooltip`), 8 away. The width
-eases over `motion-base` (200 ms) as far as motion allows. A narrow column that scrolls fades 40 at each edge (at most 12
+eases over `motion-base` (200 ms) as far as motion allows. What the rail holds stands still
+meanwhile, laid out at the expanded width with the edge passing over it, and gives way to the icons
+once the rail is as narrow as they are: the mark and each icon stand at the same place in both
+states. A narrow column that scrolls fades 40 at each edge (at most 12
 percent of its height), each fade full once the column is 96 from that end, and keeps 40 at either
 end clear when a place reached by keyboard scrolls into view.
 
@@ -156,7 +163,7 @@ end clear when a place reached by keyboard scrolls into view.
 
 ## Keyboard
 
-- Tab reaches the home link, the head's control, each entry (a parent's row, or its link and its
+- Tab reaches the home link, the head's control (first of all beside a window's buttons), each entry (a parent's row, or its link and its
   chevron or fold button), each entry's more button after it, and the edge.
 - Enter follows an entry's link. On a parent without a page of its own it folds or unfolds it, and
   on a collapsed parent it opens the flyout.
@@ -210,6 +217,9 @@ right-click menu in cells: the more button is the menu's way, as in parts/tree's
 press while active takes the cells of the active entry in its form, and no place is marked.
 
 ## Where sokkel-egui differs today
+
+As of ed5558c, not built: what the rail holds standing still while its width eases, and with
+`trafficLights` the one collapse control beside the window's buttons in both states.
 
 As of 82ee4f5, built. collapseWith as Rail::collapse_with(RailCollapse::Mark): the mark toggles in
 both states, the drawer and a rail with no mark keep the head's control. A parent that is or holds
