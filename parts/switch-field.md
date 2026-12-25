@@ -100,7 +100,4 @@ in `faint` (sixteen colors: as without color, in `faint`). From sokkel-tui's pro
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
-
-- The reason as a description: the reason is drawn under the label as text of its own and is not in
-  what the switch tells a screen reader.
+As of e224d77: built.

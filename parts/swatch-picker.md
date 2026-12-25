@@ -82,5 +82,5 @@ picture's (proposal c50).
   value is the app's (&mut Option<String>).
 - sokkel-tui, as of edede76: built. Tiles, a chosen tile's heavy ring, keys, press, disabled; a
   swatch's picture is the app's to draw in its cells.
-- sokkel-gpui, as of 07075b4: built. A picture rounds its own corners, as gpui clips to rectangles
+- sokkel-gpui, as of e224d77: built. A picture rounds its own corners, as gpui clips to rectangles
   only.

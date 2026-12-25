@@ -9,9 +9,8 @@ own (D4); a change to a part is a line here under its name.
 
 - renderers: sokkel-gpui (gpui, winterop-com/sokkel-gpui) is the fourth, in `index.json`, in every
   part's and pattern's `renderers` and `sources`, and in the schema, which now requires its record.
-  Read at 23f1dd5, it has 152 of the 157 built (the shell with them) and three partial, with what is
-  left in `drift`: diagrams in markdown-view, text-field's `inRow` and tooltip's `tap`. The kiosk and
-  the prompt are missing. No part changes, so the version stays.
+  Read at e224d77, it has 156 of the 157 built (the shell with them) and one partial, with what is
+  left in `drift`: diagrams in markdown-view. No part changes, so the version stays.
 - `scripts/renderers.py` also fails when a path in a part's `sources` is no file in that renderer's
   checkout. date-field's for sokkel-egui and markdown-view's for sokkel-ui are corrected.
 - chart and time-series-panel: a lone point, a figure on a line with none before or after it, is a

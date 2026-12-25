@@ -72,7 +72,7 @@ Sources: sokkel-ui `packages/maps/src/LinkLayer.tsx`, `packages/maps/src/geodesy
   app's colors (LinkLayer::colors); group selecting every link and zone naming the same thing, a
   press selecting the group; opacity whole above 0 and nothing at 0; the casing not drawn (principle
   21).
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.
 
 ## Cells
 

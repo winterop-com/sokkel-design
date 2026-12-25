@@ -15,7 +15,7 @@
             "as_of": "d7c4a6c",
             "note": "As its cells note reads it (c67): two columns, the sums against their end in a column as wide as the widest, the labels and their details wrapping 2 columns before it, a sum never wrapped but cut where the labels would have under a third; the total after a rule row, bold; the note wrapping under it; a credit in good-ink with the minus sign. Sums as money writes them (c64)."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "Lines of money with their total, as a bill or a receipt lists them: each line's label and its sum at the right in tabular figures, a negative sum (a credit, a discount) in the good ink with the minus sign, a rule before the total in the strong weight, and a note under it such as the tax the total includes.",
     "sources": {

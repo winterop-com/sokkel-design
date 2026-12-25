@@ -126,6 +126,4 @@ parts/text-field's cells say. `mono` draws as the rest do: a terminal has one fa
   integer, NumberFormat, scrub by the label, bare, sizes, read only, disabled; places, a number with
   more decimals said with numberField.places (numberField.whole at 0) and not taken; the bound in
   under, over and use written another way where a part built on it asks (money-field's sums).
-- sokkel-gpui, as of 07075b4: partial. A shut field's name and reason: the tooltip shows the reason,
-  but the keyboard stop around the field has neither a role nor a name, so a screen reader that
-  lands on it hears neither the label nor the reason.
+- sokkel-gpui, as of e224d77: built.

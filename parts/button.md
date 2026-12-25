@@ -145,6 +145,4 @@ nothing (proposal c79); the cells note on `href` says what stands in.
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
-
-- `href`: no href: a button takes a press alone, and the app opens the address.
+As of e224d77: built.

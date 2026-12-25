@@ -75,4 +75,4 @@ proposal c75).
   matching, too short and failed with Retry a row each. The app runs the search: poll hands it the
   query once typing has paused, answer takes the places, an older query's dropped. A place chosen
   flies the map, bounds framed with 48 px round them.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

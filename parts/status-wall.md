@@ -92,4 +92,4 @@ Sources: sokkel-ui `packages/core/src/components/StatusWall.tsx`, `packages/core
   series one row of spark-levels, unknown a plain box in border-strong (no dashed side), the flag an
   outline chip; the down pulse drawn still (principle 21). A short row keeps its empty places; fill
   shares the row among the tiles given; columns caps a row, fewer where narrow.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

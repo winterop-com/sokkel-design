@@ -15,7 +15,7 @@
             "as_of": "e996bdf",
             "note": "Tiles, a chosen tile's heavy ring, keys, press, disabled; a swatch's picture is the app's to draw in its cells."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "One of a few pictures to choose, such as a sky, a basemap or a backdrop: a tile each, its picture over its name, as many to a row as the box holds, the chosen one ringed in primary. It is a radio group: the arrow keys move between the tiles and choose, and Tab enters at the chosen one. sokkel-ui's SwatchPicker; the maps add-on's BasemapGallery is one, three to a row.",
     "sources": {

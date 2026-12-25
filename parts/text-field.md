@@ -164,8 +164,7 @@ A masked control is parts/secret-field's.
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
+As of e224d77: built.
 
-- A shut field's name and reason: the tooltip shows the reason, but the keyboard stop around the
-  field has neither a role nor a name, so a screen reader that lands on it hears neither the label
-  nor the reason.
+- `inRow` is `Columns::fields()`, which has fields side by side share the row of their labels and
+  that of their descriptions.

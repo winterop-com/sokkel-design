@@ -76,5 +76,5 @@ says `chapterOf` (sokkel-tui's proposal c112).
   playing one a whole cell and those to come the light shade; too many for the room, a cell each and
   the rest left out; nothing before the first chapter starts; the chapter from position, or index,
   count and title; words chapterOf and chapterOfTitled for the status line (ChapterBadge::reading).
-- sokkel-gpui, as of 07075b4: built. gpui blurs no part of a window, so the ground is drawn on its
-  paint alone, with no blur of what is behind it.
+- sokkel-gpui, as of e224d77: built. gpui blurs no part of a window, so the ground is drawn on its
+  paint alone.

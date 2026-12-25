@@ -11,7 +11,7 @@
             "as_of": "c927669",
             "note": "As its cells note says; a line's own color through colorDepth.ansi16.appColor (reverse video)."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "A transit line's code in its color: a small solid block, as a departure board, a timetable or a notice names a line.",
     "sources": {

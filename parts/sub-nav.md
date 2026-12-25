@@ -123,6 +123,4 @@ Built as of ce4d82d: read in cells as its proposal c126 says. See `renderers` in
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
-
-- A fold said: gpui has no live region: neither word is said.
+As of e224d77: built.

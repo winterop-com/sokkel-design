@@ -15,7 +15,7 @@
             "as_of": "7a57efe",
             "note": "The six color variants and plain. In sixteen colors the tile stands on terminal and the initials alone carry the color; inks on ansi-black keep their index (onBlack)."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "One person on a call: a 16:9 tile on the call's dark ground, or on a ground of their own color, their video filling it or their picture centered and sized to the tile, their name at its foot on a dark chip, with a struck microphone while muted and a hand while raised, and a ring inside its edge while they speak. Tiles sit in a grid on the call's picture, the call bar (parts/call-bar) floating over its foot.",
     "sources": {

@@ -69,7 +69,7 @@ Missing as of f668d06: no refresh control.
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
+As of e224d77: built.
 
-- A hidden window: it refreshes on its interval in a hidden window too, as gpui does not tell a
-  window that it is hidden.
+- A window of which nothing is to be seen does not refresh by itself; one that fell due runs as the
+  window is seen again.

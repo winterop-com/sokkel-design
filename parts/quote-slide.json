@@ -15,7 +15,7 @@
             "as_of": "6c966a1",
             "note": "As its cells note reads it (c109): QuoteSlide, the kicker, the opening mark in two rows of half blocks in quote-slide.base.rest.mark (\" in ASCII), the words bold in quote-slide.base.rest.quote balanced over five sixths of the frame, the name bold in terminal-foreground and the role plain in quote-slide.base.rest.credit a column after it, on the next row where the two do not fit; 20 px apart and centered from top to bottom. The mark is its own until glyphs.json holds one."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "A quotation on its own slide: a large opening mark in the accent, the words as large as a headline over most of the stage's width, and who said it under them, the name strong and the role muted.",
     "sources": {

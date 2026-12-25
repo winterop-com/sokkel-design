@@ -97,6 +97,6 @@ Built as of a68d7cd: read in cells as its proposals c130 to c133 say. See `rende
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
+As of e224d77: built.
 
-- Loading: no loading state: the calendar is in the crate and always drawn.
+- The calendar is in the crate, so only an app that waits for something itself sets `loading`.

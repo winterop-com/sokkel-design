@@ -15,7 +15,7 @@
             "as_of": "d7c4a6c",
             "note": "As its cells note reads it (c73): in its corner, one row a line of its words wrapping at the map's width less two columns, a column of pad across, the app's icon a column before the words, on the note's flat ground with its ring as the one-row edge down every row; no shadow. Its words are said by the app's own means."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "23f1dd5"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "A short instruction or state over a map, in a corner: on the card's ground with the shadow the map's own controls have, so it reads over any basemap, and announced as a status as it changes. A note under the map, out of the way, is the map's own notes.",
     "sources": {

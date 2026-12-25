@@ -88,6 +88,6 @@ sokkel-tui draws it in cells as of 64f4b19, as the cells notes here say (proposa
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: built.
+As of e224d77: built.
 
 - A stale mark on a filled tile is in the tile's own ink.

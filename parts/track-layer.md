@@ -94,7 +94,7 @@ Sources: sokkel-ui `packages/maps/src/TrackLayer.tsx`, `packages/maps/src/layer.
   the web's transition), on the sphere; the symbol a cell a step, the leader turning with it, the
   trail running on through the report once past it; nothing moving with motion reduced
   (reduced_motion), and motion off (moving) gliding every track.
-- sokkel-gpui, as of 07075b4: built. Clusters are gathered on the screen, each track not yet taken
+- sokkel-gpui, as of e224d77: built. Clusters are gathered on the screen, each track not yet taken
   with every other within the radius, in the order given.
 
 ## Cells

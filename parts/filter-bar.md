@@ -189,7 +189,7 @@ focus-ring-end in ring in the column beside its ends (T4); on a remove, inside t
   unit after it, a date typed as YYYY-MM-DD); a search row past eight rows. Each chip, remove and
   button a Tab stop with its ring, the chip's words in the status line. A value's format is
   FilterBarWords' number and date, not a per-field format. The track roster's bar holds it.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.
 
 ## Where the renderers differ today
 

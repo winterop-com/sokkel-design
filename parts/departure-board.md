@@ -83,5 +83,5 @@ Side padding 1 column, pieces 1 column apart. Glyphs: `box`, `triangle-alert`, `
   triangle-alert; the critical pulse drawn still, principle 21); statusWord takes the word's place;
   fit draws the rows that fit, then a rule and a row 'and N more' in muted-foreground, counting more
   (proposal c41).
-- sokkel-gpui, as of 07075b4: partial. The operator: the operator is a text, not a mark of the
-  app's.
+- sokkel-gpui, as of e224d77: built. `Departure::operator_mark` draws a mark in place of the
+  operator's name; it is as wide as the app says.

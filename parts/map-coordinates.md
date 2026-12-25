@@ -56,4 +56,4 @@ Sources: sokkel-ui `packages/maps/src/MapCoordinates.tsx`, `packages/maps/src/ge
   letters (Hemispheres: north, south, east, west).
 - sokkel-tui, as of f137bfe: built. As proposal c17 reads it: one row, the scale bar in box glyphs
   with its words after it, the position at least 21 columns.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

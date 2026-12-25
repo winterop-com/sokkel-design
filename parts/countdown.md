@@ -62,4 +62,4 @@ each frame from its tick, and `onExpire` is heard once for each end (sokkel-tui'
   the body role, critical-ink in the last critical seconds, words.ended once over, the bar then all
   track. The part keeps no clock: the app gives now each frame from its tick, and expired() answers
   true once for each end (onExpire). The ring's glyphs are glyphs.json's ring-levels.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

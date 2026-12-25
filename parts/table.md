@@ -289,9 +289,7 @@ size of that value.
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
+As of e224d77: built.
 
-- The stacked list: stackLabel is a text, and the two others are not built.
-- `expandLabel`, `inSection` and `actionButton`: not built.
-- Loading: six placeholder rows are drawn, however tall the view.
-- Words said: none of them is said.
+- A table inside a card is `Section::flush()` with the table `unframed()` in it and its count in the
+  section's `meta`, rather than an `inSection` of the table's own.

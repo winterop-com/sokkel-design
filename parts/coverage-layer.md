@@ -70,7 +70,7 @@ cannot blend reads each tone's wash in its flat form: its nearest band (the tone
   (MapTone); a cone in a color the app gives (CoverageLayer::colors) its lines in it and no wash;
   opacity whole above 0 and nothing at 0; the fade over the bands and the sweep's glow not drawn
   (principle 21).
-- sokkel-gpui, as of 07075b4: built. gpui has no conic gradient, so the sweep's trail is a run of
+- sokkel-gpui, as of e224d77: built. gpui has no conic gradient, so the sweep's trail is a run of
   thin sectors.
 
 ## Cells

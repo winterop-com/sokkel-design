@@ -100,8 +100,4 @@ start.
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
-
-- A shut field's name and reason: the tooltip shows the reason, but the keyboard stop around the
-  field has neither a role nor a name, so a screen reader that lands on it hears neither the label
-  nor the reason.
+As of e224d77: built.

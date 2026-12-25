@@ -335,11 +335,13 @@ offers a bracket.
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
+As of e224d77: built.
 
-- `doc`: not built: each editor has a text and a history of its own.
-- `phrases`: the words of the find bar are always English.
-- Mod+Alt+G: no key goes to a line, as macOS keeps the chord; the app calls reveal.
-- Markdown's strong words and headings are not bold, as a style in gpui-base's editor cannot change
-  the face.
+- The words of the find bar have no message ids: `CodeEditor::phrases` gives them in the app's
+  language.
+- The web's `doc` is a `SharedDocument` that `CodeEditorState::shared` makes editors of, in one
+  window or several; `SharedDocument::set_text` forgets what was undone.
+- Markdown's headings and strong words are semibold and emphasized ones italic, through a family
+  that holds every cut of the code face.
 - With the line numbers off, a line with a problem has no dot, as the gutter goes with them.
+- Text past 1 MB has no colors and no checks.

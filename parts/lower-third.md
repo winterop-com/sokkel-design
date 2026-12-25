@@ -87,5 +87,5 @@ proposal c111).
   the player holds at its foot (held); shown as open says, else while the position the app gives is
   in from up to to (open_change telling the app once as it comes and goes), else always. sm, md and
   lg differ in padding alone.
-- sokkel-gpui, as of 07075b4: built. gpui blurs no part of a window, so the ground is drawn on its
-  paint alone, with no blur of what is behind it.
+- sokkel-gpui, as of e224d77: built. gpui blurs no part of a window, so the ground is drawn on its
+  paint alone.

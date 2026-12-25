@@ -139,5 +139,4 @@ it go, Escape puts it back. The list's rows have no grip, as on the web (proposa
   AssetGrid::carry with the places that take it (a tree's Tree::carry_targets): the arrows carry it
   to the nearest place that way (carried_to, KeyCarry), Space or Enter lets it go, Escape puts it
   back.
-- sokkel-gpui, as of 07075b4: partial. Picking up from the keyboard: an asset is dragged by the
-  pointer alone; there is no grip to pick it up by with the keys, and words.drag is not said.
+- sokkel-gpui, as of e224d77: built.

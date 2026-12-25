@@ -55,4 +55,4 @@ renderer's own until one is chosen (sokkel-tui's proposal c69).
   plain neither; focus the ring beside its ends, reverse video without color; Enter hands the app
   the tel: address, the status line saying words.call with the number. Its glyph is its own (☎,
   ASCII T) until glyphs.json has one.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

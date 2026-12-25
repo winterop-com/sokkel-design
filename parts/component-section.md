@@ -78,4 +78,4 @@ Off draws the title in its off ink and the body's inks in `faint`, as a cell has
 - sokkel-egui, as of 9bd58c9: built. ComponentSection draws the header with its fold, the chevron turning from right to down over motion-fast, the enabled box, the icon, the title and the more-actions menu, the body faded while the component is off, and the rule under it.
 - sokkel-tui, as of fb4d3f3: built. ComponentSection: chevron, enabled box, icon, title, more menu,
   folding, body and rule, off state dimmed to faint.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

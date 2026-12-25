@@ -58,4 +58,4 @@ its foot (sokkel-tui's proposal c111).
   terminal-faint round the slide's padded frame; the lower third over it on the canvas (tone, size,
   kicker, headline) from the deck slide's second step, or as open says, above the rows the deck
   holds at the stage's foot.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

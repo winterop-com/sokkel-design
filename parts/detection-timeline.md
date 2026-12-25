@@ -79,4 +79,4 @@ default.
   its column in reverse video in each lane's row while it has focus, at the start where no time is
   given; the status line says `words.position` and the time shown (`Time shown: 0:40`). Every span
   at full strength, its hover form, as C10 decides for cells.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

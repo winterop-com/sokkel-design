@@ -73,4 +73,4 @@ Sources: sokkel-ui `packages/core/src/components/AlertTicker.tsx`, `packages/cor
   border-strong edge glyphs; the slide stepped in a column at a time on the app's clock, the alert
   swapped in whole where motion is reduced (reduced_motion); the critical pulse drawn still
   (principle 21).
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

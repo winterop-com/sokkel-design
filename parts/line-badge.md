@@ -55,4 +55,4 @@ Side padding 1 column. One row at every size, the code centered in semibold at e
   the app's ink; its name said after the code and shown on hover.
 - sokkel-tui, as of c927669: built. As its cells note says; a line's own color through
   colorDepth.ansi16.appColor (reverse video).
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

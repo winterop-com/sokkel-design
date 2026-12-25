@@ -132,8 +132,6 @@ going back is the app's back stack (proposal f49).
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
+As of e224d77: built.
 
-- Saved, announced: gpui has no live region: the words stand on an element of the status role, which
-  a screen reader does not say by itself.
 - Which section is open is the app's state; there is no route.

@@ -65,6 +65,4 @@ Sources: sokkel-ui `packages/core/src/components/TagsField.tsx`, `packages/core/
 ## Where each renderer stands
 
 - sokkel-egui: built as of f75a8a6.
-- sokkel-gpui, as of 07075b4: partial. A shut field's name and reason: the tooltip shows the reason,
-  but the keyboard stop around the field has neither a role nor a name, so a screen reader that
-  lands on it hears neither the label nor the reason.
+- sokkel-gpui, as of e224d77: built.

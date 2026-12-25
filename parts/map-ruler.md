@@ -65,4 +65,4 @@ Sources: sokkel-ui `packages/maps/src/MapRuler.tsx`, `packages/maps/src/control.
   MapRulerWords holds measure and measured, a closure of the distance and the bearing.
 - sokkel-tui, as of f137bfe: built. As proposal c17 reads it: the great circle dashed through cells,
   its ends status-dot, its measure a chip on the row above the middle.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

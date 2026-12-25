@@ -106,8 +106,7 @@ grip's name and each move (Item 2 moved to 1 of 3) said in the status line.
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
+As of e224d77: built.
 
-- Why a move is shut: the reason shows in the tooltip and is not in what the button tells a screen
-  reader.
-- The other rows move aside at once, without a glide.
+- A drag near an edge scrolls a `scroll_area` around the group, not an element that scrolls by
+  itself.

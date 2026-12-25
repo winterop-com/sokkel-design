@@ -74,4 +74,4 @@ Sources: sokkel-ui `packages/core/src/components/TrackRoster.tsx`, `packages/cor
   sort, the bar's stops, the list. The group heads fold. RosterState holds the search, the filters,
   the sort and the folded groups. Where its filter bar differs from parts/filter-bar is that part's
   drift.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

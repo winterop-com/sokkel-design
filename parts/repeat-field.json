@@ -15,7 +15,7 @@
             "as_of": "248f24e",
             "note": "The end words: endsCount, endsUntil, lastDay and withEnd. The phrases in repeatField.*'s en-US words: Every year on December 3, March 3, 2027, and weekdays listed with a comma before and (Monday, Wednesday, and Friday)."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "23f1dd5"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "How an event repeats, as an event's form asks it: a choice named from the event's first day (does not repeat, every day, every weekday, every week on its weekday, every month on its date, every year on its day, or custom); a custom rule's every so many days, weeks, months or years and, weekly, the weekdays toggled; then when it ends (never, on a last day, or after a number of times), and the rule said in a line under it. Its value is a rule, which the calendar's repeat module turns into the times it falls on.",
     "sources": {

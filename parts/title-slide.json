@@ -15,7 +15,7 @@
             "as_of": "6c966a1",
             "note": "As its cells note reads it (c109): TitleSlide, the kicker, the title bold in title-slide.base.rest.headline balanced over the frame, the subtitle plain in title-slide.base.rest.subtitle wrapped to four fifths of it, from the frame's start, 16 px apart and centered from top to bottom, on the stage's canvas."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "A deck's opening slide: a kicker, a headline half again as large as the display size, and a muted subtitle under it, stacked at the stage's start and centered from top to bottom.",
     "sources": {

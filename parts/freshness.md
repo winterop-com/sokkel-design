@@ -48,4 +48,4 @@ Sources: sokkel-ui `packages/core/src/components/Freshness.tsx`, `packages/core/
 - sokkel-tui, as of f137bfe: built. As proposal c15 reads it: one row, stale's dot hollow
   (sokkel-tui's own glyph), the live pulse drawn still (principle 21); the tooltip said in the status
   line.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

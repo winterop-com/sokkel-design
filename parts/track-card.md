@@ -66,4 +66,4 @@ Sources: sokkel-ui `packages/core/src/components/TrackCard.tsx`, `packages/core/
   the affiliation chip.
 - sokkel-tui, as of f137bfe: built. As proposal c17 reads it: two rows, framed or not, the thumbnail
   the app's picture, the affiliation menu a dropdown of the five.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

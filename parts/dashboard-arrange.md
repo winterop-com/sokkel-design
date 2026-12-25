@@ -90,8 +90,4 @@ Partial as of 86b0984; see `renderers` and `drift` in
 
 ## Where sokkel-gpui differs today
 
-As of 07075b4: partial.
-
-- The drag preview: a card of the panel's name follows the pointer, not of its size.
-- A move said: gpui has no live region: the words stand on an element of the status role, which a
-  screen reader does not say by itself.
+As of e224d77: built.

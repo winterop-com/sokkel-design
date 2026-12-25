@@ -101,6 +101,5 @@ state, its wake and the facts from sokkel-tui's proposal c38 (open questions, C3
   status line. Without onWake, moon alone in terminal-faint. The facts as chips after the name on
   the foot row, whole ones only, the last going first, the app's icon where given, the label in the
   status line under the pointer (C38).
-- sokkel-gpui, as of 07075b4: partial. A fact's label: the label is in the tooltip on hover alone; a
-  screen reader hears the value without it. Video is an image the app hands in, a new one for each
-  frame.
+- sokkel-gpui, as of e224d77: built. The video is an image the app hands in, a new one for each
+  frame. With no tile beside its lower half, its two rows are as tall as the large tile.

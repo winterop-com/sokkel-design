@@ -53,4 +53,4 @@ c109).
   character has no block form, it is wider than the frame, or in ASCII; the statement bold, balanced
   over four fifths of the frame, the detail plain over three quarters, centered both ways 16 px
   apart.
-- sokkel-gpui, as of 07075b4: built.
+- sokkel-gpui, as of e224d77: built.

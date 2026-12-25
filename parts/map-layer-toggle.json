@@ -15,7 +15,7 @@
             "as_of": "d7c4a6c",
             "note": "As its cells note reads it (c74): a map button three columns wide, the layer's icon between the edge's glyphs, in its corner; shown on the on paint, reverse video in sixteen colors, and without color its face in reverse video with focus the ring's typed glyphs beside it; Enter or Space turns it, its name said in the status line. visible is the app's to hold."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "07075b4"}
+        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
     "summary": "A button among a map's controls that shows or hides one layer: the layer's icon on the controls' card ground and shadow, pressed while the layer is shown, so its state reads at a glance over any basemap, the layer's name as its tooltip. For many layers with their opacity, a layer list is the panel.",
     "sources": {
