@@ -12,9 +12,9 @@ own (D4); a change to a part is a line here under its name.
   before a cell's text (`layout.cellIcon`). sokkel-gpui draws all three; the others are partial in
   the first two.
 - rail: the mark, the icons and the labels stand still while the rail collapses and expands, its edge
-  passing over them (`layout.widthEase`). With `trafficLights` one collapse control stands right
-  after the window's buttons in both states (`layout.collapseBesideLights`), and the mark is the link
-  home in both. top-bar: past a collapsed rail it starts after that control.
+  passing over them (`layout.widthEase`). With `trafficLights` a rail that collapses is toggled
+  by its mark in both states, with a tooltip, and is 81 wide collapsed: the mark and the icons stand
+  centered under the window's buttons (`layout.underLights`), and nothing stands beside those.
 - renderers: sokkel-gpui (gpui, winterop-com/sokkel-gpui) is the fourth, in `index.json`, in every
   part's and pattern's `renderers` and `sources`, and in the schema, which now requires its record.
   Read at e224d77, it has 156 of the 157 built (the shell with them) and one partial, with what is
