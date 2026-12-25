@@ -48,7 +48,8 @@ closed, and the bar keeps 48 at its end for it. That toggle is the shell's (`pat
     shows the old trail (sokkel-egui's proposal f4).
   - `menu`: the shell's menu button.
   - `panelToggle`: the room for a panel's toggle (`pr-12`).
-  - `trafficLights`: the bar leaves `spacing-traffic-lights` where no rail head does.
+  - `trafficLights`: the bar leaves `spacing-traffic-lights` where no rail head does, and past a
+    collapsed rail the room of the rail's collapse control after it.
 
 ## Sizes
 
