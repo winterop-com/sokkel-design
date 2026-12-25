@@ -204,6 +204,10 @@ sections. Actions follow their context: on Runs the button is "New", not "New ru
   shell its places (drawn unseen while the drawer is shut) and takes the tab pressed on its next
   draw, its place or a press handed to Rail::presses, so the app names its places once; the whole
   rail, the account with it, stays in the drawer.
+- **sokkel-gpui:** a `PanelHandle` of the app's holds the panel as a column that is kept and a sheet that
+  is not (`Shell::panel_held_by`), for a command that turns it and an app that keeps it.
+  `set_window_phone` says for one window whether it is a phone's, and `hangs_open` whether a list, a
+  menu or a dialog in it takes Escape.
 - **sokkel-tui:** as of b241950, built. The frame on its runtime, with the side panel (a column
   level with the top bar from lg, a sheet below it) and its toggle in the window's top-right corner
   (its glyph glyphs.json's panel-right, c25), below md the panel's strip at the window's foot
