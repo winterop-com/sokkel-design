@@ -160,7 +160,10 @@
             "means": "No box of its own, and no ground or edge in any tone: the row padded as a panel's, for a state inside a panel.",
             "reached": "frame false"
         },
-        "line": {"means": "Unframed, and without the panel's padding too: a quiet line where rows would be.", "reached": "line"}
+        "line": {
+            "means": "Unframed, and without the panel's padding too: a quiet line where rows would be.",
+            "reached": "line"
+        }
     },
     "pieces": {
         "frame": {
@@ -267,8 +270,23 @@
         ]
     },
     "drift": [
-        {"renderer": "sokkel-ui", "what": "line", "spec": "options.line: no box and no padding, one quiet line where a section's rows would be.", "today": "As of 97f92d8, frame false keeps a panel's padding."},
-        {"renderer": "sokkel-egui", "what": "line", "spec": "options.line, as above.", "today": "Not drawn; sokkel-egui is deprecated."},
-        {"renderer": "sokkel-tui", "what": "line", "spec": "options.line, as above.", "today": "As of 64f4b19, an unframed state keeps a panel's padding."}
+        {
+            "renderer": "sokkel-ui",
+            "what": "line",
+            "spec": "options.line: no box and no padding, one quiet line where a section's rows would be.",
+            "today": "As of 97f92d8, frame false keeps a panel's padding."
+        },
+        {
+            "renderer": "sokkel-egui",
+            "what": "line",
+            "spec": "options.line, as above.",
+            "today": "Not drawn; sokkel-egui is deprecated."
+        },
+        {
+            "renderer": "sokkel-tui",
+            "what": "line",
+            "spec": "options.line, as above.",
+            "today": "As of 64f4b19, an unframed state keeps a panel's padding."
+        }
     ]
 }
