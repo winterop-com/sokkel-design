@@ -66,6 +66,9 @@ The full list is in the JSON. These shape the look:
   follow the value as a plural does, "1 run", "3 runs", "No runs": an empty value goes to it too, a
   secondary fact it says nothing for is left out, a line it says takes the whole line unnamed, and a
   column being edited keeps its name and its field), `band`, `aggregate`, `fill`, `edit`.
+- A cell may lead its text with an icon, such as what kind of thing a title names: 16 in
+  `muted-foreground`, 8 before the text, which is cut where the column has no room while the icon
+  stays. On the web the app's `cell` draws it.
 - `editing` (`tableEditing` from `table-editing`): the cells of columns with `edit` edit, each
   saved on its own; `cellFocus` (`underline` by default, `ring`, `soft`, `row`) marks the active
   cell while the focus is anywhere in the table (a press as well as a key), each inside the cell

@@ -7,6 +7,10 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- page-state: `line`, one quiet line with no box and no padding where a section's rows would be.
+  text-field: `onSubmit` on a text area, with `submitKey` `enter` or `modEnter`. table: an icon
+  before a cell's text (`layout.cellIcon`). sokkel-gpui draws all three; the others are partial in
+  the first two.
 - rail: the mark, the icons and the labels stand still while the rail collapses and expands, its edge
   passing over them (`layout.widthEase`). With `trafficLights` one collapse control stands right
   after the window's buttons in both states (`layout.collapseBesideLights`), and the mark is the link
