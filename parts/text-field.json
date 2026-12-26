@@ -84,7 +84,7 @@
         "issuePlacement": {
             "values": ["mark", "below"],
             "default": "mark",
-            "does": "Where the issues are said: mark, the issue mark at the control's end with its popover, so a form never changes height; below, each issue a line under the control, its icon and text in the tone's ink (critical-ink, warning-ink) at text.help, its detail and actions after it, for a narrow place where the mark has no room."
+            "does": "Where the issues are shown. mark: the issue mark at the control's end with its popover, so a form never changes height. below: each issue is a line under the control, for a narrow place where there is no room for the mark. The line has its icon and text in the tone's ink (critical-ink, warning-ink) at text.help, with its detail and actions after it."
         },
         "mono": {
             "type": "boolean",
@@ -119,7 +119,7 @@
         "disabled": {"type": "boolean", "default": false, "does": "Cannot be used now."},
         "reason": {
             "type": "text",
-            "does": "Why it cannot be used now, in the app's words: the field is shut as disabled, yet stays in the tab order as one group named by its label, and says the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.",
+            "does": "Why the field cannot be used now, in the app's words. The field is disabled, but it stays in the tab order as one group named by its label. It shows the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.",
             "sokkel-ui": "reason, on Field and every field built on it"
         },
         "inRow": {

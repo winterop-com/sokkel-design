@@ -8,7 +8,7 @@
         "sokkel-egui": {
             "state": "built",
             "as_of": "ff63c38",
-            "note": "DateField over the typed field (entry.rs): the day typed in its format (YYYY-MM-DD by default, or DD.MM.YYYY, MM/DD/YYYY and the like) and written again in it once the field is left, or picked from the calendar under the frame, lined up with its start, its weeks from week_start; valueAs instant through DateField::instant with a Zone (proposal f21), its bounds instants too; min and max, a day outside them kept and said with the action that puts the bound in, the calendar shutting the days beyond; text that does not read kept and said once the field is left; the field's own issue answered each frame in DateFieldResponse (proposal f20); the frame's buttons control-xs square, 4 apart and 4 inside its end past the mark's room, the clear button while an optional field holds text and the pick button; required with the star or the word, hint, description, help, fallback, error and issues with the issue mark or issues below, issue_open held from outside; mono; read_only, with no buttons, focusable and selectable; enabled; reason; open held from outside; Alt+ArrowDown opening the calendar, and the calendar's keys (the arrows, PageUp, PageDown, Home, End, Enter, Space, and Escape closing it with the focus on the pick button) taken by the field while the focus stays where it was (proposal f22). The calendar draws on the frame it opens, with no spinner (proposal f23)."
+            "note": "DateField is over the typed field (entry.rs). A user types it in its format (YYYY-MM-DD by default, or DD.MM.YYYY, MM/DD/YYYY and the like). The field writes it in the format again when it loses the focus. A user can also pick it from the calendar under the frame. The calendar lines up with the frame's start, and its weeks start from week_start. valueAs instant is DateField::instant with a Zone (proposal f21). Its bounds are instants too. A day outside min and max is kept. The field shows the issue with the action that puts the bound in. The calendar disables the days beyond the bounds. Text that does not read as a date is kept, and the issue shows when the field loses the focus. DateFieldResponse returns the field's own issue in each frame (proposal f20). The issues show in the issue mark or below, and the app keeps issue_open. The frame's buttons are control-xs square, 4 apart and 4 inside its end, past the mark's room. They are the clear button, while an optional field has text, and the pick button. Required has the star or the word. There are also hint, description, help, fallback, error and issues, mono, enabled and reason. With read_only, there are no buttons, but a user can focus the field and select its text. The app keeps open. Alt+ArrowDown opens the calendar. The field takes the calendar's keys (the arrows, PageUp, PageDown, Home, End, Enter, Space, and Escape), while the focus stays where it was (proposal f22). Escape closes the calendar, and the focus is on the pick button. The calendar draws on the frame in which it opens, with no spinner (proposal f23)."
         },
         "sokkel-tui": {
             "state": "built",
@@ -80,12 +80,12 @@
         },
         "zone": {
             "type": "text",
-            "does": "The IANA zone a day is read in when valueAs is instant: Europe/Oslo, UTC. A renderer that carries no zone database may be given the zone's rules by the app (sokkel-egui's proposal f21)."
+            "does": "The IANA zone in which a day is read when valueAs is instant: Europe/Oslo, UTC. If a renderer has no zone database, the app may give it the zone's rules (sokkel-egui's proposal f21)."
         },
         "valueAs": {
             "values": ["day", "instant"],
             "default": "day",
-            "does": "What the value is: day, a day with no zone (2026-11-09); or instant, an ISO 8601 instant, read as the day it falls on in zone and given back as that day's first moment there (2026-11-08T23:00:00Z for 9 November in Oslo); value, min and max are then instants."
+            "does": "What the value is. day: a day with no zone (2026-11-09). instant: an ISO 8601 instant. The field reads it as the day that it falls on in zone, and gives it back as that day's first moment there (2026-11-08T23:00:00Z for 9 November in Oslo). The value, min and max are then instants."
         },
         "open": {
             "type": "boolean",
@@ -101,7 +101,7 @@
         "disabled": {"type": "boolean", "default": false, "does": "Cannot be used: faded, no buttons."},
         "reason": {
             "type": "text",
-            "does": "Why it cannot be used now, in the app's words: the field is shut as disabled, yet stays in the tab order as one group named by its label, and says the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.",
+            "does": "Why the field cannot be used now, in the app's words. The field is disabled, but it stays in the tab order as one group named by its label. It shows the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.",
             "sokkel-ui": "reason, on Field and every field built on it"
         },
         "readOnly": {
@@ -120,7 +120,7 @@
         "issuePlacement": {
             "values": ["mark", "below"],
             "default": "mark",
-            "does": "Where the issues are said: mark, the issue mark at the control's end with its popover, so a form never changes height; below, each issue a line under the control, its icon and text in the tone's ink (critical-ink, warning-ink) at text.help, its detail and actions after it, for a narrow place where the mark has no room."
+            "does": "Where the issues are shown. mark: the issue mark at the control's end with its popover, so a form never changes height. below: each issue is a line under the control, for a narrow place where there is no room for the mark. The line has its icon and text in the tone's ink (critical-ink, warning-ink) at text.help, with its detail and actions after it."
         },
         "onIssueChange": {
             "type": "callback",
