@@ -25,7 +25,7 @@ Sources: sokkel-ui `packages/core/src/components/dashboard/StatPanel.tsx` (`Stat
 | value | `text.statistic`, tabular. The unit is 4 after it, at `text.sm` and 450. No data is in `text.detail-title`, `muted-foreground` |
 | note | `text.xs`, `muted-foreground` |
 | meter | Under the value, 8 below it and 12 over the foot, at most 192 wide |
-| track | 6 tall, `radius-mini`, the value's ink at 15 percent, filled as far as the reading |
+| track | 6 tall, `radius-mini`, on `muted` (`on-fill` at 25 percent when filled), filled as far as the reading |
 | tick | 2 wide at the target, 4 over and under the track, `foreground` (`on-fill` when filled) |
 | target label | `Target 99.5%`: `text.xs`, the figure in the code face, `muted-foreground` |
 | failure | What failed, at `text.xs` in `critical-ink`, then Retry |
@@ -50,7 +50,7 @@ between `targetRange`, or between 0 and the larger of the two.
 | hover | a tile that is a link: `hover` and a `foreground/25` edge; a tool's icon `foreground` |
 | focus (keyboard) | the cover: the focus outline in `ring`, inside the edge; a tool: the outline in `ring`, `focus-ring-offset` off, as on the dashboard panel's tools |
 | inked | the value, its unit and trend in the reading's color (run time) |
-| filled | the tile in the reading's color, no edge, inks `on-fill` (90, 85 or 80 percent for the quieter ones) |
+| filled | the tile in the reading's color, no edge, inks `on-fill` (90 percent for the quieter ones) |
 | good / bad | the change in `good-ink` / `critical-ink` |
 | noData | No data in `text.detail-title`, `muted-foreground`; no unit, trend, change or meter |
 | loading | parts/dashboard-panel's |

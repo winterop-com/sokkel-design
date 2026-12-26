@@ -21,7 +21,7 @@ Sources: sokkel-ui `packages/core/src/components/CameraWall.tsx`, `packages/core
 ## Options
 
 - `onWake`: Wakes an asleep camera, by its id. The camera's tile shows a button for this over its last picture.
-- `cameras`: Each camera: its id, name and state, its src, poster or picture, and its detection count and alert.
+- `cameras`: Each camera: its id, name and state, its src, poster or picture, its detection count, its alert, and its facts (each an id, a label, a value and an icon).
 - `focused`: The camera that is shown large.
 - `onFocusChange`: Makes each tile a button. A press makes the tile large, or puts the large one back.
 - `playing`: Whether the tiles' own videos play.

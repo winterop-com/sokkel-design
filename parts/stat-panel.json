@@ -31,11 +31,11 @@
         ]
     },
     "anatomy": {
-        "tile": "The box: at least 112 tall (144 with a target meter), radius-surface, a 1px border edge on card in card-foreground. It clips its content. Filled by its tone (colorMode background), it has the tone as a diagonal gradient, no edge, and is in on-fill. It takes its span's columns (parts/dashboard-panel), a sixth by default.",
+        "tile": "The box: at least 112 tall (144 with a target meter), radius-surface, a 1px border-strong edge on card in card-foreground. It clips its content. Filled by its tone (colorMode background), it has the tone as a diagonal gradient, no edge, and is in on-fill. It takes its span's columns (parts/dashboard-panel), a sixth by default.",
         "spark": "With sparkline and a value: the values as an area under a line, stretched across the tile's foot, behind everything. It is 45 percent of the tile's height (a quarter with a target). It is in the value's ink (muted-foreground, the tone when inked, on-fill when filled), faded: the line at 70 percent, the area from 32 to 4 percent.",
         "head": "The head row: at least 28 tall, 10 across, 4 over, its pieces 4 apart. The pieces are the title, the change, info, the menu's button and an arranged grid's tools. The title and the change share its line while both fit whole. Else the change, with what it is against, takes a line of its own under the title, and the tools stay on the title's line.",
         "title": "The title in text.xs at weight 450, muted-foreground, at most two lines. A title that is cut short shows all of its text on hover.",
-        "delta": "With delta and a value: an arrow (14), then the change in tabular figures at text.xs and 450, then what it is against (compared) at weight 400, cut short. Its title attribute has both. The arrow points up, down or across, as direction says. Without direction, it points down when the change starts with a minus (- or the minus sign − U+2212), else up. Its tone: good, critical when good is false, muted-foreground when good is not given.",
+        "delta": "With delta and a value: an arrow (14), then the change in tabular figures at text.xs and 450, then what it is against (compared) at weight 400, cut short. Its title attribute has both. The arrow points up, down or across, as direction says. Without direction, it points down when the change starts with a minus (- or the minus sign − U+2212), else up. Its ink: good-ink, critical-ink when good is false, muted-foreground when good is not given.",
         "tool": "info (a 12 info icon that opens the tooltip with info, named words.info) and the menu's button (a 14 ellipsis, named and titled words.menu). Each is 20 square, radius-md, in muted-foreground.",
         "value": "The reading, centered in the room under the head, 10 across and 28 under. format writes it, else it has decimals and grouped thousands (en-US). It is in text.statistic with tabular figures. The unit is 4 after it at text.sm and 450, in muted-foreground unless inked or filled. For a null value, it is words.noData in text.detail-title and muted-foreground, with no unit.",
         "unit": "With unit and a value: the unit 4 after the value on its baseline, at text.sm and weight 450. It is in muted-foreground, but takes the value's ink when inked or filled.",
@@ -44,7 +44,7 @@
         "meter": "With target and a value: a meter under the value, 8 below it and 12 above the tile's foot, at most 192 wide. Its pieces are 4 apart: the track, then the target in figures.",
         "track": "The track of the target meter, 6 tall and at most meterMaxWidth wide. It is filled from its start as far as the reading, in the reading's own color (set at run time). The tick is over it at the target.",
         "tick": "A mark at the target across the track: 2 wide, 4 over and under the track, radius-mini, in foreground (on-fill when filled).",
-        "targetLabel": "words.target, then the target, written as the value is, with a string unit after it (Target 99.5%). It is centered, at text.xs, with the figure in the code face with tabular figures, in muted-foreground (on-fill at 85 percent when filled).",
+        "targetLabel": "words.target, then the target, written as the value is, with a string unit after it (Target 99.5%). It is centered, at text.xs, with the figure in the code face with tabular figures, in muted-foreground (on-fill at 90 percent when filled).",
         "failure": "With error: what failed (error's own words, else words.failed) at text.xs in critical-ink, centered in the value's place. With onRetry, Retry is after it: a 12 turning arrow and words.retry, a tool as wide as its words.",
         "cover": "With href or onSelect: the whole tile is one link or button under the head and body. Its name is the title and the value (Success rate: 99.3). info and the menu are still their own buttons over it."
     },
@@ -204,7 +204,7 @@
             "reached": "the pointer, with href or onSelect"
         },
         "focus": {
-            "means": "Keyboard focus is on the tile's cover: the frame's focus outline in ring, focus-ring-width wide, drawn focus-ring-offset inside the tile's edge. On a tool: the outline in ring, focus-ring-width wide, with no offset.",
+            "means": "Keyboard focus is on the tile's cover: the frame's focus outline in ring, focus-ring-width wide, drawn focus-ring-offset inside the tile's edge. On a tool: the outline in ring, focus-ring-width wide, focus-ring-offset off.",
             "on": "keyboard",
             "reached": "Tab"
         },
@@ -213,11 +213,11 @@
             "reached": "thresholds or color, colorMode value"
         },
         "filled": {
-            "means": "colorMode background: the tile is filled with the reading's color, with no edge. Every ink is on-fill (the title, the change and the tools at 90 percent, the note and the target at 85).",
+            "means": "colorMode background: the tile is filled with the reading's color, with no edge. Every ink is on-fill (the title, the change, the tools, the note and the target at 90 percent).",
             "reached": "thresholds or color, colorMode background"
         },
-        "good": {"means": "A change that is an improvement. It is in good.", "reached": "good true"},
-        "bad": {"means": "A change that is not an improvement. It is in critical.", "reached": "good false"},
+        "good": {"means": "A change that is an improvement. It is in good-ink.", "reached": "good true"},
+        "bad": {"means": "A change that is not an improvement. It is in critical-ink.", "reached": "good false"},
         "noData": {
             "means": "A null value: words.noData in text.detail-title and muted-foreground, no unit, no trend, no change, no meter, no color.",
             "reached": "value null"
