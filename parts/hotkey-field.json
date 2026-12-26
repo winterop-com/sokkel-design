@@ -41,6 +41,11 @@
             "type": "callback",
             "does": "Told true as recording starts and false as it ends, whatever ends it, so the app can let go of keys it holds in every program and take them back: keys that are held are not heard here."
         },
+        "recordAtStart": {
+            "type": "boolean",
+            "default": false,
+            "does": "Takes the focus and records as it is first drawn, once: for a hotkey the reader has just added. Not while it is shut, or in a window that lies behind another program."
+        },
         "onClear": {"type": "callback", "does": "Adds the clear button, and gives the keys up."},
         "default": {"type": "rows", "does": "The names of the default's keys, and what is called to go back to them."},
         "error": {
