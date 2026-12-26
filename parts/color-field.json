@@ -143,30 +143,30 @@
     "cells": {
         "rows": 2,
         "padX": 1,
-        "width": "The width its column gives it, as parts/text-field.",
+        "width": "The width that its column gives it, as parts/text-field.",
         "density": "Nothing changes, as parts/text-field.",
         "pieces": {
             "container": {
                 "rows": 1,
                 "padX": 1,
-                "note": "parts/text-field's frame and one-row control. Drawn bare (a schema form's inline row, which draws its own label): the control's one row alone, its issue mark at its end, its label naming it in the status line. One row at xs, sm and md alike, as parts/number-field's sizes."
+                "note": "parts/text-field's frame and one-row control. Drawn bare (in a schema form's inline row, which draws its own label), it is only the one row of the control. Its issue mark is at its end, and its label names it in the status line. It is one row at xs, sm and md, as parts/number-field's sizes."
             },
             "alpha": {
-                "note": "With alpha the input writes the hex alone, and the alpha's percent (50%) stands after it in muted-foreground, a column before Clear or the swatch."
+                "note": "With alpha, the input writes only the hex. The percent of the alpha (50%) is after it in muted-foreground, a column before Clear or the swatch."
             },
             "swatch": {
-                "note": "With alpha, the color drawn whole: a checkerboard under a color that lets it through is a mix a cell cannot draw without mixing (principle 20), and the percent says what the checkerboard shows."
+                "note": "With alpha, the swatch is the whole color. A checkerboard under a color that lets it through is a mix, and a cell cannot draw it without mixing (principle 20). The percent says what the checkerboard shows."
             },
             "alphaStrip": {
                 "rows": 1,
-                "note": "In the picker, a row after the hue's, as the area's and the hue's are rows of words: a swatch of the color, words.alpha and the percent. Left and Down a percent less, Right and Up more, PageUp and PageDown ten."
+                "note": "In the picker, a row after the hue's row, because the area and the hue are also rows of words: a swatch of the color, words.alpha and the percent. Left and Down step a percent less, Right and Up a percent more, and PageUp and PageDown ten."
             },
             "swatches": {
-                "note": "A swatch picked keeps the alpha the value had, and the value's swatch is ringed whatever its alpha."
+                "note": "When a swatch is picked, the value keeps the alpha that it had. The value's swatch is ringed at any alpha."
             }
         },
         "glyphs": ["edge-start", "edge-end", "circle-alert", "triangle-alert", "focus-ring-start", "focus-ring-end"],
-        "note": "rows counts the label and the control; bare, the control alone. The area and the hue are not written here yet. The frame and its bare form from sokkel-tui's proposal, section c46; alpha and the sizes from section c62."
+        "note": "rows counts the label and the control. Bare, it counts only the control. The area and the hue are not written here yet. The frame and its bare form come from sokkel-tui's proposal, section c46. Alpha and the sizes come from section c62."
     },
     "drift": []
 }
