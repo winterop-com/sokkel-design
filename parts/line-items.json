@@ -13,7 +13,7 @@
         "sokkel-tui": {
             "state": "built",
             "as_of": "d7c4a6c",
-            "note": "As its cells note reads it (c67): two columns, the sums against their end in a column as wide as the widest, the labels and their details wrapping 2 columns before it, a sum never wrapped but cut where the labels would have under a third; the total after a rule row, bold; the note wrapping under it; a credit in good-ink with the minus sign. Sums as money writes them (c64)."
+            "note": "It is as its cells note reads it (c67). There are two columns. The sums are against their end, in a column as wide as the widest. The labels and their details wrap 2 columns before it. A sum never wraps, but it is cut where the labels would have under a third. The total is in bold after a rule row, and the note wraps under it. A credit is in good-ink with the minus sign. The sums are as money writes them (c64)."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
@@ -31,7 +31,7 @@
     },
     "anatomy": {
         "list": "A description list in two columns, the labels taking the room and the sums as wide as the widest, 6 between lines and 16 across; text.sm.",
-        "label": "A line's label, wrapping, in the ink of what holds it.",
+        "label": "A line's label, which wraps, in the ink of what holds it.",
         "detail": "With a line's detail: a line under its label, such as how the sum was made, in text.help and muted-foreground.",
         "amount": "A line's sum as parts/money writes it, at the column's end in tabular figures, on one line, so the sums line up at their last digit; in the ink of what holds it, a negative one in good-ink.",
         "total": "After a rule in border, 4 more above it and 10 below it: words.total (or the app's totalLabel) and the total, the lines' sum unless given, both at 500 in the ink of what holds it.",
