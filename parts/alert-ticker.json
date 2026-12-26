@@ -17,7 +17,7 @@
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
-    "summary": "The latest alerts in one strip, one row tall, one at a time: a dot in the alert's tone, its words cut with an ellipsis, when it happened, and its place among the alerts at the end. It moves to the next alert every interval, the new one sliding in (swapped in place where motion is reduced), and starts over after the last. It holds still while paused, under the pointer, with focus in it, and with one alert or none.",
+    "summary": "The latest alerts in one strip, one row tall, one alert at a time. The strip shows a dot in the alert's tone, the alert's words cut with an ellipsis, and when it happened. At the end it shows the place of the alert among the alerts. The ticker moves to the next alert at every interval, and starts again after the last one. The new alert slides in; with reduced motion, it replaces the old one in place. The ticker does not move on while it is paused, while the pointer is over it, or while the focus is in it. It also does not move on with one alert or none.",
     "sources": {
         "sokkel-ui": ["packages/core/src/components/AlertTicker.tsx", "packages/core/src/components/Dot.tsx"],
         "sokkel-gpui": [
@@ -62,18 +62,18 @@
     },
     "layout": {
         "interval": {"value": 5000, "note": "How long an alert is shown by default, in ms."},
-        "slide": {"value": "motion-base", "note": "How long the next alert takes to slide in, eased by motion-ease."},
-        "slideFrom": {"value": 8, "note": "How far below its place the next alert starts, fading in from nothing."}
+        "slide": {"value": "motion-base", "note": "How long the slide of the next alert takes, eased by motion-ease."},
+        "slideFrom": {"value": 8, "note": "How far below its place the next alert starts. It fades in from nothing."}
     },
     "states": {
         "rest": {"means": "An alert is shown and does not move. The first frame is always in this state."},
         "moving": {
-            "means": "A new alert sliding in from below, fading in; where motion is reduced, swapped in place without the slide.",
-            "reached": "the interval passing, the app's index changing, or a new alert taking the shown one's place"
+            "means": "A new alert slides in from below and fades in. With reduced motion, it replaces the old one in place, without the slide.",
+            "reached": "the interval ends, the app's index changes, or a new alert replaces the one shown"
         },
         "held": {
             "means": "The ticker holding the alert shown.",
-            "reached": "paused, the pointer over the strip, focus in it, fewer than two alerts, or an interval of 0 or less"
+            "reached": "paused, the pointer over the strip, the focus in it, fewer than two alerts, or an interval of 0 or less"
         },
         "empty": {
             "means": "There are no alerts. The strip keeps its height and shows the empty words.",
@@ -132,9 +132,9 @@
     "appText": {"label": "The strip's name.", "text": "What happened.", "when": "When it happened."},
     "rendererSpecific": {
         "sokkel-ui": [
-            "One timeout per alert shown, none while held; the pure steps are alertTickerShown and alertTickerNext.",
-            "With index the app holds the alert shown: the ticker calls onIndexChange and waits for the new index.",
-            "The slide is tw-animate's animate-in with fade-in-0 and slide-in-from-bottom-2 at duration-base and ease-motion; the pulse is animate-live. Both are stilled where motion is reduced or turned off."
+            "There is one timeout for each alert shown, and none while the ticker is held. The pure steps are alertTickerShown and alertTickerNext.",
+            "With index, the app keeps the alert shown: the ticker calls onIndexChange and waits for the new index.",
+            "The slide is tw-animate's animate-in with fade-in-0 and slide-in-from-bottom-2 at duration-base and ease-motion. The pulse is animate-live. Neither moves with reduced motion, or when motion is turned off."
         ]
     },
     "samples": {

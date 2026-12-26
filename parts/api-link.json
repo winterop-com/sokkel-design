@@ -90,7 +90,7 @@
             "delete": {"ink": "critical-ink"}
         },
         "path": {
-            "rest": {"text": "text.xs", "note": "In the code face, in the ink of what it stands on."},
+            "rest": {"text": "text.xs", "note": "In the code face, in the ink of the ground under it."},
             "hover": {"underline": true, "note": "With href."},
             "focus": {"ring": {"color": "ring", "width": "focus-ring-width"}, "note": "With href."}
         },
@@ -117,12 +117,12 @@
     "appText": {
         "path": "The path.",
         "method": "The method.",
-        "copyValue": "What the copy button copies, when not the method and the path."
+        "copyValue": "What the copy button copies in place of the method and the path."
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "A link opens with target _blank; with open, words.opens is said after the path to a screen reader only.",
-            "The copy button is CopyButton, the library's one; it takes the chip's copy and copied."
+            "A link opens with target _blank. With open, only a screen reader reads words.opens, after the path.",
+            "The copy button is the library's CopyButton. It gets the chip's copy and copied."
         ]
     },
     "drift": []
