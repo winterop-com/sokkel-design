@@ -66,7 +66,7 @@ to the strip at the foot of the screen (`PanelTabStrip`), and the sheet rises fr
 
 | State | Paint |
 |---|---|
-| rest | Panel on `sidebar`, edge and head rule `border-strong`; the title and the content of the panel in `sidebar-foreground`, the ink of the ground that they stand on |
+| rest | Panel on `sidebar`, edge and head rule `border-strong`; the title and the content of the panel in `sidebar-foreground`. That is the ink of the ground that they stand on |
 | hover | A tab that is not shown: `foreground` ink. The edge: its line |
 | focus (keyboard) | A tab: the focus look of the button, a `focus-ring-width` outline in `ring`, drawn inside the tab. The edge: its line |
 | selected | The shown tab: `foreground` over the `primary` line |
@@ -113,30 +113,39 @@ With `side` left, the edge is the end column of the panel, and the rule of the h
 ## Where the other renderers differ today
 
 - sokkel-egui, as of d501ba6: built. The head of SidePanel has the height of the top bar and its
-  rule. It has a title for one tab, or the pane's own tab strip (PaneTabs). The tabs are in small
-  capitals, and the shown tab is over the primary line. The arrows, Home and End move between the
-  tabs, and the focus ring shows. The tabs are drawn as icons when they do not fit. There is
-  sole_tab (SoleTab::Title or Tab). The strip has its add button, menu and closable tabs, and
-  SidePanelResponse gives the answers. The content scrolls. PanelSection and GroupLabel are built.
-  panel_section_last is for the last section, which draws no rule under it. panel_section_actions
-  has actions at the end of its heading. In the column of the shell, the start edge drags. It takes
-  the arrows by 16, and Home, End and Enter, and a double press sets the width again. A 2 primary
-  line shows while the pointer is over it, or while it is focused or dragged. min_size and max_size
-  (280 and 640 by default) limit the width. default_size is the width that the panel opens at and
-  returns to. With size(&mut f32), the app keeps the width, and resizable(false) draws no resize
-  edge. The panel gives these to the shell in each pass, and the shell lays out its column with
-  those of the last pass (proposal f55). Below 1024, the panel is a sheet from the end of the window
-  on the scrim, and its head names the shown tab. Below 768 with the shell's panel_strip, its tabs
-  are in the strip at the foot of the window. Outside the shell, side (SidePanelSide::Left or Right)
-  places it beside the page at its own width on the sidebar ground. Its edge and resize edge are
-  then on its inner side, and its head keeps 8 at its end.
-- sokkel-tui, as of 0b8d41c: built. It has the head with its tabs or title, level with the top bar
-  from lg. The end of the head keeps 6 columns for the panel toggle of the shell (1 in the sheet).
-  It has the resize edge with its keys and drag, the sheet over the page below lg, and its words by
-  message id (c14, c25). The tabs of the head are pane tabs (c60): upper case, with the shown tab
-  underlined in primary. It has closable tabs (x, Delete, Backspace), the add and more buttons, and
-  a left side. The runtime of the shell connects add and more (ShellApp::panel_add and
-  add_panel_tab, panel_menu and panel_menu_row, the menu a dropdown under more). The status line
-  shows their names while they have focus. Over the page below lg, the sheet keeps the tabs, add and
-  more. Only the sheet that the panel strip opens below md has the title of the shown tab alone in
-  its head.
+  rule.
+  - It has a title for one tab, or the pane's own tab strip (PaneTabs). The tabs are in small
+    capitals, and the shown tab is over the primary line. The arrows, Home and End move between the
+    tabs, and the focus ring shows. The tabs are drawn as icons when they do not fit.
+  - There is sole_tab (SoleTab::Title or Tab). The strip has its add button, menu and closable tabs,
+    and SidePanelResponse gives the answers.
+  - The content scrolls.
+  - PanelSection and GroupLabel are built.
+  - panel_section_last is for the last section, which draws no rule under it.
+  - panel_section_actions has actions at the end of its heading.
+  - In the column of the shell, the start edge drags. It takes the arrows by 16, and Home, End and
+    Enter, and a double press sets the width again. A 2 primary line shows while the pointer is over
+    it, or while it is focused or dragged.
+  - min_size and max_size (280 and 640 by default) limit the width. default_size is the width that
+    the panel opens at and returns to.
+  - With size(&mut f32), the app keeps the width, and resizable(false) draws no resize edge.
+  - The panel gives these to the shell in each pass, and the shell lays out its column with those of
+    the last pass (proposal f55).
+  - Below 1024, the panel is a sheet from the end of the window on the scrim, and its head names the
+    shown tab. Below 768 with the shell's panel_strip, its tabs are in the strip at the foot of the
+    window.
+  - Outside the shell, side (SidePanelSide::Left or Right) places it beside the page at its own
+    width on the sidebar ground. Its edge and resize edge are then on its inner side, and its head
+    keeps 8 at its end.
+- sokkel-tui, as of 0b8d41c: built.
+  - It has the head with its tabs or title, level with the top bar from lg. The end of the head
+    keeps 6 columns for the panel toggle of the shell (1 in the sheet).
+  - It has the resize edge with its keys and drag, the sheet over the page below lg, and its words
+    by message id (c14, c25).
+  - The tabs of the head are pane tabs (c60): upper case, with the shown tab underlined in primary.
+    It has closable tabs (x, Delete, Backspace), the add and more buttons, and a left side.
+  - The runtime of the shell connects add and more (ShellApp::panel_add and add_panel_tab,
+    panel_menu and panel_menu_row, the menu a dropdown under more). The status line shows their
+    names while they have focus.
+  - Over the page below lg, the sheet keeps the tabs, add and more. Only the sheet that the panel
+    strip opens below md has the title of the shown tab alone in its head.

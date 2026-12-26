@@ -11,7 +11,7 @@ Sources: sokkel-ui `packages/scene/src/ViewportOverlay.tsx`, `packages/scene/src
 | Piece | What it is |
 |---|---|
 | overlay | The pieces' box, absolutely placed. In a corner, it is 8 from both the corner's edges. In the middle of an edge, it is 8 from that edge and centered along it. It is at most the box's width and height less 16. In a corner or on a side edge, its pieces run down. On the top or bottom edge, they run across and wrap. They are aligned with the edge that they are at (start on the left, end on the right, centered otherwise). |
-| bar | With bar: a frame around the pieces, 2 in and 2 between, corners radius-control, a 1px edge in border on popover at 95 percent, with the surface shadow. Without bar, the pieces have no frame and are 6 apart. |
+| bar | With bar: a frame around the pieces, 2 in and 2 between, corners radius-control. It has a 1px edge in border on popover at 95 percent, with the surface shadow. Without bar, the pieces have no frame and are 6 apart. |
 
 ## Options
 
@@ -40,11 +40,13 @@ None of its own: the bar's label and its pieces are the app's.
 
 ## In cells
 
-The overlay is a column in from the box's start and end edges, and no row from its top and foot (8 px is
-under half a row). Thus a corner's overlay is in the box's first or last row. Pieces run down in a corner
-and on a side edge, and across on the top and the foot. They wrap onto more rows where the room is
-narrower. They are aligned with their edge (start on the left, end on the right, centered on the top and
-the foot). Without bar, the pieces are a column apart across and no row apart down.
+The overlay is a column in from the box's start and end edges. It is no row from its top and foot (8 px
+is under half a row). Thus a corner's overlay is in the box's first or last row.
+
+Pieces run down in a corner and on a side edge, and across on the top and the foot. They wrap onto more
+rows where the room is narrower. They are aligned with their edge (start on the left, end on the right,
+centered on the top and the foot). Without bar, the pieces are a column apart across and no row apart
+down.
 
 The bar is a box in the box glyphs (rounded where `radius-control` is above 0) in `border`, on the flat
 `popover`. Inside each side, it has a column of padding, which holds a piece's focus ring, and it has no
@@ -54,17 +56,20 @@ The label, which names the toolbar for a screen reader, is not drawn (proposal c
 ## In sokkel-ui only
 
 - placeViewportOverlay works out the placement as inline top, right, bottom, left and translate, with the inset as calc(var(--spacing) * 2), so nothing is measured.
-- For their tooltips and their orientation, its pieces read two things through useViewportOverlay: the side that faces into the viewport (inward) and the way that the bar runs.
+- For their tooltips and their orientation, its pieces read two things through useViewportOverlay. They are the side that faces into the viewport (inward) and the way that the bar runs.
 - Inside a scene-canvas, the overlays are in a layer that takes no pointer events, so only the overlays themselves take presses.
 
 ## Where each renderer stands
 
-- sokkel-egui, as of f2f85ae: built. ViewportOverlay is in the add-on crate sokkel-egui-scene. It is pinned
-  at any of the eight placements, 8 in from the edges. Its size is measured on a first pass, and it is placed
-  after that. It is bare, or a floating bar (popover at 95 percent, the border, the control radius and the
-  surface shadow). Its pieces are across or down (orientation; down the left and right edges by default). A
-  label makes it a toolbar for screen readers. Tab reaches its pieces in the order given, and the overlay
-  itself takes no focus. The tooltips of the pieces open away from its edge.
+- sokkel-egui, as of f2f85ae: built. ViewportOverlay is in the add-on crate sokkel-egui-scene.
+  - It is pinned at any of the eight placements, 8 in from the edges. Its size is measured on a first pass,
+    and it is placed after that.
+  - It is bare, or a floating bar (popover at 95 percent, the border, the control radius and the surface
+    shadow).
+  - Its pieces are across or down (orientation; down the left and right edges by default).
+  - A label makes it a toolbar for screen readers. Tab reaches its pieces in the order given, and the overlay
+    itself takes no focus.
+  - The tooltips of the pieces open away from its edge.
 - sokkel-tui, as of e996bdf: built. It has the 8 placements, down or across, wrapping, aligned with the
   edge. The pieces are without a bar, or in a floating bar with a rounded edge on popover.
 - sokkel-gpui, as of e224d77: built.

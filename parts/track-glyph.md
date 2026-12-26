@@ -47,14 +47,15 @@ Sources: sokkel-ui `packages/core/src/components/TrackGlyph.tsx`, `packages/core
 ## Where each renderer stands
 
 - sokkel-egui, as of 137b0f5: built. TrackGlyph is drawn as sokkel-ui's TrackGlyph: the outlines of
-  TRACK_OUTLINES in a 48 square, drawn at 14, 16 or 20 (sm, md, lg). They are filled by ear clipping
-  with a feathered edge, and turned clockwise by heading about the center. A sensor is a ring 5 wide
-  of radius 14 around a dot of 4.5, and never turns. Friend is from track-glyph.base.rest.shape, and
-  the others are from track-<affiliation>. Without an affiliation, the glyph is in the ink around
-  it. With label, it is an image of that name. named() gives its affiliation and kind (Hostile
-  vessel) from TrackNameWords (trackNames.*). Without one, it is decoration with no node.
-  TaskEnd::track draws one at an end of a task card's line. Its story is Patterns/Track card/Glyphs,
-  as sokkel-ui groups it.
+  TRACK_OUTLINES in a 48 square, drawn at 14, 16 or 20 (sm, md, lg).
+  - The outlines are filled by ear clipping with a feathered edge, and turned clockwise by heading
+    about the center. A sensor is a ring 5 wide of radius 14 around a dot of 4.5, and never turns.
+  - Friend is from track-glyph.base.rest.shape, and the others are from track-<affiliation>. Without
+    an affiliation, the glyph is in the ink around it.
+  - With label, it is an image of that name. named() gives its affiliation and kind (Hostile vessel)
+    from TrackNameWords (trackNames.*). Without one, it is decoration with no node.
+  - TaskEnd::track draws one at an end of a task card's line.
+  - Its story is Patterns/Track card/Glyphs, as sokkel-ui groups it.
 - sokkel-tui, as of f137bfe: built. As proposal c17 reads it, it is one cell at every size, and an
   aircraft's triangle turns in eight ways.
 - sokkel-gpui, as of e224d77: built.

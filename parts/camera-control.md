@@ -65,19 +65,22 @@ In sokkel-ui (`CameraControl.tsx`), the pad keeps the held arrows in the order p
 ## Where each renderer stands
 
 - sokkel-egui, as of 6bfea0d: built. CameraControl has the pad, the home button, the zoom and the
-  wrapping presets. The presets are a group named by words.presets, with the pressed one marked. The
-  keys are as the spec reads them. The pad is one stop, and its direction buttons are out of the Tab
-  order. An arrow held on it turns the camera that way, and two held together turn it on the
-  diagonal between them. Opposite arrows cancel, the release of every arrow stops the camera, and a
-  key's repeats do not count. Home on the pad sends the camera home, as the home button does (off
-  without home). Enter or Space held on a zoom button zooms until it is released.
+  wrapping presets.
+  - The presets are a group named by words.presets, with the pressed one marked.
+  - The keys are as the spec reads them. The pad is one stop, and its direction buttons are out of
+    the Tab order. An arrow held on it turns the camera that way, and two held together turn it on
+    the diagonal between them. Opposite arrows cancel, the release of every arrow stops the camera,
+    and a key's repeats do not count.
+  - Home on the pad sends the camera home, as the home button does (off without home). Enter or
+    Space held on a zoom button zooms until it is released.
 - sokkel-tui, as of 6e84d0f (built): The pad, the zoom and the wrapping presets are drawn as its
-  cells note gives. A key holds a control until 500 ms after the last press, or until a reported
-  release (kitty). The pointer holds a control until its release, and the keys wait for it as the
-  web's do. The next points are as proposal c107 reads the keys. Home on the focused pad sends the
-  camera home, as the home button does, on each press. A terminal's repeats count as presses,
-  because nothing tells them apart. Without onHome (`home(false)`), the home button is off and is
-  not a stop, and Home does nothing. Enter or Space on a zoom button zooms while its presses
-  continue to come. A held button is drawn in its hover paint; without color, the held state does
-  not show.
+  cells note gives.
+  - A key holds a control until 500 ms after the last press, or until a reported release (kitty).
+    The pointer holds a control until its release, and the keys wait for it as the web's do.
+  - The next points are as proposal c107 reads the keys.
+  - Home on the focused pad sends the camera home, as the home button does, on each press. A
+    terminal's repeats count as presses, because nothing tells them apart. Without onHome
+    (`home(false)`), the home button is off and is not a stop, and Home does nothing.
+  - Enter or Space on a zoom button zooms while its presses continue to come.
+  - A held button is drawn in its hover paint; without color, the held state does not show.
 - sokkel-gpui, as of e224d77: built.

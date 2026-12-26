@@ -27,7 +27,7 @@ Sources: sokkel-ui `packages/core/src/components/SettingsDialog.tsx` (`SettingsD
 | Piece | What it is |
 |---|---|
 | box | parts/dialog's box with no padding: 896 by 704, at most the window less 32 across and 64 down |
-| head | 48 tall with a rule along its foot: the title, and the close at its end; on a phone in a section, Back before the title |
+| head | 48 tall with a rule along its foot: the title, and the close at its end. On a phone in a section, Back is before the title |
 | column | 224 wide with a rule at its end. It scrolls on its own: the search, then each group under its title, 16 apart |
 | search | Over every setting. It narrows the column to the sections with a match, and the pane to the matching rows |
 | group title | Small and muted over its sections; a group can have none |
@@ -109,19 +109,24 @@ own back stack goes back to that page (principle 9, sokkel-egui's proposal f49).
 
 ## Renderer-specific
 
-- **sokkel-ui:** The app keeps `open`, `active` and `search`. From 768, the search gets the focus when the
-  dialog opens. On a phone, the view in sight gets it, so no keyboard comes up. The pane is keyed by the
-  shown section, so a new section starts at its top. A row's `auto` layout is a container query (`@lg`,
-  32rem). On a phone, the footer pads its foot by the home indicator's inset. The sheet below 768 is
-  parts/dialog's (`SHEET`). `SettingsNavList` also draws the sections beside a settings page on the rail's
-  ground; that page is not this part.
+- **sokkel-ui:** The app keeps `open`, `active` and `search`.
+  - From 768, the search gets the focus when the dialog opens. On a phone, the view in sight gets it, so
+    no keyboard comes up.
+  - The pane is keyed by the shown section, so a new section starts at its top.
+  - A row's `auto` layout is a container query (`@lg`, 32rem).
+  - On a phone, the footer pads its foot by the home indicator's inset. The sheet below 768 is
+    parts/dialog's (`SHEET`).
+  - `SettingsNavList` also draws the sections beside a settings page on the rail's ground; that page is
+    not this part.
 - **sokkel-egui:** `SettingsDialog::new(id, sections, &mut active).show(ctx, rows)` returns
-  `SettingsOutcome { close, reset }`. Its options are `phone_start`, `reset_scope` and `search` (the app's
-  own). `rows` draws a section with `setting_row` or `setting_row_found_by`. If the app does not keep the
-  search, the dialog keeps it and clears it when it closes. A section's rows are the app's code. While the
-  search has words, the dialog must learn which sections match. Thus it calls each section's rows once
-  more, unseen, and counts the rows that the search keeps (proposal f6). `theme_settings` draws the
-  appearance rows that every app shares.
+  `SettingsOutcome { close, reset }`.
+  - Its options are `phone_start`, `reset_scope` and `search` (the app's own).
+  - `rows` draws a section with `setting_row` or `setting_row_found_by`.
+  - If the app does not keep the search, the dialog keeps it and clears it when it closes.
+  - A section's rows are the app's code. While the search has words, the dialog must learn which sections
+    match. Thus it calls each section's rows once more, unseen, and counts the rows that the search keeps
+    (proposal f6).
+  - `theme_settings` draws the appearance rows that every app shares.
 
 ## Where sokkel-egui differs today
 

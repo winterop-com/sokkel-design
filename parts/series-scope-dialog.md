@@ -53,18 +53,21 @@ The dialog is at sm, and is a box at every width. The choices are a choice list 
 
 - sokkel-egui, as of eb82f0a: built. SeriesScopeDialog follows the part of sokkel-ui, on DialogShell
   at sm (384, at most the window less 32). It is also a box on a phone (fit_on_phone, the web's
-  phone="fit"). The title is in the detail-title role and names the event (words.title, a closure of
-  the action and the event: Change Planning?, Delete Planning?). The question is under it in the
-  body role in muted-foreground, 8 over the choices. The choices are a ChoiceList that the question
-  names. It has a row for each scope that is offered (This event, This and the following events, All
-  events; all three by default), with its radio and its name. The selected scope is on the secondary
-  ground. default_scope is selected, or the first scope offered if default_scope is not offered.
-  When the dialog opens, the selected choice gets the focus. The arrows select the next or the
-  previous choice, and wrap. The footer band has Cancel (ghost) and the verb at its end: Save, or
-  Delete in the destructive variant for a delete. Save or Delete answers Choose(scope). Enter on a
-  choice answers Choose(scope) in a change and nothing in a delete. Cancel, Escape and the shade
-  answer Cancel. The app keeps the open state: it draws the dialog while it is open and closes it on
-  an answer. Each time it opens, it starts again from default_scope. Every word is a field of
-  SeriesScopeDialogWords, and the words of Cancel are also there.
+  phone="fit").
+  - The title is in the detail-title role and names the event (words.title, a closure of the action
+    and the event: Change Planning?, Delete Planning?). The question is under it in the body role in
+    muted-foreground, 8 over the choices.
+  - The choices are a ChoiceList that the question names. It has a row for each scope that is
+    offered, with its radio and its name. The scopes are This event, This and the following events,
+    All events (all three by default). The selected scope is on the secondary ground.
+  - default_scope is selected, or the first scope offered if default_scope is not offered.
+  - When the dialog opens, the selected choice gets the focus. The arrows select the next or the
+    previous choice, and wrap.
+  - The footer band has Cancel (ghost) and the verb at its end: Save, or Delete in the destructive
+    variant for a delete. Save or Delete answers Choose(scope). Enter on a choice answers
+    Choose(scope) in a change and nothing in a delete. Cancel, Escape and the shade answer Cancel.
+  - The app keeps the open state: it draws the dialog while it is open and closes it on an answer.
+    Each time it opens, it starts again from default_scope.
+  - Every word is a field of SeriesScopeDialogWords, and the words of Cancel are also there.
 - sokkel-tui, as of edd2ec6: built. Enter on a choice confirms a change, never a delete.
 - sokkel-gpui, as of e224d77: built.

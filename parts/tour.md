@@ -9,7 +9,7 @@ Sources: sokkel-ui `packages/core/src/components/Tour.tsx`, `packages/core/src/c
 | Piece | What it is |
 |---|---|
 | backdrop | Over the whole page, under the dim. It takes every press outside the card. Thus the page under a tour takes no presses, and a press on the backdrop changes nothing. On an interactive step, the spotlight is cut out of it (a clip path, `spotlightHole` in `Tour.shared.ts`), so the target takes presses. The rest of the page still takes none. |
-| spotlight | Over the page: the target of the step, cut out of a dim in scrim, 4 around it, rounded by radius-control and outlined 2 in primary. It moves to the target of each step. If a step has no target, or its target is not on the page, the whole page is dimmed. The spotlight takes no presses itself: the backdrop under it does. |
+| spotlight | Over the page: the target of the step, cut out of a dim in scrim, 4 around it. It is rounded by radius-control and outlined 2 in primary. It moves to the target of each step. If a step has no target, or its target is not on the page, the whole page is dimmed. The spotlight takes no presses itself: the backdrop under it does. |
 | card | A popover 320 wide, 12 from the target on its side (bottom by default, on the opposite side if there is no room). Without a target, it is in the middle of the page. It is a column with a gap of 12. |
 | head | The title of the step (the title of the popover). At the end of the line is the progress of the tour, at text.xs in muted-foreground. |
 | body | The words of the step, as the description of the popover. |

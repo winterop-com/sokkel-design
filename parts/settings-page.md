@@ -45,7 +45,7 @@ desktop shell.
 
 The dialog's rows are 16 from their rules at every density, and their descriptions are at body size.
 **The page's rows follow the density**: a row with only a title is as tall as `density.row` (40 at
-regular, 34 at compact), and the description is `text.help`. This is an option, not a new default. The
+regular, 34 at compact). The description is `text.help`. This is an option, not a new default. The
 dialog's rows stay as they are, and `rows: ruled` gives the page the dialog's rows.
 
 A setting, a dense row and the card can each be drawn alone. Thus the thing that makes settings for a

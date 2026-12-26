@@ -8,7 +8,7 @@ Sources: sokkel-ui `packages/core/src/components/CallStage.tsx`.
 
 | Piece | What it is |
 |---|---|
-| container | The stage: on terminal, its ink terminal-foreground, its content clipped to it. It has the dark scheme in either scheme (scheme dark). Its own paints are those of the dark scheme. So are the paints of every part drawn in it, the call tiles and the call bar. Thus, on a light page too, they draw as on a dark page. The stage is as tall as its tiles and the bar, rounded by radius-surface, with no edge. With fill, it is as tall as its container and square, and its tiles scroll under the bar. The filled stage can get the focus, so that the keys scroll it (words.label), with the focus ring inside its edge. |
+| container | The stage: on terminal, its ink terminal-foreground, its content clipped to it. It has the dark scheme in either scheme (scheme dark), and its own paints are those of the dark scheme. So are those of every part in it (the call tiles, the call bar), which draw on a light page as on a dark page. The stage is as tall as its tiles and the bar, rounded by radius-surface, with no edge. With fill, it is as tall as its container and square, and its tiles scroll under the bar. The filled stage can get the focus, so that the keys scroll it (words.label), with the focus ring inside its edge. |
 | tiles | The call tiles, in the order given, in equal columns 8 apart with 12 around them. There are two columns for up to four people, three for up to nine and four for more people. There are fewer while a column would be narrower than the column's least width (sizes.column.width, 160), down to one. |
 | overlay | What the app draws over the tiles and under the bar, such as captions or a reaction just given. It takes no presses. Some toolkits cannot let presses through what they draw over the tiles. There, the overlay holds only what senses no press, pictures and words, so a press still reaches the tile under it (open questions, decision 14). |
 | bar | The call bar, 12 in from the stage's sides and foot. It comes after the tiles. Under their last row, the tiles keep the bar's own height and 12 more (the stage's 12 at its foot is below that). While a filled stage scrolls, the bar stays 12 above the foot, over the tiles. |
@@ -56,24 +56,28 @@ Side padding 1 column, tiles 1 column apart. The corners are square: a cell grid
 ## Where each renderer stands
 
 - sokkel-egui, as of e7c2d1e: built. CallStage follows sokkel-ui's. CallStage::new(id, tiles) takes
-  the call tiles (CallTile each, in the order given). It lays them with Columns in equal columns 8
-  apart with 12 around them. call_stage_columns(people) asks for two columns for up to four people,
-  three for up to nine and four for more. Columns takes a column away while one would be narrower
-  than CALL_STAGE_COLUMN (160), down to one. The whole stage is drawn in scope(ui, theme,
-  Some(true), ..). Thus its own paints (call-stage.base.rest.container: terminal ground,
-  terminal-foreground ink) and those of the tiles and the bar in it are the dark scheme's in either
-  scheme. Each tile gets .ground(terminal) for the corners of its video. show(ui) draws the stage
-  without a bar. show_with_bar(ui, |ui| ..) draws the bar (a CallBar) in a room 12 in from the
-  stage's sides and foot. It keeps the bar's height (as drawn the frame before) and 12 more under
-  the last row, so the bar never covers a name. overlay(|ui| ..) draws over the tiles and under the
-  bar, in a ui over the whole stage. The stage is as tall as its tiles and the bar and rounded by
-  radius-surface, and its content is clipped to it. With fill(true) it is as tall as its room and
-  square. Its tiles are in a vertical ScrollArea under the bar, which stays 12 above the foot. The
-  filled stage gets the focus before the controls of its tiles and of the bar (Tab), and a screen
-  reader reads words.label (People on the call). It draws the call-stage.base.focus.container ring
-  (ring/50, focus-ring-width, inside its edge) under keyboard focus only. ArrowUp and ArrowDown
-  scroll 40. PageUp, PageDown and Space scroll a view. Home and End scroll to the first or the last
-  row. Every word is a field of CallStageWords.
+  the call tiles (CallTile each, in the order given).
+  - It lays them with Columns in equal columns 8 apart with 12 around them.
+    call_stage_columns(people) asks for two columns for up to four people, three for up to nine and
+    four for more. Columns takes a column away while one would be narrower than CALL_STAGE_COLUMN
+    (160), down to one.
+  - The whole stage is drawn in scope(ui, theme, Some(true), ..). Thus its own paints are the dark
+    scheme's in either scheme (call-stage.base.rest.container: terminal ground, terminal-foreground
+    ink). So are those of the tiles and the bar in it. Each tile gets .ground(terminal) for the
+    corners of its video.
+  - show(ui) draws the stage without a bar. show_with_bar(ui, |ui| ..) draws the bar (a CallBar) in
+    a room 12 in from the stage's sides and foot. It keeps the bar's height (as drawn the frame
+    before) and 12 more under the last row, so the bar never covers a name. overlay(|ui| ..) draws
+    over the tiles and under the bar, in a ui over the whole stage.
+  - The stage is as tall as its tiles and the bar and rounded by radius-surface, and its content is
+    clipped to it. With fill(true) it is as tall as its room and square. Its tiles are in a vertical
+    ScrollArea under the bar, which stays 12 above the foot.
+  - The filled stage gets the focus before the controls of its tiles and of the bar (Tab). A screen
+    reader reads words.label (People on the call). The stage draws the
+    call-stage.base.focus.container ring (ring/50, focus-ring-width, inside its edge) under keyboard
+    focus only. ArrowUp and ArrowDown scroll 40. PageUp, PageDown and Space scroll a view. Home and
+    End scroll to the first or the last row.
+  - Every word is a field of CallStageWords.
 - sokkel-tui, as of 7a57efe: built. In sixteen colors the stage and the call bar draw the dark
   scheme (colorDepth.ansi16.darkScheme), so the bar stays dark in a light terminal.
 - sokkel-gpui, as of e224d77: built.

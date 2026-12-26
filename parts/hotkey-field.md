@@ -3,8 +3,10 @@
 The keys that do something, shown as [key caps](key-caps.md) in a field. The reader records them by
 pressing them. **The field records and shows; the app decides** if the keys are allowed. If they are
 not, the app says why. For example, a letter alone would be taken from every other program, another
-thing has the keys, or the system refused them. The field has no rule of its own about which keys are
-allowed. The structured spec is [`hotkey-field.json`](hotkey-field.json).
+thing has the keys, or the system refused them.
+
+The field has no rule of its own about which keys are allowed. The structured spec is
+[`hotkey-field.json`](hotkey-field.json).
 
 It is for keys that work in every program. A browser cannot get such keys, so the part is native only:
 sokkel-gpui draws it and sokkel-ui does not.

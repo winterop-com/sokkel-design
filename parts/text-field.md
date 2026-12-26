@@ -43,17 +43,20 @@ The field has these options:
 - `placeholder`, `readOnly`, `disabled`.
 
 The `issues` shape is sokkel-api's issue shape too: `text`, `detail`, and a `tone`, where `critical`
-stops and `warning` does not. A server's refusal maps onto the field with no change of shape. An action
-is its words and what it does. On the web, the action is called. If a renderer's parts have no callbacks,
-the field returns the issue's place and the action's place, and the app does the action (sokkel-egui's
-proposal f19).
+stops and `warning` does not. A server's refusal maps onto the field with no change of shape.
+
+An action is its words and what it does. On the web, the action is called. If a renderer's parts have no
+callbacks, the field returns the issue's place and the action's place. The app then does the action
+(sokkel-egui's proposal f19).
 
 This option is made explicit (rule 2): `inRow` is Field inside `Columns` with `fields`. The field then
 shares four rows (label, description, control, help) with its neighbors, so their controls are level.
-sokkel-ui does this with the `FieldRows` context and CSS subgrid.
+In sokkel-ui, the `FieldRows` context and CSS subgrid do this.
 
 - `reason`: Why the field cannot be used now, in the app's words. The field is disabled, but it stays in the tab order as one group named by its label. It shows the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.
-- `issuePlacement` (`mark`, `below`), `mark` by default: Where the issues are shown. mark: the issue mark at the control's end with its popover, so a form never changes height. below: each issue is a line under the control, for a narrow place where there is no room for the mark. The line has its icon and text in the tone's ink (critical-ink, warning-ink) at text.help, with its detail and actions after it.
+- `issuePlacement` (`mark`, `below`), `mark` by default: Where the issues are shown.
+  - mark: the issue mark at the control's end with its popover, so a form never changes height.
+  - below: each issue is a line under the control, for a narrow place where there is no room for the mark. The line has its icon and text in the tone's ink (critical-ink, warning-ink) at text.help, with its detail and actions after it.
 
 ## Sizes
 
@@ -134,14 +137,16 @@ issue mark is at its end, and its label names it in the status line (proposal c4
 - **sokkel-ui:** the popover is Base UI's. The mark's accessible name is all issues as one sentence.
   `describedBy()` points the control at its description, help and fallback. A row of fields lines up
   through CSS subgrid.
-- **sokkel-egui:** the widget draws the frame and centers `TextEdit` in the control height. The 16px
-  phone text prevents a browser zoom, and a native renderer may skip it. To line up fields in a row,
-  every field's label and description must be measured first. Across a row, egui gives a part the rest of
-  the row, not a share of it. Thus a field there is 280 wide unless it is given a width (proposal f16).
-  egui has no hidden text: the label has the required word after its text, and a busy field gives a
-  screen reader nothing more. Only a disabled field's reason is a description. Which words each renderer
-  must give is open (proposal f18). An issue's actions are words. `FieldOutput::action` returns the
-  pressed one, and the app does it (proposal f19).
+- **sokkel-egui:** the widget draws the frame and centers `TextEdit` in the control height.
+  - The 16px phone text prevents a browser zoom, and a native renderer may skip it.
+  - To line up fields in a row, every field's label and description must be measured first. Across a row,
+    egui gives a part the rest of the row, not a share of it. Thus a field there is 280 wide unless it is
+    given a width (proposal f16).
+  - egui has no hidden text: the label has the required word after its text, and a busy field gives a
+    screen reader nothing more. Only a disabled field's reason is a description. Which words each
+    renderer must give is open (proposal f18).
+  - An issue's actions are words. `FieldOutput::action` returns the pressed one, and the app does it
+    (proposal f19).
 
 ## Where the renderers differ from the spec today
 
@@ -156,13 +161,13 @@ frame that every field shares:
   where the line has no room.
 - **Text.** It has the description, help and fallback.
 - **Issues.** error and issues each have their detail and their actions. The input has its edge in the
-  worst tone: warning with a 1px warning/25 ring on focus, critical with the 3 invalid ring on focus
+  worst tone. Warning has a 1px warning/25 ring on focus, and critical has the 3 invalid ring on focus
   only. The control-sm issue mark is 4 from the input's end, and the input keeps 36 at its end (64 with
   the spinner too). The app keeps issue_open. With issues_below, each issue is a line after its 14 mark,
   with its detail quiet and its actions as links.
 - **States.** busy keeps the text read only, with a spinner at the end and the focus kept. With
   read_only, a user can focus the field and select its text, on the field's ground. It has enabled. With
-  reason, the field is disabled as one stop named by its label, and shows the reason in a tooltip on
+  reason, the field is disabled as one stop named by its label. It shows the reason in a tooltip on
   hover, focus and a tap.
 - **Input.** It has mono, numeric (tabular), multiline with rows and max_rows, and placeholder. On a
   phone, it is as tall as a touch target.

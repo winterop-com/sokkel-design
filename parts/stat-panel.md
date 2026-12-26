@@ -1,8 +1,8 @@
 # Stat panel
 
 One reading as a dashboard tile. It has a small title, and the value in large type with its unit. It can
-also draw a faint trend behind the value, a change against an earlier period in its tone, a note, and a
-meter toward a target.
+also draw a faint trend behind the value, and a change against an earlier period in its tone. It can
+have a note, and a meter toward a target.
 
 A threshold scale, or a fixed color token, picks the reading's color. That color inks the value or fills
 the whole tile. For a null value, the tile shows that there is no data. The tile shares the dashboard
@@ -75,11 +75,12 @@ writes the value, else `formatValue` does, in en-US (`3,526`, `99.3`).
 ## Where sokkel-egui differs today
 
 As of d501ba6, built. The tile is 112 (144 with a target). It has thresholds and color, colorMode, and the
-sparkline behind 45 percent of the tile, or a quarter with a target. delta has its arrow by direction or
-the minus rule, in the good and critical inks. The tile also has compared, info, the value with format or
-decimals, unit, note, and no data. The target meter has words.target. Its track is muted, on-fill at 25
-percent when filled, and its tick is in the foreground. The tile has loading, failed with Retry, and
-stale.
+sparkline behind 45 percent of the tile, or a quarter with a target. The delta has its arrow by direction
+or the minus rule, in the good and critical inks. The tile also has compared, info, the value with format
+or decimals, unit, note, and no data.
+
+The target meter has words.target. Its track is muted, on-fill at 25 percent when filled, and its tick is
+in the foreground. The tile has loading, failed with Retry, and stale.
 
 The title is on up to two lines, broken between words. The second line is cut short, and the whole text
 shows on hover. The change shares the title's line while both fit whole. Else it goes under the title, and
@@ -95,8 +96,9 @@ of it over the foreground, at 70 percent of the way. In dark, it goes from 45 to
 over the background.
 
 sokkel-tui, as of e996bdf: built. It draws the tile in cells, as the cells notes here give it (proposal c4).
-The arrow is by direction: arrow-right when flat, else down for a leading - or U+2212. If the title and the
-change with compared do not fit whole on one row, the change is on a second row under the title (proposal c41).
+The arrow is by direction: arrow-right when flat, else down for a leading - or U+2212. Sometimes the title and
+the change with compared do not fit whole on one row. Then the change is on a second row under the title
+(proposal c41).
 
 ## Where sokkel-gpui differs today
 

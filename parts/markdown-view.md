@@ -40,7 +40,7 @@ into view, marked on `warning/10` for 2 seconds and given the focus. A tree has 
 | table | Scrolls sideways inside itself. Cells have a 1px `border` edge, and are padded 10 across and 4 down. The head row is on `muted`, and its text is a column head (one step above the cells). A head row of empty cells is left out. Code in a cell stays on one line, and the prose of the cells wraps instead |
 | code in a sentence | `chip` on `muted` (default), `plain`, or `wash` (on `secondary`, no fill in a table) |
 | fence | The code block in the `code-*` colors, with a copy. These languages are built in: bash, css, diff, html, javascript, jq, json, jsx, markdown, python, rust, sql, tsx, typescript, xml, yaml, and ansi output |
-| diagram | A `mermaid` fence in the theme's colors. The slices of a pie and the bars and lines of an xychart are in `chart-1` to `chart-5`, in order. Its frame has a diagram and source toggle, a copy, and an expand into a window. Bad source shows the source and `failed`. While the text streams, the source shows. A renderer with no diagram engine draws the fence as its source. That is a code block with its copy and no toggle or expand (sokkel-egui's proposal f91) |
+| diagram | A `mermaid` fence in the theme's colors. The slices of a pie and the bars and lines of an xychart are in `chart-1` to `chart-5`, in order. Its frame has a diagram and source toggle, a copy, and an expand into a window. Bad source shows the source and `failed`, and while the text streams, the source shows. A renderer with no diagram engine draws the fence as its source. That is a code block with its copy and no toggle or expand (sokkel-egui's proposal f91) |
 | math | `$...$`, `\(...\)`, `$$...$$`, `\[...\]` and a `math` fence. A lone `$` is math only as Pandoc reads it. A formula that does not parse is its source in the failed ink. A renderer without TeX layout draws a formula as its source in the code face. It draws a display formula as a code block without a copy button (sokkel-egui's proposal f62) |
 | link | `primary-ink`, underlined. In-page links stay in the page, `onLink` keeps the app's own, and others open a new tab. If a scheme is not allowed, only the words are drawn |
 | `[[link]]` | With `links`: followed through `onOpen`, with the heading after a chevron, and a missing note at 60 percent. A link with no label of its own shows the words that `label` gives, as text |
@@ -135,8 +135,8 @@ draws these:
 - a part inside a sentence under its block (f92)
 - allowed HTML in markdown's own looks, as the spec allows (f93).
 
-In that HTML, `br` is a line break, `blockquote` a quote, `pre` a code block, `table` a table, an
-`input` checkbox a task's box and `mark` highlighted. Other elements are their words.
+In that HTML, `br` is a line break, `blockquote` a quote, `pre` a code block and `table` a table. An
+`input` checkbox is a task's box, and `mark` is highlighted. Other elements are their words.
 
 sokkel-tui, as of 42ad68a, built. It draws the view in cells as its proposal c13 reads it
 (`renderers`). A diagram is its source with its copy (f91), and a part in a sentence is under the

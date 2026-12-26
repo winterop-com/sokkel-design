@@ -66,16 +66,20 @@ never give anything that is given nowhere else.
 ## Renderer-specific
 
 - **sokkel-ui:** This is Base UI's Tooltip, a portal, shown on hover and on `focus-visible`. It moves to
-  the other side when there is no room. `TooltipTrigger` adds the finger hit area unless its `render`
-  element places itself or draws its own `::after`. `TooltipTrigger` waits `TOOLTIP_DELAY` (500) by
-  default, or its provider's delay. A `Button`'s reason and an `IconButton`'s name show in it. A
-  `Button`'s reason is also its description (`aria-describedby`). `Tooltip` keeps its open state itself,
-  so that a tap can open it. Base UI's root is controlled (or is as `open` gives). With `tap`,
-  `TooltipTrigger` tells the tooltip of a press that ends on it. It uses `pointerup`, which a disabled
-  Base UI button still gets when it drops its own press and click. A press by touch or pen shows the
-  tooltip. A second tap, Base UI's outside press or `TIP_HOLD` (from `tip-hold`) closes it. While a tap
-  holds the tooltip open, a hover's close is refused, because a pen that lifts reports one. The rail's
-  collapsed entries and `SwitchField`'s help mark show in it too. No part draws a tooltip of its own.
+  the other side when there is no room.
+  - `TooltipTrigger` adds the finger hit area unless its `render` element places itself or draws its own
+    `::after`. `TooltipTrigger` waits `TOOLTIP_DELAY` (500) by default, or its provider's delay.
+  - A `Button`'s reason and an `IconButton`'s name show in the tooltip. A `Button`'s reason is also its
+    description (`aria-describedby`).
+  - `Tooltip` keeps its open state itself, so that a tap can open it. Base UI's root is controlled (or
+    is as `open` gives).
+  - With `tap`, `TooltipTrigger` tells the tooltip of a press that ends on it. It uses `pointerup`,
+    which a disabled Base UI button still gets when it drops its own press and click. A press by touch
+    or pen shows the tooltip. A second tap, Base UI's outside press or `TIP_HOLD` (from `tip-hold`)
+    closes it. While a tap holds the tooltip open, a hover's close is refused, because a pen that lifts
+    reports one.
+  - The rail's collapsed entries and `SwitchField`'s help mark show in the tooltip too. No part draws a
+    tooltip of its own.
 - **sokkel-egui:** `Tooltip::new(text)` has `side`, `align` and `keys`, and shows with `.show(response)`.
   `tooltip(response, text)` and `tooltip_shown(response, text)` are its short forms, and `tooltip_group`
   shares one delay group. It is egui's `Popup` (`PopupKind::Tooltip`), and moves to the other side where
@@ -91,7 +95,7 @@ inside the side that faces the trigger. It shows after 500 ms under the pointer,
 focus, and on tap with tip-hold. It has side (top, bottom, left, right, inline-start, inline-end) and
 align with fallbacks, top by default, key caps, delay group and Escape.
 
-The finger hit area is the trigger's own. The library's controls take one, and a trigger that the app
+The finger hit area is the trigger's own. The library's controls take one. A trigger that the app
 draws has what the app gives it (proposal f2, accepted in open questions, decision 15).
 
 ## Where sokkel-tui differs today

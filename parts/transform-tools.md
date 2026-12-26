@@ -74,13 +74,15 @@ character (proposal c51).
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 6bfea0d: built. TransformTools is in the add-on crate sokkel-egui-scene. It has the
-  five tools (select, move, rotate, scale, box) as Lucide icon toggles in a column or a row
-  (orientation). The pressed one is in primary at 15 percent with the primary ink. A tooltip names each
-  with its key (Q, W, E, R) in a key cap. It has tools to give fewer, the sm and md sizes (touch targets on
-  a phone), value, defaultValue and onValueChange. When it is drawn over a SceneCanvas, it has the
-  canvas's tool. It is one Tab stop: the focused tool, or else the pressed one. The arrows move the focus
-  along it and wrap. Enter or Space picks.
+- sokkel-egui, as of 6bfea0d: built. TransformTools is in the add-on crate sokkel-egui-scene.
+  - It has the five tools (select, move, rotate, scale, box) as Lucide icon toggles in a column or a row
+    (orientation). The pressed one is in primary at 15 percent with the primary ink. A tooltip names each
+    with its key (Q, W, E, R) in a key cap.
+  - It has tools to give fewer, the sm and md sizes (touch targets on a phone), value, defaultValue and
+    onValueChange.
+  - When it is drawn over a SceneCanvas, it has the canvas's tool.
+  - It is one Tab stop: the focused tool, or else the pressed one. The arrows move the focus along it and
+    wrap. Enter or Space picks.
 - sokkel-tui, as of e996bdf: built. In the scene crate: three-column toggles down or across, with keys Q
   W E R.
 - sokkel-gpui, as of e224d77: built.

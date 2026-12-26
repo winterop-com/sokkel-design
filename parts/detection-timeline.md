@@ -70,19 +70,22 @@ given, because `time` names no default.
 ## Where each renderer stands
 
 - sokkel-egui, as of 6bfea0d: built. DetectionTimeline draws the lanes, the spans, the playhead and
-  the time along the foot. With seekable, the playhead is a slider and the first stop. It is named
-  words.position (Time shown), and its value is the time. The arrows move it by step (a second by
-  default), Shift by a tick, and PageUp and PageDown by ten steps. Home and End move it to the ends.
-  A press on a lane seeks there and gives the playhead the focus. Each span is a stop after it, and
-  Enter seeks to its start.
-- sokkel-tui, as of 6e84d0f (built): Drawn as its cells note says. The lanes are row on row with the
-  alerts first, the spans are rounded outward, the playhead is scroll-track, and the axis is drawn.
-  Tab reaches the playhead (with seeking, where a lane is drawn), then each span. Enter on a span
-  seeks to its start. A press on a lane seeks and gives the playhead the focus. The playhead is a
-  slider (proposal c107), held inside the video. The arrows step (`step`, a second by default), and
-  PageUp and PageDown move ten steps. Shift with an arrow moves a tick of the axis where the
-  terminal reports the Shift. Home and End move to the ends. While the playhead has focus, its
-  column is in reverse video in the row of each lane, at the start where no time is given. The
-  status line says `words.position` and the time shown (`Time shown: 0:40`). Every span is at full
-  strength, its hover form, as C10 decides for cells.
+  the time along the foot.
+  - With seekable, the playhead is a slider and the first stop. It is named words.position (Time
+    shown), and its value is the time. The arrows move it by step (a second by default), Shift by a
+    tick, and PageUp and PageDown by ten steps. Home and End move it to the ends.
+  - A press on a lane seeks there and gives the playhead the focus.
+  - Each span is a stop after the playhead, and Enter seeks to its start.
+- sokkel-tui, as of 6e84d0f (built): Drawn as its cells note says.
+  - The lanes are row on row with the alerts first, the spans are rounded outward, the playhead is
+    scroll-track, and the axis is drawn.
+  - Tab reaches the playhead (with seeking, where a lane is drawn), then each span. Enter on a span
+    seeks to its start. A press on a lane seeks and gives the playhead the focus.
+  - The playhead is a slider (proposal c107), held inside the video. The arrows step (`step`, a
+    second by default), and PageUp and PageDown move ten steps. Shift with an arrow moves a tick of
+    the axis where the terminal reports the Shift. Home and End move to the ends.
+  - While the playhead has focus, its column is in reverse video in the row of each lane, at the
+    start where no time is given. The status line says `words.position` and the time shown
+    (`Time shown: 0:40`).
+  - Every span is at full strength, its hover form, as C10 decides for cells.
 - sokkel-gpui, as of e224d77: built.

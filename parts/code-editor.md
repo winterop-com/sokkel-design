@@ -133,11 +133,13 @@ The type and the description of a key show on hover.
   press the next line. Mod+C, Mod+X and Mod+V copy, cut and paste.
 - Ctrl+Space opens the completion list. The arrows and Page keys move in it, Enter puts the word in,
   and Escape closes it. Tab and Shift+Tab move between the fields of a snippet.
-- With `search`: Mod+F opens the bar. F3 or Mod+G moves to the next match, and Shift+F3 or
-  Mod+Shift+G to the previous match. Escape closes the bar, which keeps its query. In the query
-  field, Enter and Shift+Enter move between matches. In the replace field, Enter replaces. Tab goes
-  through the controls of the bar, and from the close into the text. Mod+D selects the next
-  occurrence, Mod+Shift+L selects every occurrence, and Mod+Alt+G goes to a line.
+- With `search`: Mod+F opens the bar.
+  - F3 or Mod+G moves to the next match, and Shift+F3 or Mod+Shift+G to the previous match. Escape
+    closes the bar, which keeps its query.
+  - In the query field, Enter and Shift+Enter move between matches. In the replace field, Enter
+    replaces. Tab goes through the controls of the bar, and from the close into the text.
+  - Mod+D selects the next occurrence, Mod+Shift+L selects every occurrence, and Mod+Alt+G goes to a
+    line.
 - With `folding`: Mod+. and Mod+Shift+. fold and unfold the block, and Mod+Alt+. and Mod+Alt+Shift+.
   every block. The second keys are CodeMirror's own: Ctrl+Shift+[ and Ctrl+Shift+] (Cmd+Alt+[ and ] on a
   Mac) for the block, and Ctrl+Alt+[ and ] for every block. Principle 17 does not permit `[` and `]` as the
@@ -196,74 +198,86 @@ This is the cells note in `code-editor.json`, from sokkel-tui's proposal c33 (op
   partner, gets no mark.
 - **The find bar:** the top rows inside the box, across the gutters, on the flat ground of
   `searchPanel`. Its pieces are a column in and a column apart, and wrap, with a rule row under
-  them. Its tab stops are the query field, next, previous, match case, regexp and by word. Where the
-  text is editable, the replace field, replace and replace all follow. The close is last (the `x`
-  icon in `muted-foreground` at the end of the first row). A field is a one-row control in the
-  paints of `searchField`. It is 24 columns wide, and can become as narrow as a third of the bar,
-  but at least 12. A button is a one-row control in the paints of `searchButton`. A switch is
-  `checkbox-off` or `checkbox-on` and its phrase. `all` is left out where a renderer keeps one
-  range, as sokkel-ui's editor does.
+  them.
+  - Its tab stops are the query field, next, previous, match case, regexp and by word. Where the
+    text is editable, the replace field, replace and replace all follow. The close is last (the `x`
+    icon in `muted-foreground` at the end of the first row).
+  - A field is a one-row control in the paints of `searchField`. It is 24 columns wide, and can
+    become as narrow as a third of the bar, but at least 12. A button is a one-row control in the
+    paints of `searchButton`. A switch is `checkbox-off` or `checkbox-on` and its phrase.
+  - `all` is left out where a renderer keeps one range, as sokkel-ui's editor does.
 - **Matches:** they are on the flat grounds of `searchMatch`, and the current match is on its
   `selected` ground. In sixteen colors, a match is underlined in the index of warning on the plain
   ground. The current match is in reverse video and underlined.
 - **Focus:** while the focus is in the bar, the box keeps its focus edge. The active line, its
   number and the matching bracket show only when the text has the focus. Escape closes the bar, and
   the text gets the focus.
-- **Folding** (proposal c89): the fold gutter is two columns after the numbers. It has
-  `chevron-down` on a line that a block opens on, and `chevron-right` on a folded line. They are in
-  the ink of `foldGutter`, and in `foreground` when the pointer is over them. A press on the mark
-  folds or unfolds. The blocks are those of sokkel-ui. In JSON, they are the objects and lists, the
-  outermost that opens on the line. In YAML, they are the pairs, items and block scalars, and the
-  flow collections. SQL, shell, plain text and markdown have none. A folded row is the line up to
-  where its block opens, the `ellipsis` on the ground of `foldPlaceholder`, and the rest of the line
-  that the block ends on. Left and Right step over the block whole, and it opens when the caret
-  lands inside it. Mod+. and Mod+Shift+. are Ctrl+. and Ctrl+Shift+. where the terminal reports
-  them.
+- **Folding** (proposal c89): the fold gutter is two columns after the numbers.
+  - It has `chevron-down` on a line that a block opens on, and `chevron-right` on a folded line.
+    They are in the ink of `foldGutter`, and in `foreground` when the pointer is over them. A press
+    on the mark folds or unfolds.
+  - The blocks are those of sokkel-ui. In JSON, they are the objects and lists, the outermost that
+    opens on the line. In YAML, they are the pairs, items and block scalars, and the flow
+    collections. SQL, shell, plain text and markdown have none.
+  - A folded row starts with the line up to where its block opens. Then come the `ellipsis` on the
+    ground of `foldPlaceholder`, and the rest of the line that the block ends on. Left and Right
+    step over the block whole, and it opens when the caret lands inside it.
+  - Mod+. and Mod+Shift+. are Ctrl+. and Ctrl+Shift+. where the terminal reports them.
 - **Wiki links** (c89): the pointer gives the held state. When its last move, press or drag over the
   editor was with Ctrl, each `[[link]]` is underlined. Ctrl with a press follows a link.
 - **Completion** (c90): Ctrl+Space, a typed word or `[[` opens a box in the paints of `tooltip`
-  under the word. The edge of the box is two columns before the word. If there is no room below, the
-  box is over the word. Each row has the label in the ink of `completion` and its detail in
-  `muted-foreground`. The selected row is on the `selected` paints of `completion`, and a deprecated
-  row has a line through it. The order is CodeMirror's: first the labels that start with the typed
-  letters, then by the boost, then by the label. The status line shows the docs of the selected
-  offer.
+  under the word.
+  - The edge of the box is two columns before the word. If there is no room below, the box is over
+    the word.
+  - Each row has the label in the ink of `completion` and its detail in `muted-foreground`. The
+    selected row is on the `selected` paints of `completion`, and a deprecated row has a line
+    through it.
+  - The order is CodeMirror's: first the labels that start with the typed letters, then by the
+    boost, then by the label.
+  - The status line shows the docs of the selected offer.
 - **Hover** (c90): a box over the word when the pointer has stayed for 300 ms by the clock of the
   app. It is at most 56 columns wide. It shows the message of a problem, with its start edge in its
   tone. If there is no problem, it shows the type of a schema key over its description. If there is
   no such key, it shows the app's `hover`. The status line shows the same words for the word at the
   caret.
 - **Schema problems** (c91): they are placed as sokkel-ui places them, over a one-line value, else
-  over its key. A missing property is on the key of the object that lacks it, and a key that is not
-  allowed is on itself. A document that is not the language has one mark, where it stops being the
-  language. They are errors, and a deprecated key is a warning. Completion puts a key in as
-  sokkel-ui does. In JSON, the key is in quotes, with its colon and its default or `{}`, `[]` or
-  `""`. In YAML, the key has `: ` and its default, or a new line under it for an object or a list.
+  over its key.
+  - A missing property is on the key of the object that lacks it, and a key that is not allowed is
+    on itself.
+  - A document that is not the language has one mark, where it stops being the language. The
+    problems are errors, and a deprecated key is a warning.
+  - Completion puts a key in as sokkel-ui does. In JSON, the key is in quotes, with its colon and
+    its default or `{}`, `[]` or `""`. In YAML, the key has `: ` and its default, or a new line
+    under it for an object or a list.
 - **Bracket colors and indent guides** (c95): each bracket that is structure is in the color of its
-  depth, `code-bracket-1` to `-3` and then from the first again. The depth is counted from the start
-  of the document, and the color is drawn over the ink of the syntax. A bracket in a string or a
-  comment keeps its ink. An indent guide is the box's `down` in the rule of `indentGuide`. It is in
-  the first column of each two-column step of the leading whitespace of a line, on a line with text
-  after it.
+  depth. The colors are `code-bracket-1` to `-3`, and then from the first again. The depth is
+  counted from the start of the document, and the color is drawn over the ink of the syntax. A
+  bracket in a string or a comment keeps its ink. An indent guide is the box's `down` in the rule of
+  `indentGuide`. It is in the first column of each two-column step of the leading whitespace of a
+  line, on a line with text after it.
 - **Wrap** (c95): a long line continues in the rows under it. It breaks after the last space that
   fits, or else at the edge of the room. Its number, fold mark and lint dot are on its first row. Up
   and Down move by drawn rows, and Home and End go to the ends of the drawn row.
 - **Keys** (c95): Ctrl+, and Ctrl+Shift+, fold and unfold every block, because Mod+Alt+. and
-  Mod+Alt+Shift+. are Alt chords. While the text has the focus, the app's `keys` have priority over
-  the editor's own. A name with Alt or Cmd is never matched. Ctrl+D selects the word at the caret.
-  With one selection range, there is no next occurrence to add, as on the web. Past a million
-  characters, the aids, folding and link following are dropped.
+  Mod+Alt+Shift+. are Alt chords.
+  - While the text has the focus, the app's `keys` have priority over the editor's own. A name with
+    Alt or Cmd is never matched.
+  - Ctrl+D selects the word at the caret. With one selection range, there is no next occurrence to
+    add, as on the web.
+  - Past a million characters, the aids, folding and link following are dropped.
 - **Documents** (c96): a failed `anyOf` or `oneOf` gives only the problems of the branch that fits
   the value, as sokkel-ui narrows those of ajv. If more than one branch of a `oneOf` passes,
   `issue.other` gives the words. The app's clock times `onDocument` (300 ms after an edit) and
   `resolveSchema` (500 ms after the last change of the address). The editor fetches nothing.
 - **Reveal** (c108): a part in a cell grid is drawn each frame, so `reveal` is a call that the app
-  makes. It reads the range as sokkel-ui's `range` and `pathRange` read it. The range can be a whole
-  line, columns on a line from 1, or offsets into the document from 0. It can also be the value at a
-  JSON or YAML path, selected with its key. If a line is given with a path that reads nothing, the
-  whole line is the range. The call selects the range, opens a fold that the caret lands in, and
-  gives the text the focus. It brings the start of the range to the middle of the view, but stops
-  where the last row is at the foot. A second call goes there again, as a new object does.
+  makes.
+  - It reads the range as sokkel-ui's `range` and `pathRange` read it. The range can be a whole
+    line, columns on a line from 1, or offsets into the document from 0. It can also be the value at
+    a JSON or YAML path, selected with its key. If a line is given with a path that reads nothing,
+    the whole line is the range.
+  - The call selects the range, opens a fold that the caret lands in, and gives the text the focus.
+    It brings the start of the range to the middle of the view, but stops where the last row is at
+    the foot. A second call goes there again, as a new object does.
 - **The language's words** (c108): with `languageWords`, the editor offers jq's built-ins and
   keywords at a name. It does not offer them in strings or comments, or after `.`, `$` or `@`. They
   come after the completions of the app, and without a word whose label the app gives. The line
@@ -274,9 +288,9 @@ This is the cells note in `code-editor.json`, from sokkel-tui's proposal c33 (op
   in the part of each line that it covers. In the query and the replacement, `\n`, `\r`, `\t` and
   `\\` are the characters that they name.
 - **The 2020-12 dialect** (c96): if a document names the dialect and the app answers no schema for
-  it, the document is checked against the copy of the meta-schema that the contract ships,
-  `vendor/json-schema-2020-12.json`. This is sokkel-ui's `JSON_SCHEMA_2020_12`, which `resolve.ts`
-  writes from the pinned commit. Thus every renderer checks against the same copy.
+  it, a copy of the meta-schema is used. The document is checked against the copy that the contract
+  ships, `vendor/json-schema-2020-12.json`. This is sokkel-ui's `JSON_SCHEMA_2020_12`, which
+  `resolve.ts` writes from the pinned commit. Thus every renderer checks against the same copy.
 - **Open** (c96): a word of its own for a `oneOf` that more than one branch passes. Also open is
   whether the pauses become values that the contract names. Open (c108): whether `offsets` name the
   unit that each renderer counts. Those of the web are UTF-16 code units, and those of a Rust
@@ -368,9 +382,11 @@ markdown gives CodeMirror no blocks to fold.
 These also follow its cells note (c108). reveal is a call (CodeEditor::reveal with a Reveal). A
 Reveal is a whole line, columns on it from 1, or bytes of the document from 0. It can also be the
 value at a JSON or YAML path, selected with its key. If a line is given with a path that reads
-nothing, the whole line is taken. The call selects the range and opens a fold that the caret lands
-in. It gives the text the focus, and the find bar keeps its words. At the next frame, it brings the
-start of the range to the middle of the view. It stops where the last row is at the foot.
+nothing, the whole line is taken.
+
+The call selects the range and opens a fold that the caret lands in. It gives the text the focus,
+and the find bar keeps its words. At the next frame, it brings the start of the range to the middle
+of the view. It stops where the last row is at the foot.
 
 With language_words (on by default), the editor offers jq's built-in filters, then its keywords. The
 arguments of a filter are beside it, and the status line shows what each one does. They are offered
@@ -378,16 +394,19 @@ at a name outside strings and comments and not after ., $ or @. They come after 
 completions, without a label that the app gives, and in the line variant too.
 
 The query is matched as CodeMirror's RegExpCursor matches it. A pattern that can match a line break
-(\s, \W, \D, \n, \r or [^) is matched across the document, with ^ and $ at the ends of each line.
-Any other pattern is matched one line at a time. fancy-regex reads the pattern, with lookarounds and
-backreferences. A pattern that has them is given up past a million steps back. A match across lines
-is on searchMatch in the part of each line that it covers.
+(\s, \W, \D, \n, \r or [^) is matched across the document. There, ^ and $ match at the ends of each
+line. Any other pattern is matched one line at a time.
+
+fancy-regex reads the pattern, with lookarounds and backreferences. A pattern that has them is given
+up past a million steps back. A match across lines is on searchMatch in the part of each line that
+it covers.
 
 The \n, \r, \t and \\ of the query and the replacement are the characters that they name. $1 and on
-take the longest run of digits that names a group. By word is tested as CodeMirror tests it. Ctrl+D
-selects the word at the caret. With a selection, it brings the next occurrence into view (round the
-end, a whole word where the selection is one). The selection stays until the next key. One thing is
-its own: the offsets of reveal count bytes, where those of the web count UTF-16 units.
+take the longest run of digits that names a group. By word is tested as CodeMirror tests it.
+
+Ctrl+D selects the word at the caret. With a selection, it brings the next occurrence into view
+(round the end, a whole word where the selection is one). The selection stays until the next key.
+One thing is its own: the offsets of reveal count bytes, where those of the web count UTF-16 units.
 
 As of 6c966a1: \d, \w, \b and their opposites are read in ASCII, as ECMAScript's RegExp without the
 u flag reads them. This is also so in a class, and \w does not include the Kelvin sign and the long
@@ -412,7 +431,7 @@ As of e224d77: built.
   the app.
 - The web's `doc` is a `SharedDocument`. `CodeEditorState::shared` makes editors of it, in one
   window or in more than one. `SharedDocument::set_text` removes the undo history.
-- The headings and strong words of markdown are semibold, and the emphasized words are italic,
-  through a family that has every cut of the code face.
+- The headings and strong words of markdown are semibold, and the emphasized words are italic. They
+  are drawn through a family that has every cut of the code face.
 - With the line numbers off, a line with a problem has no dot, because the gutter is then also off.
 - Text past 1 MB has no colors and no checks.

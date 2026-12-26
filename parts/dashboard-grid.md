@@ -2,10 +2,12 @@
 
 The grid that holds the panels of a dashboard. It has twelve columns, and each panel takes its span's
 share of the grid's own width, never of the window's. Thus a dashboard beside a rail or in a side panel
-uses the room that it has. Panels fill the grid in order, and a row ends where the next panel would pass
-the twelfth column. Every panel in a row stretches to the tallest. A dashboard row
-(parts/dashboard-row) and an arranged dashboard (parts/dashboard-arrange) put their panels in it.
-The structured spec is [`dashboard-grid.json`](dashboard-grid.json).
+uses the room that it has.
+
+Panels fill the grid in order, and a row ends where the next panel would pass the twelfth column. Every
+panel in a row stretches to the tallest. A dashboard row (parts/dashboard-row) and an arranged dashboard
+(parts/dashboard-arrange) put their panels in it. The structured spec is
+[`dashboard-grid.json`](dashboard-grid.json).
 
 Sources: sokkel-ui `packages/core/src/components/dashboard/DashboardGrid.tsx` (`DashboardGrid`,
 `PanelSpan`), `DashboardGrid.shared.ts` (`SPAN`).

@@ -36,28 +36,32 @@ end, and `Use {bound}` is on Enter at the issue mark. The currency's mark is its
 the locale puts it, a column from the number, in `muted-foreground`. A negative sum has the minus sign, a
 hyphen in ASCII.
 
-The typed text reads in the locale's marks (parts/money's cells): its decimal mark, its group mark
-between groups of three, any space for a spaced group, a minus or a hyphen. For a sum finer than one
-minor unit, the issue is `numberField.places` (`numberField.whole` without decimals). A bound is written
-as money writes it (`Enter $500.00 or less`, `Use $500.00`) (sokkel-tui's proposal c65).
+The typed text reads in the locale's marks (parts/money's cells). These are its decimal mark, its group
+mark between groups of three, any space for a spaced group, a minus or a hyphen. For a sum finer than
+one minor unit, the issue is `numberField.places` (`numberField.whole` without decimals). A bound is
+written as money writes it (`Enter $500.00 or less`, `Use $500.00`) (sokkel-tui's proposal c65).
 
 ## Where each renderer stands
 
 - sokkel-ui: built, as NumberField with `places` set to the exponent.
 - sokkel-egui, as of ff63c38: built. MoneyField is parts/number-field's NumberField in major units, with
-  places at the currency's exponent. Its value, min, max and step are in minor units (the step is one
-  whole unit by default). It is written and read in the locale's marks in tabular figures. The currency's
-  mark is its prefix or suffix where the locale puts it (display name is drawn as symbol). For a sum
-  finer than one minor unit, the issue is numberField.places (numberField.whole for a currency without
-  decimals), and the sum is not accepted. A bound is shown and offered as money writes it. It has
-  stepper, scrub, size, placeholder, required, bare, enabled, read_only, hint, description, help, error
-  and issues. Sums are as money's (proposal f7). A phone shows its text keyboard, because egui cannot ask
-  for the decimal one (proposal f9). As of ff63c38, it has reason and issues_below as parts/number-field
-  does.
+  places at the currency's exponent.
+  - Its value, min, max and step are in minor units (the step is one whole unit by default).
+  - The value is written and read in the locale's marks in tabular figures. The currency's mark is its
+    prefix or suffix where the locale puts it (display name is drawn as symbol).
+  - For a sum finer than one minor unit, the issue is numberField.places (numberField.whole for a
+    currency without decimals), and the sum is not accepted. A bound is shown and offered as money writes
+    it.
+  - It has stepper, scrub, size, placeholder, required, bare, enabled, read_only, hint, description,
+    help, error and issues.
+  - Sums are as money's (proposal f7). A phone shows its text keyboard, because egui cannot ask for the
+    decimal one (proposal f9).
+  - As of ff63c38, it has reason and issues_below as parts/number-field does.
 - sokkel-tui, as of d7c4a6c: built. It follows parts/number-field in cells (c43), in minor units (c65).
-  The currency's mark is the prefix or suffix where the locale puts it, in mark's paint, a column from
-  the number. The minus sign is - in ASCII. The typed text is read in the locale's marks. For a sum finer
-  than one minor unit, the issue is numberField.places (numberField.whole for a currency without
-  decimals). A bound has its currency. Both come from the number field's places and bound words. The
-  locale is as money's (c64).
+  - The currency's mark is the prefix or suffix where the locale puts it, in mark's paint, a column from
+    the number. The minus sign is - in ASCII.
+  - The typed text is read in the locale's marks. For a sum finer than one minor unit, the issue is
+    numberField.places (numberField.whole for a currency without decimals). A bound has its currency.
+    Both come from the number field's places and bound words.
+  - The locale is as money's (c64).
 - sokkel-gpui, as of e224d77: built.

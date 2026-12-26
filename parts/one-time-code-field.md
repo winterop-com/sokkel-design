@@ -77,26 +77,34 @@ is open (sokkel-tui's proposal c68).
 - sokkel-ui: built (preview), with input-otp's one input under the places.
 - sokkel-egui, as of 0b26f25: built. OneTimeCodeField has the field's label, hint, description and
   help over the places. It has the required star, or with required_mark the word after the label.
-  The places are density.control square in the code face at text.base. A group's places share their
-  edges, and its ends are rounded by radius-control. Groups are 8 apart with a dash between, and the
-  row wraps between groups. The active place is in ring with a 3 ring at 50 percent, and has a
-  blinking caret while it is empty. It has length, groups and characters, and a character that is
-  not taken is not typed. One focus stop reads the typing, an IME's commit and a paste into the
-  places. Its caret stays at the code's end, and Backspace removes the last character. A paste is
-  taken whole when each of its characters is taken, and refused otherwise. Its separators are left
-  out: any space, the hyphen, the dashes U+2010 to U+2015 and the minus sign (code_from_paste).
-  complete answers onComplete. error and issues show under the places, or behind the mark
-  (issues_marked), and every place has a critical edge while a critical issue exists. reason shuts
-  the field, and shows why on hover, focus and a tap and as its description. It also has enabled and
-  auto_focus. It asks the platform for no one-time-code hint or number pad (proposal f13).
-- sokkel-tui, as of f6995f7: built. As its cells note reads it (c68), a place is its character
-  centered in 3 columns. A group is 4n + 1 columns with the places' shared edges, the minus is
-  between groups, and the row wraps between them. The active place's edges are in ring (critical
-  while invalid), in reverse video without color, with the terminal's cursor in it. The caret stays
-  at the code's end, and a character that the places do not take is not typed. A paste is taken
-  whole or refused. Its separators are left out: any space, the hyphen, the dashes U+2010 to U+2015
-  and the minus sign (code_from_paste). The issues are lines below or are behind the mark, and
-  reason is under the label. autoFocus is the app's.
+  - The places are density.control square in the code face at text.base. A group's places share
+    their edges, and its ends are rounded by radius-control. Groups are 8 apart with a dash between,
+    and the row wraps between groups.
+  - The active place is in ring with a 3 ring at 50 percent, and has a blinking caret while it is
+    empty.
+  - It has length, groups and characters, and a character that is not taken is not typed.
+  - One focus stop reads the typing, an IME's commit and a paste into the places. Its caret stays at
+    the code's end, and Backspace removes the last character.
+  - A paste is taken whole when each of its characters is taken, and refused otherwise. Its
+    separators are left out: any space, the hyphen, the dashes U+2010 to U+2015 and the minus sign
+    (code_from_paste).
+  - complete answers onComplete.
+  - error and issues show under the places, or behind the mark (issues_marked), and every place has
+    a critical edge while a critical issue exists.
+  - reason shuts the field, and shows why on hover, focus and a tap and as its description.
+  - It also has enabled and auto_focus. It asks the platform for no one-time-code hint or number pad
+    (proposal f13).
+- sokkel-tui, as of f6995f7: built.
+  - As its cells note reads it (c68), a place is its character centered in 3 columns. A group is
+    4n + 1 columns with the places' shared edges, the minus is between groups, and the row wraps
+    between them.
+  - The active place's edges are in ring (critical while invalid), in reverse video without color,
+    with the terminal's cursor in it. The caret stays at the code's end, and a character that the
+    places do not take is not typed.
+  - A paste is taken whole or refused. Its separators are left out: any space, the hyphen, the
+    dashes U+2010 to U+2015 and the minus sign (code_from_paste).
+  - The issues are lines below or are behind the mark, and reason is under the label.
+  - autoFocus is the app's.
 - sokkel-gpui, as of e224d77: built. The arrows, Home and End move the caret from place to place,
   and typing replaces the character there. Shift with an arrow chooses no run of them. A whole code
   pasted over a whole one is a new code.

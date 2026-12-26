@@ -51,14 +51,16 @@ one of `blue`, `green`, `jade`, `pink`, `teal`, `violet`; without it, the track'
 **Zoom.** Without `zoom`, the timeline uses the fit: the length fits the lanes' width. The fit is never
 tighter than 16 px a second, or than the length fitted to 960 px when that is tighter still. Past that
 limit, the lanes scroll sideways. Cmd or Ctrl with the wheel, or a pinch, zooms around the pointer between
-0.05 and 600 px a second, never under half the fit. The step of the labeled ticks is the first of 1, 2, 5
-and 10 frames, then 1 s to 1 h, that is at least 88 px wide.
+0.05 and 600 px a second, never under half the fit. The steps for the labeled ticks are 1, 2, 5 and 10
+frames, then 1 s to 1 h. The ticks use the first step that is at least 88 px wide.
 
 **Snapping and placing.** A dragged edge snaps to the playhead, another clip's edge or 0 within 8 px, else
-to a frame. A moved clip never lands on another. If the user lets go of a clip on another clip, it goes to
-the nearest free place beside that clip, when one is within its own length. Else it goes back. A trim
-never passes the source's ends or a neighbor. A locked track's clips do not move, and the track takes
-nothing from outside.
+to a frame. A moved clip never lands on another. If the user lets go of a clip on another clip, it goes
+beside that clip. It goes to the nearest free place there, when one is within its own length. Else it goes
+back.
+
+A trim never passes the source's ends or a neighbor. A locked track's clips do not move, and the track
+takes nothing from outside.
 
 ## States and tokens
 

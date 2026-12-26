@@ -55,20 +55,25 @@ frame from its tick. `onExpire` is called once for each end (sokkel-tui's propos
 ## Where each renderer stands
 
 - sokkel-ui: built (preview). Its own clock reads the time every 250 ms until the end.
-- sokkel-egui, as of 586f905: built. Countdown has the two shapes. In bar, the label (text.sm in
-  muted-foreground, cut) is at the start and the time is at the row's end. The track is 6 under them, 4
-  tall in muted and fully rounded, with the fill from the start by the share left. In ring, a 16 ring of
-  stroke 2 in muted has its fill around it from the top. Then come the label and the time, 8 apart. The time is
-  whole seconds, rounded up, as a clock writes it, at 450 in tabular figures. For the last critical
-  seconds (10), the time is in critical-ink and the fill in critical. When the time is up, the time is
-  words.ended in muted-foreground. For a screen reader, it is a progress indicator from 0 to 100. Its
-  value is words.left with the time, or words.ended. Moments are milliseconds since the epoch. Without
-  now, the part reads the clock and asks to be drawn every 250 ms until the end. expired is its form of
-  onExpire, once for each end (proposal f15).
-- sokkel-tui, as of fe1be36: built. Countdown follows its cells note (c71). bar is two rows, the label
-  and the time over the meter's track. ring is one row, with the ring in one cell by the share left. The
-  time is in the body role, and in critical-ink in the last critical seconds. When the time is up, the
-  time is words.ended and the bar is all track. The part keeps no clock: the app gives now in each frame
-  from its tick. expired() returns true once for each end (onExpire). The ring's glyphs are glyphs.json's
-  ring-levels.
+- sokkel-egui, as of 586f905: built. Countdown has the two shapes.
+  - In bar, the label (text.sm in muted-foreground, cut) is at the start and the time is at the row's end. The
+    track is 6 under them, 4 tall in muted and fully rounded, with the fill from the start by the share left.
+  - In ring, a 16 ring of stroke 2 in muted has its fill around it from the top. Then come the label and the
+    time, 8 apart.
+  - The time is whole seconds, rounded up, as a clock writes it, at 450 in tabular figures. For the last
+    critical seconds (10), the time is in critical-ink and the fill in critical. When the time is up, the time
+    is words.ended in muted-foreground.
+  - For a screen reader, it is a progress indicator from 0 to 100. Its value is words.left with the time, or
+    words.ended.
+  - Moments are milliseconds since the epoch. Without now, the part reads the clock and asks to be drawn every
+    250 ms until the end.
+  - expired is its form of onExpire, once for each end (proposal f15).
+- sokkel-tui, as of fe1be36: built. Countdown follows its cells note (c71).
+  - bar is two rows, the label and the time over the meter's track.
+  - ring is one row, with the ring in one cell by the share left.
+  - The time is in the body role, and in critical-ink in the last critical seconds. When the time is up,
+    the time is words.ended and the bar is all track.
+  - The part keeps no clock: the app gives now in each frame from its tick. expired() returns true once
+    for each end (onExpire).
+  - The ring's glyphs are glyphs.json's ring-levels.
 - sokkel-gpui, as of e224d77: built.

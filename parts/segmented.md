@@ -21,7 +21,7 @@ finger hit area); stories in Patterns/Controls.
 | Piece | What it is |
 |---|---|
 | frame | The group, named by `label` (role group), in the variant's frame. track: `muted` with a 1px `border` edge (`background` and `border-strong` in dark), `radius-control`, 1 inside its edge. tint: no frame, the options 2 apart. outline: a 1px `border-strong` edge and dividers, `radius-control`, clipping. solid: a 1px `border` edge, `radius-control`, clipping. At sm, it is as wide as its options, or as its container with `fill`. At md, it is a row at least `density.control` tall from breakpoint-md; below that, it is a grid two wide that fills the row |
-| option | A button, pressed while it is the value, with its face centered. At sm, every labeled option is as wide as the widest labeled face (the faces are laid over each other in one cell, and nothing is measured). With `optionWidth` `content`, each is as wide as its own face and its padding. With `fill`, or on a wrapped line, every option grows by the same amount, so the room around every label stays equal. Below breakpoint-md, an option is at least a finger tall. From it, an option is at least `density.control-sm` tall less the frame's edge and inset. At md, the options share the row from breakpoint-md, at least `density.control-sm` tall. Below it, each cell is a finger tall, and an odd last option spans both |
+| option | A button, pressed while it is the value, with its face centered. At sm, every labeled option is as wide as the widest labeled face. The faces are laid over each other in one cell, and nothing is measured. With `optionWidth` `content`, each is as wide as its own face and its padding. With `fill`, or on a wrapped line, every option grows by the same amount, so the room around every label stays equal. Below breakpoint-md, an option is at least a finger tall. From it, an option is at least `density.control-sm` tall less the frame's edge and inset. At md, the options share the row from breakpoint-md, at least `density.control-sm` tall. Below it, each cell is a finger tall, and an odd last option spans both |
 | face | Its dot, its icon, its label, its count, 6 apart; with `iconOnly` the icon alone |
 | dot | parts/dot at sm (6 across) in the option's `dot` color, before the label |
 | icon | The option's icon at 14, in its ink |
@@ -95,11 +95,13 @@ from the app. `breakpoint-md` names the line, and index.json has no width class 
   keyboard focus, and off options can still get the focus. It has fill and wrapping, disabled on the whole
   control, and the group's name. It has the track thumb's node shadow, the focus outline over its
   neighbors, and optionWidth content (SegmentedOptionWidth::Content).
-- sokkel-tui, as of e996bdf: built. Segmented has track, tint, outline and solid at sm and md, dots,
-  counts, icons, an icon alone, and off options. It has fill, wrapping onto even rows, the focus ring and
-  disabled. md below breakpoint-md follows its cells note (c77): the app gives the window's width class.
-  md in a narrow window is a grid two options wide across the width that it is given. An odd last option
-  spans both, each row has its own frame, and the options share a row evenly. Without the width class, the
-  part reads the window as wide. With optionWidth content, each labelled option is as wide as its own face.
-  Every option grows by the same amount with fill, or where the options wrap (Segmented::option_width).
+- sokkel-tui, as of e996bdf: built.
+  - Segmented has track, tint, outline and solid at sm and md, dots, counts, icons, an icon alone, and off
+    options. It has fill, wrapping onto even rows, the focus ring and disabled.
+  - md below breakpoint-md follows its cells note (c77): the app gives the window's width class. In a
+    narrow window, md is a grid two options wide across the width that it is given. An odd last option
+    spans both, each row has its own frame, and the options share a row evenly. Without the width class,
+    the part reads the window as wide.
+  - With optionWidth content, each labelled option is as wide as its own face. Every option grows by the
+    same amount with fill, or where the options wrap (Segmented::option_width).
 - sokkel-gpui, as of e224d77: built.

@@ -51,13 +51,13 @@ The names are the library's for a part that a person can close (`open`, `default
 ribbon ([rail](rail.md)'s `ribbon`) or a button in the top bar. It opens the column at its last
 width.
 
-- **Threshold.** When dragged narrower, the column stops at `minSize` as before. When the width
-  under the pointer falls below `foldBelow`, half of `minSize` (96 at the default 192), the drag
-  previews the fold. When it is above `foldBelow` again, the preview ends. Half the narrowest is VS
-  Code's rule for snapping a view closed in its split views. Thus a reader who uses an editor
-  already knows this distance. The 96 past the narrowest stop is far more than a slip at the
-  minimum, but one stroke reaches it. At that point, more than half the narrowest column would be
-  gone.
+- **Threshold.** When dragged narrower, the column stops at `minSize` as before.
+  - When the width under the pointer falls below `foldBelow`, half of `minSize` (96 at the default
+    192), the drag previews the fold. When it is above `foldBelow` again, the preview ends.
+  - Half the narrowest is VS Code's rule for snapping a view closed in its split views. Thus a
+    reader who uses an editor already knows this distance.
+  - The 96 past the narrowest stop is far more than a slip at the minimum, but one stroke reaches
+    it. At that point, more than half the narrowest column would be gone.
 - **Preview.** While it folds, the column stays at `minSize` and fades to 0.4. This is the library's
   fade for a thing on its way out, such as a dragged tile. The edge's line is still drawn under the
   pointer.

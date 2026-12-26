@@ -34,10 +34,12 @@ The bar keeps 48 at its end for it. That toggle is the shell's (`patterns/shell`
 ## Options
 
 - `trail` (`{ label, href?, code? }`, `code` in the code face), and `trailEnds`: `current` or
-  `ancestor`. `current` is the default: the last crumb is the current screen, and on a phone it is
-  the only crumb shown. `ancestor` has only the screens above. Every crumb with an `href` is a
-  link, and a chevron is after the last. On a phone, only the last crumb shows. It is the way back,
-  after a back chevron.
+  `ancestor`.
+  - `current` is the default: the last crumb is the current screen, and on a phone it is the only
+    crumb shown.
+  - `ancestor` has only the screens above.
+  - Every crumb with an `href` is a link, and a chevron is after the last.
+  - On a phone, only the last crumb shows. It is the way back, after a back chevron.
 - `mark`, `search`, `actions`, and `center` (controls centered on the bar; below 768, a row of
   their own under the rest).
 - `palette` (default true; false leaves the button out, as for a specimen on a page), `onSearch`,
@@ -95,12 +97,14 @@ actions follow their context: on Runs the button is "New", not "New run".
   A screen draws its own with `ShellTop` or states its trail with `useShellTrail`. Crumbs are
   `Link`. The phone layout is media queries (`max-md`, `md:hidden`). In a desktop window, a drag on
   the bar moves the window.
-- **sokkel-egui:** a crumb's `href` is a route that the app goes to on a press. The trail is
-  laid out from the start and the end's controls from the end, so a long trail is cut short
-  before them. The available width decides the phone layout. The shell draws the bar before the
-  page. A page states its trail (`state_shell_trail`, or `PageHeader::in_shell`) into the
-  frame's memory. The bar draws the trail that was stated in this frame or the one before. If
-  the trail changed, the frame is discarded and drawn again (proposal f4).
+- **sokkel-egui:** a crumb's `href` is a route that the app goes to on a press.
+  - The trail is laid out from the start and the end's controls from the end, so a long trail is
+    cut short before them.
+  - The available width decides the phone layout.
+  - The shell draws the bar before the page. A page states its trail (`state_shell_trail`, or
+    `PageHeader::in_shell`) into the frame's memory. The bar draws the trail that was stated in
+    this frame or the one before. If the trail changed, the frame is discarded and drawn again
+    (proposal f4).
 
 ## In cells
 

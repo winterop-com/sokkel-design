@@ -35,7 +35,7 @@ settings route is `useOverlayRoute` in `hooks/use-overlay-route.ts`. The context
 | top bar | Over the content: [`parts/top-bar`](../parts/top-bar.md). It is as tall as the rail's head, so the two look like one strip across the window. Its rule ends at the rail's edge: the rail's head draws none, in the frame or in the drawer |
 | panel toggle | A side panel's toggle in the window's top-right corner. While the panel is closed or a sheet, the toggle is over the top bar's end. While the panel is a column and open, the toggle is in the panel header's corner |
 | banner | A state that lasts (the server does not answer), between the top bar and the content (`banner`). It does not scroll |
-| content | The one scroller. Its bar is `scrollbar-width` (10) wide on a solid track that always keeps its room, `scroll-track` with a `scroll-thumb` (egui's bars float over the content unless set solid) |
+| content | The one scroller. Its bar is `scrollbar-width` (10) wide on a solid track that always keeps its room. The track is `scroll-track` with a `scroll-thumb` (egui's bars float over the content unless set solid) |
 | page header | [`parts/page-header`](../parts/page-header.md): the title, the known facts about it, and the actions with the primary last. `ShellHead` keeps it above the scroller. **No trail: the trail lives in the top bar**, where the page header states its own (`trailInTop`, its default in the frame). The trail can come from the route instead, so a renderer can draw the bar before the page (sokkel-egui's proposal f4) |
 | page | Content at the page inset, with its sections ([`parts/section`](../parts/section.md)) a page gap apart |
 | page state | [`parts/page-state`](../parts/page-state.md): loading, failed, empty, or the content |
@@ -83,8 +83,10 @@ In cells, the breakpoints are md 90, lg 120 and xl 150 columns (`index.json`'s `
 Below md, with `panelStrip`, the panel's tabs are in a strip at the window's foot under the status
 line. It is a rule row, then the tabs, each with its icon over its label. It has side-panel's paints,
 as the web's strip has: `side-panel.base.rest.panel` for the strip's ground and rule,
-`side-panel.base.<state>.tab` for a tab. The panel toggle is three columns and draws glyphs.json's
-`panel-right`. The shell's `cells.pieces` have both.
+`side-panel.base.<state>.tab` for a tab.
+
+The panel toggle is three columns and draws glyphs.json's `panel-right`. The shell's `cells.pieces`
+have both.
 
 Below lg, the toggle raises a sheet in the content's rows, under the top bar and the banner and down to
 the status line. The sheet is the window's width less 6 columns, from the window's end. It is over the
@@ -177,9 +179,14 @@ its places, the trail, page titles and the settings' sections. Actions follow th
 
 ## Renderer-specific
 
-- **sokkel-ui:** media queries at `breakpoint-md` and `breakpoint-lg` (768 and 1024), and a `cqi` clamp for the page inset. Real anchors
-  through `LinkProvider`. `useOverlayRoute` for the settings route. `useOverlay` makes the page inert under an overlay.
-  `useScrollMemory`. The safe-area insets. In Electron and Tauri, the top strip is the title bar.
+- **sokkel-ui:** media queries at `breakpoint-md` and `breakpoint-lg` (768 and 1024), and a `cqi` clamp for
+  the page inset.
+  - Real anchors through `LinkProvider`.
+  - `useOverlayRoute` for the settings route.
+  - `useOverlay` makes the page inert under an overlay.
+  - `useScrollMemory`.
+  - The safe-area insets.
+  - In Electron and Tauri, the top strip is the title bar.
 - **sokkel-egui:** the available rect for the window's width, and the content rect for the inset
   (wide or narrow end only). A route is app state with a back stack. `Modal` is for dialogs and the
   drawer, and `Popup` is for menus. The page must refuse input under them. A drag on a hidden title
@@ -187,60 +194,70 @@ its places, the trail, page titles and the settings' sections. Actions follow th
 
 ## Where the renderers differ from the spec today
 
-- **sokkel-egui:** as of 0d60e20, built. The frame has the rail, the top bar, the status line level
-  with the rail's foot cell, the banner slot and the bottom strip. It has the side panel as a column
-  with its toggles (each the density's control square, 8 from the window's end). It also has the
-  drawer below 768, the desktop title bar, the palette on Mod+K, and settings over the page.
-  railMode is Shell::rail_mode(RailMode). App is as the app keeps it (Shell::collapsed). Collapsed
-  is narrowed to its icons at every width at which it is in the frame. Its mark widens it for the
-  reader until the mode changes, and it is narrowed again when the mode comes back. Hidden is out of
-  the frame. The top bar's menu button, the density's control square 12 from its start, opens it as
-  the drawer at every width. None has no rail, no drawer and no menu button at any width;
-  Shell::rail(false) is None. Below 1024, the open panel is a sheet from the window's end on the
-  scrim. Below 768 with Shell::panel_strip, the side panel's tabs are at the window's foot under the
-  status line. Each is a Tab stop with its icon and label. A tab raises the panel as a sheet across
-  the window under the top bar, and the open tab lowers it (proposal f54). A page's stated trail
-  reaches the top bar from the frame before, and the frame is drawn again when it changes (proposal
-  f4). The keys: Shell::keys takes the app's bindings (KeyBinding) and gives back the ids pressed in
-  this pass, after the page has drawn (proposal f53). A symbol such as ? or / goes by the character
-  typed, and a letter by its key. A sequence (then) waits a second for its second press, and Escape
-  ends the wait. Keys are quiet in a field and under a dialog, popup, sheet or drawer unless the
-  binding says otherwise (in_fields, in_dialogs). Shell::shortcuts opens the keyboard shortcuts
-  dialog (ShortcutsDialog) on ?. It has every labelled binding in groups, with the ungrouped under
-  General, and a sequence's presses with then between. After these it has the app's own groups. The
-  foot is optional (Shell::foot(false), since 0d60e20). With none, there is no strip and no foot
-  row. The rail's foot cell (ShellPart::RailFoot) is at the rail's own foot, the content or the
-  bottom strip reaches the window's bottom edge, and ShellPart::Foot is not asked for. Each part is
-  drawn under an id of its own, so the page keeps its place (its scroll offset) when the foot shows
-  or hides. phoneNav is Shell::phone_nav(PhoneNav::Tabs) with Shell::phone_tabs (4). Below 768, the
-  rail's first places that have an icon are a tab bar along the window's foot, under the status line
-  and the panel's strip. A parent that is no place of its own is left out. The bar is a rule on
-  sidebar, then the tabs spacing-shell-tabs tall, 8 in and 4 apart. Each tab has its icon (20) in a
-  48 by 28 tile over its label in text-xs. The place shown (or a parent that has it) is on
-  sidebar-accent in sidebar-accent-foreground, with its label medium in foreground. A pressed
-  press's icon is in sidebar-primary, and a count or the unread dot is at the icon's corner. The bar
-  is a navigation named by ShellWords::places (shell.places). The Rail drawn in ShellPart::Rail
-  gives the shell its places (drawn unseen while the drawer is shut). It takes the pressed tab on
-  its next draw: the tab's place, or a press given to Rail::presses. Thus the app names its places
-  once. The whole rail, with the account, stays in the drawer.
+- **sokkel-egui:** as of 0d60e20, built.
+  - The frame has the rail, the top bar, the status line level with the rail's foot cell, the banner
+    slot and the bottom strip. It has the side panel as a column with its toggles (each the
+    density's control square, 8 from the window's end). It also has the drawer below 768, the
+    desktop title bar, the palette on Mod+K, and settings over the page.
+  - railMode is Shell::rail_mode(RailMode). App is as the app keeps it (Shell::collapsed).
+  - Collapsed is narrowed to its icons at every width at which it is in the frame. Its mark widens
+    it for the reader until the mode changes, and it is narrowed again when the mode comes back.
+  - Hidden is out of the frame. The top bar's menu button, the density's control square 12 from its
+    start, opens it as the drawer at every width.
+  - None has no rail, no drawer and no menu button at any width; Shell::rail(false) is None.
+  - Below 1024, the open panel is a sheet from the window's end on the scrim. Below 768 with
+    Shell::panel_strip, the side panel's tabs are at the window's foot under the status line. Each
+    is a Tab stop with its icon and label. A tab raises the panel as a sheet across the window under
+    the top bar, and the open tab lowers it (proposal f54).
+  - A page's stated trail reaches the top bar from the frame before, and the frame is drawn again
+    when it changes (proposal f4).
+  - The keys: Shell::keys takes the app's bindings (KeyBinding) and gives back the ids pressed in
+    this pass, after the page has drawn (proposal f53). A symbol such as ? or / goes by the
+    character typed, and a letter by its key. A sequence (then) waits a second for its second press,
+    and Escape ends the wait. Keys are quiet in a field and under a dialog, popup, sheet or drawer
+    unless the binding says otherwise (in_fields, in_dialogs).
+  - Shell::shortcuts opens the keyboard shortcuts dialog (ShortcutsDialog) on ?. It has every
+    labelled binding in groups, with the ungrouped under General, and a sequence's presses with then
+    between. After these it has the app's own groups.
+  - The foot is optional (Shell::foot(false), since 0d60e20). With none, there is no strip and no
+    foot row. The rail's foot cell (ShellPart::RailFoot) is at the rail's own foot, and the content
+    or the bottom strip reaches the window's bottom edge. ShellPart::Foot is not asked for. Each
+    part is drawn under an id of its own, so the page keeps its place (its scroll offset) when the
+    foot shows or hides.
+  - phoneNav is Shell::phone_nav(PhoneNav::Tabs) with Shell::phone_tabs (4). Below 768, the rail's
+    first places that have an icon are a tab bar along the window's foot. The bar is under the
+    status line and the panel's strip. A parent that is no place of its own is left out.
+  - The bar is a rule on sidebar, then the tabs spacing-shell-tabs tall, 8 in and 4 apart. Each tab
+    has its icon (20) in a 48 by 28 tile over its label in text-xs. The place shown (or a parent
+    that has it) is on sidebar-accent in sidebar-accent-foreground, with its label medium in
+    foreground. A pressed press's icon is in sidebar-primary, and a count or the unread dot is at
+    the icon's corner. The bar is a navigation named by ShellWords::places (shell.places).
+  - The Rail drawn in ShellPart::Rail gives the shell its places (drawn unseen while the drawer is
+    shut). It takes the pressed tab on its next draw: the tab's place, or a press given to
+    Rail::presses. Thus the app names its places once. The whole rail, with the account, stays in
+    the drawer.
 - **sokkel-gpui:** a `PanelHandle` of the app's keeps the state of the panel (`Shell::panel_held_by`): a
   column that is kept, and a sheet that is not. It is for a command that turns the panel and an app that
   keeps it. `set_window_phone` says for one window whether it is a phone's. `hangs_open` says whether a
   list, a menu or a dialog in it takes Escape.
-- **sokkel-tui:** as of b241950, built. The frame is on its runtime. It has the side panel (a column
-  level with the top bar from lg, a sheet below it), and its toggle in the window's top-right corner
-  (its glyph is glyphs.json's panel-right, c25). Below md, the panel's strip at the window's foot
-  raises the panel as a sheet. From lg up to xl (150 columns), the rail is narrowed to its icons
-  while the panel is open (c26). It has the banner's slot, the drawer under its scrim (T2), full
-  screen, words by message id and the status vocabulary. The account menu keeps principle 9
-  (9d2862c). Below md, the menu button opens the drawer by keys. The drawer keeps Tab inside it,
-  with the account a stop (7d37124, ab44f08). railMode is drawn in its four modes
-  (`Shell::rail_mode`): app, collapsed (narrowed to its icons at every width), hidden (the drawer
-  from the menu button at every width) and none (no rail, no drawer and no menu button). The sheet
-  that the toggle raises below lg is under the top bar, with the toggle over the bar's end, as the
-  cells note allows (open questions, decision 14). The foot is optional (`Chrome::foot`). With none,
-  there is no strip and no foot row. The content reaches the window's bottom edge, and the rail's
-  foot cell is at the rail's own foot. The page keeps its place when the foot shows or hides. While
-  there are words to show, the status line's words then show in a status line over the content's
-  foot rows, as its cells note says (sokkel-tui's proposal c117). These are a focused control's tip,
-  which a terminal shows there by principle 23, a waiting key sequence, and the words for a move.
+- **sokkel-tui:** as of b241950, built. The frame is on its runtime.
+  - It has the side panel (a column level with the top bar from lg, a sheet below it). Its toggle is
+    in the window's top-right corner (the glyph is glyphs.json's panel-right, c25). Below md, the
+    panel's strip at the window's foot raises the panel as a sheet. From lg up to xl (150 columns),
+    the rail is narrowed to its icons while the panel is open (c26).
+  - It has the banner's slot, the drawer under its scrim (T2), full screen, words by message id and
+    the status vocabulary. The account menu keeps principle 9 (9d2862c).
+  - Below md, the menu button opens the drawer by keys. The drawer keeps Tab inside it, with the
+    account a stop (7d37124, ab44f08).
+  - railMode is drawn in its four modes (`Shell::rail_mode`): app, collapsed, hidden and none.
+    Collapsed is narrowed to its icons at every width. Hidden is the drawer from the menu button at
+    every width. None has no rail, no drawer and no menu button.
+  - The sheet that the toggle raises below lg is under the top bar, with the toggle over the bar's
+    end. The cells note allows this (open questions, decision 14).
+  - The foot is optional (`Chrome::foot`). With none, there is no strip and no foot row. The content
+    reaches the window's bottom edge, and the rail's foot cell is at the rail's own foot. The page
+    keeps its place when the foot shows or hides.
+  - With no foot, the status line's words show in a status line over the content's foot rows while
+    there are words to show. This is as its cells note says (sokkel-tui's proposal c117). These are
+    a focused control's tip, which a terminal shows there by principle 23, a waiting key sequence,
+    and the words for a move.

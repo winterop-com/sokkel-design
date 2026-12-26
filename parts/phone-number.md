@@ -45,13 +45,16 @@ own until one is chosen (sokkel-tui's proposal c69).
 ## Where each renderer stands
 
 - sokkel-ui: built (preview).
-- sokkel-egui, as of ff63c38: built. PhoneNumber draws the number as given in tabular figures, with the
-  phone glyph 14 in muted-foreground 6 before it. It is a link named words.call, in foreground with a
-  dotted underline in muted-foreground 2 under the baseline. Under the pointer, it is in primary-ink with
-  a solid underline. Its focus ring is on radius-mini, and its hit area is a finger tall on a phone. A
-  press or Enter opens href, its tel: address by default (tel_href). plain draws the line without the
-  link. role sets the text of what holds it. As of ff63c38, Enter alone follows the link. While Space is
-  pressed on the focused number, the link senses no press, as with Button::href.
+- sokkel-egui, as of ff63c38: built.
+  - PhoneNumber draws the number as given in tabular figures, with the phone glyph 14 in muted-foreground
+    6 before it.
+  - It is a link named words.call, in foreground with a dotted underline in muted-foreground 2 under the
+    baseline. Under the pointer, it is in primary-ink with a solid underline. Its focus ring is on
+    radius-mini, and its hit area is a finger tall on a phone. A press or Enter opens href, its tel:
+    address by default (tel_href).
+  - plain draws the line without the link. role sets the text of what holds it.
+  - As of ff63c38, Enter alone follows the link. While Space is pressed on the focused number, the link
+    senses no press, as with Button::href.
 - sokkel-tui, as of d7c4a6c: built. It follows its cells note (c69): one row with the glyph, a column and
   the number, never cut. The number is underlined in its ink, and is in primary-ink under the pointer;
   plain has neither. Focus is the ring beside its ends, or reverse video without color. Enter gives the

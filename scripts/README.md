@@ -77,9 +77,17 @@ Run it as `uv run --with jsonschema python scripts/check.py`. The full form is
 - the contrast of text in the resolved paints (see `contrast.py` below)
 - that the resolved file was made from the pinned commit.
 
-It also recounts the specimens from `specimens.json`. It fails when one of these is not up to date: the `count` of
-that file, the count that `specimens.md` states, or the list of story paths in `specimens.md`. It also fails when
-these differ: the entries marked `new`, the rows marked (new) in that list, and the number of new ones in its prose.
+It also recounts the specimens from `specimens.json`. It fails when one of these is not up to date:
+
+- the `count` of that file
+- the count that `specimens.md` states
+- the list of story paths in `specimens.md`
+
+It also fails when these differ:
+
+- the entries marked `new`
+- the rows marked (new) in that list
+- the number of new ones in its prose
 
 The output also counts the words and the states that their page does not name. This count is not a failure.
 

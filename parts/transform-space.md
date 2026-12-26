@@ -1,6 +1,8 @@
 # Transform space
 
-The switch between world and local axes for a viewport's handles. It is one button that shows which axes are in use: World with a globe, or Local with a box. A press switches to the other. It is drawn pressed while local. Inside a scene-canvas and without value, it shows and sets the canvas's space. Elsewhere, it keeps the space itself or follows value.
+The switch between world and local axes for a viewport's handles. It is one button that shows which axes are in use: World with a globe, or Local with a box. A press switches to the other. It is drawn pressed while local.
+
+Inside a scene-canvas and without value, it shows and sets the canvas's space. Elsewhere, it keeps the space itself or follows value.
 
 This is sokkel-ui's TransformSpace, in the scene add-on, on the core's toggle. The structured spec is [`transform-space.json`](transform-space.json).
 

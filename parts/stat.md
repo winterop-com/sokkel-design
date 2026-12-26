@@ -30,7 +30,9 @@ Sources: sokkel-ui `packages/core/src/components/Stat.tsx`, `packages/core/src/c
 - `note`: A short qualifier under the number: vs last week.
 - `trend`: A small chart under the number, such as a sparkline.
 - `dot`: A color, drawn as a dot before the label, such as a status's.
-- `variant` (`plain`, `tile`; `plain` by default): plain is drawn in the part that it is in, with no card. tile is a card of its own.
+- `variant` (`plain`, `tile`; `plain` by default):
+  - plain is drawn in the part that it is in, with no card.
+  - tile is a card of its own.
 - `href`: Where the tile goes, such as a list filtered to what it counts.
 - `onSelect`: Called on a press on the tile.
 - `emphasis` (`false` by default): Edges the tile in its dot's color at 55 percent alpha, `<dot>/55` (`status-failed/55` for a failed dot), as `primary/80` is primary at 80. It is for the count that asks for work. The dot is a color that the app gives, so no paint resolves it. A renderer draws the dot's color at that alpha.
@@ -85,6 +87,6 @@ uses `@max-[12rem]/stat`, `@max-[8rem]/stat` and `@max-[5.5rem]/stat` variants.
   change, note and trend. The change's arrow is by direction, else down for a leading - or U+2212.
   The tile is a control only with href or selectable. A value is never cut.
 - sokkel-tui, as of 1ede106: built. It follows proposal c11. The change's arrows are arrow-up and
-  arrow-down, and arrow-right when flat (direction; else down for a leading - or U+2212). emphasis
-  is an opaque edge in the dot's color. A tile's focus is its edge in ring.
+  arrow-down, and arrow-right when flat (direction; else down for a leading - or U+2212). The
+  emphasis is an opaque edge in the dot's color. A tile's focus is its edge in ring.
 - sokkel-gpui, as of e224d77: built.

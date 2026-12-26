@@ -54,21 +54,26 @@ flag. As a column, the panel is 40 columns wide (sokkel-tui's proposal c72).
 
 - sokkel-ui: built (preview).
 - sokkel-egui, as of d501ba6: built. ShellPanel is shown from the code of the screen, inside a
-  Shell. It claims the panel of the shell for the screen. It is drawn where the shell shows its
-  panel (the column from 1024, the sheet below it), in place of the app's Shell::panel. The latest
-  claim is drawn, and the app's own panel is back when no claim is shown. The words of the part name
-  the toggle of the shell (shellPanel.show and shellPanel.hide). A press beside the sheet and Escape
-  close it. The screen can keep the open state (&mut bool; the changed of ShellPanelResponse is its
-  onOpenChange), or give default_open. If it gives neither, the shell keeps the state (open from
-  1024, closed below). Outside a shell, it draws nothing. Below 768 with the shell's panel_strip,
-  the panel of the screen is drawn unseen while its sheet is down. Thus the tabs of its side panel
-  get to the strip, and a tab there opens the panel as the sheet of the shell. The shell lays out
-  its frame before the page, so a new or changed claim makes the shell draw the frame again
-  (proposal f14).
-- sokkel-tui, as of d7c4a6c: built. It follows its cells note (c72). It is a hook that the runtime
-  asks in each frame (ShellApp::shell_panel). The screen that is shown answers with its panel, an
-  id, open or none, its width and its words. While a panel is given, the toggle is drawn, with the
-  name words.hide or words.show. With open, the screen keeps the open state and gets onOpenChange.
-  If not, the shell keeps the state, open from lg, while the screen gives the same id. The column is
-  40 wide. defaultOpen is the app's own flag.
+  Shell.
+  - It claims the panel of the shell for the screen. It is drawn where the shell shows its panel
+    (the column from 1024, the sheet below it), in place of the app's Shell::panel. The latest claim
+    is drawn, and the app's own panel is back when no claim is shown.
+  - The words of the part name the toggle of the shell (shellPanel.show and shellPanel.hide). A
+    press beside the sheet and Escape close it.
+  - The screen can keep the open state (&mut bool; the changed of ShellPanelResponse is its
+    onOpenChange), or give default_open. If it gives neither, the shell keeps the state (open from
+    1024, closed below). Outside a shell, it draws nothing.
+  - Below 768 with the shell's panel_strip, the panel of the screen is drawn unseen while its sheet
+    is down. Thus the tabs of its side panel get to the strip, and a tab there opens the panel as
+    the sheet of the shell.
+  - The shell lays out its frame before the page, so a new or changed claim makes the shell draw the
+    frame again (proposal f14).
+- sokkel-tui, as of d7c4a6c: built. It follows its cells note (c72).
+  - It is a hook that the runtime asks in each frame (ShellApp::shell_panel). The screen that is
+    shown answers with its panel, an id, open or none, its width and its words. While a panel is
+    given, the toggle is drawn, with the name words.hide or words.show.
+  - With open, the screen keeps the open state and gets onOpenChange. If not, the shell keeps the
+    state, open from lg, while the screen gives the same id.
+  - The column is 40 wide.
+  - defaultOpen is the app's own flag.
 - sokkel-gpui, as of e224d77: built.

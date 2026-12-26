@@ -110,17 +110,19 @@ not load., `retry` Retry, `stale` Not up to date. The panel's own words object i
 ## Where sokkel-egui differs today
 
 Built as of 9bb6d83. DashboardPanel draws the frame, a padded or flush body, the foot and the spans.
-The head has the title and subtitle, a PanelFigure beside the title, actions, expand, the panel menu
-(PanelMenu, PanelWindow) and the tools of an arranged grid. The PanelFigure moves under the title
-when the two do not fit.
+The head has the title and subtitle, and a PanelFigure beside the title. It also has actions,
+expand, the panel menu (PanelMenu, PanelWindow) and the tools of an arranged grid. The PanelFigure
+moves under the title when the two do not fit.
 
-It draws these states: loading (dimmed, with a sliding bar after 300 ms), empty, failed with Retry
-and technical details, and the stale mark with `since`. No difference is left.
+It draws the state loading (dimmed, with a sliding bar after 300 ms) and the state empty. It also
+draws failed with Retry and technical details, and the stale mark with `since`. No difference is
+left.
 
 ## Where sokkel-tui differs today
 
-As of 83a2c31, built. The panel is as proposal c4 reads it, with the app's actions, the panel menu's
-own items, the expanded dialog, and the tool keys and stops. Its words are by message id (c14).
+As of 83a2c31, built. The panel is as proposal c4 reads it. It has the app's actions, the panel
+menu's own items, the expanded dialog, and the tool keys and stops. Its words are by message id
+(c14).
 
 The tools of an arranged grid are as its cells note reads them (C35). After expand and the menu's
 button come the grip (grip-vertical), configure where the app gives onConfigure (settings), the size

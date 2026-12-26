@@ -25,7 +25,7 @@ Sources: sokkel-ui `packages/core/src/components/DateField.tsx` (`DateField`, `D
 | input | The date in the field's format, in tabular figures. Its placeholder is the format in lower case |
 | clear | With an optional field that has text: a control-xs square button with an x, `words.clear` |
 | pick | A control-xs square button with a calendar, `words.pick`, which opens the calendar |
-| calendar | The popup under the frame, on the popup's look, padded 8: one month, with the focus on the chosen day. On some platforms, a popup does not get the focus. There, the field may keep the calendar's place (the day with the ring), while the focus stays on the input or the pick button (sokkel-egui's proposal f22) |
+| calendar | The popup under the frame, on the popup's look, padded 8: one month, with the focus on the chosen day. On some platforms, a popup does not get the focus. There, the field may keep the calendar's place (the day with the ring). The focus then stays on the input or the pick button (sokkel-egui's proposal f22) |
 | day | A cell 28 square (32 below 768), `radius-md` |
 | spinner | In the calendar's place while the calendar loads the first time, 224 by 288 |
 
@@ -53,7 +53,7 @@ proposal f20).
 - `issuePlacement` (`mark`, `below`), `mark` by default: Where the issues are shown. mark: the issue mark at the control's end with its popover, so a form never changes height. below: each issue is a line under the control, for a narrow place where there is no room for the mark. The line has its icon and text in the tone's ink (critical-ink, warning-ink) at text.help, with its detail and actions after it.
 
 - `zone`: The IANA zone in which a day is read when valueAs is instant: Europe/Oslo, UTC. If a renderer has no zone database, the app may give it the zone's rules (sokkel-egui's proposal f21).
-- `valueAs` (`day`, `instant`), `day` by default: What the value is. day: a day with no zone (2026-11-09). instant: an ISO 8601 instant. The field reads it as the day that it falls on in zone, and gives it back as that day's first moment there (2026-11-08T23:00:00Z for 9 November in Oslo). The value, min and max are then instants.
+- `valueAs` (`day`, `instant`), `day` by default: What the value is. day: a day with no zone (2026-11-09). instant: an ISO 8601 instant. The field reads it as the day that it falls on in zone. The field gives it back as that day's first moment there (2026-11-08T23:00:00Z for 9 November in Oslo). The value, min and max are then instants.
 
 ## States and tokens
 

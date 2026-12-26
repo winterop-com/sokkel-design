@@ -2,7 +2,9 @@
 
 Facts about one thing as terms and values: a run's state and duration, a service's base address. A missing value is a quiet dash, never a blank.
 
-The pairs have three layouts. Side by side, each term is in a column beside its value, and all pairs share the list's term column. Stacked, each term is over its value. In a row that wraps, the pairs make a strip of facts under a title. With columns 2, the side and stacked pairs are two to a row from md. Size sm fits a narrow inspector. The structured spec is [`description-list.json`](description-list.json).
+The pairs have three layouts. Side by side, each term is in a column beside its value, and all pairs share the list's term column. Stacked, each term is over its value. In a row that wraps, the pairs make a strip of facts under a title.
+
+With columns 2, the side and stacked pairs are two to a row from md. Size sm fits a narrow inspector. The structured spec is [`description-list.json`](description-list.json).
 
 Sources: sokkel-ui `packages/core/src/components/DescriptionList.tsx (DescriptionList, DescriptionListGroup)`.
 
@@ -51,7 +53,7 @@ None: every word is the app's.
 ## Where each renderer stands
 
 - sokkel-ui, as of ebd3130: built. Drawn from the spec. Side by side and in a row, a term beside its
-  value is on the xs line (16) inside the value's 20, with their baselines lined up. Thus every such row,
+  value is on the xs line (16) inside the value's 20. Their baselines are lined up. Thus every such row,
   also the row of a code value, is 20 tall, the list's line.
 - sokkel-egui, as of 7e9a022: built. Drawn from the spec, with `numeric` through a tabular helper (IBM
   Plex Sans's figures are already one width). A row with a code value is 20 tall, the list's line.

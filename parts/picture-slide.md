@@ -14,7 +14,7 @@ Sources: sokkel-ui `packages/presentation/src/PictureSlide.tsx`, `packages/prese
 
 ## Options
 
-- `src`: The picture's address. A renderer that loads no pictures by address may take the picture itself, as a texture that the app loaded or the app's own drawing (sokkel-egui's proposal f34).
+- `src`: The picture's address. A renderer that loads no pictures by address may take the picture itself. That is a texture that the app loaded or the app's own drawing (sokkel-egui's proposal f34).
 - `alt`: What the picture shows, for a screen reader. It is empty when the headline says it.
 - `picture`: The app's own drawing in the picture's place.
 - `fit` (`cover`, `contain`): Whether the picture covers the slide, cropped, or fits inside it.
@@ -44,14 +44,17 @@ at its foot (sokkel-tui's proposal c111).
 ## Where each renderer stands
 
 - sokkel-ui: built.
-- sokkel-egui, as of d501ba6: built. PictureSlide::new() has texture (a texture that the app loaded, and
-  its size), picture (the app's own drawing in the picture's place), alt, fit, kicker, headline,
-  tone, size and open. The picture fills the stage's canvas. It covers the canvas, cut to its middle
-  (PictureFit::Cover), or is whole inside it on the terminal ground (Contain, fit_picture). A screen
-  reader reads alt as an image. A LowerThird with the kicker and headline is over the lower start
-  corner, above what the stage holds at its foot. It shows from a two-step slide's second step, or as
-  open sets it. Without a headline, there is no LowerThird. In src's place, the app gives a texture that
-  it loaded, because egui's core loads no pictures by address (proposal f34).
+- sokkel-egui, as of d501ba6: built.
+  - PictureSlide::new() has texture (a texture that the app loaded, and its size) and picture (the app's
+    own drawing in the picture's place). It also has alt, fit, kicker, headline, tone, size and open.
+  - The picture fills the stage's canvas. It covers the canvas, cut to its middle (PictureFit::Cover),
+    or is whole inside it on the terminal ground (Contain, fit_picture).
+  - A screen reader reads alt as an image.
+  - A LowerThird with the kicker and headline is over the lower start corner, above what the stage holds
+    at its foot. It shows from a two-step slide's second step, or as open sets it. Without a headline,
+    there is no LowerThird.
+  - In src's place, the app gives a texture that it loaded, because egui's core loads no pictures by
+    address (proposal f34).
 - sokkel-tui, as of 6c966a1: built. PictureSlide follows its cells note (c111). The app draws its
   picture in the stage's cells (drawn), and gets fit from the part (fitting). Without a picture, the alt
   text is centered in terminal-muted, wrapped to three quarters, in a rounded frame of terminal-faint

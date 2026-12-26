@@ -45,17 +45,20 @@ sign (sokkel-tui's proposal c67).
 ## Where each renderer stands
 
 - sokkel-ui: built.
-- sokkel-egui, as of ed5558c: built. LineItems draws two columns in the body text. The sums' column
-  is as wide as the widest sum. The labels wrap in the room that it leaves, 16 across. A detail is
-  under its label in the help text and muted-foreground. The lines are 6 apart, and a credit is in
-  good-ink with the minus sign. A rule in border is 10 under the last line, and the total is after
-  it at 500, under its label (total_label, or words.total). The total is the lines' sum, the one
-  given, or none with without_total. The note is 6 under them in the help text and muted-foreground.
-  label names the list for a screen reader. Each line is an item that says its label, detail and
-  sum. The sums are as money's (proposals f7 and f8).
+- sokkel-egui, as of ed5558c: built. LineItems draws two columns in the body text.
+  - The sums' column is as wide as the widest sum. The labels wrap in the room that it leaves, 16
+    across. A detail is under its label in the help text and muted-foreground.
+  - The lines are 6 apart, and a credit is in good-ink with the minus sign.
+  - A rule in border is 10 under the last line, and the total is after it at 500, under its label
+    (total_label, or words.total). The total is the lines' sum, the one given, or none with
+    without_total. The note is 6 under them in the help text and muted-foreground.
+  - label names the list for a screen reader. Each line is an item that says its label, detail and
+    sum.
+  - The sums are as money's (proposals f7 and f8).
 - sokkel-tui, as of d7c4a6c: built. It is as its cells note reads it (c67). There are two columns.
-  The sums are against their end, in a column as wide as the widest. The labels and their details
-  wrap 2 columns before it. A sum never wraps, but it is cut where the labels would have under a
-  third. The total is in bold after a rule row, and the note wraps under it. A credit is in good-ink
-  with the minus sign. The sums are as money writes them (c64).
+  - The sums are against their end, in a column as wide as the widest. The labels and their details
+    wrap 2 columns before it. A sum never wraps, but it is cut where the labels would have under a
+    third.
+  - The total is in bold after a rule row, and the note wraps under it.
+  - A credit is in good-ink with the minus sign. The sums are as money writes them (c64).
 - sokkel-gpui, as of e224d77: built.

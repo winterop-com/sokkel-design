@@ -2,7 +2,9 @@
 
 One filter in a toolbar: the facet that it filters on, how it compares, and what it is set to. An unset chip is an offer. It shows the facet and a chevron on the field's ground with the field's edge, so it is clearly a control. A set chip shows the operator in the quiet ink and the value in the full ink. It is on the accent's wash, edged in primary at 40 percent, and ends in a remove button.
 
-If the app gives options, the chip has its own menu. The menu has one value to pick, headed by Any, or several to tick. Past eight values, it has a search. If the app gives an editor, the chip opens it under itself, as the filter bar opens a filter's operator and value. With neither, a press calls onOpen. The chip stays on one line and never shrinks in a row of filters. A long value ends in an ellipsis. The structured spec is [`filter-chip.json`](filter-chip.json).
+If the app gives options, the chip has its own menu. The menu has one value to pick, headed by Any, or several to tick. Past eight values, it has a search. If the app gives an editor, the chip opens it under itself, as the filter bar opens a filter's operator and value. With neither, a press calls onOpen.
+
+The chip stays on one line and never shrinks in a row of filters. A long value ends in an ellipsis. The structured spec is [`filter-chip.json`](filter-chip.json).
 
 Sources: sokkel-ui `packages/core/src/components/FilterChip.tsx`, `packages/core/src/components/option-list.tsx`.
 
@@ -105,15 +107,17 @@ Sources: sokkel-ui `packages/core/src/components/FilterChip.tsx`, `packages/core
 
 ## In cells
 
-Its words' width in cells, measured: first padX, [the icon and a column,] and the facet. If the chip is set, the operator is a column after the facet and the value a column after the
-operator, cut at 192 px (23 columns) with the ellipsis. Then come a column and the remove's X. If the chip
-is unset, chevron-down is a column after the facet. Last comes padX. A set chip is
-2 + facet + 1 + operator + 1 + value + 2 columns.
+Its words' width in cells, measured: first padX, [the icon and a column,] and the facet. If the chip is set, the
+operator is a column after the facet, and the value a column after the operator. The value is cut at 192 px (23
+columns) with the ellipsis. Then come a column and the remove's X. If the chip is unset, chevron-down is a column
+after the facet.
+
+Last comes padX. A set chip is 2 + facet + 1 + operator + 1 + value + 2 columns.
 
 - face: The chip without its remove. A press or Enter opens its menu or editor, or with neither calls
   onOpen. Hover and open take filter-chip.<unset|set>.<hover|open>.face, its ground laid flat over
   the variant's.
-- remove: The X and the column before it: the face's end pad and the remove's start pad are one
+- remove: The X and the column before it. The face's end pad and the remove's start pad are one
   column, and its rule (primary/30) has no cell. x is in filter-chip.base.rest.remove's ink
   (muted-foreground). On hover, it takes its flat ground and foreground. Keyboard focus on it is
   focus-ring-start in the column before the X and focus-ring-end in the chip's end column, over
@@ -125,10 +129,11 @@ is unset, chevron-down is a column after the facet. Last comes padX. A set chip 
   start. It is at least the chip's width and 16 columns, at most 38. With one value to pick, words.any and a
   separator come before the radio rows, and a pick closes the menu. With multiple, the menu has check rows
   and stays open.
-- popover: With a search (search, or past eight values), it is at least 36 columns, and a search row is
-  first in the menu, as in the filter bar's (c31). Typed text narrows the values. Space types a space, and only
-  Enter picks. When nothing matches, words.empty shows alone. The app's editor is in 38 columns under the
-  chip, or over it if there is no room below.
+- popover: With a search (search, or past eight values), it is at least 36 columns. A search row is first in
+  the menu, as in the filter bar's (c31).
+  - Typed text narrows the values. Space types a space, and only Enter picks. When nothing matches, words.empty
+    shows alone.
+  - The app's editor is in 38 columns under the chip, or over it if there is no room below.
 
 The chip is a one-row control (T3). edge-start and edge-end are in the chip's end columns, in the variant's
 flat edge. Unset, this is filter-chip.unset.rest.container (field, input, foreground: the text field's rest
@@ -153,24 +158,29 @@ The chip's menu is parts/dropdown-menu's cells. Its search is a search row at th
 ## Where each renderer stands
 
 - sokkel-ui, as of 2035b63: built.
-- sokkel-egui, as of 82ee4f5: built. FilterChip follows the spec. Unset, it is on the field's ground
-  with a chevron. Set, it shows its operator and value (192 at most, an ellipsis, the full value on hover)
-  on accent with the remove button. An icon can be before the facet. With options, a single choice is
-  headed by Any (radio rows, and a pick closes the menu), and multiple has check rows. Past eight values,
-  it has a popover with a search. There, the ticked values come first, the arrows and Enter move and pick,
-  and words.empty shows when no value is left. An editor is in a 320 popover, or the part reports a press
-  to the app (onOpen). The app keeps open, or sets it only at first. Colors come from
-  filter-chip.<unset|set>.<state>.<piece>, and words from filterChip.* in the app's Catalog. Tab reaches
-  the face and the remove. Keyboard focus on the face draws a ring around the chip outside its edge, from
-  filter-chip.<unset|set>.focus.container, with the focus, focus+hover and focus+open faces. On the
-  remove, the ring is inside it, from filter-chip.base.focus.remove (c31). ArrowDown opens a menu, and
-  Escape closes it and puts the focus on the face. It has the picked order (FilterChipOrder::Picked) and an
-  option's row drawn by the app (option_row). The filter bar draws its chips with it.
-- sokkel-tui, as of c350c86: built. It is drawn as the filter bar's chips (FilterBar), unset or set, in
-  filter-chip.<unset|set>.rest.container's flat paints (the set edge is primary/40 laid over accent). The
-  facet and operator are quiet, and the value is cut at 23 columns. The remove is in
-  filter-chip.base.<rest|hover>.remove. The face takes filter-chip.<v>.open.face while its editor is open,
-  and hover.face under the pointer. The focus rings are as the cells note gives them. FilterChip on its own
-  (c61) is drawn in the same way. It has options, Any, radio or check rows, a search past eight values, the
-  app's editor or onOpen, clear, and +{count}.
+- sokkel-egui, as of 82ee4f5: built. FilterChip follows the spec.
+  - Unset, it is on the field's ground with a chevron. Set, it shows its operator and value (192 at most,
+    an ellipsis, the full value on hover) on accent with the remove button. An icon can be before the
+    facet.
+  - With options, a single choice is headed by Any (radio rows, and a pick closes the menu), and multiple
+    has check rows. Past eight values, it has a popover with a search. There, the ticked values come first,
+    the arrows and Enter move and pick, and words.empty shows when no value is left.
+  - An editor is in a 320 popover, or the part reports a press to the app (onOpen). The app keeps open, or
+    sets it only at first.
+  - Colors come from filter-chip.<unset|set>.<state>.<piece>, and words from filterChip.* in the app's
+    Catalog.
+  - Tab reaches the face and the remove. Keyboard focus on the face draws a ring around the chip outside
+    its edge. The ring is from filter-chip.<unset|set>.focus.container, with the focus, focus+hover and
+    focus+open faces. On the remove, the ring is inside it, from filter-chip.base.focus.remove (c31).
+    ArrowDown opens a menu, and Escape closes it and puts the focus on the face.
+  - It has the picked order (FilterChipOrder::Picked) and an option's row drawn by the app (option_row).
+    The filter bar draws its chips with it.
+- sokkel-tui, as of c350c86: built. It is drawn as the filter bar's chips (FilterBar), unset or set. It is
+  in filter-chip.<unset|set>.rest.container's flat paints (the set edge is primary/40 laid over accent).
+  - The facet and operator are quiet, and the value is cut at 23 columns. The remove is in
+    filter-chip.base.<rest|hover>.remove.
+  - The face takes filter-chip.<v>.open.face while its editor is open, and hover.face under the pointer.
+    The focus rings are as the cells note gives them.
+  - FilterChip on its own (c61) is drawn in the same way. It has options, Any, radio or check rows, a
+    search past eight values, the app's editor or onOpen, clear, and +{count}.
 - sokkel-gpui, as of e224d77: built.

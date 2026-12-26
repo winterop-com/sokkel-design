@@ -71,13 +71,15 @@ Density changes nothing.
 ## Where the other renderers differ today
 
 - sokkel-egui, as of d501ba6: built. The tree is in the code face on 20 tall lines and folds under a
-  14 chevron. The key is 16 in, level with a leaf's. The counts when folded are 4 in from each
-  bracket and grouped (1,200). It has the guide line, and scalars have the ink of their type
-  (strings break at any character). It has open, and limit with the step. Each node and the step is
-  a Tab stop that Enter or Space presses. While it has the keyboard's focus, it has a ring on its
-  own edge. A node has a `hover` wash under the pointer, and the step is underlined in
-  `primary-ink`. The step's name says that it is a button. Words come from the catalog
-  (`jsonTree.*`) unless given (`JsonTreeWords`).
+  14 chevron.
+  - The key is 16 in, level with a leaf's. The counts when folded are 4 in from each bracket and
+    grouped (1,200).
+  - It has the guide line, and scalars have the ink of their type (strings break at any character).
+    It has open, and limit with the step.
+  - Each node and the step is a Tab stop that Enter or Space presses. While it has the keyboard's
+    focus, it has a ring on its own edge. A node has a `hover` wash under the pointer, and the step
+    is underlined in `primary-ink`. The step's name says that it is a button.
+  - Words come from the catalog (`jsonTree.*`) unless given (`JsonTreeWords`).
 - sokkel-tui, as of f137bfe: built. It follows its cells note.
 
 ## Where sokkel-gpui differs today

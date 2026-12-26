@@ -75,20 +75,22 @@ renderer (sokkel-tui's proposal c64).
 
 - sokkel-ui: built. `formatMoney` in `lib/money` writes the sums on `Intl.NumberFormat`.
 - sokkel-egui, as of 586f905: built. Money has value, was, exponent, display, sign, trim and locale,
-  in tabular figures on one line. With was, the former is struck through in muted-foreground 6
-  before the sum, and the sum is then in foreground. A screen reader reads words.was. egui has no
-  Intl, so MoneyFormat writes the sums from CLDR data that egui has (proposal f7, the question that
-  sokkel-tui's c64 raised too). The locales are en-US (the default), en-GB, nb-NO (nb, no and nn
-  too), sv-SE, da-DK, de-DE, fr-FR and ja-JP. Another tag is written as en-US. It has sixteen
-  currencies' exponents, symbols and English names. Another code is written as its code with two
-  decimals unless exponent says otherwise. In a locale other than English, a name is written as the
-  code. The ink and text of the part that the sum is in are options (role, weight, ink: the Ui's
-  text color and text.sm unless given). The parts that have a sum give theirs. A list row's aside
-  (RowAside::Money) gives the help text in muted-foreground (proposal f8).
-- sokkel-tui, as of d7c4a6c: built. It follows its cells note (c64). It is one row, with the
-  former struck through before the sum. If there is no room, the former is left out first, then
-  the sum is cut at its end. It has the ASCII forms. A terminal has no Intl, so its locale data
-  is its own: en-US (the default), en-GB, nb-NO, sv-SE, da-DK, de-DE and fr-FR. Another tag is
-  read as en-US. Only English writes the currencies' names. Another locale names a currency by
-  its code.
+  in tabular figures on one line.
+  - With was, the former is struck through in muted-foreground 6 before the sum, and the sum is then
+    in foreground. A screen reader reads words.was.
+  - egui has no Intl, so MoneyFormat writes the sums from CLDR data that egui has (proposal f7, the
+    question that sokkel-tui's c64 raised too). The locales are en-US (the default), en-GB, nb-NO
+    (nb, no and nn too), sv-SE, da-DK, de-DE, fr-FR and ja-JP. Another tag is written as en-US.
+  - It has sixteen currencies' exponents, symbols and English names. Another code is written as its
+    code with two decimals unless exponent says otherwise. In a locale other than English, a name is
+    written as the code.
+  - The ink and text of the part that the sum is in are options (role, weight, ink: the Ui's text
+    color and text.sm unless given). The parts that have a sum give theirs. A list row's aside
+    (RowAside::Money) gives the help text in muted-foreground (proposal f8).
+- sokkel-tui, as of d7c4a6c: built. It follows its cells note (c64).
+  - It is one row, with the former struck through before the sum. If there is no room, the former is
+    left out first, then the sum is cut at its end. It has the ASCII forms.
+  - A terminal has no Intl, so its locale data is its own: en-US (the default), en-GB, nb-NO, sv-SE,
+    da-DK, de-DE and fr-FR. Another tag is read as en-US.
+  - Only English writes the currencies' names. Another locale names a currency by its code.
 - sokkel-gpui, as of e224d77: built.

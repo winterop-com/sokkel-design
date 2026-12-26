@@ -112,21 +112,23 @@ last thing. The web's rule over that line takes no row (proposal c78).
 
 ## Renderer-specific
 
-- sokkel-ui: ["A drag carries the thing in its value, or in the value of its row, as the rows of a listing and the tiles of an asset grid do (referenceOf). The drag engine loads the first time that a field is drawn. Outside a DragDrop, the field takes no drops."]
+- sokkel-ui: ["A drag carries the thing in its value, or in the value of its row. The rows of a listing and the tiles of an asset grid do the same (referenceOf). The drag engine loads the first time that a field is drawn. Outside a DragDrop, the field takes no drops."]
 
 ## Where each renderer stands
 
 - sokkel-egui: As of 237b5f8: there is no such part. egui has no drag and drop between widgets yet,
   so the part would start as pick only.
-- sokkel-tui, as of e4527df: built. ReferenceField has the icon and name or None, and Clear. The
-  search list of the pick is narrowed by kind and typed words. The app tells it about a drop
-  (drop_over, takes, dropped). It has invalid and disabled. loadOptions follows its cells note
-  (c78). When the list opens and when the search changes, the field asks the app (Load, with the
-  typed text and whether it is the next page). It lists what the app last answered
-  (ReferenceAnswer): the things that it takes, not narrowed again. If there is a next page, the
-  field asks for it when the last thing is highlighted. The note row ends the list. It shows the
-  spinner and Searching, the spinner and Loading more, or Nothing matches. in muted-foreground. For
-  a failure, it shows The search did not answer. in critical-ink, with rotate-cw and Try again at
-  its end. After a failure, a press, Enter with nothing listed or Down on the last thing asks again.
-  Its words are the words of the async select (asyncSelect.*).
+- sokkel-tui, as of e4527df: built.
+  - ReferenceField has the icon and name or None, and Clear. The search list of the pick is narrowed
+    by kind and typed words. The app tells it about a drop (drop_over, takes, dropped). It has
+    invalid and disabled.
+  - loadOptions follows its cells note (c78). When the list opens and when the search changes, the
+    field asks the app. It gives the app Load, with the typed text and whether it is the next page.
+    It lists what the app last answered (ReferenceAnswer): the things that it takes, not narrowed
+    again. If there is a next page, the field asks for it when the last thing is highlighted.
+  - The note row ends the list. It shows the spinner and Searching, the spinner and Loading more, or
+    Nothing matches. in muted-foreground. For a failure, it shows The search did not answer. in
+    critical-ink, with rotate-cw and Try again at its end. After a failure, a press, Enter with
+    nothing listed or Down on the last thing asks again.
+  - Its words are the words of the async select (asyncSelect.*).
 - sokkel-gpui, as of e224d77: built.

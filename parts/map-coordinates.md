@@ -41,20 +41,23 @@ Sources: sokkel-ui `packages/maps/src/MapCoordinates.tsx`, `packages/maps/src/ge
 ## Where each renderer stands
 
 - sokkel-egui, as of d9bd396: built. MapCoordinates follows sokkel-ui-maps'. It is drawn after
-  MapView::show in the map's layer and in the map's scheme. It is in its corner (MapCorner, the bottom
-  left by default), 12 in, and over the credits when the basemap has them. It is a chip of card at 95%
-  with a 1 ring of foreground at 10% outside it and elevation-surface under it. It has radius-control, is
-  padded 8 across and 4 down, and has its parts 12 apart. The scale bar is first: the round length (1, 2
-  or 5 times a power of ten, round_scale) that fits in 96. The length is measured in each frame across 100
-  at the map's middle along the great circle. Its words are in text.2xs set solid in muted-foreground, 2
-  over a 1 rule in foreground at 70%. The rule is as wide as the length, with its ends turned up 4. Then
-  comes the pointer's position in text.xs in tabular figures in card-foreground, at least 176 wide. It is
-  latitude first to four places (60.3913° N, 5.3221° E), or CoordinateFormat::Dms (60° 23′ 29″ N, 5° 19′
-  20″ E), or what format_position writes. While the pointer is off the map, it is words.offscreen in
-  muted-foreground. A screen reader reads the part as a group named words.label, with the position as a
-  label. DistanceUnit is km (meters below a kilometer), mi or nmi (NM). scale(false) leaves the bar out.
-  MapCoordinatesWords has label, offscreen and the hemispheres' letters (Hemispheres: north, south, east,
-  west).
+  MapView::show in the map's layer and in the map's scheme.
+  - It is in its corner (MapCorner, the bottom left by default), 12 in, and over the credits when the
+    basemap has them. It is a chip of card at 95% with a 1 ring of foreground at 10% outside it and
+    elevation-surface under it. It has radius-control, is padded 8 across and 4 down, and has its parts 12
+    apart.
+  - The scale bar is first: the round length (1, 2 or 5 times a power of ten, round_scale) that fits
+    in 96. The length is measured in each frame across 100 at the map's middle along the great circle. Its
+    words are in text.2xs set solid in muted-foreground, 2 over a 1 rule in foreground at 70%. The rule is
+    as wide as the length, with its ends turned up 4.
+  - Then comes the pointer's position in text.xs in tabular figures in card-foreground, at least 176 wide.
+    It is latitude first to four places (60.3913° N, 5.3221° E). It can also be CoordinateFormat::Dms (60°
+    23′ 29″ N, 5° 19′ 20″ E), or what format_position writes. While the pointer is off the map, it is
+    words.offscreen in muted-foreground.
+  - A screen reader reads the part as a group named words.label, with the position as a label.
+  - DistanceUnit is km (meters below a kilometer), mi or nmi (NM). scale(false) leaves the bar out.
+  - MapCoordinatesWords has label, offscreen and the hemispheres' letters (Hemispheres: north, south,
+    east, west).
 - sokkel-tui, as of f137bfe: built. It follows proposal c17: one row, the scale bar in box glyphs with its
   words after it, and the position at least 21 columns.
 - sokkel-gpui, as of e224d77: built.

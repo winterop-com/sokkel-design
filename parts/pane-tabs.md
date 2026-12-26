@@ -91,19 +91,26 @@ The code that wraps the tabs decides what the drag does, as parts/dock-layout's 
 
 ## Where the other renderers differ today
 
-- sokkel-egui, as of 0bab1c0: built. PaneTabs draws the strip and its rule, small-capital tabs over
-  the primary line, counts, and disabled tabs with their hints. If the labels do not fit, the tabs
-  show as their icons (the label in a tooltip). The button, a middle click, Delete or Backspace
-  closes a tab. It has the arrows (wrapping), Home, End, Enter and Space. At the end are the shown
-  tab's actions (PaneAction, xs ghost squares), then the add button or add menu. The more menu and
-  the app's own controls come after them. Menus open up from a bottom pane. It has the three sizes.
-  It draws the shown tab's content under the strip (show_with), or the strip alone for a panel that
-  the app draws (show). renderTab is each tab's egui Response in PaneTabsResponse::tabs, which the
-  app wraps (a drag, a context menu).
-- sokkel-tui, as of 9a69666: built. It has the strip and heavy rule, counts, close, icons mode,
-  actions, add, more and end columns. It follows its cells note. A middle click on a closable tab,
-  or a press on its x, closes it. The middle click works if the terminal reports the middle button
-  (c79). renderTab (c80) is render_with, which gives the app each drawn tab with its cells. A drag
-  that starts on a tab goes to the app after the pointer leaves the pressed cell (Carry while it
-  moves, Drop where it is let go). The strip keeps the drag until the release. The code that wraps
-  the tabs decides what the drag does: parts/dock-layout moves a tab with it (c84).
+- sokkel-egui, as of 0bab1c0: built.
+  - PaneTabs draws the strip and its rule, small-capital tabs over the primary line, counts, and
+    disabled tabs with their hints. If the labels do not fit, the tabs show as their icons (the
+    label in a tooltip).
+  - The button, a middle click, Delete or Backspace closes a tab. It has the arrows (wrapping),
+    Home, End, Enter and Space.
+  - At the end are the shown tab's actions (PaneAction, xs ghost squares), then the add button or
+    add menu. The more menu and the app's own controls come after them. Menus open up from a bottom
+    pane. It has the three sizes.
+  - It draws the shown tab's content under the strip (show_with), or the strip alone for a panel
+    that the app draws (show).
+  - renderTab is each tab's egui Response in PaneTabsResponse::tabs, which the app wraps (a drag, a
+    context menu).
+- sokkel-tui, as of 9a69666: built.
+  - It has the strip and heavy rule, counts, close, icons mode, actions, add, more and end
+    columns. It follows its cells note.
+  - A middle click on a closable tab, or a press on its x, closes it. The middle click works if
+    the terminal reports the middle button (c79).
+  - renderTab (c80) is render_with, which gives the app each drawn tab with its cells. A drag that
+    starts on a tab goes to the app after the pointer leaves the pressed cell. The drag is Carry
+    while it moves, and Drop where it is let go. The strip keeps the drag until the release. The
+    code that wraps the tabs decides what the drag does: parts/dock-layout moves a tab with it
+    (c84).

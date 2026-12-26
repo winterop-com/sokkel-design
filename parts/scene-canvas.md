@@ -27,7 +27,9 @@ Sources: sokkel-ui `packages/scene/src/SceneCanvas.tsx`, `packages/scene/src/Sce
 
 ## Options
 
-- `objects`: The scene as the app keeps it: { id, name, kind, position?, rotation? (degrees, X then Y then Z), scale?, color?, mesh? ({ positions, indices? }), children? (shapes of a group) }. The canvas keeps it in step by id. A new id adds an object, and a missing one removes it. A changed kind, color, mesh or children rebuilds the object, and a changed transform moves it.
+- `objects`: The scene as the app keeps it: { id, name, kind, position?, rotation? (degrees, X then Y then Z), scale?, color?, mesh? ({ positions, indices? }), children? (shapes of a group) }.
+  - The canvas keeps it in step by id. A new id adds an object, and a missing one removes it.
+  - A changed kind, color, mesh or children rebuilds the object, and a changed transform moves it.
 - `selected`: The id of the selected object, or null, when the app keeps it, with onSelectedChange.
 - `defaultSelected`, default `null`: The selection at the start, when selected is not given.
 - `onSelectedChange`: Tells the app when a click or an arrow key picks an object (its id). It also tells the app of a click on nothing (null), and when Esc clears the selection.
@@ -60,9 +62,15 @@ Layout: gridLines `40`, clickSlop `4`, flyDuration `320`.
 - selected: An object is selected. It has its outline in primary, and its handles with a handle tool. Reached by a click, an arrow key in the focused viewport, selected or defaultSelected.
 - dragging: A handle is dragged. The camera does not move, and onTransformChange tells the app on every frame.
 - playing: It draws every frame.
-- loading: The scene loads: the spinner. On the web, three.js loads by a dynamic import. A renderer whose engine is compiled in has nothing to load inside the canvas. There, the state is the app's, set while its meshes or its scene from a file or a server load (sokkel-egui's proposal f88). Reached by the first canvas drawn on the web, until the engine has loaded. Where the engine is compiled in, the app says that its scene loads.
+- loading: The scene loads: the spinner.
+  - On the web, three.js loads by a dynamic import.
+  - A renderer whose engine is compiled in has nothing to load inside the canvas. There, the state is the app's, set while its meshes or its scene from a file or a server load (sokkel-egui's proposal f88).
+  - Reached by the first canvas drawn on the web, until the engine has loaded. Where the engine is compiled in, the app says that its scene loads.
 - unavailable: There is no WebGL. The unavailable message is in the place of the scene, and the canvas never throws.
-- failed: The scene did not load. The failed message shows with a retry button, which asks again. On the web, three.js did not load. Where the engine is compiled in, the app's scene did not load: the app says so and gets the retry (f88). Reached by a failed import of the engine on the web. Where the engine is compiled in, the app says that its scene failed.
+- failed: The scene did not load. The failed message shows with a retry button, which asks again.
+  - On the web, three.js did not load.
+  - Where the engine is compiled in, the app's scene did not load: the app says so and gets the retry (f88).
+  - Reached by a failed import of the engine on the web. Where the engine is compiled in, the app says that its scene failed.
 - focus: Keyboard focus on the viewport: the focus ring. The keys below work, and the arrows pick the objects in turn.
 
 ## Paints
@@ -117,38 +125,50 @@ camera are the app's (proposal c56).
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 4b5ff68: built. SceneCanvas is in the add-on crate sokkel-egui-scene. It is
-  drawn on wgpu through egui-wgpu's paint callback (one engine, as the web's three.js). It draws the
-  web's primitives (box, sphere, cylinder, cone, plane, torus), meshes that the app gives as
-  triangles, and groups, in CSS or token colors. They are shaded under a hemisphere light and a sun
-  with the specular of three's standard material (roughness 0.8), with fog in the canvas color. The
-  grid has the X and Z axes (grid). A click picks within 4px, and Escape clears the selection. The
-  arrows pick the objects in turn and wrap, and a polite live region gives each name. Enter gives
-  the selected object to the app's inspector (inspect). A drag orbits, a right drag pans, the wheel
-  and a pinch zoom, and a middle drag dollies. A named view flies the camera there (instantly with
-  reduced motion, the app's or the system's), and any camera move reports perspective. F frames the
-  selection or the whole scene (SceneCanvas::frame for the app). The selected object's box is in
-  primary. The move, rotate and scale handles are as three.js's TransformControls draws them, and
-  the rotate tool has its view ring and its free turn. The handles snap (snap, snapSteps) in world
-  or local space, with a change on every frame and one commit when the drag ends. Q, W, E and R pick
-  the tool. While playing, it reports the seconds of each frame; otherwise it redraws only when the
-  picture changes. The bars drawn in it follow it as the web's context does. The app calls install
-  with its wgpu render state once. Without it, the unavailable word is in the place of the scene.
-  The engine is compiled in, so nothing loads inside the canvas, and the app gives the state of its
-  scene (status). SceneStatus::Loading draws the spinner over the scene, named by the loading word.
-  SceneStatus::Failed draws the failed word and Try again in the place of the scene. The bars are
-  then not drawn, and the press is reported as retry. sokkel-tui's canvas gets its state in the same
-  way (sokkel-egui's proposal f88). The handles are drawn with egui's painter over the scene, as
-  three draws its gizmo over the depth buffer. The rotate tool's view ring is in warning at a
-  quarter and its free ring in muted-foreground, as viewRing and freeRing paint them (proposal f89).
-- sokkel-tui, as of f6995f7: built. As its cells note reads it (c56), its frame is on canvas with
-  square corners. When it is ready, the app gets the whole box and the pointer in it
-  (SceneCanvas::scene_area, CanvasEvent::Pointer), with the overlays over it. Loading has the
-  spinner and its word, unavailable is in the spec's words, and failed has Try again, which takes
-  the stop. Keyboard focus is focus-ring-start and focus-ring-end in its first and last columns
-  (none by a press, reverse video without color). There are no overlays while it is not ready. It
-  has the spec's keys: Q, W, E and R, F, Escape, Enter, and the arrows with the picked name in the
-  status line. The scene, its grid, outline and handles and the camera are the app's in cells.
+- sokkel-egui, as of 4b5ff68: built. SceneCanvas is in the add-on crate sokkel-egui-scene.
+  - It is drawn on wgpu through egui-wgpu's paint callback (one engine, as the web's three.js).
+  - It draws the web's primitives (box, sphere, cylinder, cone, plane, torus), meshes that the app
+    gives as triangles, and groups, in CSS or token colors. They are shaded under a hemisphere light
+    and a sun with the specular of three's standard material (roughness 0.8), with fog in the canvas
+    color.
+  - The grid has the X and Z axes (grid).
+  - A click picks within 4px, and Escape clears the selection. The arrows pick the objects in turn
+    and wrap, and a polite live region gives each name. Enter gives the selected object to the app's
+    inspector (inspect).
+  - A drag orbits, a right drag pans, the wheel and a pinch zoom, and a middle drag dollies. A named
+    view flies the camera there (instantly with reduced motion, the app's or the system's), and any
+    camera move reports perspective. F frames the selection or the whole scene (SceneCanvas::frame
+    for the app).
+  - The selected object's box is in primary.
+  - The move, rotate and scale handles are as three.js's TransformControls draws them, and the
+    rotate tool has its view ring and its free turn. The handles snap (snap, snapSteps) in world or
+    local space, with a change on every frame and one commit when the drag ends. Q, W, E and R pick
+    the tool.
+  - While playing, it reports the seconds of each frame; otherwise it redraws only when the picture
+    changes.
+  - The bars drawn in it follow it as the web's context does.
+  - The app calls install with its wgpu render state once. Without it, the unavailable word is in
+    the place of the scene.
+  - The engine is compiled in, so nothing loads inside the canvas, and the app gives the state of
+    its scene (status). SceneStatus::Loading draws the spinner over the scene, named by the loading
+    word. SceneStatus::Failed draws the failed word and Try again in the place of the scene. The
+    bars are then not drawn, and the press is reported as retry. sokkel-tui's canvas gets its state
+    in the same way (sokkel-egui's proposal f88).
+  - The handles are drawn with egui's painter over the scene, as three draws its gizmo over the
+    depth buffer. The rotate tool's view ring is in warning at a quarter and its free ring in
+    muted-foreground, as viewRing and freeRing paint them (proposal f89).
+- sokkel-tui, as of f6995f7: built.
+  - As its cells note reads it (c56), its frame is on canvas with square corners.
+  - When it is ready, the app gets the whole box and the pointer in it (SceneCanvas::scene_area,
+    CanvasEvent::Pointer), with the overlays over it.
+  - Loading has the spinner and its word, unavailable is in the spec's words, and failed has Try
+    again, which takes the stop.
+  - Keyboard focus is focus-ring-start and focus-ring-end in its first and last columns (none by a
+    press, reverse video without color).
+  - There are no overlays while it is not ready.
+  - It has the spec's keys: Q, W, E and R, F, Escape, Enter, and the arrows with the picked name
+    in the status line.
+  - The scene, its grid, outline and handles and the camera are the app's in cells.
 - sokkel-gpui, as of e224d77: built. The scene is drawn off screen by a wgpu device of the crate's
   own and painted as a picture. The mouse, the wheel, a trackpad's pinch and the keys turn the
   camera; a finger does not.

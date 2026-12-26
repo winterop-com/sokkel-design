@@ -44,20 +44,25 @@ A cell has one size, so the headline is the page title's role (bold), balanced a
 
 - sokkel-ui: built.
 - sokkel-egui, as of 62cce70: built. Slide::new() has kicker, headline and body, on the stage's
-  canvas (Stage, SlideCanvas and SlideView). The canvas is 1024 by 576, fitted and centered in the
-  stage, and every length and type size is multiplied by its scale (proposal f30). The slide is
-  padded 48. The kicker and the headline (text.display at 600 in slide.base.rest.headline, balanced)
-  are 8 apart at the top, and the body is 32 under them. The body is a Ui that the app draws in,
-  across the rest of the slide, with the view's scale. The stage is the terminal ground in the dark
-  scheme, whatever the scheme of the app. It is a theme scope of its own, rounded by radius-surface.
-  A screen reader reads the kicker and the headline, a heading at level 2 as the web's h2. They are
-  inside the stage's group, before the body that the app draws there.
-- sokkel-tui, as of 6c966a1: built. As its cells note reads it (c109), the stage is centered, the
-  largest 16:9 that a room holds (stage_rect). Its ground is deck.base.rest.stage, in the dark
-  scheme, whatever the scheme of the app. The 1024 by 576 px canvas is laid over its cells (Canvas),
-  and the padding and the gaps keep their share of it. Slide has the kicker and the headline at the
-  top, with the headline bold and balanced in slide.base.rest.headline. The body is 32 px under
-  them, for the app to draw in the stage's look (Slide::content, Slide::body, Slide::look), and gets
-  the deck's step. SlideContent is what a deck draws on its stage.
+  canvas (Stage, SlideCanvas and SlideView).
+  - The canvas is 1024 by 576, fitted and centered in the stage, and every length and type size is
+    multiplied by its scale (proposal f30).
+  - The slide is padded 48. The kicker and the headline (text.display at 600 in
+    slide.base.rest.headline, balanced) are 8 apart at the top, and the body is 32 under them. The
+    body is a Ui that the app draws in, across the rest of the slide, with the view's scale.
+  - The stage is the terminal ground in the dark scheme, whatever the scheme of the app. It is a
+    theme scope of its own, rounded by radius-surface.
+  - A screen reader reads the kicker and the headline, a heading at level 2 as the web's h2. They
+    are inside the stage's group, before the body that the app draws there.
+- sokkel-tui, as of 6c966a1: built.
+  - As its cells note reads it (c109), the stage is centered, the largest 16:9 that a room holds
+    (stage_rect). Its ground is deck.base.rest.stage, in the dark scheme, whatever the scheme of the
+    app.
+  - The 1024 by 576 px canvas is laid over its cells (Canvas), and the padding and the gaps keep
+    their share of it.
+  - Slide has the kicker and the headline at the top, with the headline bold and balanced in
+    slide.base.rest.headline. The body is 32 px under them, for the app to draw in the stage's look
+    (Slide::content, Slide::body, Slide::look). It gets the deck's step.
+  - SlideContent is what a deck draws on its stage.
 - sokkel-gpui, as of e224d77: built. gpui scales no element, so a slide is drawn at its room's size,
   with every length on it through `SlideView::px`. Its lines break as at 1024 by 576.

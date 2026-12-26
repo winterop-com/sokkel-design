@@ -10,7 +10,7 @@ Sources: sokkel-ui `packages/core/src/components/DepartureBoard.tsx`.
 |---|---|
 | container | A card rounded by radius-surface. Its head and rows are on one grid, so each column is aligned down the board. |
 | head | A band in primary. It has the title in semibold, and a second title beside it that is lighter (such as the same word in another language). The track column's head is over the track column, and the clock is at the end in tabular figures. |
-| row | One departure, with a rule between the rows. The time is first (a late one is struck through over its new time), then the line's badge (parts/line-badge). The destination is next (struck through when cancelled), then the status in warning-ink with its mark. Last are the track and the stops that it calls at, in muted-foreground. For a troubled departure, its note in warning-ink takes the place of the stops. If a renderer cannot give a row's pieces nodes of their own, a screen reader may read the row as one. Its name is then the row's words in the web's order, joined by commas (open questions, decision 14). |
+| row | One departure, with a rule between the rows, the time first (a late one is struck through over its new time). The line's badge (parts/line-badge) and the destination (struck through when cancelled) are next, then the status in warning-ink with its mark. Last are the track and the stops that it calls at, in muted-foreground. For a troubled departure, its note in warning-ink takes the place of the stops. If a renderer cannot give a row's pieces nodes of their own, a screen reader may read the row as one. Its name is then the row's words in the web's order, joined by commas (open questions, decision 14). |
 | mark | A round mark in warning-ink, with its glyph in background, beside a status that changes the journey. It is a triangle when cancelled, a bus when replaced, and an i when the track changed. |
 | empty | Under the head, words in muted-foreground when nothing leaves. |
 | status | The status in warning-ink in its own column, before its mark. In a narrow room, only a screen reader reads it. |
@@ -81,16 +81,19 @@ With fit, the board's box fills the rows that it is given and draws only the dep
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 4b5ff68: built. DepartureBoard follows sokkel-ui's layout. One grid has the
-  head and rows, with 7 columns from 672 of its own width and 4 below it. The sides are 12 and widen
-  to 16 from 768. The board is a region, its rows are a list, and each row is one list item that
-  gives the whole departure. A screen reader reads it as it reads the web's row. The order is time
-  (a late one's planned time, then its new one), line, destination, the track's number, stops or
-  note, operator, then the status. The badge shows its line's name on hover. A departure's tone
-  draws its time, mark, word and note in warning-ink or critical-ink, and gives on-time rows the
-  mark. The critical mark pulses with the live pulse, and does not move with reduced motion (the
-  app's or the system's). status_word replaces the board's word. fit fills the height given and
-  draws the rows that fit (rows_that_fit), then 'and N more' (words.more), which counts more.
+- sokkel-egui, as of 4b5ff68: built. DepartureBoard follows sokkel-ui's layout.
+  - One grid has the head and rows, with 7 columns from 672 of its own width and 4 below it. The
+    sides are 12 and widen to 16 from 768.
+  - The board is a region, its rows are a list, and each row is one list item that gives the whole
+    departure. A screen reader reads it as it reads the web's row. The order is time (a late one's
+    planned time, then its new one), line, destination, the track's number, stops or note, operator,
+    then the status.
+  - The badge shows its line's name on hover.
+  - A departure's tone draws its time, mark, word and note in warning-ink or critical-ink, and gives
+    on-time rows the mark. The critical mark pulses with the live pulse, and does not move with
+    reduced motion (the app's or the system's). status_word replaces the board's word.
+  - fit fills the height given and draws the rows that fit (rows_that_fit), then 'and N more'
+    (words.more), which counts more.
 - sokkel-tui, as of 1ede106: built. It follows its cells note, with the replacement-bus and
   middle-dot glyphs. A tone draws the time, word, mark and note in warning-ink or critical-ink (info
   or triangle-alert). The critical pulse does not move (principle 21). statusWord takes the word's

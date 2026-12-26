@@ -39,12 +39,15 @@ is not drawn. A terminal has no live region, so the app announces the words by i
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 586f905: built. MapNote is shown each frame after MapView::show. It is in its corner
-  (the top left by default) in the corner's stack, on card with elevation-surface and a 1 ring of
-  foreground at 10 percent. It has radius-control and is padded 8 across and 4 down. Its words are in
-  text.xs in card-foreground and wrap within the corner. The icon is 14 in muted-foreground, 6 before
-  them. It is in the scheme of a dark basemap when the map has one. It is a status that a screen reader
-  reads when it changes (polite). A press on it does not reach the map.
+- sokkel-egui, as of 586f905: built. MapNote is shown each frame after MapView::show.
+  - It is in its corner (the top left by default) in the corner's stack. It is on card with
+    elevation-surface and a 1 ring of foreground at 10 percent. It has radius-control and is padded 8
+    across and 4 down.
+  - Its words are in text.xs in card-foreground and wrap within the corner. The icon is 14 in
+    muted-foreground, 6 before them.
+  - It is in the scheme of a dark basemap when the map has one.
+  - It is a status that a screen reader reads when it changes (polite). A press on it does not reach the
+    map.
 - sokkel-tui, as of d7c4a6c: built. It follows its cells note (c73). It is in its corner, one row for
   each line of its words, which wrap at the map's width less two columns. It has a column of pad across,
   and the app's icon a column before the words. It is on the note's flat ground, with its ring as the

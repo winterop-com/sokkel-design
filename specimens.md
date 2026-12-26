@@ -322,10 +322,11 @@ steps. It does these things in order (egui proposal, Specimens):
 5. the canvas into `specimens/egui/`.
 
 **Side by side.** This is also a plan: `scripts/side-by-side.ts` does not exist yet. The script will read both
-folders and `specimens.json`, and write one static page. There is a row per story and appearance, with
-web on the left and egui on the right. A toggle puts one over the other in the same place. This shows a shift of a
-pixel or a shade better than a look from side to side. Filters select part, theme, scheme, density, and the captures
-missing on one side.
+folders and `specimens.json`, and write one static page. There is a row per story and appearance, with web on
+the left and egui on the right.
+
+A toggle puts one over the other in the same place. This shows a shift of a pixel or a shade better than a
+look from side to side. Filters select part, theme, scheme, density, and the captures missing on one side.
 
 The page will first be a CI artifact of sokkel-design, and later a page beside the published Storybook of
 sokkel-ui. Nothing is published today.

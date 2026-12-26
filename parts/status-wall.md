@@ -12,21 +12,21 @@ Sources: sokkel-ui `packages/core/src/components/StatusWall.tsx`, `packages/core
 
 | Piece | What it is |
 |---|---|
-| wall | A grid of tiles, 12 apart. It has as many equal columns as fit with no tile narrower than the wall's tile size (160, 224 or 288), and one column where the room is narrower than that. The tiles of a row are as tall as the tallest. It is a group named by label. |
+| wall | A grid of tiles, 12 apart. It has as many equal columns as fit with no tile narrower than the wall's tile size (160, 224 or 288). It has one column where the room is narrower than that. The tiles of a row are as tall as the tallest. It is a group named by label. |
 | tile | A column, 8 apart, on card with an edge, rounded by radius-surface, padded 12, in card-foreground. With onSelect or href, the whole tile is one control under its pieces. |
-| edge | Known statuses: the tile's edge is the status color mixed 45 percent into border, and a rule 2 thick in the status color goes along the top inside the edge. Unknown: a dashed border-strong edge and no rule. |
-| glow | Known statuses: a wash 64 tall from the tile's top, in the status color at 10 percent (up) or 18 percent (degraded, down), which fades down to nothing. While down, it pulses with the live pulse. There is none while unknown. |
+| edge | Known statuses: the tile's edge is the status color mixed 45 percent into border. A rule 2 thick in the status color goes along the top inside the edge. Unknown: a dashed border-strong edge and no rule. |
+| glow | Known statuses: a wash 64 tall from the tile's top, in the status color at 10 percent (up) or 18 percent (degraded, down). It fades down to nothing. While down, it pulses with the live pulse. There is none while unknown. |
 | head | The caption, text.xs in muted-foreground, cut to one line, with the flag at the line's end, 8 apart. Under it, 2 below, are the icon (16) and the name, text.label, 6 apart, with the name cut to one line. |
 | caption | The tile's caption at the head's top: text.xs in muted-foreground, cut to one line. |
 | name | The source's name under the caption, beside its icon: text.label, cut to one line. |
 | flag | With flag: an outline chip (parts/chip) at the end of the caption's line, such as Simulated. |
 | status | A dot 10 across in the status color and the status's word, text.label in the status's ink, 6 apart. Unknown: the dot is hollow, with an edge in faint. Down: the dot pulses with the live pulse. |
-| figure | With value or unit: the value at text.statistic in tabular figures, cut to one line, and its unit at text.sm in muted-foreground, on one baseline, 6 apart. |
+| figure | With value or unit: the value at text.statistic in tabular figures, cut to one line, and its unit at text.sm in muted-foreground. They are on one baseline, 6 apart. |
 | value | The figure's value: text.statistic in tabular figures, cut to one line. |
 | unit | The figure's unit after its value, on one baseline: text.sm in muted-foreground. |
 | detail | With detail: at text.help in muted-foreground, at most detailLines lines (one by default), the last cut with an ellipsis. |
 | foot | With updatedAt: the freshness (parts/freshness) at the end of a line pushed to the tile's foot. |
-| series | With series: the readings as a line across the tile's whole width, 32 tall, flush with its foot and sides. The values are spaced evenly, with the lowest 1 above the foot and the highest 1 below the top, inset by 1 so the stroke is never cut. The line is 1.5 thick in the status color at 70 percent, over an area in that color at 12 percent. Equal values, or only one, are a level line through the middle. |
+| series | With series: the readings as a line across the tile's whole width, 32 tall, flush with its foot and sides. The values are spaced evenly, with the lowest 1 above the foot and the highest 1 below the top. They are inset by 1 so the stroke is never cut. The line is 1.5 thick in the status color at 70 percent, over an area in that color at 12 percent. Equal values, or only one, are a level line through the middle. |
 
 ## Options
 
@@ -91,10 +91,13 @@ Sources: sokkel-ui `packages/core/src/components/StatusWall.tsx`, `packages/core
   A tile is a button with selectable/selected or a link with href. Enter and Space press a button, but
   only Enter follows a link. fill and columns are status_wall_columns (sokkel-ui's statusWallColumns). A
   tile's detail_lines is detailLines, and the detail is cut with an ellipsis past them.
-- sokkel-tui, as of e996bdf: built. It follows proposal c15. The glow is under the head's rows, and the
-  series is one row of spark-levels. Unknown is a plain box in border-strong (no dashed side). The flag
-  is an outline chip. The down pulse is drawn still (principle 21). A short row keeps its empty places.
-  fill shares the row among the given tiles. columns puts a cap on a row, with fewer where it is narrow.
-  detailLines shows the detail on up to that many rows, and the last is cut with the ellipsis
-  (StatusTile::detail_lines, height_at).
+- sokkel-tui, as of e996bdf: built. It follows proposal c15.
+  - The glow is under the head's rows, and the series is one row of spark-levels.
+  - Unknown is a plain box in border-strong (no dashed side). The flag is an outline chip. The down
+    pulse is drawn still (principle 21).
+  - A short row keeps its empty places.
+  - fill shares the row among the given tiles.
+  - columns puts a cap on a row, with fewer where it is narrow.
+  - detailLines shows the detail on up to that many rows, and the last is cut with the ellipsis
+    (StatusTile::detail_lines, height_at).
 - sokkel-gpui, as of e224d77: built.

@@ -21,7 +21,7 @@ It is a `preview` part that starts in sokkel-gpui. It looks like sokkel-ui's Pos
 | border | A country's border is 1 wide at zoom 3 and 2.5 at zoom 12. A region's border is dashed 3 on 2 widths, 0.8 wide at zoom 7 and 1.5 at zoom 11. A border at sea or in dispute is not drawn. |
 | place | The name of a country, a capital, a city, a town or a village. It is upright and centered on its place over the layers' marks, in a halo of the ground 1.2 wide. Larger places come first. A name that would touch a layer's label or a larger place's name is left out. |
 | part | The name of a state, or of a suburb, a quarter, an island or a hamlet, in capitals. In all other ways, it is as a place's name. |
-| streetName | The name of a street, written along it, in the halo of a place's name. Its letters turn with the street and are never upside down: it reads from left to right, or upward on a street that is vertical. Main roads and motorways are named from zoom 12, streets from 15 and paths from 16. A long street repeats its name every 320 to 640, at places that stay the same when the map moves. Two of the same name are never nearer than 200. The name is left out where the street is shorter than its name. It is left out where the street bends more than 30 degrees from one letter to the next, or 45 within two and a half letter heights. It is left out where a letter would lean more than 100 degrees from upright. It is also left out where it would touch any other label, and place names are such labels. |
+| streetName | The name of a street, written along it, in the halo of a place's name. Its letters turn with the street and are never upside down. It reads from left to right, or upward on a street that is vertical. Main roads and motorways are named from zoom 12, streets from 15 and paths from 16. A long street repeats its name every 320 to 640, at places that stay the same when the map moves. Two of the same name are never nearer than 200. The name is left out where the street is shorter than its name. It is left out where the street bends more than 30 degrees from one letter to the next. It is also left out where the street bends more than 45 within two and a half letter heights. It is left out where a letter would lean more than 100 degrees from upright. It is also left out where it would touch any other label, and place names are such labels. |
 | credits | Who made the tiles or the streets. The credits are always written in the map's lower right corner while the ground shows. A map cannot be given streets without them. |
 
 Widths are in pixels at a zoom. Between the two zooms that a row names, they grow evenly in proportion.
@@ -29,7 +29,11 @@ Widths are in pixels at a zoom. Between the two zooms that a row names, they gro
 ## Options
 
 - `tiles`: Asked for the bytes of a tile, from the web or the app's own: Mapbox Vector Tiles in the OpenMapTiles schema. The deepest tiles are zoom 14's. At a closer zoom, the ground is drawn from those, and is as sharp.
-- `streets`: In place of tiles, the streets that the app has: each { road, line, name?, tunnel? }. The road is path, street, main or motorway, and the line is its positions in order. A map can show a whole city of them, some 50,000, without a server. No water, green area or place comes with them. Pieces that meet and share a name and a class are named as one street. Streets are drawn from zoom 11 and paths from 13, main roads and motorways always.
+- `streets`: In place of tiles, the streets that the app has: each { road, line, name?, tunnel? }.
+  - The road is path, street, main or motorway, and the line is its positions in order.
+  - A map can show a whole city of them, some 50,000, without a server. No water, green area or place comes with them.
+  - Pieces that meet and share a name and a class are named as one street.
+  - Streets are drawn from zoom 11 and paths from 13, main roads and motorways always.
 - `credits`: Whom the tiles or the streets are from, each { label, href? }. At least one is required.
 - `scheme` (`page`, `dark`): Light or dark as the page is, or always dark. What is on a dark ground has the dark scheme.
 - `labelScale`: How large the names are written, from 0.5 to 4. Use a larger value on a wall that people read from afar.

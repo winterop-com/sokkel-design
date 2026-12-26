@@ -51,10 +51,13 @@ Sources: sokkel-ui `packages/core/src/components/DetectionGallery.tsx`, `package
 
 - sokkel-egui: built as of f75a8a6.
 - sokkel-tui, as of d7948e8 (built): It follows its cells note. The square crops are given to the
-  app. It draws the confidence, and the name and place rows. A selected tile is on its flat ground
-  with focus-mark, and alert has critical rules. Keyboard focus is focus-ring-start and
-  focus-ring-end beside the name and place rows (sokkel-tui's reading; the note names none). The
-  hover wash is under the rows below the crop, and a selected tile keeps its own ground. In sixteen
-  colors, the hover wash is reverse video. The app draws the crop and its preview while it plays.
+  app.
+  - It draws the confidence, and the name and place rows.
+  - A selected tile is on its flat ground with focus-mark, and alert has critical rules. Keyboard
+    focus is focus-ring-start and focus-ring-end beside the name and place rows (sokkel-tui's
+    reading; the note names none).
+  - The hover wash is under the rows below the crop, and a selected tile keeps its own ground. In
+    sixteen colors, the hover wash is reverse video.
+  - The app draws the crop and its preview while it plays.
 - sokkel-gpui, as of e224d77: built. The clip that shows on hover is the frame that the app
   gives as `preview`.

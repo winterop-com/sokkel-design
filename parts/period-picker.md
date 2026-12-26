@@ -71,12 +71,15 @@ the text that was typed there. Tab reaches the trigger, then the typed input and
 
 ## Words
 
-The picker's own: `other` Other period, `typed` Period id, `placeholder` Choose a period. The
-issue sentences (`periodIssue.*`): `empty` Type a period id., `otherType` {id} is a {its} period.
-This one is {wanted}, such as {example}., `notPeriod` {text} is not a period id. A {wanted} period
-is written like {example}. The period labels (`periodLabel.*`): `monthNames.0` to `.11`,
-`shortMonthNames.0` to `.11`, `types.daily` to `types.yearly`, `day`, `week`, `month`, `months` and
-`year`. The issue mark's `issueCritical` and `issueWarning` (`issue.*`).
+The picker's own: `other` Other period, `typed` Period id, `placeholder` Choose a period.
+
+The issue sentences (`periodIssue.*`): `empty` Type a period id., `otherType` {id} is a {its}
+period. This one is {wanted}, such as {example}., `notPeriod` {text} is not a period id. A {wanted}
+period is written like {example}.
+
+The period labels (`periodLabel.*`): `monthNames.0` to `.11`, `shortMonthNames.0` to `.11`,
+`types.daily` to `types.yearly`, `day`, `week`, `month`, `months` and `year`. The issue mark's
+`issueCritical` and `issueWarning` (`issue.*`).
 
 In sokkel-ui, the month names are lists and the type names are a record. The spec names each entry after
 a dot, as the catalog does. The issue sentences name the types by `types` in lower case.
@@ -97,8 +100,9 @@ Other period, which opens the typed input under it, 6 apart, in the code face.
 If a typed id names no period of the type, the value stays empty. The issue mark at the input's end shows
 the issue. The input has the critical edge, with room kept for the mark. PeriodPickerResponse::issue
 returns the issue in each frame, and None when the id can be read or the input is empty (proposal f20).
-enabled(false) fades both, and the pointer shows not allowed. It has width. Its words are by message id
-(periodPicker.*), and the periods' labels and issues come from the catalog (PeriodWords).
+
+With enabled(false), both fade, and the pointer shows not allowed. It has width. Its words are by message
+id (periodPicker.*), and the periods' labels and issues come from the catalog (PeriodWords).
 
 ## Where sokkel-tui differs today
 
