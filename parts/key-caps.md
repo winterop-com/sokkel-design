@@ -29,4 +29,4 @@ command palette name a shortcut's keys, and draw "then" between two groups, them
 
 ## Where sokkel-gpui differs today
 
-As of 13fa40b: missing. Built in the same round, and recorded once it has landed.
+As of 2416157: built.

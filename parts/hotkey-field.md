@@ -22,8 +22,9 @@ sokkel-gpui and sokkel-ui does not draw it.
 
 ## Recording
 
-A press on the field, or Enter or Space on it, starts recording. From then on every key goes to the
-field and to nothing else in the window. Each press is given to the app as the modifiers held, the
+A press on the field, or Enter or Space on it, starts recording. With `recordAtStart` the field takes
+the focus and records as it is first drawn, once: where the reader has just added the hotkey, its keys
+are what comes next. From then on every key goes to the field and to nothing else in the window. Each press is given to the app as the modifiers held, the
 key's name on the keyboard's layout, and its place on the keyboard where the platform tells it. The
 two differ: Ø on a Norwegian keyboard stands where a US one has the semicolon, and a system registers
 keys by place. The app answers in one of two ways:
@@ -60,4 +61,4 @@ keys' names and every error.
 
 ## Where sokkel-gpui differs today
 
-As of 13fa40b: missing. Built in the same round, and recorded once it has landed.
+As of 2416157: `recordAtStart` is missing, built in the same round.

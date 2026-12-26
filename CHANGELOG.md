@@ -11,6 +11,7 @@ own (D4); a change to a part is a line here under its name.
   own, with dense rows that follow the density in a quiet card and an error on a setting; a field that
   records keys and leaves it to the app which may be had; and the key caps by themselves. sokkel-gpui
   builds them this round; sokkel-ui has the caps (`Kbd`), without a sequence's then.
+- hotkey-field: `recordAtStart`, which records as the field is first drawn, for a hotkey just added.
 - A preview part may start in a native renderer: `check.py` fails a `missing` sokkel-ui record on a
   stable part only.
 - command-palette: `inPage`, the palette as the whole of a launcher's window, with `onQuery`,

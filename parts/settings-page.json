@@ -15,11 +15,7 @@
             "as_of": "86b0984",
             "note": "Settings are drawn as parts/settings-dialog only."
         },
-        "sokkel-gpui": {
-            "state": "missing",
-            "as_of": "13fa40b",
-            "note": "Built in the same round; recorded built once it has landed."
-        }
+        "sokkel-gpui": {"state": "built", "as_of": "2416157"}
     },
     "summary": "An app's settings filling the room they are given, such as a window of their own: parts/settings-dialog's sections, search, rows and reset without a box or a backdrop, with an optional head and a foot. Its rows are dense and gathered in a card. A setting, a dense row and the card can each be drawn by themselves too.",
     "sources": {},

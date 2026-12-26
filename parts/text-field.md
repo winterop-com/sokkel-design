@@ -171,7 +171,7 @@ A masked control is parts/secret-field's. `onSubmit` on a text area is not built
 
 ## Where sokkel-gpui differs today
 
-As of e224d77: built.
+As of 2416157: built.
 
 - `inRow` is `Columns::fields()`, which has fields side by side share the row of their labels and
   that of their descriptions.
