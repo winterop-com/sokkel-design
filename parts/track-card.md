@@ -58,7 +58,7 @@ Sources: sokkel-ui `packages/core/src/components/TrackCard.tsx`, `packages/core/
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 9ef4ec4: built. TrackCard is laid out as sokkel-ui's, from track-card.base.*
+- sokkel-egui, as of cc609fb: built. TrackCard is laid out as sokkel-ui's, from track-card.base.*
   paints. It is a row 10 apart of the optional 40 square thumbnail and two lines 4 apart. The head
   has the TrackGlyph (md, named), the name and the id 8 apart, with Freshness at the line's end. The
   id is left out where it is the name. Under the head are the affiliation Chip with its dot, the

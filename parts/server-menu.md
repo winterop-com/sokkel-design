@@ -74,7 +74,8 @@ Sources: sokkel-ui `packages/core/src/components/ServerMenu.tsx`, `packages/core
 
 ## Where each renderer stands
 
-- sokkel-egui: As of fc9d27e: No environment, states, quiet, checks or checkedAt, recheck, onPress, defaultOpen or tooltip. The name is not cut, and is not hidden below md. The version chip is not text.badge at 500 in the code face. The check icon does not turn while checking. ArrowDown does not open the menu. The face, the dot, the menu and the facts match.
+- sokkel-egui, as of cb26531: built. It is drawn from the spec: environment, the app's states, quiet,
+  checks, recheck, the tooltip and the keys.
 - sokkel-tui, as of f137bfe: built. As proposal c15 reads it, the face is a ghost button at sm and
   the menu is the dropdown's popup. The tooltip shows in the status line. Well, down and checking
   are circle-check, circle-alert and rotate-cw (no plug glyph). The checking pulse is drawn still

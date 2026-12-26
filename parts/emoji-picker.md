@@ -50,8 +50,17 @@ load when the pointer reaches it or it gets the focus. The picker keeps only the
 fonts draw as one colored glyph. The first drawing has 400 emoji. The rest follow a frame later, or
 at once when a key or a tab asks for them.
 
-**Search.** Every word of the query must be in the name or a keyword. The emoji that it names come
-first, then those whose name starts with it, then shorter names.
+**Search.** Every word of the query must be in the name or a keyword. The emoji are in this
+order:
+
+1. The query is the name.
+2. The first word of the query is a whole word of the name.
+3. The first word starts the name.
+4. The first word starts another word of the name.
+5. The first word starts a keyword.
+6. The rest.
+
+Among equals, shorter names are first.
 
 ## States and tokens
 

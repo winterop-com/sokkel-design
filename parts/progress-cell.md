@@ -97,6 +97,25 @@ what is read.
 
 - sokkel-ui, as of 5208266: built (preview), `ProgressCell` with `progressShare`, `progressState` and
   `progressCountChars`.
-- sokkel-egui, as of 9938192: missing.
-- sokkel-tui, as of 042d86b: missing.
+- sokkel-egui, as of c65728c: built. ProgressCell is in crates/core/src/widgets/progress.rs. The track is
+  4 tall and fully round on muted. It fills the room that the count leaves, and is at least 48 wide. The
+  count (done/total) is 8 after it, in the code face at text.xs with tabular figures. Its smallest width is
+  count_chars figures (progress_count_chars, the room that max/max uses, by default). The indicator is in
+  primary while partial (good with ProgressCellTone::Good), good when done and critical when failed. With
+  nothing done, there is none. The count is in muted-foreground, faint with nothing done, and
+  critical-ink when failed. Quiet is at disabled-opacity. For AccessKit it is a ProgressIndicator, named by
+  words.label (progressRing.label), with its value from words.value (downloadButton.progress) and its counts
+  grouped. Cell::Progress puts one in a DataTable, sorted by progress_share. progress_done and
+  progress_state are as the web's.
+- sokkel-tui, as of 4ecc77c: built. ProgressCell is in crates/core/src/progress_cell.rs, as the cells note
+  gives it. It is one row. The track is in rule-heavy across the room that the count leaves. From the start,
+  the share done is in the indicator's ground in whole columns, and the rest is in the track's muted.
+  Without color and in sixteen colors, the rest is the light rule, because muted draws no dim fill there.
+  After a column comes done/total, right-aligned in its room of countChars columns (progress_count_chars,
+  max/max's by default). Its ink is muted-foreground, faint with nothing done, and critical-ink when failed.
+  progress_done, progress_share (a column's sort, with 0 for a thing with no steps) and ProgressState are
+  as sokkel-ui's. Quiet draws each piece in its faded.quiet form. good, done, zero and failed resolve none,
+  so those pieces keep their color with the terminal's dim attribute (sokkel-tui's proposal c118).
+  ProgressCell::say gives words.value (2 of 3, 1,200 of 1,500) for the status line, because a terminal has
+  no progressbar role. It is on the gallery's checks sheet.
 - sokkel-gpui, as of e224d77: built.

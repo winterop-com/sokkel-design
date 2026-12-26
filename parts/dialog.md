@@ -5,7 +5,7 @@ a body that scrolls when it is taller than the window allows. Its footer has Can
 confirming verb at its end. The page under it is shaded and out of reach.
 
 From 768 it is a box with an edge in `border-strong`, on `elevation-dialog`. **Below 768**, on a
-phone or a foldable, any dialog but a ConfirmDialog is a full-screen sheet. This is the same
+phone or a foldable, any dialog but a ConfirmDialog is a full-screen sheet, unless its `phone` is `fit`. This is the same
 breakpoint at which the rest of the frame changes.
 
 **ConfirmDialog** is this dialog at its narrowest (`sm`, 384). It stays a box, sized to its words,

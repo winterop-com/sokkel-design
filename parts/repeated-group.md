@@ -112,7 +112,7 @@ The arrows move the row of a focused grip a place, and the focus follows it. Spa
 the row, the arrows then move it, and Space or Enter puts it down. Escape puts it back where it was
 picked up. A live region announces each move (proposal f26).
 
-sokkel-tui, as of 10fea67: built. It is as its cells note gives. Inside a RepeatedDrag
+sokkel-tui, as of e996bdf: built. It is as its cells note gives. Inside a RepeatedDrag
 (RepeatedGroup::drags), each row that can move has its grip. The grip is grip-vertical, one column
 before a gap of one before its box, level with its head. It is a stop before Move up. Up and Down
 move the row, and the focus follows. Space or Enter picks it up and puts it down, and Escape puts it

@@ -216,7 +216,7 @@ alone.
 
 ## Where sokkel-egui differs today
 
-As of ef28444, built. `CommandPalette` matches the spec's ends (Home and End too), rows, search
+As of ef28444, partial: it does not draw the launcher (`inPage`). `CommandPalette` matches the spec's ends (Home and End too), rows, search
 icon, empty, edge and shadow, list, and matching. Fuzzy is cmdk 1.1.1's `commandScore`, ported and
 checked against sokkel-ui's to 1e-9. Terms and the app's own score are there too.
 
@@ -231,11 +231,11 @@ These are also built:
 - the app's search with its debounce, its wait, its failure with Retry, See all and the query's
   marked words.
 
-Nothing differs.
+Nothing else differs.
 
 ## Where sokkel-tui differs today
 
-As of f137bfe, built: Groups go by their best command under fuzzy and terms, ties go by rank, and
+As of f137bfe, partial: it does not draw the launcher (`inPage`). Groups go by their best command under fuzzy and terms, ties go by rank, and
 the app's results are last. It has a chooser's description, tones, ranks, kinds and verbs, See all,
 minQuery and debounce (c14). Every row is one row, as its cells note gives, so wrap is not drawn. A
 two-line row's artwork is its icon.

@@ -172,7 +172,7 @@
         },
         "chosen": {"means": "The chosen tone in the tone choice: on muted.", "reached": "skinTone"},
         "searching": {
-            "means": "The search holds a query: one section of the emoji whose name or keywords hold every word of it, those named by it first, then those whose name starts with it, shorter names first; no tab current.",
+            "means": "The search holds a query: one section of the emoji whose name or keywords hold every word of it, in this order: the query is the name, the first word is a whole word of the name, starts the name, starts another word of the name, starts a keyword, then the rest. Among equals, shorter names are first. No tab is current.",
             "reached": "typing in the search"
         },
         "loading": {
