@@ -59,7 +59,7 @@
         "tile": {"value": 56, "note": "44 past four steps."},
         "reveal": {
             "value": "motion-base",
-            "note": "Opacity, ground and ink eased out as a step comes in; at once under reduced motion."
+            "note": "Opacity, ground and ink ease out when a step comes in. With reduced motion, they change at once."
         }
     },
     "states": {
@@ -92,24 +92,26 @@
     },
     "appText": {"items": "The steps' words.", "kicker": "The small line.", "headline": "The large line."},
     "cells": {
-        "width": "The stage and its canvas as parts/slide's cells read them.",
+        "width": "The stage and its canvas, as the cells of parts/slide give them.",
         "pieces": {
-            "container": {"note": "The header, then the list centered in the rest 32 px under it."},
+            "container": {
+                "note": "The header, then the list, centered in the rest of the room, 32 px under the header."
+            },
             "item": {
-                "note": "The tile on the item's middle row, the text 24 px after it (20 past four steps). Items 16 px apart (12 past four); where the stage is too short for that, the rows between steps go first."
+                "note": "The tile is on the item's middle row, and the text is 24 px after it (20 past four steps). The items are 16 px apart (12 past four). If the stage is too short for that, the rows between steps are removed first."
             },
             "tile": {
-                "note": "One row of cells, the number centered in them: 56 px of the canvas across (44 past four steps), and at least a column each side of the number. Done steps on steps-slide.base.rest.tile's ground and ink (the raised tile), the current on steps-slide.base.current.tile's (the accent). Without color the current tile is in reverse video."
+                "note": "One row of cells, with the number centered in them. It is 56 px of the canvas across (44 past four steps), and at least a column each side of the number. Done steps are on steps-slide.base.rest.tile's ground and ink (the raised tile), and the current one is on steps-slide.base.current.tile's (the accent). Without color, the current tile is in reverse video."
             },
             "text": {
-                "note": "Bold (500) in steps-slide.base.rest.text, wrapped over the rest of the frame. A step to come is drawn in the tile's and the text's faded later forms (the web's 40 percent, flattened), dim without color; hidden, it is not drawn and keeps its rows, so the list does not move as steps come in."
+                "note": "Bold (500) in steps-slide.base.rest.text, wrapped over the rest of the frame. A later step is drawn in the faded later forms of the tile and the text (the web's 40 percent, flattened), dim without color. When it is hidden, it is not drawn and keeps its rows, so the list does not move when steps come in."
             }
         },
-        "note": "The reveal's easing is motion a cell grid does not draw. From sokkel-tui's proposal, section c110. The current step is marked for a reader in words, not by its tile alone (states.current): in a deck the status line says it while the deck has focus, deck's stepOf after the slide (Slide 3 of 8: The plan. Step 2 of 4), the terminal's form of aria-current; a steps slide given its own step outside a deck offers the same words (stepOf, its step and its count) for the status line, which the app says while what shows the slide has focus."
+        "note": "The easing of the reveal is motion, and a cell grid does not draw it. From sokkel-tui's proposal, section c110. Words mark the current step for a reader, not only its tile (states.current). In a deck, the status line shows it while the deck has focus: deck's stepOf after the slide (Slide 3 of 8: The plan. Step 2 of 4). This is the terminal's form of aria-current. Outside a deck, a steps slide with its own step offers the same words (stepOf, its step and its count) for the status line. The app shows them while the part that shows the slide has focus."
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "It reads the slide's step through useSlideStep, which Deck provides; the current item carries aria-current=\"step\"."
+            "It reads the slide's step through useSlideStep, which Deck gives. The current item has aria-current=\"step\"."
         ]
     },
     "drift": [],

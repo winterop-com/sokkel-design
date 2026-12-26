@@ -41,7 +41,7 @@
             "rest": {
                 "ground": "track-friend/18",
                 "edge": "track-friend",
-                "note": "A zone in this tone: its solid fill (ground) and its edge; a plain zone's are pieces.fill and pieces.edge. Resolved so a renderer that cannot blend has each tone's wash in its flat form (sokkel-tui's proposal c115, as C28 settled picture-zones' tones)."
+                "note": "A zone in this tone: its solid fill (ground) and its edge. Those of a plain zone are pieces.fill and pieces.edge. The tone is resolved so that a renderer that cannot blend has the wash of each tone in its flat form (sokkel-tui's proposal c115, as C28 settled picture-zones' tones)."
             },
             "hover": {"ground": "track-friend/24"},
             "selected": {"ground": "track-friend/30", "edge": "map-selection"}
@@ -108,8 +108,8 @@
         }
     },
     "layout": {
-        "edgeWidth": {"value": 1.5, "note": "The edge at rest; 2 under the pointer, 2.5 selected."},
-        "hatchSpacing": {"value": 6, "note": "How far apart the hatch's lines are, along the edge of its tile."},
+        "edgeWidth": {"value": 1.5, "note": "The edge at rest. It is 2 under the pointer and 2.5 selected."},
+        "hatchSpacing": {"value": 6, "note": "The distance between the hatch's lines, along the edge of its tile."},
         "haloWidth": {"value": 5, "note": "The selected zone's halo in card, under its edge."}
     },
     "states": {
@@ -120,20 +120,23 @@
         },
         "selected": {
             "means": "The map's selected zone, or a zone of the selected thing. It is edged in the selection color over a halo, and its label is marked.",
-            "reached": "a press on it, or the map's selected, or a press on any part of the thing its group names"
+            "reached": "a press on it, or the map's selected, or a press on any part of the thing that its group names"
         }
     },
     "pieces": {
         "fill": {
             "rest": {
                 "ground": "muted-foreground/18",
-                "note": "A plain zone's; a toned zone's is its tone's variant. Hatched and none as the anatomy says."
+                "note": "That of a plain zone. That of a toned zone is its tone's variant. Hatched and none are as the anatomy gives them."
             },
             "hover": {"ground": "muted-foreground/24"},
             "selected": {"ground": "muted-foreground/30"}
         },
         "edge": {
-            "rest": {"edge": "muted-foreground", "note": "A plain zone's; a toned zone's is its tone's variant."},
+            "rest": {
+                "edge": "muted-foreground",
+                "note": "That of a plain zone. That of a toned zone is its tone's variant."
+            },
             "selected": {"edge": "map-selection"}
         },
         "label": {
@@ -153,10 +156,10 @@
     "appText": {"label": "Each zone's label."},
     "rendererSpecific": {
         "sokkel-ui": [
-            "Drawn on maplibre: the zones as one GeoJSON source with style layers for each fill, the halo and each edge; the hatch is a pattern image made in code for each tone, in its resolved color.",
-            "Labels are written in the map's overlay at each zone's middle, projected again after every move, and only those in view.",
-            "zoneLegendEntry keys a zone's tone and fill in a MapLegend.",
-            "The glow is one more line layer on the zones' source, under the halo and the edges, with a line-offset of half its width signed by the outline's winding; without glow it is drawn at no opacity, which maplibre skips."
+            "Drawn on maplibre. The zones are one GeoJSON source with style layers for each fill, the halo and each edge. The hatch is a pattern image that code makes for each tone, in its resolved color.",
+            "The labels are written in the map's overlay at the middle of each zone, and only those in view. They are projected again after every move.",
+            "zoneLegendEntry gives a zone's tone and fill as an entry of a MapLegend.",
+            "The glow is one more line layer on the zones' source, under the halo and the edges. Its line-offset is half its width, with a sign from the outline's winding. Without glow it is drawn at no opacity, which maplibre skips."
         ],
         "sokkel-egui": [
             "egui's painter has no blur: the glow is nine lines from 18 to 2 wide along the edge moved 5 outward, each the tone at 0.55 of 12 percent, in place of maplibre's 10 wide line blurred over 8; it is strongest along its middle, its steps faintly visible."

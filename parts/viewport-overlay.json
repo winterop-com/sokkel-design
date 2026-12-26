@@ -52,7 +52,10 @@
         }
     },
     "layout": {
-        "inset": {"value": 8, "note": "From the box's edges: two spacing steps (calc(var(--spacing) * 2))."},
+        "inset": {
+            "value": 8,
+            "note": "The distance from the box's edges: two spacing steps (calc(var(--spacing) * 2))."
+        },
         "barPad": {"value": 2, "note": "Inside the bar, and between its pieces."},
         "bareGap": {"value": 6, "note": "Between the pieces without a bar."}
     },
@@ -69,25 +72,25 @@
         }
     ],
     "words": {},
-    "appText": {"label": "What the bar is called, such as View.", "children": "The pieces."},
+    "appText": {"label": "The name of the bar, such as View.", "children": "The pieces."},
     "cells": {
         "padX": 1,
-        "width": "Its pieces' columns, with bar its edge's and padding's too; never wider than the box less a column at each side.",
+        "width": "The columns of its pieces, and with bar also those of its edge and padding. It is never wider than the box less a column at each side.",
         "density": "Nothing changes.",
         "pieces": {
             "overlay": {
                 "padX": 1,
                 "gap": 1,
-                "note": "A column from the box's start and end edges (8 px) and no row from its top and foot (8 px is under half a row): a corner's overlay stands in the box's first or last row. Down in a corner and on a side edge, across on the top and the foot, as the spec's; across, pieces wrap onto further rows where the room is narrower. They line up with the edge they stand at: at the start on the left, at the end on the right, centered on the top and the foot. Bare, pieces a column apart across (6 px), no row apart down."
+                "note": "A column in from the box's start and end edges (8 px), and no row from its top and foot (8 px is under half a row). Thus a corner's overlay is in the box's first or last row. As in the spec, pieces run down in a corner and on a side edge, and across on the top and the foot. Pieces that run across wrap onto more rows where the room is narrower. They are aligned with their edge: at the start on the left, at the end on the right, centered on the top and the foot. Without bar, the pieces are a column apart across (6 px) and no row apart down."
             },
             "bar": {
                 "padX": 1,
                 "gap": 1,
-                "note": "A box in the box glyphs (radius-control above 0: rounded corners) in the bar's edge (border), its inside on the bar's flat ground (popover; the 95 percent has no cell form), a column of padding at each side inside the edge, which holds a piece's focus ring (2 px is less than a column, but the ring has an offset), and no padding row. Pieces with no row between them down it and a column apart across it (2 px). The surface shadow has no cell form."
+                "note": "A box in the box glyphs (rounded corners where radius-control is above 0) in the bar's edge (border). Its inside is on the bar's flat ground (popover; the 95 percent has no cell form). Inside the edge, each side has a column of padding, which holds a piece's focus ring (2 px is less than a column, but the ring has an offset). There is no padding row. Its pieces are no row apart down it and a column apart across it (2 px). The surface shadow has no cell form."
             }
         },
         "glyphs": ["box"],
-        "note": "The label names the toolbar for a screen reader; a terminal has none, so it is not drawn: it is kept as a field, and a piece's tip in the status line says what is needed. From sokkel-tui's proposal, section c54."
+        "note": "The label names the toolbar for a screen reader. A terminal has none, so the label is not drawn. It is kept as a field, and a piece's tip in the status line gives what is necessary. From sokkel-tui's proposal, section c54."
     },
     "rendererSpecific": {
         "sokkel-ui": [
