@@ -13,7 +13,7 @@
         "sokkel-tui": {
             "state": "built",
             "as_of": "f137bfe",
-            "note": "One row as its cells note says: the tone's mark or the app's icon, the app's actions as sm outline buttons and the dismiss at the row's end, stops after the top bar's; its words by message id. Below 256 px the words are cut, not wrapped."
+            "note": "It is one row, as its cells note says: the mark of the tone or the app's icon, then the words. The app's actions, as sm outline buttons, and the dismiss are at the end of the row. They are stops after the stops of the top bar. Its words are by message id. Below 256 px the words are cut, not wrapped."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
