@@ -9,7 +9,7 @@
         "sokkel-tui": {
             "state": "built",
             "as_of": "e14b359",
-            "note": "One row of stars a column apart; a fraction shown rounds to the nearest whole star, the words keep the figure."
+            "note": "One row of stars, a column apart. When the rating is shown, a fraction rounds to the nearest whole star, and the words keep the figure."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
@@ -76,7 +76,10 @@
     },
     "pieces": {
         "star": {
-            "rest": {"ink": "warning", "note": "Given; not given, muted-foreground at 40 percent."},
+            "rest": {
+                "ink": "warning",
+                "note": "A star that is given. A star that is not given is muted-foreground at 40 percent."
+            },
             "focus": {"ring": {"color": "ring", "width": "focus-ring-width", "offset": "focus-ring-offset"}}
         }
     },
@@ -109,10 +112,10 @@
         "width": "As many stars as max, a column apart (2 px rounds up to one), at sm and md alike.",
         "pieces": {
             "star": {
-                "width": "1 column: a star given in warning, a star not given as star-empty in muted-foreground, opaque (40 percent cannot be drawn; the glyph's shape carries the difference)."
+                "width": "1 column. A star that is given is in warning. A star that is not given is star-empty in muted-foreground, opaque, because 40 percent cannot be drawn. The glyph's shape shows the difference."
             }
         },
-        "note": "Shown, a fraction rounds to the nearest whole star, as a cell holds no part of a star; the words keep the figure (Rated 3.6 of 5). As a choice, keyboard focus is focus-ring-start and focus-ring-end in the gaps beside the star (reverse video without color); the pointer's preview, and a disabled star given, is the given glyph in muted-foreground. The focused star's name is the status line's tip.",
+        "note": "When the rating is shown, a fraction rounds to the nearest whole star, because a cell cannot show a part of a star. The words keep the figure (Rated 3.6 of 5). As a choice, keyboard focus is focus-ring-start and focus-ring-end in the gaps beside the star (reverse video without color). The pointer's preview is the given glyph in muted-foreground, and so is a given star when disabled. The focused star's name is in the status line.",
         "glyphs": ["star", "star-empty", "focus-ring-start", "focus-ring-end"]
     }
 }

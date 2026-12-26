@@ -9,7 +9,7 @@
         "sokkel-tui": {
             "state": "built",
             "as_of": "e14b359",
-            "note": "The field frame wrapping its chips and input to more rows; the suggestions a box under it."
+            "note": "The field frame wraps its chips and input onto more rows. The suggestions are in a box under it."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
@@ -151,7 +151,7 @@
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "The suggestions are a list in the field's own box, not a portal, on layer-popover (z-popover), in the popup look of lib/popup; the input keeps focus and names the marked row (aria-activedescendant)."
+            "The suggestions are a list in the field's own box, not a portal, on layer-popover (z-popover), in the popup look of lib/popup. The input keeps the focus and names the marked row (aria-activedescendant)."
         ]
     },
     "drift": [],
@@ -164,18 +164,20 @@
             "frame": {
                 "rows": 1,
                 "padX": 1,
-                "note": "The field frame every field shares: one row while the chips and the input fit, wrapping to more rows when they do not, each row with the frame's edge at its ends as a text area's rows."
+                "note": "The field frame that every field shares. It is one row while the chips and the input fit, and wraps onto more rows when they do not. Each row has the frame's edge at its ends, as a text area's rows."
             },
             "chip": {
                 "padX": 1,
                 "gap": 1,
-                "note": "parts/chip: its label and the remove x a column after it, chips a column apart. The remove is a pointer target, not a stop: Backspace takes tags off from the keyboard, and the button's name is the status line's tip under the pointer."
+                "note": "parts/chip: its label and the remove x a column after it, with the chips a column apart. The remove button is for the pointer and is not a stop, because Backspace removes tags from the keyboard. Under the pointer, the status line shows the button's name."
             },
             "input": {
                 "rows": 1,
-                "width": "The rest of the last row, never narrower than 96 px (11 columns), else a row of its own; the placeholder only while there are no tags. The issue mark takes its columns from the input, so an issue never changes the rows."
+                "width": "The rest of the last row, never narrower than 96 px (11 columns), else a row of its own. The placeholder shows only while there are no tags. The issue mark takes its columns from the input, so an issue never changes the rows."
             },
-            "suggestions": {"width": "The control's width, a box under it; the marked option takes focus-mark in ring."}
+            "suggestions": {
+                "width": "The control's width, in a box under it. The marked option has focus-mark in ring."
+            }
         },
         "glyphs": ["x", "focus-mark"]
     }

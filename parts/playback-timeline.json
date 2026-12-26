@@ -58,7 +58,7 @@
         "label": {"type": "text", "does": "What is played back. It names the playhead."}
     },
     "layout": {
-        "liveSnap": {"value": 8, "note": "How near the live edge a drag lets go to return to live."},
+        "liveSnap": {"value": 8, "note": "A drag that ends within this distance of the live edge returns to live."},
         "frame": {"value": 250, "note": "How often playing moves the time on, in ms."},
         "stripHeight": 32
     },
@@ -143,8 +143,8 @@
     "appText": {"label": "What is played back."},
     "rendererSpecific": {
         "sokkel-ui": [
-            "The activity is plain SVG, never a chart engine; the axis's ticks and lines are the run timeline's own parts (components/time-axis).",
-            "The readout writes its day and its time apart, each in the locale's words and order, and joins them by the mark the locale's short date and time use (dateTimeWriter in lib/dates): Nov 17, 11:00:00 in English, 17. nov., 11:00:00 in Norwegian, the same in every browser, where Intl alone joins them as Nov 17 at 11:00:00 in Safari."
+            "The activity is plain SVG, never a chart engine. The axis's ticks and lines are the run timeline's own parts (components/time-axis).",
+            "The readout writes its day and its time separately, each in the locale's words and order. It joins them with the mark that the locale's short date and time use (dateTimeWriter in lib/dates). This is Nov 17, 11:00:00 in English and 17. nov., 11:00:00 in Norwegian, the same in every browser. Intl alone joins them as Nov 17 at 11:00:00 in Safari."
         ]
     }
 }

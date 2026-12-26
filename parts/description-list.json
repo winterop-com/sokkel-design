@@ -17,7 +17,7 @@
         "sokkel-tui": {
             "state": "built",
             "as_of": "248f24e",
-            "note": "As proposal c11 reads it, at md and sm: every line one row; columns 2 from 90 columns of the list's own width."
+            "note": "It follows proposal c11, at md and sm: every line is one row, and columns 2 starts from 90 columns of the list's own width."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
@@ -92,7 +92,7 @@
     "pieces": {
         "term": {"rest": {"ink": "muted-foreground", "text": "text.xs"}},
         "value": {
-            "rest": {"text": "text.sm", "note": "In the ink of what it stands on."},
+            "rest": {"text": "text.sm", "note": "In the ink of the surface that it is on."},
             "missing": {"ink": "muted-foreground"}
         }
     },
@@ -102,8 +102,8 @@
     "appText": {"items": "Each fact's term and value."},
     "rendererSpecific": {
         "sokkel-ui": [
-            "A dl: side by side its pairs are subgrids of the list's tracks, so every term shares one column; in a DescriptionListGroup a one-column side list takes the group's term column, lining values up across what sits between the lists.",
-            "An InlineEdit value, or an InlineValue (a value read-only beside editable ones), reaches into the gap so its text starts where a plain value's does: both carry a data-slot beginning inline-edit (InlineValue's is inline-edit-value), which the rule matches.",
+            "A dl. Side by side, its pairs are subgrids of the list's tracks, so every term shares one column. In a DescriptionListGroup, a one-column side list takes the group's term column. Thus the values line up across what is between the lists.",
+            "An InlineEdit value, or an InlineValue (a read-only value beside editable ones), goes into the gap, so its text starts where a plain value's does. Both have a data-slot that starts with inline-edit (InlineValue's is inline-edit-value), which the rule matches.",
             "parts/detail-pane draws each section's facts as this list, side by side."
         ]
     }

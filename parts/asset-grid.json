@@ -34,7 +34,7 @@
         "bar": "Over the assets, when it has something to show. The app's toolbar is at its start (such as kind filters and a tile size), and the view switch is at its end. The switch is a Segmented of two icon-only options (layout-grid, list), named by the grid and list words. Below breakpoint-md each option is a finger wide, so its hit area stays inside the switch and the pane. Its controls wrap if there is no room. They are 6 apart, and 6 above the assets.",
         "grid": "The tiles in rows, 6 apart. Each tile is at least tileSize wide (88 by default, never wider than the box), and the tiles share the rest of the row evenly. The grid scrolls up and down inside its box, never sideways. It is a listbox in which more than one can be chosen, named by the app's label.",
         "tile": "One asset: the thumb over its name, 4 inside and 4 between, with corners in radius-surface. Its edge shows only while it is chosen. It is an option of the listbox, and has the one tab stop of the listbox while it is the current tile.",
-        "thumb": "A square, corners radius-control, on muted with a border edge: the asset's picture covering it, or its kind's icon (sokkel-ui's FileTypeIcon: its kind's icon in its kind's color) half its width, drawn thin; a renderer that draws its icons from a font, at the font's one weight, draws it at that stroke (sokkel-egui's proposal f64).",
+        "thumb": "A square with corners in radius-control, on muted with a border edge. It shows the asset's picture, which covers it, or its kind's icon, half its width and drawn thin. The icon is sokkel-ui's FileTypeIcon: its kind's icon in its kind's color. A renderer that draws its icons from a font with one weight draws the icon at that stroke (sokkel-egui's proposal f64).",
         "name": "The asset's name on one line in text.xs, cut with an ellipsis.",
         "grip": "With draggable, a grip in the tile's top right corner on a card wash. It shows on hover or focus, but never on a touch screen, where the tile itself drags. With it, the keyboard picks up the asset.",
         "list": "The list view: parts/table's list variant with a box on each row. Its columns are the name and the kind's name in muted-foreground. The name column has the picture (16 across) or the kind's icon, then the name."
@@ -213,40 +213,40 @@
     "appText": {"label": "What the assets are, such as the folder's name.", "name": "Each asset's name."},
     "cells": {
         "padX": 1,
-        "width": "The width its box gives it; never wider, as it never scrolls sideways.",
-        "density": "The grid does not change; the list's pad in is 2 columns, 1 at compact.",
+        "width": "The width that its box gives it, and never wider, because it never scrolls sideways.",
+        "density": "The grid does not change. The list's pad is 2 columns, and 1 at compact.",
         "sizes": {
             "md": {
                 "padX": 1,
-                "note": "A tile's padding, a column each side and no padding row (4 px); the name on the row under the thumb (4 px is no row)."
+                "note": "A tile's padding is a column at each side, with no padding row (4 px). The name is on the row under the thumb (4 px is no row)."
             }
         },
         "pieces": {
             "bar": {
                 "rows": 1,
                 "gap": 1,
-                "note": "One row over the assets while it has something: the app's toolbar at its start (its columns handed to the app), the view switch at its end, a column in, as parts/segmented's two icons alone (layout-grid and list), their words in the status line on focus. 6 px over the assets is no row."
+                "note": "One row over the assets while it has something to show. The app's toolbar is at its start (the app gets its columns). The view switch is at its end, a column in: parts/segmented's two icons alone (layout-grid and list). Their words are in the status line on focus. 6 px over the assets is no row."
             },
             "grid": {
                 "padX": 1,
                 "gap": 1,
-                "note": "A column in from each side, which holds the focus ring of the tiles at the ends. As many tiles to a row as fit at tileSize (88 px: 10 columns), a column apart (6 px), the row's rest shared evenly, the first tiles a column wider where it does not divide. Rows of tiles with no blank row between them (6 px). Taller than its room it scrolls, the scroller in its last column; never sideways."
+                "note": "A column in from each side, for the focus ring of the tiles at the ends. A row has as many tiles as fit at tileSize (88 px: 10 columns), a column apart (6 px). They share the rest of the row evenly, and the first tiles are a column wider if it does not divide. There is no blank row between rows of tiles (6 px). If the grid is taller than its room, it scrolls, with the scroller in its last column. It never scrolls sideways."
             },
             "tile": {
                 "padX": 1,
-                "note": "A column of padding at each side and no padding row (4 px): the thumb, then the name. Its paint's flat ground (none at rest, hover, the selected wash) and ink (foreground, selected primary-ink). Every tile in a row is as tall as the widest's, so the names stand level. Chosen: edge-start and edge-end in the selected edge's flat color (primary/50) in its padding columns on every row, in ASCII [ and ] down both sides, so a chosen tile reads without color. Focus: focus-ring-start and focus-ring-end in ring in the column beside each side of the current tile, on each of its rows (the gap holds them); without color its name in reverse video. The status line says the label, the name and the kind (Harbor: beam.lua, Script)."
+                "note": "A column of padding at each side and no padding row (4 px): the thumb, then the name. It has its paint's flat ground (none at rest, hover, the selected wash) and ink (foreground, primary-ink when selected). Every tile in a row is as tall as the widest tile, so the names are level. When chosen, edge-start and edge-end are in its padding columns on every row, in the selected edge's flat color (primary/50). In ASCII, they are [ and ] down both sides, so a chosen tile shows without color. Focus is focus-ring-start and focus-ring-end in ring, in the column beside each side of the current tile, on each of its rows (the gap has room for them). Without color, its name is in reverse video. The status line shows the label, the name and the kind (Harbor: beam.lua, Script)."
             },
             "thumb": {
-                "width": "The tile's columns within its padding, round(w / 2) rows at w columns: square by the cell's shape.",
-                "note": "On muted; its 1 px border edge has no cell of its own (the muted ground marks the thumb). A picture has no cell form: the grid hands the thumb's cells to the app for an asset with a thumbnail, as the swatch picker does. Without one the kind's icon stands in its middle in its kind's ink (sokkel-ui's FileTypeIcon tones): folder, file-image, file-spreadsheet, file-braces, file-text (a text's and a PDF's), file-code, file-archive, blend, file-music, file-terminal, boxes, package, cloud-sun or file."
+                "width": "The tile's columns inside its padding, and round(w / 2) rows at w columns: square by the cell's shape.",
+                "note": "On muted. Its 1 px border edge has no cell of its own, because the muted ground marks the thumb. A picture has no cell form: for an asset with a thumbnail, the app gets the thumb's cells, as with the swatch picker. Without a picture, the kind's icon is in the middle in its kind's ink (sokkel-ui's FileTypeIcon tones). The icons are folder, file-image, file-spreadsheet, file-braces, file-text (for a text and a PDF), file-code, file-archive, blend, file-music, file-terminal, boxes, package, cloud-sun and file."
             },
             "name": {"rows": 1, "note": "In the help role, cut with the ellipsis."},
             "list": {
-                "note": "parts/table's list variant: a head row (Name, Kind) in the column head role, then a row an asset, a pad in (2 columns, 1 at compact): its box (checkbox-on in primary, checkbox-off), a column, the kind's icon, a column, the name in the body role, and the kind's word in muted-foreground in a column as wide as the widest. A chosen row on the selected wash, its name in primary-ink, bold without color; the current row's ring in its end columns."
+                "note": "parts/table's list variant: a head row (Name, Kind) in the column head role, then one row for each asset, a pad in (2 columns, 1 at compact). A row has its box (checkbox-on in primary, checkbox-off), a column, the kind's icon, a column, and the name in the body role. The kind's word is in muted-foreground, in a column as wide as the widest word. A chosen row is on the selected wash with its name in primary-ink, bold without color. The current row's ring is in its end columns."
             },
             "grip": {
                 "width": "One column, a column in from the tile's end, on its top row.",
-                "note": "With draggable, in the grid view: grip-vertical in muted-foreground (foreground with focus) on the card ground (anatomy.grip's card wash), in the top corner of the current tile and of the tile under the pointer, the web's grip shown on hover or focus. Tab from the tile reaches it, its ring beside it (reverse video without color), and the status line says drag (Drag {name}). Space or Enter on it picks the asset up: the tile faint in its place, the status line its name, carried by the keyboard as index.json's keyboard carry rule has it, to the places other parts give that take kind asset (a tree's rows); Space or Enter lets it go there, Escape puts it back and focus stays on the grip. The list's rows have no grip, as on the web. From sokkel-tui's proposal, section c94."
+                "note": "With draggable, in the grid view: grip-vertical in muted-foreground (foreground with focus) on the card ground (anatomy.grip's card wash). It is in the top corner of the current tile and of the tile under the pointer, as the web's grip shows on hover or focus. Tab from the tile reaches it. Its ring is beside it (reverse video without color), and the status line shows drag (Drag {name}). Space or Enter on it picks up the asset: the tile is faint in its place, and the status line shows its name. The keyboard then moves it as index.json's keyboard carry rule gives. It goes to the places that other parts give and that take kind asset (a tree's rows). Space or Enter drops it there. Escape puts it back, and the focus stays on the grip. The list's rows have no grip, as on the web. From sokkel-tui's proposal, section c94."
             }
         },
         "glyphs": [
@@ -277,7 +277,7 @@
             "scroll-track",
             "grip-vertical"
         ],
-        "note": "The keys as the spec's list, Mod as Ctrl (Ctrl+A chooses every tile). A press chooses a tile alone and a double click opens it (index.json's pointer rule); in the list a press on a row opens it and a press on its box adds it or takes it away. Ctrl with a press adds or takes one away and Shift chooses the run from the last pressed, where the terminal sends them; Enter opens, Space adds or takes away, Shift with the arrows, Home or End chooses the run. The grid is one stop, after the switch's. With draggable, a tile or a list row dragged off its cell is carried: faint in its place (40 percent has no cell form), the status line its name (the web's drag copy), and the drag handed out with what it carries as kind asset (its name and id), for the app to give the part under the pointer, as the web's drag area does. With draggable the grid's current tile shows its grip, the keyboard's way to pick an asset up (pieces.grip). From sokkel-tui's proposal, sections c52, c86 and c94."
+        "note": "The keys are the spec's list, with Mod as Ctrl (Ctrl+A chooses every tile). A press chooses one tile alone and a double click opens it (index.json's pointer rule). In the list, a press on a row opens it, and a press on its box adds or removes it. Where the terminal sends them, Ctrl with a press adds or removes one, and Shift chooses the run from the last tile pressed. Enter opens, Space adds or removes, and Shift with the arrows, Home or End chooses the run. The grid is one tab stop, after the switch's. With draggable, a tile or a list row can be dragged off its cell. It is faint in its place (40 percent has no cell form), and the status line shows its name (the web's drag copy). The app gets the drag as kind asset (its name and id), to give to the part under the pointer, as the web's drag area does. With draggable, the grid's current tile shows its grip, with which the keyboard picks up an asset (pieces.grip). From sokkel-tui's proposal, sections c52, c86 and c94."
     },
     "drift": []
 }

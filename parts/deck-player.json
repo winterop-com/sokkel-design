@@ -49,25 +49,25 @@
     "cells": {
         "pieces": {
             "container": {
-                "note": "parts/deck's cells, timed at the narration's position, its seeks on: a key or a deck button seeking moves the narration's clock with it."
+                "note": "parts/deck's cells, timed at the narration's position, with its seeks on. A seek from a key or a deck button moves the narration's clock with it."
             },
             "player": {
-                "note": "A terminal plays no sound: the app plays the narration, or none (an explainer read by its captions), and the part keeps its clock, moved on by the app's frame clock while it plays and stopping at its end. In place of the audio card, a row under the deck's controls in the page's look: play or pause as a ghost icon button (play; the pause glyph the renderer's own until glyphs.json holds one), words.narration in muted-foreground, where it stands and how long it is (0:42 / 3:10), and a line to the row's end, the app's waveform in spark-levels, or rule-heavy without one, in primary up to the position and border after it. k and a press on the play button play and pause, told to the app to start or stop its sound."
+                "note": "A terminal plays no sound: the app plays the narration, or none (an explainer read by its captions), and the part keeps its clock. The app's frame clock moves that clock while it plays, and it stops at its end. In place of the audio card, a row is under the deck's controls in the page's look. The row has play or pause as a ghost icon button (play; the pause glyph is the renderer's own until glyphs.json has one). Then it has words.narration in muted-foreground, and the position and the length (0:42 / 3:10). A line goes to the row's end: the app's waveform in spark-levels, or rule-heavy without one, in primary up to the position and in border after it. k and a press on the play button play and pause, and the part tells the app to start or stop its sound."
             }
         },
         "glyphs": ["play", "spark-levels", "rule-heavy"],
-        "note": "k plays and pauses, as video players take it and as the contract's keyboard binds it; the deck leaves it alone. The audio element is the renderer's: a cell renderer hands the sound to its app and follows the same cues. From sokkel-tui's proposal, section c114."
+        "note": "k plays and pauses, as in video players and as the contract's keyboard binds it. The deck does not use this key. The audio element is the renderer's: a cell renderer gives the sound to its app and follows the same cues. From sokkel-tui's proposal, section c114."
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "It takes every Deck option but the timing ones and foot; useMediaPosition(element) reads the element's currentTime each frame while it plays and on its seeks.",
-            "DeckPlayer hears K round the deck (deckPlayerPlays) and plays or pauses its AudioPlayer's element."
+            "It takes every Deck option but the timing ones and foot. useMediaPosition(element) reads the element's currentTime on each frame while it plays, and on its seeks.",
+            "DeckPlayer gets K from a wrapper round the deck (deckPlayerPlays), and plays or pauses its AudioPlayer's element."
         ],
         "sokkel-egui": [
             "egui plays no sound: DeckPlayer holds the narration's position and whether it plays (&mut f64, &mut bool), moves the position by the frame's time while it plays, and answers playing and seek so the app starts, pauses and seeks its sound; there is no audio element and no src (proposal f37). K plays and pauses while the deck has the keys."
         ],
         "sokkel-tui": [
-            "A terminal has no audio element: DeckPlayer keeps the narration's clock (DeckPlayerState, advance) and tells the app to play or pause (DeckEvent::Playing), and the app plays the sound and follows the clock (proposal c114)."
+            "A terminal has no audio element. DeckPlayer keeps the narration's clock (DeckPlayerState, advance) and tells the app to play or pause (DeckEvent::Playing). The app plays the sound and follows the clock (proposal c114)."
         ],
         "sokkel-gpui": ["The app plays the sound, and the part keeps the clock."]
     },

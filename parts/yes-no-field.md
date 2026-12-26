@@ -44,10 +44,10 @@ Clear), `yesOnly` (off), `description`, `help`, `error`, `issues`, `disabled` (o
 |---|---|
 | rest | Unanswered: options in `muted-foreground`, neither pressed, `words.unanswered` beside them |
 | hover | An option that is not the answer: `foreground/5` ground, `foreground` ink; Clear: the ghost hover of parts/button |
-| chosen | The answer: `card` ground (`input/50` in dark), `foreground`, 500, a 1px `border-strong` ring (`input` in dark), the node shadow in light |
+| chosen | The answer: `card` ground (`input/50` in dark), `foreground`, 450, a 1px `border-strong` ring (`input` in dark), the node shadow in light |
 | keyFocus | An option: the focus outline in `ring`, `focus-ring-width`, 1 off; Clear: that of parts/button |
 | disabled | The choice at `disabled-opacity`, its options out of the tab order, Clear disabled |
-| invalid, warning | The issue mark at the end of the row. The choice keeps its own edge. The reason is that the edge of the issue goes on the row that contains the choice, and that row has no edge |
+| invalid, warning | The issue mark at the end of the row. The edge of the choice is in `critical` or `warning`. The row that contains the choice has no edge |
 
 ## Keyboard
 
