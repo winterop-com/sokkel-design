@@ -98,14 +98,14 @@
     "appText": {"place": "Where it was seen.", "when": "When it was seen, as the app writes it."},
     "cells": {
         "gap": 1,
-        "width": "As many tiles across as fit at min, xs, sm and md read as 16, 24 and 32 columns, a column apart (8 px).",
-        "density": "Nothing changes: the 6 px between the crop, the name row and the place row is no blank row.",
+        "width": "As many tiles across as fit at min, a column apart (8 px). In cells, xs, sm and md are 16, 24 and 32 columns.",
+        "density": "Nothing changes: the 6 px between the crop, the name row and the place row is not a blank row.",
         "pieces": {
             "tile": {
-                "note": "A column: the crop, then the name row, then the place row. Selected: the tile on its selected flat ground (primary at 10 percent over the page), its name row's first column focus-mark in primary."
+                "note": "A column: the crop, then the name row, then the place row. A selected tile is on its selected flat ground (primary at 10 percent over the page). The first column of its name row is focus-mark in primary."
             },
             "crop": {
-                "note": "Square by the cell's shape: w columns wide, round(w / 2) rows. Alert: its top and bottom rows in critical box rules."
+                "note": "Square by the cell's shape: w columns wide, round(w / 2) rows. With alert, its top and bottom rows are in critical box rules."
             },
             "confidence": {
                 "rows": 1,
@@ -119,12 +119,12 @@
             },
             "place": {
                 "rows": 1,
-                "note": "The place and the time apart by middle-dot, in muted-foreground, cut with an ellipsis."
+                "note": "The place and the time, with middle-dot between them, in muted-foreground, cut with an ellipsis."
             },
             "preview": {"note": "The app's, as the crop is."}
         },
         "glyphs": ["status-dot", "middle-dot", "ellipsis", "focus-mark", "box"],
-        "note": "Its picture is the app's (index.json's cell rules): a renderer that cannot draw the crop or the preview leaves their cells to the app and draws the confidence over them and the rows under them; with no picture the crop is terminal's ground."
+        "note": "The app gives the picture (index.json's cell rules). A renderer that cannot draw the crop or the preview leaves their cells to the app. It draws the confidence over them and the rows under them. With no picture, the crop is on terminal's ground."
     },
-    "rendererSpecific": {"sokkel-gpui": ["Video is an image the app hands in, a new one for each frame."]}
+    "rendererSpecific": {"sokkel-gpui": ["Video is an image that the app gives, a new one for each frame."]}
 }

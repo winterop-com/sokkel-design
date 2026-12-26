@@ -51,7 +51,7 @@
     "layout": {
         "clockLive": {
             "value": 1000,
-            "note": "How often a mark under a minute old reads the shared clock, in ms; 5000 under an hour, 60000 after."
+            "note": "How often a mark under a minute old reads the shared clock, in ms. It is 5000 under an hour, and 60000 after that."
         }
     },
     "states": {
@@ -100,8 +100,8 @@
     "appText": {"at": "The reading's time."},
     "rendererSpecific": {
         "sokkel-ui": [
-            "One timer per period however many marks are drawn (useClock), stopped once none reads it.",
-            "A date and a time written together are written apart, each in the locale's words and order, and joined by the mark the locale's short date and time use (dateTimeWriter in lib/dates): Nov 17, 11:00:00 in English, 17. nov., 11:00:00 in Norwegian, the same in every browser, where Intl alone joins them as Nov 17 at 11:00:00 in Safari."
+            "One timer for each period, for any number of marks (useClock). It stops when no mark reads it.",
+            "When a date and a time are together, each is written on its own, in the locale's words and order. They are joined by the mark that the locale's short date and time use (dateTimeWriter in lib/dates). This gives Nov 17, 11:00:00 in English and 17. nov., 11:00:00 in Norwegian, the same in every browser. Intl alone joins them as Nov 17 at 11:00:00 in Safari."
         ],
         "sokkel-egui": [
             "Without now each mark reads the system clock as it is drawn and asks egui for a pass after its tick (freshness_tick); egui joins the asks into one repaint and draws every mark in it, so the marks change together, as one shared clock has them."

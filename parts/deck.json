@@ -95,7 +95,7 @@
         "foot": {"type": "node", "does": "Drawn under the controls, such as a narration's player."}
     },
     "layout": {
-        "canvas": {"value": 1024, "note": "64 by 36 rem; every slide size is on this canvas, scaled with it."},
+        "canvas": {"value": 1024, "note": "64 by 36 rem. Every slide size is on this canvas and scales with it."},
         "gap": 8,
         "progress": 4
     },
@@ -185,32 +185,32 @@
     },
     "appText": {
         "notes": "A slide's speaker notes.",
-        "title": "A slide's title, said with its number to a screen reader."
+        "title": "A slide's title. A screen reader reads it with the slide's number."
     },
     "cells": {
-        "width": "The deck's room: the stage at its top, the controls' row under it (8 px is no row), and the foot's rows the app asks for under them. With fill, and in full screen, the stage is letterboxed in the middle of the room on its ground.",
+        "width": "The deck's room has the stage at its top, and the controls' row under it (8 px is no row). Under them are the rows that the app asks for as the foot. With fill and in full screen, the stage is letterboxed in the middle of the room on its ground.",
         "density": "Nothing changes.",
         "pieces": {
             "container": {
-                "note": "One stop. Its focus draws no ring round the stage, which fills the room a ring would take: the status line says where it stands, words.slideOf with the slide's title and words.stepOf, as a screen reader hears it. Keys are matched by the typed character: the arrows, PageUp, PageDown and Space go on; Left, Up and PageUp go back, and Shift+Space where the terminal reports the Shift (most send it as Space); Home and End; f, p and c in either case; any key with Ctrl or Alt is left alone. Full screen is the app's to give: f and the button ask the app to draw the deck over its whole screen, and back."
+                "note": "One stop. Its focus draws no ring round the stage, because the stage fills the room that a ring needs. The status line shows the position: words.slideOf with the slide's title, and words.stepOf, as a screen reader reads it. Keys go by the typed character. Right, Down, PageDown and Space go forward. Left, Up and PageUp go back, as does Shift+Space where the terminal reports the Shift (most send it as Space). Home and End also work, and f, p and c in either case. The deck does not act on a key with Ctrl or Alt. The app gives full screen: f and the button ask the app to draw the deck over its whole screen, and back."
             },
             "stage": {
-                "note": "The largest 16:9 the room holds (parts/slide's cells), on deck.base.rest.stage in the dark scheme, its corners square: a cell grid rounds only an edge, and the stage draws none. The slide, its overlay and the deck's are drawn on its canvas."
+                "note": "The largest 16:9 that the room holds (parts/slide's cells), on deck.base.rest.stage in the dark scheme. Its corners are square: a cell grid rounds only an edge, and the stage draws none. The slide, its overlay and the deck's overlay are drawn on its canvas."
             },
             "caption": {
-                "note": "The caption in force while captions are on, at the body role in caption-white (the viewer's default caption ink: a terminal keeps no caption settings), centered over at most 85 percent of the stage, wrapped to two rows, its last row a row (2.5 percent of the canvas, 25.6 px) above the progress line; the cells beside its words keep what the slide drew. c turns captions off and on."
+                "note": "The caption in force while captions are on, at the body role in caption-white. This is the viewer's default caption ink, because a terminal keeps no caption settings. It is centered over at most 85 percent of the stage and wrapped to two rows. Its last row is a row (2.5 percent of the canvas, 25.6 px) above the progress line. The cells beside its words keep what the slide drew. c turns captions off and on."
             },
             "held": {
-                "note": "The progress line's row, and the captions' rows while they are on, handed to each slide and overlay, so a lower third keeps above them."
+                "note": "The progress line's row, and the captions' rows while captions are on. The deck gives them to each slide and overlay, so that a lower third stays above them."
             },
             "progress": {
-                "note": "The stage's last row in rule-heavy: deck.base.rest.progress' mark as far through the deck's stops as it stands, to the nearest column, and its ground after. Without color the way come is the heavy rule and the way to go the light one."
+                "note": "The stage's last row in rule-heavy. It has the mark of deck.base.rest.progress as far as the deck is through its stops, to the nearest column, and its ground after. Without color, the part that is done is the heavy rule, and the rest is the light one."
             },
             "controls": {
-                "note": "A row under the stage in the page's look: previous (chevron-left) and next (chevron-right), the count (3 / 8, the number in foreground and the rest in muted-foreground), and at the end captions (with captions), presenter and fullscreen (maximize-2, or minimize-2 in full screen), ghost icon buttons a column apart, pressed by the pointer; the deck's keys do what each does. Dropped in the audience's full screen, where a press on the stage goes on and one in its start third back."
+                "note": "A row under the stage in the page's look: previous (chevron-left), next (chevron-right) and the count (3 / 8, the number in foreground and the rest in muted-foreground). At the end are captions (with captions), presenter and fullscreen (maximize-2, or minimize-2 in full screen). They are ghost icon buttons a column apart, and the pointer can press them. The deck's keys do the same as the buttons. The controls are not drawn in the audience's full screen. There, a press on the stage goes forward, and a press in its start third goes back."
             },
             "presenter": {
-                "note": "From a deck 91 columns wide (768 px, 3xl) the stage takes two thirds and the aside the rest, two columns (16 px) apart; narrower, the aside stands under the stage, which keeps three fifths of the rows. The aside: words.nextSlide at the eyebrow role in capitals over the next stop as a small stage, or a box in dashed-across and dashed-down with words.end centered; a row, words.notes and the slide's notes wrapped in foreground (words.noNotes in muted-foreground), cut where they meet the facts; and the facts on the last row, words.slideOf in foreground, words.stepOf and words.elapsed with the app's clock in muted-foreground, two columns apart, wrapped as pieces. presenterWindow does not apply: a terminal has one screen, so the presenter view stays in the deck's room."
+                "note": "From a deck 91 columns wide (768 px, 3xl), the stage is at two thirds and the aside has the rest, two columns (16 px) apart. When narrower, the aside is under the stage, which keeps three fifths of the rows. The aside starts with words.nextSlide at the eyebrow role in capitals. Under it is the next stop as a small stage, or a box in dashed-across and dashed-down with words.end centered. Then come a row, words.notes, and the slide's notes wrapped in foreground (words.noNotes in muted-foreground), cut where they meet the facts. The facts are on the last row: words.slideOf in foreground, and words.stepOf and words.elapsed with the app's clock in muted-foreground. They are two columns apart and wrap as pieces. presenterWindow does not apply: a terminal has one screen, so the presenter view stays in the deck's room."
             }
         },
         "glyphs": [
@@ -226,15 +226,15 @@
             "dashed-down",
             "ellipsis"
         ],
-        "note": "Timed (cues and a position from the app's clock or player), the cue in force sets the stop; the deck tells the app once as a cue moves it, and the keys and buttons ask for a seek to the next or the previous cue, the first or the last, off where the app takes none. Whether full screen is a request to the app, as a terminal app owns its screen, is open. From sokkel-tui's proposal, section c113."
+        "note": "Timed (cues, and a position from the app's clock or player), the cue in force sets the stop. The deck tells the app once when a cue moves it. The keys and buttons ask for a seek to the next or the previous cue, or to the first or the last. They are off where the app takes no seek. One question is open: whether full screen is a request to the app, because a terminal app owns its screen. From sokkel-tui's proposal, section c113."
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "The canvas is w-256 h-144 and scaled with a transform by a ResizeObserver; it is a container, so a lower third's and a chapter badge's container queries read the canvas.",
-            "The captions' settings are the ones VideoPlayer's captions menu keeps (CAPTIONS_KEY through useStored); C turns them off with track null, as the menu does.",
-            "A key with a modifier, a key in a field or slider, and Space on a button or link are left alone. A screen reader hears Slide 3 of 8: its title. Step 2 of 4 as the deck moves.",
+            "The canvas is w-256 h-144, and a ResizeObserver scales it with a transform. It is a container, so a lower third's and a chapter badge's container queries read the canvas.",
+            "The captions' settings are the ones that VideoPlayer's captions menu keeps (CAPTIONS_KEY through useStored). C turns the captions off with track null, as the menu does.",
+            "The deck does not act on a key with a modifier, a key in a field or slider, or Space on a button or link. A screen reader reads Slide 3 of 8: its title. Step 2 of 4 as the deck moves.",
             "The deck owns no media element: DeckPlayer composes it with AudioPlayer, and useMediaPosition reads any element's position.",
-            "presenterWindow opens the presenter's window with window.open in the press that asks (a browser opens a window only from a press), and draws the presenter view into it through a React portal from the one deck: the page's stylesheets and its root's attributes (theme, scheme, language, direction) are carried into the window and followed as they change, and the deck's keys are heard on its document. window.open answering null (a blocked popup) leaves the presenter view in the deck. The window's pagehide, by its close button or its own reload, goes back to the audience view, and the deck leaving the presenter view or unmounting closes it."
+            "presenterWindow opens the presenter's window with window.open in the press that asks for it, because a browser opens a window only from a press. It draws the presenter view into the window through a React portal from the one deck. It copies the page's stylesheets and its root's attributes (theme, scheme, language, direction) into the window, and follows their changes. The deck listens for its keys on the window's document. If window.open answers null (a blocked popup), the presenter view stays in the deck. The window's pagehide, by its close button or its own reload, goes back to the audience view. The window closes when the deck leaves the presenter view or unmounts."
         ],
         "sokkel-egui": [
             "Deck::show takes what the deck must know of each slide (DeckSlide: its steps, notes and title) and a closure that draws slide index on the stage at the SlideView it is given, called again for the presenter's next stop with view.preview set; an overlay is drawn by the same closure (proposal f35).",
@@ -242,11 +242,11 @@
             "presenterWindow is Deck::presenter_window: the presenter's window is an immediate egui viewport (eframe's second native window) drawn in the deck's own pass, so it needs no copy of the deck; its full screen is that window's own (ViewportCommand::Fullscreen), not the app's. Where viewports are embedded (Context::embed_viewports, as on the web), the presenter view stays in the deck."
         ],
         "sokkel-tui": [
-            "A terminal has one screen and no second window: presenterWindow does not apply, and the presenter view is drawn in the deck's room (principle 25)."
+            "A terminal has one screen and no second window. presenterWindow does not apply, and the presenter view is drawn in the deck's room (principle 25)."
         ],
         "sokkel-gpui": [
-            "gpui scales no element, so a slide is drawn at its room's size, every length on it through SlideView::px, and its lines break as at 1024 by 576.",
-            "Full screen is the app's to give: F and its button ask through on_fullscreen_change."
+            "gpui scales no element, so a slide is drawn at its room's size. Every length on it goes through SlideView::px, and its lines break as at 1024 by 576.",
+            "The app gives full screen: F and its button ask for it through on_fullscreen_change."
         ]
     },
     "drift": []

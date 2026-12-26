@@ -137,7 +137,7 @@
                 "piece": "container",
                 "ring": {"color": "ring", "width": "focus-ring-width", "offset": "focus-ring-offset"}
             },
-            "sokkel-ui": "Under :focus-visible only. Focus on the face rings the whole chip outside its edge, as a button's ring, drawn by the chip (has-[>:first-child:focus-visible]:outline-focus outline-offset-focus outline-ring) so its overflow-hidden cannot clip it; focus on the remove button rings the button inside itself (focus-visible:outline-focus outline-offset-focus-inset outline-ring), its remove focus paint (open questions, C31)."
+            "sokkel-ui": "Under :focus-visible only. With focus on the face, the ring is around the whole chip, outside its edge, as a button's ring. The chip draws it (has-[>:first-child:focus-visible]:outline-focus outline-offset-focus outline-ring), so its overflow-hidden cannot clip it. With focus on the remove button, the ring is inside the button (focus-visible:outline-focus outline-offset-focus-inset outline-ring), its remove focus paint (open questions, C31)."
         }
     },
     "variants": {
@@ -214,8 +214,8 @@
     },
     "appText": {
         "facet": "What the chip filters on.",
-        "operator": "How it compares, where the app says it.",
-        "value": "What it is set to, where the app says it."
+        "operator": "How it compares, where the app gives it.",
+        "value": "What it is set to, where the app gives it."
     },
     "rendererSpecific": {
         "sokkel-ui": [
@@ -238,15 +238,15 @@
                 "note": "x is in filter-chip.base.rest.remove's ink (muted-foreground). On hover, it takes its flat ground and foreground. Keyboard focus on it is focus-ring-start in the column before the X and focus-ring-end in the chip's end column, over edge-end, inside the chip."
             },
             "value": {
-                "note": "One or two chosen labels joined with a comma, past two the first and words.more (+{count}), as sokkel-ui's saidOptions writes them. The value's whole is said in the status line under the pointer or on focus (the web's title)."
+                "note": "One or two chosen labels are joined with a comma. Past two, it is the first label and words.more (+{count}), as sokkel-ui's saidOptions writes them. The status line shows the full value under the pointer or on focus (the web's title)."
             },
             "menu": {
                 "width": "At least the chip's width and 16 columns (128 px), at most 38 columns (320 px).",
-                "note": "With options and no search: parts/dropdown-menu's popup under the chip, lined up with its start. One value to pick leads with words.any and a separator before radio rows, and a pick closes it; with multiple, check rows, and it stays open."
+                "note": "With options and no search: parts/dropdown-menu's popup under the chip, lined up with its start. With one value to pick, words.any and a separator come before the radio rows, and a pick closes the menu. With multiple, the menu has check rows and stays open."
             },
             "popover": {
-                "width": "With a search, 36 columns (288 px) at least and as wide as the chip, at most 38 (320 px); with the app's editor, 38 columns (320 px).",
-                "note": "With a search (search, or past eight values) the menu's popup led by a search row, as the filter bar's (its cells, c31): search, then what is typed or words.search. What is typed narrows the values and Space types, so Enter alone picks there; words.empty stands alone when nothing matches. The app's editor stands under the chip, over it where there is no room below."
+                "width": "With a search, at least 36 columns (288 px) and as wide as the chip, at most 38 (320 px). With the app's editor, 38 columns (320 px).",
+                "note": "With a search (search, or past eight values), a search row is first in the menu's popup, as in the filter bar's (its cells, c31): search, then the typed text or words.search. Typed text narrows the values. Space types a space, and only Enter picks. When nothing matches, words.empty shows alone. The app's editor is under the chip, or over it if there is no room below."
             }
         },
         "glyphs": [
@@ -261,6 +261,6 @@
             "check",
             "status-dot"
         ],
-        "note": "A one-row control (T3): edge-start and edge-end in the chip's end columns in the variant's flat edge, unset filter-chip.unset.rest.container (field, input, foreground: the text field's rest control), set filter-chip.set.rest.container, accent with primary/40 laid over it as its flat edge, so no renderer mixes it (open questions, C31). The facet set, the operator and the chevron in muted-foreground, the value in foreground in the label role. Keyboard focus on the face is focus-ring-start and focus-ring-end in ring in the column beside the chip's ends, outside it, in the gap the filter bar keeps (T4); without color, the face or the X in reverse video. On card, the sidebar or a popover read flatOn for that surface. Its menu is parts/dropdown-menu's cells; its search, a search row leading the menu (parts/filter-bar's cells say how it is read). The chip on its own (options, multiple, search, editor, onOpen) from sokkel-tui's proposal, section c61."
+        "note": "The chip is a one-row control (T3). edge-start and edge-end are in the chip's end columns, in the variant's flat edge. Unset, this is filter-chip.unset.rest.container (field, input, foreground: the text field's rest control). Set, it is filter-chip.set.rest.container: accent, with primary/40 laid over it as its flat edge, so no renderer mixes it (open questions, C31). The facet of a set chip, the operator and the chevron are in muted-foreground. The value is in foreground in the label role. Keyboard focus on the face is focus-ring-start and focus-ring-end in ring. They are in the column beside the chip's ends, outside the chip, in the gap that the filter bar keeps (T4). Without color, the face or the X is in reverse video. On card, the sidebar or a popover, read flatOn for that surface. The chip's menu is parts/dropdown-menu's cells. Its search is a search row at the start of the menu (parts/filter-bar's cells say how it is read). The chip on its own (options, multiple, search, editor, onOpen) comes from sokkel-tui's proposal, section c61."
     }
 }

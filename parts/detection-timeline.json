@@ -83,7 +83,7 @@
             "rest": {
                 "ground": "primary",
                 "radius": "radius-mini",
-                "note": "critical on the alerts' lane; else track-<affiliation>, or primary."
+                "note": "critical on the alerts' lane. On other lanes track-<affiliation>, or primary."
             }
         },
         "playhead": {
@@ -123,24 +123,24 @@
     "samples": {"seek": [{"with": {"name": "person p-23", "time": "0:04"}, "says": "Go to person p-23 at 0:04"}]},
     "cells": {
         "gap": 1,
-        "width": "The width it is given: the lanes' names as wide as the widest, at most 16 columns, then a column (12 px), then the tracks across the rest.",
-        "density": "Nothing changes: the 4 px between lanes is no blank row, so the lanes stand row on row and the axis is the row under the last.",
+        "width": "The width that it is given. The lanes' names are as wide as the widest, at most 16 columns. Then come a column (12 px) and the tracks across the rest.",
+        "density": "Nothing changes: the 4 px between lanes is not a blank row. Thus the lanes are row on row, and the axis is the row under the last lane.",
         "pieces": {
             "lane": {
                 "rows": 1,
-                "note": "Its name in muted-foreground, cut with an ellipsis (Alerts in critical-ink, its 450 the body weight in a cell), then its track: the lane's flat ground across the track's columns. The track's 20 px is the row."
+                "note": "Its name is in muted-foreground, cut with an ellipsis (Alerts in critical-ink, its 450 the body weight in a cell). Then comes its track: the lane's flat ground across the track's columns. The track's 20 px is the row."
             },
             "span": {
                 "rows": 1,
-                "note": "The columns from its start to its end, rounded outward so a span never vanishes (no narrower than a column, as 4 px is), filling its row: the 4 px inset top and bottom is no cell. In critical on the alerts' lane, else track-<affiliation>, or primary, at full strength, the span's ground, at rest and under the pointer alike: the 85 percent over the lane is not drawn in cells, since the lane under it is translucent and cannot be resolved (open questions, C10)."
+                "note": "The columns from its start to its end, rounded outward so that a span always shows (no narrower than a column, as 4 px is). It fills its row, because the 4 px inset at the top and bottom is not a cell. The span's ground is critical on the alerts' lane, and track-<affiliation> or primary on other lanes. It is at full strength, at rest and under the pointer. The 85 percent over the lane is not drawn in cells, because the lane under it is translucent and cannot be resolved (open questions, C10)."
             },
             "playhead": {
                 "width": "1 column",
-                "note": "With time: the column at the moment, scroll-track's glyph in foreground over the lane's and the span's ground in each lane's row; the 2 px past the track is no cell. With focus (onSeek): that column in reverse video in each lane's row, at the start where no time is given, where sokkel-ui's slider stands while no playhead is drawn."
+                "note": "With time: the column at the moment, scroll-track's glyph in foreground over the lane's and the span's ground, in each lane's row. The 2 px past the track is not a cell. With focus (onSeek), that column is in reverse video in each lane's row. If no time is given, it is at the start, where sokkel-ui's slider is while no playhead is drawn."
             },
             "axis": {
                 "rows": 1,
-                "note": "One row under the tracks: each tick's time in muted-foreground at its column, the last held inside the end; fewer ticks where the times would touch (a tick's words and a column apart)."
+                "note": "One row under the tracks: each tick's time in muted-foreground at its column, with the last held inside the end. There are fewer ticks where the times would touch (a tick's words and a column apart)."
             }
         },
         "glyphs": ["ellipsis", "scroll-track", "focus-ring-start", "focus-ring-end"],
