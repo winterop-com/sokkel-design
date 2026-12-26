@@ -63,8 +63,6 @@ its tallest panel. No difference is left.
 
 ## Where sokkel-tui differs today
 
-Partial as of f668d06: `grid` places the panels by their spans, a column apart. Its rows are a blank row
-apart at regular and none at compact. Left:
-
-- **The spans' widths:** wide from 122 columns (1024 px) and tablet-wide from 76 (640 px), where
-  the spec reads 107 (896 px) and 80 (672 px).
+Built as of 23c7545: `grid` places the panels by their spans (`Span::columns`), a column apart. Its rows are a
+blank row apart at regular and none at compact. It is wide from 107 columns (896 px), tablet-wide from 80
+(672 px), and phone-wide below. No difference is left.

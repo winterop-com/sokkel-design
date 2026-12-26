@@ -56,7 +56,7 @@
         "bar": 4,
         "reveal": {
             "value": "motion-base",
-            "note": "The after panel and the arrow fade in, eased out; at once under reduced motion."
+            "note": "The after panel and the arrow fade in, eased out. With reduced motion, they show at once."
         }
     },
     "states": {
@@ -87,20 +87,22 @@
     "appText": {"before": "How it was.", "after": "How it is."},
     "keyboard": [],
     "cells": {
-        "width": "The stage and its canvas as parts/slide's cells read them.",
+        "width": "The stage and its canvas, as the cells of parts/slide give them.",
         "pieces": {
-            "container": {"note": "The header, then the panels centered in the rest 32 px under it."},
+            "container": {
+                "note": "The header, then the panels, centered in the rest of the room, 32 px under the header."
+            },
             "panel": {
-                "note": "Two equal shares of the frame on comparison-slide.base.rest.panel's flat ground (terminal-foreground/10 over the stage), padded 32 px, as tall as the taller one's words. Its label is a kicker row (words.before in terminal-muted, words.after in the accent), its words bold (500) in the panel's ink, balanced, a row (16 px) under the label."
+                "note": "Two equal shares of the frame on comparison-slide.base.rest.panel's flat ground (terminal-foreground/10 over the stage), padded 32 px. Both are as tall as the words of the taller one need. The label is a kicker row (words.before in terminal-muted, words.after in the accent). The words are bold (500) in the panel's ink, balanced, a row (16 px) under the label."
             },
             "arrow": {
-                "note": "48 px of the light rule ending in arrow-right, in comparison-slide.base.rest.arrow's ink, on the panels' middle row, 24 px from each panel."
+                "note": "48 px of the light rule that ends in arrow-right, in comparison-slide.base.rest.arrow's ink, on the panels' middle row, 24 px from each panel."
             },
             "bar": {
-                "note": "A column of bar-levels' fourth glyph (▌, # in ASCII) in comparison-slide.base.rest.bar's mark down the after panel's start edge: 4 px is half a column, and the glyph keeps it without color."
+                "note": "A column of bar-levels' fourth glyph (▌, # in ASCII) in comparison-slide.base.rest.bar's mark, down the after panel's start edge. 4 px is half a column, and the glyph shows that width without color."
             }
         },
         "glyphs": ["rule", "arrow-right", "bar-levels"],
-        "note": "Before the after panel is revealed it and the arrow are not drawn and keep their places; the fade is motion a cell grid does not draw. From sokkel-tui's proposal, section c110."
+        "note": "Before the after panel is revealed, the panel and the arrow keep their places but are not drawn. The fade is motion, and a cell grid does not draw it. From sokkel-tui's proposal, section c110."
     }
 }

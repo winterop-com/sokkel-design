@@ -54,10 +54,10 @@
     "appText": {"children": "The kicker's words."},
     "cells": {
         "rows": 1,
-        "width": "Its words in capitals, cut with the ellipsis where its room is narrower.",
+        "width": "Its words in capitals, cut with the ellipsis if there is no room.",
         "pieces": {
             "container": {
-                "note": "The eyebrow role, its 500 bold in a cell, in kicker.<tone>.rest.container's ink. The 0.18em letter spacing is not drawn: a cell grid spaces no letters."
+                "note": "The eyebrow role (its 500 is bold in a cell), in kicker.<tone>.rest.container's ink. The 0.18em letter spacing is not drawn, because a cell grid puts no space between letters."
             }
         },
         "glyphs": ["ellipsis"],
@@ -65,7 +65,7 @@
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "Its ink is lower-third's tone classes (VIDEO_OVERLAY_TONE_CLASSES), so a slide's kicker and a lower third's match."
+            "Its ink comes from lower-third's tone classes (VIDEO_OVERLAY_TONE_CLASSES), so the kicker of a slide and the kicker of a lower third are the same."
         ]
     },
     "keyboard": [],

@@ -34,7 +34,7 @@
         "axis": "From the center to each positive end's circle, 72 percent of the way: a 2 wide line in the axis's color.",
         "end": "Each positive end, 26 out from the center as the camera sees it. It is a circle of radius 7.5 in the axis's color with a 1px popover edge. Its letter (X, Y, Z) is centered, in on-fill at text.2xs, 500. A button named by its view's word.",
         "opposite": "Each negative end: a circle of radius 5 in the axis's color at 40 percent, without a letter. It is at 70 percent on hover. A button named by its view's word.",
-        "label": "Under the face, 4 below: the view's word in muted-foreground at text.2xs on popover at 90 percent with a 1px border edge, corners radius-mini, 6 in at its sides, on one line. A polite live region. Hidden with hideLabel."
+        "label": "Under the face, 4 below: the view's word in muted-foreground at text.2xs, on one line. Its ground is popover at 90 percent with a 1px border edge, corners radius-mini, 6 in at its sides. A polite live region. Hidden with hideLabel."
     },
     "standsOn": {"default": "canvas"},
     "options": {
@@ -57,7 +57,7 @@
     },
     "sizes": {"sm": {"width": 56, "note": "The face's width. The label keeps its size."}, "md": {"width": 72}},
     "layout": {
-        "reach": {"value": 26, "note": "How far out the ends stand, in the face's units (its radius 35)."},
+        "reach": {"value": 26, "note": "How far the ends are from the center, in the face's units (its radius is 35)."},
         "labelGap": 4
     },
     "states": {
@@ -125,26 +125,26 @@
     },
     "appText": {},
     "cells": {
-        "width": "The face's columns, or the label's where it is wider (Perspective), the face centered over it.",
+        "width": "The face's columns, or the label's columns where the label is wider (Perspective). The face is centered over the label.",
         "density": "Nothing changes.",
         "sizes": {"sm": {"rows": 4, "width": "7 columns (56 px)."}, "md": {"rows": 5, "width": "9 columns (72 px)."}},
         "pieces": {
             "face": {
-                "note": "A disc square by the cell's shape, md 9 columns by 5 rows, sm 7 by 4, its cells on the face's flat ground (popover; 70 percent has no cell form), each row's ends cut as a disc's are. Its 1 px border has no cell of its own."
+                "note": "A disc that is square by the cell's shape, md 9 columns by 5 rows and sm 7 by 4. Its cells are on the face's flat ground (popover; 70 percent has no cell form). The ends of each row are cut as a disc's are. Its 1 px border has no cell of its own."
             },
             "axis": {
-                "note": "The cells from the middle toward each positive end in its axis color: rule across, the square box's down (ASCII |) down, line-rising and line-falling on a slant. Its 2 px width has no cell form."
+                "note": "The cells from the middle toward each positive end, in its axis color. It is rule across, the square box's down (ASCII |) down, and line-rising and line-falling on a slant. Its 2 px width has no cell form."
             },
             "end": {
-                "note": "One cell, reach (26 of 35) out from the middle as the camera sees it, rounded to the cell: its letter in on-fill on its axis color, bold without color. Ends are drawn farthest first, so the nearest wins a shared cell; a press finds the nearest. Focus: focus-ring-start and focus-ring-end in ring in the cells beside the focused end, over the face (its ring has an offset); without color the end in reverse video."
+                "note": "One cell, reach (26 of 35) out from the middle as the camera sees it, rounded to the cell. It is its letter in on-fill on its axis color, bold without color. The ends are drawn farthest first, so the nearest end gets a shared cell. A press finds the nearest end. Focus: focus-ring-start and focus-ring-end in ring, in the cells beside the focused end, over the face (its ring has an offset). Without color, the focused end is in reverse video."
             },
             "opposite": {
-                "note": "One cell, as an end: status-dot-hollow in its axis color, since 40 percent has no cell form; under the pointer status-dot (70 percent). Focus as an end's."
+                "note": "One cell, as an end. It is status-dot-hollow in its axis color, because 40 percent has no cell form. Under the pointer it is status-dot (70 percent). Its focus is as an end's."
             },
             "label": {
                 "rows": 1,
                 "padX": 1,
-                "note": "The row under the face (4 px is no row): the view's word in the help role in muted-foreground, a column of padding each side on the label's flat ground with edge-start and edge-end in its border (the one-row edge, T3). It keeps its size. Hidden with hideLabel."
+                "note": "The row under the face (4 px is no row): the view's word in the help role in muted-foreground. It has a column of padding on each side, on the label's flat ground, with edge-start and edge-end in its border (the one-row edge, T3). It keeps its size. Hidden with hideLabel."
             }
         },
         "glyphs": [
@@ -159,7 +159,7 @@
             "focus-ring-start",
             "focus-ring-end"
         ],
-        "note": "Tab moves through the six ends farthest first, Shift+Tab back; past the last it is the app's. Enter or Space looks down the focused end's axis (onViewChange), and so does a press let go on an end's cell, the web's click on its button (index.json's pointer rule). The status line says the view's word, for the title. A renderer that draws no camera takes the turn from orientation, or from the view alone, whose turn is the spec's direction for it (options.orientation), so it draws the same faces. From sokkel-tui's proposal, sections c55 and c88."
+        "note": "Tab moves through the six ends, the farthest first, and Shift+Tab moves back. After the last end, Tab is the app's. Enter or Space looks down the focused end's axis (onViewChange). A press that is released on an end's cell does the same, as the web's click on its button does (index.json's pointer rule). The status line shows the view's word, in place of the title. A renderer that draws no camera takes the turn from orientation, or from the view alone. The view's turn is the spec's direction for it (options.orientation), so the renderer draws the same faces. From sokkel-tui's proposal, sections c55 and c88."
     },
     "rendererSpecific": {
         "sokkel-ui": [

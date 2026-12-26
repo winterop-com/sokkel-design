@@ -7,10 +7,14 @@
         "sokkel-ui": {
             "state": "missing",
             "as_of": "0928268",
-            "note": "No part that takes the map's middle; an app's own press on the map needs a pointer."
+            "note": "It has no part that takes the middle of the map. An app's own press on the map needs a pointer."
         },
         "sokkel-egui": {"state": "missing", "as_of": "ed5558c", "note": "Deprecated: sokkel-egui gets no new parts."},
-        "sokkel-tui": {"state": "missing", "as_of": "86b0984", "note": "No part that takes the map's middle."},
+        "sokkel-tui": {
+            "state": "missing",
+            "as_of": "86b0984",
+            "note": "It has no part that takes the middle of the map."
+        },
         "sokkel-gpui": {"state": "built", "as_of": "42d23b6"}
     },
     "summary": "Sets a place on a map without a pointer. A cross is in the middle of the map, the reader moves the map under it, and a button takes the position under the cross. It is also the steadier way with a pointer or a finger, because nothing covers the place that is set.",
@@ -50,8 +54,8 @@
     },
     "layout": {
         "arm": {"value": 10, "note": "One arm of the cross."},
-        "open": {"value": 4, "note": "From the middle to where an arm begins."},
-        "line": {"value": 2, "note": "An arm's width; its casing is 4 wide."}
+        "open": {"value": 4, "note": "From the middle to the start of an arm."},
+        "line": {"value": 2, "note": "The width of an arm. Its casing is 4 wide."}
     },
     "states": {
         "rest": {"means": "The cross is in the middle and the button is in its corner."},
@@ -69,20 +73,20 @@
                 "radius": "radius-control",
                 "dark": {"edge": "input"}
             },
-            "hover": {"ground": "hover", "note": "Laid on card, so the map does not show through."},
+            "hover": {"ground": "hover", "note": "Drawn over card, so the map does not show through."},
             "focus": {"ring": {"color": "ring", "width": "focus-ring-width", "offset": "focus-ring-offset"}}
         }
     },
     "keyboard": [
         {
             "keys": ["Left", "Right", "Up", "Down"],
-            "does": "Moves the map under the cross, as it moves any map.",
+            "does": "Moves the map under the cross, as the arrows move any map.",
             "when": "the map has focus"
         },
-        {"keys": ["+", "-"], "does": "Goes in and out round the cross.", "when": "the map has focus"},
+        {"keys": ["+", "-"], "does": "Zooms in and out round the cross.", "when": "the map has focus"},
         {
             "keys": ["Tab"],
-            "does": "Moves from the map to the button, among the map's other controls.",
+            "does": "Moves the focus from the map to the button, among the map's other controls.",
             "when": "the map has focus"
         },
         {"keys": ["Enter", "Space"], "does": "Takes the place.", "when": "the button has focus"}
@@ -91,20 +95,20 @@
     "appText": {"label": "What taking the place does."},
     "rendererSpecific": {
         "sokkel-gpui": [
-            "Positions are latitude, longitude, as the rest of its map takes them.",
-            "The cross is on the screen only, not in a picture the map exports."
+            "A position is a latitude, then a longitude, as in the rest of its map.",
+            "The cross is on the screen only. It is not in a picture that the map exports."
         ]
     },
     "cells": {
         "pieces": {
             "cross": {
                 "rows": 1,
-                "width": "One column, the cell in the map's middle.",
-                "note": "The crosshair in the cross's ink; the casing is a blend under the line and is not drawn."
+                "width": "One column, the cell in the middle of the map.",
+                "note": "The crosshair in the cross's ink. The casing is a blend under the line, and it is not drawn."
             },
             "button": {
                 "rows": 1,
-                "note": "A map button as parts/map-layer-toggle's cells draw one, its words after the icon."
+                "note": "A map button as the cells of parts/map-layer-toggle draw one, with its words after the icon."
             }
         },
         "glyphs": ["crosshair"]

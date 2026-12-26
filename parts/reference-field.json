@@ -196,26 +196,26 @@
         "retry": {"id": "asyncSelect.retry", "en": "Try again"}
     },
     "samples": {"drop": [{"with": {"item": "wood_albedo"}, "says": "Drop to set wood_albedo"}]},
-    "appText": {"value": "The thing's name.", "label": "What the field is called, such as Cookie."},
+    "appText": {"value": "The thing's name.", "label": "The name of the field, such as Cookie."},
     "cells": {
         "rows": 1,
         "padX": 1,
-        "width": "The width its column gives it, as parts/text-field.",
+        "width": "The width that its column gives it, as parts/text-field.",
         "density": "Nothing changes: the field and every row of its list are one row.",
         "pieces": {
             "field": {
                 "rows": 1,
                 "padX": 1,
-                "note": "parts/text-field's one-row control: edge-start and edge-end at its ends in the edge's flat color for its state. The field is no stop; Clear and the pick are. A drop: a terminal has no drag between parts, so the app says what is carried over the field, which draws the dropOver paint with dashed-down at both ends, the cells form of the dashed edge, and words.drop in place of the name."
+                "note": "The one-row control of parts/text-field, with edge-start and edge-end at its ends in the edge's flat color for its state. The field is not a tab stop. Clear and the pick are tab stops. A drop: a terminal has no drag between parts, so the app tells the field which thing is carried over it. The field then draws the dropOver paint, with dashed-down at both ends (the cells form of the dashed edge) and words.drop in place of the name."
             },
-            "icon": {"width": "1 column: the thing's icon, a column before its name."},
-            "name": {"note": "Cut with the ellipsis; words.none in muted-foreground while it points at nothing."},
+            "icon": {"width": "1 column: the icon of the thing, with a column between it and the name."},
+            "name": {"note": "Cut with the ellipsis. It is words.none in muted-foreground while it points at nothing."},
             "clear": {
-                "width": "1 column, x, a column before it, while set; words.clear is said in the status line while it has focus."
+                "width": "1 column, x, with a column before it, while the field is set. The status line shows words.clear while it has the focus."
             },
             "pick": {
-                "width": "1 column, crosshair, at the end, a column before it; words.pick is said in the status line while it has focus.",
-                "note": "It opens the select's list (parts/select), the web's being the async select's: a box under the field in the select's list paints, the search on its first row (search and what is typed), a rule row, then up to 8 things a row, check at the chosen one's end and focus-mark in ring at the highlighted one's start. Typing narrows by every word typed; Up, Down, Enter, Escape."
+                "width": "1 column, crosshair, at the end, with a column before it. The status line shows words.pick while it has the focus.",
+                "note": "It opens the list of the select (parts/select), as the web opens the list of the async select. This is a box under the field in the paints of the select's list. The search is on its first row (search and the typed text), then comes a rule row, then up to 8 things, one on each row. The selected thing has check at its end, and the highlighted thing has focus-mark in ring at its start. The list narrows by every typed word. The keys are Up, Down, Enter and Escape."
             }
         },
         "glyphs": [
@@ -235,7 +235,7 @@
             "spinner",
             "rotate-cw"
         ],
-        "note": "From sokkel-tui's proposal, section c45. loadOptions (things found as typed): a terminal app answers a search between frames, so the field asks it, with what is typed and whether it is the next page, as the list opens and as the search changes (the async select's pause in typing is the app's), and lists what the app last answered, the things it takes, not narrowed again by the words. Highlighting the last thing while a next page is there asks for it, once. A note row ends the list, as the async select's note line: the spinner and words.loading while the first page loads, the spinner and words.loadingMore while the next does, words.empty with nothing to show (with options too), in muted-foreground; failed, words.failed in critical-ink with rotate-cw and words.retry at the row's end in the list's ink, the glyph alone where the words would cut the failure short (said in the status line then). A press on that row, Enter with nothing listed, or Down on the last thing asks again. The web's rule over the failure and loading-more lines is not drawn: a 1 px border is no row. The list's words are the async select's (asyncSelect.*), as sokkel-ui's ReferenceField opens an AsyncSelect. From sokkel-tui's proposal, section c78."
+        "note": "From sokkel-tui's proposal, section c45. loadOptions (things found by a search): a terminal app answers a search between frames. Thus the field asks the app when the list opens and when the search changes. It gives the app the typed text and whether it wants the next page. The pause in typing of the async select is the app's. The field lists what the app last answered, only the things that it takes, and does not narrow it again by the words. If there is a next page, the field asks for it, once, when the last thing is highlighted. A note row ends the list, as the note line of the async select. It shows the spinner and words.loading while the first page loads, and the spinner and words.loadingMore while the next page loads. With nothing to show (with options too), it shows words.empty, in muted-foreground. After a failure, it shows words.failed in critical-ink, with rotate-cw and words.retry at the row's end in the list's ink. Where the words would cut the failure short, the glyph is alone, and the status line shows the words. A press on that row, Enter with nothing listed, or Down on the last thing asks again. The web's rule over the failure and loading-more lines is not drawn, because a 1 px border is no row. The words of the list are the async select's (asyncSelect.*), because sokkel-ui's ReferenceField opens an AsyncSelect. From sokkel-tui's proposal, section c78."
     },
     "rendererSpecific": {
         "sokkel-ui": [
