@@ -186,7 +186,7 @@ The app gives every group's and command's words, and a rejection's own words.
 
 ## Where the launcher is
 
-sokkel-gpui draws it (`CommandPalette::in_page`), and sokkel-ui as of f342624 (`inPage`), where
+sokkel-gpui draws it (`CommandPalette::in_page`), and sokkel-ui as of 1c0e458 (`inPage`), where
 `onQuery` is `query` and `onQueryChange`, `onActive` is `onActiveChange`, and `startAt` is
 `defaultActive`. sokkel-egui (deprecated) and sokkel-tui do not: they are partial for it alone.
 

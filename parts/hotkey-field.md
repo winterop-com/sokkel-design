@@ -61,4 +61,4 @@ keys' names and every error.
 
 ## Where sokkel-gpui differs today
 
-As of 2416157: `recordAtStart` is missing, built in the same round.
+As of 4adaab0: built.

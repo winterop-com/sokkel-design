@@ -161,7 +161,7 @@ rest and the 3px ring only on focus (`src/rules.test.ts` fails a ring drawn at r
 prefixes are words. Every invalid control, `Field`'s and a bare primitive alike, takes its tints
 from one place (`lib/issue-edge.ts`): the edge `critical/80` at rest and `critical` on focus, the
 invalid ring (`invalid-ring`, `invalid-ring-width`) on focus only, in both schemes. `onSubmit` and
-`submitKey` are built as of f342624. Nothing is left.
+`submitKey` are built as of 1c0e458. Nothing is left.
 
 ## Where sokkel-tui differs today
 
