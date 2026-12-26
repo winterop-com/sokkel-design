@@ -13,24 +13,27 @@
         "sokkel-tui": {"state": "missing", "as_of": "86b0984", "note": "No part that takes the map's middle."},
         "sokkel-gpui": {"state": "built", "as_of": "42d23b6"}
     },
-    "summary": "Sets a place on a map without a pointer: a cross stands in the map's middle, the reader moves the map under it, and a button takes the position it stands on. With a pointer or a finger it is the steadier way too, as nothing covers the place being set.",
+    "summary": "Sets a place on a map without a pointer. A cross is in the middle of the map, the reader moves the map under it, and a button takes the position under the cross. It is also the steadier way with a pointer or a finger, because nothing covers the place that is set.",
     "sources": {},
     "anatomy": {
-        "cross": "In the middle of the map, over every layer and under the corners: four arms 10 long, 2 wide in map-selection over a casing 4 wide in card at 80 percent, both with round ends. They leave the middle open, 4 from it, so the place itself is seen. It takes no press: what is under it is pressed as if it were not there. A screen reader is not told of it.",
-        "button": "In its corner, stacked as the map's other overlays: a crosshair 16 square and the app's words, 6 apart, on card, control-sm tall, with the surface's elevation. The words are always written, not only in a tooltip, as they say what the place will be."
+        "cross": "In the middle of the map, over every layer and under the corners. It has four arms 10 long, 2 wide in map-selection over a casing 4 wide in card at 80 percent, both with round ends. They leave the middle open, 4 from it, so that the place itself can be seen. The cross takes no press: a press goes to what is under it. A screen reader does not read it.",
+        "button": "In its corner, stacked as the map's other overlays: a crosshair 16 square and the app's words, 6 apart, on card, control-sm tall, with the surface's elevation. The words are always shown, not only in a tooltip, because they tell what the place will be."
     },
     "standsOn": {"default": "card"},
     "options": {
-        "label": {"type": "text", "does": "What taking the place does, on the button, such as Moor here."},
+        "label": {
+            "type": "text",
+            "does": "The words on the button, which tell what it does with the place, such as Moor here."
+        },
         "onTake": {
             "type": "callback",
-            "does": "Called with the position in the map's middle as the button is pressed, longitude from -180 to 180. The part keeps nothing and draws no mark there: the app does, as a point of its own."
+            "does": "Called with the position in the middle of the map when the button is pressed, with a longitude from -180 to 180. The part keeps nothing and draws no mark there. The app does this, with a point of its own."
         },
         "corner": {
             "type": "text",
             "values": ["top-left", "top-right", "bottom-left", "bottom-right"],
             "default": "top-left",
-            "does": "Where the button stands."
+            "does": "The corner of the button."
         }
     },
     "sizes": {
@@ -51,9 +54,9 @@
         "line": {"value": 2, "note": "An arm's width; its casing is 4 wide."}
     },
     "states": {
-        "rest": {"means": "The cross in the middle and the button in its corner."},
-        "hover": {"means": "The pointer over the button.", "reached": "pointer over"},
-        "focus": {"means": "Keyboard focus on the button.", "reached": "Tab", "on": "keyboard"}
+        "rest": {"means": "The cross is in the middle and the button is in its corner."},
+        "hover": {"means": "The pointer is over the button.", "reached": "pointer over"},
+        "focus": {"means": "Keyboard focus is on the button.", "reached": "Tab", "on": "keyboard"}
     },
     "pieces": {
         "cross": {"rest": {"ink": "map-selection", "edge": "card/80", "note": "The edge is the casing."}},
