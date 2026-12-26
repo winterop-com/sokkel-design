@@ -5,7 +5,11 @@
     "status": "stable",
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "97f92d8"},
-        "sokkel-egui": {"state": "built", "as_of": "8bca380", "note": "These are drawn:"},
+        "sokkel-egui": {
+            "state": "built",
+            "as_of": "8bca380",
+            "note": "These are drawn: Action rows as tall as a control (a finger on a phone), 6 in, with icon and label. The icon is in the row's ink. At the end are the keys, tracked 0.1em, or a hint. Labels, separators, and destructive and disabled rows (destructive/20 under a destructive row in the dark), the accent highlight and the popup look. Start, center or end alignment, and side (MenuSide: top, bottom, left, right, inline-start, inline-end). The width of the widest row (at least the trigger and 128, at most the window less 32; width sets a minimum). The menu scrolls when it is taller than the room on its side. Check rows (MenuItem::check) and radio rows (MenuItem::checked), which leave the menu open unless close_on_click sets otherwise. While the menu has one, every row, label and submenu row is past the 28 gutter. inset on an action or a submenu row. Submenus at the row's end, with the selected value before the chevron (MenuItem::submenu). ArrowDown, ArrowUp, Enter and Space on the trigger open the menu on its first (last) row. The arrows stop at the ends. Home, End and typing move among the rows. ArrowRight and ArrowLeft go into and out of a submenu. Escape gives the focus back to the trigger. Each row is one focus stop on egui's own menu focus (proposal f45). The trigger's finger hit area belongs to the trigger. Every trigger that the library draws takes one on a phone (its buttons, and finger_hit for the triggers that its parts draw by hand). The menu is placed by the trigger as drawn (proposal f46, decision 15). A label can be inset on its own (MenuItem::label(..).inset(true), MenuItem::InsetLabel). It moves in 28, as the gutter does (story Primitives/Menus/Dropdown menu/Inset)."
+        },
         "sokkel-tui": {
             "state": "built",
             "as_of": "f137bfe",

@@ -8,12 +8,12 @@
         "sokkel-egui": {
             "state": "built",
             "as_of": "ff63c38",
-            "note": "PeriodPicker: the type's recent periods, newest first, in parts/select, count of them or the type's own number (13 days, weeks or months, 9 two-month periods, quarters or half years, 6 years), each named with its id after it in the code face, a rule, then Other period, which opens the typed input under it, 6 apart, in the code face; a typed id naming no period of the type keeps the value empty and is said by the issue mark at the input's end, the input in the critical edge with the mark's room kept; the issue answered each frame in PeriodPickerResponse::issue, None once the id reads or the input is empty (proposal f20); enabled(false) fading both, the pointer not allowed; width; its words by message id (periodPicker.*), and the periods' labels and issues from the catalog (PeriodWords)."
+            "note": "PeriodPicker shows the type's recent periods in parts/select, the newest first. It shows count of them, or the type's own number (13 days, weeks or months, 9 two-month periods, quarters or half years, 6 years). Each period is named, with its id after it in the code face. Then come a rule and Other period, which opens the typed input under it, 6 apart, in the code face. If a typed id names no period of the type, the value stays empty. The issue mark at the input's end shows the issue. The input has the critical edge, with room kept for the mark. PeriodPickerResponse::issue returns the issue in each frame, and None when the id can be read or the input is empty (proposal f20). enabled(false) fades both, and the pointer shows not allowed. It has width. Its words are by message id (periodPicker.*), and the periods' labels and issues come from the catalog (PeriodWords)."
         },
         "sokkel-tui": {
             "state": "built",
             "as_of": "f137bfe",
-            "note": "As its cells note says; the typed input's issue is said once the text is not empty (c12)."
+            "note": "It follows its cells note. The typed input's issue shows when the text is not empty (c12)."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
