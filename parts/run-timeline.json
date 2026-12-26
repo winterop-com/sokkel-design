@@ -304,6 +304,6 @@
     },
     "drift": [],
     "cells": {
-        "note": "In sixteen colors the chosen lane draws no wash, its start edge carrying the choice, so its runs keep their states' colors (colorDepth.ansi16.stateWash)."
+        "note": "In sixteen colors, the selected lane draws no wash. Its start edge shows the selection, so its runs keep the colors of their states (colorDepth.ansi16.stateWash)."
     }
 }

@@ -22,7 +22,7 @@
         ]
     },
     "anatomy": {
-        "container": "The caps in a row, 4 apart, never wrapping and never shrinking.",
+        "container": "The caps in a row, 4 apart. The row never wraps and never shrinks.",
         "cap": "One key: 20 tall and at least as wide, 4 across, its name centered. A longer name (Space, Ctrl) makes it wider.",
         "then": "words.then between two presses of a sequence, 6 from each, in the caps' ink."
     },
