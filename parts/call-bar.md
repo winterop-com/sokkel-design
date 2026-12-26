@@ -22,7 +22,7 @@ Sources: sokkel-ui `packages/core/src/components/CallBar.tsx` (`CallBar`, `CALL_
 | Piece | What it is |
 |---|---|
 | frame | As wide as its container, with the bar in the center. Docked, it is a strip on `background` with a 1px `border` rule on top, padded 12 across and 8 down |
-| bar | Its tray over a toolbar, 6 apart, with the controls 8 apart. Floating, it has the look of the popup (`popover`, a 1px `border-strong` edge, `elevation-pop`), is padded 6 and is fully round. While the tray is open, its corner is half a control and its pad |
+| bar | Its tray over a toolbar, 6 apart, with the controls 8 apart. Floating, it has the look of the popup (`popover`, a 1px `border-strong` edge, `elevation-pop`), is padded 6 and is fully round. While the tray is open, its corner is half a control plus its pad |
 | tray | While the reactions are open, the reaction bar is in the bar's own surface, over its controls. Its first reaction gets the focus. Escape or a press outside closes it |
 | control | A circle, `density.control-lg` square: a ghost button on `muted` with an icon of 16. Below 768 it is a square touch target |
 | microphone, camera | Toggles. With device lists, each is joined to its chevron as one round control |

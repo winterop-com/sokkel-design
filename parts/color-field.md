@@ -1,6 +1,6 @@
 # Color field
 
-A color typed (six or three hex digits after #, or rgb(r, g, b)) or picked, kept as #rrggbb, or as #rrggbbaa with alpha: a field with a swatch of the color at its end that opens a picker of saturation and brightness, hue, alpha with alpha, and swatches. The structured spec is [`color-field.json`](color-field.json).
+A field for a color that is typed (six or three hex digits after #, or rgb(r, g, b)) or picked. The color is kept as #rrggbb, or as #rrggbbaa with alpha. A swatch of the color is at the end of the field. It opens a picker of saturation and brightness, hue, alpha (with alpha), and swatches. The structured spec is [`color-field.json`](color-field.json).
 
 Sources: sokkel-ui `packages/core/src/components/ColorField.tsx`, `packages/core/src/lib/color-value.ts`, `packages/core/src/components/entry.tsx`.
 
@@ -8,26 +8,27 @@ Sources: sokkel-ui `packages/core/src/components/ColorField.tsx`, `packages/core
 
 | Piece | What it is |
 |---|---|
-| container | A field as the other typed fields draw it (parts/text-field's frame, label, help and issues), its placeholder #rrggbb. |
-| swatch | At the frame's end, the picker's button: a square 16 across in the color, rounded by radius-mini, ringed 1 inside in foreground at 20 percent; empty, the ring alone. With alpha, the color is laid over a checkerboard of border-strong and background squares 4 across, so a clear color shows as clear. |
-| picker | Under the frame in a popover padded 12: a column 224 wide, 12 apart, of the area, the hue strip, the alpha strip with alpha, and the swatches. |
-| area | 144 tall, rounded by radius-control: the hue at full saturation under a fade to black upward from the foot and a fade from white at the start, so across is saturation and up is brightness; its mark a dot 14 across in the color, edged 2 in background, ringed 1 in foreground at 40 percent. |
-| hue | A strip 12 tall, rounded full, through the hues around the circle; its thumb a dot 16 across in the hue at full saturation, edged as the area's mark. |
-| alpha | With alpha, between the text and the swatch: a rule 1 in input at its start, 6 before the percent typed in tabular figures, three characters wide and aligned to the end, in foreground, with a % after it in muted-foreground. Arrow keys step it by one, ten with Shift; what is not a whole percent from 0 to 100 is written back as it was once left. Disabled while the field is empty. |
-| alphaStrip | With alpha, under the hue strip: a strip 12 tall, rounded full, from clear to the color made opaque over the checkerboard; its thumb a dot 16 across in the color over the checkerboard, edged as the area's mark, said as the alpha in percent. |
-| swatches | With swatches: a grid of eight columns 6 apart of squares in each swatch's color, rounded by radius-control, ringed 1 inside in foreground at 15 percent; the one that is the value ringed 2 in foreground, offset 2 in popover. |
+| container | A field as the other typed fields draw it (the frame, label, help and issues of parts/text-field). Its placeholder is #rrggbb. |
+| swatch | The picker's button, at the end of the frame: a square 16 across in the color, rounded by radius-mini. A ring 1 wide is inside it, in foreground at 20 percent. When the field is empty, only the ring shows. With alpha, the color is laid over a checkerboard of border-strong and background squares 4 across, so a clear color shows as clear. |
+| picker | Under the frame, in a popover padded 12. It is a column 224 wide, with 12 between its pieces: the area, the hue strip, the alpha strip with alpha, and the swatches. |
+| area | 144 tall, rounded by radius-control. It shows the hue at full saturation, under a fade to black upward from the foot and a fade from white at the start. Thus across is saturation and up is brightness. Its mark is a dot 14 across in the color, edged 2 in background and ringed 1 in foreground at 40 percent. |
+| hue | A strip 12 tall, rounded full, through the hues around the circle. Its thumb is a dot 16 across in the hue at full saturation, with the same edge as the area's mark. |
+| alpha | With alpha, between the text and the swatch. A rule 1 in input is at its start, 6 before the percent. The percent is typed in tabular figures, three characters wide and aligned to the end, in foreground, with a % after it in muted-foreground. Arrow keys step it by one, or by ten with Shift. Text that is not a whole percent from 0 to 100 is written back as it was, after the percent loses the focus. It is disabled while the field is empty. |
+| alphaStrip | With alpha, under the hue strip: a strip 12 tall, rounded full. It goes from clear to the color made opaque, over the checkerboard. Its thumb is a dot 16 across in the color over the checkerboard, with the same edge as the area's mark. A screen reader reads it as the alpha in percent. |
+| swatches | With swatches: a grid of eight columns, 6 apart. Each square is in its swatch's color, rounded by radius-control, and ringed 1 inside in foreground at 15 percent. The swatch that is the value is ringed 2 in foreground, offset 2 in popover. |
 
 ## Options
 
 - `value`: The color as #rrggbb, or as #rrggbbaa with alpha, or none.
-- `onValueChange`: Called with each color typed that reads or picked, and none when emptied or when the text no longer reads.
-- `swatches`: Colors to pick with one press, each with its name.
+- `onValueChange`: Called with each color that is picked, or typed as text that reads as a color.
+  Called with none when the field is emptied, or when the text no longer reads.
+- `swatches`: Colors that one press picks, each with its name.
 - `required`: A required field has no clear button.
 - `open`: Whether the picker is open.
-- `alpha`, `false` by default: The color carries its alpha as #rrggbbaa: the input writes the hex alone with the alpha percent beside it, a color typed with an alpha (#rgba, #rrggbbaa, rgba(), rgb(r g b / a)) sets both and one typed without keeps the alpha it had, the swatch shows the color over a checkerboard, and the picker gains the alpha strip. Without it every color is #rrggbb as before.
-- `size` (`xs`, `sm`, `md`), `md` by default: The frame's height and text, as parts/vector-field's: md in a form, sm and xs in a dense row such as a property row's.
+- `alpha`, `false` by default: The color has its alpha, as #rrggbbaa. The input writes only the hex, with the alpha percent beside it. A color typed with an alpha (#rgba, #rrggbbaa, rgba(), rgb(r g b / a)) sets both. A color typed without an alpha keeps the alpha that it had. The swatch shows the color over a checkerboard, and the picker also has the alpha strip. Without `alpha`, every color is #rrggbb, as before.
+- `size` (`xs`, `sm`, `md`), `md` by default: The height and the text of the frame, as in parts/vector-field: md in a form, sm and xs in a dense row such as a property row.
 
-- `reason`: Why it cannot be used now, in the app's words: the field is shut as disabled, yet stays in the tab order as one group named by its label, and says the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.
+- `reason`: Why it cannot be used now, in the app's words. The field is shut as when it is disabled, but it stays in the tab order as one group, named by its label. A tooltip shows the reason on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as the reason of parts/button does.
 
 ## Sizes
 
@@ -38,17 +39,21 @@ Sources: sokkel-ui `packages/core/src/components/ColorField.tsx`, `packages/core
 
 ## States
 
-- rest: The color written and shown in its swatch.
-- open: The picker open under the frame.
-- unreadable: Text that is not a color: the value none, the issue said once the field is left.
-- focus: Keyboard focus on the area, the hue thumb or a swatch: the focus outline in ring, focus-ring-width wide, focus-ring-offset outside it. (sokkel-ui: `focus-visible:outline-focus outline-offset-focus outline-ring` on the area, the thumbs and the swatches, `ColorField.tsx`.)
+- rest: The color is written, and its swatch shows it.
+- open: The picker is open under the frame.
+- unreadable: The text is not a color. The value is none, and the issue shows after the field loses
+  the focus.
+- focus: Keyboard focus is on the area, the hue thumb or a swatch. The focus outline is in ring, focus-ring-width wide, focus-ring-offset outside it. (sokkel-ui: `focus-visible:outline-focus outline-offset-focus outline-ring` on the area, the thumbs and the swatches, `ColorField.tsx`.)
 
 ## Keyboard
 
 - Alt, ArrowDown (the input has focus): Opens the picker.
-- ArrowLeft, ArrowRight (the area has focus): Less or more saturation, a hundredth; with Shift, a tenth.
-- ArrowUp, ArrowDown (the area has focus): More or less brightness, a hundredth; with Shift, a tenth.
-- ArrowUp, ArrowDown (the alpha percent has focus): More or less alpha, one percent; with Shift, ten.
+- ArrowLeft, ArrowRight (the area has focus): Less or more saturation, by a hundredth. With Shift,
+  by a tenth.
+- ArrowUp, ArrowDown (the area has focus): More or less brightness, by a hundredth. With Shift, by a
+  tenth.
+- ArrowUp, ArrowDown (the alpha percent has focus): More or less alpha, by one percent. With Shift,
+  by ten.
 
 ## Words
 
@@ -64,23 +69,26 @@ Sources: sokkel-ui `packages/core/src/components/ColorField.tsx`, `packages/core
 
 ## In cells
 
-parts/text-field's frame and one-row control. Drawn bare, as a schema form's inline row draws it:
-the control's one row alone, its issue mark at its end, its label naming it in the status line
-(proposal c46).
+The frame and the one-row control of parts/text-field. The field can be drawn bare, as the inline
+row of a schema form draws it. Then it is only the one row of the control, with its issue mark at
+its end. Its label names it in the status line (proposal c46).
 
-With `alpha` the input writes the hex alone and the alpha's percent (`50%`) stands after it in
-`muted-foreground`, a column before Clear or the swatch. The swatch is the color whole, since a
-checkerboard under a color that lets it through is a mix a cell cannot draw; the percent says what
-it shows. The picker gains the alpha's row after the hue's: a swatch of the color, words.alpha and
-the percent, Left and Down a percent less, Right and Up more, PageUp and PageDown ten. A swatch
-picked keeps the alpha the value had. One row at `xs`, `sm` and `md` (proposal c62).
+With `alpha`, the input writes only the hex. The percent of the alpha (`50%`) is after it in
+`muted-foreground`, a column before Clear or the swatch. The swatch is the whole color: a
+checkerboard under a color that lets it through is a mix, and a cell cannot draw a mix. The percent
+says what the checkerboard shows.
+
+The picker also has a row for the alpha, after the row of the hue: a swatch of the color,
+words.alpha and the percent. Left and Down step a percent less, Right and Up a percent more, and
+PageUp and PageDown ten. When a swatch is picked, the value keeps the alpha that it had. The field
+is one row at `xs`, `sm` and `md` (proposal c62).
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 7532ea1: built. ColorField draws the hex input, the swatch and the picker with its swatches, alpha (eight-digit hex, the percent box, the checkerboard under the swatch, the alpha strip in the picker) and the sizes.
-- sokkel-tui, as of c350c86: built. As proposal c12 reads it: the area and the hue as rows of words
-  the arrows change (a gradient is a mix), the swatches eight to a row; Down opens the picker,
-  PageUp and PageDown step a tenth. Alpha as #rrggbbaa (c62): the percent after the hex, an alpha
-  row in the picker, the swatch drawn whole, as a checkerboard would mix colors; the sizes xs, sm
-  and md, one row each.
+- sokkel-egui, as of 7532ea1: built. ColorField draws the hex input, the swatch, the picker with its swatches, and the sizes. It draws alpha: eight-digit hex, the percent box, the checkerboard under the swatch, and the alpha strip in the picker.
+- sokkel-tui, as of c350c86: built. As proposal c12 reads it, the area and the hue are rows of words
+  that the arrows change (a gradient is a mix), and the swatches are eight to a row. Down opens the
+  picker, and PageUp and PageDown step a tenth. Alpha is #rrggbbaa (c62): the percent is after the
+  hex, and the picker has an alpha row. The swatch is drawn whole, because a checkerboard would mix
+  colors. The sizes are xs, sm and md, one row each.
 - sokkel-gpui, as of e224d77: built.
