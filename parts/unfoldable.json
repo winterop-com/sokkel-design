@@ -103,7 +103,7 @@
                 "radius": "radius-md",
                 "text": "text.sm",
                 "weight": 450,
-                "note": "In the ink of what it stands on."
+                "note": "In the ink of the surface that it is on."
             },
             "hover": {"ground": "hover"},
             "focus": {
@@ -124,11 +124,11 @@
     "appText": {
         "heading": "What the row shows.",
         "aside": "The row's facts.",
-        "summary": "What the folded part holds, in short."
+        "summary": "What the folded part has, in short."
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "The row is a native button with aria-expanded; a static row (no children, or forced) is a div.",
+            "The row is a native button with aria-expanded. A static row (no children, or forced) is a div.",
             "The chevron turns with a CSS transition."
         ]
     },
