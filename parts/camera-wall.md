@@ -72,10 +72,10 @@ asleep state, its wake and the facts, from sokkel-tui's proposal c38 (open quest
   app's picture it is a band of `terminal`. With no picture it blends into the tile, as on the web.
   Under the pointer it takes the tile's hover flat ground, because its own hover flattens to its rest.
   It is in reverse video in sixteen colors and without color.
-- **The wake's keys:** the wake is a Tab stop in place of the tile's. It is one with `onFocusChange` on the
-  wall or without it. Enter or a press wakes the camera. The status line shows its words, and its focus is the
-  ring beside each end. In a wall with `onFocusChange`, a tile that draws the app's picture keeps
-  enlarge as a stop of its own after the wake, as the web does.
+- **The wake's keys:** the wake is a Tab stop in place of the tile's. It is one with `onFocusChange` on
+  the wall or without it. Enter or a press wakes the camera. The status line shows its words, and its
+  focus is the ring beside each end. In a wall with `onFocusChange`, a tile that draws the app's picture
+  keeps enlarge as a stop of its own after the wake, as the web does.
 - **Without `onWake`:** only `moon` is in the middle, in `terminal-faint`, as `video-off` is for offline.
 - **The facts:** they are chips after the name on the foot row, a column apart, on the fact's flat ground.
   Each chip has a pad column on each side, the app's icon and a column, and the value. The name keeps its
@@ -88,18 +88,19 @@ asleep state, its wake and the facts, from sokkel-tui's proposal c38 (open quest
 - sokkel-egui: built as of cc609fb, with the asleep state, the facts and the controls. An asleep camera shows its poster (Camera::poster) at 60 percent under the wake. If it has no poster, it shows the picture that its feed draws, dimmed the same.
 - sokkel-tui, as of 83a2c31: built. It is drawn as its cells note says. The tiles are 16:9 at min, and
   the focused one is two by two from 80 columns. It draws the state and detections chips (only the count
-  if there is no room for the phrase) and the name row. It also draws enlarge, the alert and focus rings,
-  and offline's video-off. When the pointer is over the tile, the hover
-  wash (base.hover.tile's flat form over terminal) is on the tile's cells where no picture is drawn. In sixteen colors it is reverse video. Each
-  picture is given to the app. The poster of an asleep camera, and its dimming, are the app's too. Asleep with onWake, the wake is one row in the middle of the picture: a pad column, moon from
-  glyphs.json, a column, the words cut with an ellipsis, a pad column. The wake is at most nine tenths
-  of the tile, on wake's flat ground. Under the pointer it is on the tile's hover flat ground (reverse video in
-  sixteen colors and without color). It is the tile's one stop, in place of the tile's own, and Enter or
-  a press wakes the camera. Its ring is beside its ends in wake's flat ring. On a tile that draws the
-  app's picture with onFocusChange, enlarge is a Tab stop of its own after the wake. Its ring is beside
-  its three columns in the button's flat ring (reverse video without color), and its words are in the
-  status line. Without onWake, only moon is there, in terminal-faint. The facts are chips after the name
-  on the foot row. Only whole ones are drawn, and the last is removed first. A fact has the app's icon
-  where given, and its label is in the status line under the pointer (C38).
+  if there is no room for the phrase) and the name row. It also draws enlarge, the alert and focus
+  rings, and offline's video-off. When the pointer is over the tile, the hover wash (base.hover.tile's
+  flat form over terminal) is on the tile's cells where no picture is drawn. In sixteen colors it is
+  reverse video. Each picture is given to the app. The poster of an asleep camera, and its dimming, are
+  the app's too. Asleep with onWake, the wake is one row in the middle of the picture: a pad column,
+  moon from glyphs.json, a column, the words cut with an ellipsis, a pad column. The wake is at most
+  nine tenths of the tile, on wake's flat ground. Under the pointer it is on the tile's hover flat
+  ground (reverse video in sixteen colors and without color). It is the tile's one stop, in place of the
+  tile's own, and Enter or a press wakes the camera. Its ring is beside its ends in wake's flat ring. On
+  a tile that draws the app's picture with onFocusChange, enlarge is a Tab stop of its own after the
+  wake. Its ring is beside its three columns in the button's flat ring (reverse video without color),
+  and its words are in the status line. Without onWake, only moon is there, in terminal-faint. The facts
+  are chips after the name on the foot row. Only whole ones are drawn, and the last is removed first. A
+  fact has the app's icon where given, and its label is in the status line under the pointer (C38).
 - sokkel-gpui, as of e224d77: built. The video is an image that the app gives, a new one for each
   frame. If no tile is beside the lower half of the large tile, the two rows are as tall as that tile.

@@ -87,11 +87,11 @@ proposal c111).
   the picture's lower start corner, inset 8, 12 from lg or 24 from 4xl. It is on the flat ground of
   lower-third.<tone>.rest.container, padded by size and the player's width. The bar is a column of
   bar-levels' half block in the tone's mark. The kicker is a row at the eyebrow role, in capitals in the
-  tone's ink, cut with an ellipsis. The headline is bold in lower-third.base.rest.headline, balanced, and
-  at most three quarters of the player from lg. Its lengths are the player's in columns, or the canvas's
-  share on a slide (on_canvas). The card stays above the rows that the player holds at its foot (held). If
-  the app gives open, the card shows as open says. If not, it shows while the position that the app gives
-  is at or after from and before to. open_change tells the app once each time it comes and goes. With no span, it
-  always shows. The sizes sm, md and lg differ only in padding.
+  tone's ink, cut with an ellipsis. The headline is bold in lower-third.base.rest.headline, balanced,
+  and at most three quarters of the player from lg. Its lengths are the player's in columns, or the
+  canvas's share on a slide (on_canvas). The card stays above the rows that the player holds at its foot
+  (held). If the app gives open, the card shows as open says. If not, it shows while the position that
+  the app gives is at or after from and before to. open_change tells the app once each time it comes and
+  goes. With no span, it always shows. The sizes sm, md and lg differ only in padding.
 - sokkel-gpui, as of e224d77: built. gpui cannot blur a part of a window, so the ground is drawn on its
   paint alone.

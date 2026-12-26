@@ -55,11 +55,11 @@ phone, below breakpoint-md (phone 360, 390, 430; foldable 344):
 
 ## In cells
 
-There is no row between rows. The label column is `labelWidth`'s steps in columns by the rule (24, 96 px,
-is 11). There is a column before the control. The label is in the help role and `muted-foreground`,
+There is no row between rows. The label column is `labelWidth`'s steps in columns by the rule (24, 96
+px, is 11). There is a column before the control. The label is in the help role and `muted-foreground`,
 cut with an ellipsis. Scrub underlines the label with the cell's plain underline, because a dotted one
-at 60 percent has no cell form. Under the pointer the label is in `foreground`. The status line shows the hint
-(proposal c45).
+at 60 percent has no cell form. Under the pointer the label is in `foreground`. The status line shows
+the hint (proposal c45).
 
 ## Where each renderer stands
 

@@ -74,16 +74,16 @@ phone, below breakpoint-md (phone 360, 390, 430; foldable 344):
 
 ## In cells
 
-The axes share the width, a column apart. Each is a tag 3 columns wide on its axis's ground,
-because one letter centers only in an odd width. After the tag is a bare parts/number-field with no
-start edge. Below 10 columns for
-each axis, the axes wrap as on the phone, because a part in a terminal does not know the breakpoint. The
-tag scrubs its axis a step for each column, as the number field's label does (proposal c44).
+The axes share the width, a column apart. Each is a tag 3 columns wide on its axis's ground, because one
+letter centers only in an odd width. After the tag is a bare parts/number-field with no start edge.
+Below 10 columns for each axis, the axes wrap as on the phone, because a part in a terminal does not
+know the breakpoint. The tag scrubs its axis a step for each column, as the number field's label does
+(proposal c44).
 
 ## Where each renderer stands
 
 - sokkel-egui, as of 9bd58c9: built. VectorField draws two, three or four axes, each behind a tag in its axis color that scrubs it. It has the sizes, disabled and read-only, and each axis has a name for the screen reader. Below breakpoint-md the axes wrap (two side by side, three one under another, four two by two) behind tags 28 wide.
 - sokkel-tui, as of fb4d3f3: built. VectorField has 2 to 4 axes behind their tags, which wrap below 10
-  columns for each axis. Tab moves between axes, a tag scrubs, and an emptied axis keeps its number. It has
-  precision, read only and disabled.
+  columns for each axis. Tab moves between axes, a tag scrubs, and an emptied axis keeps its number. It
+  has precision, read only and disabled.
 - sokkel-gpui, as of e224d77: built.

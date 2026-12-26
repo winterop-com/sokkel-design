@@ -62,39 +62,41 @@ Sources: sokkel-ui `packages/maps/src/TrackLayer.tsx`, `packages/maps/src/layer.
 
 ## Where each renderer stands
 
-- sokkel-egui, as of bf83556: built. TrackLayer (sokkel-egui-maps) is a MapLayer kept between frames. It is
-  given the tracks as reported (set_tracks), and is given to the map's MapView::show_with. Each track has
-  TrackKind's shape (the glyph's 48-square outlines, a ring round a dot for a sensor). The shape is at size
-  (24) times track_scale with effects.scale (0.72 at zoom 3, 1 at 6, 1.25 at 11), turned to its heading. It
-  is filled in track-<affiliation> (colors override, bands by name), with a 1.25 halo in card. Under it, in
-  the web's layer order, are five effects. The first is the hostile pulse (track-hostile, 3.6 s, radius 0.8
-  to 2.1 of the size, 0.34 / 0.5 dark times crowd). The next is the glow (1.1 of the size, fading from its
-  middle, 0.24 / 0.42 dark times crowd). Then come the ripple of a track new since the layer's start (1.8 s,
-  once) and the selected track's halo, which breathes over 3.2 s in map-selection. The last is the ring 0.75
-  of the size (hover 1.25 in foreground 55% into card at 80%, selected 2 in map-selection over
-  map-selection/18). Trails are 2 wide and fade 0, 0.16, 0.5, 1 along their length at 0.9 (even 0.6 with
-  fade off), with the head on to where the track is drawn. Labels are in text.2xs on card/80, padded 4,
-  radius-mini, 0.75 of the size plus 4 right of the point. A label is left out where it would cover another
-  label or another track's symbol. The selected track's label is placed first, on card at medium weight with
-  a ring 1 in map-selection. Motion ports plotCourse and courseAt. A track coasts (60 s) along the heading,
-  settles over blend (1 s) easing out, and holds when it is drawn ahead. Any other track takes transition
-  (0.6 s), the short way round. Motion::Off (still) moves nothing, and the halo, ripple and pulse do not
-  move. cluster (radius 40, max zoom 10) gathers tracks into circles of foreground 86% into card, 12/15/18/22
-  across by count. Their ring is 2 in card or 3 in track-hostile, with the count in text.2xs medium in card
-  with tabular figures. A press on one gives its tracks' bounds to take_zoom for MapView::zoom_to. A press
-  selects a track as the map's selected one, and a selection made outside stays while the track is drawn. The
-  layer is drawn under the map's routes and markers, with labels and counts over them. Each track is placed so
-  that a MapPopup finds it by point_of.
-- sokkel-tui, as of fe1be36: built. As proposal c17 reads it and its cells note says: a track is one cell
-  with a leader for its heading. The trail is in grid-dot, and labels and clusters are chips. The glow, the
-  halo, the ripple and the trail's fade are not drawn, and a pulse is drawn still. Motion between reports is
-  as the cells note reads it (c104), in TrackMotion. The app gives each report with its clock's time
-  (report), and draws the tracks where tracks gives them at its now. It draws a frame each motion-fast until
-  they rest. A track with a speed and a heading coasts on it for at most a minute (COAST_MS). It settles onto
-  a new report over a second (BLEND_MS) and does not go back. Any other track glides over 600 ms (glide, the
-  web's transition), on the sphere. The symbol moves a cell for each step, and the leader turns with it. The
-  trail runs on through the report when the track is past it. Nothing moves with reduced motion
-  (reduced_motion), and with motion off (moving) every track glides.
+- sokkel-egui, as of bf83556: built. TrackLayer (sokkel-egui-maps) is a MapLayer kept between frames. It
+  is given the tracks as reported (set_tracks), and is given to the map's MapView::show_with. Each track
+  has TrackKind's shape (the glyph's 48-square outlines, a ring round a dot for a sensor). The shape is
+  at size (24) times track_scale with effects.scale (0.72 at zoom 3, 1 at 6, 1.25 at 11), turned to its
+  heading. It is filled in track-<affiliation> (colors override, bands by name), with a 1.25 halo in
+  card. Under it, in the web's layer order, are five effects. The first is the hostile pulse
+  (track-hostile, 3.6 s, radius 0.8 to 2.1 of the size, 0.34 / 0.5 dark times crowd). The next is the
+  glow (1.1 of the size, fading from its middle, 0.24 / 0.42 dark times crowd). Then come the ripple of
+  a track new since the layer's start (1.8 s, once) and the selected track's halo, which breathes over
+  3.2 s in map-selection. The last is the ring 0.75 of the size (hover 1.25 in foreground 55% into card
+  at 80%, selected 2 in map-selection over map-selection/18). Trails are 2 wide and fade 0, 0.16, 0.5, 1
+  along their length at 0.9 (even 0.6 with fade off), with the head on to where the track is drawn.
+  Labels are in text.2xs on card/80, padded 4, radius-mini, 0.75 of the size plus 4 right of the point.
+  A label is left out where it would cover another label or another track's symbol. The selected track's
+  label is placed first, on card at medium weight with a ring 1 in map-selection. Motion ports
+  plotCourse and courseAt. A track coasts (60 s) along the heading, settles over blend (1 s) easing out,
+  and holds when it is drawn ahead. Any other track takes transition (0.6 s), the short way round.
+  Motion::Off (still) moves nothing, and the halo, ripple and pulse do not move. cluster (radius 40, max
+  zoom 10) gathers tracks into circles of foreground 86% into card, 12/15/18/22 across by count. Their
+  ring is 2 in card or 3 in track-hostile, with the count in text.2xs medium in card with tabular
+  figures. A press on one gives its tracks' bounds to take_zoom for MapView::zoom_to. A press selects a
+  track as the map's selected one, and a selection made outside stays while the track is drawn. The
+  layer is drawn under the map's routes and markers, with labels and counts over them. Each track is
+  placed so that a MapPopup finds it by point_of.
+- sokkel-tui, as of fe1be36: built. As proposal c17 reads it and its cells note says: a track is one
+  cell with a leader for its heading. The trail is in grid-dot, and labels and clusters are chips. The
+  glow, the halo, the ripple and the trail's fade are not drawn, and a pulse is drawn still. Motion
+  between reports is as the cells note reads it (c104), in TrackMotion. The app gives each report with
+  its clock's time (report), and draws the tracks where tracks gives them at its now. It draws a frame
+  each motion-fast until they rest. A track with a speed and a heading coasts on it for at most a minute
+  (COAST_MS). It settles onto a new report over a second (BLEND_MS) and does not go back. Any other
+  track glides over 600 ms (glide, the web's transition), on the sphere. The symbol moves a cell for
+  each step, and the leader turns with it. The trail runs on through the report when the track is past
+  it. Nothing moves with reduced motion (reduced_motion), and with motion off (moving) every track
+  glides.
 - sokkel-gpui, as of e224d77: built. Clusters are gathered on the screen. Each track that is not yet taken
   gathers every other one within the radius, in the order given.
 
@@ -103,14 +105,14 @@ Sources: sokkel-ui `packages/maps/src/TrackLayer.tsx`, `packages/maps/src/layer.
 The app's clock tells the motion between reports (sokkel-tui's proposal c104). The app gives each report
 with its time, and asks where the tracks are drawn at its now. It draws a frame each `motion-fast` until
 they rest. A track with a speed and a heading coasts on it for at most `coast`, and settles onto a new
-report over `blend` without going back. Any other track glides over `transition`. Both are calculated on the
-sphere, as sokkel-ui's `plotCourse` and `follow` calculate it.
+report over `blend` without going back. Any other track glides over `transition`. Both are calculated on
+the sphere, as sokkel-ui's `plotCourse` and `follow` calculate it.
 
 A symbol moves a cell at a time, and its leader turns in its eight ways. When a track has gone past its
-report, its trail runs on through that point. With reduced motion, nothing moves except to its report. The
-app says that motion is reduced, because a terminal does not report it. Open: how a terminal app learns that
-motion is reduced. The glow, the halo, a ripple and the trail's fade are not drawn (c17). A pulse is drawn
-still.
+report, its trail runs on through that point. With reduced motion, nothing moves except to its report.
+The app says that motion is reduced, because a terminal does not report it. Open: how a terminal app
+learns that motion is reduced. The glow, the halo, a ripple and the trail's fade are not drawn (c17). A
+pulse is drawn still.
 
 In sixteen colors a selected track's ring draws no ground. Its edge shows the selection, and the map
 under it can still be read (colorDepth.ansi16.mapWash).

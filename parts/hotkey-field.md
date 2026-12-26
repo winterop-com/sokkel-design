@@ -3,8 +3,8 @@
 The keys that do something, shown as [key caps](key-caps.md) in a field. The reader records them by
 pressing them. **The field records and shows; the app decides** if the keys are allowed. If they are
 not, the app says why. For example, a letter alone would be taken from every other program, another
-thing has the keys, or the system refused them. The field has no rule of its own about which keys are allowed. The
-structured spec is [`hotkey-field.json`](hotkey-field.json).
+thing has the keys, or the system refused them. The field has no rule of its own about which keys are
+allowed. The structured spec is [`hotkey-field.json`](hotkey-field.json).
 
 It is for keys that work in every program. A browser cannot get such keys, so the part is native only:
 sokkel-gpui draws it and sokkel-ui does not.
@@ -30,8 +30,7 @@ nothing else in the window.
 The field gives each press to the app as the modifiers held, the key's name on the keyboard's layout,
 and its place. It gives the place on the keyboard only where the platform tells it. The name and the
 place differ: Ø on a Norwegian keyboard is where a US one has the semicolon. A system registers keys by
-place. The app
-answers in one of two ways:
+place. The app answers in one of two ways:
 
 - **It has them.** The recording ends, and the app shows the new keys in `value`.
 - **Why it cannot.** The field shows the answer until the recording ends, and continues to record.

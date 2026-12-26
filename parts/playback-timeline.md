@@ -59,29 +59,30 @@ Sources: sokkel-ui `packages/core/src/components/PlaybackTimeline.tsx`, `package
 
 ## Where each renderer stands
 
-- sokkel-egui, as of cc609fb: built. PlaybackTimeline is as sokkel-ui's. It is a box on card with an edge
-  in border, rounded by radius-surface. The bar is over a border rule, padded 8 across and 4 down. It has
-  Step back, Play or Pause, and Step forward as ghost IconButtons at sm, 4 apart (Play and Step forward are
-  disabled while live). The readout is in the code face at text.help (Live in good-ink, else the time shown
-  as Nov 20, 12:30:00 in foreground). At the end is the small Live button with a 6 dot before it (good and
-  breathing with the live pulse while live, faint otherwise). The button is ghost and pressed while live,
-  and outline with the Back to live tooltip otherwise. Under the bar, 12 in and 8 down, is the run
-  timeline's axis from the shared time_axis module. The strip is 32, on muted/50, rounded by radius-mini,
-  with the lines of the ticks in border. It has one bar for each bin, 80 percent of the bin's
-  width. Its height is its count as a share of the tallest bar's count. A bar is primary/55 up to the time shown and muted-foreground/30 after
-  it. Past the live edge there is a hatch in border, and the edge's line is in primary. Then comes a 32 row
-  of the ticks' labels in the code face at text.2xs in muted-foreground. A label is the day at the clock's
-  midnight, else HH:MM. The clock is that of the zone given (PlaybackTimeline::zone), and it follows a
-  change of the zone's offset inside the axis. The day is in PlaybackTimelineWords::months and day. The
-  LIVE chip is on primary, and is pinned inside the axis at either end. The playhead is a 2 line down the
-  strip with a 10 knob at its top, with a 2 edge in card. It is foreground, or good while live. It is a
-  slider in the tab order, and label (or Time shown) names it. A press or drag on the axis moves it and
-  gives it the focus. If the reader releases it within 8 of the live edge, it returns to live. With the
-  focus, ArrowLeft/ArrowDown and ArrowRight/ArrowUp move a step (a tick with Shift), and PageDown/PageUp
-  ten steps. Home goes to the start and End to live. The focus outline in ring shows under the keyboard,
-  not after a press. Playing moves the time on every 250 ms at rate. At the live edge it stops and returns
-  to live. The app keeps the time (value, None while live). The response tells where the time moved and
-  whether playing changed. The timeline holds the playing state unless the app gives it.
+- sokkel-egui, as of cc609fb: built. PlaybackTimeline is as sokkel-ui's. It is a box on card with an
+  edge in border, rounded by radius-surface. The bar is over a border rule, padded 8 across and 4 down.
+  It has Step back, Play or Pause, and Step forward as ghost IconButtons at sm, 4 apart (Play and Step
+  forward are disabled while live). The readout is in the code face at text.help (Live in good-ink, else
+  the time shown as Nov 20, 12:30:00 in foreground). At the end is the small Live button with a 6 dot
+  before it (good and breathing with the live pulse while live, faint otherwise). The button is ghost
+  and pressed while live, and outline with the Back to live tooltip otherwise. Under the bar, 12 in and
+  8 down, is the run timeline's axis from the shared time_axis module. The strip is 32, on muted/50,
+  rounded by radius-mini, with the lines of the ticks in border. It has one bar for each bin, 80 percent
+  of the bin's width. Its height is its count as a share of the tallest bar's count. A bar is primary/55
+  up to the time shown and muted-foreground/30 after it. Past the live edge there is a hatch in border,
+  and the edge's line is in primary. Then comes a 32 row of the ticks' labels in the code face at
+  text.2xs in muted-foreground. A label is the day at the clock's midnight, else HH:MM. The clock is
+  that of the zone given (PlaybackTimeline::zone), and it follows a change of the zone's offset inside
+  the axis. The day is in PlaybackTimelineWords::months and day. The LIVE chip is on primary, and is
+  pinned inside the axis at either end. The playhead is a 2 line down the strip with a 10 knob at its
+  top, with a 2 edge in card. It is foreground, or good while live. It is a slider in the tab order, and
+  label (or Time shown) names it. A press or drag on the axis moves it and gives it the focus. If the
+  reader releases it within 8 of the live edge, it returns to live. With the focus, ArrowLeft/ArrowDown
+  and ArrowRight/ArrowUp move a step (a tick with Shift), and PageDown/PageUp ten steps. Home goes to
+  the start and End to live. The focus outline in ring shows under the keyboard, not after a press.
+  Playing moves the time on every 250 ms at rate. At the live edge it stops and returns to live. The app
+  keeps the time (value, None while live). The response tells where the time moved and whether playing
+  changed. The timeline holds the playing state unless the app gives it.
 - sokkel-tui, as of 8de9263: built. As proposal c17 reads it: seven rows in a box, with the strip as two
   rows of spark-levels. The zone is an offset from UTC. Shift with an arrow moves the playhead a tick's
   step where the terminal reports it. PageUp, PageDown, Home and End are the spec's own (ten steps, the

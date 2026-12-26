@@ -36,21 +36,21 @@ Sources: sokkel-ui `packages/maps/src/MapFollow.tsx`.
 
 - sokkel-egui, as of 4b5ff68: built. MapFollow is as sokkel-ui's, and is shown each frame after
   MapView::show. The first move waits until the map has been laid out once. Then the map goes to the
-  position over 500 ms, slow at both ends, and to zoom unless it is in closer already. It eases to each new
-  position after that over duration (600), fast at first and slower to its end. The camera is held (the
-  map no longer fits its data). With reduced motion (the app's or the system's) the map moves at once. A
-  drag of the map, or the banner's button, stops the follow: show returns true and the app stops showing
-  the part. The follow ends by the button, or when the app no longer draws the part. The map then eases
-  back over 0.4 s, in and out, to what its Fit button frames (the bounds that the app gave, else the
-  markers', else the areas'). It does not do this if the reader moved it meanwhile by a drag, the wheel or
-  a zoom button. The banner is in its corner (top left by default), 12 in from the map's edges, stacked 8
-  apart under what is there before it. In the top right it is under the map's controls, and in a bottom
-  corner it is over the credits. It is card at 95% with the elevation-surface shadow, and a 1 ring in
-  map-selection outside it. It is rounded by radius-control, padded 8 before, 2 after and 2 down. Its
-  pieces are 6 apart. They are a LocateFixed icon 14 square in map-selection, words.following with the
-  name, and an icon button (words.release, a cross) control-xs square. The words are in text.xs at the
-  medium weight in card-foreground, cut with an ellipsis. Over a dark basemap in the light scheme, the
-  banner uses the dark scheme, as the map's other overlays do.
+  position over 500 ms, slow at both ends, and to zoom unless it is in closer already. It eases to each
+  new position after that over duration (600), fast at first and slower to its end. The camera is held
+  (the map no longer fits its data). With reduced motion (the app's or the system's) the map moves at
+  once. A drag of the map, or the banner's button, stops the follow: show returns true and the app stops
+  showing the part. The follow ends by the button, or when the app no longer draws the part. The map
+  then eases back over 0.4 s, in and out, to what its Fit button frames (the bounds that the app gave,
+  else the markers', else the areas'). It does not do this if the reader moved it meanwhile by a drag,
+  the wheel or a zoom button. The banner is in its corner (top left by default), 12 in from the map's
+  edges, stacked 8 apart under what is there before it. In the top right it is under the map's controls,
+  and in a bottom corner it is over the credits. It is card at 95% with the elevation-surface shadow,
+  and a 1 ring in map-selection outside it. It is rounded by radius-control, padded 8 before, 2 after
+  and 2 down. Its pieces are 6 apart. They are a LocateFixed icon 14 square in map-selection,
+  words.following with the name, and an icon button (words.release, a cross) control-xs square. The
+  words are in text.xs at the medium weight in card-foreground, cut with an ellipsis. Over a dark
+  basemap in the light scheme, the banner uses the dark scheme, as the map's other overlays do.
 - sokkel-tui, as of f137bfe: built. As proposal c17 reads it: one row, with the crosshair in
   map-selection and x for the release. The view itself is the app's.
 - sokkel-gpui, as of e224d77: built.

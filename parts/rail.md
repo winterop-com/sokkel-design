@@ -13,14 +13,12 @@ ribbon (`ribbon`), the presses that switch a sidebar beside it show the selectio
 The structured spec is [`rail.json`](rail.json).
 
 Sources: sokkel-ui `packages/core/src/components/Rail.tsx` (`Rail`, `RailProps`, `RailGroup`,
-`RailEntry`, `RailWords`/`RAIL_WORDS`, `rowClass`, `iconClass`, `HEAD_BUTTON`, `Strip`,
-`GroupRule`, `COLLAPSED_WIDTH`, `RailParent`, `WithMenu`, `MENU_FADE`), `row-menu.tsx` (the
-menu's items, shared with `Tree`),
-`ResizeHandle.tsx` (the edge), `GroupLabel.tsx` (the group title), `Count.tsx` (a count over an
+`RailEntry`, `RailWords`/`RAIL_WORDS`, `rowClass`, `iconClass`, `HEAD_BUTTON`, `Strip`, `GroupRule`,
+`COLLAPSED_WIDTH`, `RailParent`, `WithMenu`, `MENU_FADE`), `row-menu.tsx` (the menu's items, shared with
+`Tree`), `ResizeHandle.tsx` (the edge), `GroupLabel.tsx` (the group title), `Count.tsx` (a count over an
 icon), `RailDrops.tsx` (reordering), `shell-context.ts` (`ShellDrawer`, `ShellRailMode`,
-`ShellFootCell`, `ShellDesktop`), `Shell.tsx` (the drawer and the foot row),
-`hooks/use-panel-size.ts`. sokkel-egui: `crates/core/src/widgets/frame.rs` (`Rail`, `RailGroup`,
-`RailEntry`).
+`ShellFootCell`, `ShellDesktop`), `Shell.tsx` (the drawer and the foot row), `hooks/use-panel-size.ts`.
+sokkel-egui: `crates/core/src/widgets/frame.rs` (`Rail`, `RailGroup`, `RailEntry`).
 
 ## Anatomy
 
@@ -44,10 +42,9 @@ icon), `RailDrops.tsx` (reordering), `shell-context.ts` (`ShellDrawer`, `ShellRa
 | scroll fade | For a narrow column (collapsed, or a strip with or without labels) whose places are taller than it. It scrolls by wheel, touch and keyboard, never sideways. No scroll bar takes its width, and each entry keeps its width. Its top edge fades out while there is more above, and its bottom edge while there is more below. Each fade grows in as the column leaves that end. A place reached by keyboard scrolls clear of the fades. The fade is a mask, with no color of its own. The expanded rail keeps the platform's scroll bar |
 | strip account | The account (`AccountMenu`) in a strip's foot, with or without labels. It has its compact face: only the avatar, centered on a square tile as large as the strip's other foot controls. The library's tooltip shows the person's name. Its menu opens beside the strip, level with its foot. It takes this from the strip (`RailStripFoot`), whatever `collapsed` says |
 
-The places are data (`RailGroup`: `{ id, title?, titleStyle?, entries, onReorder? }`; `RailEntry`:
-`{ id, label, description?, icon?, openIcon?, href?, active?, count?, unread?, dot?, keywords?,
-entries?, drop? }`),
-the same on every target. The command palette lists them too (`placeCommands`).
+The places are data (`RailGroup`: `{ id, title?, titleStyle?, entries, onReorder? }`; `RailEntry`: `{
+id, label, description?, icon?, openIcon?, href?, active?, count?, unread?, dot?, keywords?, entries?,
+drop? }`), the same on every target. The command palette lists them too (`placeCommands`).
 
 ## Options
 
@@ -114,8 +111,8 @@ a screen reader. Without the attribute, that person would not know where they ar
 attribute tells the place as its platform tells the current one.
 
 Use it for a rail whose presses fold a column beside it. Do not use it for a rail of places. Also do not
-use it for one with a press or two beside its places, where the place shown is the selection. Any variant takes it, but
-an editor's ribbon is most often a strip without labels.
+use it for one with a press or two beside its places, where the place shown is the selection. Any
+variant takes it, but an editor's ribbon is most often a strip without labels.
 
 ## Sizes
 
@@ -146,9 +143,9 @@ These are fixed at both densities:
 - **Flyout and tooltip:** a flyout is at least 176 wide. It is 12 beside a collapsed rail or a strip
   without labels, and 8 beside a labeled strip. A tooltip is the library's one (`parts/tooltip`), 8 away.
 
-The width eases over `motion-base` (200 ms) as far as motion allows. Meanwhile, the content of the rail does
-not move. It is laid out at the expanded width, and the edge passes over it. The icons replace it when the
-rail is as narrow as they are. The mark and each icon are at the same place in both states.
+The width eases over `motion-base` (200 ms) as far as motion allows. Meanwhile, the content of the rail
+does not move. It is laid out at the expanded width, and the edge passes over it. The icons replace it
+when the rail is as narrow as they are. The mark and each icon are at the same place in both states.
 
 A narrow column that scrolls fades 40 at each edge (at most 12 percent of its height). Each fade is full
 when the column is 96 from that end. When a place reached by keyboard scrolls into view, the column keeps
@@ -220,32 +217,34 @@ label, description and keyword, and the title of a body.
 
 A terminal draws the four options of an app's own list as the cells note says:
 
-- **A sentence title:** as written, in muted ink, from the entries' icon column. A caps title starts in the
-  same column.
-- **An open icon:** in the icon's column of an unfolded parent, with no chevron. On a parent with a page of
-  its own, that column is a stop of its own after the row. The status line shows the parent's label and
-  what Enter does to it in words. These are `foldingRail.unfold` (Unfold) while folded and
+- **A sentence title:** as written, in muted ink, from the entries' icon column. A caps title starts in
+  the same column.
+- **An open icon:** in the icon's column of an unfolded parent, with no chevron. On a parent with a page
+  of its own, that column is a stop of its own after the row. The status line shows the parent's label
+  and what Enter does to it in words. These are `foldingRail.unfold` (Unfold) while folded and
   `foldingRail.fold` (Fold) while open. The reason is that a chevron glyph alone tells a symbol, not a
   state (sokkel-tui's proposal c116).
 - **The active entry:** on its wash, with no bar glyph.
-- **An entry's menu:** from its more button (the ellipsis in the row's last three columns), a Tab stop after
-  the entry. It shows while the row has focus, hover or its menu open. Enter, Space or Down opens the menu
-  under the row. The right button of a terminal is the terminal's own, so there is no right-click menu in
-  cells. The more button is the way to the menu, as in parts/tree's cells.
+- **An entry's menu:** from its more button (the ellipsis in the row's last three columns), a Tab stop
+  after the entry. It shows while the row has focus, hover or its menu open. Enter, Space or Down opens
+  the menu under the row. The right button of a terminal is the terminal's own, so there is no
+  right-click menu in cells. The more button is the way to the menu, as in parts/tree's cells.
 
 In a ribbon, a press while active takes the cells of the active entry in its form, and no place is marked.
 
 ## Where sokkel-egui differs today
 
-As of ed5558c, two things are not built. The content of the rail does not stay still while its width eases.
-With `trafficLights`, the mark is not the toggle, and the rail is not centered under the window's buttons.
+As of ed5558c, two things are not built. The content of the rail does not stay still while its width
+eases. With `trafficLights`, the mark is not the toggle, and the rail is not centered under the window's
+buttons.
 
 As of 82ee4f5, built. For collapseWith there is Rail::collapse_with(RailCollapse::Mark). The mark
-toggles in both states, and the drawer and a rail with no mark keep the head's control. A parent that is or holds
-the active entry starts unfolded, and one that the active entry later moves to or into unfolds. A
-described entry takes the line heights of its label and description from the tokens (body and text.help),
-as describedEntry says. A group's title line takes the line height of text-xs, and the collapsed rail
-centers its rule in that line. The tasks and analytics rails match web shots at 0.38.3 to the pixel.
+toggles in both states, and the drawer and a rail with no mark keep the head's control. A parent that is
+or holds the active entry starts unfolded, and one that the active entry later moves to or into unfolds.
+A described entry takes the line heights of its label and description from the tokens (body and
+text.help), as describedEntry says. A group's title line takes the line height of text-xs, and the
+collapsed rail centers its rule in that line. The tasks and analytics rails match web shots at 0.38.3 to
+the pixel.
 
 Built since (to ebf2a56): unread dots, a collapsed parent's flyout, resizing by the end edge, the strip,
 and reordering by drag and Alt+arrows. A pressed entry has the accent on its icon alone in the expanded
@@ -274,9 +273,9 @@ labels does the same, as of 53abe43. The shell's rail mode narrows the rail (Rai
 mark widens it for the reader. The shell also takes the places of the phone's tab bar from the rail
 (PhoneNav::Tabs, patterns/shell).
 
-Built since (to ed5558c): the ribbon as Rail::ribbon. Built since (to 82ee4f5): markHref as Rail::home, with
-the head's mark and name and a strip's tile as one link home. For expanded and onExpandedChange there is
-Rail::expanded, which the app keeps.
+Built since (to ed5558c): the ribbon as Rail::ribbon. Built since (to 82ee4f5): markHref as Rail::home,
+with the head's mark and name and a strip's tile as one link home. For expanded and onExpandedChange
+there is Rail::expanded, which the app keeps.
 
 - **Scroll fade:** as of ed5558c, not built. The places scroll in a vertical egui ScrollArea (never
   sideways), with the scroll bar that the app's egui style draws and no edge fade.
@@ -293,8 +292,8 @@ With the pin at 1b8d8e7, the four options of the app's own list are built:
   says (its proposal c116).
 - A parent's open icon (`RailEntry::open_icon`), with its fold button on a parent with a page of its own
   (`RailEntry::own_page`, `ShellApp::fold`).
-- An entry's menu from its more button (`RailEntry::actions`, `ShellApp::rail_action`, `rail.actions`), with
-  no right-click.
+- An entry's menu from its more button (`RailEntry::actions`, `ShellApp::rail_action`, `rail.actions`),
+  with no right-click.
 - The wash alone (`RailActiveStyle::Wash`).
 
 With these came the rows' hover ground, the holding parent, and ArrowRight and ArrowLeft to fold a parent.

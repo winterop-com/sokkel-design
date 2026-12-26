@@ -74,28 +74,28 @@ proposal c76).
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 586f905: built. The app keeps MapArea between frames. Its button (square-dashed for a
-  box, circle-dashed for a circle) is among the map's control buttons, by default at the top right. It is
-  pressed while drawing, and words.draw is its name and tooltip. With button(false) it is left out. An app
-  that keeps active and area sets those fields. default_active and default_area start them, and the
-  toggled and changed of MapAreaResponse are onActiveChange and onAreaChange. While drawing, a drag on the
-  map draws a box corner to corner or a circle from its center, when it has gone 4. The map does not move
-  (from the frame after drawing turns on, proposal f11), and the pointer is a crosshair. When an area is
-  drawn, drawing ends. Enter draws one in the middle of the view and Escape stops. These keys work while no
-  control has the keyboard, because the map never gets the focus (proposal f10). The area is washed in
-  map-selection at 12 percent. Its edge is 2 in map-selection over a 4 casing in card at 80 percent, and a
-  circle has 64 steps. The handles are 14 square on card with a 2 edge in map-selection and
-  elevation-surface (a box's corners radius-mini, the others round). The words name them, and they are
-  hidden while drawing. The shape of the pointer shows how each one moves. After a drag on a handle, the
-  app gets the area when the handle is released. A handle with the focus moves 4 for each press of an
-  arrow (24 with Shift), and Delete or Backspace clears the area.
-- sokkel-tui, as of fe1be36: built. It is as its cells note reads it (c76). The button is a map button with
-  square-dashed or circle-dashed, pressed while drawing. Its drawing ground is in reverse video in sixteen
-  colors. The edge is a heavy line in map-selection: a box in the heavy box glyphs, and a circle's 64 steps
-  through cells, with no casing. The inside has its flat ground, but not in sixteen colors and not without
-  color. The handles are swatch and status-dot, and the focus is the ring's glyphs beside them. An arrow
-  moves a handle a cell, and the larger step is three columns and two rows. Enter draws in the middle. A
-  drag draws when it leaves its cell.
+- sokkel-egui, as of 586f905: built. The app keeps MapArea between frames. Its button (square-dashed for
+  a box, circle-dashed for a circle) is among the map's control buttons, by default at the top right. It
+  is pressed while drawing, and words.draw is its name and tooltip. With button(false) it is left out.
+  An app that keeps active and area sets those fields. default_active and default_area start them, and
+  the toggled and changed of MapAreaResponse are onActiveChange and onAreaChange. While drawing, a drag
+  on the map draws a box corner to corner or a circle from its center, when it has gone 4. The map does
+  not move (from the frame after drawing turns on, proposal f11), and the pointer is a crosshair. When
+  an area is drawn, drawing ends. Enter draws one in the middle of the view and Escape stops. These keys
+  work while no control has the keyboard, because the map never gets the focus (proposal f10). The area
+  is washed in map-selection at 12 percent. Its edge is 2 in map-selection over a 4 casing in card at 80
+  percent, and a circle has 64 steps. The handles are 14 square on card with a 2 edge in map-selection
+  and elevation-surface (a box's corners radius-mini, the others round). The words name them, and they
+  are hidden while drawing. The shape of the pointer shows how each one moves. After a drag on a handle,
+  the app gets the area when the handle is released. A handle with the focus moves 4 for each press of
+  an arrow (24 with Shift), and Delete or Backspace clears the area.
+- sokkel-tui, as of fe1be36: built. It is as its cells note reads it (c76). The button is a map button
+  with square-dashed or circle-dashed, pressed while drawing. Its drawing ground is in reverse video in
+  sixteen colors. The edge is a heavy line in map-selection: a box in the heavy box glyphs, and a
+  circle's 64 steps through cells, with no casing. The inside has its flat ground, but not in sixteen
+  colors and not without color. The handles are swatch and status-dot, and the focus is the ring's
+  glyphs beside them. An arrow moves a handle a cell, and the larger step is three columns and two rows.
+  Enter draws in the middle. A drag draws when it leaves its cell.
 - sokkel-gpui, as of e224d77: built. The map is a small one of the crate's own (Web Mercator, raster
   tiles or outlines), because gpui has no map engine. A box goes the shorter way round the earth, so none
   is wider than half of the earth.

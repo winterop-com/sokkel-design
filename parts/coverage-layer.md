@@ -40,8 +40,8 @@ Sources: sokkel-ui `packages/maps/src/CoverageLayer.tsx`, `packages/maps/src/geo
 
 Each tone is a variant (friend, hostile, neutral, unknown, pending, primary). Thus a renderer that
 cannot blend reads each tone's wash in its flat form, keyed `coverage-layer.<tone>.rest.container`. The
-form has the nearest band (the tone at 28) and the edge (at 55). The paints of a plain cone are `pieces.cone` and
-`pieces.edge` (sokkel-tui's proposal c115).
+form has the nearest band (the tone at 28) and the edge (at 55). The paints of a plain cone are
+`pieces.cone` and `pieces.edge` (sokkel-tui's proposal c115).
 
 ## Where each renderer stands
 
