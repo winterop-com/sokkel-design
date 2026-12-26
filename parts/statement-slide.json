@@ -54,14 +54,14 @@
     "words": {},
     "messages": {},
     "cells": {
-        "width": "The stage and its canvas as parts/slide's cells read them.",
+        "width": "The stage and its canvas, as the cells of parts/slide read them.",
         "pieces": {
-            "container": {"note": "Its pieces centered both ways, 16 px apart (a row on most stages)."},
+            "container": {"note": "Its pieces are centered both ways, 16 px apart (a row on most stages)."},
             "figure": {
-                "note": "glyphs.json's figure-glyphs: each character three rows tall and three columns wide, a column between characters, in the statistic role and statement-slide.base.rest.figure's ink, centered. A figure holding a character the font lacks, one wider than the frame, and any figure in ASCII is its words on one row in the same ink, bold."
+                "note": "glyphs.json's figure-glyphs: each character is three rows tall and three columns wide, with a column between characters. It is in the statistic role and the ink of statement-slide.base.rest.figure, centered. If the font does not have one of its characters, or if it is wider than the frame, the figure is its words on one row in the same ink, bold. In ASCII, it is always its words on one row."
             },
             "statement": {
-                "note": "Bold alone (600) and under a figure (500, bold too in a cell), in statement-slide.base.rest.statement, balanced over four fifths of the frame, centered."
+                "note": "Bold alone (600) and under a figure (500, also bold in a cell). It is in statement-slide.base.rest.statement, balanced over four fifths of the frame, centered."
             },
             "detail": {
                 "note": "The page role, plain, in statement-slide.base.rest.detail, wrapped to three quarters of the frame, centered."
