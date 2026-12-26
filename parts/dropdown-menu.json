@@ -5,15 +5,11 @@
     "status": "stable",
     "renderers": {
         "sokkel-ui": {"state": "built", "as_of": "97f92d8"},
-        "sokkel-egui": {
-            "state": "built",
-            "as_of": "8bca380",
-            "note": "Drawn: action rows a control tall (a finger on a phone), 6 in, icon and label, the icon in the row's ink, keys tracked 0.1em or a hint at the end, labels, separators, destructive and disabled rows (destructive/20 under a destructive row in the dark), the accent highlight, the popup look, start, center or end alignment, side (MenuSide: top, bottom, left, right, inline-start, inline-end), as wide as its widest row (at least the trigger and 128, at most the window less 32; width sets a least), scrolling past the room on its side; check rows (MenuItem::check) and radio rows (MenuItem::checked) that leave the menu open unless close_on_click says otherwise, every row, label and submenu row past the 28 gutter while the menu holds one, inset on an action or a submenu row, and submenus at the row's end with the chosen value before the chevron (MenuItem::submenu). The keys: ArrowDown, ArrowUp, Enter and Space on the trigger open it on its first (last) row, the arrows stop at the ends, Home, End and typing move among the rows, ArrowRight and ArrowLeft go into and out of a submenu, and Escape gives the focus back to the trigger, each row one focus stop on egui's own menu focus (proposal f45). The trigger's finger hit area is the trigger's: every trigger the library draws takes one on a phone (its buttons, and finger_hit for the ones its parts draw by hand), and the menu stands by the trigger as drawn (proposal f46, decision 15). A label inset on its own (MenuItem::label(..).inset(true), MenuItem::InsetLabel), stepped in 28 as the gutter does (story Primitives/Menus/Dropdown menu/Inset)."
-        },
+        "sokkel-egui": {"state": "built", "as_of": "8bca380", "note": "These are drawn:"},
         "sokkel-tui": {
             "state": "built",
             "as_of": "f137bfe",
-            "note": "Radio rows by status-dot, inset rows and labels, align, scrolling past the window, one level of submenu opened by the pointer too (c14). side is not read: as its cells note says, a menu opens under its trigger, else over it."
+            "note": "Radio rows by status-dot, inset rows and labels, align, scrolling past the window. It has one level of submenu, which the pointer opens too (c14). side is not read: as its cells note says, a menu opens under its trigger, else over it."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
@@ -311,7 +307,7 @@
             "Base UI's Menu, fetched after the page is drawn (deferred-menu, menu-engine): until it is here the trigger is a stand-in that looks and reads the same, and a press, ArrowDown or ArrowUp on it opens the menu once it arrives.",
             "The menu and its submenus stop at their ends (Base UI's loopFocus off), as every list of choices does.",
             "The menu is a portal on layer-popover, and moves to the other side of the trigger when there is no room.",
-            "A submenu also opens under a resting pointer.",
+            "A submenu also opens when the pointer rests on its row.",
             "Focus goes back to the trigger after a keyboard close and nowhere after a pointer close (returnFocusOnKeyboard).",
             "Check and radio rows keep the menu open (Base UI's closeOnClick is off for them); an action closes it.",
             "AccountMenu and NavBar draw their menus with Base UI's Menu at once, in the same popup look (lib/popup), their rows density.control tall in the same highlight, stopping at the ends.",
