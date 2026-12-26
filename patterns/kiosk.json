@@ -17,7 +17,7 @@
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
-    "summary": "The frame of a wall or kiosk view, for a screen on a wall with nobody at a keyboard: no rail and no top bar, only a head (the mark, the title, quiet actions and a large clock), a row of counters, the stage with an aside beside it, and a strip along the bottom. It fills the height it is given on the app's background and the stage takes all the room the rest leaves. In a narrow room everything stacks and the frame scrolls down, never sideways; in a short room the strip stays in sight at the frame's bottom while the rest scrolls behind it.",
+    "summary": "The frame of a wall or kiosk view, for a screen on a wall with nobody at a keyboard. It has no rail and no top bar. It has a head (the mark, the title, quiet actions and a large clock) and a row of counters. Under these are the stage with an aside beside it, and a strip along the bottom. It fills the height that it is given on the app's background, and the stage takes all the room that the rest leaves. In a narrow room, everything stacks and the frame scrolls down, never sideways. In a short room, the strip stays in sight at the frame's bottom while the rest scrolls behind it.",
     "sources": {
         "sokkel-ui": ["packages/core/src/components/Kiosk.tsx"],
         "sokkel-gpui": [
@@ -26,16 +26,16 @@
         ]
     },
     "anatomy": {
-        "frame": "The whole height it is given, on background in foreground; inside it, an inner column padded 12 holds the pieces 12 apart, 16 and 16 from a room 768 wide, and grows to the frame's height. What does not fit scrolls down inside it, behind the foot; nothing scrolls sideways. A region named by label.",
-        "head": "One row, centered, 12 apart, wrapping onto more lines 4 apart: the mark, the title taking the room left, then the actions and the clock at its end.",
+        "frame": "The whole height that it is given, on background in foreground. Inside it, an inner column padded 12 has the pieces 12 apart. From a room 768 wide, these are 16 and 16. The column grows to the frame's height. Content that does not fit scrolls down inside the frame, behind the foot. Nothing scrolls sideways. The frame is a region named by label.",
+        "head": "One row, centered, 12 apart, which wraps onto more lines 4 apart. It has the mark, the title, which takes the room left, then the actions and the clock at its end.",
         "mark": "With mark: the app's mark before the title, at its own size.",
-        "title": "What the wall shows: the page's heading, text.page-title, cut to one line.",
+        "title": "What the wall shows. It is the page's heading, text.page-title, cut to one line.",
         "actions": "With actions: quiet buttons before the clock, 4 apart, in muted-foreground.",
-        "clock": "With clock: the time in tabular figures, never wrapping: text.page at 500 (sokkel-ui's font-semibold) below 768 of the room, text.statistic from it, at its own 500.",
-        "figures": "With figures: a row of counters (parts/stat), 12 apart: as many equal columns as fit with none narrower than 144, each row filled to its ends, one column where the room is narrower.",
-        "stage": "All the room the rest leaves, never under 288 tall; what is put on it, such as a map, fills it edge to edge.",
-        "aside": "With aside: from 768 of the room, a column beside the stage at its end, 256, 320 or 384 wide and as tall as the stage, scrolling by itself; below it, under the stage at its own height.",
-        "foot": "With foot: a strip along the bottom, such as an alert ticker (parts/alert-ticker), never shrinking. It stays in sight: in a room too short for the frame it is held at the frame's bottom, on the frame's ground over the gap before it and the padding under it, while the rest scrolls behind it; where everything fits it stands where it would anyway, so nothing moves."
+        "clock": "With clock: the time in tabular figures, which never wraps. It is text.page at 500 (sokkel-ui's font-semibold) below 768 of the room, and text.statistic from it, at its own 500.",
+        "figures": "With figures: a row of counters (parts/stat), 12 apart. It has as many equal columns as fit with none narrower than 144, and each row is filled to its ends. If the room is narrower, there is one column.",
+        "stage": "All the room that the rest leaves, never under 288 tall. The content that the app puts on it, such as a map, fills it edge to edge.",
+        "aside": "With aside: from 768 of the room, a column beside the stage at its end, 256, 320 or 384 wide and as tall as the stage. It scrolls by itself. Below 768, it is under the stage at its own height.",
+        "foot": "With foot: a strip along the bottom, such as an alert ticker (parts/alert-ticker), which never shrinks. It stays in sight. If the room is too short for the frame, the strip stays at the frame's bottom while the rest scrolls behind it. The frame's ground is then over the gap before it and the padding under it. If everything fits, the strip is in its usual place, so nothing moves."
     },
     "standsOn": {"default": "background"},
     "options": {
@@ -47,8 +47,8 @@
             "type": "node",
             "does": "A row of counters under the head, each a stat. A renderer may take the stats themselves rather than a node and lay them out as the anatomy says: the tiles a reader sees are the same, and what is not a stat goes on the stage, the aside or the foot (open questions, decision 15), or in a row the renderer takes beside the stats, as wide as the frame."
         },
-        "children": {"type": "node", "does": "The stage: what fills the room left, such as a map."},
-        "aside": {"type": "node", "does": "Beside the stage in a wide room, under it in a narrow one."},
+        "children": {"type": "node", "does": "The stage: the content that fills the room left, such as a map."},
+        "aside": {"type": "node", "does": "Beside the stage in a wide room, and under it in a narrow one."},
         "asideWidth": {
             "values": ["sm", "md", "lg"],
             "default": "md",
@@ -56,22 +56,22 @@
         },
         "foot": {
             "type": "node",
-            "does": "A strip along the bottom, such as an alert ticker, in sight while the rest of the frame scrolls."
+            "does": "A strip along the bottom, such as an alert ticker. It is in sight while the rest of the frame scrolls."
         },
         "scale": {
             "values": ["page", "room"],
             "default": "page",
-            "does": "room sizes the page's root type, and every size and space in rem with it, to the screen while the kiosk is shown: 20 at 1920 by 1080 and 40 at 3840 by 2160, the smaller of the width's and the height's share, never under the browser's own size; page leaves the type as the page has it. In cells a cell's size is the reader's terminal's font, so room is drawn as page (the cells note; sokkel-tui's proposal c41, open questions, decision 14)."
+            "does": "room sizes the page's root type to the screen while the kiosk is shown. Every size and space in rem changes with it. It is 20 at 1920 by 1080 and 40 at 3840 by 2160. It takes the smaller of the width's and the height's share, and is never under the browser's own size. page leaves the type as the page has it. In cells, a cell's size is the font of the reader's terminal, so room is drawn as page (the cells note; sokkel-tui's proposal c41, open questions, decision 14)."
         },
         "label": {"type": "text", "does": "Names the region for a screen reader."}
     },
     "sizes": {
-        "frame": {"padX": 12, "padY": 12, "gap": 12, "note": "16, 16 and 16 from a room 768 wide."},
+        "frame": {"padX": 12, "padY": 12, "gap": 12, "note": "They are 16, 16 and 16 from a room 768 wide."},
         "head": {"gap": 12, "text": "text.page-title"},
         "actions": {"gap": 4},
         "clock": {
             "text": "text.statistic",
-            "note": "text.page at 500 (sokkel-ui's font-semibold) below 768 of the room."
+            "note": "It is text.page at 500 (sokkel-ui's font-semibold) below 768 of the room."
         },
         "figures": {"gap": 12}
     },
@@ -88,9 +88,11 @@
         "headRowGap": 4
     },
     "states": {
-        "rest": {"means": "The frame drawn in a wide room: the aside beside the stage, the frame as tall as its room."},
+        "rest": {
+            "means": "The frame drawn in a wide room. The aside is beside the stage, and the frame is as tall as its room."
+        },
         "stacked": {
-            "means": "Everything in one column, the frame scrolling down.",
+            "means": "Everything is in one column, and the frame scrolls down.",
             "reached": "the room narrower than 768"
         }
     },
@@ -158,15 +160,15 @@
     "keyboard": [
         {
             "keys": ["Tab"],
-            "does": "Moves through the actions, then whatever the stage, the aside and the foot hold, in the order the app names its stops."
+            "does": "Moves through the actions, then the stops in the stage, the aside and the foot, in the order in which the app names its stops."
         },
         {
             "keys": ["PageUp", "PageDown"],
-            "does": "Where the focused stop does not take the key, scrolls a page up or down: the aside while the focus is in it beside the stage, otherwise the frame, and the aside beside the stage while the frame fits its room. Nobody points at a wall, so the frame scrolls without a wheel."
+            "does": "If the focused stop does not take the key, scrolls a page up or down. It scrolls the aside while the focus is in it beside the stage, and otherwise the frame. While the frame fits its room, it scrolls the aside beside the stage. Nobody points at a wall, so the frame scrolls without a wheel."
         },
         {
             "keys": ["Home", "End"],
-            "does": "Where the focused stop does not take the key, scrolls the same to its top or its end."
+            "does": "If the focused stop does not take the key, scrolls the same to its top or its end."
         }
     ],
     "words": {},
@@ -177,7 +179,7 @@
             "The stage's content is laid over the stage's box (absolute, inset 0) as a column whose children each take the room, so a map needs no height of its own.",
             "The frame is h-full: its parent gives it a height, such as h-svh for a whole screen.",
             "The foot is sticky at the bottom of the frame's scroller, on bg-background, reaching over the gap before it and the padding under it (negative margins given back as padding, at 12 and 16 from @3xl), so nothing moves where everything fits.",
-            "useWakeLock(active) keeps the screen awake while the page is in view, and answers whether the browser lets it; the app calls it beside the kiosk."
+            "useWakeLock(active) keeps the screen awake while the page is in view. It tells the app whether the browser permits it. The app calls it beside the kiosk."
         ],
         "sokkel-egui": [
             "figures takes Stat values (Vec<Stat>) and draws each as a tile through StatTiles, in the anatomy's columns; the pressed one comes back as KioskResponse.figure."

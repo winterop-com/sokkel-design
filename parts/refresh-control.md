@@ -1,9 +1,13 @@
 # Refresh control
 
-Refreshing a dashboard. It shows when the dashboard last refreshed, then one bordered group: a
-button that refreshes now and turns while it does, a pause that holds refreshing by itself without
-losing the interval, and a menu choosing how often it refreshes by itself. The structured spec is
-[`refresh-control.json`](refresh-control.json).
+The control that refreshes a dashboard. It shows when the dashboard last refreshed, then one group
+with a border. The group has:
+
+- a button that refreshes now, and turns during the refresh
+- a pause that stops automatic refreshes and keeps the interval
+- a menu that sets how often the dashboard refreshes by itself.
+
+The structured spec is [`refresh-control.json`](refresh-control.json).
 
 Sources: sokkel-ui `packages/core/src/components/dashboard/TimeRange.tsx` (`RefreshControl`,
 `RefreshWords`), `TimeRange.shared.ts` (`REFRESH_INTERVALS`, `REFRESH_WORDS`, `refreshInterval`),
@@ -16,19 +20,20 @@ Sources: sokkel-ui `packages/core/src/components/dashboard/TimeRange.tsx` (`Refr
 | control | The updated words, then the group, 8 apart |
 | updated | `text.xs`, `muted-foreground`; hidden below sm (640) |
 | group | A 1px `border` edge at `radius-control` round ghost sm buttons |
-| refresh | refresh-cw alone, named `words.refresh`; turns while refreshing |
-| pause | With `onPausedChange` and an interval set: pause or play, a `border` rule before it, pressed while paused |
-| interval | Named `words.every`: Off, or the interval (10s, 5m) in tabular figures, a chevron in `muted-foreground`, 8 across, a `border` rule before it; `muted-foreground` while paused |
-| menu | parts/dropdown-menu at the button's end, 144 wide, the intervals as radio items; a choice closes it |
+| refresh | refresh-cw alone, named `words.refresh`. It turns while refreshing |
+| pause | With `onPausedChange` and an interval set: pause or play, with a `border` rule before it. It is pressed while paused |
+| interval | Named `words.every`: Off, or the interval (10s, 5m) in tabular figures, with a chevron in `muted-foreground`. It is padded 8 across, with a `border` rule before it. It is `muted-foreground` while paused |
+| menu | parts/dropdown-menu at the button's end, 144 wide, with the intervals as radio items. A choice closes it |
 
 ## Options
 
 `onRefresh`, `refreshing`, `interval` (seconds, 0 never), `onIntervalChange`, `intervals` (0, 10,
 30, 60 and 300 by default), `paused` with `onPausedChange`, `updated`, `words`.
 
-`useRefresh(run, { interval, paused })` runs the app's refresh on the interval and pause the
-control sets: one at a time, never while the page is hidden, at once when the page shows again if
-one fell due, and gives `refresh`, `refreshing` and `updated`.
+`useRefresh(run, { interval, paused })` runs the app's refresh on the interval and pause that the
+control sets. It runs one refresh at a time, and never while the page is hidden. If a refresh
+became due while the page was hidden, it runs at once when the page shows again. It gives
+`refresh`, `refreshing` and `updated`.
 
 ## States and tokens
 
@@ -36,19 +41,19 @@ one fell due, and gives `refresh`, `refreshing` and `updated`.
 |---|---|
 | rest | the updated words and the group in `border` |
 | hover, focus | parts/button ghost's |
-| refreshing | the refresh icon turns, also with motion reduced, as every spinner does |
+| refreshing | The refresh icon turns, also with reduced motion, as every spinner does |
 | paused | play, the pause pressed, the interval in `muted-foreground` |
 | open | the interval menu |
 
 ## Keyboard
 
-- Tab reaches refresh, the pause where shown, then the interval.
-- Enter or Space on refresh refreshes now; on the pause, holds or resumes.
+- Tab reaches refresh, then the pause if it is shown, then the interval.
+- Enter or Space on refresh refreshes now. On the pause, it pauses or resumes.
 - Enter, Space or ArrowDown on the interval opens the menu (parts/dropdown-menu's keys).
 
 ## In cells
 
-No cells reading yet; it waits for sokkel-tui's proposal.
+There is no cells reading yet. It waits for sokkel-tui's proposal.
 
 ## Words
 
@@ -58,10 +63,10 @@ No cells reading yet; it waits for sokkel-tui's proposal.
 ## Where sokkel-egui differs today
 
 Partial as of ec8e76b: `RefreshControl` draws the updated words, the group, the pause and the menu.
-Left:
+These are left:
 
-- **Refreshing:** no `refreshing`, so the icon stands still.
-- **The interval's words:** written in the code, not from `RefreshWords`.
+- **Refreshing:** there is no `refreshing`, so the icon does not move.
+- **The interval's words:** they are written in the code, not from `RefreshWords`.
 
 ## Where sokkel-tui differs today
 
@@ -71,5 +76,5 @@ Missing as of f668d06: no refresh control.
 
 As of e224d77: built.
 
-- A window of which nothing is to be seen does not refresh by itself; one that fell due runs as the
-  window is seen again.
+- If no part of a window can be seen, it does not refresh by itself. A refresh that became due runs
+  when the window is seen again.
