@@ -8,7 +8,7 @@
         "sokkel-egui": {
             "state": "built",
             "as_of": "ff63c38",
-            "note": "Drawn from the spec: worked out as the label's hint, the value with its unit read only on muted and out of the tab order, the pending placeholder, the calculator and why, the formula in the code face; As of ff63c38, numeric sets the value in tabular figures."
+            "note": "It is drawn from the spec. The words for worked out are the label's hint. The value with its unit is read only on muted and out of the tab order. It has the pending placeholder, the calculator and the why, and the formula in the code face. As of ff63c38, numeric sets the value in tabular figures."
         },
         "sokkel-tui": {"state": "built", "as_of": "f137bfe", "note": "As its cells note says."},
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
