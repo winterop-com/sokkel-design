@@ -32,7 +32,7 @@
         "value": "The number in tabular figures, with its unit and the change after it on one baseline, 8 apart. In a tile, there are 4 more above it. plain: text.page at 500; tile: text.statistic; lg: text.statistic-hero. It is never cut, never breaks inside a figure and never goes outside its tile. It stays on one line and steps down the type scale: text.statistic-hero for lg, text.statistic for a tile, then text.page, text.base, text.sm, text.xs and text.2xs. It takes the largest step at which its own width fits the room that its row gives it. It is measured again when the room, the value or the fonts change. Thus a long figure steps down while a short one beside it keeps its size. Only a value that is too wide at the last step wraps, and then only at its spaces. If the row has no room for the unit and the change, they go to a line of their own.",
         "unit": "With unit: text.sm in muted-foreground.",
         "change": "With change: an arrow, 14: up and right, down and right, or across as direction says (without it, down and right for a change that starts with a minus, - or the minus sign − U+2212, else up and right), then the change, text.xs at 450 in tabular figures, 2 apart: muted-foreground when good is not given, good when good, critical when not.",
-        "note": "With note: under the number. Plain: text.xs in faint. In a tile: text.help in muted-foreground, wrapped into even lines.",
+        "note": "With note: under the number. Plain: text.xs in muted-foreground. In a tile: text.help in muted-foreground, wrapped into even lines.",
         "trend": "With trend: a small chart under the number, such as a sparkline, 8 below it in all: the column's gap of 4 and 4 more."
     },
     "standsOn": {"default": "background", "tile": "card"},
@@ -83,8 +83,8 @@
     },
     "states": {
         "rest": {"means": "The number and what it counts, with a neutral change."},
-        "good": {"means": "The change is an improvement: in good.", "reached": "good true"},
-        "bad": {"means": "The change is a setback: in critical.", "reached": "good false"},
+        "good": {"means": "The change is an improvement: in good-ink.", "reached": "good true"},
+        "bad": {"means": "The change is a setback: in critical-ink.", "reached": "good false"},
         "hover": {
             "means": "The pointer is over a tile that is a control. The tile has a wash, and its edge is stronger.",
             "reached": "pointer over, with href or onSelect"

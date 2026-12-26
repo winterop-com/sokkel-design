@@ -62,7 +62,7 @@ Sources: sokkel-ui `packages/core/src/components/ApiLink.tsx`, `packages/core/sr
 
 ## Where each renderer stands
 
-- sokkel-egui: As of fc9d27e: The method is at weight 400 (spec 500). The path is never cut and has no hover text. There is no href, open or opens. The copy button is a drawn 24 square, not a square xs button. Ground, edge, radius, gaps and the verbs' inks match.
+- sokkel-egui: As of fc9d27e: The method is at weight 400 (spec 450). The path is never cut and has no hover text. There is no href, open or opens. The copy button is a drawn 24 square, not a square xs button. Ground, edge, radius, gaps and the verbs' inks match.
 - sokkel-tui, as of fe1be36: built. It follows proposal c11: one row on muted/50 flattened, with
   the edge in its end cells. The copy button is glyphs.json's copy. The app does the copying and
   the opening.

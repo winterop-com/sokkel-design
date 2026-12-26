@@ -47,7 +47,7 @@ Sources: sokkel-ui `packages/core/src/components/DepartureBoard.tsx`.
 - head at rest: ground `primary`, ink `primary-foreground`.
 - row at rest: rule `border`.
 - status at rest: ink `warning-ink`.
-- mark at rest: ground `warning`, ink `background`.
+- mark at rest: ground `warning-ink`, ink `background`.
 - via at rest: ink `muted-foreground`.
 - empty at rest: ink `muted-foreground`.
 

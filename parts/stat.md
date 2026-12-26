@@ -16,7 +16,7 @@ Sources: sokkel-ui `packages/core/src/components/Stat.tsx`, `packages/core/src/c
 | value | The number in tabular figures, with its unit and the change after it on one baseline, 8 apart. In a tile, there are 4 more above it. plain: text.page at 500; tile: text.statistic; lg: text.statistic-hero. It is never cut, never breaks inside a figure and never goes outside its tile. It stays on one line and steps down the type scale: text.statistic-hero for lg, text.statistic for a tile, then text.page, text.base, text.sm, text.xs and text.2xs. It takes the largest step at which its own width fits the room that its row gives it. It is measured again when the room, the value or the fonts change. Thus a long figure steps down while a short one beside it keeps its size. Only a value that is too wide at the last step wraps, and then only at its spaces. If the row has no room for the unit and the change, they go to a line of their own. |
 | unit | With unit: text.sm in muted-foreground. |
 | change | With change: an arrow up and right (or down and right for a change written with a minus), 14, then the change, 2 apart. The change is text.xs at 450 in tabular figures. It is muted-foreground when good is not given, good-ink when good, and critical-ink when not. |
-| note | With note: under the number. Plain: text.xs in faint. In a tile: text.help in muted-foreground, wrapped into even lines. |
+| note | With note: under the number. Plain: text.xs in muted-foreground. In a tile: text.help in muted-foreground, wrapped into even lines. |
 | trend | With trend: a small chart under the number, 4 down, such as a sparkline. |
 
 ## Options
@@ -48,8 +48,8 @@ Sources: sokkel-ui `packages/core/src/components/Stat.tsx`, `packages/core/src/c
 ## States and tokens
 
 - rest: The number and what it counts, with a neutral change.
-- good: The change is an improvement: in good.
-- bad: The change is a setback: in critical.
+- good: The change is an improvement: in good-ink.
+- bad: The change is a setback: in critical-ink.
 - hover: The pointer is over a tile that is a control. The tile has a wash, and its edge is stronger.
 - focus: Keyboard focus on the tile: the focus outline around it.
 - tile at rest: ground `card`, edge `border-strong`, ink `card-foreground`, radius `radius-surface`.

@@ -27,7 +27,7 @@
     },
     "anatomy": {
         "container": "The slide, which fills the stage, padded 48 on every side, on the terminal ground. Its lines are centered both ways, 16 apart, with the text centered.",
-        "kicker": "The small line over the headline, which the app gives: a kicker part, in the accent, in capitals.",
+        "kicker": "The small line over the statement or the figure, which the app gives: a kicker part, in the accent, in capitals.",
         "figure": "The big number, if the app gives one: 2.5 × text.display (120) at 600, leading none, tabular figures, in terminal-accent.",
         "statement": "The words, which the app gives: text.display (48) at 600 alone, text.stat (32) at 500 under a figure. They are in terminal-foreground, balanced, at most four fifths wide.",
         "detail": "Under it, a line that the app gives: text.page (24) in terminal-muted, at most three quarters wide."
@@ -36,7 +36,7 @@
     "options": {
         "statement": {"type": "node", "does": "The words of the slide."},
         "figure": {"type": "node", "does": "A big number over it, such as 99.8%."},
-        "kicker": {"type": "node", "does": "The small line over the headline, in capitals in the accent."},
+        "kicker": {"type": "node", "does": "The small line over the statement or the figure, in capitals in the accent."},
         "detail": {"type": "node", "does": "A muted line under it."}
     },
     "layout": {"padding": 48, "gap": 16},
