@@ -97,7 +97,7 @@ edge.
 The head is one row (tabs or title, 1 column in, 6 kept at its end for the toggle), then a rule row.
 A tab is one row padded 1, with keyboard focus as `focus-ring-start` and `focus-ring-end` in the gap
 column. A section is padded 2 columns, with a blank row at its top and bottom at regular only. Its
-title is one row in `faint`, with its actions at the end of the row.
+title is one row in `muted-foreground`, with its actions at the end of the row.
 
 A closable tab has `x` one column after its label, inside its end pad, in the close ink of pane
 tabs. A press on the `x` closes the tab, and so does Delete or Backspace on the tab. With `onAdd`

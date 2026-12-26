@@ -9,7 +9,7 @@
         "sokkel-tui": {
             "state": "built",
             "as_of": "e14b359",
-            "note": "The bell with its count in its end pad, and the panel a box on popover under or over it."
+            "note": "The bell has its count in its end pad. The panel is a box on popover, under or over the bell."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
@@ -46,7 +46,7 @@
     "states": {
         "rest": {"means": "The bell, with its count while there are unread notices."},
         "open": {
-            "means": "The panel open under the bell; pressing a notice leaves it open.",
+            "means": "The panel is open under the bell. A press on a notice leaves it open.",
             "reached": "the bell pressed"
         },
         "unread": {
@@ -108,30 +108,30 @@
     "appText": {
         "title": "Each notice's title.",
         "body": "Each notice's line.",
-        "when": "When each came, as the app writes it."
+        "when": "When each notice came, as the app writes it."
     },
     "drift": [],
     "cells": {
-        "width": "The bell a ghost icon button; the panel 320 px (38 columns, at most the window less 4), its end level with the bell's, under it or over it where there is more room.",
+        "width": "The bell is a ghost icon button. The panel is 320 px (38 columns, at most the window less 4), with its end level with the bell's. It is under the bell, or over it where there is more room.",
         "pieces": {
             "bell": {
                 "rows": 1,
-                "note": "parts/button, ghost, icon; while any is unread the count stands in its end pad (parts/count in the badge role, 99+ past 99), since a cell cannot hang a badge over a glyph's corner."
+                "note": "parts/button, ghost, icon. While there are unread notices, the count is in its end pad (parts/count in the badge role, 99+ past 99). The reason is that a cell cannot put a badge over a glyph's corner."
             },
             "head": {
                 "rows": 1,
                 "padX": 1,
-                "note": "The title, Mark all as read at its end, over a rule teed into the box."
+                "note": "The title, with Mark all as read at its end, over a rule that joins the box with tees."
             },
             "notice": {
                 "padX": 1,
                 "gap": 1,
-                "note": "The tone dot, a gap, then the title, the line and when, a row each; unread on its wash, the title in the body role (450 is not bold in a cell), a status-dot in primary at the title row's end; keyboard focus is focus-mark in ring down the notice's rows."
+                "note": "The tone dot, a gap, then the title, the line and when, a row each. An unread notice is on its wash, with a status-dot in primary at the title row's end. Its title is in the body role (450 is not bold in a cell). Keyboard focus is focus-mark in ring down the notice's rows."
             },
-            "list": {"rows": 21, "note": "384 px is read as 21 rows, then the list scrolls."},
+            "list": {"rows": 21, "note": "384 px is read as 21 rows. Past that, the list scrolls."},
             "empty": {
                 "padY": 1,
-                "note": "The bell-off icon over the words, centered, a blank row above and below at regular."
+                "note": "The bell-off icon over the words, centered, with a blank row above and below at regular."
             }
         },
         "glyphs": ["bell", "bell-off", "status-dot", "focus-mark"]

@@ -124,18 +124,18 @@
     "appText": {"label": "What each detection is, such as person or vehicle.", "id": "Its track's id."},
     "rendererSpecific": {
         "sokkel-ui": [
-            "Inside VideoPlayer's picture it reads the video's time on every frame it shows, through requestVideoFrameCallback where the browser has it, else each animation frame, and on every seek while it stands.",
-            "A mark that is a button stops its own presses, so pressing it never plays or pauses the video under it."
+            "Inside VideoPlayer's picture, it reads the video's time on every frame that the video shows. It uses requestVideoFrameCallback where the browser has it, else each animation frame. While the video is paused, it reads the time on every seek.",
+            "A mark that is a button stops its own presses, so a press on it never plays or pauses the video under it."
         ]
     },
     "cells": {
         "width": "The picture's cells.",
         "pieces": {
             "mark": {
-                "note": "Its box in shares of the picture's cells, snapped outward to whole cells; a box narrower than 2 columns or shorter than 2 rows is drawn as the marker."
+                "note": "Its box is in shares of the picture's cells, moved outward to whole cells. A box narrower than 2 columns or shorter than 2 rows is drawn as the marker."
             },
             "box": {
-                "note": "The box glyphs' outline (rounded, as radius-mini draws) in the detection's color, over the picture's cells, keeping their grounds."
+                "note": "The outline in box glyphs (rounded, as radius-mini draws) in the detection's color, over the picture's cells, which keep their grounds."
             },
             "brackets": {"note": "Only the four corner glyphs and one cell of each arm, in its color."},
             "marker": {"note": "status-dot in its color at the box's center."},
@@ -143,14 +143,14 @@
                 "rows": 1,
                 "padX": 1,
                 "gap": 1,
-                "note": "One row on the row above the box (inside its top row when the box touches the picture's top): status-dot in its color, then its label, its id with ids, and its confidence, a column apart, in terminal-foreground on the tag's flat ground, padded a column. 450 is not bold in a cell. A tag wider than the room left is cut with an ellipsis; tags that would overlap keep the one drawn last (the selected, then the later in detections)."
+                "note": "One row, on the row above the box. When the box touches the picture's top, the tag is inside the box's top row. It is status-dot in its color, then its label, its id with ids, and its confidence, a column apart. It is in terminal-foreground on the tag's flat ground, padded a column. 450 is not bold in a cell. A tag wider than the room left is cut with an ellipsis. Where tags would overlap, only the one drawn last stays (the selected, then the later in detections)."
             },
             "trail": {
                 "rows": 0,
-                "note": "A renderer in cells may leave it out: a 2 px line through centers has no cell form short of braille dots, which few fonts draw evenly."
+                "note": "A renderer in cells can leave it out. A 2 px line through centers has no cell form except braille dots, which few fonts draw evenly."
             }
         },
         "glyphs": ["box", "status-dot", "ellipsis"],
-        "note": "Its picture is the app's (index.json's cell rules): the overlay draws over the picture's cells and leaves their grounds to the app. Selected: its outline in heavy box glyphs, its box's inner cells on its color's wash flattened over terminal (the selected mark's flat ground) where no picture is drawn in them; the rest step back to their color laid at 45 percent over terminal (the mark's faded steppedBack form), opaque. Keyboard focus is the tag in reverse video. The paints resolve these forms for primary, a detection without an affiliation, and in cells a track color's stepped-back form and selected wash are primary's (open questions, C10): a mark of any affiliation steps back to primary's faded steppedBack form, and a selected one's inner cells take primary's selected flat ground; its outline and a mark at rest keep its track color."
+        "note": "The picture is the app's (index.json's cell rules): the overlay draws over the picture's cells and leaves their grounds to the app. The selected detection has its outline in heavy box glyphs. Where no picture is drawn in its box's inner cells, they are on its color's wash flattened over terminal (the selected mark's flat ground). The rest step back to their color at 45 percent over terminal (the mark's faded steppedBack form), opaque. Keyboard focus is the tag in reverse video. The paints resolve these forms for primary, a detection without an affiliation. In cells, a track color's stepped-back form and selected wash are primary's (open questions, C10). Thus a mark of any affiliation steps back to primary's faded steppedBack form, and a selected one's inner cells take primary's selected flat ground. The outline of the selected mark, and a mark at rest, keep their track color."
     }
 }
