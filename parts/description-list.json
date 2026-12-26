@@ -84,7 +84,10 @@
     },
     "states": {
         "rest": {"means": "The facts as drawn."},
-        "missing": {"means": "A fact with no value: a dash in muted-foreground.", "reached": "a value null, undefined or empty"}
+        "missing": {
+            "means": "A fact with no value: a dash in muted-foreground.",
+            "reached": "a value null, undefined or empty"
+        }
     },
     "pieces": {
         "term": {"rest": {"ink": "muted-foreground", "text": "text.xs"}},
