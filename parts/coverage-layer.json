@@ -42,7 +42,7 @@
             "rest": {
                 "ground": "track-friend/28",
                 "edge": "track-friend/55",
-                "note": "A cone in this tone: its nearest band's wash (ground) and its edge; a plain cone's are pieces.cone and pieces.edge. Resolved so a renderer that cannot blend has each tone's wash in its flat form (sokkel-tui's proposal c115)."
+                "note": "A cone in this tone: its nearest band's wash (ground) and its edge. A plain cone's are pieces.cone and pieces.edge. Thus a renderer that cannot blend has each tone's wash in its flat form (sokkel-tui's proposal c115)."
             }
         },
         "hostile": {"rest": {"ground": "track-hostile/28", "edge": "track-hostile/55"}},
@@ -80,14 +80,20 @@
     "sizes": {"distance": {"padX": 4, "text": "text.2xs", "radius": "radius-mini", "note": "Centered on the ring."}},
     "layout": {
         "edgeWidth": {"value": 1, "note": "The cone's edge and each ring."},
-        "sweepPeriod": {"value": 4000, "note": "How long a turn of the beam takes, in milliseconds, unless given."},
-        "sweepTrail": {"value": 90, "note": "How far behind the beam its glow reaches, in degrees, unless given."}
+        "sweepPeriod": {
+            "value": 4000,
+            "note": "How long a turn of the beam takes, in milliseconds, if the app gives no period."
+        },
+        "sweepTrail": {
+            "value": 90,
+            "note": "How far behind the beam its glow reaches, in degrees, if the app gives no trail."
+        }
     },
     "states": {
         "rest": {"means": "The cones and rings are drawn."},
         "sweeping": {
             "means": "The beam turns round each cone.",
-            "reached": "sweep given, motion not reduced and the map in sight"
+            "reached": "sweep is given, motion is not reduced and the map is in sight"
         },
         "still": {
             "means": "The beam does not move. It is three tenths of the way round its turn.",
@@ -98,20 +104,25 @@
         "cone": {
             "rest": {
                 "ground": "muted-foreground/28",
-                "note": "A plain cone's nearest band; a toned cone's is its tone's variant. Each further band less."
+                "note": "A plain cone's nearest band. A toned cone's is in the variant of its tone. Each band further out is fainter."
             }
         },
         "edge": {
-            "rest": {"edge": "muted-foreground/55", "note": "A plain cone's; a toned cone's is its tone's variant."}
+            "rest": {
+                "edge": "muted-foreground/55",
+                "note": "A plain cone's edge. A toned cone's is in the variant of its tone."
+            }
         },
-        "ring": {"rest": {"edge": "muted-foreground/70", "note": "In the tone token; plain unless given."}},
+        "ring": {
+            "rest": {"edge": "muted-foreground/70", "note": "In the token of the tone. The tone is plain unless given."}
+        },
         "distance": {
             "rest": {"ground": "card/80", "ink": "muted-foreground", "text": "text.2xs", "radius": "radius-mini"}
         },
         "sweep": {
             "rest": {
                 "ground": "muted-foreground/60",
-                "note": "The glow just behind the beam, in the cone's tone token; its leading edge at 70, toward white in the dark scheme."
+                "note": "The glow immediately behind the beam, in the token of the cone's tone. The leading edge is at 70, and lighter in the dark scheme."
             }
         }
     },
@@ -119,9 +130,9 @@
     "words": {},
     "rendererSpecific": {
         "sokkel-ui": [
-            "Drawn on maplibre: the bands, edges and rings as one GeoJSON source with a fill and two line layers; a band round a hole winds the other way, so maplibre reads it as a hole.",
-            "The distances are written in the map's overlay, projected again after every move, and only those in view.",
-            "The sweep is a maplibre custom layer: one mesh of every cone, a fan in steps of 2 degrees cut into 6 rings from the sensor out, uploaded once, drawn in one call by a small WebGL2 shader projected by maplibre's own projectTile (flat map and globe). A frame sets only uniforms: where the turn stands, the trail, the opacity, the scheme and the six tone colors. The map is repainted each animation frame only while the beam turns. Positions are stored as 32-bit offsets from the mesh's own origin, which the projection's matrices take in, worked in 64 bits, so a 50 m link keeps its ends apart at any zoom; longitudes run on past 180 rather than jump back, so a cone or arc across the antimeridian stays whole. The layer deletes what it held on the GPU before it is added again, as a style rebuilt in full re-adds it without removing it."
+            "Drawn on maplibre: the bands, edges and rings are one GeoJSON source with a fill and two line layers. A band round a hole winds the other way, so maplibre reads it as a hole.",
+            "The distances are written in the map's overlay. They are projected again after every move, and only those in view are drawn.",
+            "The sweep is a maplibre custom layer: one mesh of every cone, a fan in steps of 2 degrees cut into 6 rings from the sensor out. The mesh is uploaded once. A small WebGL2 shader draws it in one call, projected by maplibre's own projectTile (flat map and globe). A frame sets only uniforms: the point of the turn, the trail, the opacity, the scheme and the six tone colors. The map is repainted in each animation frame only while the beam turns. Positions are stored as 32-bit offsets from the mesh's own origin. The projection's matrices include that origin and are calculated in 64 bits, so a 50 m link keeps its ends apart at any zoom. Longitudes continue past 180 and do not jump back, so a cone or arc across the antimeridian stays whole. The layer deletes what it kept on the GPU before it is added again, because a style that is rebuilt in full adds it again without removing it."
         ],
         "sokkel-egui": [
             "egui's painter has no shader per pixel: the sweep is a mesh whose colors are worked per vertex, every 2 degrees and 6 rings behind the beam, and blended linearly between them; the leading edge has vertices of its own, so it stays sharp."

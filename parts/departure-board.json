@@ -29,11 +29,11 @@
         "container": "A card rounded by radius-surface. Its head and rows are on one grid, so each column is aligned down the board.",
         "head": "A band in primary. It has the title in semibold, and a second title beside it that is lighter (such as the same word in another language). The track column's head is over the track column, and the clock is at the end in tabular figures.",
         "row": "One departure, with a rule between the rows. The time is first (a late one is struck through over its new time), then the line's badge (parts/line-badge). The destination is next (struck through when cancelled), then the status in warning-ink with its mark. Last are the track and the stops that it calls at, in muted-foreground. For a troubled departure, its note in warning-ink takes the place of the stops. If a renderer cannot give a row's pieces nodes of their own, a screen reader may read the row as one. Its name is then the row's words in the web's order, joined by commas (open questions, decision 14).",
-        "mark": "A round mark in warning-ink, its glyph in background, beside a status that changes the journey: a triangle when cancelled, a bus when replaced, an i when the track changed. A departure given a tone has it whatever its status, in that tone's ink: an i in warning, a triangle in critical, pulsing.",
+        "mark": "A round mark in warning-ink, with its glyph in background, beside a status that changes the journey. It is a triangle when cancelled, a bus when replaced, and an i when the track changed. A departure with a tone has the mark whatever its status, in that tone's ink: an i in warning, and a triangle that pulses in critical.",
         "empty": "Under the head, words in muted-foreground when nothing leaves.",
-        "status": "The status said in warning-ink in its own column, before its mark, or the departure's own statusWord in place of the board's word, in its tone's ink; in a narrow room said only to a screen reader.",
+        "status": "The status in warning-ink in its own column, before its mark. The departure's own statusWord takes the place of the board's word, in the ink of the departure's tone. In a narrow room, only a screen reader reads it.",
         "via": "The stops that it calls at, after the word via, joined by middle dots, in muted-foreground.",
-        "more": "Where rows are left out, a last line in muted-foreground saying how many: those that did not fit and those the app did not send."
+        "more": "If rows are left out: a last line in muted-foreground that says how many. It counts those that did not fit and those that the app did not send."
     },
     "standsOn": {"default": "background"},
     "options": {
@@ -92,15 +92,15 @@
             "reached": "a container under 42rem"
         },
         "warning": {
-            "means": "A departure to watch: its time, mark, word and note in warning-ink.",
+            "means": "A departure to watch: its time, mark, word and note are in warning-ink.",
             "reached": "tone warning"
         },
         "critical": {
-            "means": "A departure about to be lost: its time, mark, word and note in critical-ink, its mark pulsing.",
+            "means": "A departure that the traveler can soon miss: its time, mark, word and note are in critical-ink, and its mark pulses.",
             "reached": "tone critical"
         },
         "fitted": {
-            "means": "Only the rows that fit the board's height, then the line saying how many more.",
+            "means": "Only the rows that fit the board's height, then the line that says how many more there are.",
             "reached": "fit, with more rows than fit, or more above 0"
         }
     },
