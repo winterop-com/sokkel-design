@@ -7,11 +7,7 @@
         "sokkel-ui": {"state": "missing", "as_of": "0928268", "note": "No field that records keys."},
         "sokkel-egui": {"state": "missing", "as_of": "ed5558c", "note": "Deprecated: sokkel-egui gets no new parts."},
         "sokkel-tui": {"state": "missing", "as_of": "86b0984", "note": "No field that records keys."},
-        "sokkel-gpui": {
-            "state": "missing",
-            "as_of": "13fa40b",
-            "note": "Built in the same round; recorded built once it has landed."
-        }
+        "sokkel-gpui": {"state": "partial", "as_of": "2416157", "note": "recordAtStart is built in the same round."}
     },
     "summary": "The keys that do something, shown as key caps in a field and recorded by pressing them. The field hears and shows; the app decides whether the keys may be had, and says why when they may not. Nothing about which keys are allowed is the field's.",
     "sources": {},

@@ -55,4 +55,4 @@ nothing in it the key is the app's, to close the window with.
 
 ## Where sokkel-gpui differs today
 
-As of 13fa40b: missing. Built in the same round, and recorded once it has landed.
+As of 2416157: built.

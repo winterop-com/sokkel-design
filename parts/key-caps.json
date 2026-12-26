@@ -15,11 +15,7 @@
             "as_of": "86b0984",
             "note": "No key caps an app can draw by themselves; the command palette draws its own."
         },
-        "sokkel-gpui": {
-            "state": "missing",
-            "as_of": "13fa40b",
-            "note": "Built in the same round; recorded built once it has landed."
-        }
+        "sokkel-gpui": {"state": "built", "as_of": "2416157"}
     },
     "summary": "The keys to press, each as a small cap: the keys of one press side by side, and the presses of a sequence with then between them. For a row of a list, a foot that says what a key does, a tooltip or a help page.",
     "sources": {"sokkel-ui": ["packages/core/src/components/ui/kbd.tsx"]},

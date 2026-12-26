@@ -61,4 +61,4 @@ keys' names and every error.
 
 ## Where sokkel-gpui differs today
 
-As of 13fa40b: missing. Built in the same round, and recorded once it has landed.
+As of 2416157: `recordAtStart` is missing, built in the same round.
