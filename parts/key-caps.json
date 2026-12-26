@@ -29,12 +29,13 @@
     "options": {
         "names": {
             "type": "rows",
-            "does": "The keys of one press, by the names the app gives, one cap each: any text, such as ⌥ and Space, or ↑.",
-            "sokkel-ui": "KbdGroup around Kbd children"
+            "does": "The keys of one press, by the names the app gives, one cap each: any text, such as ⌥ and Space, or ↑. next gives the names of a second press, after words.then.",
+            "sokkel-ui": "names, next; KbdGroup around Kbd children draws one press by itself"
         },
         "keys": {
             "type": "text",
-            "does": "In place of names: a shortcut as the renderer writes one (mod-k, g d), named as the platform's keyboard writes its keys: ⌘ on a Mac and Ctrl elsewhere."
+            "does": "In place of names: a shortcut as the renderer writes one (mod-k, g d), named as the platform's keyboard writes its keys: ⌘ on a Mac and Ctrl elsewhere.",
+            "sokkel-ui": "a shortcut as useShortcuts binds it: { key: 'k', mod: true }, or { key: 'g', next: 'd' }"
         }
     },
     "sizes": {
