@@ -8,7 +8,7 @@
         "sokkel-egui": {
             "state": "built",
             "as_of": "af13ff0",
-            "note": "egui lays text out a character at a time and shapes no sequences, so it offers no skin tones or country flags (no tone button, skinTone or skinTones), as anatomy.toneButton allows (proposal f65). The box is 384 tall, the grid taking what the head and the tabs leave it. The group heads stick at the grid's top as it scrolls, the next pushing the last up. recent is the app's, or, not given, kept by the picker in egui's persisted memory under <store_key>.recent (emoji_recent_storage_id), which eframe saves between runs in the app's storage (proposal f28); each pick answers the new list, cut to recent_limit (24), in EmojiPickerResponse::recent, as onRecentChange. Its words from the catalog under emojiPicker.*. EmojiPickerPopover holds it in a popover from a trigger (side, align, side offset, closeOnPick, turned over where there is no room, 8 from the window's edges, Escape closing it with the focus back on the trigger), opened by the message composer's emoji button and the reaction bar's more button. The grid is one Tab stop, the cell last reached, and the tabs one, the current tab, the arrows walking them and stopping at the first and the last; a cell's or a tab's focus outline drawn inside it in ring at focus-ring-offset. The data set is in the crate, so no loading or failed state is drawn."
+            "note": "egui lays text out a character at a time and shapes no sequences. Thus the picker offers no skin tones or country flags (no tone button, skinTone or skinTones), as anatomy.toneButton allows (proposal f65). The box is 384 tall, and the grid takes the room that the head and the tabs leave. The group heads stay at the grid's top as it scrolls, and the next one pushes the last one up. The app gives recent. If it is not given, the picker keeps it in egui's persisted memory under <store_key>.recent (emoji_recent_storage_id). eframe saves this memory between runs in the app's storage (proposal f28). Each pick answers the new list, cut to recent_limit (24), in EmojiPickerResponse::recent, as onRecentChange. Its words come from the catalog under emojiPicker.*. EmojiPickerPopover has the picker in a popover from a trigger, with side, align, side offset and closeOnPick. The popover turns over where there is no room, and stays 8 from the window's edges. Escape closes it, and the trigger gets the focus again. The message composer's emoji button and the reaction bar's more button open it. The grid is one Tab stop, the cell last reached, and the tabs are one, the current tab. The arrows move along the tabs and stop at the first and the last. The focus outline of a cell or a tab is drawn inside it in ring at focus-ring-offset. The data set is in the crate, so no loading or failed state is drawn."
         },
         "sokkel-tui": {
             "state": "built",
@@ -172,7 +172,7 @@
         },
         "chosen": {"means": "The chosen tone in the tone choice: on muted.", "reached": "skinTone"},
         "searching": {
-            "means": "The search holds a query: one section of the emoji whose name or keywords hold every word of it, those named by it first, then those whose name starts with it, shorter names first; no tab current.",
+            "means": "The search holds a query: one section of the emoji whose name or keywords hold every word of it, in this order: the query is the name, the first word is a whole word of the name, starts the name, starts another word of the name, starts a keyword, then the rest. Among equals, shorter names are first. No tab is current.",
             "reached": "typing in the search"
         },
         "loading": {
@@ -346,7 +346,7 @@
         ],
         "sokkel-gpui": [
             "The emoji are in the crate, so nothing loads and nothing fails.",
-            "The app keeps the recent emoji and the skin tone between runs (EmojiMemory), as gpui has no store."
+            "The app keeps the recent emoji and the skin tone between runs (EmojiMemory), because gpui has no store."
         ]
     }
 }
