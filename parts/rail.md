@@ -42,9 +42,10 @@ sokkel-egui: `crates/core/src/widgets/frame.rs` (`Rail`, `RailGroup`, `RailEntry
 | scroll fade | For a narrow column (collapsed, or a strip with or without labels) whose places are taller than it. It scrolls by wheel, touch and keyboard, never sideways. No scroll bar takes its width, and each entry keeps its width. Its top edge fades out while there is more above, and its bottom edge while there is more below. Each fade grows in as the column leaves that end. A place reached by keyboard scrolls clear of the fades. The fade is a mask, with no color of its own. The expanded rail keeps the platform's scroll bar |
 | strip account | The account (`AccountMenu`) in a strip's foot, with or without labels. It has its compact face: only the avatar, centered on a square tile as large as the strip's other foot controls. The library's tooltip shows the person's name. Its menu opens beside the strip, level with its foot. It takes this from the strip (`RailStripFoot`), whatever `collapsed` says |
 
-The places are data (`RailGroup`: `{ id, title?, titleStyle?, entries, onReorder? }`; `RailEntry`: `{
-id, label, description?, icon?, openIcon?, href?, active?, count?, unread?, dot?, keywords?, entries?,
-drop? }`), the same on every target. The command palette lists them too (`placeCommands`).
+The places are data (`RailGroup`: `{ id, title?, titleStyle?, entries, onReorder? }`; `RailEntry`:
+`{ id, label, description?, icon?, openIcon?, href?, active?, count?, unread?, dot?, keywords?,
+entries?, drop? }`),
+the same on every target. The command palette lists them too (`placeCommands`).
 
 ## Options
 
