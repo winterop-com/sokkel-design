@@ -8,8 +8,8 @@ a spec change here and a component change in sokkel-ui in the same round.
 ## What is under review
 
 The contract: the tokens, the principles, the parts and the patterns, as `index.json` lists them at
-its `version`. sokkel-ui draws every part (`renderers.sokkel-ui.state` is `built` throughout), so
-its Storybook shows the contract as it stands. How far sokkel-egui, sokkel-tui and sokkel-gpui
+its `version`. sokkel-ui draws every `stable` part, so its Storybook shows the contract as it stands;
+a `preview` part it is `missing` started in sokkel-gpui, whose storybook shows it. How far sokkel-egui, sokkel-tui and sokkel-gpui
 have built each part is progress, not design, and is not under review.
 
 ## What to read, in order
