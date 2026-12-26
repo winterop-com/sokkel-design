@@ -140,3 +140,14 @@ The cells note in `kiosk.json` reads the frame from sokkel-tui's proposal c39 (o
   account for it.
 - sokkel-gpui, as of e224d77: built. Its figures are `Stat`s drawn as tiles, its actions are given
   one at a time, and the room's scale is worked out from the window.
+
+## Keeping the screen awake
+
+A wall nobody touches must keep its screen from sleeping. How far that goes is the system's:
+
+- sokkel-ui: `useWakeLock(active)` keeps the screen awake while the page is in view, and answers
+  whether the browser lets it; the app calls it beside the kiosk.
+- sokkel-gpui: `awake()` keeps the screen awake while the kiosk is drawn and its window is in view,
+  and lets it sleep again once either ends. `keep_awake` does it for any other view, such as a
+  status wall alone, and answers how far the system goes: on macOS the screen, elsewhere the
+  computer only.
