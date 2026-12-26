@@ -111,7 +111,7 @@
             "selected": {"edge": "primary", "ring": {"color": "primary", "width": 1}},
             "focus": {
                 "ring": {"color": "ring", "width": "focus-ring-width", "offset": "focus-ring-offset"},
-                "note": "The outline is the card's cover's, drawn around the card."
+                "note": "The outline is on the card's cover, and is drawn around the card."
             }
         },
         "icon": {"rest": {"ground": "muted", "ink": "foreground", "radius": "radius-lg"}},
@@ -144,7 +144,7 @@
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "The card is an article; with href or onSelect a link or a button covers it (its name the heading), and every piece over it but the menu lets the pointer through.",
+            "The card is an article. With href or onSelect, a link or a button covers it, with the heading as its name. The pointer goes through every piece over it but the menu.",
             "The facts are a description list (dl) in a grid of auto-fit columns."
         ]
     },

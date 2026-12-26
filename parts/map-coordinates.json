@@ -58,7 +58,7 @@
     },
     "sizes": {"container": {"padX": 8, "padY": 4, "gap": 12, "text": "text.xs", "radius": "radius-control"}},
     "layout": {
-        "scaleWidth": {"value": 96, "note": "The longest the scale bar is drawn."},
+        "scaleWidth": {"value": 96, "note": "The greatest width of the scale bar."},
         "positionMinWidth": {"value": 176, "note": "The least width of the position."}
     },
     "states": {
@@ -100,7 +100,7 @@
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "The scale is measured across 100 pixels at the map's middle, along the great circle, again on every move."
+            "The scale is measured across 100 pixels at the map's middle, along the great circle, and is measured again on every move."
         ]
     },
     "drift": []
