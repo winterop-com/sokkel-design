@@ -174,8 +174,8 @@
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "The dot's color is the state's status color, set as a CSS variable from StatusProvider (useStatus), so an app's own states take their colors there.",
-            "words.checkedAt is said with RelativeTime's relativeTime, in the app's locale."
+            "The dot's color is the state's status color, set as a CSS variable from StatusProvider (useStatus). Thus an app's own states get their colors there.",
+            "RelativeTime's relativeTime writes the time in words.checkedAt, in the app's locale."
         ]
     },
     "drift": []
