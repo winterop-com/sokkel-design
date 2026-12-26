@@ -103,14 +103,16 @@ title, which Tab passes by (proposal f27).
 With grip, each row has a grip 4 before its box and 12 down, named sortable.move. It drags the row
 with SortableRow's engine. The row is at 40 percent where it will land, and the others move aside. A
 copy follows the pointer as the web's drag overlay draws it. The copy is of the row's size, on card
-with the pop shadow. The row's name is in a chip along its top. Escape puts the row back. A finger
-lifts the row when it has held the grip still for 300 ms within 8, and a swipe sooner lifts nothing.
+with the pop shadow. The row's name is in a chip along its top. Escape puts the row back.
+
+A finger lifts the row when it has held the grip still for 300 ms within 8, and a swipe sooner lifts
+nothing.
 
 The arrows move the row of a focused grip a place, and the focus follows it. Space or Enter picks up
 the row, the arrows then move it, and Space or Enter puts it down. Escape puts it back where it was
 picked up. A live region announces each move (proposal f26).
 
-sokkel-tui, as of 10fea67: built. As its cells note says. Inside a RepeatedDrag
+sokkel-tui, as of 10fea67: built. It is as its cells note gives. Inside a RepeatedDrag
 (RepeatedGroup::drags), each row that can move has its grip. The grip is grip-vertical, one column
 before a gap of one before its box, level with its head. It is a stop before Move up. Up and Down
 move the row, and the focus follows. Space or Enter picks it up and puts it down, and Escape puts it

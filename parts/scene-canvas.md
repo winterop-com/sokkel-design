@@ -2,7 +2,9 @@
 
 A 3D viewport drawn by three.js, the one engine for every 3D scene. It shows the app's objects on a ground grid, in the theme's colors, and keeps them in step with the app's data by id. A click picks an object, and a click on nothing clears the selection. The selected object has a box. With the move, rotate or scale tool, it also has three.js's handles in world or local space, which snap on request.
 
-A drag on a handle tells the app on every frame and once at its end. A drag elsewhere turns the camera, a right drag pans and the wheel zooms. The canvas draws only when something changes, and on every frame while playing. The bars over it are viewport-overlay, with transform-tools, transform-space and axis-gizmo in them. These follow the canvas when they have no value of their own. This is sokkel-ui's SceneCanvas, in the scene add-on. The structured spec is [`scene-canvas.json`](scene-canvas.json).
+A drag on a handle tells the app on every frame and once at its end. A drag elsewhere turns the camera, a right drag pans and the wheel zooms. The canvas draws only when something changes, and on every frame while playing.
+
+The bars over it are viewport-overlay, with transform-tools, transform-space and axis-gizmo in them. These follow the canvas when they have no value of their own. This is sokkel-ui's SceneCanvas, in the scene add-on. The structured spec is [`scene-canvas.json`](scene-canvas.json).
 
 Sources: sokkel-ui `packages/scene/src/SceneCanvas.tsx`, `packages/scene/src/SceneCanvas.shared.ts`, `packages/scene/src/engine.ts`, `packages/scene/src/context.ts`, `src/stories/scene/SceneCanvas.stories.tsx`.
 
@@ -58,9 +60,9 @@ Layout: gridLines `40`, clickSlop `4`, flyDuration `320`.
 - selected: An object is selected. It has its outline in primary, and its handles with a handle tool. Reached by a click, an arrow key in the focused viewport, selected or defaultSelected.
 - dragging: A handle is dragged. The camera does not move, and onTransformChange tells the app on every frame.
 - playing: It draws every frame.
-- loading: The scene loads: the spinner. On the web, three.js loads by a dynamic import. A renderer whose engine is compiled in has nothing to load inside the canvas. There, the state is the app's, set while its meshes or its scene from a file or a server load (sokkel-egui's proposal f88). Reached by the first canvas drawn on the web, until the engine has loaded, or by the app, where the engine is compiled in.
+- loading: The scene loads: the spinner. On the web, three.js loads by a dynamic import. A renderer whose engine is compiled in has nothing to load inside the canvas. There, the state is the app's, set while its meshes or its scene from a file or a server load (sokkel-egui's proposal f88). Reached by the first canvas drawn on the web, until the engine has loaded. Where the engine is compiled in, the app says that its scene loads.
 - unavailable: There is no WebGL. The unavailable message is in the place of the scene, and the canvas never throws.
-- failed: The scene did not load. The failed message shows with a retry button, which asks again. On the web, three.js did not load. Where the engine is compiled in, the app's scene did not load: the app says so and gets the retry (f88). Reached by a failed import of the engine on the web; where the engine is compiled in, the app says that its scene failed.
+- failed: The scene did not load. The failed message shows with a retry button, which asks again. On the web, three.js did not load. Where the engine is compiled in, the app's scene did not load: the app says so and gets the retry (f88). Reached by a failed import of the engine on the web. Where the engine is compiled in, the app says that its scene failed.
 - focus: Keyboard focus on the viewport: the focus ring. The keys below work, and the arrows pick the objects in turn.
 
 ## Paints

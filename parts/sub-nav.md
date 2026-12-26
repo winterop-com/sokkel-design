@@ -44,10 +44,12 @@ Sources: sokkel-ui `packages/core/src/components/SubNav.tsx` (`SubNav`, `SubNavP
 The fold is optional: the edge folds the column only where the app gives `onOpenChange`. The column
 has no toggle of its own. If an app did not give `onOpenChange`, a folded column would have no way
 back for a pointer. This is also the rail's rule, whose collapse control is drawn only with
-`onCollapsedChange`. The names are the library's for a part that a person can close (`open`,
-`defaultOpen`, `onOpenChange`), as `Dock` and `ShellPanel` take them. The app's toggle is usually a
-press in a ribbon ([rail](rail.md)'s `ribbon`) or a button in the top bar. It opens the column at
-its last width.
+`onCollapsedChange`.
+
+The names are the library's for a part that a person can close (`open`, `defaultOpen`,
+`onOpenChange`), as `Dock` and `ShellPanel` take them. The app's toggle is usually a press in a
+ribbon ([rail](rail.md)'s `ribbon`) or a button in the top bar. It opens the column at its last
+width.
 
 - **Threshold.** When dragged narrower, the column stops at `minSize` as before. When the width
   under the pointer falls below `foldBelow`, half of `minSize` (96 at the default 192), the drag

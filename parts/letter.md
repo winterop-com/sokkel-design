@@ -46,8 +46,8 @@ Sources: sokkel-ui `packages/core/src/components/Letter.tsx` (`Letter`, `LetterP
 
 ## Words
 
-`attached` Has attachments, `to` to {names}: the names joined by a comma and a space (`to me, linus,
-margaret`).
+`attached` Has attachments, `to` to {names}: the names joined by a comma and a space
+(`to me, linus, margaret`).
 
 ## Where sokkel-egui differs today
 

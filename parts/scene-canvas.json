@@ -161,7 +161,7 @@
         "playing": {"means": "Drawing every frame.", "reached": "playing"},
         "loading": {
             "means": "The scene loads: the spinner. On the web, three.js loads by a dynamic import. A renderer whose engine is compiled in has nothing to load inside the canvas. There, the state is the app's, set while its meshes or its scene from a file or a server load (sokkel-egui's proposal f88).",
-            "reached": "the first canvas drawn on the web, until the engine has loaded, or by the app, where the engine is compiled in"
+            "reached": "the first canvas drawn on the web, until the engine has loaded. Where the engine is compiled in, the app says that its scene loads"
         },
         "unavailable": {
             "means": "There is no WebGL. The unavailable message is in the place of the scene, and the canvas never throws.",
@@ -169,7 +169,7 @@
         },
         "failed": {
             "means": "The scene did not load. The failed message shows with a retry button, which asks again. On the web, three.js did not load. Where the engine is compiled in, the app's scene did not load: the app says so and gets the retry (f88).",
-            "reached": "a failed import of the engine on the web; where the engine is compiled in, the app says that its scene failed"
+            "reached": "a failed import of the engine on the web. Where the engine is compiled in, the app says that its scene failed"
         },
         "focus": {
             "means": "Keyboard focus on the viewport: the focus ring. The keys below work, and the arrows pick the objects in turn.",

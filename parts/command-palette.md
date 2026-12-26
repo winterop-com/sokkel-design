@@ -122,8 +122,8 @@ app's search, and a command that answers later.
 - **The order is the app's** with `filter` `given`: a launcher sorts by habit, which no spelling can
   give.
 - **The app hears** the words (`onQuery`), and the active row or search result (`onActive`). It also
-  hears how tall the palette is with every row in sight (`onHeight`), so its window can grow and
-  shrink. `folded` draws the search alone.
+  gets how tall the palette would be with every row in sight (`onHeight`), so its window can grow
+  and shrink. `folded` draws the search alone.
 - If the palette has no use for a key, the key goes to the app, and so does Mod+K.
 
 `tab`, `onActive`, `startAt`, `trail`, `onBack` and `given` apply over the page as well.

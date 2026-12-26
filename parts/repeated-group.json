@@ -13,7 +13,7 @@
         "sokkel-tui": {
             "state": "built",
             "as_of": "e996bdf",
-            "note": "As its cells note says. Inside a RepeatedDrag (RepeatedGroup::drags), each row that can move has its grip. The grip is grip-vertical, one column before a gap of one before its box, level with its head. It is a stop before Move up. Up and Down move the row, and the focus follows. Space or Enter picks it up and puts it down, and Escape puts it back. A press on the grip picks up the row, and a drag over another row's box moves it there. The next points are as proposal c13 reads the sortable grid. There is no 40 percent lift: the held row moves through the group with its box edge in ring. The status line shows the grip's name and each move (Item 2 moved to 1 of 3)."
+            "note": "It is as its cells note gives. Inside a RepeatedDrag (RepeatedGroup::drags), each row that can move has its grip. The grip is grip-vertical, one column before a gap of one before its box, level with its head. It is a stop before Move up. Up and Down move the row, and the focus follows. Space or Enter picks it up and puts it down, and Escape puts it back. A press on the grip picks up the row, and a drag over another row's box moves it there. The next points are as proposal c13 reads the sortable grid. There is no 40 percent lift: the held row moves through the group with its box edge in ring. The status line shows the grip's name and each move (Item 2 moved to 1 of 3)."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },

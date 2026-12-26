@@ -31,7 +31,7 @@ confirm's `reason` and `busy`). sokkel-egui: `crates/core/src/widgets/overlay.rs
 | header | The title and the line under it, 8 apart. 32 is kept free at its end while the corner close is drawn |
 | title, description | What the dialog is for, in the heading face, with one muted line under it. In a ConfirmDialog, these are the question and the detail |
 | close | The corner close: a ghost button, square at `sm`, 8 in from the top and the end, named "Close". It shows only in a dialog that has nothing to confirm and that can be dismissed |
-| header bar | What the app keeps under the title, outside the scroll: a step indicator, a tab bar |
+| header bar | What the app puts under the title, outside the scroll: a step indicator, a tab bar |
 | body | The app's content, which scrolls inside the box, its children 16 apart. When the dialog opens, its first field gets the focus. A renderer may give it the focus in the frame after the dialog opens, and act on its keys from then (sokkel-egui's proposal f5) |
 | status | Between the body and the footer, outside the scroll: a refusal (a problem line), a status line |
 | footer | A band on `muted/50` under a rule: the app's note, the form's issue count, then the verbs |
@@ -46,8 +46,9 @@ confirm's `reason` and `busy`). sokkel-egui: `crates/core/src/widgets/overlay.rs
 - `phone`, below 768: `sheet` (default) or `fit`. `sheet` fills the screen with square corners, no
   edge and no shadow. It keeps the footer at its foot, clear of the home indicator. `fit` stays a
   box at its width, at most the window less 32, sized to its content. ConfirmDialog is always `fit`.
-- `title`, `description`, `header`, `confirm` (`{ label, onConfirm, why?, busy?, busyLabel?,
-  destructive? }`), `back`, `actions`, `status`, `footer`, `count`, the body.
+- `title`, `description`, `header`, `confirm`
+  (`{ label, onConfirm, why?, busy?, busyLabel?, destructive? }`), `back`, `actions`, `status`,
+  `footer`, `count`, the body.
 - `dismissible` (default true; false removes Cancel and the close, and Escape and the backdrop leave
   the dialog open), `closeOnOutsidePress` (default true), `busyRelease` (how many ms a busy confirm
   holds the dialog; `busy-release`, 5000, by default), `initialFocus` (`confirm` focuses the
@@ -107,9 +108,9 @@ label, busy label and reason.
   box fades and zooms in from 95 percent over `motion-fast` (100 ms), as far as motion allows. The
   verbs wrap in reverse, and each one grows, so the confirm is on top.
 - **sokkel-egui:** `Dialog::new(id, title)` has `description`, `width`, `header`, `note`, `count`,
-  `corner_close`, `dismissible` and `close_on_outside_press`. It is drawn with `show(ctx, body,
-  footer)`, and returns true when it asks to close. The footer is laid out from the end, so the app
-  adds the confirm first.
+  `corner_close`, `dismissible` and `close_on_outside_press`. It is drawn with
+  `show(ctx, body, footer)`, and returns true when it asks to close. The footer is laid out from the
+  end, so the app adds the confirm first.
 
   `DialogShell`, with `back`, `other`, `why`, `focus_confirm` and `fit_on_phone`, answers `Confirm`,
   `Other`, `Back` or `Cancel` (`ShellAnswer`). `ConfirmDialog::new(id, question, confirm)`, with

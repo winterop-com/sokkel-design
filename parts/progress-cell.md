@@ -2,9 +2,10 @@
 
 How far a thing with counted steps has come, small enough for a table's cell. It is a thin bar on
 its track, with the count after it (`2/3`). The bar is in primary while partial, in good when every
-step is done, and in critical when it failed. The count is fainter with nothing done. The cell is
-faded for a row that no longer runs. A column of them sorts by the share done. The structured spec
-is [`progress-cell.json`](progress-cell.json).
+step is done, and in critical when it failed. The count is fainter with nothing done.
+
+The cell is faded for a row that no longer runs. A column of them sorts by the share done. The
+structured spec is [`progress-cell.json`](progress-cell.json).
 
 Sources: sokkel-ui `packages/core/src/components/ProgressCell.tsx`, `ProgressCell.shared.ts`.
 

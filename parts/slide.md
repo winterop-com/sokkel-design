@@ -31,12 +31,13 @@ It has no words of its own: its lines are the app's.
 
 The stage is the largest 16:9 that its room holds (`w` columns by `round(w × 9 / 32)` rows),
 centered, in the dark scheme on `deck.base.rest.stage`. A slide's lengths are read on the 1024 by
-576 px canvas laid over the stage's cells, so they scale with it. Across, a length is `round(px ×
-columns / 1024)` columns, and at least one. Down, it is `round(px × rows / 576)` rows: none under 12
-px, and at least one from 12 px. Thus an 80-column stage has four columns and two rows of padding.
+576 px canvas laid over the stage's cells, so they scale with it. Across, a length is
+`round(px × columns / 1024)` columns, and at least one. Down, it is `round(px × rows / 576)` rows:
+none under 12 px, and at least one from 12 px. Thus an 80-column stage has four columns and two rows
+of padding.
 
-A cell has one size, so the headline is the page title's role (bold), balanced as `text-wrap:
-balance` balances it. The body under the header is the app's to draw in the stage's look
+A cell has one size, so the headline is the page title's role (bold), balanced as
+`text-wrap: balance` balances it. The body under the header is the app's to draw in the stage's look
 (sokkel-tui's proposal c109).
 
 ## Where each renderer stands

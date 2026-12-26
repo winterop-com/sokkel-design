@@ -1,6 +1,8 @@
 # Track card
 
-One tracked thing, in little room. Its head has its glyph, name and id, with its freshness at the end. Under the head are its affiliation as a chip, the states that it is in as chips, and a quiet line of what it does. The affiliation chip is a menu of the affiliations when it can be changed. A thumbnail can be at the start. Framed, it is a card; unframed, it is a list's row. The structured spec is [`track-card.json`](track-card.json).
+One tracked thing, in little room. Its head has its glyph, name and id, with its freshness at the end. Under the head are its affiliation as a chip, the states that it is in as chips, and a quiet line of what it does. The affiliation chip is a menu of the affiliations when it can be changed.
+
+A thumbnail can be at the start. Framed, it is a card; unframed, it is a list's row. The structured spec is [`track-card.json`](track-card.json).
 
 Sources: sokkel-ui `packages/core/src/components/TrackCard.tsx`, `packages/core/src/components/TrackGlyph.tsx`, `packages/core/src/components/Freshness.tsx`, `packages/core/src/components/Chip.tsx`.
 
