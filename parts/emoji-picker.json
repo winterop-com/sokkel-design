@@ -236,12 +236,12 @@
         {
             "keys": ["ArrowDown"],
             "does": "Enters the grid at the last cell reached, which is the first cell at the start.",
-            "when": "the search has focus and the grid holds emoji"
+            "when": "the search has focus and the grid has emoji"
         },
         {
             "keys": ["Enter"],
             "does": "Picks the first emoji found.",
-            "when": "the search has focus and holds a query that found any"
+            "when": "the search has focus and has a query that found any"
         },
         {
             "keys": ["ArrowLeft", "ArrowRight"],

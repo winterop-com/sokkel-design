@@ -227,7 +227,7 @@
             "card": {
                 "padX": 1,
                 "padY": {"regular": 1, "compact": 0},
-                "note": "A box in its paint's edge, corners by radius-surface, on card. Its rows have none between them: the code in muted-foreground with the menu's ellipsis at the row's end, the title, the labels, the foot. Selected draws the edge in primary, and keyboard focus draws it in the focus outline's color. Without color, focus reverses the top edge, and selection puts focus-mark down the start edge. While it has focus, the status line shows all of it: the title, the due date in full, the counts, the assignee, the labels."
+                "note": "A box in its paint's edge, corners by radius-surface, on card. Its rows, with no blank row between them, are the code in muted-foreground with the menu's ellipsis at the row's end, the title, the labels and the foot. Selected draws the edge in primary, and keyboard focus draws it in the focus outline's color. Without color, focus reverses the top edge, and selection puts focus-mark down the start edge. While it has focus, the status line shows all of it: the title, the due date in full, the counts, the assignee, the labels."
             },
             "cardTitle": {
                 "note": "The section-title role (bold) on up to titleLines rows. The last row is cut with the ellipsis."
