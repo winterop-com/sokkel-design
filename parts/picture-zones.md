@@ -91,8 +91,8 @@ first so that it is always drawn. sokkel-ui draws every name, with the ring roun
   with their names. The names are a list (with onSelect) with one Tab stop: the focused name, or the
   picked one, or the first. The arrows move along the list and stop at the ends. Home and End go to the
   first and the last. Enter or Space picks the zone or clears the pick. During a drawing, the layer is an
-  application named by words.drawing. The arrows move a cursor with a ring in the picture by a hundredth
-  of it (Shift, five), and its place is announced (words.cursor). Enter places a point at the cursor and
+  application named by words.drawing. The arrows move a cursor, which has a ring, by a hundredth of the
+  picture (Shift, five), and its place is announced (words.cursor). Enter places a point at the cursor and
   announces it (words.placed). On the zone's last point, Enter finishes the zone. Escape cancels it. A
   polite live region makes these announcements.
 - sokkel-tui, as of 6c966a1: built. It follows its cells note (c28). Regions and lines are over the app's
