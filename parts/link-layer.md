@@ -1,6 +1,8 @@
 # Link layer
 
-Lines between two positions, each in its tone over a casing in the card color: straight on the map or along the great circle, solid or dashed, and with measure a chip midway saying the distance and the bearing from where it starts, as the ruler's does. The link under the pointer thickens; the selected one is drawn in the selection color. Hundreds of links stay cheap. With arc the links curve off the line between their ends; with flow, light runs along each from its start to its end, faster, more often and brighter the busier the link. The structured spec is [`link-layer.json`](link-layer.json).
+Lines between two positions, each in its tone over a casing in the card color. They are straight on the map or along the great circle, and solid or dashed. With measure, a chip midway shows the distance and the bearing from the start of the link, as the ruler's chip does. The link under the pointer becomes thicker, and the selected one is drawn in the selection color. Hundreds of links stay cheap to draw.
+
+With arc, the links curve off the line between their ends. With flow, light runs along each link from its start to its end. It is faster, more frequent and brighter when the link is busier. The structured spec is [`link-layer.json`](link-layer.json).
 
 Sources: sokkel-ui `packages/maps/src/LinkLayer.tsx`, `packages/maps/src/geodesy.ts (greatCircle, rhumbBearing, rhumbDistance, rhumbMiddle)`, `packages/maps/src/tone.ts`.
 
@@ -8,25 +10,25 @@ Sources: sokkel-ui `packages/maps/src/LinkLayer.tsx`, `packages/maps/src/geodesy
 
 | Piece | What it is |
 |---|---|
-| line | From one end to the other: along the great circle, or straight on the map (the rhumb line); the width (1.5) in the tone, wider under the pointer and wider still selected in map-selection, dashed when dashed, round-capped, over a casing 2.5 wider in card at 80 percent. |
-| chip | Over the link's middle (along the great circle, or halfway along the straight line on the map), 8 above it: words.measured with the distance and the bearing, as the ruler's chip: text.xs at 450 in tabular figures on card, padded 6 across and 2 down, rounded by radius-control, with the surface's elevation and a 1 ring of foreground at 10 percent. A chip that would cover another is left out; the selected link's never is, and is placed first. Only chips whose middle is in view are written. |
-| arc | With arc, each link lifted off the line between its ends into an arc, highest at the middle and none at the ends, rising to the north side of the line, or to its west where the line runs due north or south. A measure is written at the arc's middle. |
-| flow | With flow, light runs along each link from its start to its end in the tone (lighter at its head in the dark scheme): more at once, faster and brighter the higher the link's rate, each link starting at its own point drawn from its id. The other lines step back, with their casing, except the link under the pointer and the selected one. It holds still where motion is reduced (the look's motion setting, else the system's), and stops while the map is out of sight: the document hidden, or the map's element off the screen. |
+| line | From one end to the other: along the great circle, or straight on the map (the rhumb line). Its width (1.5) is in the tone. It is wider under the pointer, and wider still when selected, in map-selection. It is dashed when dashed, and round-capped, over a casing 2.5 wider in card at 80 percent. |
+| chip | Over the link's middle (along the great circle, or halfway along the straight line on the map), 8 above it. It shows words.measured with the distance and the bearing, as the ruler's chip. It is text.xs at 450 in tabular figures on card, padded 6 across and 2 down, rounded by radius-control, with the surface's elevation and a 1 ring of foreground at 10 percent. A chip that would cover another is left out. The selected link's chip is never left out, and is placed first. Only chips whose middle is in view are written. |
+| arc | With arc, each link is lifted off the line between its ends into an arc. The lift is highest at the middle and none at the ends. It is to the north side of the line, or to its west where the line runs due north or south. A measure is written at the arc's middle. |
+| flow | With flow, light runs along each link from its start to its end in the tone (lighter at its head in the dark scheme). The higher the link's rate, the more lights run at once, and the faster and brighter they are. Each link starts at its own point, drawn from its id. The other lines step back, with their casing, except the link under the pointer and the selected one. The light does not move with reduced motion (the look's motion setting, else the system's). It stops while the map is out of sight: the document is hidden, or the map's element is off the screen. |
 
 ## Options
 
-- `links`: Each link { id, from, to, tone?, path?, dashed?, measure?, rate?, group? }: the rate how busy it is, from 0 to 1 (0.5 unless given), which the flow reads. Plain unless given. The tone is friend, hostile, neutral, unknown or pending, drawn in that track affiliation's token (track-friend and the rest); primary, for what belongs to the app itself such as the area it serves, drawn in primary; or plain, drawn in muted-foreground. group names the thing the link is a part of: features of any layer naming the same thing are selected as one, a press on any of them selecting the thing, and all take the selection's look.
-- `path` (`straight`, `great-circle`): How each link runs unless the link says.
-- `dashed`: Dashes each link unless the link says.
-- `measure`: Shows each link's distance and bearing midway unless the link says.
-- `unit` (`km`, `mi`, `nmi`): The unit a measure's distance is written in; whole meters under a kilometer.
+- `links`: Each link { id, from, to, tone?, path?, dashed?, measure?, rate?, group? }. The rate is how busy it is, from 0 to 1 (0.5 unless given), and the flow reads it. The tone is plain unless given. friend, hostile, neutral, unknown or pending is drawn in that track affiliation's token (track-friend and the rest). primary is for what belongs to the app itself, such as the area that it serves, and is drawn in primary. plain is drawn in muted-foreground. group names the thing that the link is a part of. Features of any layer that name the same thing are selected as one. A press on any of them selects the thing, and all get the selection's look.
+- `path` (`straight`, `great-circle`): How each link runs, unless the link sets it.
+- `dashed`: Dashes each link, unless the link sets it.
+- `measure`: Shows each link's distance and bearing midway, unless the link sets it.
+- `unit` (`km`, `mi`, `nmi`): The unit in which a measure's distance is written. Under a kilometer, it is in whole meters.
 - `width`: The width of a link.
-- `colors`: Colors for the tones in place of their tokens.
+- `colors`: Colors for the tones instead of their tokens.
 - `opacity`: How opaque the whole layer is.
 - `visible`: Draws the layer.
-- `interactive`: Links answer the pointer and presses; a press selects one as the map's selection.
-- `arc`: Lifts each link into an arc rising this share of its length on the map at the middle; true is 0.2, false or 0 a plain line.
-- `flow`: Light running along each link from its start to its end, by its rate.
+- `interactive`: Links react to the pointer and to presses. A press selects a link as the map's selection.
+- `arc`: Lifts each link into an arc. Its height at the middle is this share of the link's length on the map. true is 0.2, and false or 0 is a plain line.
+- `flow`: Light that runs along each link from its start to its end, by its rate.
 
 ## Sizes
 
@@ -34,11 +36,11 @@ Sources: sokkel-ui `packages/maps/src/LinkLayer.tsx`, `packages/maps/src/geodesy
 
 ## States
 
-- rest: A link drawn.
-- hover: The pointer is over the link: it thickens.
-- selected: The map's selected link, or a link of the selected thing: drawn in the selection color, its chip placed first.
-- flowing: Comets running along each link.
-- still: The comets held where they stand 1.2 seconds in.
+- rest: A link as drawn.
+- hover: The pointer is over the link, and the link becomes thicker.
+- selected: The map's selected link, or a link of the selected thing. It is drawn in the selection color, and its chip is placed first.
+- flowing: Comets run along each link.
+- still: The comets stay where they are 1.2 seconds in.
 
 ## Words
 
@@ -46,45 +48,49 @@ Sources: sokkel-ui `packages/maps/src/LinkLayer.tsx`, `packages/maps/src/geodesy
 
 ## Where each renderer stands
 
-- sokkel-egui, as of d22cf9d: built. LinkLayer after sokkel-ui's, a MapLayer given to
-  MapView::show_with: each MapLink { id, from, to, tone, path, dashed, measure, rate } along the
-  great circle (in steps of at most 50 km, at most 64) or straight on the map (LinkPath), width 1.5
-  in its MapTone's token, round-capped, over a casing 2.5 wider in card/80; dashed 3 on 2 line
-  widths. The link under the pointer (within its width and 4) thickens by 0.75 and the pointer
-  becomes a hand; a press makes it the map's selection, drawn 1 wider in map-selection. With measure
-  a chip 8 above the middle (rhumb middle when straight, the great circle's when not, the arc's
-  middle with arc): words.measured (LinkWords, a closure of the distance and the bearing,
-  format_distance and format_bearing) in text.badge (xs at 450) in tabular figures, foreground on
-  card, padded 6 by 2, radius-control, elevation-surface and a 1 ring of foreground/10; the selected
-  link's placed first and always, any other left out where it would cover one placed, only those
-  whose middle is in view. arc lifts each link off its chord on the Mercator map by a half sine
-  (ARC_HEIGHT 0.2), to the north side, or west where it runs due north or south. flow runs comets
-  along each link (one to three by its rate, faster the busier, brightness 0.45 + 0.55 x rate, white
-  mixed in at the head in the dark scheme) on a strip 3 wider than the line, soft across, each from
-  its id's phase, the other lines and casings at 0.3; held at 1.2 seconds in while motion is off.
-  path, dashed, measure, unit, width, colors, opacity, visible, interactive as the web's.
-- sokkel-tui, as of bf73cac: built. As proposal c17 reads it: links stepped through cells, straight
-  or along the great circle, dashed, with their measures and arcs, heavier under the pointer or
-  selected, the selected one's measure placed first. As the cells note reads them (c115, with the
-  pin at dc8852e): the width as the light and heavy box; the flow (LinkLayer::flow, Flow::At on the
-  app's clock) as one to three comets of two heavy cells by each link's rate (Link::rate), faster
-  the busier, each from its own point, held 1.2 s in while still; the primary tone (MapTone) and an
-  app's colors (LinkLayer::colors); group selecting every link and zone naming the same thing, a
-  press selecting the group; opacity whole above 0 and nothing at 0; the casing not drawn (principle
-  21).
+- sokkel-egui, as of d22cf9d: built. LinkLayer follows sokkel-ui's. It is a MapLayer given to
+  MapView::show_with. Each MapLink { id, from, to, tone, path, dashed, measure, rate } is along the great
+  circle (in steps of at most 50 km, at most 64) or straight on the map (LinkPath). It is width 1.5 in
+  its MapTone's token, round-capped, over a casing 2.5 wider in card/80. Dashed is 3 on 2 line widths.
+  The link under the pointer (within its width and 4) becomes 0.75 thicker, and the pointer becomes a
+  hand. A press makes it the map's selection, drawn 1 wider in map-selection. With measure, a chip is 8
+  above the middle (the rhumb middle when straight, the great circle's when not, the arc's middle with
+  arc). It shows words.measured (LinkWords, a closure of the distance and the bearing, format_distance
+  and format_bearing). The chip is text.badge (xs at 450) in tabular figures, foreground on card, padded
+  6 by 2, radius-control, with elevation-surface and a 1 ring of foreground/10. The selected link's chip
+  is placed first and always. Any other is left out where it would cover a placed one. Only chips whose
+  middle is in view are placed. arc lifts each link off its chord on the Mercator map by a half sine
+  (ARC_HEIGHT 0.2), to the north side, or west where it runs due north or south. flow runs comets along
+  each link, one to three by its rate, faster when the link is busier. Their brightness is 0.45 + 0.55 x
+  rate, with white mixed in at the head in the dark scheme. They run on a strip 3 wider than the line,
+  soft across, each from its id's phase. The other lines and casings are at 0.3. The comets stay at 1.2
+  seconds in while motion is off. path, dashed, measure, unit, width, colors, opacity, visible and
+  interactive are as the web's.
+- sokkel-tui, as of bf73cac: built. It follows proposal c17. Links are stepped through cells, straight or
+  along the great circle, dashed, with their measures and arcs. They are heavier under the pointer or
+  when selected, and the selected one's measure is placed first. These follow the cells note (c115, with
+  the pin at dc8852e). The width is the light and heavy box. The flow (LinkLayer::flow, Flow::At on the
+  app's clock) is one to three comets of two heavy cells by each link's rate (Link::rate). The comets are
+  faster when the link is busier, each from its own point, and stay at 1.2 s in while still. There are
+  the primary tone (MapTone) and an app's colors (LinkLayer::colors). group selects every link and zone
+  that names the same thing, and a press selects the group. opacity is whole above 0 and nothing at 0.
+  The casing is not drawn (principle 21).
 - sokkel-gpui, as of e224d77: built.
 
 ## Cells
 
-As sokkel-tui's proposal c17 reads a link and c115 its flow. Each link is stepped through cells,
-straight or along the great circle, in its tone's ink (primary for primary; a color the app gives in
-colors as given, and in sixteen colors as colorDepth.ansi16.appColor reads it), dashed two cells of
-three, light at rest and the heavy box under the pointer and selected; width is a line's, below a
-cell, and not read. The casing under a line is not drawn, and a link drawn without it is built
-(principle 21). With flow, each link carries one to three comets by its rate, each a run of two
-cells of the heavy box in the link's tone moving a cell at a time from its start to its end along
-its stepped cells on the app's clock, faster the busier, each link starting at its own point drawn
-from its id; the other lines are drawn as they are, since stepping them back is a blend. While
-motion is reduced the comets hold 1.2 seconds in, as the web holds them. opacity is a blend: the
-layer is drawn whole at any opacity above 0, and not at all at 0. group selects every feature naming
-the same thing, as the web's.
+This section follows sokkel-tui's proposal c17 for a link and c115 for its flow. Each link is stepped
+through cells, straight or along the great circle, in its tone's ink (primary for primary). A color that
+the app gives in colors is drawn as given, and in sixteen colors as colorDepth.ansi16.appColor reads it.
+A dashed link is dashed two cells of three. A link is light at rest, and in the heavy box under the
+pointer and when selected. width is a line's, below a cell, and is not read. The casing under a line is
+not drawn, and a link that is drawn without it is built (principle 21).
+
+With flow, each link has one to three comets by its rate. Each comet is a run of two cells of the heavy
+box in the link's tone. It moves a cell at a time from the link's start to its end, along its stepped
+cells, on the app's clock. It is faster when the link is busier. Each link starts at its own point, drawn
+from its id. The other lines are drawn as they are, because to step them back is a blend.
+
+With reduced motion, the comets stay at 1.2 seconds in, as on the web. opacity is a blend: the layer is
+drawn whole at any opacity above 0, and not at all at 0. group selects every feature that names the same
+thing, as the web's does.

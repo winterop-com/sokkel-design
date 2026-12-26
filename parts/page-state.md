@@ -1,11 +1,12 @@
 # Page state
 
-The states a read lands in, kept distinct all the way to the screen: loading, failed, empty, and
-the content (principle 11). A failure is headed by what the server answered. Its diagnostic and the
-problems it named stand under the heading, with Try again. A failed read of secondary data is a
-warning about part of the page, not the page's failure. A state is drawn in a box of its own, or
-unframed inside a panel, as a table draws its own failed read under its heads. The structured spec
-is [`page-state.json`](page-state.json).
+The states that a read ends in: loading, failed, empty, and the content (principle 11). They stay
+distinct all the way to the screen. The heading of a failure is what the server answered. Its diagnostic
+and the problems that it named are under the heading, with Try again. A failed read of secondary data is
+a warning about part of the page, not the failure of the page.
+
+A state is drawn in a box of its own, or unframed inside a panel. For example, a table draws its own
+failed read under its heads. The structured spec is [`page-state.json`](page-state.json).
 
 Sources: sokkel-ui `packages/core/src/components/PageState.tsx` (`PageState`, `PageStateProps`,
 `PageStateWords`/`PAGE_STATE_WORDS`, `pageStateHeading`, `PageStateTone`, `PageStateHeadingLevel`,
@@ -17,44 +18,47 @@ again). sokkel-egui: `crates/core/src/widgets/page.rs` (`PageState`, `PageStateT
 
 | Piece | What it is |
 |---|---|
-| frame | The row a state is drawn in: a box of its own on the card's ground, or unframed (`frame={false}`) the same row with no ground and no edge in any tone, and a panel's padding |
-| spinner, loading word | Loading: a turning ring and "Loading", announced politely |
-| mark | Failed: a circled alert at the row's start, level with the heading's first line; a triangle in the warning tone |
-| heading | Failed: by what the server answered (below). A plain line, or the page's `h1` or a part's `h2` (`headingLevel`). Announced as an alert, politely in the warning tone |
-| diagnostic | The server's words, or the app's sentence in their place |
-| code | A written diagnostic's or problem's backticked part, in the code face on a muted chip |
-| problems | Each failure a refusal named, a bulleted list under the diagnostic |
-| retry | With `onRetry`: Try again, an outline `sm` button with a turning arrow |
-| message | Empty: the one line the app gives |
-| empty content | Empty with more than a sentence: the app's own empty state, in the frame's place |
-| content | The read came back with something: drawn as given |
+| frame | The row that a state is drawn in: a box of its own on the card's ground. Unframed (`frame={false}`), it is the same row with no ground and no edge in any tone, and with a panel's padding |
+| spinner, loading word | Loading: a ring that turns and "Loading", announced politely |
+| mark | Failed: an alert in a circle at the row's start, level with the heading's first line. In the warning tone, a triangle |
+| heading | Failed: by what the server answered (below). It is a plain line, or the page's `h1` or a part's `h2` (`headingLevel`). It is announced as an alert, and politely in the warning tone |
+| diagnostic | The server's words, or the app's sentence instead of them |
+| code | The backticked part of a written diagnostic or problem, in the code face on a muted chip |
+| problems | Each failure that a refusal named, as a bulleted list under the diagnostic |
+| retry | With `onRetry`: Try again, an outline `sm` button with an arrow that turns |
+| message | Empty: the one line that the app gives |
+| empty content | Empty with more than a sentence: the app's own empty state, in the place of the frame |
+| content | The read returned something: drawn as given |
 
-**The heading** says what the server answered: "The server is not answering" when no answer came,
-"Nothing is there" for a 404 (an absence, not a refusal), "Part of this page could not be read" in
-the warning tone, else "The server refused this read".
+**The heading** gives what the server answered:
+
+- "The server is not answering" when no answer came
+- "Nothing is there" for a 404 (an absence, not a refusal)
+- "Part of this page could not be read" in the warning tone
+- "The server refused this read" for all other answers.
 
 ## Options
 
-- `loading`; `error` (the server's words) with `status` (an HTTP status or `unreachable`, which
-  picks the heading), `problems` and `onRetry`; `empty` with `emptyMessage` or `emptyRender`;
-  `children`, the content.
-- `tone`: `critical` (default, the page's own read) or `warning` (secondary data the page stands
+- `loading`. `error` (the server's words) with `status` (an HTTP status or `unreachable`, which picks the
+  heading), `problems` and `onRetry`. `empty` with `emptyMessage` or `emptyRender`. `children`, the
+  content.
+- `tone`: `critical` (default, the page's own read) or `warning` (secondary data that the page can do
   without).
-- `headingLevel`: `p` (default), `h2` for a part under the page's heading, `h1` where the state
-  stands in for a whole page, so the page still has its heading.
-- `frame` (default true); `line`: no box and no padding, one quiet line where a section's rows
-  would be, under a heading that is there already ("No links yet." in a side panel). `words`.
+- `headingLevel`: `p` (default), `h2` for a part under the page's heading, or `h1` where the state is in
+  the place of a whole page, so the page still has its heading.
+- `frame` (default true); `line`: no box and no padding, only one quiet line in the place of a section's
+  rows, under a heading that is already there ("No links yet." in a side panel). `words`.
 
 ## Sizes
 
 | | Value |
 |---|---|
-| Frame | pad 16 across and 24 down, 12 between its pieces, `radius-surface`, `text.body`. Its pieces set at the top; loading centers them |
+| Frame | pad 16 across and 24 down, 12 between its pieces, `radius-surface`, `text.body`. Its pieces are at the top, but loading centers them |
 | Unframed | pad `density.panel-pad` (12 / 8) across and 12 down, 12 between its pieces |
-| Line | no pad: the room it stands in pads it |
-| Spinner, mark | 16; the mark 2 down, its center level with the heading's first line |
-| Lines | the heading, the diagnostic and the problems 4 apart; 12 more to Try again |
-| Problems | padded 16 at the start, the discs hanging in it |
+| Line | no pad: the place around it gives the pad |
+| Spinner, mark | 16. The mark is 2 down, with its center level with the heading's first line |
+| Lines | the heading, the diagnostic and the problems 4 apart, then 12 more to Try again |
+| Problems | padded 16 at the start, with the discs in the padding |
 | Code | padded 4 across, `radius-sm` |
 | Try again | `density.control-sm` tall (parts/button, `sm`, outline) |
 
@@ -62,12 +66,12 @@ the warning tone, else "The server refused this read".
 
 | State | Piece: paint |
 |---|---|
-| rest | nothing: the content stands in its place |
+| rest | nothing: the content is in its place |
 | loading | frame: `card`, edge `border-strong`, `radius-surface`, ink `muted-foreground`. spinner: `muted-foreground` |
 | failed | frame: `card`, edge `border-strong`. mark: `destructive`. heading: the ink around it (`foreground` on a page or a card), `text.action`. diagnostic and problems: `muted-foreground`, `text.help`. code: on `muted`, `radius-sm` |
 | failed + warning | frame: `warning/8`, edge `warning/35`. mark: `warning-ink`, a triangle |
 | empty | frame: `card`, edge `border-strong`, ink `muted-foreground`, `text.body` |
-| unframed | no ground and no edge, in every tone: a warning drops its wash with its box, and its mark and heading say it |
+| unframed | no ground and no edge, in every tone. A warning has no wash and no box, and its mark and heading show the warning |
 
 ## Keyboard
 
@@ -82,15 +86,15 @@ line or its own empty state.
 
 ## Renderer-specific
 
-- **sokkel-ui:** loading is `role=status`, a failure `role=alert` (`role=status` in the warning
-  tone). `pageStateHeading` picks the heading, and `DataTable` uses it for its own failed read, an
-  unframed `PageState` under its heads (`parts/table`). A string diagnostic or problem is drawn by
-  `ProseText`. The spinner keeps turning when motion is reduced (`motion.css` leaves
-  `animate-spin`). `emptyRender` and `children` are drawn as given.
+- **sokkel-ui:** loading is `role=status`, and a failure is `role=alert` (`role=status` in the warning
+  tone). `pageStateHeading` picks the heading. `DataTable` uses it for its own failed read, an unframed
+  `PageState` under its heads (`parts/table`). `ProseText` draws a string diagnostic or problem. The
+  spinner continues to turn with reduced motion (`motion.css` leaves `animate-spin`). `emptyRender` and
+  `children` are drawn as given.
 - **sokkel-egui:** the app picks the state by its constructor (`loading`, `refused`, `missing`,
-  `unreachable`, `empty`) rather than an HTTP status; the headings are the same. `show` returns true
-  when Try again was pressed (`retry(true)`). A richer empty state, and the content, are the app's
-  own drawing in the state's place (such as `Empty`).
+  `unreachable`, `empty`), not by an HTTP status. The headings are the same. `show` returns true when Try
+  again was pressed (`retry(true)`). A richer empty state, and the content, are the app's own drawing in
+  the place of the state (such as `Empty`).
 
 ## Where sokkel-ui differs today
 
@@ -98,11 +102,11 @@ As of 1c0e458: built.
 
 ## Where sokkel-egui differs today
 
-Built as of 9bb6d83: loading, refused, missing, not answering, a part refused and empty, framed or
-not, both tones, the diagnostic with code chips, the problems with a hanging indent, Try again with
-its arrow, words; the mark at 10, `headingLevel` as an AccessKit heading level
-(`heading_level(PageStateHeading::H1)` or `H2`), loading said politely, and a failure said as an
-alert (a status in the warning tone). `line` is not built.
+Built as of 9bb6d83. It has loading, refused, missing, not answering, a part refused and empty, framed or
+not, in both tones. It has the diagnostic with code chips, the problems with a hanging indent, Try again
+with its arrow, and words. The mark is at 10. `headingLevel` is an AccessKit heading level
+(`heading_level(PageStateHeading::H1)` or `H2`). Loading is announced politely, and a failure is
+announced as an alert (a status in the warning tone). `line` is not built.
 
 ## Where sokkel-gpui differs today
 
