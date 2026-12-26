@@ -552,7 +552,8 @@ Decided by the owner as recommended:
 
 ## Findings that need a call
 
-These were found during the writing of the specs. Nothing was changed.
+These were found during the writing of the specs. Nothing was changed at that time. Each decision below
+gives what was done after it.
 
 | Where | Finding | Question |
 |---|---|---|
@@ -2014,7 +2015,7 @@ enters the contract.
 
 | What landed | Where it would go | Question |
 |---|---|---|
-| `CountryLayer` (maps): countries filled by a value per ISO 3166-1 alpha-3 code; `MapView`'s `export` control, `fallbackBasemap` and `handle`; `Basemap`'s `geometry` | No map part is specified. The README's order puts add-ons (charts, maps) at step 7, "to come" | Should the maps add-on enter the contract, and when? A `map-view` part with its controls, words and basemap fallback would be first, and the layers after |
+| `CountryLayer` (maps): countries filled by a value per ISO 3166-1 alpha-3 code; `MapView`'s `export` control, `fallbackBasemap` and `handle`; `Basemap`'s `geometry` | No map part was specified on that date. The contract now has the parts over a map, such as `parts/map-area` and `parts/map-search`. It does not have the parts in the first column | Should the maps add-on enter the contract, and when? A `map-view` part with its controls, words and basemap fallback would be first, and the layers after |
 | `NetworkGraph`'s `layout="force"`, `GraphCanvas`'s `onNodeDrag` | No graph part is specified | Same question for the graph add-on |
 | A chart spec's `statuses` | **Decided:** charts enter the contract (owner, 2026-11-17). `parts/chart` covers `statuses` | Done. The rest of the family is staged below |
 | `CheckboxField`'s `dot` and `quiet` | **Decided** (decision 16): parts of their own. They are `parts/checkbox-field` (with `CheckboxList` and the bare box) and `parts/switch-field` (with the bare switch). The frame of `text-field` does not grow, and `board-item-panel`'s steps name `parts/checkbox-field` | Done |
@@ -2064,11 +2065,11 @@ are 107 and 80 columns. The cells note of dashboard-panel had read them as 1024 
 640 px (76). It now points to the grid's note, and sokkel-tui's reading is drift on
 `parts/dashboard-grid`.
 
-sokkel-egui has built the grid, and draws the rest in part (its drift says what is left), except the
-row. sokkel-tui has the grid and the arranged tools, and none of the rest. Neither is building them
-now. Of the new parts, only the grid and the arranged tools (C35) have a cells reading. The row, the
-palette and the end, the variables bar, the range picker and the refresh control wait for
-sokkel-tui's proposal. A message id may now hold a hyphen after its first dot
+The JSON of each part gives its state in each renderer. sokkel-gpui has built all of stage 3.
+sokkel-egui (archived) has built all of it except a part of the range picker. sokkel-tui has built the
+grid, the row, the variables bar, the range picker and the refresh control, and the arranged tools in
+part. Its proposals c123 to c125 and c130 to c133 give the forms of these parts in cells. In the
+contract, only the grid has a `cells` reading. A message id may now hold a hyphen after its first dot
 (`dashboardArrange.spans.two-thirds`), because the catalogs key the spans by their names.
 
 The terminal read the kinds of stages 2 and 4 that a cell can hold before their specs (C36). The
