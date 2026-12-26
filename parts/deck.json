@@ -226,7 +226,7 @@
             "dashed-down",
             "ellipsis"
         ],
-        "note": "Timed (cues, and a position from the app's clock or player), the cue in force sets the stop. The deck tells the app once when a cue moves it. The keys and buttons ask for a seek to the next or the previous cue, or to the first or the last. They are off where the app takes no seek. One question is open: whether full screen is a request to the app, because a terminal app owns its screen. From sokkel-tui's proposal, section c113."
+        "note": "Timed (cues, and a position from the app's clock or player), the cue in force sets the stop. The deck tells the app once when a cue moves it. The keys and buttons ask for a seek to the next or the previous cue, or to the first or the last. They are off where the app takes no seek. Full screen is a request to the app, because a terminal app owns its screen. From sokkel-tui's proposal, section c113."
     },
     "rendererSpecific": {
         "sokkel-ui": [

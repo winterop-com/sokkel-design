@@ -143,7 +143,7 @@
             "rest": {"note": "Not drawn."},
             "live": {
                 "ground": "inherit",
-                "note": "Round, in the ink of its note (inherit: page-foot-ink, or the tone's info, warning or destructive). A second dot of the same size at half opacity pulses out from it (animate-ping). It does not move with reduced motion."
+                "note": "Round, in the ink of its note (inherit: page-foot-ink, or the tone's info-ink, warning-ink or critical-ink). A second dot of the same size at half opacity pulses out from it (animate-ping). It does not move with reduced motion."
             }
         },
         "facts": {"rest": {"ink": "page-foot-ink"}},

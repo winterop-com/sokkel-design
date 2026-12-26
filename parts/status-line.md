@@ -81,7 +81,7 @@ control that the app puts there is a button, which shows the one focus look of t
 
 - **sokkel-ui:** `StatusLine` draws the strip (ground, rule, height, pad, ink) and the note and the
   facts in it. Thus a story or an app draws one part, and the shell's `footer` only gives it its
-  room. A shell with a bottom strip and a rail foot but no `foot` draws an empty `StatusLine`. The
+  room. A shell with no foot draws no strip, not even an empty one. The
   pulse is `animate-ping`, which `motion.css` stops with reduced motion.
 - **sokkel-egui:** `StatusLine` draws the strip and its contents in the rect that the `Shell` gives
   its foot. It lays out galleys that are cut with an ellipsis.
