@@ -233,7 +233,8 @@ The empty line is "Nothing here." The app gives every column's `header` and each
 - **sokkel-ui:** a CSS grid for each row, with a sticky head and first column. In the head row, the focus
   is on the selected head's sort button (tabindex -1, no tab stop), so its own focus look marks it.
   Content columns are measured in the DOM, and again when fonts load. The checkbox and menus load
-  after first paint. Counts are formatted for `en-US` until the locale lands.
+  after first paint. Counts are written in the locale of `LocaleProvider`, or in `en-US` without a
+  provider.
 - **sokkel-egui:** colors come from `paints` (`table.base.<state>.<piece>`), the row tones among them,
   so the widget mixes nothing. It uses `ScrollArea::show_rows` at `density.row`. Content columns are measured
   from laid-out galleys. The table's box is the width that egui gives it. This is exactly what `stackBelow`
@@ -305,7 +306,7 @@ The empty line is "Nothing here." The app gives every column's `header` and each
   the bar without a search (the web's bar on a table given no search). An empty table, its rows neither
   loading nor failed, draws no bar if its bar would have only the Columns button (no search, sort menu or view
   switch). `Table::keep_bar(true)` keeps the bar, as the web's `bar: true`.
-- **sokkel-ui, counts:** formatted with `en-US` in `WORDS`.
+- **sokkel-ui, counts:** written in the locale of `LocaleProvider`, or in `en-US` without a provider.
 
 ## Group heads
 

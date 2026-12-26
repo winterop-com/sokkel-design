@@ -54,7 +54,7 @@
         "rest": {"means": "The field is empty or has a position."},
         "invalid": {
             "means": "The text is not a position. The field is marked, and the message shows.",
-            "reached": "Enter on what does not read as a position"
+            "reached": "Enter on text that is not a position"
         }
     },
     "pieces": {
@@ -84,7 +84,7 @@
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "It reads `60.39, 5.32`, `-33.9 18.4`, `60.39 N, 5.32 E` and `60.39° N; 5.32° E`; a latitude past 90 or a longitude past 180 is not a position."
+            "It reads `60.39, 5.32`, `-33.9 18.4`, `60.39 N, 5.32 E` and `60.39° N; 5.32° E`. A latitude past 90 or a longitude past 180 is not a position."
         ]
     },
     "drift": []

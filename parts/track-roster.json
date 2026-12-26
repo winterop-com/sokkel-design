@@ -83,8 +83,8 @@
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "A DataTable: variant list, columnHeads false (which puts the sort menu in the bar), rowHeight auto, stackBelow false, groupBy affiliation; the sort reads hidden columns.",
-            "A pick from outside is DataTable's reveal with focus false: the group unfolds and the row scrolls into view, the focus staying where it was."
+            "A DataTable with variant list, columnHeads false (which puts the sort menu in the bar), rowHeight auto, stackBelow false and groupBy affiliation. The sort reads hidden columns.",
+            "A pick from outside is DataTable's reveal with focus false: the group unfolds and the row scrolls into view, and the focus stays where it was."
         ]
     }
 }

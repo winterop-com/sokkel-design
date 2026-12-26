@@ -31,9 +31,9 @@
         "dot": "With dot: the color that the app gives (a status's), small in plain, large in a tile.",
         "value": "The number in tabular figures, with its unit and the change after it on one baseline, 8 apart. In a tile, there are 4 more above it. plain: text.page at 500; tile: text.statistic; lg: text.statistic-hero. It is never cut, never breaks inside a figure and never goes outside its tile. It stays on one line and steps down the type scale: text.statistic-hero for lg, text.statistic for a tile, then text.page, text.base, text.sm, text.xs and text.2xs. It takes the largest step at which its own width fits the room that its row gives it. It is measured again when the room, the value or the fonts change. Thus a long figure steps down while a short one beside it keeps its size. Only a value that is too wide at the last step wraps, and then only at its spaces. If the row has no room for the unit and the change, they go to a line of their own.",
         "unit": "With unit: text.sm in muted-foreground.",
-        "change": "With change: an arrow, 14: up and right, down and right, or across as direction says (without it, down and right for a change that starts with a minus, - or the minus sign − U+2212, else up and right), then the change, text.xs at 450 in tabular figures, 2 apart: muted-foreground when good is not given, good when good, critical when not.",
+        "change": "With change: an arrow, 14, then the change, text.xs at 450 in tabular figures, 2 apart. The arrow is up and right, down and right, or across, as direction says. Without direction, it is down and right for a change that starts with a minus (- or the minus sign − U+2212), else up and right. The change is muted-foreground when good is not given, good-ink when good, and critical-ink when not.",
         "note": "With note: under the number. Plain: text.xs in muted-foreground. In a tile: text.help in muted-foreground, wrapped into even lines.",
-        "trend": "With trend: a small chart under the number, such as a sparkline, 8 below it in all: the column's gap of 4 and 4 more."
+        "trend": "With trend: a small chart under the number, such as a sparkline. It is 8 below the number in all: the column's gap of 4 and 4 more."
     },
     "standsOn": {"default": "background", "tile": "card"},
     "alsoStandsOn": {"default": ["card"]},
@@ -43,11 +43,11 @@
         "unit": {"type": "node", "does": "Its unit, after it."},
         "change": {
             "type": "text",
-            "does": "The change written for a reader: +12%, -0.4s, or as a locale writes it (−0.4). Its arrow by direction."
+            "does": "The change written for a reader: +12%, -0.4s, or as a locale writes it (−0.4). direction gives its arrow."
         },
         "direction": {
             "values": ["up", "down", "flat"],
-            "does": "Which way the change goes, for its arrow: up, down, or flat (an arrow across). When omitted, down when change starts with a minus (- or the minus sign −), else up; given where the written change does not say, such as (3) or a sign after the figure.",
+            "does": "Which way the change goes, for its arrow: up, down, or flat (an arrow across). When it is not given, it is down for a change that starts with a minus (- or the minus sign −), else up. Give it where the written change does not say, such as (3) or a sign after the figure.",
             "sokkel-ui": "StatProps direction"
         },
         "good": {"type": "boolean", "does": "Whether the change is an improvement. It is neutral when not given."},
@@ -96,7 +96,7 @@
         }
     },
     "variants": {
-        "plain": {"rest": {"note": "No ground of its own: the ground it stands on."}},
+        "plain": {"rest": {"note": "It has no ground of its own: it is on the ground of the part that it is in."}},
         "tile": {
             "rest": {"ground": "card", "edge": "border-strong", "ink": "card-foreground", "radius": "radius-surface"},
             "hover": {"ground": "hover", "edge": "foreground/25"}
@@ -136,8 +136,8 @@
     "appText": {"label": "What it counts.", "note": "The qualifier.", "change": "The change, written."},
     "rendererSpecific": {
         "sokkel-ui": [
-            "With href or onSelect a link or a button covers the tile, named by the label and the value; the pieces over it let the pointer through.",
-            "emphasis is border-[color-mix(in_oklab,var(--stat-tone)_55%,transparent)], --stat-tone being the dot.",
+            "With href or onSelect, a link or a button covers the tile, named by the label and the value. The pieces over it let the pointer through.",
+            "emphasis is border-[color-mix(in_oklab,var(--stat-tone)_55%,transparent)]. --stat-tone is the dot.",
             "The value is measured in the browser (a Range's width against its row's, in each step until one fits) and stays whitespace-nowrap. Before that, as in server rendering, the tile guesses the step from its own width alone. The tile is an inline-size container (@container/stat), and it uses @max-[12rem]/stat, @max-[8rem]/stat and @max-[5.5rem]/stat variants."
         ]
     }

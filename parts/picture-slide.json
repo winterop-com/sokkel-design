@@ -80,14 +80,14 @@
     "words": {},
     "messages": {},
     "cells": {
-        "width": "The stage and its canvas as parts/slide's cells read them.",
+        "width": "The stage and its canvas, as parts/slide's cells give them.",
         "pieces": {
-            "container": {"note": "The stage's cells; the slide clears none the app drew in."},
+            "container": {"note": "The stage's cells. The slide does not clear the cells that the app drew in."},
             "picture": {
-                "note": "A terminal draws no picture of its own: the app draws it in the slide's cells (principle 21), covering the slide or fitted inside it as fit says, and the slide draws over it. Where the app draws none, the slide says what it shows: the alt text in terminal-muted, wrapped to three quarters and centered, in a box of terminal-faint round the slide's padded frame, its corners by radius-surface; with no alt text the box stands empty."
+                "note": "A terminal draws no picture of its own. The app draws it in the slide's cells (principle 21), and it covers the slide or fits inside it, as fit gives. The slide draws over it. If the app draws none, the slide says what it shows. The alt text is in terminal-muted, wrapped to three quarters and centered. It is in a box of terminal-faint round the slide's padded frame, with corners by radius-surface. With no alt text, the box is empty."
             },
             "lower-third": {
-                "note": "parts/lower-third's cells, laid on the canvas and kept above the rows the deck holds at the stage's foot (the progress line, and captions while they are on)."
+                "note": "parts/lower-third's cells, on the canvas. It stays above the rows that the deck holds at the stage's foot (the progress line, and captions while they are on)."
             }
         },
         "glyphs": ["box"],

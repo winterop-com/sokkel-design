@@ -15,7 +15,7 @@ Sources: sokkel-ui `packages/core/src/components/Stat.tsx`, `packages/core/src/c
 | dot | With dot: the color that the app gives (a status's), small in plain, large in a tile. |
 | value | The number in tabular figures, with its unit and the change after it on one baseline, 8 apart. In a tile, there are 4 more above it. plain: text.page at 500; tile: text.statistic; lg: text.statistic-hero. It is never cut, never breaks inside a figure and never goes outside its tile. It stays on one line and steps down the type scale: text.statistic-hero for lg, text.statistic for a tile, then text.page, text.base, text.sm, text.xs and text.2xs. It takes the largest step at which its own width fits the room that its row gives it. It is measured again when the room, the value or the fonts change. Thus a long figure steps down while a short one beside it keeps its size. Only a value that is too wide at the last step wraps, and then only at its spaces. If the row has no room for the unit and the change, they go to a line of their own. |
 | unit | With unit: text.sm in muted-foreground. |
-| change | With change: an arrow up and right (or down and right for a change written with a minus), 14, then the change, 2 apart. The change is text.xs at 450 in tabular figures. It is muted-foreground when good is not given, good-ink when good, and critical-ink when not. |
+| change | With change: an arrow up and right (down and right, or across, as direction says), 14, then the change, 2 apart. The change is text.xs at 450 in tabular figures. It is muted-foreground when good is not given, good-ink when good, and critical-ink when not. |
 | note | With note: under the number. Plain: text.xs in muted-foreground. In a tile: text.help in muted-foreground, wrapped into even lines. |
 | trend | With trend: a small chart under the number, 4 down, such as a sparkline. |
 
@@ -24,7 +24,8 @@ Sources: sokkel-ui `packages/core/src/components/Stat.tsx`, `packages/core/src/c
 - `label`: What it counts.
 - `value`: The number.
 - `unit`: Its unit, after it.
-- `change`: The change, written for a reader: +12%, -0.4s. A minus turns the arrow down.
+- `change`: The change, written for a reader: +12%, -0.4s. `direction` gives its arrow.
+- `direction` (`up`, `down`, `flat`): Which way the change goes, for its arrow. When it is not given, it is down for a change that starts with a minus (- or the minus sign −), else up.
 - `good`: Whether the change is an improvement. It is neutral when not given.
 - `note`: A short qualifier under the number: vs last week.
 - `trend`: A small chart under the number, such as a sparkline.
