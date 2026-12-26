@@ -86,7 +86,7 @@
         },
         "drawn": {
             "means": "An area is drawn, with its handles over it.",
-            "reached": "a drag let go of while drawing, Enter while drawing, or area"
+            "reached": "a drag released while drawing, Enter while drawing, or area"
         },
         "adjusting": {
             "means": "A handle is held. The area follows it, and the app gets the area when the handle is released.",
@@ -145,14 +145,14 @@
         "pieces": {
             "button": {
                 "rows": 1,
-                "width": "Three columns, a map button as parts/map-layer-toggle's cells draw one.",
-                "note": "square-dashed for a box and circle-dashed for a circle, pressed while drawing on map-area.drawing.button. In sixteen colors that ground is reverse video, drawing being among the states colorDepth.ansi16.reverse lists, as the ruler's on is; without color the face is in reverse video and focus the ring's typed glyphs beside it, as a shown layer toggle's."
+                "width": "Three columns: a map button, as the cells of parts/map-layer-toggle draw one.",
+                "note": "square-dashed for a box and circle-dashed for a circle. While drawing, it is pressed on map-area.drawing.button. drawing is among the states that colorDepth.ansi16.reverse lists, so in sixteen colors that ground is reverse video, as the ruler's on is. Without color, the face is in reverse video and the focus is the typed glyphs of the ring beside it, as for a shown layer toggle."
             },
             "area": {
-                "note": "The edge is 2 px, a heavy line in the area's edge (map-selection): a box with the heavy box's corners and sides (+-+ in ASCII), a circle its 64 steps stepped through cells. The 4 px casing in card at 80 percent is a blend under the line and is not drawn. The inside takes the area's flat ground in 24-bit and 256 colors, a box's the cells between its drawn edges and a circle's the cells whose middles are inside, as a plain zone's fill does, and none in sixteen colors or without color (colorDepth.ansi16.mapWash)."
+                "note": "The edge is 2 px, a heavy line in the area's edge (map-selection). A box has the heavy box's corners and sides (+-+ in ASCII), and a circle has its 64 steps stepped through cells. The 4 px casing in card at 80 percent is a blend under the line and is not drawn. In 24-bit and 256 colors, the inside takes the area's flat ground. For a box, these are the cells between its drawn edges. For a circle, they are the cells whose middles are inside, as the fill of a plain zone does. In sixteen colors and without color, the inside has no ground (colorDepth.ansi16.mapWash)."
             },
             "handle": {
-                "note": "One cell (14 px) on the handle's flat card ground in its edge's ink: a box's corners swatch (square, as radius-mini), its middle, a circle's center and the point due east on its edge status-dot (round); hidden while drawing. Keyboard focus is the ring's glyphs in the cells beside it, as a one-row control's; without color its cell in reverse video. The surface's shadow is not drawn, and the pointer's shape over a handle is the terminal's."
+                "note": "One cell (14 px) on the handle's flat card ground in the ink of its edge. A box's corners are swatch (square, as radius-mini). A box's middle, a circle's center and the point due east on its edge are status-dot (round). The handles are hidden while drawing. Keyboard focus is the glyphs of the ring in the cells beside the handle, as for a one-row control. Without color, the cell of the handle is in reverse video. The surface's shadow is not drawn. The terminal decides the shape of the pointer over a handle."
             }
         },
         "glyphs": [
@@ -166,13 +166,13 @@
             "focus-ring-start",
             "focus-ring-end"
         ],
-        "note": "Keys: Tab through the button and the handles; Enter or Space on the button; Escape stops drawing; Enter while drawing and the map has focus draws an area in the middle. A handle moves a cell a press of an arrow (4 px is under a cell, so the least step is a whole cell, to the next cell's middle), and the larger step (24 px, Shift with an arrow) three columns across and two rows down, which PageUp and PageDown (up and down) and Home and End (left and right) reach too, as cells.rules reads a point in two axes; Delete or Backspace clears the area, the focus going back to the button. A press while drawing and a drag draw the area once the pointer leaves the cell it pressed (a drag shorter than 4 px is under a cell); a press on a handle and a drag adjust it, handed out when it is let go of. From sokkel-tui's proposal, section c76."
+        "note": "Keys: Tab goes through the button and the handles. Enter or Space presses the button. Escape stops drawing. Enter while drawing, when the map has focus, draws an area in the middle. A press of an arrow moves a handle one cell, to the middle of the next cell. (4 px is less than a cell, so the smallest step is a whole cell.) The larger step (24 px, Shift with an arrow) is three columns across and two rows down. PageUp and PageDown (up and down) and Home and End (left and right) also make this step, as cells.rules reads a point in two axes. Delete or Backspace clears the area, and the button gets the focus again. While drawing, a press and a drag draw the area when the pointer leaves the cell that was pressed (a drag shorter than 4 px is less than a cell). A press on a handle and a drag adjust the area, and the app gets it when the handle is released. From sokkel-tui's proposal, section c76."
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "Drawing reads maplibre's own pointer and touch events, preventing the pan they would start, and takes the map's presses through its context's takeClicks; a drag shorter than 4 pixels draws nothing. Drawing an area ends drawing.",
-            "A circle is a ring of 64 steps along the ground (geodesy's arc); a box's corners turn over when one is dragged past the opposite one.",
-            "The handles are native buttons portalled into the map's overlay, so a finger takes them by pointer events and the keyboard reaches them by Tab."
+            "While drawing, the part reads maplibre's own pointer and touch events and prevents the pan that they would start. It takes the presses on the map through the takeClicks of its context. A drag shorter than 4 pixels draws nothing. When an area is drawn, drawing ends.",
+            "A circle is a ring of 64 steps along the ground (geodesy's arc). The corners of a box turn over when one is dragged past the opposite one.",
+            "The handles are native buttons in a portal in the map's overlay. Thus a finger moves them by pointer events, and the keyboard reaches them by Tab."
         ],
         "sokkel-egui": [
             "MapArea is kept by the app between frames and shown after MapView::show; its active and area are fields an app holding them sets, and MapAreaResponse answers toggled and changed.",

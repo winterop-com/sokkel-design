@@ -90,27 +90,27 @@
         "places": {"id": "mapSearch.places", "en": "Places"}
     },
     "cells": {
-        "width": "224 px (27 columns) at most, and at most the map's width less two columns.",
+        "width": "At most 224 px (27 columns), and at most the map's width less two columns.",
         "pieces": {
             "container": {
                 "padX": 1,
-                "note": "In its corner, on the container's flat ground; a column of padding at each side (4 px is under a column, so the least, one) and no row down. The card's 1 px ring is left out beside the field's own edge, as parts/map-go-to's in cells, and its shadow is not drawn."
+                "note": "In its corner, on the container's flat ground. It has a column of padding at each side (4 px is less than a column, so it is the smallest, one) and no row down. The card's 1 px ring is not drawn beside the field's own edge, as for parts/map-go-to in cells. Its shadow is not drawn."
             },
             "field": {
                 "rows": 1,
-                "note": "The field's one-row control, search at its start and the clear (x, search.clear) at its end inside the edge once there is text; words.placeholder while empty."
+                "note": "The field's one-row control, with search at its start. When there is text, the clear (x, search.clear) is at its end inside the edge. While it is empty, it shows words.placeholder."
             },
             "results": {
-                "note": "While it is open, under the field inside the card: words.places in the badge role and muted-foreground, then a row each place: its icon (or two blank columns), its title in card-foreground with the words typed underlined (a highlight wash does not read in every depth, and an underline does), its fact (meta) at the row's end in muted-foreground, at most a third of the row; its line (detail) a second row in the help role. The highlighted place is on accent in accent-foreground from inside the pad, the pad column holding focus-mark in ring, so it reads without color and is never taken by reverse video. Searching (the spinner's first frame, still), nothing matching (search.empty), too short (search.tooShort) and the failed search (search.failed, then Retry at the row's end, underlined in primary-ink, which Enter or a press asks again) are one row each. It shows as many places as the map has rows under the field, the highlighted one kept in view."
+                "note": "While the search is open, the results are under the field inside the card: words.places in the badge role and muted-foreground, then a row for each place. The row has the place's icon (or two blank columns), and its title in card-foreground with the typed words underlined (a highlight wash does not show in every color depth, and an underline does). Its fact (meta) is at the row's end in muted-foreground, at most a third of the row. Its line (detail) is a second row in the help role. The highlighted place is on accent in accent-foreground from inside the pad. The pad column has focus-mark in ring, so it shows without color, and it is never taken by reverse video. Searching (the spinner's first frame, which does not move), nothing matching (search.empty), too short (search.tooShort) and the failed search are one row each. The failed search is search.failed, then Retry at the row's end, underlined in primary-ink. Enter or a press on Retry asks again. The list shows as many places as the map has rows under the field, and keeps the highlighted one in view."
             }
         },
         "glyphs": ["edge-start", "edge-end", "search", "x", "spinner", "focus-mark"],
-        "note": "The app runs the search: the part hands it the query once typing has paused (debounce, 150 ms by default, the page search's) and holds minQuery characters, and takes its places, an older query's answer dropped as an aborted one is. A chosen place flies the map: bounds framed with 48 px round them (6 columns and 3 rows) no deeper than zoom, a position at zoom unless the map is in closer; the field keeps the place's title. Whether the page search's result row is the one the command palette and other searches share in cells is open. From sokkel-tui's proposal, section c75."
+        "note": "The app runs the search. The part gives the app the query when typing has paused (debounce, 150 ms by default, the page search's) and the query has minQuery characters. It then takes the app's places. It drops an answer to an older query, as an aborted one is dropped. A chosen place flies the map. Bounds are framed with 48 px round them (6 columns and 3 rows), no deeper than zoom. A position is at zoom unless the map is in closer. The field keeps the place's title. Open: whether the page search's result row is the one that the command palette and other searches share in cells. From sokkel-tui's proposal, section c75."
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "Built on the core's Search, whose words (search.*) it says for searching, nothing matching and failing; the field's `/` shortcut is off, and the results are portalled into the map so they show in its full screen.",
-            "A place with bounds is framed by maplibre's fitBounds with 48 pixels round it; one with a position alone is flown to, both over 900 ms."
+            "Built on the core's Search, and it uses its words (search.*) for searching, nothing matching and failing. The field's `/` shortcut is off. The results are in a portal in the map, so they show in its full screen.",
+            "maplibre's fitBounds frames a place that has bounds, with 48 pixels round it. The map flies to a place that has a position alone. Both take 900 ms."
         ],
         "sokkel-egui": [
             "MapSearch::new(&mut MapSearchState) asks through state rather than an async callback: MapSearchResponse::ask hands out the query after the debounce and minQuery, and the app answers with MapSearchState::answer(query, places) or fail(reason), now or on a later frame; an answer to a query no longer typed stays, drawn stale (proposal f12).",

@@ -60,7 +60,7 @@
     "layout": {
         "listWidth": {
             "value": 352,
-            "note": "min(352, window - 32): 352, less where the window is narrower than 384 (w-[min(22rem,calc(100vw-2rem))])."
+            "note": "min(352, window - 32): the width is 352, or less if the window is narrower than 384 (w-[min(22rem,calc(100vw-2rem))])."
         }
     },
     "states": {
@@ -96,7 +96,7 @@
         "figure": {
             "rest": {
                 "ink": "critical-ink",
-                "note": "The errors' figure; the warnings' figure in warning-ink, behind a 1px rule in its own ink at 25 percent."
+                "note": "The figure of the errors. The figure of the warnings is in warning-ink, behind a 1px rule in its own ink at 25 percent."
             },
             "warning": {"ink": "warning-ink"}
         },
@@ -140,7 +140,7 @@
     "rendererSpecific": {
         "sokkel-ui": [
             "The list is Base UI's popover, above the face at its start, 6 off.",
-            "Its counts are never said at zero: the part draws nothing then."
+            "It never shows a count of zero: the part then draws nothing."
         ]
     },
     "drift": []
