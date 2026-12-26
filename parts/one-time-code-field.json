@@ -184,7 +184,7 @@
             "egui's input asks the platform only for a text or a password keyboard (IMEPurpose), and AccessKit has no autocomplete hint, so no phone offers the code from a message or brings up its number pad; the field reads the typing, an IME's commit and a paste itself, its caret at the code's end (proposal f13)."
         ],
         "sokkel-gpui": [
-            "The caret stays after the last character: a character typed fills the next place, and Backspace takes the last one away."
+            "The arrows, Home and End move the caret from place to place, and typing replaces the character there."
         ]
     },
     "drift": []

@@ -37,14 +37,14 @@
     },
     "anatomy": {
         "panel": "The column of the panel (an aside), on the ground of the sidebar, with the full height that it is given. It has a 1px border-strong edge on its inner side (the start of a right panel, the end of a left panel). Its width is the one that it keeps (defaultSize 352, or width), between minSize and maxSize. In the shell's sheet, it takes the width of the sheet and draws no edge. A renderer can lay out the column of the shell before it draws the panel. It can then read the sizing of the panel (minSize, maxSize, resizable, defaultSize, size) from the pass before. It lays out the frame again when the sizing changes (sokkel-egui's proposal f55).",
-        "edge": "The resize edge along the inner side of the panel (ResizeHandle): an 8 wide touch target across the edge. A 2 wide line in the accent shows while the pointer is over it, or while it is focused or dragged, and nothing shows otherwise. A double click sets the default width again. It is not drawn in the shell's sheet, nor with resizable false.",
+        "edge": "The resize edge along the inner side of the panel (ResizeHandle): an 8 wide hit area across the edge. A 2 wide line in the accent shows while the pointer is over it, or while it is focused or dragged, and nothing shows otherwise. A double click sets the default width again. It is not drawn in the shell's sheet, nor with resizable false.",
         "head": "The bar over the content, as tall as the top bar of the shell (spacing-shell-top) and level with it, with a border-strong rule under it. It contains the tabs, or the title. In the shell's panel, its end keeps 48 of room for the shell's panel toggle (patterns/shell, panelToggle). The toggle is in its corner while the panel is a column and open. In the sheet, on a left panel and elsewhere, the end keeps 8. In a desktop window with its title bar hidden, a drag on the head moves the window.",
         "title": "With one tab, soleTab title and neither onAdd nor menu, or in the shell's sheet: an h2 with the label of the shown tab, cut on one line. It is the label of the panel.",
         "tabs": "With more than one tab, soleTab tab, or an add or a menu: parts/pane-tabs at md, which fill the height of the head. They have no rule of their own, because the rule of the head is under them. The padding of the head replaces their strip inset, and their side is the panel's. The tabs are in the room before the add and more buttons and the toggle. The content is their tabpanel, labelled by the shown tab. If the labels do not fit that room and every tab has an icon, each tab is drawn as its icon. Its label is then its name, and a tooltip shows the label below it. If a tab has no icon, the tabs keep their labels and scroll sideways. A tab never goes under the toggle.",
         "tab": "One tab, as parts/pane-tabs draws it. Its label is on one line in text.xs at 450, uppercase and tracked wide, 10 in at each side, and it is as tall as the head. When it is drawn as its icon, the icon is at 16. The shown tab is in the foreground over a 2 tall line in primary along the rule of the head. A closable tab with onRemove draws the close button of pane-tabs.",
         "content": "The content of the shown tab. It fills the rest of the height of the panel and scrolls within it.",
         "section": "PanelSection, the titled section that a tab of the panel contains (DetailPane and BoardItemPanel draw their sections with it). It is padded 16 across and 12 down and up, its pieces 8 apart, with a 1px rule in border under it, and none under the last. It is a piece of the panel here, not a part of its own. It has no frame, words or keys of its own, and parts/detail-pane is made with it.",
-        "heading": "The title of the section: an h3 in the small group heading that every group uses (GroupLabel). It is text.xs at 450, uppercase, tracked wide, in faint.",
+        "heading": "The title of the section: an h3 in the small group heading that every group uses (GroupLabel). It is text.xs at 450, uppercase, tracked wide, in muted-foreground.",
         "headingRow": "With the actions of the section: the heading and the actions on one row, at least 28 tall. The actions are at its end, 4 apart.",
         "sectionActions": "Small controls at the end of the line of the heading. They act on the whole section, such as Clear.",
         "actions": "With onAdd and menu: the add and more buttons of pane-tabs at the end of the tabs, before the room of the toggle. The more button opens the menu of the panel."
@@ -319,7 +319,7 @@
             "heading": {
                 "rows": 1,
                 "gap": 1,
-                "note": "The title of PanelSection, one row in faint, uppercase. The actions of the section are at the end of the row, 1 column apart."
+                "note": "The title of PanelSection, one row in muted-foreground, uppercase. The actions of the section are at the end of the row, 1 column apart."
             },
             "actions": {
                 "gap": 1,

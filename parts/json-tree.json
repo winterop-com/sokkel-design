@@ -149,7 +149,7 @@
             "tree": {"padX": 1, "note": "It keeps one column at its start for a top node's focus bar."},
             "node": {
                 "rows": 1,
-                "note": "The disclosure, one blank column, the key and ': ' in foreground, then the opening bracket in muted-foreground. When folded, the count is in faint 1 column in from each bracket, then comes the closing bracket. Under the pointer, the node's cells are on hover. Keyboard focus is focus-ring-start and focus-ring-end in ring in the cell beside each end."
+                "note": "The disclosure, one blank column, the key and ': ' in foreground, then the opening bracket in muted-foreground. When folded, the count is in muted-foreground 1 column in from each bracket, then comes the closing bracket. Under the pointer, the node's cells are on hover. Keyboard focus is focus-ring-start and focus-ring-end in ring in the cell beside each end."
             },
             "disclosure": {
                 "note": "chevron-right while folded, chevron-down while open, in muted-foreground: 2 columns with the blank after it (14 px)."

@@ -32,10 +32,10 @@
     },
     "anatomy": {
         "section": "One section (PanelSection): padded 16 across and 12 down and up, its pieces 8 apart. A 1px rule in border is under it, and none is under the last.",
-        "heading": "The section's title, an h3. Every group uses this small heading: uppercase, tracked a little, in faint.",
+        "heading": "The section's title, an h3. Every group uses this small heading: uppercase, tracked a little, in muted-foreground.",
         "headingRow": "With the section's actions: the heading and the actions on one row, at least 28 tall. The actions are at its end, 4 apart.",
         "summary": "A sentence over the facts, such as who did what. It wraps evenly.",
-        "facts": "The facts (a DescriptionList beside its terms). Each term is in a column as wide as termWidth, with its value after it, 12 between, the pairs 8 apart. A missing value is a dash in faint. It is parts/description-list in its side layout.",
+        "facts": "The facts (a DescriptionList beside its terms). Each term is in a column as wide as termWidth, with its value after it, 12 between, the pairs 8 apart. A missing value is a dash in muted-foreground. It is parts/description-list in its side layout.",
         "term": "A fact's term.",
         "value": "A fact's value. It is in the code face where the fact has code, and in tabular figures where it has numeric.",
         "content": "The app's own content after the facts: a preview, the steps of a run, a change.",
@@ -89,7 +89,7 @@
         "value": {
             "rest": {
                 "text": "text.sm",
-                "note": "In the ink of the ground under it. A missing value is a dash in faint."
+                "note": "In the ink of the ground under it. A missing value is a dash in muted-foreground."
             }
         }
     },
