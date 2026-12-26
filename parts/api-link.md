@@ -1,6 +1,8 @@
 # API link
 
-A small chip naming the request behind a screen, its method and path: GET /api/jobs/nightly-export. A press on its copy button copies the method and the path (or the app's own value, such as a curl line); with href the path is a link to the API's reference or the raw response; with open the whole chip is one link that opens the address in a new tab. The method is quiet for a read, in the warning ink for a write and in the critical ink for a delete. The structured spec is [`api-link.json`](api-link.json).
+A small chip that names the request behind a screen by its method and path: GET /api/jobs/nightly-export. A press on its copy button copies the method and the path, or the app's own value, such as a curl line. With href, the path is a link to the API's reference or the raw response. With open, the whole chip is one link that opens the address in a new tab. The method is quiet for a read, in the warning ink for a write and in the critical ink for a delete.
+
+The structured spec is [`api-link.json`](api-link.json).
 
 Sources: sokkel-ui `packages/core/src/components/ApiLink.tsx`, `packages/core/src/components/CopyButton.tsx`, `packages/core/src/components/Link.tsx`.
 
@@ -8,11 +10,11 @@ Sources: sokkel-ui `packages/core/src/components/ApiLink.tsx`, `packages/core/sr
 
 | Piece | What it is |
 |---|---|
-| chip | The chip: 24 tall, on a faint muted wash with a border edge, rounded by radius-chip, 8 in at its start; the method, the path, then the copy button at its end, 6 apart. As wide as it needs, at most its room. |
-| method | The method in capitals, in the code face at text.xs and 450: muted-foreground for a read (GET and the rest), warning-ink for POST, PUT and PATCH, critical-ink for DELETE. |
-| path | The path in the code face at text.xs, cut to its room with its whole text on hover. With href, a link: underlined under the pointer, an arrow after it. |
-| copy | parts/button's xs square copy button (CopyButton), naming words.copy and saying words.copied once pressed. |
-| arrow | With open, an arrow up and right after the path, 12 square, in muted-foreground, standing for the new tab. |
+| chip | The chip: 24 tall, on a faint muted wash with a border edge, rounded by radius-chip, and padded 8 at its start. It has the method, the path, then the copy button at its end, 6 apart. It is as wide as it needs, and at most as wide as its room. |
+| method | The method in capitals, in the code face at text.xs and 450. It is in muted-foreground for a read (GET and the rest), warning-ink for POST, PUT and PATCH, and critical-ink for DELETE. |
+| path | The path in the code face at text.xs, cut to its room, with its whole text on hover. With href, it is a link: underlined under the pointer, with an arrow after it. |
+| copy | parts/button's xs square copy button (CopyButton). Its name is words.copy, and after a press it shows words.copied. |
+| arrow | With open, an arrow up and right after the path, 12 square, in muted-foreground. It stands for the new tab. |
 
 ## Options
 
@@ -20,11 +22,11 @@ Sources: sokkel-ui `packages/core/src/components/ApiLink.tsx`, `packages/core/sr
 - `path`: The path, such as /api/jobs/nightly-export.
 - `href`: Makes the path a link that opens in a new tab: the API's reference or the raw response.
 - `copyValue`: What the copy button copies in place of the method and the path, such as the full address or a curl line.
-- `open` (`false` by default): The whole chip is one link that opens href (or the path) in a new tab, padded 8 at both ends, in place of the copy button.
+- `open` (`false` by default): The whole chip is one link. It opens href (or the path) in a new tab. The chip is padded 8 at both ends and has no copy button.
 
 ## Sizes
 
-- chip: height `24`, gap `6`, radius `radius-chip`. 8 in at the start (layout.chipStart); with open 8 at the end too, else the copy button ends it.
+- chip: height `24`, gap `6`, radius `radius-chip`. The padding is 8 at the start (layout.chipStart). With open, it is 8 at the end too. Without open, the copy button is at the end.
 - layout.chipStart: `8`. The chip's padding before the method.
 
 ## States and tokens
@@ -48,9 +50,9 @@ Sources: sokkel-ui `packages/core/src/components/ApiLink.tsx`, `packages/core/sr
 
 ## Keyboard
 
-- Tab: Reaches the path when it is a link, then the copy button; with open, the chip.
+- Tab: Reaches the path if it is a link, then the copy button. With open, it reaches the chip.
 - Enter (the path or the chip (open) has focus): Opens the address in a new tab.
-- Enter, Space (the copy button has focus): Copies the request; the button says words.copied a moment.
+- Enter, Space (the copy button has focus): Copies the request. The button shows words.copied for a moment.
 
 ## Words
 
@@ -60,7 +62,8 @@ Sources: sokkel-ui `packages/core/src/components/ApiLink.tsx`, `packages/core/sr
 
 ## Where each renderer stands
 
-- sokkel-egui: As of fc9d27e: The method at weight 400 (spec 500); the path is never cut and has no hover text; no href, open or opens; the copy button is a drawn 24 square, not a square xs button. Ground, edge, radius, gaps and the verbs' inks match.
-- sokkel-tui, as of fe1be36: built. As proposal c11 reads it: one row on muted/50 flattened, the
-  edge in its end cells; the copy button glyphs.json's copy; copying and opening are the app's.
+- sokkel-egui: As of fc9d27e: The method is at weight 400 (spec 500). The path is never cut and has no hover text. There is no href, open or opens. The copy button is a drawn 24 square, not a square xs button. Ground, edge, radius, gaps and the verbs' inks match.
+- sokkel-tui, as of fe1be36: built. It follows proposal c11: one row on muted/50 flattened, with
+  the edge in its end cells. The copy button is glyphs.json's copy. The app does the copying and
+  the opening.
 - sokkel-gpui, as of e224d77: built.
