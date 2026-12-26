@@ -11,6 +11,10 @@ own (D4); a change to a part is a line here under its name.
   the caps of a sequence and of a shortcut, the launcher, `line` and a text area's `onSubmit`. The specs
   name its options where they differ, and `onActive` tells a result of the app's own search by its id.
 - hotkey-field stays native only: a browser cannot hear keys pressed in other programs.
+- map-middle (preview, new): a cross in the map's middle and a button that takes the place it stands
+  on, so a place can be set without a pointer. sokkel-gpui builds it this round.
+- kiosk: how each renderer keeps the screen awake while the wall is shown (`rendererSpecific`). No
+  option of the pattern: on the web the app asks with `useWakeLock`.
 - settings-page, hotkey-field and key-caps (preview, new): an app's settings filling a window of their
   own, with dense rows that follow the density in a quiet card and an error on a setting; a field that
   records keys and leaves it to the app which may be had; and the key caps by themselves. sokkel-gpui
