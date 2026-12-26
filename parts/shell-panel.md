@@ -1,13 +1,13 @@
 # Shell panel
 
-The side panel of a screen. The screen gives it to the shell while the screen is mounted, in place
-of the app's own panel, as a screen draws its own top bar. The screen keeps its detail with its
-state. From `lg`, the shell shows the panel as its right column. Below `lg`, it shows the panel as
-its sheet. The toggle is in the corner of the window. With `panelStrip`, the tabs of the panel are
-in the strip ([shell](../patterns/shell.md)).
+The side panel of a screen. While the screen is mounted, it gives the panel to the shell, in place
+of the app's own panel. A screen draws its own top bar in the same way. The screen keeps its detail
+with its state. From `lg`, the shell shows the panel as its right column. Below `lg`, it shows the
+panel as its sheet.
 
-The screen can keep the open state of the panel. The words of the toggle name what the panel
-contains. The structured spec is [`shell-panel.json`](shell-panel.json).
+The toggle is in the corner of the window. With `panelStrip`, the tabs of the panel are in the strip
+([shell](../patterns/shell.md)). The screen can keep the open state of the panel. The words of the
+toggle name what the panel contains. The structured spec is [`shell-panel.json`](shell-panel.json).
 
 Sources: sokkel-ui `packages/core/src/components/Shell.tsx` (`ShellPanel`), `Shell.shared.ts`, `shell-context.ts`.
 
@@ -27,7 +27,7 @@ Sources: sokkel-ui `packages/core/src/components/Shell.tsx` (`ShellPanel`), `She
 ## Keyboard
 
 - Enter or Space on the toggle: opens or closes the panel.
-- Escape while the panel is a sheet: closes it.
+- Escape while it is a sheet: closes it.
 
 ## Words
 

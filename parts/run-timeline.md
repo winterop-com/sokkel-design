@@ -2,9 +2,10 @@
 
 Jobs and their runs along one time axis. Each job is a lane, with its name and a detail line at the
 start. Its runs are at the times when they occurred. Each run is a mark in the color of its state.
-If the run has an end, it is a bar as long as the run took. Runs still to come are hollow, and a
-line at the current time goes across every lane. A legend names the states. It is over a ruler of
-ticks that fit the width, on the clock of the time zone.
+If the run has an end, it is a bar as long as the run took.
+
+Runs still to come are hollow, and a line at the current time goes across every lane. A legend names
+the states. It is over a ruler of ticks that fit the width, on the clock of the time zone.
 
 A press on the name of a lane, or anywhere in its track, selects the lane. With `onShift`, a drag
 moves the upcoming runs of the selected lane sideways as one. They snap, and a card at the pointer

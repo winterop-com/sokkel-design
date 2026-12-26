@@ -8,12 +8,12 @@
         "sokkel-egui": {
             "state": "built",
             "as_of": "ff63c38",
-            "note": "YesNoField over Field: Yes and No as a Segmented at md (a finger tall on a phone), the chosen answer on input/50 in dark; Not answered beside them while unanswered, and Clear, a ghost sm button with the eraser, once answered unless required; yes_only; required with the star or the word; description and help; error and issues edging the choice in the worst tone at 80 percent, with the issue mark or issues below, issue_open held from outside and an action answered in FieldOutput::action; enabled(false) fading the choice out of the tab order with Clear shut; reason."
+            "note": "YesNoField is over Field. Yes and No are a Segmented at md (a finger tall on a phone), with the selected answer on input/50 in dark. Not answered is beside them while unanswered. Clear, a ghost sm button with the eraser, is there when answered unless required. It has yes_only, required with the star or the word, description and help. error and issues edge the choice in the worst tone at 80 percent, with the issue mark or with issues below. The app keeps issue_open, and FieldOutput::action answers an action. enabled(false) fades the choice, removes it from the tab order and disables Clear. It has reason."
         },
         "sokkel-tui": {
             "state": "built",
             "as_of": "f137bfe",
-            "note": "As its cells note says; disabled, the answer is told by its bold alone, the chosen option having no faded form (c12)."
+            "note": "It follows its cells note. When disabled, only bold shows the answer, because the selected option has no faded form (c12)."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
@@ -65,7 +65,7 @@
         "issuePlacement": {
             "values": ["mark", "below"],
             "default": "mark",
-            "does": "Where the issues are said: mark, the issue mark at the control's end with its popover, so a form never changes height; below, each issue a line under the control, its icon and text in the tone's ink (critical-ink, warning-ink) at text.help, its detail and actions after it, for a narrow place where the mark has no room."
+            "does": "Where the issues are shown. mark: the issue mark at the end of the control with its popover, so a form never changes height. below: each issue is a line under the control. Its icon and text are in the ink of the tone (critical-ink, warning-ink) at text.help, with its detail and actions after it. Use below in a narrow place that has no room for the mark."
         },
         "disabled": {
             "type": "boolean",
@@ -74,7 +74,7 @@
         },
         "reason": {
             "type": "text",
-            "does": "Why it cannot be used now, in the app's words: the field is shut as disabled, yet stays in the tab order as one group named by its label, and says the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.",
+            "does": "Why the field cannot be used now, in the words of the app. The field is off, as when it is disabled, but it stays in the tab order as one group named by its label. A tooltip shows the reason on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as the reason of parts/button does.",
             "sokkel-ui": "reason, on Field and every field built on it"
         },
         "words": {"type": "node", "does": "The words below, with parts/text-field's."}
@@ -215,7 +215,7 @@
     "appText": {
         "label": "The question, which also names the choice; the description and help as parts/text-field takes them.",
         "error": "Why the app refuses the answer.",
-        "reason": "Why it cannot be used now, in the app's words."
+        "reason": "Why the field cannot be used now, in the words of the app."
     },
     "cells": {
         "rows": 2,

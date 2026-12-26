@@ -13,7 +13,7 @@
         "sokkel-tui": {
             "state": "built",
             "as_of": "c350c86",
-            "note": "Drawn from the spec in cells. The server among the facts (c58): a dot in its state's color and the name, the state's words after it only while it is wrong."
+            "note": "Drawn from the spec in cells. The server is among the facts (c58): a dot in the color of its state and the name. The words of the state come after the name only while the state is wrong."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },

@@ -54,11 +54,11 @@
     "states": {
         "rest": {"means": "There is only the choice: the event does not repeat."},
         "repeating": {
-            "means": "A ready rule chosen: the ends and the summary under the choice.",
+            "means": "A ready rule is selected. The ends and the summary are under the choice.",
             "reached": "a selected ready rule, or value"
         },
         "custom": {
-            "means": "Custom chosen: every and the period, and the weekdays for weeks.",
+            "means": "Custom is selected. The part shows every and the period, and the weekdays for weeks.",
             "reached": "a selection of Custom, or a value that is no ready rule"
         },
         "pressed": {"means": "A weekday is toggled on. It is filled in primary.", "reached": "pressing a weekday"},

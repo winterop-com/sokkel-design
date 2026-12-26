@@ -226,7 +226,11 @@
             "does": "Reaches each toast, then its action and its close, newest first.",
             "when": "focus is in the toasts"
         },
-        {"keys": ["Escape"], "does": "Closes the toast that has focus, or holds it.", "when": "focus is in a toast"},
+        {
+            "keys": ["Escape"],
+            "does": "Closes the toast that has the focus, or that contains the focus.",
+            "when": "focus is in a toast"
+        },
         {
             "keys": ["Enter", "Space"],
             "does": "Presses the action or the close.",
@@ -256,7 +260,9 @@
             "egui moves the focus before a part hears the key: Tab past the last toast, or Shift Tab before the first, rests on the next control for one frame before the focus goes back to where F6 took it from, and Escape is heard as the focus leaves the toast it was in.",
             "The motion and the swipe come to rest at once while egui's animation time is 0 (motion off)."
         ],
-        "sokkel-gpui": ["It is swiped away with the pointer, down or toward the end, as gpui tells no finger from it."]
+        "sokkel-gpui": [
+            "The pointer swipes it away, down or toward the end, because gpui does not tell a finger from a pointer."
+        ]
     },
     "drift": []
 }
