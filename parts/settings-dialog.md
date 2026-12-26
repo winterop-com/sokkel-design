@@ -52,7 +52,8 @@ shown.
   data and find the rows that a search keeps without drawing them (sokkel-egui's proposal f6).
 - `active` (the shown section), `search`, `phoneStart` (`list` by default, or `section`), `footer`
   (the app's note), `onReset` with `resetScope` (`section` by default, or `all`).
-- A section's `reset: false` leaves out Reset to defaults while the section is shown.
+- A section's `reset: false` (`sectionReset` in the JSON) leaves out Reset to defaults while the section
+  is shown.
 - A setting's `layout`: `auto` (default; at the end while the row is 512 wide, else below),
   `trailing` or `below`.
 

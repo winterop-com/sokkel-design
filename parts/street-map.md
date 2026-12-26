@@ -68,7 +68,7 @@ None of its own. Names come from the tiles or the app, in Latin letters where th
 
 ## Where each renderer stands
 
-- sokkel-ui: partial. It uses OpenFreeMap's own styles through MapLibre, with `labelScale`. It is not made of tokens, and it does not draw the app's own streets.
+- sokkel-ui: partial, as of 0928268. It uses OpenFreeMap's own styles through MapLibre, with `labelScale`. It is not made of tokens, and it does not draw the app's own streets (see `drift`).
 - sokkel-tui: missing; its maps are on outlines.
 - sokkel-egui: missing; it is deprecated and gets no new parts.
 - sokkel-gpui: built, as of 89a9acd.

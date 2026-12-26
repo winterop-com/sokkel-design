@@ -51,7 +51,7 @@ ECharts takes no classes. Thus a check reads the values from these places:
 ## Options
 
 `value`, `min` (0), `max` (100), `thresholds`, `color` (`chart-2`), `unit`, `decimals`,
-`format`, `label`, `span`, `bodyClassName`, and the frame's own: `title`, `info`, `actions`,
+`format`, `label`, `span`, `bodyClassName`, and the frame's own (`frame` in the JSON): `title`, `info`, `actions`,
 `menu`, `loading`, `error` with `technical` and `onRetry`, `stale`, `file`, `fullscreen`,
 `expanded` with `onExpandedChange`, `words`. A chart of kind `gauge` reads `dial` and `small` too.
 

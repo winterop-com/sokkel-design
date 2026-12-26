@@ -29,7 +29,7 @@ Sources: sokkel-ui `packages/charts/src/dashboard/BarGauge.tsx` (`BarGauge`, `Ga
 ## Options
 
 `bars` (`{ name, value }`), `min` (0), `max` (100), `thresholds`, `color` (`chart-2`), `unit`,
-`decimals`, `format`, `mode` (`gradient`, `basic`), `span`, and the frame's own: `title`,
+`decimals`, `format`, `mode` (`gradient`, `basic`), `span`, and the frame's own (`frame` in the JSON): `title`,
 `subtitle`, `info`, `actions`, `menu`, `loading`, `empty`, `error` with `technical` and `onRetry`,
 `stale`, `fullscreen`, `expanded` with `onExpandedChange`, `words`.
 

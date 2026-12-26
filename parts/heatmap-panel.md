@@ -43,7 +43,7 @@ continuous visual map of ECharts does. Thus only the ends are resolved paints.
 summed), `unit`, `decimals`, `format`, `scale` (`warning` by default), `labelEvery`, `showScale`
 (on by default), `span` and `bodyClassName`.
 
-It also has the options of the frame: `title`, `subtitle`, `figure`, `info`, `actions`, `menu`,
+It also has the options of the frame (`frame` in the JSON): `title`, `subtitle`, `figure`, `info`, `actions`, `menu`,
 `loading`, `empty`, `error` with `technical` and `onRetry`, `stale`, `file`, `fullscreen`, `expanded`
 with `onExpandedChange`, the data view's `data`, `defaultView`, `view` and `onViewChange`, and `words`.
 

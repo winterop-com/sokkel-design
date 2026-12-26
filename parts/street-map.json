@@ -133,5 +133,18 @@
         },
         "glyphs": []
     },
-    "drift": []
+    "drift": [
+        {
+            "renderer": "sokkel-ui",
+            "what": "a look made of tokens",
+            "spec": "summary: one fixed look, made of the theme's card and foreground, light or dark.",
+            "today": "As of 0928268, it draws OpenFreeMap's own Positron and Dark styles through MapLibre. They are near to this look, but they are not made of tokens."
+        },
+        {
+            "renderer": "sokkel-ui",
+            "what": "streets from the app",
+            "spec": "options.streets: in place of tiles, the streets that the app has, drawn as lines.",
+            "today": "As of 0928268, there is no streets option. The ground is always drawn from tiles."
+        }
+    ]
 }

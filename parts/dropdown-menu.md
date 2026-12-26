@@ -39,6 +39,7 @@ which the menus share with the popover),
 
 ## Options
 
+- `open` (off by default): the menu is open from the start, as a story shows it.
 - `align` (`start` by default, `center`, `end`) and `side` (`bottom` by default). If there is no room, the
   menu moves to the other side.
 - The rows: actions with `variant` (`default` or `destructive`), `disabled` and `inset`; labels;

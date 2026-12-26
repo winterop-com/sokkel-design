@@ -1,4 +1,4 @@
-"""Check sokkel-design's specs: JSON Schema, the markdown tree's schema and fixtures, each key's kind of name against tokens/tokens.resolved.json, painted states, word samples, the index's version and statuses, each part's renderers, each word's message id and English against messages/en.json (sokkel-ui's catalogs at the pin), the surfaces its pieces stand on, its cells and glyphs, the index's cell grid and color depth (the sixteen-color role map and what lies under a layer included), its status vocabulary, each icon's Nerd Font codepoint against vendor/nerd-fonts.json, glyphs.json, and that the resolved file was made from the sokkel-ui commit sokkel-ui.json pins."""
+"""Check sokkel-design's specs: JSON Schema, the markdown tree's schema and fixtures, each key's kind of name against tokens/tokens.resolved.json, painted states, word samples, the index's version and statuses, each part's renderers, each word's message id and English against messages/en.json (sokkel-ui's catalogs at the pin), the surfaces its pieces stand on, its cells and glyphs, the index's cell grid and color depth (the sixteen-color role map and what lies under a layer included), its page and the options that the page names, its status vocabulary, each icon's Nerd Font codepoint against vendor/nerd-fonts.json, glyphs.json, and that the resolved file was made from the sokkel-ui commit sokkel-ui.json pins."""
 import json, re, sys
 from pathlib import Path
 import jsonschema
@@ -172,8 +172,18 @@ def slots(word):
     found = {s for t in texts for s in re.findall(r'\{(\w+)\}', t)}
     return found | ({'count'} if isinstance(word, dict) else set())
 
+def names(key, text):
+    """If the text has the key as a whole name."""
+    return re.search(r'(?<![A-Za-z0-9_])' + re.escape(key) + r'(?![A-Za-z0-9_])', text) is not None
+
+def code_of(page):
+    """The text of each fenced block and each code span of a page. A page names an option there."""
+    fence = r'^```.*?^```'
+    return '\n'.join(re.findall(fence, page, re.S | re.M) + re.findall(r'`([^`]+)`', re.sub(fence, '', page, flags=re.S | re.M)))
+
 listed = {e['id']: e for e in index['parts'] + index['patterns']}
 summary = {}
+pages = {'pages': 0, 'words': 0, 'states': 0}
 for f in sorted(list((ROOT / 'parts').glob('*.json')) + list((ROOT / 'patterns').glob('*.json'))):
     d = json.load(open(f)); name = f.relative_to(ROOT)
     for e in sorted(jsonschema.Draft202012Validator(schema).iter_errors(d), key=lambda e: list(e.path)):
@@ -182,6 +192,16 @@ for f in sorted(list((ROOT / 'parts').glob('*.json')) + list((ROOT / 'patterns')
     if entry is None: problems.append(f'{name}: not listed in index.json')
     elif entry.get('status') != d['status']: problems.append(f"{name}: status {d['status']}, index.json says {entry.get('status')}")
     if d['status'] not in ('stable', 'preview'): problems.append(f"{name}: status {d['status']}: nothing in the contract is a draft")
+    # Each part has a page beside its JSON. The page names each option in a code span. Words and states are only counted.
+    page_path = f.with_suffix('.md')
+    if not page_path.exists(): problems.append(f'{name}: has no page {page_path.relative_to(ROOT)}')
+    else:
+        page = page_path.read_text(); code = code_of(page); pages['pages'] += 1
+        for k in d.get('options', {}):
+            if not names(k, code): problems.append(f'{page_path.relative_to(ROOT)}: does not name the option {k} of {name} in a code span')
+        for k, word in d.get('words', {}).items():
+            if not names(k, page) and not any(text in page for text in ([word] if isinstance(word, str) else word.values())): pages['words'] += 1
+        pages['states'] += sum(1 for k in d.get('states', {}) if not names(k, page))
     ren = d.get('renderers', {})
     # A preview part may start in a native renderer, for what only a program on the desktop does; stable is as sokkel-ui draws it.
     if d['status'] == 'stable' and ren.get('sokkel-ui', {}).get('state') == 'missing':
@@ -322,6 +342,7 @@ for p in sorted({s['id'] for s in spec['specimens']} - md_paths): problems.appen
 for p in sorted(md_paths - {s['id'] for s in spec['specimens']}): problems.append(f'specimens.md: {p} is in the list but not in specimens.json')
 print('specimens:', len(spec['specimens']), 'entries;', len({s['id'] for s in spec['specimens']}), 'story paths;', full_c + pair_c, 'captures per side')
 print('markdown fixtures:', len(trees_json))
+print(f"pages: {pages['pages']}; words that their page does not name: {pages['words']}; states that their page does not name: {pages['states']}")
 print('problems:', len(problems))
 for p in problems: print(' -', p)
 sys.exit(1 if problems else 0)

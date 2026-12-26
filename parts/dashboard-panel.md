@@ -38,6 +38,9 @@ Sources: sokkel-ui `packages/core/src/components/dashboard/DashboardGrid.tsx` (`
 `actions`, `menu`, `expandable` (with `expanded` and `onExpandedChange`), `fullscreen`, `loading`,
 `empty`, `error` (with `technical` and `onRetry`), `stale`, `flush`, `footer`, `words`.
 
+`figure` is a headline figure in the head beside the title. It has `value`, `unit`, `change`, `direction`
+(`up`, `down`, `flat`), `good` and `compared`.
+
 `fullscreen` is for the web. Where the window belongs to the app (a native window), the app decides
 whether an expanded panel takes the screen (sokkel-egui's proposal f77).
 

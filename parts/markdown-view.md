@@ -146,12 +146,10 @@ dropped with their content (f93).
 `links.label` is drawn by sokkel-ui as of 6cc9f2e, sokkel-tui as of b0432de and sokkel-egui as of
 ed5558c.
 
-## Where sokkel-gpui differs today
+sokkel-gpui, as of e224d77, built. It has these properties:
 
-As of e224d77: partial.
-
-- A diagram is drawn as its source, a code block: what draws Mermaid's diagrams in Rust adds 25 MB
-  to a program.
+- A diagram is drawn as its source in a code block with its copy. The spec permits this for a renderer
+  with no diagram engine (f91). An engine that draws Mermaid diagrams in Rust adds 25 MB to a program.
 - A formula is laid out after KaTeX's rules and painted in KaTeX's faces.
 - An image among words is its alt text and address, and a part among words is under them.
 - The link back from a footnote is named in English unless the app gives `back_name`, because no

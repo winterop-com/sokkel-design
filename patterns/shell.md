@@ -34,7 +34,7 @@ settings route is `useOverlayRoute` in `hooks/use-overlay-route.ts`. The context
 | rail | The app's places at the window's start: [`parts/rail`](../parts/rail.md). Its foot cell (the account) is level with the foot. With no foot, the cell stays at the rail's own foot. `railMode` narrows the rail (`collapsed`) or hides it behind the top bar's menu button (`hidden`). `none` draws no rail, no drawer and no menu button at any width. It is for a frame with no places to go, such as an editor's |
 | top bar | Over the content: [`parts/top-bar`](../parts/top-bar.md). It is as tall as the rail's head, so the two look like one strip across the window. Its rule ends at the rail's edge: the rail's head draws none, in the frame or in the drawer |
 | panel toggle | A side panel's toggle in the window's top-right corner. While the panel is closed or a sheet, the toggle is over the top bar's end. While the panel is a column and open, the toggle is in the panel header's corner |
-| banner | A state that lasts (the server does not answer), between the top bar and the content. It does not scroll |
+| banner | A state that lasts (the server does not answer), between the top bar and the content (`banner`). It does not scroll |
 | content | The one scroller. Its bar is `scrollbar-width` (10) wide on a solid track that always keeps its room, `scroll-track` with a `scroll-thumb` (egui's bars float over the content unless set solid) |
 | page header | [`parts/page-header`](../parts/page-header.md): the title, the known facts about it, and the actions with the primary last. `ShellHead` keeps it above the scroller. **No trail: the trail lives in the top bar**, where the page header states its own (`trailInTop`, its default in the frame). The trail can come from the route instead, so a renderer can draw the bar before the page (sokkel-egui's proposal f4) |
 | page | Content at the page inset, with its sections ([`parts/section`](../parts/section.md)) a page gap apart |
@@ -55,7 +55,7 @@ data too. The same data draws the frame on every target.
 | Panel toggle | `density.control` square (32 / 28), `radius-md`, icon 16. It is centered in the top bar's height, 8 from the window's end |
 | Page | Inset `density.page-inset-wide` (32 / 16) when the content box is 640 or wider, else `-narrow` (16 / 12). Top `density.page-top`, gap `density.page-gap`, 40 at the foot |
 | Panel strip tab | `spacing-shell-tabs` (56) |
-| Desktop window, title bar hidden | `spacing-traffic-lights` (80) left for the window's buttons |
+| Desktop window, title bar hidden (`desktop`) | `spacing-traffic-lights` (80) left for the window's buttons |
 
 ## Breakpoints
 

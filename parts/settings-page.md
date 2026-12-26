@@ -20,6 +20,27 @@ desktop shell.
 | row | A dense setting: title, description and error at the start, the control in the middle of the row's height at the end |
 | footer | Reset to defaults for the shown section, the note, and Done where the app gives it |
 
+## Options
+
+- `groups`: the sections under their group titles, in the form that parts/settings-dialog takes. Each
+  setting can have an `error`: the thing that blocks it, under its words.
+- `active` (the id of the shown section) and `search` (the text in the search).
+- `phoneStart` (`list` by default, or `section`): the view that a phone opens on.
+- `rows`: `card` (the default) is dense rows in a card. `ruled` is the rows of the dialog, 16 from their
+  rules, on the page itself.
+- `head` (off by default): a head with the title over the page, for a window of its own.
+- `footer`: the note of the foot. It replaces `words.saved`.
+- `footError`: in the place of the note of the foot, in `critical-ink`. It says that the app could not keep
+  the settings.
+- `onReset`: adds Reset to defaults. The page asks for confirmation. Then the function gets the id of the
+  shown section, or nothing when `resetScope` is `all`.
+- `resetScope` (`section` by default, or `all`): what Reset to defaults resets. With `all`, the button also
+  shows on the list of a phone.
+- `sectionReset` (on by default): `false` hides Reset to defaults while the section is shown. It is for a
+  section with nothing to reset.
+- `keywords`: more words by which the search finds a setting. They are never drawn.
+- `onDone`: adds Done at the end of the foot. It closes the window that the page fills.
+
 ## Dense rows
 
 The dialog's rows are 16 from their rules at every density, and their descriptions are at body size.

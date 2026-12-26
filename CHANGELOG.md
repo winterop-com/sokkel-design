@@ -7,6 +7,21 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 ## Unreleased
 
+- Renderer records: a record is `built` only with nothing in `drift`, and a `partial` record has an
+  entry in `drift`. markdown-view: sokkel-gpui is built. The spec permits a renderer with no diagram
+  engine to draw a diagram as its source, so that entry is gone from `drift`. chart: sokkel-tui is
+  partial as of 86b0984, because its entry on a lone point on a dashed line stands. track-layer:
+  sokkel-egui is partial, because its entry on clusters stands. street-map: `drift` now has the two
+  things that sokkel-ui does not draw.
+- date-field and time-field: the condition of Alt+ArrowDown is one text in both specs: "the input
+  has focus and the user can change the field". A renderer that uses this text as a name takes the
+  new text when it takes this version.
+- Pages: `check.py` fails when a part or a pattern has no `.md` page. It also fails when a page does
+  not name an option of its JSON in a code span. dock-layout has a page now, and 22 pages name the
+  46 options that they left out. The output counts the words and the states that their page does not
+  name, and that count is not a failure.
+- `contract.yaml` refuses a pin that is not a full commit id on main of sokkel-ui, before it runs
+  code from the pinned checkout.
 - Words: `periodIssue.otherType` and `pictureZones.drawing` are now two sentences each, and so are
   `calendar.changeKeys`, `dragDrop.cancelled`, `filePreview.unreadable` and `mermaidDiagram.failed`.
   The meaning and the ids are the same.

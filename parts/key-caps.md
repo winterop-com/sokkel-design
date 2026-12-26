@@ -20,6 +20,13 @@ gives a shortcut in the form that the renderer uses (`mod-k`, `g d`). In sokkel-
 binding, `{ key: 'k', mod: true }`. The caps then name the keys as the keyboard of the platform
 does.
 
+## Options
+
+- `names`: the names of the keys of one press, from the app, one cap for each name. `next` gives the
+  names of a second press, after `words.then`.
+- `keys`: a shortcut in the form that the renderer uses, in place of `names`. The caps then name the keys
+  as the keyboard of the platform does: `⌘` on a Mac and `Ctrl` elsewhere.
+
 ## States and tokens
 
 There is only the rest state: `muted` ground, `muted-foreground`, `radius-sm`, `text.badge`. "then"

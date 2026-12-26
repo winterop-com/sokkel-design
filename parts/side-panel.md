@@ -47,7 +47,8 @@ tab, Left) and the Shell's Panel tabs and Editor frame stories.
 `defaultActive`, `soleTab` (`title` by default, or `tab`; with `onAdd` or `menu`, the head shows one
 tab as a tab in both cases), `side` (`right` by default, or `left`), `onAdd`, `onRemove(id)`,
 `menu`, `resizable` (on), `defaultSize` (352), `width`, `size` with `onSizeChange`, `minSize` (280),
-`maxSize` (640), `words`. PanelSection takes `title`, `actions` and its content.
+`maxSize` (640), `words`. PanelSection takes `title`, `actions` and its content
+(`sectionTitle` and `sectionActions` in the JSON).
 
 ## In the shell
 

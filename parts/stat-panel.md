@@ -38,6 +38,9 @@ default, `background`, `none`), `sparkline`, `delta`, `compared`, `good`, `targe
 `note`, `info`, `menu`, `href`, `onSelect`, `span` (`sixth` by default), `loading`, `error` with
 `onRetry`, `stale`, `words`.
 
+`direction` (`up`, `down` or `flat`) is the direction of the change, for its arrow. Without it, the arrow is
+down when `delta` starts with a minus, else up.
+
 A threshold scale is `[{ value?, color }]`. From each step's value up, a reading takes the step's color
 token. The first step covers everything below the second. The meter places the reading and the target
 between `targetRange`, or between 0 and the larger of the two.

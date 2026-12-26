@@ -22,7 +22,7 @@ Sources: sokkel-ui `packages/core/src/components/MoneyField.tsx`, `NumberField.t
 - `value`, `defaultValue`, `onValueChange`: whole minor units, or null (for none, or for text that does not read as a sum).
 - `currency`, `exponent` (the currency's own when left out), `display` (`symbol`, `narrowSymbol`, `code`, `none`), `locale`.
 - `min`, `max`, `step`: in minor units. `step` is one whole unit by default.
-- number-field's `stepper`, `scrub`, `size`, `placeholder`, `required`, `bare`, `disabled`, `readOnly` and issues.
+- number-field's `stepper`, `scrub`, `size`, `placeholder`, `required`, `bare`, `disabled`, `readOnly` and `issues`.
 
 ## Words
 

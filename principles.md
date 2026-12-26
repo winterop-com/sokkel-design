@@ -309,7 +309,7 @@ the only blend that such a renderer does. It is sRGB source-over, as the browser
 blend is not an oklch mix). When the expression is resolved once, the colors are the same.
 `verify-colors` compares the resolved paints with what Chromium draws.
 
-**Renderer.** sokkel-ui keeps its expressions in classes (`hover:bg-primary/80`), and its parts test
+**Renderer.** sokkel-ui keeps its expressions in classes (`hover:bg-primary-hover`), and its parts test
 checks that each one is the expression of the spec. sokkel-egui reads `paints`, and a check fails a
 widget that mixes on a painted path.
 
@@ -443,8 +443,9 @@ that the app gives. If the word is not there, they use `messages/en.json`. They 
 ICU MessageFormat library in the locale of the app. Plurals follow the rules of the locale, and
 `{count, number}` is grouped as the locale groups.
 
-sokkel-gpui looks up words in the same way, but does not format them by locale yet. A plural knows `=n`,
-`one` and `other`. Numbers and days inside a message are written as American English writes them.
+sokkel-gpui looks up words in the same way, and formats them in the locale of the app with CLDR data
+(ICU4X). Plurals, numbers and days follow the rules of the locale. A message that the catalog does not
+have is in English, and so are its numbers and days.
 
 ### 25. A native renderer reaches the same meaning its own way
 
