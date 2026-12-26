@@ -152,6 +152,7 @@ The decisions are:
 - **The chart's calendar in cells: settled.** It is a heatmap of days in `shades` in the token of
   `colors.value`. One month is a wall calendar: a day is four columns, its date and then two of its
   shade. More months have their weeks across: a day is two columns, or one where they do not fit.
+
   The names of weekdays and months come from the renderer's locale library. The day under the
   pointer is said.
 - **c115: accepted** as recommended.
@@ -311,8 +312,9 @@ three of them.
 - **parts/call-bar, the tray's focus (sokkel-egui): drift kept.** If a press opens the tray, the
   focus stays where it was. The purpose is that no ring is drawn. The tray does not put the focus on
   its first reaction. egui does not force that. sokkel-egui's own `focus_visible` draws a ring only
-  after a key, as the web's `:focus-visible` does. Thus the first reaction can take the focus on a
-  press and show no ring.
+  after a key, as the web's `:focus-visible` does.
+
+  Thus the first reaction can take the focus on a press and show no ring.
 
   On the web, a reader who opens the tray by a press and goes on with the arrows starts on the first
   reaction. Here that reader starts nowhere, and the web's reader reaches it with less. If the keys
@@ -428,9 +430,10 @@ behind one of them.
 - **parts/filter-bar, a date typed as text (sokkel-egui): drift kept.** The web's editor is the date
   input of the browser. A reader can type in it, and can also pick a day from a calendar.
   sokkel-egui's editor is a text input that takes `YYYY-MM-DD`. The value is the same, but a reader
-  with a pointer gets no calendar, which is less. egui does not force it. The library's own
-  `DateField` (parts/date-field) takes the same `YYYY-MM-DD` by typing, with its calendar beside it.
-  Alt and the down arrow open the calendar.
+  with a pointer gets no calendar, which is less.
+
+  egui does not force it. The library's own `DateField` (parts/date-field) takes the same
+  `YYYY-MM-DD` by typing, with its calendar beside it. Alt and the down arrow open the calendar.
 
   What closes it: the editor draws the value of a date, and the From and To of a between, with
   `DateField`. It reads the text of the filter as a `Day` and writes it back as `YYYY-MM-DD`. Today
@@ -791,10 +794,10 @@ The forms are:
 - its selected wash (at 15)
 - the crosshair of a lost follow.
 
-A renderer in cells draws them in the resolved forms of `primary`. The forms are detection-overlay's
-`faded.steppedBack` and the flat ground of its selected mark. A track color keeps its full strength
-where it is drawn so (a mark at rest, its outline, the dot of a tag, the crosshair of a track that
-is followed).
+A renderer in cells draws them in the resolved forms of `primary`. For detection-overlay, these are
+its `faded.steppedBack` and the flat ground of its selected mark. A track color keeps its full
+strength where it is drawn so (a mark at rest, its outline, the dot of a tag, the crosshair of a
+track that is followed).
 
 This is written into the `cells` of detection-overlay and video-follow.
 
@@ -1057,8 +1060,10 @@ principle 17:
   The grip is `muted-foreground` at rest. It is `foreground` on hover under the pointer and while a
   press holds it, as the web's held grip keeps its hover look. It is not `ring`: in cells, that is
   the ink of keyboard focus (T4), and the row's own `focus-mark` is two columns away. The grip is no
-  stop, and `,` and `.` are its keys (C29). A drag moves the held row a place each time the pointer
-  passes another row. Thus the row stands where it will land, and no drop line is drawn.
+  stop, and `,` and `.` are its keys (C29).
+
+  A drag moves the held row a place each time the pointer passes another row. Thus the row stands
+  where it will land, and no drop line is drawn.
 - **The Columns button's glyph:** `glyphs.json` names `columns-3`, the icon that sokkel-ui draws
   (lucide `Columns3` in an `icon-sm` button). It is Nerd Font `nf-cod-split_horizontal` (U+EB56),
   `▥`, ASCII `|`. No codicon draws three columns, so the box split side by side stands for them.
@@ -1692,10 +1697,12 @@ and `glyphs.json`:
   which the microphone draws. The struck microphone and the other call glyphs of c16 item 8 stay
   open.
 - **5, audio:** the row of a plain file, with no waveform. Its duration (m:ss) is its detail where
-  it has none. The web's waveform is not a picture of the recording. It is the scrubber of the
-  player. It is filled to where the sound has reached, and a press on it seeks the sound. The sound
-  is the app's, so a renderer in cells has nothing to fill or seek. A waveform drawn there would be
-  a control that does nothing.
+  it has none.
+
+  The web's waveform is not a picture of the recording. It is the scrubber of the player. It is
+  filled to where the sound has reached, and a press on it seeks the sound. The sound is the app's,
+  so a renderer in cells has nothing to fill or seek. A waveform drawn there would be a control that
+  does nothing.
 
   clip-timeline's `spark-levels` waveform is the content of a clip on a track, which a cell can
   show. This one is a player's.
@@ -1780,8 +1787,8 @@ camera-wall's `cells` (its pieces `wake`, `fact`, `enlarge` and `picture`) and `
 
 What sokkel-tui changes to follow:
 
-- The wake under the pointer is on the hover flat ground of the tile (reverse video in sixteen
-  colors), and is not drawn the same as at rest.
+- The wake under the pointer is not drawn the same as at rest. It is on the hover flat ground of the
+  tile (reverse video in sixteen colors).
 - enlarge is a Tab stop of its own after the wake, on a tile that draws the app's picture.
 - `moon` is read from `glyphs.json`, not its own.
 
@@ -1965,9 +1972,10 @@ field sets it apart.
 - **c.** No edge in cells, only the ground.
 
 **Decided b** by the owner (2026-11-17): the one-eighth blocks at the ends in the flat color of the
-edge, inside the padding. The ground keeps its width. In ASCII, they are `[` and `]`. This is
-written into principle 21, the cell rules of `index.json`, and `glyphs.json` as `edge-start` and
-`edge-end`. The cells of the one-row parts name them. Done.
+edge, inside the padding. The ground keeps its width. In ASCII, they are `[` and `]`.
+
+This is written into principle 21, the cell rules of `index.json`, and `glyphs.json` as `edge-start`
+and `edge-end`. The cells of the one-row parts name them. Done.
 
 ### T4. Keyboard focus in cells
 
