@@ -238,7 +238,7 @@ and sokkel-tui's c117.
     partial.
 - **c117: accepted.** A terminal has no floating box. In a frame with no foot, the status line thus
   stands over the foot rows of the content. It does so only while it has something to say. At
-  regular, these are the rule row and then its row. It can say:
+  regular, the foot rows are the rule row and then its row. It can say:
   - the tip of a focused control
   - the reason of a disabled control
   - the issues of a field
@@ -347,8 +347,7 @@ hues are, by the color they show:
   Such a status takes the variant of that tone, whose paints `StatusChip` shares already.
 - Each run color has its own variant, `status-succeeded` to `status-completed-with-errors` (the name
   of the `status-*` token), at rest only. Its wash is at 15 percent behind its ink, and skipped has
-  a dashed edge at
-  50. `StatusChip`'s `CHIP` draws them so in both schemes.
+  a dashed edge at 50. `StatusChip`'s `CHIP` draws them so in both schemes.
 
 They resolve with the paint of every chip, flat over `background` and over the chip's `alsoStandsOn`
 (`card` is one of these). Thus a terminal reads the `flatOn.card` of
@@ -1541,9 +1540,9 @@ The points are:
   The change: the first series, `█`, keeps its eighths at a free end. The reason is that a
   part-block in the default ink on the default ground needs no color. The others end on whole cells.
   Grouped bars keep their column apart.
-- **5, a waterfall:** sokkel-tui's reading, with sokkel-ui's numbers. Bars go up from where the last
-  one ended to its running total. They are 5 columns at most (the web's `min(40, 62% of the band)`,
-  not `barMaxWidth`).
+- **5, a waterfall:** sokkel-tui's reading, with sokkel-ui's numbers. The bars are those of bars up.
+  Each one goes from where the last one ended to its running total. They are 5 columns at most (the
+  web's `min(40, 62% of the band)`, not `barMaxWidth`).
 
   Rises are `good`, falls are `critical`, and the total is `chart-2` (`tones` in
   `legend-waterfall.ts`; not the first of the spec's palette). `colors` names others for the words
@@ -1586,7 +1585,7 @@ The points are:
   - **A scale of several tokens.** On the web, it starts with the first token at 10 and 45 percent
     into the card. Then comes each token (`scaleColors` in `kinds/categories.ts`). In cells, the
     first two levels are the `░` and `▒` of the first token. Each token after that is a whole block.
-    The proposal had every level as a whole block.
+    Thus not every level is a whole block.
 
   Without color, it uses the four shades. `showScale` is a row under the axis. A missing cell is the
   missing glyph. The words said are `08, Mon  12`. `glyphs.json` gains `shades` (`░▒▓█`, ASCII
@@ -1736,12 +1735,13 @@ camera-wall's `cells` (its pieces `wake`, `fact`, `enlarge` and `picture`) and `
   button also cannot be seen against the tile (`terminal/75` over `terminal`). Thus the cells read
   as the web does.
 
-  The change is the wake under the pointer. `wake`'s hover (`terminal/90`) and rest both flatten to
-  `terminal`, and the tile has no darker ground. Thus a cell cannot show the web's darkening. The
-  wake under the pointer takes the tile's own hover flat ground (`camera-wall.base.hover.tile`'s
-  flat form, `terminal-foreground` at 5 percent over `terminal`). This is the one lift toward the
-  ink that a cell can show, and the button of the tile already takes it. In sixteen colors and
-  without color, it is reverse video, as the tile's hover is by `faintWash`.
+  Under the pointer, the wake is not left as it resolves. `wake`'s hover (`terminal/90`) and rest
+  both flatten to `terminal`, and the tile has no darker ground. Thus a cell cannot show the web's
+  darkening. The wake under the pointer takes the tile's own hover flat ground
+  (`camera-wall.base.hover.tile`'s flat form, `terminal-foreground` at 5 percent over `terminal`).
+  This is the one lift toward the ink that a cell can show, and the button of the tile already takes
+  it. In sixteen colors and without color, it is reverse video, as the tile's hover is by
+  `faintWash`.
 
   This is a cells reading of a paint that exists, as C10 drew the span at its hover form, and not a
   new key. The washes of C27, C28 and C31 had no opaque form at all. The forms of the wake are
@@ -1781,7 +1781,7 @@ camera-wall's `cells` (its pieces `wake`, `fact`, `enlarge` and `picture`) and `
 What sokkel-tui changes to follow:
 
 - The wake under the pointer is on the hover flat ground of the tile (reverse video in sixteen
-  colors), and not drawn alike.
+  colors), and is not drawn the same as at rest.
 - enlarge is a Tab stop of its own after the wake, on a tile that draws the app's picture.
 - `moon` is read from `glyphs.json`, not its own.
 
