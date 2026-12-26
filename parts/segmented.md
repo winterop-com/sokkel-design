@@ -88,16 +88,18 @@ The width class stays the cell renderer's own. sokkel-ui reads the window by a m
 sokkel-egui reads it by the window's width. Thus only a renderer that never sees the window gets the class
 from the app. `breakpoint-md` names the line, and index.json has no width class of its own.
 
-## Where sokkel-egui and sokkel-tui differ today
+## Where each renderer stands
 
 - sokkel-egui, as of 8aa9603: built. Segmented draws the four variants, sm and md (a grid two wide below
   breakpoint-md), dots, icons and icon-only options, and counts. Any option can have a hint on hover and
   keyboard focus, and off options can still get the focus. It has fill and wrapping, disabled on the whole
   control, and the group's name. It has the track thumb's node shadow, the focus outline over its
   neighbors, and optionWidth content (SegmentedOptionWidth::Content).
-- sokkel-tui, as of e4527df: built. Segmented has track, tint, outline and solid at sm and md, dots,
+- sokkel-tui, as of e996bdf: built. Segmented has track, tint, outline and solid at sm and md, dots,
   counts, icons, an icon alone, and off options. It has fill, wrapping onto even rows, the focus ring and
   disabled. md below breakpoint-md follows its cells note (c77): the app gives the window's width class.
   md in a narrow window is a grid two options wide across the width that it is given. An odd last option
   spans both, each row has its own frame, and the options share a row evenly. Without the width class, the
-  part reads the window as wide.
+  part reads the window as wide. With optionWidth content, each labelled option is as wide as its own face.
+  Every option grows by the same amount with fill, or where the options wrap (Segmented::option_width).
+- sokkel-gpui, as of e224d77: built.

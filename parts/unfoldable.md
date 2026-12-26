@@ -64,7 +64,8 @@ None: every word is the app's.
 
 ## Where each renderer stands
 
-- sokkel-egui: As of fc9d27e: Its heading starts at 26 and its content at 22 (the row does not reach 4 past the column). It has no summary or wrapSummary, controlled open, static row or phoneMinHeight. The ink is foreground, not the ink of what it is on. The forced state, the chevron, hover and the 30 height match.
+- sokkel-egui, as of cb26531: built. It is drawn from the spec: its indents, summary, wrapSummary, controlled
+  open, a static row and the phone height.
 - sokkel-tui, as of f137bfe: built. It follows proposal c11: the row's pad columns hold the focus ring,
   and the content is the app's.
 - sokkel-gpui, as of e224d77: built.

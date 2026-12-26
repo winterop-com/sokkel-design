@@ -51,10 +51,11 @@ The control is one row on `muted`'s flat ground with `edge-start` and `edge-end`
 its unit, or the pending words in `muted-foreground`. It is never a Tab stop, so it draws no focus bars.
 The why is under it, after the calculator icon, and the formula is on a line of its own.
 
-## Where sokkel-egui and sokkel-tui differ today
+## Where each renderer stands
 
 - sokkel-egui, as of ff63c38: built. It is drawn from the spec. The words for worked out are the label's
   hint. The value with its unit is read only on muted and out of the tab order. It has the pending
   placeholder, the calculator and the why, and the formula in the code face. As of ff63c38, numeric sets
   the value in tabular figures.
 - sokkel-tui, as of f137bfe: built. As its cells note says.
+- sokkel-gpui, as of e224d77: built.

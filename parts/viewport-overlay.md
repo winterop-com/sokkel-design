@@ -59,7 +59,12 @@ The label, which names the toolbar for a screen reader, is not drawn (proposal c
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 512295a: there is no such part; the bars are ordinary widgets over a paint callback there.
-- sokkel-tui, as of 3c101e9: built. It has the 8 placements, down or across, wrapping, aligned with the
+- sokkel-egui, as of f2f85ae: built. ViewportOverlay is in the add-on crate sokkel-egui-scene. It is pinned
+  at any of the eight placements, 8 in from the edges. Its size is measured on a first pass, and it is placed
+  after that. It is bare, or a floating bar (popover at 95 percent, the border, the control radius and the
+  surface shadow). Its pieces are across or down (orientation; down the left and right edges by default). A
+  label makes it a toolbar for screen readers. Tab reaches its pieces in the order given, and the overlay
+  itself takes no focus. The tooltips of the pieces open away from its edge.
+- sokkel-tui, as of e996bdf: built. It has the 8 placements, down or across, wrapping, aligned with the
   edge. The pieces are without a bar, or in a floating bar with a rounded edge on popover.
 - sokkel-gpui, as of e224d77: built.

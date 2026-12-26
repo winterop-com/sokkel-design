@@ -136,6 +136,10 @@ over a nested shade, for the shown section or every setting (reset_scope). It ha
 names. Settings is open state that the app keeps, not a route, and going back is the app's back stack
 (proposal f49).
 
+## Where sokkel-tui differs today
+
+As of 64f4b19: built.
+
 ## Where sokkel-gpui differs today
 
 As of e224d77: built.

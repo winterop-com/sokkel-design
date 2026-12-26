@@ -65,4 +65,6 @@ Sources: sokkel-ui `packages/core/src/components/TagsField.tsx`, `packages/core/
 ## Where each renderer stands
 
 - sokkel-egui: built as of f75a8a6.
+- sokkel-tui, as of e14b359: built. The field frame wraps its chips and input onto more rows. The suggestions are
+  in a box under it.
 - sokkel-gpui, as of e224d77: built.

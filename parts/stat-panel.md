@@ -91,7 +91,9 @@ The filled ground is as the contrast round draws it. In light, it goes from the 
 of it over the foreground, at 70 percent of the way. In dark, it goes from 45 to 34 percent of the tone
 over the background.
 
-sokkel-tui draws it in cells as of 64f4b19, as the cells notes here give it (proposal c4).
+sokkel-tui, as of e996bdf: built. It draws the tile in cells, as the cells notes here give it (proposal c4).
+The arrow is by direction: arrow-right when flat, else down for a leading - or U+2212. If the title and the
+change with compared do not fit whole on one row, the change is on a second row under the title (proposal c41).
 
 ## Where sokkel-gpui differs today
 

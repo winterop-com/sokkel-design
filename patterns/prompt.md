@@ -62,7 +62,9 @@ body. While a failure is shown, the status slot is one row over the footer.
 
 ## Where sokkel-egui and sokkel-tui differ today
 
-- sokkel-egui, as of fc9d27e: no prompt. `DialogShell` with `why`, `ConfirmDialog`'s busy and `TextField` exist. There is no `SecretField`, no status slot, and no busy and failed flow.
+- sokkel-egui, as of cb26531: built. SecretField and PromptDialog are drawn from the pattern. The input gets
+  the focus when the prompt opens, and the value is new each time. Enter submits. It has the disabled Submit,
+  busy with Stop waiting, and a failure in the status slot.
 - sokkel-tui, as of e4527df: built. Rest, empty, invalid, busy and failed are as specified, with the five
   words and the keys. It has a box with the size of its content at every width, paste and the pointer. A
   secret is parts/secret-field, masked, and read only while busy. Its Show and Hide reveal is a stop of

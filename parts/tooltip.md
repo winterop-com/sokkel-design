@@ -93,3 +93,12 @@ align with fallbacks, top by default, key caps, delay group and Escape.
 
 The finger hit area is the trigger's own. The library's controls take one, and a trigger that the app
 draws has what the app gives it (proposal f2, accepted in open questions, decision 15).
+
+## Where sokkel-tui differs today
+
+As of 64f4b19: built. The status line shows the tip while its trigger has keyboard focus (principle 23).
+
+## Where sokkel-gpui differs today
+
+As of e224d77: built. Tooltip::tap shows the tip on a tap. Only gpui's iOS and web platforms can tell a finger
+from a pointer, so it works only there.
