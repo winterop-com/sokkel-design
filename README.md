@@ -115,7 +115,7 @@ Rust constants. This follows the format that the egui side asked for
 | `sources` | The files from which each renderer draws the part today, by repo |
 | `anatomy` | Each named piece and what it is; paint and sizes refer to these names |
 | `standsOn` | The surface that each piece (or variant) stands on, with `default` for the rest. It is an opaque color token. The resolver lays the paints over it for a renderer that cannot blend |
-| `alsoStandsOn` | Optional: the other surfaces that a piece (or variant) may stand on, by piece with a `default` (a ghost button in a section's head or a popover). The resolver lays each paint over each of them too (`flatOn`, `fadedOn`) |
+| `alsoStandsOn` | Optional: the other surfaces that a piece (or variant) may stand on, by piece with a `default`. An example is a ghost button in a section's head or a popover. The resolver lays each paint over each of them too (`flatOn`, `fadedOn`) |
 | `options` | What an app sets (variant, size, busy, ...), with values and default. CSS context styling becomes an explicit option here (see the rules below) |
 | `sizes` | Per size: `height`, `padX`, `gap`, `icon`, `text`, `radius`, `phoneMinHeight`, `phoneHitArea`, `phoneHitHeight`, ... `phoneHitArea` is a finger's square hit area that does not make the target larger. `phoneHitHeight` is a finger tall across the target's width, where neighbors stand close |
 | `layout` | Lengths that are not per size: insets, gaps, widths, breakpoints the part reads |
@@ -125,7 +125,7 @@ Rust constants. This follows the format that the egui side asked for
 | `variantsWithout` | Optional: by piece, the variants that never draw it (a status chip has no remove button). These variants get no paints of a piece in their ink |
 | `keyboard` | A list of `{ keys, does, when }` |
 | `words` | `key -> English default`, the same keys in every renderer; a count takes `{ "one": ..., "other": ... }` |
-| `messages` | For every word, by its key: `{ id, en, with? }`. `id` is its message id in the catalogs of sokkel-ui, and `en` is its English there as an ICU MessageFormat string. `with` holds the values that a word fixes, where the word is one form of a message that takes more (the other branch of a select). The entry is `null` where the catalog holds no message for the word. See "Words by message id" |
+| `messages` | For every word, by its key: `{ id, en, with? }`. `id` is its message id in the catalogs of sokkel-ui. `en` is its English there, as an ICU MessageFormat string. `with` holds the values that a word fixes, where the word is one form of a message that takes more (the other branch of a select). The entry is `null` where the catalog holds no message for the word. See "Words by message id" |
 | `samples` | For each word that interpolates or counts: `[{ "with": { "count": 0 }, "says": "0 rows" }, ...]`. This is what the word says at zero, one and many, and with each value it interpolates |
 | `appText` | Text the app gives (a label, a reason), never defaulted |
 | `rendererSpecific` | What only one renderer does, by repo. Some looks can be drawn by one renderer only (the web's blur under a dialog's backdrop). Such a look is recorded here and kept out of every paint, so no renderer has to draw it |
@@ -176,8 +176,8 @@ Each key takes one kind of name. The schema and the check fail any other kind:
 **Words said as functions.** sokkel-ui keeps its words as functions (`rows: (count) => ...`), and the spec
 writes them as templates. A word that interpolates or counts has `samples`. They give what the word says at
 zero, one and many, and with each value it interpolates. Many is 1200, so the sample shows whether the
-thousands are grouped. A count that the part never says at zero is sampled at one and many (the issue count
-of a form, which is not drawn at zero).
+thousands are grouped. A count that the part never says at zero is sampled at one and many. An example is
+the issue count of a form, which is not drawn at zero.
 
 The parts test of sokkel-ui calls each function with the values of each sample and compares the result.
 `check.py` fails such a word without samples.
@@ -317,11 +317,11 @@ After the paints are resolved, each renderer uses them in its own way:
 
 | Side | Check | Fails when |
 |---|---|---|
-| sokkel-design | `check.py` (schema, references, words, message ids, samples, statuses, renderers, surfaces, cells, glyphs) | A part file breaks the schema, names a token the pinned sokkel-ui lacks, or paints a state the part does not list. A counted or templated word has no samples. A word has no message id, or one the pinned catalogs lack, or English that is not the catalog's. sokkel-ui has not built a stable part. A piece stands on a surface that is not opaque in every theme. A part names a glyph `glyphs.json` lacks. The index's cells or color depth are incomplete. The resolved file was made from another commit than the pin |
+| sokkel-design | `check.py` (schema, references, words, message ids, samples, statuses, renderers, surfaces, cells, glyphs) | A part file breaks the schema, names a token the pinned sokkel-ui lacks, or paints a state the part does not list. A counted or templated word has no samples. A word has no message id, or one the pinned catalogs lack, or English that is not the catalog's. A stable part is not built in sokkel-ui. A piece stands on a surface that is not opaque in every theme. A part names a glyph `glyphs.json` lacks. The index's cells or color depth are incomplete. The resolved file was made from another commit than the pin |
 | sokkel-design | `renderers.py` (CI, `.github/workflows/renderers.yaml`: daily, on main and on pull requests, against each renderer's default branch) | A part or pattern is recorded missing for a renderer whose code has its public symbol. Or a path in its `sources` is no file there. The symbol is the id in PascalCase: `pub struct`, `enum`, `fn` or `type` in Rust, an exported component in sokkel-ui. It can also be a name that `scripts/renderer-symbols.json` gives. On a pull request only the parts it changes fail. A part recorded built or partial with no symbol is a warning |
-| sokkel-design | `resolve --check`, `verify-colors` (CI, `.github/workflows/contract.yaml`) | The resolved file (tokens and paints) is not what the pinned `tokens.json` and the specs make. `messages/en.json` is not the pinned catalogs. A resolved token color, paint color (its flat and faded forms included) or elevation is off from Chromium's by more than 2/255 (every theme, both schemes) |
+| sokkel-design | `resolve --check`, `verify-colors` (CI, `.github/workflows/contract.yaml`) | The resolved file (tokens and paints) is not what the pinned `tokens.json` and the specs make. `messages/en.json` is not the pinned catalogs. A resolved token color, paint color or elevation is off from Chromium's by more than 2/255, in every theme and both schemes. The flat and faded forms of a paint color are included |
 | sokkel-ui | `bun run tokens --check` | The CSS is not what `tokens.json` makes |
-| sokkel-ui | `parts.test.ts` | One of these is not the spec's: a component's word default or sample, a word's message id or its English in the catalog, a paint class, a size or a key binding |
+| sokkel-ui | `parts.test.ts` | A component's word default or sample is not the spec's. A word's message id, or its English in the catalog, is not the spec's. A paint class, a size or a key binding is not the spec's |
 | sokkel-egui | `make tokens-check` (exists) | The embedded resolved file is not the contract's |
 | sokkel-egui | `tests/parts.rs` (new) | A widget's measured size, state paint or key handling is not the spec's |
 | sokkel-tui | `make tokens-check` (exists) | The embedded resolved file is not the contract's at the pinned commit |
@@ -377,8 +377,8 @@ token lookups left are those outside the paints of a spec (`tokens.color("primar
 
 **One release train** (D3, D4). The contract and its renderers share the minor version. These renderers are
 sokkel-ui, sokkel-tui and sokkel-gpui. sokkel-egui is archived since 2026-12-26 and has no more releases. A
-contract minor starts a train. The contract is tagged first. Then
-each renderer releases `x.y.0` against it the same day, and names the sokkel-design commit that it meets.
+contract minor starts a train. The contract is tagged first. Then each
+renderer releases `x.y.0` against it the same day, and names the sokkel-design commit that it meets.
 
 Patch versions are each repository's own. A contract patch needs no renderer release, and a renderer's patch
 needs no contract release. Before 1.0, a breaking change in the contract or in any renderer moves the whole
@@ -415,8 +415,8 @@ stable too. Their `drift` says what each renderer has not compared yet.
 
 **Map layers by meaning.** The spec of a map layer gives what a reader sees and what an app sets. This is its
 pieces, the periods and trails of what moves, its tokens, and which states move and which hold still. It never
-gives a drawing constant (the edge width of a shader, the steps of an arc, the blur of a glow, the exponent of
-a fade). Those stay in the code of each renderer, so a renderer draws the meaning its own way.
+gives a drawing constant. Examples are the edge width of a shader, the steps of an arc, the blur of a glow and the
+exponent of a fade. Those stay in the code of each renderer, so a renderer draws the meaning its own way.
 
 **A map's scheme.** Over a dark basemap in the light scheme, a map takes the dark scheme, in the theme of the
 page. Its layers, labels, chips, legend and controls take the paints of the dark set. Thus they are readable on
