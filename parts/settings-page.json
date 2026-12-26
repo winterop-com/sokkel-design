@@ -96,7 +96,7 @@
         "card": {"padX": "density.panel-pad", "radius": "radius-surface"},
         "row": {
             "gap": 16,
-            "note": "A row with only a title is as tall as density.row. Over and under its words is half of the room that a body line leaves in density.row, 9 at regular and 6 at compact, so the rows follow the density. A taller control is 6 from the row's edges."
+            "note": "A row with only a title is as tall as density.row. Over and under its words is half of the room that a body line leaves in density.row, 9 at regular and 6 at compact. Thus the rows follow the density. A taller control is 6 from the row's edges."
         },
         "rowDescription": {"text": "text.help"},
         "rowError": {"text": "text.help"},

@@ -228,7 +228,7 @@
             },
             "count": {"note": "In the tab's own ink, because 70 percent of it has no cell form."},
             "line": {
-                "note": "In the rule's row under the shown tab, rule-heavy in the line's primary, a column in from each side (6 px), so it is as wide as the tab's words. In ASCII it is = beside the rule's -, so it is clear without color."
+                "note": "In the rule's row under the shown tab, rule-heavy in the line's primary, a column in from each side (6 px). Thus it is as wide as the tab's words. In ASCII it is = beside the rule's -, so it is clear without color."
             },
             "close": {
                 "width": "3 columns at the end of a closable tab (24 px): a column, x in the close ink, and the tab's end column.",
