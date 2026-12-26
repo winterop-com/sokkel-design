@@ -45,7 +45,7 @@
         "description": "4 under the head: what the group asks for, in small, muted text.",
         "row": "One answer: a box with a 1px border edge and corners radius-surface. It has no ground of its own and is padded 12. Its row head and its fields are in a column 12 apart.",
         "rowHead": "The row's name, then at its end Move up, Move down and Remove, 4 apart. It is pulled up and down 4 into the box's padding.",
-        "itemName": "The row's name, words.item of its place: small, medium and quiet.",
+        "itemName": "The row's name, words.item of its place, in small, muted text of medium weight.",
         "moveUp": "With onMove, more than one row and not readOnly: an icon button (parts/button's ghost at size icon, in muted-foreground) with an up arrow. It is named words.itemAction of words.moveUp and the row's name (\"Move up: Item 2\"). It is shut on the first row, with the reason words.first.",
         "moveDown": "As moveUp, with a down arrow and words.moveDown. It is shut on the last row, with the reason words.last.",
         "remove": "With onRemove, more rows than min and not readOnly: parts/button's ghost at size sm in muted-foreground, an x then words.remove. It is named words.itemAction of words.remove and the row's name (\"Remove: Item 1\").",
