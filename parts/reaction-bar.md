@@ -42,7 +42,7 @@ the bar) or `onAddReaction` (the app's own), `bar`.
 | State | Paint |
 |---|---|
 | hover | A reaction or the more button is on `hover`, with the more icon in `foreground`. A chip or the add button has a `border-strong` edge, with the add icon in `foreground` |
-| focus (keyboard) | A reaction or the more button: the focus outline in `ring`, `focus-ring-width`, drawn `focus-ring-offset` inside the circle, beside a given reaction's pressed ring. A chip or the add button: the same outline drawn `focus-ring-offset` inside it (`outline-offset-focus-inset`, `ReactionBar.tsx`). The reason is that the row scrolls sideways and would clip an outline that is drawn outside |
+| focus (keyboard) | A reaction or the more button: the focus outline in `ring`, `focus-ring-width`, drawn `focus-ring-offset` inside the circle, beside a given reaction's pressed ring. A chip or the add button: the same outline drawn `focus-ring-offset` inside it (`outline-offset-focus-inset`, `ReactionBar.tsx`). The row of quick reactions scrolls sideways and would clip an outline that is drawn outside |
 | pressed | a given quick reaction on `primary/12` with a 1 wide `primary/60` ring |
 | open | the more button on `hover`, the add button edged `border-strong` |
 | chip rest | `muted` ground, no edge, `muted-foreground` ink |

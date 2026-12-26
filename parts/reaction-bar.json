@@ -129,7 +129,7 @@
             "reached": "the pointer"
         },
         "focus": {
-            "means": "Keyboard focus on a reaction or the more button: the frame's focus outline in ring, focus-ring-width wide, drawn focus-ring-offset inside the circle. Thus a reaction already given shows it beside its pressed ring. On a chip or the add button, the same outline is drawn focus-ring-offset inside it. The reason is that the row of chips scrolls sideways and would clip an outline drawn outside.",
+            "means": "Keyboard focus on a reaction or the more button: the frame's focus outline in ring, focus-ring-width wide, drawn focus-ring-offset inside the circle. Thus a reaction already given shows it beside its pressed ring. On a chip or the add button, the same outline is drawn focus-ring-offset inside it. The row of quick reactions scrolls sideways and would clip an outline drawn outside.",
             "on": "keyboard",
             "reached": "Tab, the arrows"
         },

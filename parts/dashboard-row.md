@@ -44,7 +44,7 @@ Sources: sokkel-ui `packages/core/src/components/dashboard/DashboardRow.tsx` (`D
 
 ## In cells
 
-There is no cells reading yet. It waits for sokkel-tui's proposal.
+This contract has no cells note for the part yet. sokkel-tui draws it as its proposal c122 gives.
 
 ## Words
 
