@@ -121,25 +121,25 @@
     "appText": {"preset": "Each preset's name."},
     "cells": {
         "gap": 1,
-        "width": "The pad's 13 columns (three buttons of 3, a column apart, padded a column across), a column, then the zoom's 3.",
-        "density": "The pad and the zoom keep their rows. The blank row between them and the presets (12 px) is there at regular and gone at compact.",
+        "width": "The pad's 13 columns (three buttons of 3, a column apart, padded a column across), a column, then the 3 columns of the zoom.",
+        "density": "The pad and the zoom keep their rows. The blank row between them and the presets (12 px) is there at regular, and is not there at compact.",
         "pieces": {
             "pad": {
                 "rows": 3,
                 "padX": 1,
                 "padY": 0,
                 "gap": 1,
-                "note": "Three rows of three icon buttons (parts/button's secondary, 3 columns: the glyph padded a column each side), a column apart (4 px), on the pad's flat ground padded a column across and no row down (6 px): diagonal-up-left, arrow-up, diagonal-up-right; arrow-left, house (ghost), arrow-right; diagonal-down-left, arrow-down, diagonal-down-right."
+                "note": "Three rows of three icon buttons (parts/button's secondary, 3 columns: the glyph with a column of padding on each side), a column apart (4 px). They are on the pad's flat ground, padded a column across and no row down (6 px). The rows are: diagonal-up-left, arrow-up, diagonal-up-right; arrow-left, house (ghost), arrow-right; diagonal-down-left, arrow-down, diagonal-down-right."
             },
             "zoom": {
                 "rows": 2,
                 "gap": 0,
-                "note": "A column of two icon buttons a column right of the pad (12 px), zoom-in over zoom-out, in the pad's first two rows."
+                "note": "A column of two icon buttons, a column after the pad (12 px), zoom-in over zoom-out, in the pad's first two rows."
             },
             "presets": {
                 "rows": 1,
                 "gap": 1,
-                "note": "A row of small outline buttons under the pad, a column apart, wrapping to more rows; the one the camera stands at secondary."
+                "note": "A row of small outline buttons under the pad, a column apart, which wraps to more rows. The preset that the camera is at is in secondary."
             }
         },
         "glyphs": [
@@ -159,6 +159,6 @@
             "focus-ring-start",
             "focus-ring-end"
         ],
-        "note": "Held, where the terminal reports no key's release (index.json's cell rules): a direction or a zoom from the keyboard moves while presses keep coming, the terminal's own repeat, and stops 500 ms after the last; under the kitty keyboard protocol with release events the release stops it at once. A pointer press holds until its release, which mouse reporting carries. The arrows on the pad move it; a diagonal only by the pad's buttons, since two arrows held at once never arrive. Keyboard focus on a button is as on any one-row control."
+        "note": "How a control is held where the terminal does not report a key's release (index.json's cell rules): a direction or a zoom from the keyboard acts while its presses continue to come from the terminal's own repeat. It stops 500 ms after the last press. Under the kitty keyboard protocol with release events, the release stops it at once. A pointer press holds the control until its release, which the terminal's mouse reports give. The arrows on the pad move the camera. A diagonal comes only from the pad's buttons, because two arrows held together never arrive. Keyboard focus on a button is as on any one-row control."
     }
 }

@@ -238,8 +238,8 @@
         "range": [{"with": {"from": "Nov 2", "to": "Nov 8"}, "says": "Nov 2 – Nov 8"}]
     },
     "appText": {
-        "fields.label": "Each field's name, said in the fields menu and first on its chip.",
-        "fields.options.label": "Each value's label, said in the editor and on the chip."
+        "fields.label": "The name of each field, in the fields menu and first on its chip.",
+        "fields.options.label": "The label of each value, in the editor and on the chip."
     },
     "rendererSpecific": {
         "sokkel-ui": [

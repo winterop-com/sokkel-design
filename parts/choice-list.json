@@ -43,7 +43,7 @@
         "readOnly": {
             "type": "boolean",
             "default": false,
-            "does": "The choice is shown and cannot be changed, such as while its form is sent: a press, the arrows and Space leave it as it is, focus still moves through the rows, and the list says it is read only to assistive technology (aria-readonly on the radio group)."
+            "does": "The choice is shown and cannot be changed, for example while its form is sent. A press, the arrows and Space do not change it. The focus still moves through the rows. The list tells assistive technology that it is read only (aria-readonly on the radio group)."
         }
     },
     "sizes": {
@@ -83,7 +83,7 @@
             "rest": {
                 "text": "text.sm",
                 "weight": 450,
-                "note": "Where the label is words; in the ink of what it stands on."
+                "note": "Where the label is words. It is in the ink of the surface that it is on."
             }
         },
         "description": {"rest": {"ink": "muted-foreground", "text": "text.xs"}},
@@ -96,12 +96,12 @@
         },
         {
             "keys": ["ArrowDown", "ArrowRight"],
-            "does": "Moves to the next choice and chooses it, wrapping; with readOnly it moves and chooses nothing.",
+            "does": "Moves to the next choice and chooses it. After the last choice, it goes to the first. With readOnly it moves and chooses nothing.",
             "when": "a choice has focus"
         },
         {
             "keys": ["ArrowUp", "ArrowLeft"],
-            "does": "Moves to the choice before and chooses it, wrapping; with readOnly it moves and chooses nothing.",
+            "does": "Moves to the choice before and chooses it. Before the first choice, it goes to the last. With readOnly it moves and chooses nothing.",
             "when": "a choice has focus"
         },
         {"keys": ["Space"], "does": "Chooses the focused choice, unless readOnly.", "when": "a choice has focus"}
@@ -111,10 +111,10 @@
     "appText": {"options": "Each choice's label and description.", "label": "The list's accessible name."},
     "rendererSpecific": {
         "sokkel-ui": [
-            "A radio group (Base UI's RadioGroup); each row is a label around its radio, so a press anywhere on it chooses.",
-            "Settings' theme list (useThemeSettings' themeList) is a ChoiceList whose labels are each theme's sample.",
-            "labelledBy names the list by the id of a visible heading (aria-labelledby), where label is not given.",
-            "readOnly is Base UI's RadioGroup readOnly, which sets aria-readonly and data-readonly on the group and keeps a press, the arrows and Space from choosing."
+            "A radio group (Base UI's RadioGroup). Each row is a label around its radio, so a press anywhere on it chooses.",
+            "The theme list of the settings (useThemeSettings' themeList) is a ChoiceList. Each label is the sample of its theme.",
+            "labelledBy names the list by the id of a visible heading (aria-labelledby), for use where label is not given.",
+            "readOnly is the readOnly of Base UI's RadioGroup. It sets aria-readonly and data-readonly on the group. A press, the arrows and Space then choose nothing."
         ]
     },
     "drift": []
