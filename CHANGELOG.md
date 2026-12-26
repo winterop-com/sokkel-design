@@ -7,6 +7,10 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 ## Unreleased
 
+- table: Shift+F10 or the menu key opens the active row's menu, with `rowActions`. Escape or a choice
+  closes the menu, and the table gets the focus again. `label` tells a screen reader what the table is,
+  and a screen reader reads the active row each time that it moves. sokkel-gpui has `label` and
+  Shift+F10. It is partial in the menu key and in the active row. sokkel-egui has no key for the menu.
 - Renderer records: a record is `built` only with nothing in `drift`, and a `partial` record has an
   entry in `drift`. markdown-view: sokkel-gpui is built. The spec permits a renderer with no diagram
   engine to draw a diagram as its source, so that entry is gone from `drift`. chart: sokkel-tui is

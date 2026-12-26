@@ -163,7 +163,8 @@ A missing value in a cell is a quiet dash, never a blank (principle 10).
 
 ## Keyboard
 
-The table is **one tab stop**. The head buttons and row boxes are not separate stops.
+The table is **one tab stop**. The head buttons and row boxes are not separate stops. A screen reader
+reads the active row each time that it moves, and `label` tells it what the table is.
 - Up and Down move the active row (a line of cards in the grid view). PageUp and PageDown move by one
   view. Home and End go to the first and the last row.
 - Sorting by keys: Up on the first row enters the head row, on the sorted column's head or else the first
@@ -173,6 +174,8 @@ The table is **one tab stop**. The head buttons and row boxes are not separate s
   grid's sort is its menu.
 - Space selects the active row (Shift for a range), or picks it when the table does not select.
   Enter picks it: `onOpen`, or it opens and closes its detail.
+- Shift+F10 or the menu key opens the active row's menu, with `rowActions`. The menu has every action,
+  the inline ones too. Escape or a choice closes the menu, and the table gets the focus again.
 - Right opens a branch or a detail (the next card in the grid view). Left closes it or goes to the
   parent (the previous card).
 - Alt with Up or Down moves the active row one place, with `onReorder`, while the rows are drawn as
@@ -234,6 +237,10 @@ The empty line is "Nothing here." The app gives every column's `header` and each
 
 - **sokkel-ui:** a CSS grid for each row, with a sticky head and first column. In the head row, the focus
   is on the selected head's sort button (tabindex -1, no tab stop), so its own focus look marks it.
+  The focus stays on the table while the keys move the active row. The grid names the active row for a
+  screen reader (`aria-activedescendant`, and an id on each drawn row), or the active cell while the table
+  edits. If the active row is not drawn, the grid names nothing. `label` is the grid's accessible name.
+  Shift+F10 or the menu key opens the row's right-click menu under the active row, at the row's start.
   Content columns are measured in the DOM, and again when fonts load. The checkbox and menus load
   after first paint. Counts are written in the locale of `LocaleProvider`, or in `en-US` without a
   provider.
@@ -245,7 +252,8 @@ The empty line is "Nothing here." The app gives every column's `header` and each
 
 ## Where the renderers differ from the spec today
 
-- **sokkel-egui:** as of 7e9a022, built. Drawn from the spec: trees, its own loading and failed
+- **sokkel-egui:** as of 7e9a022, partial. No key opens the active row's menu, and sokkel-egui is
+  deprecated. Drawn from the spec: trees, its own loading and failed
   states, editing, band heads and aggregates, and the chosen look in every view. Selection works by Shift
   and Cmd/Ctrl. A range is in the order drawn (group by group, folded groups left out, as the web's). Rows
   can be dragged out to another part by a grip at their start (`DataTable::drag_grip`, the web's `dragKind`),
@@ -320,7 +328,10 @@ size of that value.
 
 ## Where sokkel-gpui differs today
 
-As of 2416157: built.
+As of f5df41a: partial.
 
+- Only Shift+F10 opens the active row's menu. The menu key does nothing.
+- The grid has its `label` and each row has its name, but the grid does not name its active row. Thus a
+  screen reader does not read the active row when it moves.
 - A table inside a card is `Section::flush()` with the table `unframed()` in it and its count in the
   section's `meta`. It is not an `inSection` of the table's own.
