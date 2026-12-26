@@ -13,7 +13,7 @@
         "sokkel-tui": {
             "state": "built",
             "as_of": "f137bfe",
-            "note": "Section actions, wide facts and termWidth on the detail-pane paints (c14); no ground of its own, so it stands on the side panel's or a dialog's (c8); code and numeric change nothing in a cell."
+            "note": "Section actions, wide facts and termWidth are on the detail-pane paints (c14). The pane has no ground of its own, so it is on the side panel's or a dialog's (c8). code and numeric change nothing in a cell."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },

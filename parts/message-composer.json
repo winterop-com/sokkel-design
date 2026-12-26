@@ -152,7 +152,7 @@
         }
     },
     "states": {
-        "rest": {"means": "Empty, the toolbar shown: the placeholder, Send shut and faint."},
+        "rest": {"means": "Empty, the toolbar shown: the placeholder. Send is disabled, in muted-foreground."},
         "within": {
             "means": "Anything in the composer has focus, by any means: the box's edge ring.",
             "on": "any",
@@ -181,7 +181,7 @@
             "effect": {"piece": "action", "opacity": "disabled-opacity"}
         },
         "empty": {
-            "means": "Nothing written and no files held: Send and the chevron shut, faint, with no ground; Enter does nothing.",
+            "means": "There is no text and no file: Send and the chevron are disabled, in muted-foreground, with no ground. Enter does nothing.",
             "reached": "a text with nothing but spaces, and no files"
         },
         "over": {
@@ -362,6 +362,6 @@
     },
     "cells": {
         "pieces": {"mentionList": {"note": "As parts/composer's cells draw it."}},
-        "note": "A terminal has no file picker: add asks the app for files, which may offer a path prompt or a file tree. Files dragged onto a terminal arrive as a paste of their paths (escaped, quoted, or file://); a paste of nothing but paths to files that exist is the drop, held as files. A terminal reports no drag over, so over is not drawn. A held file is a row: its name, its type and size in muted-foreground at text.help, and its remove; no mark or picture."
+        "note": "A terminal has no file picker. Thus add asks the app for files, and the app may offer a path prompt or a file tree. Files that are dragged onto a terminal arrive as a paste of their paths (escaped, quoted, or file://). If a paste is only paths to files that exist, it is the drop, and the files wait to be sent. A terminal does not report a drag over it, so over is not drawn. A waiting file is a row: its name, its type and size in muted-foreground at text.help, and its remove, without a mark or picture."
     }
 }
