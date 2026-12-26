@@ -36,8 +36,8 @@ The field has these options:
 
 - `label` (required), `hint` and `keyHint`, `description`, `help`, `fallback`
 - `required` with `requiredMark` (`star` or `word`)
-- `error` (one critical issue) or `issues` (each `{ tone: critical | warning, text, detail?, actions?
-  }`), and `issueOpen`
+- `error` (one critical issue) or `issues`, and `issueOpen`. Each issue is
+  `{ tone: critical | warning, text, detail?, actions? }`
 - `mono`, `monoLabel`, `numeric`
 - `multiline` with `rows`, `maxRows` and `onSubmit` with `submitKey`
 - `placeholder`, `readOnly`, `disabled`.
