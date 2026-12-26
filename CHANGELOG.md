@@ -7,6 +7,9 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 ## Unreleased
 
+- Words: `periodIssue.otherType` and `pictureZones.drawing` are now two sentences each, and so are
+  `calendar.changeKeys`, `dragDrop.cancelled`, `filePreview.unreadable` and `mermaidDiagram.failed`.
+  The meaning and the ids are the same.
 - street-map (preview, new): a quiet ground of streets in the colors of the theme, light and dark.
   The names of places are upright, and the names of streets are along the streets. The streets come
   from vector tiles, or from streets that the app has itself. The map always shows its credits.

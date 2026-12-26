@@ -247,7 +247,7 @@
     ],
     "words": {
         "empty": "Type a period id.",
-        "otherType": "{id} is a {its} period; this one is {wanted}, such as {example}.",
+        "otherType": "{id} is a {its} period. This one is {wanted}, such as {example}.",
         "notPeriod": "{text} is not a period id. A {wanted} period is written like {example}.",
         "monthNames.0": "January",
         "monthNames.1": "February",
@@ -295,7 +295,7 @@
         "empty": {"id": "periodIssue.empty", "en": "Type a period id."},
         "otherType": {
             "id": "periodIssue.otherType",
-            "en": "{id} is a {its} period; this one is {wanted}, such as {example}."
+            "en": "{id} is a {its} period. This one is {wanted}, such as {example}."
         },
         "notPeriod": {
             "id": "periodIssue.notPeriod",
@@ -350,11 +350,11 @@
         "otherType": [
             {
                 "with": {"id": "2026W45", "its": "weekly", "wanted": "monthly", "example": "202611"},
-                "says": "2026W45 is a weekly period; this one is monthly, such as 202611."
+                "says": "2026W45 is a weekly period. This one is monthly, such as 202611."
             },
             {
                 "with": {"id": "2026Q4", "its": "quarterly", "wanted": "yearly", "example": "2026"},
-                "says": "2026Q4 is a quarterly period; this one is yearly, such as 2026."
+                "says": "2026Q4 is a quarterly period. This one is yearly, such as 2026."
             }
         ],
         "notPeriod": [

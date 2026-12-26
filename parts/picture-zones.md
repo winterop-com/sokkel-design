@@ -63,7 +63,7 @@ region gives the cursor's place and each placed point, as the clip timeline does
 
 - `zones` (`pictureZones.zones`): "Zones"
 - `point` (`pictureZones.point`): "Point {place} of {zone}"
-- `drawing` (`pictureZones.drawing`): "Click or press Enter to add points; Enter on the last point finishes"
+- `drawing` (`pictureZones.drawing`): "Click or press Enter to add points. Enter on the last point finishes"
 - `cursor` (`pictureZones.cursor`): "Cursor at {across}% across, {down}% down", each in whole percent of the picture
 - `placed` (`pictureZones.placed`): "Point {place} placed"
 

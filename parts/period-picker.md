@@ -72,8 +72,8 @@ the text that was typed there. Tab reaches the trigger, then the typed input and
 ## Words
 
 The picker's own: `other` Other period, `typed` Period id, `placeholder` Choose a period. The
-issue sentences (`periodIssue.*`): `empty` Type a period id., `otherType` {id} is a {its} period;
-this one is {wanted}, such as {example}., `notPeriod` {text} is not a period id. A {wanted} period
+issue sentences (`periodIssue.*`): `empty` Type a period id., `otherType` {id} is a {its} period.
+This one is {wanted}, such as {example}., `notPeriod` {text} is not a period id. A {wanted} period
 is written like {example}. The period labels (`periodLabel.*`): `monthNames.0` to `.11`,
 `shortMonthNames.0` to `.11`, `types.daily` to `types.yearly`, `day`, `week`, `month`, `months` and
 `year`. The issue mark's `issueCritical` and `issueWarning` (`issue.*`).
