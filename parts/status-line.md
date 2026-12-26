@@ -118,4 +118,4 @@ is alone and too wide, its name is cut with an ellipsis, and the dot and the wor
 
 - sokkel-tui, as of c350c86: built. Drawn from the spec in cells. The server is among the facts
   (c58): a dot in the color of its state and the name. The words of the state come after the name
-  only while the state is wrong.
+  only while something is wrong with the server.
