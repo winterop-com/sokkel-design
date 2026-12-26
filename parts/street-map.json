@@ -31,7 +31,7 @@
         "border": "A country's border, 1 wide at zoom 3 and 2.5 at zoom 12; a region's dashed 3 on 2 widths, 0.8 wide at zoom 7 and 1.5 at zoom 11. One at sea or in dispute is not drawn.",
         "place": "The name of a country, a capital, a city, a town or a village, upright and centered on its place over the layers' marks, in a halo of the ground 1.2 wide. Larger places come first, and a name that would touch a layer's label or a larger place's is left out.",
         "part": "The name of a state, or of a suburb, a quarter, an island or a hamlet, in capitals, as a place's name else.",
-        "streetName": "The name of a street, written along it, its letters turned with it and never upside down: it reads from left to right, or upward on a street that stands straight up. In the halo of a place's name. Main roads and motorways are named from zoom 12, streets from 15 and paths from 16. A long street says its name again about every 320; two of the same name are never nearer than 200. It is left out where the street is shorter than its name, where it bends more than 30 degrees from one letter to the next, and where it would touch any other label, place names among them.",
+        "streetName": "The name of a street, written along it, its letters turned with it and never upside down: it reads from left to right, or upward on a street that stands straight up. In the halo of a place's name. Main roads and motorways are named from zoom 12, streets from 15 and paths from 16. A long street says its name again every 320 to 640, at places that stay the same as the map moves; two of the same name are never nearer than 200. It is left out where the street is shorter than its name, where it bends more than 30 degrees from one letter to the next, and where it would touch any other label, place names among them.",
         "credits": "Who made the tiles or the streets, always written in the map's lower right corner while the ground shows. A map cannot be given streets without them."
     },
     "standsOn": {"default": "card"},
@@ -42,7 +42,7 @@
         },
         "streets": {
             "type": "rows",
-            "does": "In place of tiles, streets the app holds: each { road, line, name?, tunnel? }, the road path, street, main or motorway, the line its positions in order. A whole city of them, some 50,000, stands on a map without a server. No water, green area or place comes with them."
+            "does": "In place of tiles, streets the app holds: each { road, line, name?, tunnel? }, the road path, street, main or motorway, the line its positions in order. A whole city of them, some 50,000, stands on a map without a server. No water, green area or place comes with them. Pieces that meet and share a name and a class are named as one street. Streets are drawn from zoom 11 and paths from 13, main roads and motorways always."
         },
         "credits": {
             "type": "rows",
@@ -62,7 +62,7 @@
     },
     "layout": {
         "halo": {"value": 1.2, "note": "Round every name, times labelScale."},
-        "again": {"value": 320, "note": "About how far along a street its name is said again."},
+        "again": {"value": 320, "note": "The least along a street before its name is said again; at most twice it."},
         "apart": {"value": 200, "note": "Between two of one street's names, at least."}
     },
     "states": {"rest": {"means": "The ground as the view has it. It takes no pointer and no focus."}},
