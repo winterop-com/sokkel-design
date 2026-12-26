@@ -36,7 +36,10 @@
     "options": {
         "statement": {"type": "node", "does": "The words of the slide."},
         "figure": {"type": "node", "does": "A big number over it, such as 99.8%."},
-        "kicker": {"type": "node", "does": "The small line over the statement or the figure, in capitals in the accent."},
+        "kicker": {
+            "type": "node",
+            "does": "The small line over the statement or the figure, in capitals in the accent."
+        },
         "detail": {"type": "node", "does": "A muted line under it."}
     },
     "layout": {"padding": 48, "gap": 16},
