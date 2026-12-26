@@ -17,7 +17,7 @@
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
-    "summary": "A number typed in, written in one format with its unit before or after it, held to its places of decimals, stepped by the arrow keys or a stepper, and with scrub dragged from its label; at xs, sm or md.",
+    "summary": "A field for a number that a person types. The number is written in one format, with its unit before or after it, and has at most the decimals that places gives. The arrow keys or a stepper step it, and with scrub, a drag on its label changes it. The sizes are xs, sm and md.",
     "sources": {
         "sokkel-ui": [
             "packages/core/src/components/NumberField.tsx",
@@ -174,7 +174,7 @@
         },
         "scrubbing": {
             "means": "A drag on the label is in progress, and the number follows it.",
-            "reached": "pressing the label of a field with scrub and moving sideways"
+            "reached": "a press on the label of a field with scrub, then a sideways move"
         },
         "disabled": {
             "means": "The field cannot be used: it is faded, with no buttons and no scrub, and the cursor is not-allowed.",
@@ -183,7 +183,7 @@
         },
         "invalid": {
             "means": "The worst issue is critical. This is text that is not a number (after the field loses the focus), a fraction in an integer field, or more decimals than places. It is also a number outside the bounds, or the app's error. At rest, only the edge shows it.",
-            "reached": "an unreadable number left, a number out of bounds, error, or a critical issue"
+            "reached": "a loss of focus with an unreadable number, a number out of bounds, error, or a critical issue"
         },
         "invalid+focus": {
             "means": "An invalid field with focus: the critical edge.",
@@ -278,33 +278,33 @@
     "appText": {
         "label": "The field's label, hint, description, help and fallback, as parts/text-field takes them.",
         "error": "Why the app refuses the value.",
-        "reason": "Why it cannot be used now, in the app's words."
+        "reason": "Why the field cannot be used now, in the app's words."
     },
     "cells": {
         "rows": 2,
         "padX": 1,
-        "width": "The width its column gives it, as parts/text-field.",
-        "density": "Nothing changes: the label and the control are one row each, as parts/text-field.",
+        "width": "The width that its column gives it, as for parts/text-field.",
+        "density": "Nothing changes: the label and the control are one row each, as in parts/text-field.",
         "sizes": {"xs": {"rows": 1, "padX": 1}, "sm": {"rows": 1, "padX": 1}, "md": {"rows": 1, "padX": 1}},
         "pieces": {
             "control": {
                 "rows": 1,
                 "padX": 1,
-                "note": "parts/text-field's frame and one-row control at xs, sm and md alike: edge-start and edge-end at its ends in the edge's flat color for its state."
+                "note": "parts/text-field's frame and one-row control at xs, sm and md. edge-start and edge-end are at its ends, in the edge's flat color for its state."
             },
             "prefix": {"width": "Its text and a column before the number, in muted-foreground."},
             "suffix": {"width": "Its text after the number, a column before the stepper, in muted-foreground."},
             "stepper": {
-                "width": "minus and plus at the control's end, a column each with a column before it, as parts/time-field's frame buttons stand.",
-                "note": "Shut at the bound it reaches: drawn in the stepper's faded ink, no press. Never a stop: its words (decrease, increase) are said in the status line while the pointer is on a button."
+                "width": "minus and plus at the control's end, a column each with a column before it, as parts/time-field's frame buttons are.",
+                "note": "Each is shut at the bound that it reaches: it is in the stepper's faded ink, and a press does nothing. The stepper is never a stop. The status line shows its words (decrease, increase) while the pointer is on a button."
             },
             "label": {
-                "note": "With scrub the label is the handle, underlined while it scrubs (the cell's underline; the web's cursor has no cell form). A press on it and a drag sideways moves the number a step a column, the cells reading of a step a pixel, as a pixel is less than a column; the drag starts once the pointer leaves the column it pressed, so a press and a release in place focuses the input. A terminal's pointer carries no Shift, so the tenth of a step is not reached by a drag."
+                "note": "With scrub, the label is the handle, and it is underlined during a scrub (the cell's underline: the web's cursor has no cell form). A press on it and a sideways drag moves the number a step for each column. This is the cells reading of a step a pixel, because a pixel is less than a column. The drag starts when the pointer leaves the column that it pressed. Thus a press and a release in place gives the input the focus. A terminal's pointer does not give Shift, so a drag has no tenth of a step."
             },
-            "input": {"note": "A terminal has one face: mono draws as the rest do."}
+            "input": {"note": "mono draws as the rest do, because a terminal has one face."}
         },
         "glyphs": ["edge-start", "edge-end", "minus", "plus", "circle-alert", "triangle-alert"],
-        "note": "rows counts the label and the control; bare, the control alone. The issue mark and its popover are parts/text-field's, and so is the way its action (Use {bound}) is pressed from the keyboard: Enter on the mark while the popover is open, Space opening and closing it. From sokkel-tui's proposal, section c43."
+        "note": "rows counts the label and the control. For bare, it counts the control alone. The issue mark and its popover are parts/text-field's. The keys for its action (Use {bound}) are parts/text-field's too: Enter on the mark while the popover is open. Space opens and closes the popover. From sokkel-tui's proposal, section c43."
     },
     "drift": []
 }
