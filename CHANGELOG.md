@@ -212,7 +212,7 @@ the resolved file. messages/en.json has the three new words of sub-nav (`subNav.
   with the rows marked (new) in `specimens.md`, and with the number of new ones that its prose
   gives.
 - specimens: the count was made again. There are 169 stories across the full matrix (2028 captures)
-  and 135 pair captures (270), which is 2298 per side. The count was 1916 since b83d0ba.
+  and 135 pair captures (270), which is 2298 per side. Before, the count was 1916, since b83d0ba.
   `specimens.md` now lists the six paths that it did not have (the board's cards, columns and
   swimlanes, and three toasts). `check.py` counts the list again. It fails when the count in either
   file, or the Markdown list, is out of date.
@@ -424,8 +424,8 @@ which messages/en.json now has.
     takes its finger hit area where the tooltip comes after the trigger is sensed (f2). kiosk:
     `figures` may take the stats themselves.
 
-    These sokkel-egui drift entries were removed: ("the shared clock", "value holds days", "times",
-    "finger hit area", "figures are stats"). None of these parts had drift left, and each has its
+    These sokkel-egui drift entries were removed: "the shared clock", "value holds days", "times",
+    "finger hit area" and "figures are stats". None of these parts had drift left, and each has its
     rendererSpecific or the anatomy of its trigger.
   - alert-ticker: sokkel-egui's reduced motion stays drift (it can read the system's setting where
     egui does not). filter-bar: sokkel-egui's date typed as text stays drift (its own DateField has
@@ -531,11 +531,11 @@ which messages/en.json now has.
   settled with it. All follow decision 11's rule (open questions, decision 14).
   - patterns/kiosk: `scale` in cells is the font of the terminal, with `room` drawn as `page` (c41).
     Its sokkel-tui drift entry "scale" was removed.
-  - patterns/shell: this is about the sheet in cells that the panel toggle raises below lg. It
-    stands under the top bar and the banner, down to the status line. The toggle is over the end of
-    the bar, and the head of the sheet keeps 1 column (c25). Its sokkel-tui drift entry "the sheet"
-    was removed. The shell had no drift left.
-  - task-card: sokkel-tui's pending chip stays drift. The contract must first resolve the paint of a
+  - patterns/shell: in cells, the panel toggle raises a sheet below lg. The sheet stands under the
+    top bar and the banner, down to the status line. The toggle is over the end of the bar, and the
+    head of the sheet keeps 1 column (c25). Its sokkel-tui drift entry "the sheet" was removed. The
+    shell had no drift left.
+  - task-card: sokkel-tui's pending chip stays drift. The contract is to resolve the paint of a
     status chip for every status, which is an open item (c13).
   - coverage-layer: a renderer with no shading per pixel may calculate the glow of the sweep at the
     vertices of a mesh. zone-layer: a renderer with no blur may draw the glow as stacked lines.
@@ -611,10 +611,10 @@ which messages/en.json now has.
   count is the count of the filtered tracks before the search. Rows settle in the same frame. Its
   four drift entries were removed, and the part had no drift left.
 
-- description-list: sokkel-ui built it as of ebd3130 (its PR 1155). This is about lists side by side
-  and in a row. A term beside its value stands on the xs line (16) inside the value's 20, with their
-  baselines lined up. Thus every such row, also the row of a code value, is 20 tall, the line of the
-  list. The term in the anatomy says so. Its drift entry "a code value's row" was removed.
+- description-list: sokkel-ui built it as of ebd3130 (its PR 1155). Side by side and in a row, a
+  term beside its value stands on the xs line (16) inside the value's 20, with their baselines lined
+  up. Thus every such row, also the row of a code value, is 20 tall, the line of the list. The term
+  in the anatomy says so. Its drift entry "a code value's row" was removed.
 - table: sokkel-tui built it as of a33431a (its PR 126). `Table::plain_bar` is the bar without a
   search. An empty table, whose rows neither load nor failed, draws no bar if the bar would hold
   only the Columns button. `Table::keep_bar(true)` keeps the bar, as the web's `bar: true` does. Its
@@ -697,8 +697,8 @@ before sokkel-egui's 0.44.0, they go out with it.
     A renderer with no HTML layout draws what the sanitizer keeps in markdown's own looks. Among
     them are `br` (a line break), `blockquote`, `pre`, `table`, an `input` checkbox and `mark`. It
     draws an element that markdown has no look for as its words (f93, in part).
-  - patterns/shell and principle 23: with no foot, a terminal shows what the status line would show
-    in a status line over the foot rows of the content. It does so while there is something to show:
+  - patterns/shell and principle 23: with no foot, a terminal draws a status line over the foot rows
+    of the content while there is something to show. It shows there what the status line would show:
     a tip, a reason, the issues of a field, the note of a key sequence, or the result of a move.
     That line is under the sheets, the drawer and the dialogs, and the page stays in place (c117).
     The allowances of principle 25 name the new ones.
@@ -1473,7 +1473,7 @@ before sokkel-egui's 0.44.0, they go out with it.
   tileSize's 10 columns. The edge of the selected tile is edge-start and edge-end down its padding.
   The thumb is square by the shape of the cell. It has the cells of a picture, given to the app, or
   the icon of the kind in the ink of the kind. The list is the list variant of parts/table, and a
-  press only selects.
+  press selects one alone.
 
   dock-layout: panes in columns and rows on sidebar, with the rule as the resize edge. The step of
   the bottom is a row. Folded strips have titles with one letter in each row. A tab carried from the
@@ -1585,10 +1585,11 @@ before sokkel-egui's 0.44.0, they go out with it.
 ## 0.41.5
 
 - departure-board: the `tone` of a departure (`warning`, `critical`) draws its time, mark, word and
-  note in that ink. The critical mark pulses, and an on-time departure gets the mark too. Its
-  `statusWord` takes the place of the board's word. `fit` draws only the rows that fit the height of
-  the board. Then a line says how many more there are, and counts `more`, the rows that the app did
-  not send (new word `departureBoard.more`). sokkel-egui and sokkel-tui drift was recorded.
+  note in that ink. The critical mark pulses, and an on-time departure with a tone gets the mark
+  too. Its `statusWord` takes the place of the board's word. `fit` draws only the rows that fit the
+  height of the board. Then a line says how many more there are, and counts `more`, the rows that
+  the app did not send (new word `departureBoard.more`). sokkel-egui and sokkel-tui drift was
+  recorded.
 - alert-ticker: with reduced motion, it still moves to the next alert on every interval. The new
   alert is swapped in place, without the slide. It stops only while it is paused, while the pointer
   is over it, while it has the focus, or with fewer than two alerts. sokkel-egui and sokkel-tui
@@ -1962,9 +1963,9 @@ before sokkel-egui's 0.44.0, they go out with it.
 - asset-grid (new, preview): the assets of a project as tiles or a list (sokkel-ui's AssetGrid and
   AssetTile).
 
-  The selection has `selected`, `defaultSelected` and `onSelectedChange`. A press selects one tile
-  alone. Cmd (Ctrl) adds one, and Shift selects the run from the anchor in the order shown. From the
-  keyboard, the arrows, Shift with them, Space, Enter and Mod+A do this.
+  It takes its items. The selection has `selected`, `defaultSelected` and `onSelectedChange`. A
+  press selects one tile alone. Cmd (Ctrl) adds one, and Shift selects the run from the anchor in
+  the order shown. From the keyboard, the arrows, Shift with them, Space, Enter and Mod+A do this.
 
   The view is `grid` or `list`, and the list is the list variant of parts/table. Its other options
   are `tileSize`, `onOpen`, `draggable` (kind `asset`, with the asset as its row) and the `toolbar`
@@ -2645,13 +2646,13 @@ before sokkel-egui's 0.44.0, they go out with it.
 
 - Every part in preview is now stable, with its sizes and paints checked against sokkel-ui.
 
-  These are the map compass, coordinates, follow, go-to and ruler. The track, coverage, link and
-  zone layers. The freshness dot, and the track glyph, card and roster. The playback timeline, task
-  card, message composer, status wall and alert ticker.
+  These are the map compass, coordinates, follow, go-to and ruler. They are the track, coverage,
+  link and zone layers, the freshness dot, and the track glyph, card and roster. They are the
+  playback timeline, task card, message composer, status wall and alert ticker.
 
-  Also the detection overlay, video follow, camera wall, detection timeline, detection gallery,
-  picture zones and camera control. The color field, tags field, meter, rating, tour and
-  notification inbox.
+  They are also the detection overlay, video follow, camera wall, detection timeline, detection
+  gallery, picture zones and camera control. They are also the color field, tags field, meter,
+  rating, tour and notification inbox.
 - Medium text is 450, as sokkel-ui draws it.
 
   This is the tag of the detection overlay, the name of the video follow, and the state and name of
@@ -3482,8 +3483,8 @@ This is the first version. It carries out the open questions that the owner deci
 
 ### Tokens
 
-These tokens were adopted in sokkel-ui's `tokens.json`, and the specs name them where they gave the
-values:
+These tokens were adopted in sokkel-ui's `tokens.json`. Where the specs gave the values, they now
+name the tokens:
 
 `focus-ring-width` and `focus-ring-offset` (2 and 2), `invalid-ring` (`critical` at 20 percent, 40
 in dark) and `invalid-ring-width` (3), and `disabled-opacity` (0.5). `motion-fast` (100 ms),
