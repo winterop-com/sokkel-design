@@ -30,7 +30,7 @@ Sources: sokkel-ui `packages/core/src/components/ClipTimeline.tsx` (`ClipTimelin
 | corner | Over the headers, level with the ruler: the playhead as `HH:MM:SS:FF` in the code face |
 | headers | The headers' column, 176 wide (112 below 640), with a rule at its end, pinned at the start |
 | trackHeader | 56 tall: the kind's icon (14) and the name in `text.badge`. Under them are the toggles: parts/button's ghost icon buttons, square at `xs` |
-| ruler | 32 tall, pinned at the top. It has labeled ticks (`border-strong` rules, timecode in `text.2xs`) and minor ticks at fifths (6 tall, drawn while they are 8 px apart). It also has the playhead's line and knob (12 by 16) |
+| ruler | 32 tall, pinned at the top. It has labeled ticks (`border-strong` rules, timecode in `text.2xs`) and minor ticks at fifths (6 tall, drawn while they are at least 8 px apart). It also has the playhead's line and knob (12 by 16) |
 | lane | 56 tall, with a rule under it; a locked track's lane is on `muted/50` |
 | clip | Inset 4 from the lane's top and bottom, at least 2 wide, `radius-control`, with its color's wash, edge and ink. A title is dashed and has a T. The label is 8 in and 4 down, in `text.badge` on a 16 line |
 | waveform | An audio clip's loudness for its part of the source, mirrored, in the clip's ink at 60 percent |
