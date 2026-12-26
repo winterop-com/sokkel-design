@@ -66,7 +66,7 @@
         },
         "chip": {"padX": 6, "padY": 2, "text": "text.badge", "radius": "radius-control"}
     },
-    "layout": {"chipLift": {"value": 8, "note": "The chip's foot stands this far above the line's middle."}},
+    "layout": {"chipLift": {"value": 8, "note": "How far the chip's foot is above the line's middle."}},
     "states": {
         "rest": {"means": "The ruler is off: only its button."},
         "on": {
@@ -113,7 +113,7 @@
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "Distances are on a sphere of the earth's mean radius (6,371,008.8 m); formatDistance writes three significant figures below 100 and whole above, formatBearing three whole digits and a degree sign.",
+            "Distances are on a sphere of the earth's mean radius (6,371,008.8 m). formatDistance writes three significant figures below 100, and whole figures above. formatBearing writes three whole digits and a degree sign.",
             "The ruler takes the map's presses through its context's takeClicks while it is on."
         ]
     },
