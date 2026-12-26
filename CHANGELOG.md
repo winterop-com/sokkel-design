@@ -2439,927 +2439,1139 @@ before sokkel-egui's 0.44.0, they go out with it.
   terminal. Thus quiet text stays quiet in a light terminal.
 ## 0.38.12
 
-- colorDepth.ansi16 (c24): `paints` names every color token, the charts, the code colors,
-  `invalid-ring`, the map and track colors and the sidebar, table-head and page-foot tokens
-  among them, and check.py fails one left out. `faintWash`: a ground under half its token takes
-  `default` at rest and reverse video where it tells a state, and a mark on a run of text draws in
-  reverse video. `reverse`: a reverse ground draws in reverse video only where it differs from the
-  piece's rest ground, so a resting secondary button or chip stays plain.
-- colorDepth.ansi16, c24 settled with sokkel-tui: a toned state (toneCritical, warning, down)
-  is the piece at rest in its tone and stays plain; `reverse` lists the states a reader acts in; an
-  ink or an edge on a `reverse` token takes `default`; code-editor's lineMark draws in reverse video
-  with the text marks; a faint block fill takes ansi-bright-black.
-- colorDepth.ansi16.legibility: words on the terminal's own ground are read against the theme's
-  background and take the terminal's foreground under 3:1; marks (glyphs, edges, block fills) keep
-  their index, so a tone at rest stays shown (c24, light schemes).
-- Renderers: sokkel-tui v0.14.2 (87a5672) builds contract 0.38.11: a selected table row in
-  sixteen colors goes by its paint's source and draws in reverse video.
-- Renderers: sokkel-tui v0.14.1 (2e82af6) builds contract 0.38.11: a route change leaves the focus
-  where the new page put it, and otherwise moves it to the page's first stop.
+- colorDepth.ansi16 (c24): `paints` names every color token, and check.py fails one that is left
+  out. Among them are the charts, the code colors, `invalid-ring`, the map and track colors, and the
+  sidebar, table-head and page-foot tokens.
+
+  `faintWash`: a ground under half its token takes `default` at rest, and reverse video where it
+  tells a state. A mark on a run of text draws in reverse video. `reverse`: a reverse ground draws
+  in reverse video only where it differs from the rest ground of the piece. Thus a resting secondary
+  button or chip stays plain.
+- colorDepth.ansi16, c24 settled with sokkel-tui: a toned state (toneCritical, warning, down) is the
+  piece at rest in its tone, and stays plain. `reverse` lists the states that a reader acts in. An
+  ink or an edge on a `reverse` token takes `default`. code-editor's lineMark draws in reverse video
+  with the text marks. A faint block fill takes ansi-bright-black.
+- colorDepth.ansi16.legibility: words on the terminal's own ground are read against the background
+  of the theme. Under 3:1, they take the foreground of the terminal. Marks (glyphs, edges, block
+  fills) keep their index, so a tone at rest stays shown (c24, light schemes).
+- Renderers: sokkel-tui v0.14.2 (87a5672) builds contract 0.38.11. In sixteen colors, a selected
+  table row goes by the source of its paint and draws in reverse video.
+- Renderers: sokkel-tui v0.14.1 (2e82af6) builds contract 0.38.11. A route change leaves the focus
+  where the new page put it. If the page did not put it anywhere, the route change moves it to the
+  first stop of the page.
 
 ## 0.38.11
 
 - shell: a route change leaves the focus where a part of the new page put it, as markdown-view
-  opened at a `line` does, rather than moving it to the page's heading.
-- Renderers: sokkel-tui v0.14.0 (0b43cef) builds contract 0.38.10: markdown-view `line`, and the
-  run timeline and map layers cite `stateWash` and `mapWash` (c23 settled).
+  opened at a `line` does. It then does not move the focus to the heading of the page.
+- Renderers: sokkel-tui v0.14.0 (0b43cef) builds contract 0.38.10. It has markdown-view `line`, and
+  the run timeline and map layers cite `stateWash` and `mapWash` (c23 settled).
 
 ## 0.38.10
 
-- colorDepth.ansi16: `stateWash`, a reverse wash is left out under marks that carry a state, an edge
-  carrying the choice; `mapWash`, a map layer lays no ground over the map. run-timeline, zone-layer,
-  coverage-layer and track-layer say so in their cells notes (c23).
-- markdown-view: `line` opens the text at a line of its source, the block written there scrolled
-  into view, marked on `warning/10` (the `reached` piece) and focused; a tree carries the lines in
-  its nodes' `position`.
+- colorDepth.ansi16: `stateWash` says that a reverse wash is left out under marks that show a state,
+  and that an edge shows the choice. `mapWash` says that a map layer lays no ground over the map.
+  run-timeline, zone-layer, coverage-layer and track-layer say so in their cells notes (c23).
+- markdown-view: `line` opens the text at a line of its source. The block written there is scrolled
+  into view, marked on `warning/10` (the `reached` piece), and gets the focus. A tree has the lines
+  in the `position` of its nodes.
 - Renderers: sokkel-tui v0.13.1 builds contract 0.38.9 (262e8cf).
-- Renderers: sokkel-tui v0.13.2 (93baacb), still on contract 0.38.9: the map's middle dot from
-  glyphs.json, and four parts' own sixteen-color answers dropped for `colorDepth.ansi16.legibility`.
-- Renderers: sokkel-egui's command palette rows carry code and meta (098a4d1), and its code editor
-  is listed (00f78b4), Escape then Tab leaving it; two-line palette rows are not built.
+- Renderers: sokkel-tui v0.13.2 (93baacb) is still on contract 0.38.9. It takes the middle dot of
+  the map from glyphs.json. The sixteen-color answers of four parts were removed, and
+  `colorDepth.ansi16.legibility` replaced them.
+- Renderers: the command palette rows of sokkel-egui have code and meta (098a4d1). Its code editor
+  is listed (00f78b4), and Escape then Tab leaves it. Two-line palette rows are not built.
 
 ## 0.38.9
 
-- Renderers: sokkel-tui v0.13.0 builds contract 0.38.8 (e960423): rail's entryIcon, and the code
-  editor's leave word in the status line.
-- code-editor: in variant line, Tab and Shift+Tab move focus as from a field, and no leave hint is
-  said; the other variants indent (the terminal's reading).
+- Renderers: sokkel-tui v0.13.0 builds contract 0.38.8 (e960423): the entryIcon of rail, and the
+  leave word of the code editor in the status line.
+- code-editor: in variant line, Tab and Shift+Tab move the focus as from a field, and there is no
+  leave hint. The other variants indent (the terminal's reading).
 
 ## 0.38.8
 
-- code-editor: words.leave (codeEditor.leave), read to a screen reader on an editable editor's
-  text: Tab indents, and Escape then Tab moves on.
-- Renderers: sokkel-egui's command palette rows and group titles sized from the tokens, the rule
-  between groups only while nothing is typed.
+- code-editor: words.leave (codeEditor.leave) is new. A screen reader reads it on the text of an
+  editable editor: Tab indents, and Escape then Tab moves on.
+- Renderers: in sokkel-egui, the command palette rows and group titles are sized from the tokens.
+  The rule between groups is there only while nothing is typed.
 
 ## 0.38.7
 
 - Renderers: sokkel-tui v0.12.0 builds contract 0.38.6 (44e535d): the rail's pressed state.
-- rail: entryIcon, an expanded entry's icon, a piece of its own: the row's ink, and sidebar-primary
-  while pressed (a field where a note said it; the terminal's c22).
-- Renderers: sokkel-tui v0.11.0 builds contract 0.38.5 (c927669): the sixteen-color legibility rule
-  and app colors, and the line badge, departure board and service notice in cells.
+- rail: entryIcon, the icon of an expanded entry, is now a piece of its own. It is in the ink of the
+  row, and in sidebar-primary while pressed. Before, a note said this, and now a field does (the
+  terminal's c22).
+- Renderers: sokkel-tui v0.11.0 builds contract 0.38.5 (c927669): the sixteen-color legibility rule,
+  app colors, and the line badge, departure board and service notice in cells.
 
 ## 0.38.6
 
-- rail: a pressed press entry (onSelect, active) is its own state, pressed: the accent on its icon
-  alone and no wash, so it never reads as a second place shown; active is the place alone.
-- Renderers: sokkel-egui meets contract 0.38.4; its settings dialog's section list sized from the
-  text roles (425190c).
+- rail: a pressed press entry (onSelect, active) now has its own state, pressed: the accent on its
+  icon alone and no wash. Thus it never reads as a second place shown. active is for the place
+  alone.
+- Renderers: sokkel-egui meets contract 0.38.4. The section list of its settings dialog is sized
+  from the text roles (425190c).
 
 ## 0.38.5
 
-- Sixteen colors (c18): after a frame is drawn, an ink under 3:1 on its ground takes whichever of
-  the terminal's own two colors reads farther from it, block glyphs and inks on ansi-black kept; an
-  app's own color (a line's) has no index and draws a ground in reverse video.
-- line-badge: least widths 28, 36 and 56 (minWidth, new in a size), semibold at every size, and its
-  cells.
-- departure-board, service-notice: cells, as the terminal reads them (c19).
+- Sixteen colors (c18): after a frame is drawn, an ink under 3:1 on its ground changes. It takes the
+  one of the terminal's own two colors that reads farther from the ground. Block glyphs and inks on
+  ansi-black are kept. An app's own color (the color of a line) has no index, and draws a ground in
+  reverse video.
+- line-badge: it has the least widths 28, 36 and 56 (minWidth, new in a size), semibold at every
+  size, and its cells.
+- departure-board, service-notice: they have cells, as the terminal reads them (c19).
 - Glyphs: middle-dot, replacement-bus and arrow-up-right.
 
 ## 0.38.4
 
-- Sixteen colors: inside a dark-scheme part a `default` paint takes terminal's index for a ground
-  and terminal-foreground's for an ink, so the call bar stays dark in a light terminal; an ink on
-  ansi-black keeps its index, whatever a legibility pass measures against the theme's gray.
-- call-tile: in sixteen colors a variant's ground takes no index; the tile stands on the stage's
-  ground and the initials alone carry the color.
-- command-palette: under fuzzy matching the groups go by their best command too, as under terms
-  and an app's score; each group lists its best first.
-- Renderers: sokkel-egui meets 0.38.2 for every part it draws (88cc214): the status line's facts
-  drop out whole, the rail unfolds a parent the active entry reaches, the camera wall's asleep state,
-  facts and controls (with no poster: an asleep tile dims the app's picture), and the markdown
-  view's mentions.
-- Renderers: sokkel-egui's rail and command palette (5a45415) close every drift but what is not
-  built yet: the rail's inset, corners, collapsed groups, focus and tooltip; the palette's ends,
-  rows, search icon, empty, edge, list and matching.
+- Sixteen colors: inside a dark-scheme part, a `default` paint takes the index of terminal for a
+  ground, and that of terminal-foreground for an ink. Thus the call bar stays dark in a light
+  terminal. An ink on ansi-black keeps its index, whatever a legibility pass measures against the
+  gray of the theme.
+- call-tile: in sixteen colors, the ground of a variant takes no index. The tile stands on the
+  ground of the stage, and only the initials have the color.
+- command-palette: under fuzzy matching, the groups are now in the order of their best command too,
+  as under terms and an app's score. Each group lists its best first.
+- Renderers: sokkel-egui meets 0.38.2 for every part that it draws (88cc214). The facts of the
+  status line are left out whole. The rail unfolds a parent that the active entry reaches. The
+  camera wall has the asleep state, facts and controls (with no poster: an asleep tile dims the
+  app's picture). The markdown view has mentions.
+- Renderers: the rail and command palette of sokkel-egui (5a45415) close every drift except what is
+  not built yet. For the rail, these are the inset, corners, collapsed groups, focus and tooltip.
+  For the palette, these are the ends, rows, search icon, empty, edge, list and matching.
 
 ## 0.38.3
 
-- Sixteen colors: terminal takes ansi-black and terminal-foreground ansi-white, so the call stage
-  stays dark in a light terminal.
-- Cells: an inset focus ring is a box in the ring's color round the piece's outermost cells, as a
-  region that scrolls and takes focus draws it.
-- Call tile: its grounds are variants, resolved per color (plain without one; the plain tile's key
-  is now call-tile.plain.rest.container, no longer base); the speaking ring in cells.
-- Markdown view: the mention naming the reader is a piece of its own, mentionMe, on warning/20 in
-  foreground.
-- Message composer, agenda, repeat field and series scope dialog: how each lays out in cells; a
-  terminal's drop is a paste of paths; the agenda's All day is the calendar's word.
-- Repeat field: the rule's end in catalog words of its own (endsCount, endsUntil over lastDay,
-  withEnd), describe saying the rule without its end.
-- Series scope dialog: Enter on the choices confirms a change; a delete takes a press on Delete.
-- Renderers: sokkel-egui (f75a8a6) has built the meter, rating, tags field, color field,
-  notification inbox, tour, detection overlay, video follow, camera wall, detection timeline,
-  detection gallery, picture zones and camera control; the emoji picker and reaction bar without
-  emoji sequences (no skin tones or flags); and the markdown view's tables.
+- Sixteen colors: terminal takes ansi-black, and terminal-foreground takes ansi-white. Thus the call
+  stage stays dark in a light terminal.
+- Cells: an inset focus ring is a box in the color of the ring, round the outermost cells of the
+  piece. A region that scrolls and gets the focus draws it so.
+- Call tile: its grounds are now variants, resolved for each color. A tile without a color is plain.
+  The key of the plain tile is now call-tile.plain.rest.container, no longer base. The speaking ring
+  is in cells.
+- Markdown view: the mention that names the reader is now a piece of its own, mentionMe, on
+  warning/20 in foreground.
+- Message composer, agenda, repeat field and series scope dialog: the specs say how each lays out in
+  cells. In a terminal, a drop is a paste of paths. The All day of the agenda is the word of the
+  calendar.
+- Repeat field: the end of the rule is now in catalog words of its own (endsCount, endsUntil over
+  lastDay, withEnd), and describe gives the rule without its end.
+- Series scope dialog: Enter on the choices confirms a change. A delete needs a press on Delete.
+- Renderers: sokkel-egui (f75a8a6) built the meter, rating, tags field, color field, notification
+  inbox, tour, detection overlay, video follow, camera wall, detection timeline, detection gallery,
+  picture zones and camera control. It built the emoji picker and reaction bar without emoji
+  sequences (no skin tones or flags), and the tables of the markdown view.
 
 ## 0.38.2
 
-- Call stage: it wears the dark scheme in either scheme as a field the resolver reads (scheme dark),
-  so its paints resolve in dark under both and a renderer draws its tiles and bar with dark's paints;
-  a column's least width is a size (160); the bar keeps its own height and 12 under the last row
-  rather than 80; its corners are square in cells, which round only an edge; a filled stage takes
-  focus and the keys scroll it (words.label, callStage.label).
-- Schema: a part may wear a scheme (scheme), which its paints resolve in under both schemes.
-- Message composer: attach, with files and onFilesChange: add opens the file picker, and the files
-  picked, pasted or dropped on the composer are held as an attachment list between the text and the
-  row until Send hands them to onSend, which now hears them; Send is open with files alone, and files
-  dragged over the box ring its edge.
-- Call tile: color, the tile's ground in the person's kind color at 25 percent, and speaking, a ring
-  3 wide in good inside its edge (words.speaking, callTile.speaking).
-- Markdown view: mentions, each @handle of the people given drawn as a chip on primary/12, the
-  reader's own on warning/20, a button with onOpen.
-- Rail: a parent the active entry moves to or into after the rail is drawn unfolds, and a parent
-  that is itself the active entry starts unfolded.
-- Agenda, repeat field and series scope dialog, new in preview: several days' events as one list under
-  heads that stay at the top; how an event repeats, as a ready rule named from its first day or a
-  custom one, with its end and the rule said under it; and the question a change to a repeating
-  event asks, this event, this and the following ones, or all of them.
+- Call stage: it has the dark scheme in either scheme, as a field that the resolver reads (scheme
+  dark). Thus its paints resolve in dark under both, and a renderer draws its tiles and bar with the
+  paints of dark.
+
+  The least width of a column is now a size (160). The bar keeps its own height, and 12 under the
+  last row, not 80. Its corners are square in cells, which round only an edge. A filled stage gets
+  the focus, and the keys scroll it (words.label, callStage.label).
+- Schema: a part may have a scheme (scheme). Its paints resolve in that scheme under both schemes.
+- Message composer: attach is new, with files and onFilesChange. add opens the file picker. Files
+  that are picked, pasted or dropped on the composer are held as an attachment list between the text
+  and the row. Send then gives them to onSend, which now gets them. Send is open with files alone.
+  Files that are dragged over the box draw a ring on its edge.
+- Call tile: color is the ground of the tile in the kind color of the person at 25 percent. speaking
+  is a ring 3 wide in good inside its edge (words.speaking, callTile.speaking).
+- Markdown view: mentions is new. Each @handle of the given people is drawn as a chip on primary/12,
+  and the reader's own on warning/20. With onOpen, the chip is a button.
+- Rail: after the rail is drawn, a parent unfolds when the active entry moves to it or into it. A
+  parent that is itself the active entry starts unfolded.
+- Agenda, repeat field and series scope dialog, new in preview. The agenda shows the events of
+  several days as one list, under heads that stay at the top. The repeat field gives how an event
+  repeats: a ready rule named from its first day, or a custom one, with its end and the rule in
+  words under it. The series scope dialog asks what a change to a repeating event is for: this
+  event, this and the following ones, or all of them.
 
 ## 0.38.1
 
-- Call stage, new in preview: a call's tiles in two, three or four columns by how many are on the
-  call, on its dark ground wearing the dark scheme in either, the call bar floating over its foot.
-- Status line: a fact with no room left drops out of sight whole, from the end, rather than the last
-  being cut at the strip's edge.
+- Call stage, new in preview: the tiles of a call, in two, three or four columns by how many are on
+  the call. They are on its dark ground, with the dark scheme in either scheme. The call bar floats
+  over its foot.
+- Status line: a fact with no room left is now left out whole, from the end. Before, the last fact
+  was cut at the edge of the strip.
 
 ## 0.38.0
 
-- Breaking: the camera wall's states gain asleep, so a renderer or app that names every state names
-  it too.
-- Line badge, departure board and service notice, new in preview: a transit line's code in its color
-  (a theme's hue, or the line's own color and ink);
-  a station's departures with their times, lines, statuses, tracks and stops under a head with the
-  clock; and a notice of an incident, work under way or planned work, unfolding into the lines and
-  stations it may touch.
-- Camera wall: each camera's facts (its battery, signal, how far behind live) as chips at its tile's
-  foot, and the asleep state: a camera resting its battery shows its last picture under a button that
-  wakes it (onWake, words.asleep and words.wake).
-- Camera wall: a player in a tile's picture leaves out its own controls, since the tile names and
-  states the feed itself.
+- Breaking: the states of the camera wall gained asleep, so a renderer or app that names every state
+  must name it too.
+- Line badge, departure board and service notice, new in preview. The line badge shows the code of a
+  transit line in its color (a hue of the theme, or the line's own color and ink). The departure
+  board shows the departures of a station under a head with the clock, with their times, lines,
+  statuses, tracks and stops. The service notice tells about an incident, work in progress or
+  planned work, and unfolds into the lines and stations that it may touch.
+- Camera wall: the facts of each camera (its battery, signal, how far behind live) are chips at the
+  foot of its tile. The asleep state is new. A camera that rests its battery shows its last picture
+  under a button that wakes it (onWake, words.asleep and words.wake).
+- Camera wall: a player in the picture of a tile leaves out its own controls, because the tile gives
+  the name and state of the feed itself.
 
 ## 0.37.7
 
-- No change to the contract: sokkel-ui's tour draws a step without a target in the middle of the page,
-  as the tour's spec already says, and its examples gain the camera watch.
+- The contract did not change. sokkel-ui's tour draws a step without a target in the middle of the
+  page, as the spec of the tour already says. Its examples gained the camera watch.
 
 ## 0.37.6
 
-- Meter, rating, tags field and notification inbox: sokkel-tui builds them (as of e14b359), and each
-  says how it is drawn in cells, from sokkel-tui's reading of them.
+- Meter, rating, tags field and notification inbox: sokkel-tui builds them (as of e14b359). Each
+  spec says how the part is drawn in cells, from sokkel-tui's reading.
 - Glyphs: the star, bell and bell-off icons, with their Nerd Font codicons, and the star-empty glyph.
-- Tags field: the frame's refused (critical/80 edge) and disabled (disabled-opacity) paints, and the
-  option piece: a suggestion on the hover ground while marked or under the pointer, with the hover and
-  marked states. The suggestions and their options stand on popover. `full` is a plural: Up to 1 tag.
-  A warning issue paints nothing on the frame; the issue mark says it.
+- Tags field: the frame has paints for refused (critical/80 edge) and disabled (disabled-opacity).
+  The option piece is new: a suggestion is on the hover ground while it is marked or the pointer is
+  over it, with the hover and marked states. The suggestions and their options stand on popover.
+  `full` is a plural: Up to 1 tag. A warning issue paints nothing on the frame, and the issue mark
+  shows it.
 - Chip: also stands on field, as in a tags field.
-- Notification inbox: a notice stands on popover; pressing a notice leaves the inbox open.
-- Chip: the remove button is drawn in the chip's ink (`inherit`). Paints: a piece whose ink is
-  `inherit` in a part with variants is also keyed by each variant (`chip.good.rest.remove`), laid over
-  that variant at rest and in each state it paints (`chip.good.selected+hover.remove`), with `solid` (and `solidOn`) for its own opacity folded in, so a renderer that
-  cannot blend draws the remove button in each tone. No paint already resolved changes but the
-  remove's base keys, which gain the ink.
+- Notification inbox: a notice stands on popover. When the reader presses a notice, the inbox stays
+  open.
+- Chip: the remove button is drawn in the ink of the chip (`inherit`).
+
+  Paints: in a part with variants, a piece whose ink is `inherit` also has a key for each variant
+  (`chip.good.rest.remove`). It is laid over that variant at rest and in each state that it paints
+  (`chip.good.selected+hover.remove`). `solid` (and `solidOn`) has its own opacity folded in. Thus a
+  renderer that cannot blend draws the remove button in each tone. No paint that was already
+  resolved changes, except the base keys of the remove, which gained the ink.
 
 ## 0.37.5
 
-- Every part in preview is now stable, its sizes and paints checked against sokkel-ui: the map
-  compass, coordinates, follow, go-to and ruler; the track, coverage, link and zone layers, the
-  freshness dot, track glyph, card and roster; the playback timeline, task card, message composer,
-  status wall and alert ticker; the detection overlay, video follow, camera wall, detection timeline,
-  detection gallery, picture zones and camera control; the color field, tags field, meter, rating,
-  tour and notification inbox.
-- Medium text is 450, as sokkel-ui draws it: the detection overlay's tag, the video follow's name,
-  the camera wall's state and name, the picture zones' name, the detection timeline's Alerts lane,
-  the detection gallery's confidence, the meter's critical value and the notification inbox's unread
-  title. The detection gallery's name is text.badge and the meter's label text.action.
+- Every part in preview is now stable, with its sizes and paints checked against sokkel-ui.
+
+  These are the map compass, coordinates, follow, go-to and ruler. The track, coverage, link and
+  zone layers. The freshness dot, and the track glyph, card and roster. The playback timeline, task
+  card, message composer, status wall and alert ticker.
+
+  Also the detection overlay, video follow, camera wall, detection timeline, detection gallery,
+  picture zones and camera control. The color field, tags field, meter, rating, tour and
+  notification inbox.
+- Medium text is 450, as sokkel-ui draws it.
+
+  This is the tag of the detection overlay, the name of the video follow, the state and name of the
+  camera wall, and the name of the picture zones. It is also the Alerts lane of the detection
+  timeline, the confidence of the detection gallery, the critical value of the meter and the unread
+  title of the notification inbox. The name of the detection gallery is text.badge, and the label of
+  the meter is text.action.
 - Focus: the color field, rating, notification inbox, detection overlay, camera wall, detection
-  gallery, picture zones and camera control ring a focused control in ring/50 at the focus ring's
-  width.
-- Tour: the spotlight is ringed 2 in primary (it was an edge). Detection timeline: the container's
-  gap is 12 across, between a lane's name and its track, the lanes 4 apart down. Video follow: the
-  banner pads 8 at its start and 2 at its end.
+  gallery, picture zones and camera control draw a ring on a focused control. The ring is in ring/50
+  at the width of the focus ring.
+- Tour: the spotlight has a ring 2 wide in primary (it was an edge). Detection timeline: the gap of
+  the container is 12 across, between the name of a lane and its track, and the lanes are 4 apart
+  down. Video follow: the banner pads 8 at its start and 2 at its end.
 
 ## 0.37.4
 
-- Markdown view: measureAlign (start, center): centered, the prose stands in a reading column in the
-  middle of the pane and a table grows past it to the pane's width; code in a table cell stays on one
-  line.
+- Markdown view: measureAlign (start, center) is new. When it is centered, the prose stands in a
+  reading column in the middle of the pane, and a table grows past it to the width of the pane. Code
+  in a table cell stays on one line.
 
 ## 0.37.3
 
-- No change to the contract: sokkel-ui's shell focuses a new page's heading without scrolling to
-  it, which no part spec covers.
+- The contract did not change. sokkel-ui's shell gives the focus to the heading of a new page
+  without scrolling to it. No part spec covers this.
 
 ## 0.37.2
 
-- Detection overlay: new, in preview. What a finder sees in a video, drawn over the picture: each
-  detection's box, corner brackets or marker with its tag, in its affiliation's track color, moving
-  with the video, with an optional trail and a selection the rest step back from.
-- Video follow: new, in preview. Keeps a video's view on one detection, coming in on the part of
-  the picture around it, with a banner that says what is followed, or that it is lost, and lets it go.
-- Camera wall: new, in preview. Cameras side by side, each with its name, state, detection count
-  and an alert ring, the focused one first and two tiles across.
-- Detection timeline: new, in preview. Where things were seen over a video: alerts on a lane of
-  their own, a lane per label, a playhead, and presses that seek.
-- Detection gallery: new, in preview. Each sighting as a tile cropped from its frame around what
-  was found, with its confidence, label, place and time, a preview on hover and an alert ring.
-- Picture zones: new, in preview. Regions and tripwire lines over a picture, picked with a press,
-  reshaped by their corners and drawn anew point by point.
-- Camera control: new, in preview. A pan, tilt and zoom pad that acts while held, a home button, and
-  the camera's presets.
-- Color field: new, in preview. A color typed as hex or rgb() or picked from an area of saturation
-  and brightness, a hue strip and swatches, kept as #rrggbb.
-- Tags field: new, in preview. Several short values as chips in one field, added with Enter or a
-  comma, with suggestions, a max, and duplicates refused.
-- Meter: new, in preview. How much of something there is on a scale, its bar good, warning or
-  critical against its bounds.
-- Rating: new, in preview. A rating in stars, chosen as a radio group or shown filled to a fraction.
-- Tour: new, in preview. A guided tour of a page, a step at a time beside the part each is about,
-  cut out of a dimmed page.
-- Notification inbox: new, in preview. A bell that counts the unread and opens the list of
-  notices, with Mark all as read.
-- Rail: an entry with onSelect in place of href is a press: a button with the entry's face,
-  pressed while active, changing no address.
+- Detection overlay: new, in preview. It draws, over the picture, what a finder sees in a video.
+  Each detection has a box, corner brackets or a marker with its tag, in the track color of its
+  affiliation. It moves with the video, and can have a trail. When one is selected, the rest step
+  back.
+- Video follow: new, in preview. It keeps the view of a video on one detection, and zooms in on the
+  part of the picture around it. A banner says what is followed, or that it is lost, and stops the
+  follow.
+- Camera wall: new, in preview. Cameras are side by side, each with its name, state, detection count
+  and an alert ring. The focused one is first and two tiles across.
+- Detection timeline: new, in preview. It shows where things were seen over a video. Alerts are on a
+  lane of their own, and each label has a lane. It has a playhead, and a press seeks.
+- Detection gallery: new, in preview. Each sighting is a tile cropped from its frame around what was
+  found. The tile has its confidence, label, place and time, a preview on hover and an alert ring.
+- Picture zones: new, in preview. They are regions and tripwire lines over a picture. The reader
+  picks them with a press, reshapes them by their corners and draws new ones point by point.
+- Camera control: new, in preview. It has a pan, tilt and zoom pad that acts while it is held, a
+  home button, and the presets of the camera.
+- Color field: new, in preview. The reader types a color as hex or rgb(), or picks it from an area
+  of saturation and brightness, a hue strip and swatches. It is kept as #rrggbb.
+- Tags field: new, in preview. It holds several short values as chips in one field. Enter or a comma
+  adds a value. It has suggestions and a max, and refuses duplicates.
+- Meter: new, in preview. It shows how much of something there is on a scale. Its bar is good,
+  warning or critical against its bounds.
+- Rating: new, in preview. It is a rating in stars. The reader selects it as a radio group, or it is
+  shown filled to a fraction.
+- Tour: new, in preview. It is a guided tour of a page, one step at a time. Each step is beside the
+  part that it is about, which is cut out of a dimmed page.
+- Notification inbox: new, in preview. A bell shows the count of the unread notices and opens the
+  list of notices, with Mark all as read.
+- Rail: an entry with onSelect in place of href is a press. It is a button with the face of the
+  entry, pressed while active, and it changes no address.
 - Shell: paletteWidth (sm, md, lg) passes a width to its command palette, sm by default.
 
 ## 0.37.1
 
-- No change to the contract: sokkel-ui's Tree fades a row's words under its actions button with
-  one mask rule, and its size budgets hold 0.37.0's parts, which no part spec covers.
+- The contract did not change. sokkel-ui's Tree fades the words of a row under its actions button
+  with one mask rule, and its size budgets hold the parts of 0.37.0. No part spec covers this.
 
 ## 0.37.0
 
-- Markdown tree: `\[...\]` is display math only on lines of its own; inside a sentence `\[` and `\]`
-  are escaped brackets and read as words, where they read as inline math before (fixture
+- Markdown tree: `\[...\]` is display math only on lines of its own. Inside a sentence, `\[` and
+  `\]` are now escaped brackets and read as words, where they read as inline math before (fixture
   `math-brackets`). `\(...\)` stays inline math.
-- Chip: a menu item may have `href`, which makes it a link in the menu (an anchor, so a modified or
-  middle click opens it in a new tab) in place of `onSelect`.
+- Chip: a menu item may have `href` in place of `onSelect`. The item is then a link in the menu (an
+  anchor, so a modified or middle click opens it in a new tab).
 
 ## 0.36.0
 
-- Rail: with `trafficLights`, the expanded head holds only its end control beside the window's
-  buttons, and the mark and the name stand in a row just below it at the rail's full width, where
-  the collapsed rail's mark already stood; a long name is no longer cut short there.
+- Rail: with `trafficLights`, the expanded head holds only its end control beside the buttons of the
+  window. The mark and the name stand in a row just below it, at the full width of the rail. The
+  mark of the collapsed rail already stood there. A long name is no longer cut there.
 
 ## 0.35.0
 
-- No change to the contract: sokkel-ui's `styles.css` leaves out the primitives no part draws, and
-  its EditPreview pane variant shows one pane at a time on a phone; no part spec covers either.
+- The contract did not change. sokkel-ui's `styles.css` leaves out the primitives that no part
+  draws. Its EditPreview pane variant shows one pane at a time on a phone. No part spec covers
+  either.
 
 ## 0.34.9
 
-- No change to the contract: sokkel-ui's GraphCanvas keeps a dragged box where it was let go until
-  the app moves it, which no part spec covers.
+- The contract did not change. sokkel-ui's GraphCanvas keeps a dragged box where the reader released
+  it, until the app moves it. No part spec covers this.
 
 ## 0.34.8
 
-- Markdown tree: `\[...\]` on lines of their own inside a quote or callout is display math, and
-  inline math over several lines of a quote leaves the quote's markers out (fixture `math-quotes`).
-  A `$` inside an autolink or a raw HTML tag is never math and is left as written. A tag, and a
+- Markdown tree: `\[...\]` on lines of its own inside a quote or callout is display math. Inline
+  math over several lines of a quote leaves out the markers of the quote (fixture `math-quotes`). A
+  `$` inside an autolink or a raw HTML tag is never math, and is left as written. A tag, and a
   frontmatter key, reads letters with their combining marks, so `#हिंदी` is one tag (fixture
   `tags-marks`).
 
 ## 0.34.7
 
-- No change to the contract: sokkel-ui's Tree puts the ellipsis of a middle cut right before
-  the tail, with no gap, which no part spec covers.
+- The contract did not change. sokkel-ui's Tree puts the ellipsis of a middle cut right before the
+  tail, with no gap. No part spec covers this.
 
 ## 0.34.6
 
-- No change to the contract: sokkel-ui's Tree cuts a long label at its end in a row too narrow to
-  keep its whole tail beside its head, which no part spec covers.
+- The contract did not change. If a row is too narrow to keep the whole tail of a long label beside
+  its head, sokkel-ui's Tree cuts the label at its end. No part spec covers this.
 
 ## 0.34.5
 
-- No change to the contract: sokkel-ui's Tree cuts a long label in the middle of a narrow row
-  without losing its head, which no part spec covers.
+- The contract did not change. sokkel-ui's Tree cuts a long label in the middle of a narrow row and
+  does not lose its head. No part spec covers this.
 
 ## 0.34.4
 
-- Renderers: sokkel-egui on contract 0.34.3 as of cac5a03. `tree-select` as of 2959f94: a label cut
-  short gives its whole text on hover. `rail` as of 0bec480: `collapseWith` mark, with no link home
-  since it has no markHref. Its code face draws 450 at 500, as specified.
+- Renderers: sokkel-egui is on contract 0.34.3 as of cac5a03. `tree-select` as of 2959f94: a label
+  that is cut gives its whole text on hover. `rail` as of 0bec480: `collapseWith` mark, with no link
+  home because it has no markHref. Its code face draws 450 at 500, as specified.
 
 ## 0.34.3
 
-- Renderers: sokkel-egui as of 435c0f2 draws the lighter weights, every weight above a role's
-  read from `font-weight-medium`, `-semibold` and `-bold`; `rail`'s count weight drift is closed.
-- tree-select: a row's label cut short gives its whole text, and a search result's trail, as its
-  title on hover; one that fits gives none.
+- Renderers: sokkel-egui as of 435c0f2 draws the lighter weights. It reads every weight above that
+  of a role from `font-weight-medium`, `-semibold` and `-bold`. The count weight drift of `rail` was
+  closed.
+- tree-select: a row's label that is cut gives its whole text, and the trail of a search result, as
+  its title on hover. A label that fits gives none.
 
 ## 0.34.2
 
-- rail: `collapseWith`, `button` (the default, as before) or `mark`. With `mark` the mark's tile is
-  the one toggle: it collapses an expanded rail, showing the collapse icon under the pointer, and the
-  control at the head's end is gone; the name alone leads home with markHref. In the drawer, and with
-  no mark, the head keeps its control.
+- rail: `collapseWith` is `button` (the default, as before) or `mark`. With `mark`, the tile of the
+  mark is the one toggle. It collapses an expanded rail, and shows the collapse icon under the
+  pointer. The control at the end of the head is gone, and with markHref only the name leads home.
+  In the drawer, and with no mark, the head keeps its control.
 
 ## 0.34.1
 
-- foundations: text is one weight step lighter. The medium, semibold and bold weights are 450, 500
-  and 600, and every text role and `table-head-weight` moved with them (500 to 450, 600 to 500, 700
-  to 600), as `text` and `textSizes` give them. Every part's paints
-  and words that name a weight say the new one. The code face, which is not variable, draws 450 at
-  500.
-- foundations: each theme's and scheme's `numbers` in `tokens.resolved.json` names the weight scale,
-  `font-weight-medium`, `font-weight-semibold` and `font-weight-bold` (450, 500 and 600), so a renderer
-  that writes a weight outside a text role reads it by name and follows a later step.
+- foundations: text is now one weight step lighter. The medium, semibold and bold weights are 450,
+  500 and 600. Every text role and `table-head-weight` moved with them (500 to 450, 600 to 500, 700
+  to 600), as `text` and `textSizes` give them. The paints and words of every part that name a
+  weight say the new one. The code face, which is not variable, draws 450 at 500.
+- foundations: the `numbers` of each theme and scheme in `tokens.resolved.json` now names the weight
+  scale: `font-weight-medium`, `font-weight-semibold` and `font-weight-bold` (450, 500 and 600).
+  Thus a renderer that writes a weight outside a text role reads it by name, and follows a later
+  step.
 
-- Renderers: sokkel-egui as of ebeb584: `status-line`'s last fact alone gives way and `side-panel`'s
-  tabs stand as icons when the labels do not fit, both still partial. It also draws the default text
-  size from 768 up (as of 3eedf2d) and a map's dark scheme over a dark basemap (as of ec59998), which
-  have no renderer field of their own.
+- Renderers: sokkel-egui as of ebeb584: only the last fact of `status-line` yields, and the tabs of
+  `side-panel` stand as icons when the labels do not fit. Both are still partial. It also draws the
+  default text size from 768 up (as of 3eedf2d), and the dark scheme of a map over a dark basemap
+  (as of ec59998). These two have no renderer field of their own.
 
 ## 0.34.0
 
-- foundations (breaking): the text sizes are `small`, `normal`, `large` and `larger` (body text 13,
-  14, 15 and 16 px), and `normal` is the default; they were `smaller`, `small`, `regular` and
-  `large`. `large` is the theme's own sizes, which `text` and a part's sizes give. The messages
-  `appearanceCommand.smaller` and `themePicker.smaller` are gone; `.normal` and `.larger` are new.
-- foundations: `tokens.resolved.json` gives each theme and scheme its text roles at every text size,
-  as `textSizes.<level>.<role>` beside `text` (which stays the theme's own sizes): size, line height,
-  weight and tracking, so a renderer draws the default level, or any other, without working out which
-  step a role names.
+- foundations (breaking): the text sizes are now `small`, `normal`, `large` and `larger` (body text
+  13, 14, 15 and 16 px), and `normal` is the default. They were `smaller`, `small`, `regular` and
+  `large`. `large` is the theme's own sizes, which `text` and the sizes of a part give. The messages
+  `appearanceCommand.smaller` and `themePicker.smaller` are gone, and `.normal` and `.larger` are
+  new.
+- foundations: `tokens.resolved.json` gives each theme and scheme its text roles at every text size:
+  size, line height, weight and tracking. They are `textSizes.<level>.<role>`, beside `text` (which
+  stays the theme's own sizes). Thus a renderer draws the default level, or any other, and does not
+  have to find which step a role names.
 
 ## 0.33.6
 
-- foundations: the default text size is small (14px body text) from the md breakpoint up, under
-  `default.textSize` in `tokens.resolved.json`; phones keep the theme's own sizes, and a part's sizes
-  are still given at the theme's own scale.
+- foundations: from the md breakpoint up, the default text size is small (14px body text), under
+  `default.textSize` in `tokens.resolved.json`. Phones keep the theme's own sizes. The sizes of a
+  part are still given at the theme's own scale.
 
-- Maps: over a dark basemap in the light scheme a map wears the dark scheme, in the page's theme, so
-  its layers, labels, chips, legend and controls take the dark set's paints (README, A map's scheme).
+- Maps: over a dark basemap in the light scheme, a map has the dark scheme, in the theme of the
+  page. Thus its layers, labels, chips, legend and controls take the paints of the dark set (README,
+  A map's scheme).
 
-- side-panel: when the tabs' labels do not fit the head beside the toggle and every tab has an icon,
-  each tab stands as its icon, named by its label in a tooltip; tabs without icons scroll. A tab never
-  runs under the toggle.
-- status-line: each fact keeps its whole width but the last, which alone gives way.
-- status-wall, alert-ticker and kiosk say what they already did: the series is inset by 1 from the
-  tile's foot and top, the ticker also holds still with an interval of 0 or less, and the kiosk's
-  padding sits on an inner column that grows to the frame's height.
+- side-panel: the labels of the tabs may not fit the head beside the toggle. If every tab then has
+  an icon, each tab stands as its icon, named by its label in a tooltip. Tabs without icons scroll.
+  A tab never runs under the toggle.
+- status-line: each fact keeps its whole width, except the last. Only the last yields.
+- status-wall, alert-ticker and kiosk now say what they already did. The series is inset by 1 from
+  the foot and top of the tile. The ticker also stops with an interval of 0 or less. The padding of
+  the kiosk is on an inner column that grows to the height of the frame.
 
-- foundations: a text size beside the density. `index.json` lists `textSizes` (smaller, small,
-  regular, large), and `tokens.resolved.json` gives each level's steps of the text scale as `textSize`
-  (size over line height in px; body text 13, 14, 15 or 16) with its default under `default.textSize`.
-  Regular is the theme's own sizes. A role takes the step it names at whichever level; a level answers
-  from the md breakpoint up, and a phone keeps regular. Spacing and control heights stay with the
-  density.
+- foundations: there is now a text size beside the density. `index.json` lists `textSizes` (smaller,
+  small, regular, large). `tokens.resolved.json` gives the steps of the text scale for each level as
+  `textSize` (size over line height in px; body text 13, 14, 15 or 16), with its default under
+  `default.textSize`. Regular is the theme's own sizes.
+
+  A role takes the step that it names at whichever level. A level applies from the md breakpoint up,
+  and a phone keeps regular. Spacing and control heights stay with the density.
 - shell: Settings › Appearance offers the text size beside the theme and the density.
-- markdown tree: a `%% comment %%` is dropped as an HTML comment is, inline or over several lines;
-  one inside code, written escaped (`\%%`) or left open stays words. `percent-comments` holds it.
+- markdown tree: a `%% comment %%` is dropped as an HTML comment is, inline or over several lines.
+  One that is inside code, written escaped (`\%%`) or left open stays words. The fixture is
+  `percent-comments`.
 - markdown-view: a diagram's pie slices and xychart bars and lines take `chart-1` to `chart-5`, in
   order.
-- shell: the heading a route change focuses shows no focus ring when the reader last pressed the
-  pointer rather than a key.
-- tree-select: a branch is a node given a list of children, even an empty one, or marked as having
-  some to load; a leaf has neither. An open branch with nothing in it shows `emptyRow`, saying
-  `words.emptyBranch` (`treeSelect.emptyBranch`, Empty).
+- shell: the heading that a route change focuses shows no focus ring when the reader last used the
+  pointer and not a key.
+- tree-select: a branch is a node that is given a list of children, even an empty one, or is marked
+  as having some to load. A leaf has neither. An open branch with nothing in it shows `emptyRow`,
+  with `words.emptyBranch` (`treeSelect.emptyBranch`, Empty).
 
 ## 0.33.5
 
-- A part or pattern's `status` is `stable` or `preview`. A preview part is new in its round and
-  specified in full, as it landed, but its sizes, paints and layout may still move: sokkel-ui checks
-  its words, messages, options, keys and routes only, and the other renderers may wait before porting
-  it. Preview now: `track-layer`, `track-glyph`, `track-card`, `track-roster`, `task-card`,
-  `freshness`, `playback-timeline`, `zone-layer`, `coverage-layer`, `link-layer`, `map-ruler`,
-  `map-coordinates`, `map-go-to`, `map-follow`, `map-compass`, `status-wall`, `alert-ticker` and the
-  pattern `kiosk`.
-- Map layers are specified by meaning, not by their drawing constants. Out of `layout`:
-  `coverage-layer`'s `coneFill`, `coneFade` and `sweepEdge`; `link-layer`'s `greatCircleStep`,
-  `arcHeight`, `arcSteps`, `flowWidth` and `flowLine`; `zone-layer`'s `glowWidth` and `glowBlur`;
-  `track-layer`'s `rippleWidth` and `step`. The anatomy of the cone, sweep, line, arc, flow, glow,
-  halo, ripple, pulse and trail says what each shows, its periods and trails kept, without the shader's
-  fractions and exponents.
-- markdown tree: an escaped `\[[`, `\![[` and `\#` read as the words they are, never a `wikiLink`,
-  an `embed` or a `tag`, as an escaped `\=` already never opened a `highlight`; `escapes` holds them
-  at a paragraph's start, in a quote and in a list.
+- The `status` of a part or pattern is `stable` or `preview`. A preview part is new in its round and
+  is specified in full, as it landed. Its sizes, paints and layout may still move. sokkel-ui checks
+  only its words, messages, options, keys and routes, and the other renderers may wait before they
+  port it.
+
+  Preview now: `track-layer`, `track-glyph`, `track-card`, `track-roster`, `task-card`, `freshness`,
+  `playback-timeline`, `zone-layer`, `coverage-layer`, `link-layer`, `map-ruler`, `map-coordinates`,
+  `map-go-to`, `map-follow`, `map-compass`, `status-wall`, `alert-ticker` and the pattern `kiosk`.
+- Map layers are now specified by meaning, not by their drawing constants.
+
+  These are out of `layout`: `coneFill`, `coneFade` and `sweepEdge` of `coverage-layer`;
+  `greatCircleStep`, `arcHeight`, `arcSteps`, `flowWidth` and `flowLine` of `link-layer`;
+  `glowWidth` and `glowBlur` of `zone-layer`; `rippleWidth` and `step` of `track-layer`.
+
+  The anatomy of the cone, sweep, line, arc, flow, glow, halo, ripple, pulse and trail says what
+  each shows. It keeps their periods and trails, and leaves out the fractions and exponents of the
+  shader.
+- markdown tree: an escaped `\[[`, `\![[` and `\#` read as the words that they are, never as a
+  `wikiLink`, an `embed` or a `tag`. In the same way, an escaped `\=` already never opened a
+  `highlight`. The fixture `escapes` has them at the start of a paragraph, in a quote and in a list.
 
 ## 0.33.4
 
-- markdown-view: `links` takes `href(target, heading)`, the address a `[[link]]` and an embed's framed
-  link carry; a plain press still follows it through `onOpen`, and a press with a modifier key or the
-  middle button is the browser's. Without it, or when it returns nothing, a link carries `#`.
-- markdown-view: a diagram is drawn whole, shrunk to fit its frame's width at any width, where it
-  shrank only until its labels reached `text.2xs` and then scrolled. In the window it keeps that
-  floor and pans where the window is narrower.
+- markdown-view: `links` takes `href(target, heading)`, the address of a `[[link]]` and of the
+  framed link of an embed. A plain press still follows the link through `onOpen`. A press with a
+  modifier key or the middle button is the browser's. Without `href(target, heading)`, or when it
+  returns nothing, a link has `#`.
+- markdown-view: a diagram is now drawn whole, and shrinks to fit the width of its frame at any
+  width. Before, it shrank only until its labels reached `text.2xs`, and then scrolled. In the
+  window, it keeps that floor, and pans where the window is narrower.
 
 ## 0.33.3
 
-- `status-wall` (a wall of data sources for a screen across a room, each tile a status with its
-  figure, detail, freshness and readings over time), `alert-ticker` (the latest alerts in one strip,
-  one at a time) and the pattern `kiosk` (a wall or kiosk view's frame with no rail and no top bar),
-  as sokkel-ui draws them at f0e8943.
-- `track-layer` moves a track with a speed and a heading on between reports (`motion`, settling onto
-  each report and never moving back), draws it over a glow, breathes a halo round the selected track,
-  ripples a new one, pulses a hostile one, fades its trail along its length with a head that runs on,
-  and scales it with the zoom; each holds still under reduced motion. `satellite` is a kind of track
-  in `track-layer`, `track-glyph` (with its outline) and `track-card`, as sokkel-ui draws it at 67997fe.
-- `coverage-layer` takes `sweep` (a turning beam with a phosphor trail), `link-layer` takes `arc` (links
-  lifted into arcs) and `flow` with a per-link `rate` (light running along each link, faster and
-  brighter the busier), and `zone-layer` takes `glow`. Each holds still under reduced motion.
-- `map-coordinates` takes `formatPosition` and `map-go-to` takes `parse`, so an app writes and reads
-  positions in a reference system the map does not know (MGRS). `track-layer` takes `bands`, colors by
-  band name, painted in place of the affiliation's.
-- Corrections from sokkel-ui's checks: `track-card`'s name and `task-card`'s title are `text.sm` at 500;
-  `track-roster`'s arrows move the active row and Enter picks it, as the table's do; a zone's label
-  yields to a track's label, and a link's chip to both.
-- Tracking, as sokkel-ui draws it at b05ad7e: the map overlays `zone-layer`, `coverage-layer` and
-  `link-layer`; the core parts `track-glyph`, `freshness`, `track-card`, `track-roster`, `task-card` and
-  `playback-timeline`; the theme `darkroom` (red ink on near-black for red-lit rooms). `map-ruler`,
-  `map-compass` and `map-follow` corrected: radiusMax 12, the outline button's dark edge, and
-  `text.badge` for their chips and banner. The pin on sokkel-ui moves to b05ad7e.
-- Maps for tracking, specified as sokkel-ui-maps draws them (982188f): `track-layer` (heading-turned
-  symbols per kind, affiliation colors `track-friend`, `track-hostile`, `track-neutral`,
-  `track-unknown`, `track-pending`, fading trails, labels, the selection ring, clustering), `map-ruler`,
-  `map-coordinates`, `map-go-to`, `map-follow` and `map-compass`. The pin on sokkel-ui moves to
-  982188f for the tokens and words.
+- These are specified as sokkel-ui draws them at f0e8943. `status-wall` is a wall of data sources
+  for a screen across a room. Each tile is a status with its figure, detail, freshness and readings
+  over time. `alert-ticker` is the latest alerts in one strip, one at a time. The pattern `kiosk` is
+  the frame of a wall or kiosk view, with no rail and no top bar.
+- `track-layer` moves a track with a speed and a heading between reports (`motion`). The track
+  settles onto each report and never moves back. It is drawn over a glow. A halo breathes round the
+  selected track, a new one ripples, and a hostile one pulses.
+
+  Its trail fades along its length, with a head that runs on. The track scales with the zoom. Each
+  effect stops with reduced motion. `satellite` is a kind of track in `track-layer`, `track-glyph`
+  (with its outline) and `track-card`, as sokkel-ui draws it at 67997fe.
+- `coverage-layer` takes `sweep` (a turning beam with a phosphor trail). `link-layer` takes `arc`
+  (links lifted into arcs) and `flow` with a `rate` for each link. `flow` is light that runs along
+  each link, faster and brighter when the link is busier. `zone-layer` takes `glow`. Each stops with
+  reduced motion.
+- `map-coordinates` takes `formatPosition`, and `map-go-to` takes `parse`. Thus an app writes and
+  reads positions in a reference system that the map does not know (MGRS). `track-layer` takes
+  `bands`, colors by band name, painted in place of the color of the affiliation.
+- Corrections from sokkel-ui's checks: the name of `track-card` and the title of `task-card` are
+  `text.sm` at 500. The arrows of `track-roster` move the active row and Enter picks it, as in the
+  table. The label of a zone yields to the label of a track, and the chip of a link yields to both.
+- Tracking, as sokkel-ui draws it at b05ad7e. New are the map overlays `zone-layer`,
+  `coverage-layer` and `link-layer`, and the core parts `track-glyph`, `freshness`, `track-card`,
+  `track-roster`, `task-card` and `playback-timeline`. The theme `darkroom` is new (red ink on
+  near-black for red-lit rooms).
+
+  `map-ruler`, `map-compass` and `map-follow` were corrected: radiusMax 12, the dark edge of the
+  outline button, and `text.badge` for their chips and banner. The pin on sokkel-ui moved to
+  b05ad7e.
+- Maps for tracking, specified as sokkel-ui-maps draws them (982188f): `track-layer`, `map-ruler`,
+  `map-coordinates`, `map-go-to`, `map-follow` and `map-compass`.
+
+  `track-layer` has heading-turned symbols for each kind, and the affiliation colors `track-friend`,
+  `track-hostile`, `track-neutral`, `track-unknown` and `track-pending`. It also has fading trails,
+  labels, the selection ring and clustering. The pin on sokkel-ui moved to 982188f for the tokens
+  and words.
 ## 0.33.2
 
-- call-tile: nothing in a tile is selectable, so a press, a double press or a drag on it never
-  highlights the name.
-- call-tile: a part of its own, as sokkel-ui's CallTile draws it: a 16:9 tile on terminal-foreground at
-  10 percent, video filling it or the picture centered at 16 percent of its width (64 to 160), the
-  name at its foot on terminal at 70 percent with the muted and raised-hand marks. Words `muted` and
-  `handRaised` (`callTile.muted`, `callTile.handRaised`). Four specimens. The pin on sokkel-ui moves
-  to b615777.
-- call-bar: the reactions open in the bar's own surface, a tray over its controls, rather than a
-  popover over the call: the floating bar grows upward, its corners half a control and its pad while
-  open. Its menus and the reactions' full list stand 12 above the bar (`menuOffset`, in place of
-  `popoverEdge`), cornered as the open bar is, the menus padded 8. `reactionsPopover` is gone; `tray`
-  holds the gap.
-- chip: a chosen hue chip's paints, as sokkel-ui draws them: its ink's wash at 20 percent, edged in
-  its ink.
-- Renderers: sokkel-egui as of abba973: `chip` built, a chosen hue from its resolved paints. As of
-  5532f68: `table` built, with the chosen look on labeled cards, the labeled list and the card grid,
-  and a range taken in the order drawn when grouped (group by group, folded groups left out), as
-  sokkel-ui's is.
+- call-tile: nothing in a tile can be selected as text. Thus a press, a double press or a drag on it
+  never highlights the name.
+- call-tile: it is now a part of its own, as sokkel-ui's CallTile draws it. It is a 16:9 tile on
+  terminal-foreground at 10 percent. Video fills it, or the picture is centered at 16 percent of its
+  width (64 to 160). The name is at its foot on terminal at 70 percent, with the muted and
+  raised-hand marks. Its words are `muted` and `handRaised` (`callTile.muted`,
+  `callTile.handRaised`).
+
+  It has four specimens. The pin on sokkel-ui moved to b615777.
+- call-bar: the reactions now open in the bar's own surface, a tray over its controls, and not in a
+  popover over the call. The floating bar grows upward. While it is open, its corners are half a
+  control and its pad.
+
+  Its menus and the full list of the reactions stand 12 above the bar (`menuOffset`, in place of
+  `popoverEdge`). They have the corners of the open bar, and the menus are padded 8.
+  `reactionsPopover` is gone, and `tray` has the gap.
+- chip: the paints of a selected hue chip are as sokkel-ui draws them: the wash of its ink at 20
+  percent, with an edge in its ink.
+- Renderers: sokkel-egui as of abba973: `chip` is built, with a selected hue from its resolved
+  paints. As of 5532f68: `table` is built, with the selected look on labeled cards, the labeled list
+  and the card grid. When the table is grouped, a range is taken in the order drawn (group by group,
+  without folded groups), as in sokkel-ui.
 
 ## 0.33.1
 
-- Renderers: sokkel-egui as of 84556df: `table`'s trees and its own loading and failed states built;
-  the table partial for Shift and Cmd/Ctrl selection and a tree's indent in the stacked and card views.
-- chip: a part of its own, specified as sokkel-ui draws it: tones (neutral, good, critical, warning,
-  info, outline, absent), hues (the chart palette's five and the kind colors), sizes default and
-  control, mono, an icon, a button (`onSelect`, a toggle with `selected`), a link (`href`, `external`),
-  a menu's trigger (`menu`, `menuAlign`) and a remove button (`onRemove`); no press reaches a row or
-  card around it. Words `remove` and `newTab` (`chip.remove`, `chip.newTab`). Six specimens.
-- Renderers: sokkel-egui as of 3ffb400: `description-list` built (`numeric` through tabular figures);
-  `table`'s editing, band heads and aggregates built and EntryGrid gone, the table partial for trees
-  and its own loading and failed states; every code-face use through its code font.
-- The markdown tree: a reader asked to keep positions places the nodes notes add (links, embeds,
-  tags, highlights) on what was written for each, and each text cut from another on its own words.
+- Renderers: sokkel-egui as of 84556df: the trees of `table`, and its own loading and failed states,
+  are built. The table is partial for Shift and Cmd/Ctrl selection, and for the indent of a tree in
+  the stacked and card views.
+- chip: it is now a part of its own, specified as sokkel-ui draws it.
+
+  It has tones (neutral, good, critical, warning, info, outline, absent), hues (the five of the
+  chart palette and the kind colors), the sizes default and control, mono, and an icon. It can be a
+  button (`onSelect`, a toggle with `selected`), a link (`href`, `external`) or the trigger of a
+  menu (`menu`, `menuAlign`). It can have a remove button (`onRemove`). No press reaches a row or
+  card around it.
+
+  Its words are `remove` and `newTab` (`chip.remove`, `chip.newTab`). It has six specimens.
+- Renderers: sokkel-egui as of 3ffb400: `description-list` is built (`numeric` through tabular
+  figures). The editing, band heads and aggregates of `table` are built, and EntryGrid is gone. The
+  table is partial for trees and for its own loading and failed states. Every use of the code face
+  goes through its code font.
+- The markdown tree: a reader that is asked to keep positions gives a position to the nodes that
+  notes add (links, embeds, tags, highlights). The position is that of what was written for each.
+  Each text that is cut from another has the position of its own words.
 - Renderers: sokkel-egui as of cb26531: `group-label`, `badge`, `stat`, `api-link`, `unfoldable`,
-  `choice-list`, `issue-count`, `server-menu`, `item-card` and `sortable-grid` built, and the prompt
-  pattern; `description-list` partial for `numeric` alone; `table` partial for EntryGrid and a band's
-  text gap.
-- stat: the trend sits 8 under the number in all, the column's gap of 4 and 4 more, as sokkel-ui draws it.
+  `choice-list`, `issue-count`, `server-menu`, `item-card` and `sortable-grid` are built, and the
+  prompt pattern too. `description-list` is partial for `numeric` alone. `table` is partial for
+  EntryGrid and the text gap of a band.
+- stat: the trend is 8 under the number in all: the 4 of the column's gap and 4 more, as sokkel-ui
+  draws it.
 
 ## 0.33.0
 
-- The markdown tree: an escaped `=` (`\=\=`) neither opens nor closes a highlight, and a
-  marker that is a word every object has (`[!constructor]`) leaves a quote (fixture `escapes`).
-- The markdown tree: a renderer draws no node's `data` from a tree it is given; frontmatter keys may
-  be in any script and up to four words (`created at`), a key written twice keeps its last value
-  (fixture `frontmatter-keys`).
-- The markdown tree: a highlight's words may run through inline nodes (`==a **b** c==`); the
-  frontmatter's `value` has `\n` line ends; five more fixtures (highlights across inline nodes, empty,
-  `...`-closed and unreadable frontmatter, and nesting: a callout in a list item, links and embeds in
-  table cells and headings, a callout title with a link and a highlight).
-- code-editor: the markdown language colors vault syntax with the colors it has: the frontmatter's
-  `---` lines as punctuation and its keys as properties, callout markers as keywords, `![[embeds]]`
-  as links, `==highlights==` as inserted, and HTML comments (over lines too) as comments.
-- Specimens for the parts specified since 2026-11-17 and for the markdown view: badge, stat,
-  description-list, unfoldable, choice-list, api-link, issue-count, server-menu, item-card,
-  sortable-grid, group-label (from its new stories), the prompt, the candlestick chart, and eight
-  markdown stories (140 full, 118 pair).
-- The markdown tree: a text is read once into a tree every renderer draws. `markdown/README.md`
-  says what it holds (mdast with `yaml` and its properties, `callout`, `calloutTitle`, `wikiLink`,
-  `embed`, `tag`, `highlight` and `part`; syntax only, the app's policy held as it is drawn),
-  `schema/markdown-tree.schema.json` its shape, and `markdown/fixtures/` nine texts and the trees
-  they read into, which `check.py` holds to the schema and every reader must match. markdown-view:
-  the option `tree`.
-- markdown-view: a new part, specified as it is in sokkel-ui a2afcc0: what is drawn for each kind of
-  node, the heading roles at the `message` and `document` scales (no new prose roles: headings take
-  the page's own), the five callout kinds' paints and the further markers drawn as each, titled and
-  folded callouts, the diagram frame, frontmatter (`hide`, `show`, `markdown`), comments never
-  drawn, `==highlights==`, `![[...]]` embeds, `resolveUrl`, and `live` and `highlight`, which
-  open-questions listed as unspecified. Its words are the callouts' titles (`markdown.*`).
+- The markdown tree: an escaped `=` (`\=\=`) neither opens nor closes a highlight. A marker that is
+  a word that every object has (`[!constructor]`) leaves a quote (fixture `escapes`).
+- The markdown tree: a renderer draws no `data` of a node from a tree that it is given. Frontmatter
+  keys may be in any script and have up to four words (`created at`). A key that is written twice
+  keeps its last value (fixture `frontmatter-keys`).
+- The markdown tree: the words of a highlight may run through inline nodes (`==a **b** c==`). The
+  `value` of the frontmatter has `\n` line ends.
+
+  There are five more fixtures: highlights across inline nodes, empty, `...`-closed and unreadable
+  frontmatter, and nesting. Nesting is a callout in a list item, links and embeds in table cells and
+  headings, and a callout title with a link and a highlight.
+- code-editor: the markdown language colors vault syntax with the colors that it has. The `---`
+  lines of the frontmatter are punctuation, and its keys are properties. Callout markers are
+  keywords, `![[embeds]]` are links, and `==highlights==` are inserted. HTML comments (over lines
+  too) are comments.
+- There are specimens for the parts specified since 2026-11-17 and for the markdown view: badge,
+  stat, description-list, unfoldable, choice-list, api-link, issue-count, server-menu, item-card,
+  sortable-grid and group-label (from its new stories). There are also specimens for the prompt, the
+  candlestick chart, and eight markdown stories (140 full, 118 pair).
+- The markdown tree: a text is read once into a tree that every renderer draws.
+
+  `markdown/README.md` says what the tree holds: mdast with `yaml` and its properties, `callout`,
+  `calloutTitle`, `wikiLink`, `embed`, `tag`, `highlight` and `part`. It holds syntax only, and the
+  app's policy applies when it is drawn. `schema/markdown-tree.schema.json` gives its shape.
+
+  `markdown/fixtures/` has nine texts and the trees that they read into. `check.py` holds these to
+  the schema, and every reader must match them. markdown-view: the option `tree`.
+- markdown-view: a new part, specified as it is in sokkel-ui a2afcc0.
+
+  It gives what is drawn for each kind of node, and the heading roles at the `message` and
+  `document` scales (no new prose roles: headings take those of the page). It gives the paints of
+  the five callout kinds, the further markers drawn as each, and titled and folded callouts. It
+  gives the diagram frame and frontmatter (`hide`, `show`, `markdown`).
+
+  Comments are never drawn. It also gives `==highlights==`, `![[...]]` embeds, `resolveUrl`, and
+  `live` and `highlight`, which open-questions listed as unspecified. Its words are the titles of
+  the callouts (`markdown.*`).
 
 ## 0.32.2
 
-- chart: the candlestick kind, specified as it landed in sokkel-ui: the options `ohlc` (open, high, low, close, volume, style candles or bars), `averages` and `zoom`; the pieces candleRise (`good`), candleFall (`critical`), volumeRise and volumeFall (each 45 percent into `card`); the anatomy candle, OHLC bar, volume bar and average; layout candleWidth (14) and averageWidth (1.25); words `open`, `close` and `average` (`chart.open`, `chart.close`, `chart.average`).
-- Renderers: sokkel-egui as of fc9d27e, compared with the staged parts' specs: `group-label` built;
-  `unfoldable`, `choice-list`, `api-link`, `issue-count`, `server-menu`, `badge`, `stat`,
-  `description-list`, `item-card` and `sortable-grid` partial, each gap in its drift; the table's
-  editing without `cellFocus`, a number editor, band heads or aggregates (`EntryGrid` still its own
-  widget); the prompt missing. egui-wide: no message ids yet, and the code face at a plain 13 regular
-  in places rather than `mono_font` at `mono_size`.
-- table: each `cellFocus` value's paints, from sokkel-ui's `CELL_FOCUS`, and a refused cell's; the
-  active row's 2px start bar is a literal 2, not `focus-ring-width`, as sokkel-ui draws it.
-- unfoldable: its focus ring is drawn inside the row's edge, flush (`inset: all`, no offset), as
-  `ring-inset` draws it.
-- stat: `emphasis` is the dot's color at 55 percent alpha, `<dot>/55`; not a token, since the app
-  gives the dot.
-- group-label's `as` and choice-list's `labelledBy` move to `rendererSpecific` (sokkel-ui's
-  elements and ids); principle 3: a renderer that cannot select OpenType features is not held to
-  tabular figures.
+- chart: the candlestick kind is specified as it landed in sokkel-ui.
+
+  Its options are `ohlc` (open, high, low, close, volume, style candles or bars), `averages` and
+  `zoom`. Its pieces are candleRise (`good`), candleFall (`critical`), and volumeRise and volumeFall
+  (each 45 percent into `card`). Its anatomy is candle, OHLC bar, volume bar and average.
+
+  Its layout is candleWidth (14) and averageWidth (1.25). Its words are `open`, `close` and
+  `average` (`chart.open`, `chart.close`, `chart.average`).
+- Renderers: sokkel-egui as of fc9d27e was compared with the specs of the staged parts.
+
+  `group-label` is built. `unfoldable`, `choice-list`, `api-link`, `issue-count`, `server-menu`,
+  `badge`, `stat`, `description-list`, `item-card` and `sortable-grid` are partial, with each gap in
+  its drift. The editing of the table has no `cellFocus`, number editor, band heads or aggregates
+  (`EntryGrid` is still its own widget). The prompt is missing.
+
+  In all of egui, there are no message ids yet. In some places, the code face is at a plain 13
+  regular and not `mono_font` at `mono_size`.
+- table: it has the paints of each `cellFocus` value, from sokkel-ui's `CELL_FOCUS`, and those of a
+  refused cell. The 2px start bar of the active row is a literal 2, not `focus-ring-width`, as
+  sokkel-ui draws it.
+- unfoldable: its focus ring is drawn inside the edge of the row, flush (`inset: all`, no offset),
+  as `ring-inset` draws it.
+- stat: `emphasis` is the color of the dot at 55 percent alpha, `<dot>/55`. It is not a token,
+  because the app gives the dot.
+- `as` of group-label and `labelledBy` of choice-list moved to `rendererSpecific` (sokkel-ui's
+  elements and ids). Principle 3: a renderer that cannot select OpenType features does not have to
+  draw tabular figures.
 - issue-count: `layout.listWidth`, min(352, window - 32).
-- badge: kind shares `KIND_CHIP` with sokkel-ui's `Chip`, which is a part of its own and not yet in
-  the contract (open-questions).
-- code-editor: the option `yamlVersion` (`1.2`, `1.1`), the YAML version a document's plain values are read by; 1.1 reads yes/no/on/off as booleans and 010 as octal, as a YAML 1.1 server does.
-- prompt: sokkel-tui draws it (ff8ae76), partial: no reveal on a secret yet.
-- New parts, specified as they are in sokkel-ui 11f3a2b, where sokkel-egui built them before a spec: `group-label`, `unfoldable` (with `forced`), `choice-list`, `badge` (its variants and `kind`), `stat` (`plain` and `tile`, size `lg`), `description-list` (`side`, `stacked` and `row`, `columns`, size `sm`), `api-link`, `issue-count`, `server-menu`, `item-card` and `sortable-grid`; open-questions' staged list is done.
-- table: the options `editing` and `cellFocus`; an entry grid is this table grouped, banded and editable, not a part of its own.
-- detail-pane: its facts are `description-list` in the side layout.
-- Renderers: sokkel-tui as of b99664f (contract 0.31.0): banner on its own paints (`banner.{tone}.rest.container`), the side panel and the detail pane on `side-panel.base.rest.panel`, the secret field's mask and the chart family's stale, swatch and spark-levels glyphs from `glyphs.json`; not yet message ids, the status vocabulary, the shell's rule of 0.31.0, the secret field's reveal, the side panel's tabs and head, problem, json-tree and the new fields. The table as of 555b9ae: heads wrap to two rows (`layout.headLines`). Banner's paints drift is gone.
-- prompt: a new pattern, a dialog that asks for one value (sokkel-ui's `PromptDialog`): parts/dialog
-  at sm with one text field or secret field, Cancel and Submit, Enter submitting, the app's check as
-  the field's issue, busy while the value is taken and the failure said in the status slot. Words
-  `promptDialog.*`. The pin moves to sokkel-ui 7f043d4 (tokens unchanged). Resolves the Prompt
-  question in open-questions (c6).
+- badge: kind shares `KIND_CHIP` with sokkel-ui's `Chip`. That is a part of its own, and is not in
+  the contract yet (open-questions).
+- code-editor: the option `yamlVersion` (`1.2`, `1.1`) is the YAML version by which the plain values
+  of a document are read. 1.1 reads yes/no/on/off as booleans and 010 as octal, as a YAML 1.1 server
+  does.
+- prompt: sokkel-tui draws it (ff8ae76). It is partial: a secret has no reveal yet.
+- New parts are specified as they are in sokkel-ui 11f3a2b. sokkel-egui had built them before there
+  was a spec.
+
+  They are `group-label`, `unfoldable` (with `forced`), `choice-list`, `badge` (its variants and
+  `kind`), `stat` (`plain` and `tile`, size `lg`), `description-list` (`side`, `stacked` and `row`,
+  `columns`, size `sm`), `api-link`, `issue-count`, `server-menu`, `item-card` and `sortable-grid`.
+  The staged list of open-questions is done.
+- table: the options `editing` and `cellFocus` are new. An entry grid is this table, grouped, banded
+  and editable. It is not a part of its own.
+- detail-pane: its facts are now `description-list` in the side layout.
+- Renderers: sokkel-tui as of b99664f (contract 0.31.0).
+
+  banner is on its own paints (`banner.{tone}.rest.container`). The side panel and the detail pane
+  are on `side-panel.base.rest.panel`. The mask of the secret field, and the stale, swatch and
+  spark-levels glyphs of the chart family, come from `glyphs.json`.
+
+  Not yet built: message ids, the status vocabulary, the shell's rule of 0.31.0, the reveal of the
+  secret field, the tabs and head of the side panel, problem, json-tree and the new fields.
+
+  The table as of 555b9ae: heads wrap to two rows (`layout.headLines`). The paints drift of banner
+  is gone.
+- prompt: a new pattern, a dialog that asks for one value (sokkel-ui's `PromptDialog`).
+
+  It is parts/dialog at sm with one text field or secret field, Cancel and Submit, and Enter
+  submits. The app's check is the issue of the field. The dialog is busy while the value is taken,
+  and a failure is shown in the status slot. Its words are `promptDialog.*`.
+
+  The pin moved to sokkel-ui 7f043d4 (tokens unchanged). This resolved the Prompt question in
+  open-questions (c6).
 
 ## 0.32.1
 
-- table (cells): a head wraps to two rows where it must (layout.headLines); a content column starts at its whole head and gives way to its head's longest word as the table runs short, as sokkel-tui draws it.
-- table: a sortable content column keeps room for its sort arrow (18) while unsorted, so sorting it never wraps its head and grows the head row.
+- table (cells): a head wraps to two rows where it must (layout.headLines). A content column starts
+  at its whole head. When the table has too little room, the column yields down to the longest word
+  of its head, as sokkel-tui draws it.
+- table: a sortable content column keeps room for its sort arrow (18) while it is not sorted. Thus a
+  sort never wraps its head and never makes the head row grow.
 
 ## 0.32.0
 
-- shell: sokkel-ui's appearance rows are `useThemeSettings`, a hook (was `themeSettings`).
-- table: a head wider than its column wraps between its words onto a second line, the head row
-  growing to hold it, and is cut only past two lines (`layout.headLines`), its whole name on hover; it
-  was cut on one line. A `content` column is never narrower than its head's longest word.
+- shell: sokkel-ui's appearance rows are now `useThemeSettings`, a hook (was `themeSettings`).
+- table: a head that is wider than its column now wraps between its words onto a second line, and
+  the head row grows to hold it. It is cut only past two lines (`layout.headLines`), with its whole
+  name on hover. Before, it was cut on one line. A `content` column is never narrower than the
+  longest word of its head.
 
 ## 0.31.2
 
-- No contract changes: the release fixes a graph's first fit, which the contract does not cover.
+- The contract did not change. The release fixes the first fit of a graph, which the contract does
+  not cover.
 
 ## 0.31.1
 
-- tokens: `leading-*` tokens (`leading-code`, 24 px at the default) are resolved into the lengths; they were left out.
-- code-editor: markdown #tags are `code-attribute` and jq's $ names stay in the text's ink, as sokkel-ui draws them (the spec said code-link and code-variable).
+- tokens: the `leading-*` tokens (`leading-code`, 24 px at the default) are now resolved into the
+  lengths. Before, they were left out.
+- code-editor: markdown #tags are `code-attribute`, and jq's $ names stay in the ink of the text, as
+  sokkel-ui draws them (the spec said code-link and code-variable).
 
 ## 0.31.0
 
-- Status: nothing in the contract is a draft. `section` and `text-field` are stable, their drift
-  saying what egui and the terminal have not compared yet; the schema and `check.py` take `stable`
+- Status: nothing in the contract is a draft. `section` and `text-field` are stable, and their drift
+  says what egui and the terminal have not compared yet. The schema and `check.py` take `stable`
   alone, and the README says what status means.
 - Words: counts group their thousands in every sample ("1,200 errors"), as sokkel-ui's English and
-  ICU now both do; ids for the words that had none (`letter.to`, `secretField.replaceLabel`,
-  `repeatedGroup.item`, `schema.*` for code-editor's issues, `panel.*` for time-series-panel's
-  column names); json-tree `items`; repeated-group `itemAction`, `first`, `last`; tree-select loses
-  `actions`; period-picker's year messages write it without groups.
-- Parts follow sokkel-ui's fixes: secret-field's issue edge and invalid ring in a field;
-  yes-no-field's edge on its choice; period-picker's `fieldInvalid` on its trigger; repeated-group's
-  shut Moves reachable with a reason; problem's mark in its tone's ink; side-panel in
-  `sidebar-foreground`; tree-select's Clear with the focus outline.
-- glyphs: every icon's Nerd Font name and codepoint checked against Nerd Fonts v3.5.1's
-  `glyphnames.json`, vendored as `vendor/nerd-fonts.json` (`scripts/nerd-fonts.py`); all were right.
-- The pin moves to sokkel-ui f9b9c45.
+  ICU now both do.
 
-- themes: terminal, phosphor and phosphor-bright set their capital table heads at `text-sm`, the cells' size; capitals with tracking already stand a step above the rows.
-- Message ids: every spec's words carry their id in sokkel-ui's catalogs, `messages` (`{ id, en,
-  with? }` by word, `null` where the catalog holds none), the English an ICU MessageFormat string
-  as the catalog holds it. The resolver writes sokkel-ui's catalogs at the pin as one,
-  `messages/en.json`, and `resolve --check` holds it; `check.py` fails a word without an entry, an
-  id the catalog lacks, and English that is not the catalog's. Principle 24: renderers key their
-  strings by these ids and read the same catalogs, so one translation serves all three. The site
-  shows each word's id and ICU English. The words with no catalog message are findings in
-  open-questions.md.
-- shell, principle 9: light and dark are chosen only in Settings › Appearance and the command
-  palette; the account menu's Appearance entry opens Settings there; never a scheme toggle in the
-  top bar or the account menu (owner's decision; sokkel-ui #685).
-- Status vocabulary: `index.json`'s `statuses`, the run states and the health states (`ok` good,
-  `warn` warning, `fail` and `error` critical, sokkel-ui #687) every status part knows, each
-  color's dot and ink tokens, the live state; `colorDepth.ansi16.paints` maps the run states'
-  tokens by hue. `check.py` holds them.
-- New parts, specified as they are in sokkel-ui b1cf984: `banner` (four tones painted so their
-  opaque forms resolve, with cells), `side-panel` (with its panel section), `problem`,
-  `json-tree`, `secret-field` (masked, the Show and Hide reveal, sealed with Replace), and the
-  fields `yes-no-field`, `time-field`, `computed-field`, `repeated-group`, `period-picker` and
-  `tree-select`; the rest of what egui built before a spec is staged in open-questions.md.
-- Cells for the chart family (sokkel-tui c4): `dashboard-panel`, `stat-panel`,
-  `time-series-panel` and `chart`; glyphs `spark-levels`, `stale`, `swatch` and `mask`, icons
+  The words that had no ids now have them: `letter.to`, `secretField.replaceLabel`,
+  `repeatedGroup.item`, `schema.*` for the issues of code-editor, and `panel.*` for the column names
+  of time-series-panel. json-tree has `items`. repeated-group has `itemAction`, `first` and `last`.
+  tree-select lost `actions`. The year messages of period-picker write the year without groups.
+- Parts follow sokkel-ui's fixes.
+
+  secret-field: the issue edge and the invalid ring in a field. yes-no-field: its edge is on its
+  choice. period-picker: `fieldInvalid` is on its trigger. repeated-group: a shut Move can be
+  reached, with a reason. problem: its mark is in the ink of its tone. side-panel: it is in
+  `sidebar-foreground`. tree-select: its Clear has the focus outline.
+- glyphs: the Nerd Font name and codepoint of every icon were checked against the `glyphnames.json`
+  of Nerd Fonts v3.5.1, vendored as `vendor/nerd-fonts.json` (`scripts/nerd-fonts.py`). All were
+  correct.
+- The pin moved to sokkel-ui f9b9c45.
+
+- themes: terminal, phosphor and phosphor-bright set their capital table heads at `text-sm`, the
+  size of the cells. Capitals with tracking already stand a step above the rows.
+- Message ids: the words of every spec now have their id in sokkel-ui's catalogs. This is `messages`
+  (`{ id, en, with? }` by word, `null` where the catalog has none), with the English as an ICU
+  MessageFormat string, as the catalog holds it.
+
+  The resolver writes sokkel-ui's catalogs at the pin as one, `messages/en.json`, and
+  `resolve --check` compares it. `check.py` fails a word without an entry, an id that the catalog
+  does not have, and English that is not the catalog's.
+
+  Principle 24: renderers key their strings by these ids and read the same catalogs, so one
+  translation serves all three. The site shows the id and ICU English of each word. The words with
+  no catalog message are findings in open-questions.md.
+- shell, principle 9: the reader selects light and dark only in Settings › Appearance and the
+  command palette. The Appearance entry of the account menu opens Settings there. There is never a
+  scheme toggle in the top bar or the account menu (owner's decision; sokkel-ui #685).
+- Status vocabulary: `index.json`'s `statuses` is new. It has the run states and the health states
+  that every status part knows, the dot and ink tokens of each color, and the live state. The health
+  states are `ok` good, `warn` warning, and `fail` and `error` critical (sokkel-ui #687).
+  `colorDepth.ansi16.paints` maps the tokens of the run states by hue. `check.py` holds them.
+- New parts are specified as they are in sokkel-ui b1cf984.
+
+  They are `banner` (four tones, painted so that their opaque forms resolve, with cells),
+  `side-panel` (with its panel section), `problem`, `json-tree`, and `secret-field` (masked, the
+  Show and Hide reveal, sealed with Replace). They are also the fields `yes-no-field`, `time-field`,
+  `computed-field`, `repeated-group`, `period-picker` and `tree-select`. The rest of what egui built
+  before a spec is staged in open-questions.md.
+- Cells for the chart family (sokkel-tui c4): `dashboard-panel`, `stat-panel`, `time-series-panel`
+  and `chart`. The glyphs are `spark-levels`, `stale`, `swatch` and `mask`, and the icons are
   `circle-check`, `eye`, `eye-off`, `key-round` and `maximize`.
-- Renderers: sokkel-egui as of 1a87987 (run-timeline built from its spec but for the handle's keys
-  and touch hold; table grouping, details, row heights and the column-head role; section flat;
-  the field frame with the issue mark, inputs 32 tall, the 33 drift gone; select codes and a
-  placeholder; the shell's panel and banner); sokkel-tui as of 64f4b19 (button, text-field,
-  page-header, section, dialog, select, stat-panel and time-series-panel built; table, rail,
-  dropdown-menu, command-palette, dashboard-panel, chart, detail-pane and the shell partial).
-- The pin moves to sokkel-ui b1cf984 (tokens unchanged; the catalogs and the health states).
+- Renderers:
+
+  sokkel-egui as of 1a87987: run-timeline is built from its spec, except for the keys and touch hold
+  of the handle. The table has grouping, details, row heights and the column-head role. section is
+  flat. The field frame has the issue mark, and inputs are 32 tall (the 33 drift is gone). It has
+  select codes and a placeholder, and the panel and banner of the shell.
+
+  sokkel-tui as of 64f4b19: button, text-field, page-header, section, dialog, select, stat-panel and
+  time-series-panel are built. table, rail, dropdown-menu, command-palette, dashboard-panel, chart,
+  detail-pane and the shell are partial.
+- The pin moved to sokkel-ui b1cf984 (tokens unchanged; the catalogs and the health states).
 
 ## 0.30.1
 
-- principle 3: corrected. A column head stands one text step above the cell text it heads, at
-  medium weight in the foreground or the head ink a theme names, never weaker than its rows; 0.30.0
-  had it backwards ("never louder than what it heads").
-- table: the head and the group heads are `text.column-head` (16 / 24 at 500, one step above the
-  rows' `text.body`) in `table-head-ink`, which is `foreground` in the base theme; the group heads'
-  quieter `text.head` from 0.30.0 is reverted. A stacked card's labels stay `text.xs` in
-  `muted-foreground`: they label one value, they are not column heads.
-- tokens: the text role `column-head`; `table-head-size` is `text-base` and `table-head-weight` 500;
-  `text.head` keeps 13 / 20 at 600 on its own (section's boxed head unchanged); cells lists
-  `column-head`.
+- principle 3 was corrected. A column head stands one text step above the cell text below it, at
+  medium weight. It is in the foreground or the head ink that a theme names, and is never weaker
+  than its rows. 0.30.0 said the opposite ("never louder than what it heads").
+- table: the head and the group heads are now `text.column-head` (16 / 24 at 500, one step above the
+  rows' `text.body`) in `table-head-ink`, which is `foreground` in the base theme. The quieter
+  `text.head` of the group heads from 0.30.0 was reverted. The labels of a stacked card stay
+  `text.xs` in `muted-foreground`, because they label one value and are not column heads.
+- tokens: the text role `column-head` is new. `table-head-size` is `text-base`, and
+  `table-head-weight` is 500. `text.head` keeps 13 / 20 at 600 on its own (the boxed head of section
+  did not change). cells lists `column-head`.
 
 ## 0.30.0
 
-- themes: `phosphor` (green CRT text on near-black, and a derived light), `phosphor-bright` (high-contrast green on black, and a derived light) and `tray` (a grey tray with white cards and green accents; its dark keeps a deep blue strip), resolved from sokkel-ui 1a34d88.
-- code-editor: folding's keys need no bracket: Mod+. and Mod+Shift+. for the block, Mod+Alt+. and
-  Mod+Alt+Shift+. for every block; CodeMirror's bracket keys stay second (principle 17).
-- time-series-panel: `marks`, lines across at values (a target, a limit), dashed with the label
-  and value at the end, the axis reaching each, as sokkel-egui's mark draws them; chart: `targets`.
-- chart: a hidden legend entry at `disabled-opacity`.
-- stat-panel: the dashboard panel's `border-strong` edge and its tools' focus outline; the meter's
-  `track`, `muted` (`on-fill/25` filled); no value foot under a target meter.
-- table: a group's head is `text.head` in `table-head-ink`, never louder than its rows; principle 3
-  says a head is never louder than what it heads.
+- themes: three are new, resolved from sokkel-ui 1a34d88. `phosphor` is green CRT text on
+  near-black, with a derived light. `phosphor-bright` is high-contrast green on black, with a
+  derived light. `tray` is a grey tray with white cards and green accents, and its dark keeps a deep
+  blue strip.
+- code-editor: the keys for folding need no bracket. Mod+. and Mod+Shift+. are for the block, and
+  Mod+Alt+. and Mod+Alt+Shift+. are for every block. CodeMirror's bracket keys stay second
+  (principle 17).
+- time-series-panel: `marks` are lines across at values (a target, a limit). They are dashed, with
+  the label and value at the end, and the axis reaches each, as sokkel-egui's mark draws them.
+  chart: `targets`.
+- chart: a hidden legend entry is at `disabled-opacity`.
+- stat-panel: it has the `border-strong` edge of the dashboard panel and the focus outline of its
+  tools. The `track` of the meter is `muted` (`on-fill/25` filled). There is no value foot under a
+  target meter.
+- table: the head of a group is `text.head` in `table-head-ink`, never louder than its rows.
+  Principle 3 says that a head is never louder than what it heads.
 - rail: the widths are sokkel-ui's `RAIL_SIZE`.
-- open-questions: the five findings of the chart round decided and done.
-- The pin moves to sokkel-ui 25edcde (tokens unchanged).
-- code-editor, date-field: two new parts, specified as they are in sokkel-ui 8567f05 (`CodeEditor`:
-  its variants and sizes, languages and their `code-*` token colors, marks and problems, completions
-  with schema snippets, folding, search, the caret line and `[[link]]` following, the schema's words
-  with samples; `DateField`: the typed date in three formats, bounds, the calendar it opens and its
-  keys). Specimens for their stories.
-- The chart family begins (owner's decision): `chart` (the look every kind shares: axes, grid, the
-  series palette and `statuses`, the tooltip, the legend, the missing dash), `dashboard-panel` (the
-  frame every panel stands in: head, tools and menu, loading, empty, failed and stale),
-  `stat-panel` (thresholds, the change, the target meter) and `time-series-panel` (fills,
-  threshold lines, the threshold legend); the rest of the family staged in open-questions.md.
-  Specimens for their stories, one for a new Targets story.
-- T1 decided: sixteen colors by role, `colorDepth.ansi16.paints` (red, yellow, green and blue by
-  tone, bright black for the quiet inks, the terminal's defaults for grounds and inks, reverse
-  video for hover, the accent and a selection); `check.py` holds the map.
-- T2 decided: under a layer with a scrim, truecolor and 256 colors flatten each cell at run time,
-  the one blend principle 20 allows; sixteen colors and no color draw it in two fixed colors
-  (`colorDepth.underLayer`). The overlays' cells say so.
-- Renderers: sokkel-egui as of b7e1763 on the new parts (date-field and stat-panel and
-  time-series-panel partial: the date-only form, the target meter and the mark built) and on
-  text-field (a text input 33 tall at regular since egui 0.37, drift); sokkel-tui as of 933b2da,
-  missing on the new parts.
-- The pin moves to sokkel-ui 8567f05 (tokens unchanged).
-- open-questions: findings from the new parts (folding's bracket keys, the time series' marks, a
-  hidden legend entry's opacity, the panels' two focus looks and edges, the target meter's
-  run-time track).
+- open-questions: the five findings of the chart round were decided and are done.
+- The pin moved to sokkel-ui 25edcde (tokens unchanged).
+- code-editor, date-field: two new parts, specified as they are in sokkel-ui 8567f05.
 
-- Three renderers: sokkel-ui, sokkel-egui and sokkel-tui (ratatui, in a terminal), listed in
-  `index.json`'s `renderers`. Every part and pattern carries `renderers`, each renderer's state
-  (`missing`, `partial` or `built`) as of a commit of its own repository: sokkel-ui built (partial on
-  table and text-field, by their drift), sokkel-egui partial on fifteen and missing on the six newest,
-  sokkel-tui missing on all, its spike drawing the frame and a table by hand. Status is the
-  contract's; the schema requires `renderers` and `check.py` fails a stable part sokkel-ui has not
-  built. `sources`, `rendererSpecific` and `drift` take `sokkel-tui`.
+  `CodeEditor`: its variants and sizes, its languages and their `code-*` token colors, marks and
+  problems. Also completions with schema snippets, folding, search, the caret line, the following of
+  a `[[link]]`, and the schema's words with samples. `DateField`: the typed date in three formats,
+  bounds, the calendar that it opens, and its keys. There are specimens for their stories.
+- The chart family starts (owner's decision).
+
+  `chart` is the look that every kind shares: axes, grid, the series palette and `statuses`, the
+  tooltip, the legend, and the missing dash. `dashboard-panel` is the frame that every panel stands
+  in: head, tools and menu, loading, empty, failed and stale. `stat-panel` has thresholds, the
+  change and the target meter. `time-series-panel` has fills, threshold lines and the threshold
+  legend.
+
+  The rest of the family is staged in open-questions.md. There are specimens for their stories, one
+  for a new Targets story.
+- T1 was decided: sixteen colors by role, `colorDepth.ansi16.paints`. Red, yellow, green and blue go
+  by tone, and bright black is for the quiet inks. The terminal's defaults are for grounds and inks,
+  and reverse video is for hover, the accent and a selection. `check.py` holds the map.
+- T2 was decided: under a layer with a scrim, truecolor and 256 colors flatten each cell at run
+  time. This is the one blend that principle 20 allows. Sixteen colors and no color draw it in two
+  fixed colors (`colorDepth.underLayer`). The cells of the overlays say so.
+- Renderers: sokkel-egui as of b7e1763 on the new parts: date-field, stat-panel and
+  time-series-panel are partial, with the date-only form, the target meter and the mark built. On
+  text-field, a text input is 33 tall at regular since egui 0.37, which is drift. sokkel-tui as of
+  933b2da is missing on the new parts.
+- The pin moved to sokkel-ui 8567f05 (tokens unchanged).
+- open-questions: findings from the new parts. They are folding's bracket keys, the marks of the
+  time series, the opacity of a hidden legend entry, the two focus looks and edges of the panels,
+  and the run-time track of the target meter.
+
+- There are three renderers: sokkel-ui, sokkel-egui and sokkel-tui (ratatui, in a terminal), listed
+  in `index.json`'s `renderers`. Every part and pattern has `renderers`, the state of each renderer
+  (`missing`, `partial` or `built`) as of a commit of its own repository.
+
+  sokkel-ui is built (partial on table and text-field, by their drift). sokkel-egui is partial on
+  fifteen, and missing on the six newest. sokkel-tui is missing on all, and its spike draws the
+  frame and a table by hand.
+
+  Status is the contract's. The schema requires `renderers`, and `check.py` fails a stable part that
+  sokkel-ui has not built. `sources`, `rendererSpecific` and `drift` take `sokkel-tui`.
 - Opaque paints: every part says what its pieces stand on (`standsOn`, an opaque surface in every
-  theme, which `check.py` holds), and the resolved paints carry `flat`, each field that is not opaque
-  (or is `inherit`) laid over that surface in sRGB as a browser composites, and `faded`, the paint
-  drawn at a fading state's opacity (`disabled` at `disabled-opacity`); `paintSources` names each
-  paint's `standsOn`. verify-colors draws both in Chromium: 32253 comparisons, all within 2/255.
-- Cells: `index.json`'s `cells` holds the grid (8.4 px a column; md 90 and lg 120 columns; check
-  sizes 60x20, 80x24, 120x40, 200x50; the rules for rows, blank rows, density, corners and shadows)
-  and text roles in cells (bold from weight 500, no italics, the piece's ink). A part's optional
-  `cells` gives its rows, padding, gaps, width and glyphs: written for button, text-field,
-  page-state, page-header, section, table, rail, top-bar, status-line, tooltip and the shell.
-- Color depth: `index.json`'s `colorDepth`: truecolor from the paints' opaque forms; 256 colors as
-  the nearest of xterm's indices 16 to 255 in OKLab; sixteen as the new `ansi-*` tokens, which
-  sokkel-ui's `TerminalView` now reads too; no color carried by words and glyphs.
-- `glyphs.json`: each glyph a part draws in cells (sort arrows, chevrons, the spinner's frames, the
-  status dot, the missing dash, check boxes, box corners and sides) with Unicode and ASCII forms, and
-  the icons with their Nerd Font codepoints.
-- Principles: 17 says what Mod is in a terminal, no Alt chords and no `[` or `]` as a part's primary
-  key; new 21 (in cells, a row is a line), 22 (color at the terminal's depth, meaning without it)
-  and 23 (a tip a renderer cannot float is said in the status line).
-- open-questions: five calls for the terminal, each with a recommendation (T1 the sixteen-color
-  paints, T2 the scrim in cells, T3 an edge on a one-row control, T4 keyboard focus in cells, T5 one
-  name for the egui renderer).
-- Site: the parts index shows each renderer's state; a part's page shows its renderers, surfaces,
-  cells and the paints' opaque forms; a Cells page shows the grid, color depths, text roles and
-  glyphs.
-- The pin moves to sokkel-ui with the `ansi-*` tokens.
+  theme, which `check.py` checks).
+
+  The resolved paints have `flat` and `faded`. `flat` is each field that is not opaque (or is
+  `inherit`), laid over that surface in sRGB as a browser composites. `faded` is the paint drawn at
+  the opacity of a fading state (`disabled` at `disabled-opacity`). `paintSources` names the
+  `standsOn` of each paint. verify-colors draws both in Chromium: 32253 comparisons, all within
+  2/255.
+- Cells: `index.json`'s `cells` has the grid and the text roles in cells.
+
+  The grid is 8.4 px a column, md 90 and lg 120 columns, and the check sizes 60x20, 80x24, 120x40
+  and 200x50. It has the rules for rows, blank rows, density, corners and shadows. Text roles are
+  bold from weight 500, with no italics, in the ink of the piece.
+
+  The optional `cells` of a part gives its rows, padding, gaps, width and glyphs. It is written for
+  button, text-field, page-state, page-header, section, table, rail, top-bar, status-line, tooltip
+  and the shell.
+- Color depth is `index.json`'s `colorDepth`. Truecolor comes from the opaque forms of the paints.
+  256 colors are the nearest of xterm's indices 16 to 255 in OKLab. Sixteen are the new `ansi-*`
+  tokens, which sokkel-ui's `TerminalView` now reads too. With no color, words and glyphs tell the
+  meaning.
+- `glyphs.json` is each glyph that a part draws in cells, with Unicode and ASCII forms. These are
+  sort arrows, chevrons, the frames of the spinner, the status dot, the missing dash, check boxes,
+  and box corners and sides. It also has the icons with their Nerd Font codepoints.
+- Principles: 17 says what Mod is in a terminal, and has no Alt chords and no `[` or `]` as the
+  primary key of a part. New are 21 (in cells, a row is a line), 22 (color at the depth of the
+  terminal, meaning without it) and 23 (a tip that a renderer cannot float is shown in the status
+  line).
+- open-questions: five questions for the terminal, each with a recommendation. They are T1 the
+  sixteen-color paints, T2 the scrim in cells, T3 an edge on a one-row control, T4 keyboard focus in
+  cells, and T5 one name for the egui renderer.
+- Site: the parts index shows the state of each renderer. The page of a part shows its renderers,
+  surfaces, cells and the opaque forms of the paints. A Cells page shows the grid, color depths,
+  text roles and glyphs.
+- The pin moved to sokkel-ui with the `ansi-*` tokens.
 - call-bar, letter, detail-pane, board-item-panel: four new parts, specified as they landed in
-  sokkel-ui 97f92d8 (`CallBar`, floating or docked, its device lists, reactions, more, Leave, the
-  room it measures and Mod+D and Mod+E; `Letter`, a letter in a thread folding over its body;
-  `DetailPane`, one thing's sections, facts and verbs in a side panel; `BoardItemPanel` with
-  `BoardChecklist`, a work item and its checklist, `CheckboxField`'s `quiet` drawing its done
-  steps): words with samples, options, sizes, paints and keys. Stable from the start, sokkel-egui
-  and sokkel-tui missing; fifteen specimens for their stories.
-- table: `searchBy` and `searchField`, a search of the table's own; a press on a stacked card's lead
-  opens the row unless it lands on a control; a card whose primary value may take more lines is as
-  tall as its values; stacked cards drawn only in view; the pager's select, the row menus and the
-  own search load on first use (sokkel-ui). Specimens for Stacked cards and Bands.
-- rail: a body's `places`, `behind` (the default) or `above`, the places over the body with no row
-  back. A specimen for Places above.
-- command-palette: sokkel-ui draws its own list (`ui/cmdk`, taken from cmdk 1.1.1 without its
-  dialog); the keys, matching and rows the spec states hold unchanged.
-- T3 and T4, decided by the owner: a one-row control's edge is `edge-start` and `edge-end` (`▏`
-  and `▕`, `[` and `]` in ASCII) at its ends in the edge's flat color, inside its padding; keyboard
-  focus on one is `focus-ring-start` and `focus-ring-end` (`┃`, `>` and `<` in ASCII) in `ring`
-  beside each end, in the gap between controls, reverse video without color, and on a table's or a
-  list's row `focus-mark` in `ring` at its start. In principle 21, `index.json`'s cell rules,
-  `glyphs.json` and the cells of button, text-field, select and table.
-- T5: the egui renderer is `sokkel-egui` everywhere: `sources`, `rendererSpecific` and `drift` and
-  the schema take the name `renderers` has, and `index.json` notes no second name.
-- Opaque paints over other surfaces: a part names the surfaces it may also stand on
-  (`alsoStandsOn`), and each paint carries `flatOn` and `fadedOn` for each of them; `check.py`
-  holds them opaque and verify-colors draws them. The button names card, popover,
-  section-head-ground and sidebar; the call bar's controls the background they stand on docked.
-- The resolver writes every combination a spec paints, listed in `states` or not: the page state's
-  warning frame and mark (`failed+warning`), and eight more in the dropdown menu, rail, run timeline
-  and table.
-- `glyphs.json`: `rule-heavy` (`━`, `=`), a critical section's top line; `grid-dot` (`·`, `.`), the
-  graph tone's dot grid; and the edge and focus glyphs above.
+  sokkel-ui 97f92d8.
+
+  `CallBar` is floating or docked. It has its device lists, reactions, more, Leave, the room that it
+  measures, and Mod+D and Mod+E. `Letter` is a letter in a thread that folds over its body.
+  `DetailPane` is the sections, facts and verbs of one thing in a side panel. `BoardItemPanel` with
+  `BoardChecklist` is a work item and its checklist, where `CheckboxField`'s `quiet` draws its done
+  steps.
+
+  Each has words with samples, options, sizes, paints and keys. They are stable from the start, and
+  sokkel-egui and sokkel-tui are missing. There are fifteen specimens for their stories.
+- table: `searchBy` and `searchField` are a search of the table's own. A press on the lead of a
+  stacked card opens the row, unless it lands on a control. A card whose primary value may take more
+  lines is as tall as its values. Stacked cards are drawn only in view. The select of the pager, the
+  row menus and the own search load on first use (sokkel-ui). There are specimens for Stacked cards
+  and Bands.
+- rail: the `places` of a body is `behind` (the default) or `above`. With `above`, the places are
+  over the body, with no row back. There is a specimen for Places above.
+- command-palette: sokkel-ui now draws its own list (`ui/cmdk`, taken from cmdk 1.1.1 without its
+  dialog). The keys, matching and rows that the spec gives did not change.
+- The owner decided T3 and T4.
+
+  The edge of a one-row control is `edge-start` and `edge-end` (`▏` and `▕`, `[` and `]` in ASCII)
+  at its ends, in the flat color of the edge, inside its padding.
+
+  Keyboard focus on such a control is `focus-ring-start` and `focus-ring-end` (`┃`, `>` and `<` in
+  ASCII) in `ring` beside each end, in the gap between controls. Without color, it is reverse video.
+  On the row of a table or a list, it is `focus-mark` in `ring` at the start of the row.
+
+  This is in principle 21, `index.json`'s cell rules, `glyphs.json` and the cells of button,
+  text-field, select and table.
+- T5: the egui renderer is now `sokkel-egui` everywhere. `sources`, `rendererSpecific`, `drift` and
+  the schema take the name that `renderers` has, and `index.json` notes no second name.
+- Opaque paints over other surfaces: a part names the other surfaces that it may stand on
+  (`alsoStandsOn`). Each paint has `flatOn` and `fadedOn` for each of them. `check.py` makes sure
+  that they are opaque, and verify-colors draws them. The button names card, popover,
+  section-head-ground and sidebar. The controls of the call bar name the background that they stand
+  on when docked.
+- The resolver writes every combination that a spec paints, whether it is listed in `states` or not.
+  These are the warning frame and mark of the page state (`failed+warning`), and eight more in the
+  dropdown menu, rail, run timeline and table.
+- `glyphs.json`: `rule-heavy` (`━`, `=`) is the top line of a critical section. `grid-dot` (`·`,
+  `.`) is the dot grid of the graph tone. The edge and focus glyphs above are there too.
 - cells for dialog, dropdown-menu, select, command-palette and settings-dialog, from sokkel-tui's
-  proposal (c3); what lies under an overlay waits on T2.
-- Renderers: sokkel-tui as of 7bf2ece (page-state, top-bar, status-line, settings-dialog and
-  tooltip built; button, text-field, page-header, section, table, rail, dialog, dropdown-menu,
-  select, command-palette and the shell partial, each saying what is left; the rest missing);
-  sokkel-egui as of 9038006, its drift for table, section, page-header, rail, top-bar,
-  status-line and the shell brought up to what it has built; sokkel-ui as of 97f92d8.
-- open-questions: a scope section for what sokkel-ui changed today that no part covers (maps,
-  graphs, charts, the checkbox field, the time range picker, the code editor, the tree, markdown,
-  the track list), and findings from the new parts (the call bar's off ink under the pointer, the
-  checklist's count, a disabled checkbox row's opacity, a missing fact's hyphen).
-- The pin moves to sokkel-ui 97f92d8 (tokens unchanged).
+  proposal (c3). What is under an overlay waits for T2.
+- Renderers:
+
+  sokkel-tui as of 7bf2ece: page-state, top-bar, status-line, settings-dialog and tooltip are built.
+  button, text-field, page-header, section, table, rail, dialog, dropdown-menu, select,
+  command-palette and the shell are partial, and each says what is left. The rest are missing.
+
+  sokkel-egui as of 9038006: its drift for table, section, page-header, rail, top-bar, status-line
+  and the shell now agrees with what it has built. sokkel-ui is as of 97f92d8.
+- open-questions: a scope section lists what sokkel-ui changed today that no part covers. These are
+  maps, graphs, charts, the checkbox field, the time range picker, the code editor, the tree,
+  markdown and the track list.
+
+  There are also findings from the new parts. These are the call bar's off ink under the pointer,
+  the count of the checklist, the opacity of a disabled checkbox row, and the hyphen of a missing
+  fact.
+- The pin moved to sokkel-ui 97f92d8 (tokens unchanged).
 - call-bar: a control that is off keeps `critical-ink` under the pointer (`off+hover`).
-- board-item-panel: the checklist's heading is the word `checklist.title`, `Checklist {done}/{total}`,
-  sampled; a read-only step fades once at `disabled-opacity`, its box with it.
+- board-item-panel: the heading of the checklist is the word `checklist.title`,
+  `Checklist {done}/{total}`, with samples. A read-only step fades once at `disabled-opacity`, and
+  its box fades with it.
 - detail-pane: a missing fact is the dash, `—`, as principle 10 says.
-- CI: every workflow reads only at the top and writes only in the job that deploys; actions are
-  pinned by commit; the contract job, which runs the pinned sokkel-ui's install and scripts, holds a
-  read-only token, keeps no credentials and restores no cache.
-- site: tags are stripped from a table's labels and a heading's anchor until none is left.
+- CI: every workflow has only read permission at the top, and write permission only in the job that
+  deploys. Actions are pinned by commit. The contract job runs the install and scripts of the pinned
+  sokkel-ui. It has a read-only token, keeps no credentials and restores no cache.
+- site: tags are removed from the labels of a table and the anchor of a heading until none is left.
 
 ## 0.29.3
 
 - run-timeline, clip-timeline, emoji-picker, reaction-bar: four new parts, specified as they landed
-  in sokkel-ui (`RunTimeline`; `ClipTimeline` with its drop target, its readable fit in a narrow
-  room and its pinned ruler, headers and corner; `EmojiPicker` and `EmojiPickerPopover`;
-  `ReactionBar`, `ReactionPopover` and `ReactionChips`): words with samples, options, sizes, paints,
-  keys, and how they drag, snap, scroll and load. Stable from the start, egui's not-built drift on
-  each; nineteen specimens for their stories.
-- The pin moves to sokkel-ui 93fd42f (tokens unchanged); the resolved paints add the new parts'.
-- schema: a text role may hold digits (`text.2xs`), as the plain sizes became roles in 0.29.0.
+  in sokkel-ui.
+
+  They are `RunTimeline`, `ClipTimeline`, `EmojiPicker` and `EmojiPickerPopover`, and `ReactionBar`,
+  `ReactionPopover` and `ReactionChips`. `ClipTimeline` has its drop target, its readable fit in a
+  narrow room, and its pinned ruler, headers and corner.
+
+  Each has words with samples, options, sizes, paints and keys, and says how it drags, snaps,
+  scrolls and loads. They are stable from the start, with egui's not-built drift on each. There are
+  nineteen specimens for their stories.
+- The pin moved to sokkel-ui 93fd42f (tokens unchanged). The resolved paints now include those of
+  the new parts.
+- schema: a text role may have digits (`text.2xs`), because the plain sizes became roles in 0.29.0.
 - README: a part that lands in sokkel-ui is specified in the same round and is stable from the start.
-- verify-colors: a partly transparent paint's channels are compared within what a canvas reads back
-  through premultiplied bytes (255 / alpha), so `kind-green/25` and `kind-teal/25` in dark no longer
-  fail on the readback's rounding.
-- composer, message-composer: two new parts, specified as they landed in sokkel-ui: both boxes
-  round by the new `radius-composer` token (twice the control radius) and their send, attach and
-  add buttons are round; `Composer` takes `layout` (`stacked`, or `inline`: a
-  pill that opens into the box once the text needs a line of its own or files, dictation or a
-  failure show, its corners easing over `motion-base`). Words, options, sizes, paints, keys (Enter
-  sends, Shift+Enter breaks the line, and on a touch screen Enter breaks the line and only Send
-  sends; the suggestions' keys) and the inline switch. Nine specimens.
-- emoji-picker: the group tabs stop at the first and the last under the arrow keys.
-- reaction-bar: the arrow keys stop at the bar's first and last button; a reaction and the more
-  button with keyboard focus wear the focus outline in `ring`, drawn inside the circle, so a given
+- verify-colors: the channels of a partly transparent paint are now compared within what a canvas
+  reads back through premultiplied bytes (255 / alpha). Thus `kind-green/25` and `kind-teal/25` in
+  dark no longer fail on the rounding of the readback.
+- composer, message-composer: two new parts, specified as they landed in sokkel-ui.
+
+  Both boxes are rounded by the new `radius-composer` token (twice the control radius), and their
+  send, attach and add buttons are round. `Composer` takes `layout`, which is `stacked` or `inline`.
+  With `inline`, a pill opens into the box when the text needs a line of its own, or when files,
+  dictation or a failure show. Its corners ease over `motion-base`.
+
+  The specs have words, options, sizes, paints, keys and the inline switch. Enter sends, and
+  Shift+Enter breaks the line. On a touch screen, Enter breaks the line and only Send sends. The
+  suggestions have their keys too. There are nine specimens.
+- emoji-picker: with the arrow keys, the group tabs stop at the first and the last.
+- reaction-bar: the arrow keys stop at the first and last button of the bar. A reaction and the more
+  button with keyboard focus have the focus outline in `ring`, drawn inside the circle. Thus a given
   reaction shows it beside its pressed ring.
-- The pin moves to sokkel-ui 6220600, with `radius-composer`.
+- The pin moved to sokkel-ui 6220600, with `radius-composer`.
 
 ## 0.29.2
 
-- tokens: `typeface-emoji`, the color emoji faces in order, and `text-emoji`, the size an emoji is drawn
-  at in a picker or a reaction (1.5rem on a line as tall), a text role in `tokens.resolved.json`.
+- tokens: `typeface-emoji` is the color emoji faces in order. `text-emoji` is the size of an emoji
+  in a picker or a reaction (1.5rem on a line as tall). It is a text role in `tokens.resolved.json`.
 
 ## 0.29.0
 
-- tokens: the switch's sizes (`spacing-switch-width`, `-height` and their `-sm` pair) are tokens; eight
-  colors no part used are gone (`brand-foreground`, `critical-wash`, `panel-line`, `binding-ink` and
-  the four `terminal-node` and `terminal-graph` inks). No spec named them.
-- tokens: every text size is a text role in `tokens.resolved.json`, the plain sizes (`2xs` to
-  `display`, and `graph-title` and `graph-small`, the graph node's title and small lines) at weight
-  400 where the token names none; the roles that were there are unchanged.
+- tokens: the sizes of the switch (`spacing-switch-width`, `-height` and their `-sm` pair) are now
+  tokens. Eight colors that no part used are gone (`brand-foreground`, `critical-wash`,
+  `panel-line`, `binding-ink` and the four `terminal-node` and `terminal-graph` inks). No spec named
+  them.
+- tokens: every text size is now a text role in `tokens.resolved.json`. The plain sizes are `2xs` to
+  `display`, and `graph-title` and `graph-small`, the title and small lines of the graph node. They
+  are at weight 400 where the token names none. The roles that were there did not change.
 
 ## 0.28.2
 
-- Inks named where a part always stands on one surface, so a renderer without inheritance reads a
-  color: select's field trigger and text-field's label `foreground`; select's rows, dropdown-menu's
-  items, check items and submenu triggers, and settings-dialog's phone list entries
-  `popover-foreground`; page-state's failed heading `foreground`. `inherit` stays only where a part
-  follows its surroundings (outline and ghost buttons, the quiet select, status-line's live dot),
-  each saying so in its note, and the README says what it resolves to.
-- table: a stacked card's edit field, and its open editor, stand at least a finger tall below 768,
-  and the line that holds them a finger and 4 (`layout.cardEditLine`, 36 from md); the cards are
-  placed at the height the line is drawn at.
+- Where a part always stands on one surface, its inks are now named, so a renderer without
+  inheritance reads a color.
+
+  `foreground` is the ink of select's field trigger, text-field's label and page-state's failed
+  heading. `popover-foreground` is the ink of select's rows, of dropdown-menu's items, check items
+  and submenu triggers, and of settings-dialog's phone list entries.
+
+  `inherit` stays only where a part follows its surroundings (outline and ghost buttons, the quiet
+  select, status-line's live dot). Each says so in its note, and the README says what it resolves
+  to.
+- table: below 768, the edit field of a stacked card, and its open editor, are at least a finger
+  tall. The line that holds them is a finger and 4 (`layout.cardEditLine`, 36 from md). The cards
+  are placed at the height at which the line is drawn.
 
 ## 0.28.1
 
-- top-bar: below 768 the menu button and the palette's button draw their focus outline its offset
-  inside the square (`phone+focus`, ring `inset` all), so the window's top edge does not cut it.
-- tooltip: `tap`, a tap by touch or pen on the trigger shows the box, held `tip-hold` (4000 ms, a
-  new duration token) or until the next press anywhere or a second tap on the trigger
-  (`layout.tapHold`); a mouse press, hover and focus are as before.
-- button: a `reason` shows on a tap by touch or pen too, as a touch screen has no hover; an icon
-  button's as well.
-- command-palette: the app's search shows its wait only once it has run `wait-shown` (300 ms, a new
-  duration token, `layout.searchingAfter`): then Searching where nothing is listed, or the earlier
-  results dimmed and passed over (the new `searching` state). A sooner answer draws neither, the
-  earlier results only out of reach, and the empty line stands through it; `debounce` 0 asks each
-  change at once.
+- top-bar: below 768, the menu button and the palette's button draw their focus outline inside the
+  square, by its offset (`phone+focus`, ring `inset` all). Thus the top edge of the window does not
+  cut it.
+- tooltip: `tap` is new. A tap by touch or pen on the trigger shows the box. It stays for `tip-hold`
+  (4000 ms, a new duration token), or until the next press anywhere or a second tap on the trigger
+  (`layout.tapHold`). A mouse press, hover and focus are as before.
+- button: a `reason` now shows on a tap by touch or pen too, because a touch screen has no hover.
+  The reason of an icon button does the same.
+- command-palette: the app's search shows its wait only after it has run for `wait-shown` (300 ms, a
+  new duration token, `layout.searchingAfter`). It then shows Searching where nothing is listed, or
+  the earlier results, dimmed and passed over (the new `searching` state).
+
+  A faster answer draws neither. The earlier results are then only out of reach, and the empty line
+  stays. With `debounce` 0, each change is asked for immediately.
 
 ## 0.28.0
 
-The first version, carrying out the open questions the owner decided on 2026-11-14.
+This is the first version. It carries out the open questions that the owner decided on 2026-11-14.
 
 ### The contract
 
-- `index.json` has a `version` (0.28.0, sokkel-ui's) in place of `contract`, a `status` for every
-  part and pattern, `tokens.pin`, and `changelog`. Stable: button, table, rail, top bar, status
-  line, page header, page state, select, dropdown menu, tooltip, dialog, settings dialog, command
-  palette, and the shell. Draft: section and text field, which egui has not built from their specs
-  yet (README, "Versions and status").
+- `index.json` has a `version` (0.28.0, sokkel-ui's) in place of `contract`. It has a `status` for
+  every part and pattern, `tokens.pin`, and `changelog`.
+
+  Stable: button, table, rail, top bar, status line, page header, page state, select, dropdown menu,
+  tooltip, dialog, settings dialog, command palette, and the shell. Draft: section and text field,
+  which egui has not built from their specs yet (README, "Versions and status").
 - `sokkel-ui.json` pins the sokkel-ui commit whose `tokens.json` the contract reads (D1).
-- The resolver moved here from sokkel-ui-egui, in TypeScript (D2): `scripts/resolve.ts` writes
-  `tokens/tokens.resolved.json` from the pinned commit, or from a checkout with `--from`. It now
-  resolves durations (`durations`, in ms), easing curves (`easings`), structured elevations
-  (`elevations`), the breakpoints, and every paint the specs name (`paints`, with their expressions
-  in `paintSources`). The resolved file says the sokkel-ui commit it was made from.
-- `verify-colors` moved here too, and checks the paints and elevations besides every color token
-  (18044 comparisons), against the CSS the pinned sokkel-ui generates.
+- The resolver moved here from sokkel-ui-egui, in TypeScript (D2). `scripts/resolve.ts` writes
+  `tokens/tokens.resolved.json` from the pinned commit, or from a checkout with `--from`.
+
+  It now resolves durations (`durations`, in ms), easing curves (`easings`), structured elevations
+  (`elevations`), the breakpoints, and every paint that the specs name (`paints`, with their
+  expressions in `paintSources`). The resolved file names the sokkel-ui commit that it was made
+  from.
+- `verify-colors` moved here too. It checks the paints and elevations as well as every color token
+  (18044 comparisons), against the CSS that the pinned sokkel-ui generates.
 - `.github/workflows/contract.yaml` runs the resolver's check, `check.py`, `fmt.py` and
   `verify-colors` against the pinned sokkel-ui.
-- `check.py` reads `tokens/tokens.resolved.json`, and also fails a resolved file made from another
-  commit than the pin, a part whose status differs from the index's, a word that interpolates or
-  counts without samples, and resolved paints that break `schema/paints.schema.json`.
-- A paint's ring with an offset is resolved as an `outline`, which stacks with a `ring`, so a
-  button's invalid ring and its focus outline both show (`schema/paints.schema.json`).
-- Principle 20: every color and ring a spec paints is drawn from the resolved paints; colors an app
-  supplies at run time stay free (D10).
-- Plans recorded: patterns as egui apps need them (D5), one app shape as data (D6), the shell's gate
-  for egui (D7, `patterns/shell.md`), specimens copying the web story's data (D8).
+- `check.py` reads `tokens/tokens.resolved.json`. It now also fails these:
+
+  a resolved file made from another commit than the pin, a part whose status differs from that in
+  the index, a word that interpolates or counts without samples, and resolved paints that break
+  `schema/paints.schema.json`.
+- The ring of a paint with an offset is resolved as an `outline`, which stacks with a `ring`. Thus
+  the invalid ring of a button and its focus outline both show (`schema/paints.schema.json`).
+- Principle 20: every color and ring that a spec paints is drawn from the resolved paints. Colors
+  that an app gives at run time stay free (D10).
+- These plans were recorded: patterns as egui apps need them (D5), one app shape as data (D6), the
+  gate of the shell for egui (D7, `patterns/shell.md`), and specimens that copy the data of the web
+  story (D8).
 
 ### Tokens
 
-Adopted in sokkel-ui's `tokens.json`, and named by the specs where they gave the values:
+These tokens were adopted in sokkel-ui's `tokens.json`, and the specs name them where they gave the
+values:
+
 `focus-ring-width` and `focus-ring-offset` (2 and 2), `invalid-ring` (`critical` at 20 percent, 40
-in dark) and `invalid-ring-width` (3), `disabled-opacity` (0.5), `motion-fast` (100 ms),
-`motion-base` (200 ms) and `motion-ease` (ease-out), `busy-release` (5000 ms, how long a busy
-palette or dialog holds before it offers Stop waiting), `layer-drawer`, `layer-dialog`,
-`layer-popover` and `layer-toast` (40, 50, 60, 70), `elevation-dialog` (`elevation-pop` for now),
-`breakpoint-md` and `breakpoint-lg` (768 and 1024), and `scrollbar-width` (10). Every elevation is
-now layers of x, y, blur, spread and color. `page-title-ink` and `section-head-ink` fall back to
-`foreground` in the tokens.
+in dark) and `invalid-ring-width` (3), and `disabled-opacity` (0.5). `motion-fast` (100 ms),
+`motion-base` (200 ms) and `motion-ease` (ease-out). `busy-release` (5000 ms) is how long a busy
+palette or dialog holds before it offers Stop waiting.
+
+`layer-drawer`, `layer-dialog`, `layer-popover` and `layer-toast` (40, 50, 60, 70).
+`elevation-dialog` (`elevation-pop` for now). `breakpoint-md` and `breakpoint-lg` (768 and 1024),
+and `scrollbar-width` (10).
+
+Every elevation is now layers of x, y, blur, spread and color. In the tokens, `page-title-ink` and
+`section-head-ink` fall back to `foreground`.
 
 ### Schema
 
-- A color no longer takes the `a|b` fallback form; the inks it served fall back in the tokens.
-- A ring's `width` and `offset` take a length token as well as px; an `opacity` takes a number token
-  (`disabled-opacity`); a `layout` value takes a duration token (`motion-fast`); a breakpoint's
-  `width` takes a breakpoint token (`below breakpoint-md`).
-- `samples`: what a word said as a function says at zero, one and many and with each value it
-  interpolates (D9).
+- A color no longer takes the `a|b` fallback form. The inks that used it now fall back in the
+  tokens.
+- The `width` and `offset` of a ring take a length token as well as px. An `opacity` takes a number
+  token (`disabled-opacity`). A `layout` value takes a duration token (`motion-fast`). The `width`
+  of a breakpoint takes a breakpoint token (`below breakpoint-md`).
+- `samples` is for a word that is a function. It gives what the word is at zero, one and many, and
+  with each value that it interpolates (D9).
 
 ### Parts
 
-- button: focus `focus-ring-width` and `focus-ring-offset`; disabled `disabled-opacity`; the invalid
-  ring `invalid-ring` and `invalid-ring-width`; `phoneBelow` `breakpoint-md`; a `reason` is also the
-  button's description, from a visually hidden copy always in the page. Stable.
-- command-palette: a disabled row at `disabled-opacity`; samples for `searchFailed` and `seeAll`;
-  the box's `border-strong` edge on `elevation-dialog`; the active row on `accent`, its icon, hint,
-  code, meta and kind in `accent-foreground` (F20); a meta `muted-foreground` on a two-line row too,
-  a tone kept (F24, state `twoLine`); the arrows stop at the ends and Home and End reach them
-  (F21); cmdk's Ctrl keys gone and Mod+K closing the open palette, in a Shell or not (F22); a
-  running command holding it open against Escape, a press outside, its Close and Mod+K until it has
-  run `busy-release` (`layout.busyRelease`, option `busyRelease`), when a Stop waiting row
-  (`stopWaiting`, state `released`), Escape and the Close let it go and its answer goes unheard,
-  the command's signal aborted so it can stop and the app say how it ended (F23); its width from 768 (`widthFrom` `breakpoint-md`). Stable.
-- dialog: a shut confirm at `disabled-opacity`; it opens over `motion-fast` on `layer-dialog`; one
-  line at 768 (`phoneBelow` `breakpoint-md`): below it a sheet, with no edge or shadow, and a fit
-  dialog a box at its width (F17); no blur under the backdrop, its `rendererSpecific` entry gone
-  (F18); the box's `border-strong` edge on `elevation-dialog` (F19); a busy confirm releases the
-  dialog after `busy-release` (`layout.busyRelease`, option `busyRelease`, state `released`):
-  Escape closes and Cancel says Stop waiting (`stopWaiting`), the confirm busy until the work
-  settles, and letting it go calls the confirm's `onStopWaiting` (F23). Stable.
-- dropdown-menu: disabled rows at `disabled-opacity`; it opens over `motion-fast` on
-  `layer-popover`; rows `density.control` tall, a finger below 768 (F11); every popup's look, a
-  `border-strong` edge on `elevation-pop`, the submenu's too (F16); the arrows stop at the ends
-  (F21). Stable.
-- page-header: the title in `page-title-ink`; the back button's focus by the focus ring tokens.
-  Stable.
+- button: focus is `focus-ring-width` and `focus-ring-offset`, and disabled is `disabled-opacity`.
+  The invalid ring is `invalid-ring` and `invalid-ring-width`, and `phoneBelow` is `breakpoint-md`.
+  A `reason` is also the description of the button, from a visually hidden copy that is always in
+  the page. Stable.
+- command-palette:
+
+  Rows: a disabled row is at `disabled-opacity`. There are samples for `searchFailed` and `seeAll`.
+  The box has a `border-strong` edge on `elevation-dialog`. The active row is on `accent`, with its
+  icon, hint, code, meta and kind in `accent-foreground` (F20). A meta is `muted-foreground` on a
+  two-line row too, and a tone is kept (F24, state `twoLine`).
+
+  Keys: the arrows stop at the ends, and Home and End go to them (F21). cmdk's Ctrl keys are gone,
+  and Mod+K closes the open palette, in a Shell or not (F22).
+
+  A running command holds the palette open against Escape, a press outside, its Close and Mod+K,
+  until it has run for `busy-release` (`layout.busyRelease`, option `busyRelease`). Then a Stop
+  waiting row (`stopWaiting`, state `released`), Escape and the Close let it go, and its answer is
+  ignored. The signal of the command is aborted, so that it can stop and the app can say how it
+  ended (F23).
+
+  Its width is from 768 (`widthFrom` `breakpoint-md`). Stable.
+- dialog:
+
+  A shut confirm is at `disabled-opacity`. The dialog opens over `motion-fast` on `layer-dialog`. It
+  has one line at 768 (`phoneBelow` `breakpoint-md`). Below it, the dialog is a sheet with no edge
+  or shadow, and a fit dialog is a box at its width (F17).
+
+  There is no blur under the backdrop, and its `rendererSpecific` entry is gone (F18). The box has a
+  `border-strong` edge on `elevation-dialog` (F19).
+
+  A busy confirm releases the dialog after `busy-release` (`layout.busyRelease`, option
+  `busyRelease`, state `released`). Then Escape closes it, and Cancel says Stop waiting
+  (`stopWaiting`). The confirm is busy until the work settles, and to let it go calls the confirm's
+  `onStopWaiting` (F23). Stable.
+- dropdown-menu: disabled rows are at `disabled-opacity`. It opens over `motion-fast` on
+  `layer-popover`. Rows are `density.control` tall, and a finger below 768 (F11). It has the look of
+  every popup, a `border-strong` edge on `elevation-pop`, and so does the submenu (F16). The arrows
+  stop at the ends (F21). Stable.
+- page-header: the title is in `page-title-ink`. The focus of the back button is by the focus ring
+  tokens. Stable.
 - page-state: stable.
-- rail: the home, collapse and strip entries' focus by the focus ring tokens; the width eases over
-  `motion-base`; a collapsed entry's tooltip is the library's one, inverted, 12 by 6 (F14). Stable.
-- section: the heads in `section-head-ink`. Draft.
-- select: disabled at `disabled-opacity`; the invalid ring by its tokens; the list opens over
-  `motion-fast` on `layer-popover`; the list pads every row 4, a group none of its own (F10); rows
-  `density.control` tall (F11); 8 between a lead and its label in the trigger too (F12); `swatch` a
-  general option of the field, the theme picker's part (F13); every popup's look (F16). Stable.
-- settings-dialog: an entry's focus by `focus-ring-width`; samples for `resetSection` and
-  `resetSectionDetail`; a sheet and a list of sections below 768 (`phoneBelow` `breakpoint-md`,
-  F17); no blur (F18); the box's `border-strong` edge on `elevation-dialog` (F19). Stable.
+- rail: the focus of the home, collapse and strip entries is by the focus ring tokens. The width
+  eases over `motion-base`. The tooltip of a collapsed entry is the library's one, inverted, 12 by 6
+  (F14). Stable.
+- section: the heads are in `section-head-ink`. Draft.
+- select: disabled is at `disabled-opacity`, and the invalid ring is by its tokens. The list opens
+  over `motion-fast` on `layer-popover`. The list pads every row 4, and a group has no padding of
+  its own (F10). Rows are `density.control` tall (F11).
+
+  There is 8 between a lead and its label in the trigger too (F12). `swatch` is a general option of
+  the field, and was the theme picker's part (F13). It has the look of every popup (F16). Stable.
+- settings-dialog: the focus of an entry is by `focus-ring-width`. There are samples for
+  `resetSection` and `resetSectionDetail`. Below 768, it is a sheet and a list of sections
+  (`phoneBelow` `breakpoint-md`, F17). There is no blur (F18). The box has a `border-strong` edge on
+  `elevation-dialog` (F19). Stable.
 - status-line: stable.
-- table: a card's keyboard focus by `focus-ring-width`; samples for its counted and interpolated
-  words. Stable.
-- text-field: disabled at `disabled-opacity`; the invalid ring by its tokens; the issue mark's focus
-  by `focus-ring-width`; `phoneBelow` `breakpoint-md`; samples for `errors` and `warnings`; the
-  issue popover in every popup's look, a `border-strong` edge on `elevation-pop` (F16). Draft.
-- tooltip: on `layer-popover`; the library's one tooltip, the rail's and the switch field's moved
-  to it (F14); it waits 500 ms under the pointer, the primitive's own default with or without a
-  provider, and shows at once on keyboard focus (F15). Stable.
+- table: the keyboard focus of a card is by `focus-ring-width`. There are samples for its counted
+  and interpolated words. Stable.
+- text-field: disabled is at `disabled-opacity`, and the invalid ring is by its tokens. The focus of
+  the issue mark is by `focus-ring-width`, and `phoneBelow` is `breakpoint-md`. There are samples
+  for `errors` and `warnings`. The issue popover has the look of every popup, a `border-strong` edge
+  on `elevation-pop` (F16). Draft.
+- tooltip: it is on `layer-popover`. It is the library's one tooltip, and those of the rail and the
+  switch field moved to it (F14). It waits 500 ms under the pointer, the primitive's own default
+  with or without a provider. It shows immediately on keyboard focus (F15). Stable.
 - top-bar: `phoneBelow` `breakpoint-md`. Stable.
-- shell: the panel toggle's focus by the focus ring tokens; the content's bar `scrollbar-width` on a
-  solid track; its breakpoints by `breakpoint-md` and `breakpoint-lg`; the drawer slides over
-  `motion-base`; the gate an egui app passes before it follows the shell; below 768 dialogs are
-  sheets and a ConfirmDialog a box (F17); Mod+K's second press held while a command runs (F23).
-  Stable.
+- shell: the focus of the panel toggle is by the focus ring tokens. The bar of the content is
+  `scrollbar-width` on a solid track. Its breakpoints are by `breakpoint-md` and `breakpoint-lg`,
+  and the drawer slides over `motion-base`.
+
+  The spec has the gate that an egui app passes before it follows the shell. Below 768, dialogs are
+  sheets and a ConfirmDialog is a box (F17). The second press of Mod+K is held while a command runs
+  (F23). Stable.
