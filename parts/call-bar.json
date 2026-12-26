@@ -186,7 +186,7 @@
             "means": "Every control that the bar shows is at rest: the microphone on, the camera on, nothing shared, no hand raised, no menu open."
         },
         "hover": {
-            "means": "The pointer is over a control: a hover ground, with its ink in foreground. Over Leave, the critical ground is at 85 percent.",
+            "means": "The pointer is over a control: a hover ground, with its ink in foreground. Leave is on critical-hover.",
             "reached": "the pointer"
         },
         "focus": {

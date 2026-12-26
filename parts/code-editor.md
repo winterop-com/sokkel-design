@@ -82,7 +82,7 @@ name and media type. A language can also be a CodeMirror `LanguageSupport` or a 
 | property names (JSON and YAML keys, markdown frontmatter keys) | `code-property` |
 | tag names | `code-tag` |
 | attribute names, labels | `code-attribute` |
-| headings (600) | `code-heading` |
+| headings (500) | `code-heading` |
 | links, addresses, `[[links]]`, `![[embeds]]` | `code-link`; markdown `#tags` `code-attribute` |
 | inserted (and markdown `==highlights==`), deleted | `code-inserted`, `code-deleted` |
 | invalid | `code-invalid` |

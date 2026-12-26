@@ -62,15 +62,12 @@ There is no cells reading yet. It waits for sokkel-tui's proposal.
 
 ## Where sokkel-egui differs today
 
-Partial as of ec8e76b: `RefreshControl` draws the updated words, the group, the pause and the menu.
-These are left:
-
-- **Refreshing:** there is no `refreshing`, so the icon does not move.
-- **The interval's words:** they are written in the code, not from `RefreshWords`.
+Built as of c65728c. No difference is left.
 
 ## Where sokkel-tui differs today
 
-Missing as of f668d06: no refresh control.
+Built as of 4ecc77c: `RefreshControl`, read in cells as its proposal c119 gives. See `renderers` in
+[`refresh-control.json`](refresh-control.json).
 
 ## Where sokkel-gpui differs today
 

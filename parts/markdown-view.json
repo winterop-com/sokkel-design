@@ -302,7 +302,7 @@
             "Allowed HTML is read into markdown's own looks when it is drawn (markdown_html), because a terminal has no HTML layout of its own (f93)."
         ],
         "sokkel-gpui": [
-            "A formula and a diagram are drawn as their source.",
+            "A formula is laid out after KaTeX's rules and painted in KaTeX's faces. A diagram is drawn as its source.",
             "An image among words is its alt text and address, and a part among words is under them.",
             "The link back from a footnote is named in English, because no message holds it."
         ]

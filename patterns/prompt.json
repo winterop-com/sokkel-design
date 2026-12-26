@@ -98,7 +98,7 @@
     "states": {
         "rest": {"means": "The dialog is open over the page, the field has the focus, and Submit is ready."},
         "empty": {
-            "means": "The field is empty. Submit is disabled, with words.empty as its reason (parts/dialog's shut confirm). Enter does nothing.",
+            "means": "The field is empty. Submit is disabled, with words.empty as its reason (parts/dialog's shut confirm). Enter does not submit. If validate gives an issue for the empty value, Enter shows it.",
             "reached": "an empty field, without allowEmpty"
         },
         "invalid": {
