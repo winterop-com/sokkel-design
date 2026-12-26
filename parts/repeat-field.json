@@ -207,7 +207,9 @@
         "sokkel-egui": [
             "RepeatRule holds until as a Day and interval as a u32 (1 for every one), and first is a Day; repeat_days gives the days a rule falls on from a first Day, and an app puts its time of day on them, where sokkel-ui's repeatDates gives Dates at the first start's time."
         ],
-        "sokkel-gpui": ["The weekdays in the rule are joined with an English \"and\", as no message holds a list."]
+        "sokkel-gpui": [
+            "The weekdays in the line of the rule are joined with an English \"and\", because no message contains a list."
+        ]
     },
     "drift": [],
     "cells": {

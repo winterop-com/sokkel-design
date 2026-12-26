@@ -112,7 +112,7 @@
     "appText": {"name": "The track's name.", "code": "Its id.", "detail": "What it is doing.", "states": "Its states."},
     "rendererSpecific": {
         "sokkel-ui": [
-            "With onSelect a button covers the card under its pieces; the affiliation chip stands over it as its own control."
+            "With onSelect, a button covers the card under its pieces. The affiliation chip is over it as its own control."
         ],
         "sokkel-egui": [
             "thumbnail is a closure painting into the 40 square on muted; egui clips only to rectangles, so the corners are rounded by painting over them in the ground beneath (card, the hover wash under the pointer, or the parent's ground when unframed). sokkel-ui's thumbnail given as a picture's address is a picture with no words (alt empty), so a screen reader hears the same.",

@@ -26,7 +26,7 @@
         ]
     },
     "anatomy": {
-        "backdrop": "Over the whole page, under the dim: takes every press outside the card, so the page under a tour takes none, and a press on it changes nothing. On an interactive step the spotlight is cut out of it, so the target takes presses; the rest of the page still takes none.",
+        "backdrop": "Over the whole page, under the dim. It takes every press outside the card. Thus the page under a tour takes no presses, and a press on the backdrop changes nothing. On an interactive step, the spotlight is cut out of it, so the target takes presses. The rest of the page still takes none.",
         "spotlight": "Over the page: the target of the step, cut out of a dim in scrim, 4 around it, rounded by radius-control and outlined 2 in primary. It moves to the target of each step. If a step has no target, or its target is not on the page, the whole page is dimmed. The spotlight takes no presses itself: the backdrop under it does.",
         "card": "A popover 320 wide, 12 from the target on its side (bottom by default, on the opposite side if there is no room). Without a target, it is in the middle of the page. It is a column with a gap of 12.",
         "head": "The title of the step (the title of the popover). At the end of the line is the progress of the tour, at text.xs in muted-foreground.",
@@ -37,7 +37,7 @@
     "options": {
         "steps": {
             "type": "rows",
-            "does": "Each step: its target's selector, title, words, side, and interactive (the target takes presses through the spotlight; off by default)."
+            "does": "The steps. Each one has the selector of its target, its title, words and side, and interactive (the target takes presses through the spotlight; off by default)."
         },
         "open": {"type": "boolean", "does": "Whether the tour is shown."},
         "onOpenChange": {
@@ -71,7 +71,7 @@
     "keyboard": [
         {
             "keys": ["Tab"],
-            "does": "Moves between the card's buttons and stays in the card: focus is trapped there while the tour is open, and goes back where it was when the tour ends.",
+            "does": "Moves between the buttons of the card and stays in the card. While the tour is open, the focus is trapped there. When the tour ends, the focus goes back to where it was.",
             "when": "the card is open"
         },
         {

@@ -83,7 +83,7 @@ full `radius-control`. The spinner has the size of the icon.
 | secondary | `secondary` / none / `secondary-foreground` | ground `mix(secondary, foreground 5%)` in oklch |
 | ghost | none / none / inherit | ground `hover`, ink `foreground` |
 | destructive | `destructive/10` (dark `/20`) / none / `destructive` | ground `destructive/20` (dark `/30`); focus edge `destructive/40` |
-| link | none / none / `primary` | underlined, 4px offset |
+| link | none / none / `primary-ink` | underlined, 4px offset |
 | icon button | none / none / `muted-foreground` | ground `hover`, ink `foreground`; `pressed: true` gives ground `muted`, ink `foreground` |
 | + destructiveHover | the variant's | ground `critical/10`, ink `critical-ink` |
 

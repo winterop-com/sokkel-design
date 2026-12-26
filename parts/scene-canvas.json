@@ -138,14 +138,14 @@
         "children": {"type": "node", "does": "The bars over the viewport, each a viewport-overlay."}
     },
     "layout": {
-        "gridLines": {"value": 40, "note": "Lines each way, a unit apart, centered on the origin."},
+        "gridLines": {"value": 40, "note": "Lines in each direction, a unit apart, centered on the origin."},
         "clickSlop": {
             "value": 4,
-            "note": "How far a pointer may travel between press and release and still count as a click that picks."
+            "note": "How far a pointer can move between press and release and still be a click that picks."
         },
         "flyDuration": {
             "value": 320,
-            "note": "Milliseconds a view change or a frame takes the camera, eased out; none with reduced motion."
+            "note": "The milliseconds that the camera takes to change the view or to frame, eased out. There is no motion with reduced motion."
         }
     },
     "states": {
@@ -220,12 +220,12 @@
         {"keys": ["Tab"], "does": "Reaches the viewport, which is one stop. The bars inside it come after."},
         {
             "keys": ["ArrowRight", "ArrowDown"],
-            "does": "Picks the next object in the order of objects (the hierarchy's), through the selection as a click does, wrapping from the last to the first, and the first with nothing selected; the picked object's name is said politely.",
+            "does": "Picks the next object in the order of objects (the hierarchy's), and selects it as a click does. It wraps from the last to the first, and picks the first when nothing is selected. A screen reader reads the picked object's name politely.",
             "when": "the viewport has focus"
         },
         {
             "keys": ["ArrowLeft", "ArrowUp"],
-            "does": "Picks the object before, wrapping from the first to the last, and the last with nothing selected; the picked object's name is said politely.",
+            "does": "Picks the object before. It wraps from the first to the last, and picks the last when nothing is selected. A screen reader reads the picked object's name politely.",
             "when": "the viewport has focus"
         },
         {
@@ -262,27 +262,29 @@
         "density": "Nothing changes.",
         "pieces": {
             "viewport": {
-                "note": "It fills its box on the viewport's canvas ground, corners square. One stop: keyboard focus draws focus-ring-start and focus-ring-end in ring in its first and last columns on every row (the ring is inset), over the scene and the overlays; without color those columns in reverse video. Focus by a press draws no ring."
+                "note": "It fills its box on the viewport's canvas ground, with square corners. It is one stop. Keyboard focus draws focus-ring-start and focus-ring-end in ring in its first and last columns on every row (the ring is inset), over the scene and the overlays. Without color, those columns are in reverse video. Focus by a press draws no ring."
             },
             "scene": {
-                "note": "No cell form: ready, the whole box is the app's, its cells handed to the app as the picture parts leave a picture to it (principle 21). A terminal app draws what it has there (a still from a graphics protocol, a plan, a list). The pointer's presses, drags and wheel in the scene are the app's, which knows where its objects stand; so is the camera."
+                "note": "It has no cell form. When it is ready, the whole box is the app's. The app gets its cells, as the picture parts leave a picture to the app (principle 21). A terminal app draws what it has there (a still from a graphics protocol, a plan, a list). The pointer's presses, drags and wheel in the scene are the app's, because the app knows where its objects are. The camera is the app's too."
             },
             "grid": {"note": "Not drawn: the scene's, the app's."},
             "outline": {"note": "Not drawn: the scene's, the app's."},
             "handles": {
-                "note": "Not drawn: the scene's, the app's, the rotate tool's view ring and free ring with them."
+                "note": "Not drawn: they are the scene's, thus the app's. The rotate tool's view ring and free ring are too."
             },
-            "overlays": {"note": "Over the app's scene, as parts/viewport-overlay's cells; none while it is not ready."},
+            "overlays": {
+                "note": "Over the app's scene, as parts/viewport-overlay's cells. There are none while it is not ready."
+            },
             "spinner": {
                 "note": "Loading: the spinner and the loading word centered, in muted-foreground, the help role."
             },
             "message": {
-                "note": "Unavailable: the unavailable words wrapped and centered in the message's muted-foreground, the help role. Failed: the failed words centered, a blank row, then Try again (parts/button, outline, with rotate-cw), which takes the canvas's stop while it shows; Enter, Space or a press retries."
+                "note": "Unavailable: the unavailable words, wrapped and centered, in the message's muted-foreground, the help role. Failed: the failed words centered, a blank row, then Try again (parts/button, outline, with rotate-cw). Try again takes the canvas's stop while it shows. Enter, Space or a press on it tries again."
             },
-            "announcer": {"note": "The picked object's name, said once in the status line."}
+            "announcer": {"note": "The status line shows the picked object's name once."}
         },
         "glyphs": ["spinner", "rotate-cw", "focus-ring-start", "focus-ring-end"],
-        "note": "The keys as the spec's list, on the focused viewport: Q, W, E and R pick a tool (by the character typed, in either case), F frames the selection, Escape drops it, the arrows pick the next or the one before through the objects (wrapping; the first or the last with none), Enter hands the selected object to onInspect. A cells renderer keeps the frame, its states and its keys, with objects (their order and names, for the arrows), selected, tool, space and view; the scene, the grid, the outline, the handles, the camera and what draws them (grid, defaultCamera, snap, snapSteps, playing, onFrame, the transform callbacks, F's framing) are the app's. From sokkel-tui's proposal, section c56."
+        "note": "The keys are the spec's list, on the focused viewport. Q, W, E and R pick a tool (by the character typed, in either case). F frames the selection, and Escape clears it. The arrows pick the next object or the one before (they wrap, and pick the first or the last when nothing is selected). Enter gives the selected object to onInspect. A cells renderer keeps the frame, its states and its keys, with objects (their order and names, for the arrows), selected, tool, space and view. The scene, the grid, the outline, the handles, the camera and what draws them are the app's (grid, defaultCamera, snap, snapSteps, playing, onFrame, the transform callbacks, F's framing). From sokkel-tui's proposal, section c56."
     },
     "rendererSpecific": {
         "sokkel-ui": [

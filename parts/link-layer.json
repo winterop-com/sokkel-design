@@ -81,7 +81,7 @@
     },
     "sizes": {"chip": {"padX": 6, "padY": 2, "text": "text.badge", "radius": "radius-control"}},
     "layout": {
-        "chipLift": {"value": 8, "note": "The chip's foot stands this far above the link's middle."},
+        "chipLift": {"value": 8, "note": "The chip's foot is this far above the link's middle."},
         "casing": {"value": 2.5, "note": "How much wider the casing is than the line."}
     },
     "states": {
@@ -93,7 +93,7 @@
         },
         "flowing": {
             "means": "Comets run along each link.",
-            "reached": "flow on, motion not reduced and the map in sight"
+            "reached": "flow is on, motion is not reduced and the map is in sight"
         },
         "still": {"means": "The comets stay where they are 1.2 seconds in.", "reached": "flow on and motion reduced"}
     },
@@ -115,7 +115,7 @@
         "flow": {
             "rest": {
                 "ink": "muted-foreground",
-                "note": "In the link's tone token at 0.45 + 0.55 x its rate at the head, toward white in the dark scheme; the line under it at 30."
+                "note": "In the link's tone token at 0.45 + 0.55 x its rate at the head, toward white in the dark scheme. The line under it is at 30."
             }
         }
     },
@@ -130,10 +130,10 @@
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "Drawn on maplibre: every link one feature of one GeoJSON source, with a casing and a solid and a dashed line layer, however many links there are.",
-            "A straight link's measure is along the rhumb line (rhumbDistance, rhumbBearing), its middle halfway up the Mercator scale (rhumbMiddle); a great-circle link's as the ruler's.",
-            "Chips are written in the map's overlay, projected again after every move, only those in view.",
-            "The flow is a maplibre custom layer: every link's steps as quads in one mesh (four vertices a step, carrying both ends, the share of the way along, the rate, the tone and the start), uploaded once when the links change, drawn in one call by a small WebGL2 shader that widens each quad across the screen and is projected by maplibre's own projectTile. A frame sets only uniforms (the time, the width, the opacity, the scheme and the six tone colors), so its cost does not grow with the links: 600 arced links are 76,800 vertices (3.4 MB), built in about 14 ms when they change. The map is repainted each animation frame only while the flow runs. Positions are stored as 32-bit offsets from the mesh's own origin, which the projection's matrices take in, worked in 64 bits, so a 50 m link keeps its ends apart at any zoom; longitudes run on past 180 rather than jump back, so a cone or arc across the antimeridian stays whole. The layer deletes what it held on the GPU before it is added again, as a style rebuilt in full re-adds it without removing it."
+            "Drawn on maplibre. Each link is one feature of one GeoJSON source. There is a casing layer, a solid line layer and a dashed line layer, for any number of links.",
+            "The measure of a straight link is along the rhumb line (rhumbDistance, rhumbBearing), and its middle is halfway up the Mercator scale (rhumbMiddle). A great-circle link is measured as the ruler measures.",
+            "Chips are written in the map's overlay, and only those in view. They are projected again after every move.",
+            "The flow is a maplibre custom layer. Every link's steps are quads in one mesh, with four vertices for each step. Each vertex has both ends, the share of the way along, the rate, the tone and the start. The mesh is uploaded once when the links change. A small WebGL2 shader draws it in one call. The shader widens each quad across the screen, and maplibre's own projectTile projects it. A frame sets only uniforms (the time, the width, the opacity, the scheme and the six tone colors), so its cost does not grow with the links. 600 arced links are 76,800 vertices (3.4 MB), built in about 14 ms when they change. The map is repainted in each animation frame only while the flow runs. Positions are stored as 32-bit offsets from the mesh's own origin. The projection's matrices include this origin, calculated in 64 bits, so a 50 m link keeps its ends apart at any zoom. Longitudes continue past 180 and do not jump back, so a cone or arc across the antimeridian stays whole. The layer deletes what it had on the GPU before it is added again, because a style that is rebuilt in full adds it again without removing it."
         ]
     },
     "cells": {
