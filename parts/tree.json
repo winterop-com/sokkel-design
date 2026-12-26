@@ -119,7 +119,7 @@
         },
         "onRename": {
             "type": "callback",
-            "does": "Lets a row be renamed in place, by a double-click, F2 or a menu item calling rename: Enter or leaving keeps the name, Escape drops it, and an unchanged or empty name is dropped. It hears the id and the trimmed name, and gives back nothing to keep it, or a reason (at once, from a promise, or as a rejection's message) to refuse it: the field then stays open with the name, marked critical, the reason under it, until the name is changed and kept again or dropped.",
+            "does": "Renames a row in place, by a double-click, F2 or a menu item that calls rename. Enter, or a move out of the field, keeps the name. Escape drops it, and an unchanged or empty name is dropped. onRename gets the id and the trimmed name. It returns nothing to keep the name, or a reason to refuse it (immediately, from a promise, or as the message of a rejection). After a refusal, the field stays open with the name, marked critical, with the reason under it. It stays until the reader changes the name and keeps it again, or drops it.",
             "sokkel-ui": "onRename(id, name) => TreeRenameAnswer | Promise<TreeRenameAnswer>"
         },
         "rowToggles": {
@@ -128,7 +128,7 @@
         },
         "onMove": {
             "type": "callback",
-            "does": "Lets a row be moved: dragged into a branch (its middle half) or beside a row (its upper or lower quarter; a leaf splits at its middle), a closed branch opening after 600 ms held over it, or moved with Alt and the arrows. It hears the node, the branch it goes into (null for the top level) and its place among the children it joins, counted without it. Nothing goes into itself or below itself."
+            "does": "Makes it possible to move a row. The reader drags it into a branch (its middle half) or beside a row (its upper or lower quarter; a leaf divides at its middle). A closed branch opens after a drag is held over it for 600 ms. Alt and the arrows also move a row. onMove gets the node, the branch that it goes into (null for the top level) and its place among the children that it joins, counted without it. A node cannot go into itself or below itself."
         },
         "canMove": {
             "type": "callback",

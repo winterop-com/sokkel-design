@@ -115,7 +115,7 @@
             "head": {
                 "rows": 1,
                 "gap": 1,
-                "note": "One row. The mark is first, at the columns that the app gives it (the app draws it, as it draws a picture). After a column comes the title in the page-title role (bold), which is cut with the ellipsis and takes the room left. Then come the actions and the clock, each a column after the piece before it. The mark, the actions and the clock may not fit side by side with no room for the title. The clock then goes onto a second row, and then the actions go with it. That row begins at the start, with its pieces a column apart and no blank row before it (4 is under 12), as the web's flex row wraps its last items first."
+                "note": "One row. The mark is first, at the columns that the app gives it (the app draws it, as it draws a picture). After a column comes the title in the page-title role (bold), which is cut with the ellipsis and takes the room left. Then come the actions and the clock, each a column after the piece before it. If the mark, the actions and the clock do not fit side by side with no room for the title, the clock goes onto a second row. Then the actions go there with it. That row begins at the start, with its pieces a column apart and no blank row before it (4 is under 12). The web's flex row also wraps its last items first."
             },
             "actions": {
                 "gap": 1,

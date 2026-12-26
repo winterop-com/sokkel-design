@@ -140,6 +140,6 @@
             }
         },
         "glyphs": ["grip-vertical", "focus-ring-start", "focus-ring-end"],
-        "note": "The status line shows the screen reader's words (move, moved). With kind, a card that is dragged out of the grid goes back to its place, and is faint there (40 percent has no cell form). The grid gives what the card carries to the app, as the web's DragData (the kind, its label, its key), and the app gives that to the part under the pointer (index.json's pointer rule). If the card is released there, it is the app's drop, and the grid's order does not change. When the card is over the grid again, the grid sorts it again. Escape puts it back. With the keyboard, a card never leaves its grid, as a sortable item never leaves its group on the web. From sokkel-tui's proposal, sections c13 and c93."
+        "note": "The status line shows the screen reader's words (move, moved). With kind, a card that is dragged out of the grid goes back to its place, and is faint there (40 percent has no cell form). The grid gives the app what the card carries, as the web's DragData (the kind, its label, its key). The app gives that to the part under the pointer (index.json's pointer rule). If the card is released there, it is the app's drop, and the grid's order does not change. When the card is over the grid again, the grid sorts it again. Escape puts it back. With the keyboard, a card never leaves its grid, as a sortable item never leaves its group on the web. From sokkel-tui's proposal, sections c13 and c93."
     }
 }
