@@ -48,8 +48,8 @@
     "appText": {"children": "The group's name."},
     "rendererSpecific": {
         "sokkel-ui": [
-            "Uppercase and the tracking are CSS (uppercase, tracking-wide); the words are given as written.",
-            "as picks the element it is drawn as (p by default; h2, h3, h4, span, div) by where it sits in the page's outline: a heading where it heads a section, a p or a span where it only labels. A renderer with no elements of its own marks a heading its own way, if at all."
+            "The capitals and the tracking are CSS (uppercase, tracking-wide). The app gives the words as they are written.",
+            "as selects the element that it is drawn as (p by default; h2, h3, h4, span, div). The app selects it by the place of the heading in the outline of the page: a heading where it heads a section, a p or a span where it is only a label. A renderer that has no elements of its own marks a heading in its own way, or does not mark it."
         ]
     },
     "drift": []
