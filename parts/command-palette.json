@@ -4,7 +4,11 @@
     "kind": "part",
     "status": "stable",
     "renderers": {
-        "sokkel-ui": {"state": "partial", "as_of": "97f92d8"},
+        "sokkel-ui": {
+            "state": "partial",
+            "as_of": "97f92d8",
+            "note": "What this round adds is built in the same round."
+        },
         "sokkel-egui": {
             "state": "partial",
             "as_of": "ef28444",
@@ -72,7 +76,11 @@
     },
     "standsOn": {"default": "popover", "box": "background"},
     "options": {
-        "open": {"type": "boolean", "does": "Shown over the page.", "sokkel-ui": "open, onOpenChange"},
+        "open": {
+            "type": "boolean",
+            "does": "Shown over the page.",
+            "sokkel-ui": "open, onOpenChange; inPage draws nothing while open is false"
+        },
         "groups": {
             "type": "rows",
             "does": "The commands under their titles: [{ title, commands, rank?, verb?, kind? }], listed by rank, lower first, one group to a title.",
@@ -140,44 +148,54 @@
         "inPage": {
             "type": "boolean",
             "default": false,
-            "does": "Drawn in the page, filling the room it is given, with no box, shade or edge: a launcher's window. The search is the page's head on the page's own ground, a rule under it, and the search, the trail, the rows and the foot start on one line. Choosing a row closes nothing, since the command says itself what happens to the window; a command that answers later still holds its row busy. Escape empties the search, then goes a step back in the trail, then asks to close. Mod+K is the app's, as is every key the palette has no use for."
+            "does": "Drawn in the page, filling the room it is given, with no box, shade or edge: a launcher's window. The search is the page's head on the palette's own ground (popover), which fills the page, a rule under it, and the search, the trail, the rows and the foot start on one line. Choosing a row closes nothing, since the command says itself what happens to the window; a command that answers later still holds its row busy. Escape empties the search, then goes a step back in the trail, then asks to close. Mod+K is the app's, as is every key the palette has no use for.",
+            "sokkel-ui": "inPage; the root is a search landmark named words.title"
         },
         "tab": {
             "type": "callback",
-            "does": "A command's second action beside its Enter: { verb, run }, run by Tab, such as going on with what was found. The palette stays open, and the foot says the verb beside Tab. On a row without one Tab moves the focus."
+            "does": "A command's second action beside its Enter: { verb, run }, run by Tab, such as going on with what was found. The palette stays open, and the foot says the verb beside Tab. On a row without one Tab moves the focus.",
+            "sokkel-ui": "tab on a command: { verb, run }"
         },
         "onActive": {
             "type": "callback",
-            "does": "Hears the active command's id, at first and as it moves by key, pointer or query, none where no command is active: to try a theme on, or show what a row holds."
+            "does": "Hears the active command's id, at first and as it moves by key, pointer or query, none where nothing is active: to try a theme on, or show what a row holds. A result of the app's own search is told by the id that search gave it.",
+            "sokkel-ui": "onActiveChange"
         },
         "onQuery": {
             "type": "callback",
-            "does": "Hears the words in the search as they change, whoever changed them, Escape included."
+            "does": "Hears the words in the search as they change, whoever changed them, Escape included.",
+            "sokkel-ui": "query, defaultQuery, onQueryChange"
         },
         "startAt": {
             "type": "text",
-            "does": "The command, by its id, that is active until the reader moves, in place of the first."
+            "does": "The command, by its id, that is active until the reader moves, in place of the first.",
+            "sokkel-ui": "defaultActive"
         },
         "trail": {
             "type": "rows",
-            "does": "What was chosen before this list, first to last: [{ label, icon? }], with what it has come to under it (trailDetail)."
+            "does": "What was chosen before this list, first to last: [{ label, icon? }], with what it has come to under it (trailDetail).",
+            "sokkel-ui": "trail, trailDetail"
         },
         "onBack": {
             "type": "callback",
-            "does": "Backspace in an empty search, and with inPage Escape there while a trail stands: the app takes a step off."
+            "does": "Backspace in an empty search, and with inPage Escape there while a trail stands: the app takes a step off.",
+            "sokkel-ui": "onBack"
         },
         "onHeight": {
             "type": "callback",
-            "does": "With inPage: how tall it would stand with every row in sight, for a window that grows and shrinks with what it holds."
+            "does": "With inPage: how tall it would stand with every row in sight, for a window that grows and shrinks with what it holds.",
+            "sokkel-ui": "onHeight"
         },
         "folded": {
             "type": "boolean",
             "default": false,
-            "does": "With inPage: the search alone. An arrow, Enter or Tab asks the app for the rest and does nothing else."
+            "does": "With inPage: the search alone. An arrow, Enter or Tab asks the app for the rest and does nothing else.",
+            "sokkel-ui": "folded, onFoldedChange(false)"
         },
         "mark": {
             "type": "node",
-            "does": "The app's mark in the search icon's place, at full strength; a spinner there while the app is at work (working)."
+            "does": "The app's mark in the search icon's place, at full strength; a spinner there while the app is at work (working).",
+            "sokkel-ui": "mark, working"
         }
     },
     "sizes": {
@@ -502,7 +520,10 @@
             "pointer-coarse decides the touch screen's Close; max-md the finger heights and, with md:max-w, the width; max-sm the meta's fold.",
             "The list fades at its foot (scroll-fade-b), and keeps the see-all row in sight under the scrolling rows.",
             "The wait is BUSY_RELEASE, generated from the busy-release token (lib/durations); useBusyRelease releases the palette once it has run, and only Escape (escape-key, close-watcher) and the Close (close-press) are heeded then. A command settling after the palette closed is let go (runCommand's current).",
-            "useSearch says slow once a query has waited WAIT_SHOWN (lib/durations, from wait-shown), timed as useBusyRelease times its wait, and searchWait (lib/search) turns it into the Searching line and the dimmed results; an earlier query's results are out of reach from the wait's first moment, a choice of one ignored."
+            "useSearch says slow once a query has waited WAIT_SHOWN (lib/durations, from wait-shown), timed as useBusyRelease times its wait, and searchWait (lib/search) turns it into the Searching line and the dimmed results; an earlier query's results are out of reach from the wait's first moment, a choice of one ignored.",
+            "The launcher: inPage draws the list with no dialog; the page is a search landmark. Its rows are a finger tall under a coarse pointer only, as a launcher's window is narrow with no phone about it; the text sizes and the meta's fold go by the window's width as everywhere.",
+            "onHeight is the height of its parts with the list as tall as its rows, told as it changes (a ResizeObserver). The active row is told from the list as it is drawn, so a row the app starts on (defaultActive) is told first.",
+            "The trail and the app's keys in the foot (hints) are drawn over the page as well; the hints and the palette's own key give way below 640."
         ],
         "sokkel-egui": [
             "CommandPalette::new(id, groups, &mut query, &mut highlight).words(..).show(ctx) returns PaletteOutcome { run, close }; the app runs the command it names by group and index.",
@@ -515,12 +536,6 @@
         ]
     },
     "drift": [
-        {
-            "renderer": "sokkel-ui",
-            "what": "the launcher",
-            "spec": "options inPage, tab, onActive, onQuery, startAt, trail, onBack, onHeight, folded, mark and filter given; anatomy.trail and anatomy.hints; layout.pageSearch, pageInset, pageFoot and trailChip.",
-            "today": "As of 97f92d8, none of them: the palette stands over the page alone, sorts what it lists, and Tab does nothing of a row's own."
-        },
         {
             "renderer": "sokkel-egui",
             "what": "the launcher",

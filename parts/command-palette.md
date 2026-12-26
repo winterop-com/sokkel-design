@@ -18,7 +18,7 @@ Sources: sokkel-ui `packages/core/src/components/CommandPalette.tsx` (`CommandPa
 `CommandList`, `CommandGroup`, `CommandItem`, `CommandShortcut`, `CommandSeparator`), `ui/dialog.tsx`,
 `ui/cmdk.tsx` (the library's own list, taken from cmdk 1.1.1),
 `ui/input-group.tsx`, `Search.tsx` (`SearchResultBody`, a two-line row), `ProseText.tsx`
-(`ProblemLine`, the refusal), `ui/kbd.tsx`, `ui/spinner.tsx`, `lib/commands.ts` (`runCommand`,
+(`ProblemLine`, the refusal), `KeyCaps.tsx`, `ui/kbd.tsx`, `ui/spinner.tsx`, `lib/commands.ts` (`runCommand`,
 `filterCommands`, `termScore`) and `hooks/use-palette-shortcut.ts`. sokkel-egui:
 `crates/core/src/widgets/menu.rs` (`CommandPalette`, `CommandGroup`, `PaletteOutcome`,
 `PaletteWords`, `palette_shortcut`) and `commands.rs` (`place_commands`, `appearance_commands`).
@@ -90,8 +90,8 @@ without a pause) never flickers between keys. A failed search says so over a Ret
 ## In the page, as a launcher
 
 With `inPage` the palette is the page: a launcher's window, which the palette fills with no box, shade
-or edge of its own. The search is its head, 60 tall in `text.title` on the page's own ground, with a
-rule under it; the search, the trail, the rows and the foot start on one line. Everything else is as
+or edge of its own. The search is its head, 60 tall in `text.title` on the palette's own ground (`popover`),
+with a rule under it; the search, the trail, the rows and the foot start on one line. Everything else is as
 over the page: rows, groups (one with an empty title has none), the app's search, a command that
 answers later.
 
@@ -103,7 +103,7 @@ answers later.
 - **The trail** (`trail`) is what was chosen before, a chip a step over the list, and what it has come
   to under them (`trailDetail`).
 - **The order is the app's** with `filter` `given`: a launcher sorts by habit, which no spelling says.
-- **The app hears** the words (`onQuery`), the active row (`onActive`) and how tall it would stand with
+- **The app hears** the words (`onQuery`), the active row or search result (`onActive`) and how tall it would stand with
   every row in sight (`onHeight`), so its window can grow and shrink. `folded` draws the search alone.
 - A key the palette has no use for goes on to the app, Mod+K with them.
 
@@ -186,8 +186,9 @@ The app gives every group's and command's words, and a rejection's own words.
 
 ## Where the launcher is
 
-sokkel-gpui draws it (`CommandPalette::in_page`). sokkel-ui, sokkel-egui (deprecated) and sokkel-tui do
-not: they are partial for it alone.
+sokkel-gpui draws it (`CommandPalette::in_page`), and sokkel-ui as of f342624 (`inPage`), where
+`onQuery` is `query` and `onQueryChange`, `onActive` is `onActiveChange`, and `startAt` is
+`defaultActive`. sokkel-egui (deprecated) and sokkel-tui do not: they are partial for it alone.
 
 ## Where sokkel-egui differs today
 

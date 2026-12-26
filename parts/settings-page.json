@@ -5,9 +5,9 @@
     "status": "preview",
     "renderers": {
         "sokkel-ui": {
-            "state": "missing",
+            "state": "partial",
             "as_of": "0928268",
-            "note": "Settings are drawn as parts/settings-dialog only."
+            "note": "Its rows, list and reset are parts/settings-dialog's; the page itself is built in the same round."
         },
         "sokkel-egui": {"state": "missing", "as_of": "ed5558c", "note": "Deprecated: sokkel-egui gets no new parts."},
         "sokkel-tui": {
@@ -203,6 +203,12 @@
         "error": "What stands in a setting's way."
     },
     "rendererSpecific": {
+        "sokkel-ui": [
+            "SettingsPage takes SettingsDialog's own groups, words and messages. SettingRow's dense is a dense row and SettingCard gathers settings or rows anywhere; an error may stand in a setting of either.",
+            "Its narrow forms go by its own width (a container query). A finger's height, and the larger text of a phone, go by the window's width as everywhere in sokkel-ui (max-md), so a desktop window narrower than 768 has them.",
+            "The head moves a desktop window, and leaves room for its buttons, through desktop, as Shell takes it.",
+            "The page takes no focus as it is drawn. In a narrow page the focus follows the view, as the entry or the Back pressed goes out of sight."
+        ],
         "sokkel-gpui": [
             "SettingsPage takes SettingsDialog's own groups and options. Setting is an element too, SettingRow::dense is a dense row and SettingCard gathers settings or rows anywhere.",
             "SettingRow and SettingsDialog keep parts/settings-dialog's rows; an error may stand in either."

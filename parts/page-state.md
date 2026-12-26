@@ -94,7 +94,7 @@ line or its own empty state.
 
 ## Where sokkel-ui differs today
 
-`line` is not built: `frame={false}` keeps a panel's padding.
+As of f342624: built.
 
 ## Where sokkel-egui differs today
 

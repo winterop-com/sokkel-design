@@ -7,7 +7,7 @@
         "sokkel-ui": {
             "state": "partial",
             "as_of": "bc89900",
-            "note": "The caps and the row are there; a sequence and a shortcut's own names are the caller's (drift)."
+            "note": "The caps and the row are there; a sequence and a shortcut's own names are the caller's (drift). What this round adds is built in the same round."
         },
         "sokkel-egui": {"state": "missing", "as_of": "ed5558c", "note": "Deprecated: sokkel-egui gets no new parts."},
         "sokkel-tui": {
@@ -29,12 +29,13 @@
     "options": {
         "names": {
             "type": "rows",
-            "does": "The keys of one press, by the names the app gives, one cap each: any text, such as ⌥ and Space, or ↑.",
-            "sokkel-ui": "KbdGroup around Kbd children"
+            "does": "The keys of one press, by the names the app gives, one cap each: any text, such as ⌥ and Space, or ↑. next gives the names of a second press, after words.then.",
+            "sokkel-ui": "names, next; KbdGroup around Kbd children draws one press by itself"
         },
         "keys": {
             "type": "text",
-            "does": "In place of names: a shortcut as the renderer writes one (mod-k, g d), named as the platform's keyboard writes its keys: ⌘ on a Mac and Ctrl elsewhere."
+            "does": "In place of names: a shortcut as the renderer writes one (mod-k, g d), named as the platform's keyboard writes its keys: ⌘ on a Mac and Ctrl elsewhere.",
+            "sokkel-ui": "a shortcut as useShortcuts binds it: { key: 'k', mod: true }, or { key: 'g', next: 'd' }"
         }
     },
     "sizes": {
@@ -52,7 +53,10 @@
     "messages": {"then": {"id": "shortcutsDialog.sequence", "en": "then"}},
     "appText": {"names": "Each key's name, where the app gives names."},
     "rendererSpecific": {
-        "sokkel-ui": ["Kbd is one cap and KbdGroup the row; the app writes the word between two presses itself."],
+        "sokkel-ui": [
+            "KeyCaps takes names and next, or a shortcut as useShortcuts binds it (keys). The shortcuts dialog and the command palette draw their keys with it.",
+            "Kbd is one cap and KbdGroup one press, for an app that draws its own row."
+        ],
         "sokkel-gpui": ["KeyCaps::new takes names and KeyCaps::shortcut a shortcut as Shortcut::new does."]
     },
     "cells": {
@@ -61,13 +65,5 @@
         "width": "Each name's width and a column at either side.",
         "pieces": {"cap": {"rows": 1, "padX": 1, "note": "The name on muted."}},
         "glyphs": []
-    },
-    "drift": [
-        {
-            "renderer": "sokkel-ui",
-            "what": "a sequence and a shortcut",
-            "spec": "options.keys, pieces.then and words.then: a shortcut is given as one text, and then stands between two presses.",
-            "today": "As of bc89900 Kbd and KbdGroup draw the names of one press only. The shortcuts dialog and the command palette name the keys and draw then between two groups themselves."
-        }
-    ]
+    }
 }

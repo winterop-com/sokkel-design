@@ -4,7 +4,8 @@ The keys to press, each as a small cap: the keys of one press side by side, and 
 sequence with "then" between them. For a row of a list, a foot that says what a key does, a tooltip
 or a help page. The structured spec is [`key-caps.json`](key-caps.json).
 
-Sources: sokkel-ui `packages/core/src/components/ui/kbd.tsx` (`Kbd`, `KbdGroup`).
+Sources: sokkel-ui `packages/core/src/components/KeyCaps.tsx` (`KeyCaps`) and `ui/kbd.tsx` (`Kbd`,
+`KbdGroup`).
 
 ## Anatomy
 
@@ -15,7 +16,7 @@ Sources: sokkel-ui `packages/core/src/components/ui/kbd.tsx` (`Kbd`, `KbdGroup`)
 | then | "then" between two presses of a sequence, 6 from each |
 
 An app gives the names of one press, one cap each, as any text (`⌥`, `Space`, `↑`); or a shortcut as
-the renderer writes one (`mod-k`, `g d`), which is named as the platform's keyboard writes its keys.
+the renderer writes one (`mod-k`, `g d`; in sokkel-ui a binding, `{ key: 'k', mod: true }`), which is named as the platform's keyboard writes its keys.
 
 ## States and tokens
 
@@ -24,8 +25,7 @@ Only at rest: `muted` ground, `muted-foreground`, `radius-sm`, `text.badge`; "th
 
 ## Where sokkel-ui differs today
 
-As of bc89900: partial. `Kbd` and `KbdGroup` draw the names of one press. The shortcuts dialog and the
-command palette name a shortcut's keys, and draw "then" between two groups, themselves.
+As of f342624: built. The shortcuts dialog and the command palette draw their keys with `KeyCaps`.
 
 ## Where sokkel-gpui differs today
 
