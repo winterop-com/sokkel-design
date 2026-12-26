@@ -17,6 +17,15 @@ version of their own (D4). A change to a part is a line here, under the name of 
   partial as of 86b0984, because its entry on a lone point on a dashed line stands. track-layer:
   sokkel-egui is partial, because its entry on clusters stands. street-map: `drift` now has the two
   things that sokkel-ui does not draw.
+- dashboard-panel: a figure is 16 after a subtitle, not 8, so that the two do not read as one phrase.
+  sokkel-ui and sokkel-gpui build this. sokkel-egui is partial, with an entry in `drift`.
+- prompt: `destructive` gives Submit the destructive look, for a removal. sokkel-ui and sokkel-gpui
+  build this.
+- table: a number's editor writes and reads the marks of the locale. sokkel-ui and sokkel-gpui build
+  this.
+- chart and time-series-panel: no axis label passes an end of the chart, also with `labelEvery`. A
+  renderer moves the label in, or makes the plot smaller.
+- text-field: a hint or a note with no room on the label's line goes under the label and wraps there.
 - date-field and time-field: the condition of Alt+ArrowDown is one text in both specs: "the input
   has focus and the user can change the field". A renderer that uses this text as a name takes the
   new text when it takes this version.

@@ -53,6 +53,9 @@ A check reads each value here:
 closer than one step of the last place, with or without `format`, as `minStep` in
 [parts/chart](chart.md). That step is 1 for 0 places, so a panel of counts ticks at whole figures.
 
+The first and the last label of the axis are fully inside the chart, also with `labelEvery`. A
+renderer moves such a label in, or makes the plot smaller.
+
 `ThresholdLegend`: `layout` (`list`, `bar`), `labels`, `title`, `unit`, `decimals`, `format`,
 `noData`. In the JSON, `layout` is `thresholdLayout` and `labels` is `thresholdLabels`.
 

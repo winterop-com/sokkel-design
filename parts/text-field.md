@@ -22,6 +22,9 @@ From top to bottom, the pieces are:
 
 A field with no description and no help draws only its label row and control.
 
+If the label's line has no room for the hint or the note, it goes under the label and wraps there. It
+never passes the end of the field.
+
 With `issuePlacement` `below`, the issues are **issue lines** under the control, in place of the mark.
 Each line has its icon and text in the tone's ink (`critical-ink`, `warning-ink`) at `text.help`, with
 its detail and actions after it. The form then grows by those lines. This is for a narrow place, where
@@ -206,7 +209,7 @@ It was compared side by side with sokkel-ui's text field stories. These are buil
 
 ## Where sokkel-gpui differs today
 
-As of 2416157: built.
+As of 9faeada: built.
 
 - `inRow` is `Columns::fields()`. Fields side by side in it share the row of their labels and the row of
   their descriptions.

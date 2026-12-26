@@ -39,7 +39,8 @@ Sources: sokkel-ui `packages/core/src/components/dashboard/DashboardGrid.tsx` (`
 `empty`, `error` (with `technical` and `onRetry`), `stale`, `flush`, `footer`, `words`.
 
 `figure` is a headline figure in the head beside the title. It has `value`, `unit`, `change`, `direction`
-(`up`, `down`, `flat`), `good` and `compared`.
+(`up`, `down`, `flat`), `good` and `compared`. It is 8 after a title, and 16 after a subtitle, so that the two
+do not read as one phrase. If it does not fit on the title's line, it goes under the title.
 
 `fullscreen` is for the web. Where the window belongs to the app (a native window), the app decides
 whether an expanded panel takes the screen (sokkel-egui's proposal f77).
@@ -109,14 +110,16 @@ not load., `retry` Retry, `stale` Not up to date. The panel's own words object i
 
 ## Where sokkel-egui differs today
 
-Built as of 9bb6d83. DashboardPanel draws the frame, a padded or flush body, the foot and the spans.
-The head has the title and subtitle, and a PanelFigure beside the title. It also has actions,
-expand, the panel menu (PanelMenu, PanelWindow) and the tools of an arranged grid. The PanelFigure
-moves under the title when the two do not fit.
+Partial as of 9b53aef. A figure is 8 after a subtitle, where the spec says 16. sokkel-egui is
+deprecated, so this stays.
+
+As of 9bb6d83, DashboardPanel draws the frame, a padded or flush body, the foot and the spans. The
+head has the title and subtitle, and a PanelFigure beside the title. It also has actions, expand,
+the panel menu (PanelMenu, PanelWindow) and the tools of an arranged grid. The PanelFigure moves
+under the title when the two do not fit.
 
 It draws the state loading (dimmed, with a sliding bar after 300 ms) and the state empty. It also
-draws failed with Retry and technical details, and the stale mark with `since`. No difference is
-left.
+draws failed with Retry and technical details, and the stale mark with `since`.
 
 ## Where sokkel-tui differs today
 
@@ -140,4 +143,4 @@ and the panel's own tools are left out first. The expanded dialog has none of th
 
 ## Where sokkel-gpui differs today
 
-As of e224d77: built.
+As of 9faeada: built.

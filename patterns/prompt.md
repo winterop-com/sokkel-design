@@ -26,9 +26,10 @@ Sources: sokkel-ui `PromptDialog.tsx` (`PromptDialog`, `PromptDialogProps`, `Pro
 ## Options
 
 `open`, `title`, `description`, the field's `label`, `hint`, `help` and `placeholder`, `defaultValue`
-(what each opening starts from), `secret` (off), `mono` (off), `allowEmpty` (off), `validate` (the value's
-issue, or nothing), `onSubmit` (takes the value; the dialog is busy during its work and shows its
-failure), `busy` and `error` (the same states, held from outside), `words`.
+(what each opening starts from), `secret` (off), `mono` (off), `allowEmpty` (off), `destructive`
+(off; Submit has the destructive look, for a removal), `validate` (the value's issue, or nothing),
+`onSubmit` (takes the value; the dialog is busy during its work and shows its failure), `busy` and
+`error` (the same states, held from outside), `words`.
 
 ## Behavior
 
@@ -72,6 +73,6 @@ body. While a failure is shown, the status slot is one row over the footer.
 
 ## Where sokkel-gpui differs today
 
-As of e224d77: built.
+As of 9faeada: built.
 
 - It is `PromptDialog`, drawn while open. The app gives `busy` and `failed` itself.

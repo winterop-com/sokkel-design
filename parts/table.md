@@ -216,6 +216,8 @@ questions, C32):
   reverse video.
 - **The bar's stops:** each control is a Tab stop in its order along the bar (sort, Table, Grid,
   Columns), before the table's one stop. Shift+Tab from the table reaches the last.
+- **The number editor:** it writes the decimal mark of the locale and no group marks, and reads the
+  marks of the locale. Thus `1,5` is one and a half in nb-NO. Text that it cannot read is never saved.
 - **The date editor:** the date field's input is bare in the cell with its pick (`chevron-down`) at the
   end. Enter, F2, a press, Backspace or Delete open it, but a typed character does not. Down opens the
   date field's calendar as a popup under the cell (above if there is no room), over the rows.
@@ -358,7 +360,7 @@ that value.
 
 ## Where sokkel-gpui differs today
 
-As of 9aa5567: built.
+As of 9faeada: built.
 
 - The menu key opens the active row's menu on Windows and Linux. In gpui 0.3.0, this key has no name on
   macOS, so only Shift+F10 works there.
