@@ -153,7 +153,7 @@
             "text": "text.body",
             "radius": "radius-md",
             "phoneMinHeight": "spacing-finger",
-            "note": "A one-line row is density.control tall, 32 regular and 28 compact (at least, with 2 over and under its 22 line); a detail under the label makes it taller. Pads 6 at its start and 32 at its end, the room for the check (layout). A finger tall below 768."
+            "note": "A row with one line is density.control tall, 32 regular and 28 compact (at least, with 2 over and under its 22 line). It is taller with a detail under the label. It is padded 6 at its start and 32 at its end, where the check is (layout). It is as tall as a touch target below 768."
         },
         "lead": {
             "icon": 16,

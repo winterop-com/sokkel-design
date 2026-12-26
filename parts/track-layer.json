@@ -112,7 +112,7 @@
         },
         "coasting": {
             "means": "A track with a speed and a heading, between reports. It is drawn on along its heading for at most coast. It then stops where it is until its next report.",
-            "reached": "motion on, and time passing since its report"
+            "reached": "motion is on, and time passes since its report"
         }
     },
     "pieces": {
@@ -128,14 +128,14 @@
                 "ground": "track-unknown",
                 "opacity": 0.24,
                 "dark": {"opacity": 0.42},
-                "note": "The affiliation's token as the symbol, fading to nothing at its edge, and fainter the more tracks there are."
+                "note": "In the affiliation's token, as the symbol. It fades to nothing at its edge, and is fainter when there are more tracks."
             }
         },
         "trail": {
             "rest": {
                 "ink": "track-unknown",
                 "opacity": 0.9,
-                "note": "In the affiliation's token, as the symbol, from nothing at its oldest end; an even 60 percent with fade off."
+                "note": "In the affiliation's token, as the symbol, from nothing at its oldest end. With fade off, it is an even 60 percent."
             }
         },
         "label": {
@@ -153,7 +153,7 @@
                 "ground": "map-selection",
                 "opacity": 0.36,
                 "dark": {"opacity": 0.5},
-                "note": "At its smallest; at its widest 14 percent, and 20 on a dark map."
+                "note": "This is at its smallest. At its widest it is 14 percent, and 20 on a dark map."
             }
         },
         "ripple": {
@@ -161,7 +161,7 @@
             "appearing": {
                 "ground": "track-unknown",
                 "edge": "track-unknown",
-                "note": "The affiliation's token: the ring from 90 percent to nothing, its inside from 18 percent."
+                "note": "The affiliation's token. The ring goes from 90 percent to nothing, and its inside from 18 percent."
             }
         },
         "pulse": {
@@ -169,7 +169,7 @@
                 "ground": "track-hostile",
                 "opacity": 0.34,
                 "dark": {"opacity": 0.5},
-                "note": "Hostile tracks only, at its strongest, and fainter the more tracks there are; nothing between two pulses."
+                "note": "Only for hostile tracks. This is at its strongest, and it is fainter when there are more tracks. There is nothing between two pulses."
             }
         },
         "cluster": {
@@ -212,15 +212,15 @@
     "appText": {"label": "Each track's label."},
     "rendererSpecific": {
         "sokkel-ui": [
-            "Drawn on maplibre from three GeoJSON sources: the tracks as points, with a symbol layer whose images are signed distance fields made in code, colored by icon-color, over circle layers for the pulse, the glow, the ripple, the halo and the ring; the trails as lines with lineMetrics, a line-gradient layer for each affiliation and each of eight bands, since a gradient takes one color a layer; and the trails' heads as plain lines.",
-            "Each frame the layer brings every track to where it is drawn and tells the sources, with updateData, only of the tracks that moved 0.05 of a pixel or more, and only once the fastest has moved a quarter of a pixel; a trail takes its newest positions at most every 4 milliseconds a trail (8 seconds at most), since maplibre draws a gradient line afresh pixel by pixel, and its head runs on from where it ends meanwhile.",
-            "The halo and the ripples are feature state (breath, ripple) stepped thirty times a second, and the pulse two constant paint properties, so none of them reloads a tile.",
-            "The layer tells the map of the next moves only once the map has drawn the last (a render with the three sources loaded), and when the map has not been idle for a quarter of a second it waits for maplibre's idle and one frame more first, unless the camera is moving or six frames pass without it; the pulse is stepped only once two frames are drawn since its last step, since a paint property set leaves the style changed for a frame. So a map of moving tracks is idle again and again, and data-map-idle holds for what waits on it.",
-            "The frames stop when nothing moves, when the page is hidden and when the map is off the screen; motion is reduced by useReducedMotion.",
-            "Labels and cluster counts are written in the map's overlay, since a basemap without fonts writes no text: labels where the layer draws its tracks, counts where the map draws its clusters.",
-            "Selection and hover are feature state, so they stay on as the sources are told of moves.",
-            "trackLegendEntries and trackCounts key the affiliations in a MapLegend; plotCourse and courseAt give a track's course and where it is drawn along it.",
-            "A mark is a second symbol layer over the tracks, its images the point shapes PointLayer draws (distance fields made in code), not turned with the heading."
+            "Drawn on maplibre from three GeoJSON sources. The first is the tracks as points. They have a symbol layer whose images are signed distance fields made in code, colored by icon-color. Under it are circle layers for the pulse, the glow, the ripple, the halo and the ring. The second is the trails as lines with lineMetrics. There is a line-gradient layer for each affiliation and each of eight bands, because a gradient takes one color for each layer. The third is the trails' heads as plain lines.",
+            "In each frame, the layer calculates where every track is drawn. With updateData, it tells the sources only about the tracks that moved 0.05 of a pixel or more, and only after the fastest has moved a quarter of a pixel. A trail takes its newest positions at most every 4 milliseconds for each trail (8 seconds at most), because maplibre draws a gradient line again pixel by pixel. Between these times, the trail's head continues from where the trail ends.",
+            "The halo and the ripples are feature state (breath, ripple), stepped thirty times a second. The pulse is two constant paint properties. Thus none of them loads a tile again.",
+            "The layer tells the map about the next moves only after the map has drawn the last ones (a render with the three sources loaded). If the map has not been idle for a quarter of a second, the layer first waits for maplibre's idle and one more frame. It does not wait if the camera moves, or if six frames pass without the idle. The pulse is stepped only after two frames are drawn since its last step, because a paint property that is set leaves the style changed for a frame. Thus a map of moving tracks is idle again and again, and data-map-idle holds for what waits on it.",
+            "The frames stop when nothing moves, when the page is hidden and when the map is off the screen. useReducedMotion tells the layer about reduced motion.",
+            "Labels and cluster counts are written in the map's overlay, because a basemap without fonts writes no text. Labels are where the layer draws its tracks, and counts are where the map draws its clusters.",
+            "Selection and hover are feature state, so they stay on when the sources get new moves.",
+            "trackLegendEntries and trackCounts give the affiliations as entries of a MapLegend. plotCourse and courseAt give a track's course and where it is drawn along it.",
+            "A mark is a second symbol layer over the tracks. Its images are the point shapes that PointLayer draws (distance fields made in code), and they do not turn with the heading."
         ],
         "sokkel-gpui": [
             "Clusters are gathered on the screen. Each track that is not yet taken gathers every other one within the radius, in the order given."
@@ -230,11 +230,11 @@
         {
             "renderer": "sokkel-egui",
             "what": "clusters gathered on the screen",
-            "spec": "cluster: nearby tracks gather into a circle of their count; a press zooms to where it falls apart.",
-            "today": "As of bf83556, each track not yet taken gathers every other within the radius on the screen, in the order given, the circle at their mean; a press fits the map to the cluster's tracks at once, without the web's supercluster expansion zoom or its eased move."
+            "spec": "cluster: nearby tracks gather into a circle with their count. A press zooms to where the cluster divides.",
+            "today": "As of bf83556, each track that is not yet taken gathers every other one within the radius on the screen, in the order given. The circle is at their mean. A press fits the map to the cluster's tracks immediately, without the web's supercluster expansion zoom or its eased move."
         }
     ],
     "cells": {
-        "note": "Motion between reports, as sokkel-ui's track layer moves its tracks (sokkel-tui's proposal c104): a terminal has no frame clock, so the app hands the layer each report with the time on its clock and asks where the tracks are drawn at its now, as the code editor's hover is told by the app's clock; while a track has not come to rest the app draws a frame each motion-fast, as a spinner turns. With motion, a track with a speed and a heading goes on along its heading at its speed for at most coast and settles onto each new report over blend, easing out and never moving back; any other glides from where it was drawn to its new report over transition; each course reckoned on the sphere, as sokkel-ui's plotCourse and follow reckon it. The symbol stands in the cell its drawn position falls in, so it moves a cell at a time as it crosses into the next; the web's quarter pixel before the map is told has no reading in cells. The leader turns with the heading as it settles, in its eight ways. Once a track has gone on past where its report put it, its trail runs on through that point to where it is drawn, as the web's head line does, a grid-dot a cell. With motion reduced nothing moves but to where it was reported; a terminal reports no prefers-reduced-motion, so the app says it, as it does for the alert ticker. Open (c104): whether the contract names how a terminal app learns that motion is reduced (a setting, or an environment variable every renderer reads alike). The effects as sokkel-tui's proposal c17 reads them: glow, halo and a ripple are blends and frames and are not drawn, nor is the trail's fade (principle 20); a pulse is drawn still (cells rules); a symbol is one cell at every zoom. In sixteen colors a selected track's ring draws no ground: its edge carries the choice, and the map under it stays read (colorDepth.ansi16.mapWash)."
+        "note": "Motion between reports is as sokkel-ui's track layer moves its tracks (sokkel-tui's proposal c104). A terminal has no frame clock. Thus the app gives the layer each report with the time on its clock, and asks where the tracks are drawn at its now, as the app's clock tells the code editor's hover. Until a track is at rest, the app draws a frame each motion-fast, as a spinner turns. With motion, a track with a speed and a heading goes along its heading at its speed for at most coast. It settles onto each new report over blend, easing out, and never moves back. Any other track glides from where it was drawn to its new report over transition. Each course is calculated on the sphere, as sokkel-ui's plotCourse and follow calculate it. The symbol is in the cell that its drawn position falls in, so it moves a cell at a time when it crosses into the next. The web's quarter pixel before the map is told has no meaning in cells. The leader turns with the heading as it settles, in its eight ways. When a track has gone past its report, its trail runs on through that point to where the track is drawn, as the web's head line does, a grid-dot for each cell. With reduced motion, nothing moves except to its reported position. A terminal reports no prefers-reduced-motion, so the app says it, as it does for the alert ticker. Open (c104): whether the contract names how a terminal app learns that motion is reduced (a setting, or an environment variable that every renderer reads in the same way). The effects are as sokkel-tui's proposal c17 reads them. The glow, the halo and a ripple are blends and frames, and are not drawn. The trail's fade is not drawn either (principle 20). A pulse is drawn still (cells rules). A symbol is one cell at every zoom. In sixteen colors, a selected track's ring draws no ground. Its edge shows the selection, and the map under it can still be read (colorDepth.ansi16.mapWash)."
     }
 }

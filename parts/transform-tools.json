@@ -136,21 +136,21 @@
     "cells": {
         "rows": 1,
         "padX": 1,
-        "width": "Three columns a tool across, or three columns down.",
+        "width": "Across, three columns for each tool. Down, three columns.",
         "density": "Nothing changes: a tool is one row.",
         "sizes": {"sm": {"rows": 1, "padX": 1}, "md": {"rows": 1, "padX": 1}},
         "pieces": {
             "group": {
-                "note": "Down by default, a tool a row with no row between them (2 px); across, a column between tools (2 px). The viewport overlay it stands in is the app's (its popover box)."
+                "note": "Down by default: each tool is a row, with no row between (2 px). Across, there is a column between tools (2 px). The viewport overlay that it is in is the app's (its popover box)."
             },
             "tool": {
                 "rows": 1,
                 "padX": 1,
-                "width": "3 columns: a column of padding each side (10 px) and the icon, at least square.",
-                "note": "Rest has no ground of its own (it stands on the bar's popover); hover on its flat hover ground; pressed on its flat primary/15 with primary-ink, and bold without color, the icon being all a cell can mark. Focus: the ring has an offset, so focus-ring-start and focus-ring-end in ring stand in the cell beside each end of the tool, outside it (the overlay's padding holds them down the bar, the gap across it); without color the tool in reverse video."
+                "width": "3 columns: a column of padding on each side (10 px) and the icon, at least square.",
+                "note": "At rest it has no ground of its own (it is on the bar's popover). Hover is on its flat hover ground. Pressed is on its flat primary/15 with primary-ink. Without color it is bold, because the icon is all that a cell can mark. Focus: the ring has an offset, so focus-ring-start and focus-ring-end in ring are in the cell beside each end of the tool, outside it. Down the bar they are in the overlay's padding, and across they are in the gap. Without color, the tool is in reverse video."
             },
             "tooltip": {
-                "note": "No floating box: the status line says a tool's word and its key (Scale, R; rect has none), as a tooltip with a key cap would (principle 23)."
+                "note": "There is no floating box. The status line shows a tool's word and its key (Scale, R; rect has none), as a tooltip with a key cap does (principle 23)."
             }
         },
         "glyphs": [
@@ -162,7 +162,7 @@
             "focus-ring-start",
             "focus-ring-end"
         ],
-        "note": "A renderer without a scene canvas holds the tool in the app: the bar holds no canvas's tool, the app keeps it and gives it as the value. Q, W, E and R are matched by the character typed, in either case, for an app whose viewport takes them. From sokkel-tui's proposal, section c51."
+        "note": "In a renderer without a scene canvas, the app keeps the tool. The bar has no canvas's tool, so the app gives the tool as the value. Q, W, E and R are matched by the typed character, in either case, for an app whose viewport takes them. From sokkel-tui's proposal, section c51."
     },
     "rendererSpecific": {
         "sokkel-ui": [
