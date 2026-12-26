@@ -5,9 +5,9 @@
     "status": "preview",
     "renderers": {
         "sokkel-ui": {
-            "state": "missing",
+            "state": "partial",
             "as_of": "0928268",
-            "note": "Settings are drawn as parts/settings-dialog only. What this round adds is built in the same round."
+            "note": "Its rows, list and reset are parts/settings-dialog's; the page itself is built in the same round."
         },
         "sokkel-egui": {"state": "missing", "as_of": "ed5558c", "note": "Deprecated: sokkel-egui gets no new parts."},
         "sokkel-tui": {
