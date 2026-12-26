@@ -1,6 +1,6 @@
 # Group label
 
-The small heading over a group of entries. It heads a rail's group, a panel's section, a palette's kind, or a table's run of rows. All of them have one look: in capitals, a little tracked, in the faint ink. Thus a theme or a change reaches every group at once. The structured spec is [`group-label.json`](group-label.json).
+The small heading over a group of entries. It heads a rail's group, a panel's section, a palette's kind, or a table's run of rows. All of them have one look: in capitals, a little tracked, in the muted ink (`muted-foreground`). Thus a theme or a change reaches every group at once. The structured spec is [`group-label.json`](group-label.json).
 
 Sources: sokkel-ui `packages/core/src/components/GroupLabel.tsx`.
 
@@ -8,7 +8,7 @@ Sources: sokkel-ui `packages/core/src/components/GroupLabel.tsx`.
 
 | Piece | What it is |
 |---|---|
-| label | The words of the heading, in capitals, tracked wide, at text.xs and 450, in faint. |
+| label | The words of the heading, in capitals, tracked wide, at text.xs and 450, in muted-foreground. |
 
 ## Options
 

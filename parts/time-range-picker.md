@@ -77,7 +77,7 @@ the default presets), `defaultMonth`, `today`, `times`, `clock` (24 or 12), `min
 
 ## In cells
 
-There is no cells reading yet. It waits for sokkel-tui's proposal.
+The form in cells follows sokkel-tui's proposals c130 to c133. See `renderers` in the JSON.
 
 ## Words
 

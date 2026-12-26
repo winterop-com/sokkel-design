@@ -8,8 +8,8 @@ A JSON Schema checks a JSON or YAML document while the reader types it, and comp
 values. A key whose object requires keys goes in whole, as a snippet. The editor offers the words of
 the app while the reader types, and describes them on hover.
 
-A find and replace bar, a fold gutter, brackets colored by depth and indent guides are options. They
-are dropped past a megabyte. The editor has a box like a field, fills a pane, or is one line at the
+A find and replace bar, a fold gutter, brackets colored by depth and indent guides are options. Past a
+megabyte, the fold gutter, the bracket colors, the indent guides and the links are off. The editor has a box like a field, fills a pane, or is one line at the
 height of a control, as a query bar. In markdown, it completes `[[links]]` to other notes. A click
 on a link with Mod held follows it. The structured spec is [`code-editor.json`](code-editor.json).
 
@@ -138,10 +138,10 @@ The type and the description of a key show on hover.
   field, Enter and Shift+Enter move between matches. In the replace field, Enter replaces. Tab goes
   through the controls of the bar, and from the close into the text. Mod+D selects the next
   occurrence, Mod+Shift+L selects every occurrence, and Mod+Alt+G goes to a line.
-- With `folding`: Ctrl+Shift+[ and Ctrl+Shift+] (Cmd+Alt+[ and ] on a Mac) fold and unfold the
-  block, and Ctrl+Alt+[ and ] every block. These are CodeMirror's own keys on `[` and `]`, which
-  principle 17 does not permit as the primary keys of a part. The fold gutter is the other way to
-  fold (open-questions.md).
+- With `folding`: Mod+. and Mod+Shift+. fold and unfold the block, and Mod+Alt+. and Mod+Alt+Shift+.
+  every block. The second keys are CodeMirror's own: Ctrl+Shift+[ and Ctrl+Shift+] (Cmd+Alt+[ and ] on a
+  Mac) for the block, and Ctrl+Alt+[ and ] for every block. Principle 17 does not permit `[` and `]` as the
+  primary keys of a part. The fold gutter also folds.
 - Mod+click follows a `[[link]]` with `onFollowLink`.
 
 ## Words

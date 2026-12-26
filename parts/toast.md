@@ -100,8 +100,8 @@ properties that Base UI sets on each toast.
 
 sokkel-egui: `Toaster` in `crates/core/src/widgets/toast.rs`, through AccessKit. The region has the
 region role with a polite liveness, named `words.region`. Each toast is a dialog node (an alert
-dialog at high priority), named by its title and described by its description. A high priority toast
-has an assertive liveness of its own in place of the hidden alert.
+dialog at high priority), named by its title and described by its description. While the focus
+is outside the toasts, a hidden alert also announces a high priority toast.
 
 egui moves the focus before a part gets the key. Thus Tab past the last toast (or Shift Tab before
 the first) puts the focus on the next control for one frame. Then the focus goes back to where F6
