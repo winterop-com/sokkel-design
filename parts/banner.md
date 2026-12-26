@@ -52,7 +52,7 @@ wash.
 
 The banner is one row. It has the icon of the tone, a gap of 1, the words, and the actions as
 one-row buttons at the end. The `x` dismiss is last, 3 columns wide. The words never wrap. Words
-that do not fit are cut with an ellipsis, and the note of the status line shows all of them
+that do not fit are cut with an ellipsis, and the note of the status line shows the full text
 (principle 23).
 
 The rule under the banner is not drawn, because the flat ground marks the strip. In cells, as on the

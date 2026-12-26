@@ -19,7 +19,7 @@ Sources: sokkel-ui `packages/core/src/components/ui/select.tsx` (`Select`, `Sele
 `SelectField.tsx` (`SelectField`, `SelectFieldOption`, `OptionRow`, `chosenDetail`, `mono`),
 `ThemePicker.tsx` (the theme select: `Choice`, `OptionLabel`), `theme-swatch.tsx` (`ThemeSwatch`,
 the swatch both draw), `lib/appearance.ts` (`ThemeOption.swatch`), `lib/popup.ts` (`POPUP`, the look
-every popup wears), `lib/issue-edge.ts` (`INVALID_EDGE`) and `lib/focus.ts`
+every popup has), `lib/issue-edge.ts` (`INVALID_EDGE`) and `lib/focus.ts`
 (`returnFocusOnKeyboard`). sokkel-egui: `crates/core/src/widgets/overlay.rs` (`Select`,
 `paint_swatch`) and `crates/core/src/tokens.rs` (`Swatch`, `swatch`).
 

@@ -302,5 +302,7 @@
             "today": "As of e224d77, a mermaid fence stays its source, as a code block."
         }
     ],
-    "cells": {"note": "The padding of a mention, 2 across, is a column on each side. Its 500 weight is not drawn bold."}
+    "cells": {
+        "note": "The padding of a mention, 2 across, is a column on each side. The 500 weight of a mention is not drawn bold."
+    }
 }

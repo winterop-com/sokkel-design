@@ -112,7 +112,7 @@ copy of a fence says `codeBlock.copy` and `codeBlock.copied`. The frame of a dia
 
 ## Cells
 
-The padding of a mention, 2 across, is a column on each side. Its 500 weight is not drawn bold.
+The padding of a mention, 2 across, is a column on each side. The 500 weight of a mention is not drawn bold.
 
 ## Renderers
 
