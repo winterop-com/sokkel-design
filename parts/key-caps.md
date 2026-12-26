@@ -22,6 +22,11 @@ the renderer writes one (`mod-k`, `g d`), which is named as the platform's keybo
 Only at rest: `muted` ground, `muted-foreground`, `radius-sm`, `text.badge`; "then" in
 `muted-foreground` at `text.help`. It is never pressed and takes no focus.
 
+## Where sokkel-ui differs today
+
+As of bc89900: partial. `Kbd` and `KbdGroup` draw the names of one press. The shortcuts dialog and the
+command palette name a shortcut's keys, and draw "then" between two groups, themselves.
+
 ## Where sokkel-gpui differs today
 
 As of 13fa40b: missing. Built in the same round, and recorded once it has landed.

@@ -10,13 +10,23 @@ own (D4); a change to a part is a line here under its name.
 - settings-page, hotkey-field and key-caps (preview, new): an app's settings filling a window of their
   own, with dense rows that follow the density in a quiet card and an error on a setting; a field that
   records keys and leaves it to the app which may be had; and the key caps by themselves. sokkel-gpui
-  builds them this round; sokkel-ui has key-caps (`Kbd`).
+  builds them this round; sokkel-ui has the caps (`Kbd`), without a sequence's then.
 - A preview part may start in a native renderer: `check.py` fails a `missing` sokkel-ui record on a
   stable part only.
+- command-palette: `inPage`, the palette as the whole of a launcher's window, with `onQuery`,
+  `onHeight`, `folded` and `mark`; and, there and over the page, a row's second action on Tab (`tab`),
+  the active row told (`onActive`, `startAt`), what was chosen before over the list (`trail`,
+  `onBack`), and the app's own order (`filter` `given`). sokkel-gpui draws it; the others are partial.
+- shell: what sokkel-gpui adds for an app: a held panel that keeps its column past the sheet, a window
+  that is no phone, and whether something hangs open.
+- page-state: `line`, one quiet line with no box and no padding where a section's rows would be.
+  text-field: `onSubmit` on a text area, with `submitKey` `enter` or `modEnter`. table: an icon
+  before a cell's text (`layout.cellIcon`). sokkel-gpui draws all three; the others are partial in
+  the first two.
 - rail: the mark, the icons and the labels stand still while the rail collapses and expands, its edge
-  passing over them (`layout.widthEase`). With `trafficLights` one collapse control stands right
-  after the window's buttons in both states (`layout.collapseBesideLights`), and the mark is the link
-  home in both. top-bar: past a collapsed rail it starts after that control.
+  passing over them (`layout.widthEase`). With `trafficLights` a rail that collapses is toggled
+  by its mark in both states, with a tooltip, and is 81 wide collapsed: the mark and the icons stand
+  centered under the window's buttons (`layout.underLights`), and nothing stands beside those.
 - renderers: sokkel-gpui (gpui, winterop-com/sokkel-gpui) is the fourth, in `index.json`, in every
   part's and pattern's `renderers` and `sources`, and in the schema, which now requires its record.
   Read at e224d77, it has 156 of the 157 built (the shell with them) and one partial, with what is

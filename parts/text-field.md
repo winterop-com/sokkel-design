@@ -28,7 +28,8 @@ a renderer shares a row being the renderer's (sokkel-egui's proposal f16).
 `label` (required), `hint` and `keyHint`, `description`, `help`, `fallback`, `required` with
 `requiredMark` (`star` or `word`), `error` (one critical issue) or `issues` (each
 `{ tone: critical | warning, text, detail?, actions? }`), `issueOpen`, `mono`, `monoLabel`,
-`numeric`, `multiline` with `rows` and `maxRows`, `placeholder`, `readOnly`, `disabled`.
+`numeric`, `multiline` with `rows`, `maxRows` and `onSubmit` with `submitKey`, `placeholder`,
+`readOnly`, `disabled`.
 
 The `issues` shape is sokkel-api's issue shape too: `text`, `detail`, and a `tone` where `critical`
 stops and `warning` does not. A server's refusal maps onto the field without being reshaped. An
@@ -85,6 +86,11 @@ others in `muted-foreground`; a `keyHint` in the code face in `muted-foreground`
 
 - Tab focuses the control. When there is an issue, the next Tab reaches the issue mark, a button.
 - Enter calls `onEnter` and Escape calls `onEscape` (one-line input only).
+- In a text area with `onSubmit`, Enter sends the text and Shift+Enter starts a line; Cmd+Enter or
+  Ctrl+Enter sends it too. With `submitKey` `modEnter` only those two send it and Enter starts a
+  line, for a text that runs to paragraphs. On a touch screen Enter always starts a line, so a
+  button beside the area sends it as well. Nothing is sent while the field is busy, read only or
+  disabled, nor by the Enter that ends a word an input method composes.
 - Keyboard focus on the mark draws the focus outline in `ring`, `focus-ring-width` wide, `focus-ring-offset` inside it (`outline-offset-focus-inset`, `IssueMark.tsx`), as the filter chip's remove draws it inside its chip.
 - On the mark, Enter or Space opens the popover. Escape closes it, and focus stays where it was.
 - A press on the label focuses the control, even a control a label does not focus by itself (an
@@ -127,8 +133,8 @@ its end, its label naming it in the status line (proposal c46).
 ## Where the renderers differ from the spec today
 
 sokkel-egui, as of ef28444, built and compared side by side with sokkel-ui's stories in light and
-dark, nothing differing: TextField over Field, the frame every field shares: the label (in
-the code face with mono_label), required with the star, said as words.required, or with requiredMark
+dark, nothing differing but `onSubmit` on a text area, which it lacks: TextField over Field, the
+frame every field shares: the label (in the code face with mono_label), required with the star, said as words.required, or with requiredMark
 word after the label; the hint, in the code face and never translated with key_hint; the note after
 it, its words (note) or a part the app draws (note_ui: a badge, a docs link), 8 after the label on
 its line or under it where the line has no room; the description, help and fallback; error and
@@ -154,13 +160,14 @@ sokkel-ui itself: its height reads `density.control`, an invalid control draws i
 rest and the 3px ring only on focus (`src/rules.test.ts` fails a ring drawn at rest), and the spoken
 prefixes are words. Every invalid control, `Field`'s and a bare primitive alike, takes its tints
 from one place (`lib/issue-edge.ts`): the edge `critical/80` at rest and `critical` on focus, the
-invalid ring (`invalid-ring`, `invalid-ring-width`) on focus only, in both schemes. No difference is left.
+invalid ring (`invalid-ring`, `invalid-ring-width`) on focus only, in both schemes. What is left:
+`onSubmit` on a text area.
 
 ## Where sokkel-tui differs today
 
 Built as of 248f24e: the frame, the issue mark and its popover, multiline, `inRow`, busy (its spinner
 in `text-field.base.rest.spinner`, Enter and Escape calling nothing until it is done) and read only.
-A masked control is parts/secret-field's.
+A masked control is parts/secret-field's. `onSubmit` on a text area is not built.
 
 ## Where sokkel-gpui differs today
 

@@ -83,9 +83,31 @@ without a pause) never flickers between keys. A failed search says so over a Ret
 - `disabled`: `true`, or why; the row at half opacity, passed over, never run.
 - `search` (the app's own: `{ search, onOpen, onSeeAll?, minQuery?, debounce?, words? }`; `debounce`
   is the pause in typing before a changed query is asked, none at 0),
-  `defaultQuery`, `filter` (`fuzzy` by default, `terms`, or the app's score), `foot`, `width` from
+  `defaultQuery`, `filter` (`fuzzy` by default, `terms`, the app's score, or `given`: the app has matched and sorted), `foot`, `width` from
   768 (`sm` 384 by default, `md` 512, `lg` 672), `description`, `wrap`, `busyRelease` (ms a
   running command holds the palette; `busy-release`, 5000, by default).
+
+## In the page, as a launcher
+
+With `inPage` the palette is the page: a launcher's window, which the palette fills with no box, shade
+or edge of its own. The search is its head, 60 tall in `text.title` on the page's own ground, with a
+rule under it; the search, the trail, the rows and the foot start on one line. Everything else is as
+over the page: rows, groups (one with an empty title has none), the app's search, a command that
+answers later.
+
+- **Choosing closes nothing.** The command says itself what happens to the window.
+- **Escape** goes one step a press: it empties the search, then takes a step off the trail
+  (`onBack`), then asks to close. Backspace in an empty search goes a step back too.
+- **Tab** runs the active row's second action (`tab`), such as going on with what was found, where
+  Enter ends there. The foot says both.
+- **The trail** (`trail`) is what was chosen before, a chip a step over the list, and what it has come
+  to under them (`trailDetail`).
+- **The order is the app's** with `filter` `given`: a launcher sorts by habit, which no spelling says.
+- **The app hears** the words (`onQuery`), the active row (`onActive`) and how tall it would stand with
+  every row in sight (`onHeight`), so its window can grow and shrink. `folded` draws the search alone.
+- A key the palette has no use for goes on to the app, Mod+K with them.
+
+`tab`, `onActive`, `startAt`, `trail`, `onBack` and `given` hold over the page as well.
 
 ## Sizes
 
@@ -129,6 +151,8 @@ without a pause) never flickers between keys. A failed search says so over a Ret
   Escape closes the palette, focus back where it was, unless a command is running and has not yet
   run `busy-release`.
 
+- In the page: Tab, Ctrl+N and Ctrl+P (down and up), Backspace and Escape as said above.
+
 ## Words
 
 `COMMAND_PALETTE_WORDS`: `placeholder` "Search or run a command", `empty` "No command matches.",
@@ -159,6 +183,11 @@ The app gives every group's and command's words, and a rejection's own words.
   returns `PaletteOutcome { run, close }`, and the app runs the command it names. `palette_shortcut`
   is Mod+K. Rows are the dropdown menu's `MenuItem::Action` in the palette's look.
   `place_commands` and `appearance_commands` build groups from the rail and the look.
+
+## Where the launcher is
+
+sokkel-gpui draws it (`CommandPalette::in_page`). sokkel-ui, sokkel-egui (deprecated) and sokkel-tui do
+not: they are partial for it alone.
 
 ## Where sokkel-egui differs today
 

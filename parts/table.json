@@ -255,6 +255,10 @@
         },
         "groupHeadPadY": 6,
         "emptyPadY": 12,
+        "cellIcon": {
+            "value": 16,
+            "note": "An icon before a cell's text, such as what kind of thing a title names: 16 in muted-foreground on the text's first line, 8 before it. The text is cut, never the icon."
+        },
         "placeholderBar": {"value": 12, "note": "A skeleton bar 12 tall at 60 percent of its cell, one per cell."},
         "placeholderRowsAtEnd": 3
     },

@@ -4,7 +4,11 @@
     "kind": "part",
     "status": "preview",
     "renderers": {
-        "sokkel-ui": {"state": "built", "as_of": "0928268"},
+        "sokkel-ui": {
+            "state": "partial",
+            "as_of": "bc89900",
+            "note": "The caps and the row are there; a sequence and a shortcut's own names are the caller's (drift)."
+        },
         "sokkel-egui": {"state": "missing", "as_of": "ed5558c", "note": "Deprecated: sokkel-egui gets no new parts."},
         "sokkel-tui": {
             "state": "missing",
@@ -61,5 +65,13 @@
         "width": "Each name's width and a column at either side.",
         "pieces": {"cap": {"rows": 1, "padX": 1, "note": "The name on muted."}},
         "glyphs": []
-    }
+    },
+    "drift": [
+        {
+            "renderer": "sokkel-ui",
+            "what": "a sequence and a shortcut",
+            "spec": "options.keys, pieces.then and words.then: a shortcut is given as one text, and then stands between two presses.",
+            "today": "As of bc89900 Kbd and KbdGroup draw the names of one press only. The shortcuts dialog and the command palette name the keys and draw then between two groups themselves."
+        }
+    ]
 }
