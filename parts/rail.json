@@ -776,7 +776,7 @@
         "sokkel-egui": [
             "There are no URLs: a press on an entry sets the app's active place, which the app routes by.",
             "The rail fills the rect the Shell gives it; a width the reader drags is app state the Shell is told.",
-            "A collapsed entry's name shows in the library's tooltip.",
+            "The name of a collapsed entry shows in the library's tooltip.",
             "Keyboard-only focus needs the last input kind tracked, as for every part.",
             "An entry's menu is the library's DropdownMenu from its more button and its context form at the pointer on a secondary click, the same MenuItems in both, as the tree's row menu; the item chosen comes back as a RailAction (the entry's id and the item's index) for the app to apply."
         ]
