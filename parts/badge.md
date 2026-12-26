@@ -1,6 +1,6 @@
 # Badge
 
-A short value as a chip: a state, a version, a count, a tag. Its variants say how loud it is; kind draws it in one of the six kind colors, a wash edged faintly in the color with its ink, for a categorical value a reader learns to tell apart at a glance (what sort of form a card is, which domain a code belongs to). The same value wears the same color wherever it is shown. The structured spec is [`badge.json`](badge.json).
+A short value as a chip: a state, a version, a count, a tag. Its variants set how strong it looks. With kind, it is in one of the six kind colors: a wash with a faint edge in the color, and the color's ink. Use kind for a categorical value that a reader learns to recognize quickly (what sort of form a card is, or which domain a code belongs to). The same value has the same color in every place. The structured spec is [`badge.json`](badge.json).
 
 Sources: sokkel-ui `packages/core/src/components/ui/badge.tsx`, `packages/core/src/lib/kind.ts (KIND_CHIP, kindOf)`.
 
@@ -8,12 +8,12 @@ Sources: sokkel-ui `packages/core/src/components/ui/badge.tsx`, `packages/core/s
 
 | Piece | What it is |
 |---|---|
-| container | The chip: 20 tall, padded 6 across and 2 down, rounded by radius-chip, a 1px edge (none but where a variant or kind draws one), text.badge, on one line; an icon, 12, before or after the words, 4 apart. As wide as its words. |
+| container | The chip: 20 tall, padded 6 across and 2 down, rounded by radius-chip, text.badge, on one line. It has a 1px edge (none, except where a variant or kind draws one). An icon, 12, is before or after the words, 4 apart. The chip is as wide as its words. |
 
 ## Options
 
-- `variant` (`default`, `secondary`, `destructive`, `outline`, `ghost`, `link`; `default` by default): How loud it is: default on primary, secondary on secondary, destructive on a destructive wash, outline only edged, ghost bare, link in primary.
-- `kind` (`blue`, `green`, `jade`, `pink`, `teal`, `violet`): One of the kind colors, laid over the variant: the color's wash at 12 percent, its edge at 30, its ink. kindOf(name) picks one steadily from a name, so the same value always wears the same color. The same paints as a chip's kind hue (`KIND_CHIP`, [chip](chip.md)); a badge is not a chip.
+- `variant` (`default`, `secondary`, `destructive`, `outline`, `ghost`, `link`; `default` by default): How strong it looks: default on primary, secondary on secondary, destructive on a destructive wash, outline with only an edge, ghost bare, link in primary.
+- `kind` (`blue`, `green`, `jade`, `pink`, `teal`, `violet`): One of the kind colors, laid over the variant: the color's wash at 12 percent, its edge at 30, its ink. kindOf(name) always picks the same color for a name, so the same value always has the same color. The paints are the same as those of a chip's kind hue (`KIND_CHIP`, [chip](chip.md)), but a badge is not a chip.
 - `children`: The words, with an icon before or after them.
 
 ## Sizes
@@ -22,8 +22,8 @@ Sources: sokkel-ui `packages/core/src/components/ui/badge.tsx`, `packages/core/s
 
 ## States and tokens
 
-- rest: The chip drawn.
-- hover: The pointer is over it: only ghost and link answer, and a badge drawn as a link (default, secondary, destructive and outline then wash too).
+- rest: The chip as drawn.
+- hover: The pointer is over it. Only ghost and link change, and a badge drawn as a link (then default, secondary, destructive and outline show a wash too).
 - focus: Keyboard focus on a badge drawn as a link: the focus outline.
 - default at rest: ground `primary`, edge `none`, ink `primary-foreground`.
 - secondary at rest: ground `secondary`, edge `none`, ink `secondary-foreground`.
@@ -42,7 +42,7 @@ Sources: sokkel-ui `packages/core/src/components/ui/badge.tsx`, `packages/core/s
 
 ## Keyboard
 
-- Tab: Reaches a badge drawn as a link (render); a plain badge takes no focus.
+- Tab: Reaches a badge drawn as a link (render). A plain badge does not get the focus.
 
 ## Words
 
@@ -50,8 +50,8 @@ None: every word is the app's.
 
 ## Where each renderer stands
 
-- sokkel-egui: As of fc9d27e: No kind on the badge (its paints are on Chip as ChipTone::Kind); no ghost or link hover; never drawn as a link; no icon after the words. The six variants and their sizes match.
-- sokkel-tui, as of f137bfe: built. As proposal c11 reads it: one row, the edge in the pad cells, a
-  link badge a stop. kindOf is a 32-bit FNV-1a hash of the name modulo six (blue, green, jade, pink,
-  teal, violet), a hash the spec does not name.
+- sokkel-egui: As of fc9d27e: There is no kind on the badge (its paints are on Chip as ChipTone::Kind). There is no ghost or link hover. It is never drawn as a link. There is no icon after the words. The six variants and their sizes match.
+- sokkel-tui, as of f137bfe: built. It follows proposal c11: one row, with the edge in the pad cells, and
+  a link badge is a tab stop. kindOf is a 32-bit FNV-1a hash of the name modulo six (blue, green, jade,
+  pink, teal, violet). The spec does not name this hash.
 - sokkel-gpui, as of e224d77: built.
