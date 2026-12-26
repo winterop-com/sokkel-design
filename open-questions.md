@@ -796,8 +796,8 @@ The forms are:
 
 A renderer in cells draws them in the resolved forms of `primary`. For detection-overlay, these are
 its `faded.steppedBack` and the flat ground of its selected mark. A track color keeps its full
-strength where it is drawn so (a mark at rest, its outline, the dot of a tag, the crosshair of a
-track that is followed).
+strength where it is drawn so. This is a mark at rest, its outline, the dot of a tag and the
+crosshair of a track that is followed.
 
 This is written into the `cells` of detection-overlay and video-follow.
 
