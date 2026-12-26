@@ -3,57 +3,79 @@
 > "Ideally I could create web / Tauri / Electron / egui apps all in a similar fashion, at least
 > adhering to similar designs."
 
-Web, Tauri and Electron apps already share one renderer: sokkel-ui, where every example is one web
-app in `web/`, `electron/` and `tauri/` shells. The native ones are sokkel-egui, on egui (deprecated since 2026-12-25), and sokkel-gpui, on
-gpui, and ratatui is the terminal one, sokkel-tui. sokkel-design is the contract the four renderers
-implement: the tokens, the rules and the parts' specs, written once.
-It has the same shape as sokkel-api: one contract, an implementation per stack, and a check between
-them. The contract decides and each renderer stays idiomatic. When a renderer drifts, a check fails
-in that renderer's CI before any app sees it.
+Web, Tauri and Electron apps already share one renderer: sokkel-ui. There, every example is one web app
+in `web/`, `electron/` and `tauri/` shells. The native renderers are sokkel-egui, on egui (deprecated
+since 2026-12-25), and sokkel-gpui, on gpui. The terminal renderer is sokkel-tui, on ratatui.
+sokkel-design is the contract that the four renderers implement: the tokens, the rules and the specs of
+the parts, written once.
 
-It covers one hundred and fifty-nine parts and three patterns, each listed in `index.json` with its status. The
-parts fall into families: the button, the frame (rail, top bar, status line, page header, section,
-page state, no-access screen, side panel, shell panel, pane tabs, dock layout, banner, detail pane, board item panel, server menu, group label, unfoldable,
-tour, component section), fields (text, secret, yes/no, date, time, number, slider, color, vector, tags, repeat,
-computed, rating, money, money choice, one-time code, hotkey, choice list, segmented, select, tree select, period picker, repeated group, property row, filter chip and
-filter bar, swatch picker,
-reference field, schema form), overlays (dropdown
-menu, tooltip, key caps, dialog, settings dialog, settings page, series scope dialog, command palette), data (table, tree, JSON
-tree, description list, progress cell, money, line items, phone number, code readout, countdown, markdown view, code editor, sortable grid, asset grid, item card, task card, badge,
-chip, stat, meter, issue count, API link, problem), messaging and calls (composer, message composer,
-letter, emoji picker, reaction bar, notification inbox, call bar, call stage, call tile), time (run
-timeline, clip timeline, playback timeline, agenda), the chart family (chart, dashboard panel, stat
-panel, time series panel, gauge panel, bar gauge, heatmap panel), maps and tracking (street map, map compass, coordinates, follow, go-to, middle, search, area and ruler,
-track, zone, link and coverage layers, track card, glyph and roster, freshness), cameras (camera
-wall, camera control, video follow, picture zones, detection overlay, timeline and gallery), titles
-over a video (lower third, chapter badge), the 3D
-viewport (scene canvas, viewport overlay, axis gizmo, transform tools and transform space), and
-walls (status wall, alert ticker, departure board, line badge, service notice). The patterns are the
-shell, the prompt (a dialog asking for one value) and the kiosk (the frame of a wall or kiosk view).
-All of it is at the contract version `index.json` names, whose minor the renderers share
-(`CHANGELOG.md`). Every word a part says carries its message id, and the contract carries
-sokkel-ui's ICU catalogs (`messages/en.json`), so one translation serves every renderer. sokkel-ui
-checks its components against a pinned copy of the specs (`src/parts.test.ts`); sokkel-egui builds
-its widgets from them and takes its resolved tokens and paints from `tokens/tokens.resolved.json`;
-sokkel-tui does the same in a terminal, reading the paints' opaque forms, each part's cells and
-`glyphs.json`; sokkel-gpui builds its widgets from the specs and embeds the resolved tokens and paints
-and the English catalog. Each part says how far each renderer has built it (`renderers`).
+It has the same shape as sokkel-api: one contract, an implementation per stack, and a check between
+them. The contract decides, and each renderer stays idiomatic. When a renderer drifts, a check fails in
+the CI of that renderer before any app sees the drift.
+
+The contract covers 159 parts and three patterns. `index.json` lists each one with its status. The parts
+are in these families:
+
+- **The button.**
+- **The frame:** rail, top bar, status line, page header, section, page state, no-access screen, side
+  panel, shell panel, pane tabs, dock layout, banner, detail pane, board item panel, server menu, group
+  label, unfoldable, tour, component section.
+- **Fields:** text, secret, yes/no, date, time, number, slider, color, vector, tags, repeat, computed,
+  rating, money, money choice, one-time code, hotkey, choice list, segmented, select, tree select, period
+  picker, repeated group, property row, filter chip and filter bar, swatch picker, reference field, schema
+  form.
+- **Overlays:** dropdown menu, tooltip, key caps, dialog, settings dialog, settings page, series scope
+  dialog, command palette.
+- **Data:** table, tree, JSON tree, description list, progress cell, money, line items, phone number, code
+  readout, countdown, markdown view, code editor, sortable grid, asset grid, item card, task card, badge,
+  chip, stat, meter, issue count, API link, problem.
+- **Messaging and calls:** composer, message composer, letter, emoji picker, reaction bar, notification
+  inbox, call bar, call stage, call tile.
+- **Time:** run timeline, clip timeline, playback timeline, agenda.
+- **The chart family:** chart, dashboard panel, stat panel, time series panel, gauge panel, bar gauge,
+  heatmap panel.
+- **Maps and tracking:** street map, map compass, coordinates, follow, go-to, middle, search, area and
+  ruler, track, zone, link and coverage layers, track card, glyph and roster, freshness.
+- **Cameras:** camera wall, camera control, video follow, picture zones, detection overlay, timeline and
+  gallery.
+- **Titles over a video:** lower third, chapter badge.
+- **The 3D viewport:** scene canvas, viewport overlay, axis gizmo, transform tools and transform space.
+- **Walls:** status wall, alert ticker, departure board, line badge, service notice.
+
+The patterns are the shell, the prompt (a dialog that asks for one value) and the kiosk (the frame of a
+wall or kiosk view).
+
+All of it is at the contract version that `index.json` names. The renderers share the minor of that
+version (`CHANGELOG.md`). Every word that a part says has its message id, and the contract carries the ICU
+catalogs of sokkel-ui (`messages/en.json`). Thus one translation serves every renderer.
+
+Each renderer uses the contract in its own way:
+
+- sokkel-ui checks its components against a pinned copy of the specs (`src/parts.test.ts`).
+- sokkel-egui builds its widgets from the specs. It takes its resolved tokens and paints from
+  `tokens/tokens.resolved.json`.
+- sokkel-tui does the same in a terminal. It reads the opaque forms of the paints, the cells of each part
+  and `glyphs.json`.
+- sokkel-gpui builds its widgets from the specs. It embeds the resolved tokens and paints and the English
+  catalog.
+
+Each part says how far each renderer has built it (`renderers`).
 
 ## Layers
 
 | Layer | What it holds | Here |
 |---|---|---|
-| Foundations | Tokens: themes in light and dark, the derived surfaces, density levels, text sizes, the parts tokens, text roles, the radius ladder, the focus and invalid rings, motion, layers, elevations, breakpoints and form-factor widths, the sixteen ANSI colors. The status vocabulary: the run and health states every status part knows, each in a color. For cells: the grid in columns, the check sizes, text roles in cells, color depths and glyphs | sokkel-ui's `tokens.json` at the commit `sokkel-ui.json` pins, resolved into `tokens/tokens.resolved.json`; `index.json` (`renderers`, `cells`, `colorDepth`, `statuses`); `glyphs.json` |
-| Words | Every word's English as an ICU MessageFormat string by its message id, `<part>.<word>`: sokkel-ui's catalogs, one per package, as one | `messages/en.json`, from the pinned commit; each spec's `messages` |
+| Foundations | Tokens: themes in light and dark, the derived surfaces, density levels, text sizes, the parts tokens, text roles, the radius ladder. Also the focus and invalid rings, motion, layers, elevations, breakpoints and form-factor widths, the sixteen ANSI colors. The status vocabulary: the run and health states every status part knows, each in a color. For cells: the grid in columns, the check sizes, text roles in cells, color depths and glyphs | sokkel-ui's `tokens.json` at the commit `sokkel-ui.json` pins, resolved into `tokens/tokens.resolved.json`; `index.json` (`renderers`, `cells`, `colorDepth`, `statuses`); `glyphs.json` |
+| Words | The English of every word as an ICU MessageFormat string by its message id, `<part>.<word>`. These are the catalogs of sokkel-ui, one per package, as one | `messages/en.json`, from the pinned commit; each spec's `messages` |
 | Principles | Rules every renderer keeps, whatever its toolkit | `principles.md` |
 | Parts | One spec per part: anatomy, options, sizes per density, states, tokens per state, keyboard, words | `parts/<id>.md` + `parts/<id>.json` |
 | Patterns | Parts arranged into a whole: the app frame first | `patterns/<id>.md` + `patterns/<id>.json` |
 | Specimens | The fixed list of Storybook story paths every renderer draws, compared by eye | `specimens.md` + `specimens.json` |
-| Markdown tree | What a markdown text reads into, so a server reads a note once and every renderer draws the same tree: mdast with the nodes linked notes add, its schema, and texts with the trees they must read into | `markdown/README.md`, `schema/markdown-tree.schema.json`, `markdown/fixtures/` |
+| Markdown tree | What a markdown text reads into. A server reads a note once, and every renderer draws the same tree. The tree is mdast with the nodes that linked notes add. This layer also has its schema, and texts with the trees they must read into | `markdown/README.md`, `schema/markdown-tree.schema.json`, `markdown/fixtures/` |
 
-The `.md` file is for people: it explains the part and cites where sokkel-ui does each thing. The
-`.json` file is what a renderer tests against. When the two disagree, the JSON wins and the `.md` is
-fixed.
+The `.md` file is for people. It explains the part and cites where sokkel-ui does each thing. The `.json`
+file is what a renderer tests against. When the two disagree, the JSON wins and the `.md` is fixed.
+
 
 ```
 sokkel-design/
@@ -80,41 +102,42 @@ sokkel-design/
 
 ## The part format
 
-One JSON file per part, so a change to one part stays in one diff. `index.json` lists the parts, the
-contract version and the foundations every part refers to. `schema/part.schema.json` validates every
-part and pattern file. serde reads them into typed structs, or a build step turns them into Rust
-constants. This follows the format the egui side asked for (`sokkel-egui/docs/proposals/sokkel-design-egui.md`,
-section c).
+There is one JSON file per part, so a change to one part stays in one diff. `index.json` lists the parts,
+the contract version and the foundations that every part refers to. `schema/part.schema.json` validates
+every part and pattern file. serde reads the files into typed structs, or a build step turns them into
+Rust constants. This follows the format that the egui side asked for
+(`sokkel-egui/docs/proposals/sokkel-design-egui.md`, section c).
 
 | Key | Holds |
 |---|---|
 | `id`, `kind`, `status` | `button`; `part` or `pattern`; `stable` or `preview` (see "Versions and status") |
-| `renderers` | For `sokkel-ui`, `sokkel-egui`, `sokkel-tui` and `sokkel-gpui`: `{ state, as_of, note }`, state `missing`, `partial` or `built`, as of a commit of that renderer's repository. `built` means drawn from the spec with nothing left in `drift` |
-| `sources` | The files each renderer draws it from today, by repo |
+| `renderers` | For `sokkel-ui`, `sokkel-egui`, `sokkel-tui` and `sokkel-gpui`: `{ state, as_of, note }`. The state is `missing`, `partial` or `built`, as of a commit of that renderer's repository. `built` means that the part is drawn from the spec with nothing left in `drift` |
+| `sources` | The files from which each renderer draws the part today, by repo |
 | `anatomy` | Each named piece and what it is; paint and sizes refer to these names |
-| `standsOn` | The surface each piece (or variant) stands on, `default` for the rest: an opaque color token, which the resolver lays the paints over for a renderer that cannot blend |
-| `alsoStandsOn` | Optional: the other surfaces a piece (or variant) may stand on, by piece with a `default` (a ghost button in a section's head or a popover); the resolver lays each paint over each of them too (`flatOn`, `fadedOn`) |
+| `standsOn` | The surface that each piece (or variant) stands on, with `default` for the rest. It is an opaque color token. The resolver lays the paints over it for a renderer that cannot blend |
+| `alsoStandsOn` | Optional: the other surfaces that a piece (or variant) may stand on, by piece with a `default` (a ghost button in a section's head or a popover). The resolver lays each paint over each of them too (`flatOn`, `fadedOn`) |
 | `options` | What an app sets (variant, size, busy, ...), with values and default. CSS context styling becomes an explicit option here (see the rules below) |
-| `sizes` | Per size: `height`, `padX`, `gap`, `icon`, `text`, `radius`, `phoneMinHeight`, `phoneHitArea` (a finger's square hit area without growing), `phoneHitHeight` (a finger tall across its width, where neighbours stand close), ... |
+| `sizes` | Per size: `height`, `padX`, `gap`, `icon`, `text`, `radius`, `phoneMinHeight`, `phoneHitArea`, `phoneHitHeight`, ... `phoneHitArea` is a finger's square hit area that does not make the target larger. `phoneHitHeight` is a finger tall across the target's width, where neighbors stand close |
 | `layout` | Lengths that are not per size: insets, gaps, widths, breakpoints the part reads |
-| `cells` | Optional: the part in a cell grid. `rows`, `padX`, `padY`, `gap` in rows and columns (or `{ regular, compact }`), how its `width` is found, what `density` changes, the same by `sizes` and `pieces`, and the `glyphs` it draws (names in `glyphs.json`) |
+| `cells` | Optional: the part in a cell grid. It has `rows`, `padX`, `padY` and `gap` in rows and columns (or `{ regular, compact }`), how its `width` is found, and what `density` changes. It has the same by `sizes` and `pieces`, and the `glyphs` that the part draws (names in `glyphs.json`) |
 | `states` | Every state: what it means, how it is reached, and its part-wide effect (opacity, ring, offset, focusable) |
 | `variants` / `pieces` | A paint map per variant (button) or per anatomy piece (text field, table): `state -> { ground, edge, ink, ring, ... }`. A state left out paints as `rest` |
-| `variantsWithout` | Optional: by piece, the variants that never draw it (a status chip has no remove button), which get no paints of a piece in their ink |
+| `variantsWithout` | Optional: by piece, the variants that never draw it (a status chip has no remove button). These variants get no paints of a piece in their ink |
 | `keyboard` | A list of `{ keys, does, when }` |
 | `words` | `key -> English default`, the same keys in every renderer; a count takes `{ "one": ..., "other": ... }` |
-| `messages` | For every word, by its key: `{ id, en, with? }`, its message id in sokkel-ui's catalogs and its English there as an ICU MessageFormat string (`with` the values a word fixes where it is one form of a message that takes more, as a select's other branch); `null` where the catalog holds no message for it. See "Words by message id" |
-| `samples` | For each word that interpolates or counts: `[{ "with": { "count": 0 }, "says": "0 rows" }, ...]`, what it says at zero, one and many and with each value it interpolates |
+| `messages` | For every word, by its key: `{ id, en, with? }`. `id` is its message id in the catalogs of sokkel-ui, and `en` is its English there as an ICU MessageFormat string. `with` holds the values that a word fixes, where the word is one form of a message that takes more (the other branch of a select). The entry is `null` where the catalog holds no message for the word. See "Words by message id" |
+| `samples` | For each word that interpolates or counts: `[{ "with": { "count": 0 }, "says": "0 rows" }, ...]`. This is what the word says at zero, one and many, and with each value it interpolates |
 | `appText` | Text the app gives (a label, a reason), never defaulted |
-| `rendererSpecific` | What only one renderer does, by repo. A look only one renderer can draw (the web's blur under a dialog's backdrop) is said here and kept out of every paint, so no renderer is held to it |
+| `rendererSpecific` | What only one renderer does, by repo. Some looks can be drawn by one renderer only (the web's blur under a dialog's backdrop). Such a look is recorded here and kept out of every paint, so no renderer has to draw it |
 | `drift` | Where a renderer differs from the spec today: `{ renderer, what, spec, today }` |
 
-**Token references** use the resolved names, as `tokens.resolved.json` names them. Each name is the
-CSS custom property without `--` (`primary`, `radius-control`, `spacing-finger`). Density lengths are
-`density.<name>` (`density.row`, which is CSS `--density-row`), and text roles are `text.<role>`
-(`text.action`, which is the CSS class `text-action`); every text size is a role, the plain sizes
-(`text.sm`, `text.graph-title`) at weight 400 where the token names none. Each key takes one kind of name, and the
-schema and the check hold it:
+**Token references** use the resolved names, as `tokens.resolved.json` names them. Each name is the CSS
+custom property without `--` (`primary`, `radius-control`, `spacing-finger`). Density lengths are
+`density.<name>` (`density.row`, which is CSS `--density-row`). Text roles are `text.<role>`
+(`text.action`, which is the CSS class `text-action`). Every text size is a role. The plain sizes
+(`text.sm`, `text.graph-title`) are at weight 400 where the token names no weight.
+
+Each key takes one kind of name. The schema and the check fail any other kind:
 
 | Keys | Take |
 |---|---|
@@ -129,69 +152,77 @@ schema and the check hold it:
 **Values** (the authoring form; renderers read the resolved paints, below).
 - A color is a token name. `primary/80` is that token at 80 percent alpha, as Tailwind's `bg-primary/80`
   and egui's `color_at("primary", 0.8)` paint it.
-- `mix(secondary, foreground 5%)` is a mix in oklch, and `mix-oklab(critical 8%, card)` one in
-  oklab. Such mixes live in sokkel-ui's components today, not in the tokens.
-- `none` is transparent. `inherit` is the ink of what the piece stands on, kept only where a part
-  follows its surroundings (an outline or ghost button, the quiet select, the status line's live
-  dot): foreground on the page, popover-foreground in a popup, sidebar-foreground on the rail, the
-  note's ink in a status line. Each such piece says so in its note. A renderer without inheritance
-  passes the surface's ink down to it. Where a part always stands on one surface, its spec names
-  that ink instead.
-- A parts token such as `page-title-ink` is a color in every theme: where a theme sets none it falls
-  back to `foreground` in the tokens themselves.
-- A length is px (1rem = 16px = 1 egui point at scale 1), a length token name, or
-  `{ "regular": n, "compact": n }`. The focus ring is `focus-ring-width` wide and `focus-ring-offset`
-  off, the invalid ring `invalid-ring` and `invalid-ring-width`, and a part that cannot be used is
-  at `disabled-opacity`; a spec names these tokens rather than their values.
+- `mix(secondary, foreground 5%)` is a mix in oklch, and `mix-oklab(critical 8%, card)` is a mix in oklab.
+  Such mixes are in the components of sokkel-ui today, not in the tokens.
+- `none` is transparent.
+- `inherit` is the ink of what the piece stands on. It is kept only where a part follows its surroundings
+  (an outline or ghost button, the quiet select, the live dot of the status line). It is foreground on the
+  page, popover-foreground in a popup, sidebar-foreground on the rail, and the ink of the note in a status
+  line. Each such piece says so in its note. A renderer without inheritance passes the ink of the surface
+  down to the piece. Where a part always stands on one surface, its spec names that ink instead.
+- A parts token such as `page-title-ink` is a color in every theme. Where a theme sets none, the token
+  falls back to `foreground` in the tokens themselves.
+- A length is one of these: px (1rem = 16px = 1 egui point at scale 1), a length token name, or
+  `{ "regular": n, "compact": n }`.
+- The focus ring is `focus-ring-width` wide and `focus-ring-offset` off. The invalid ring is `invalid-ring`
+  and `invalid-ring-width`. A part that cannot be used is at `disabled-opacity`. A spec names these tokens,
+  not their values.
 - A paint may carry `dark: { ... }` for what changes in the dark scheme beyond the tokens themselves.
 - A paint map key joins states with `+` for their combination (`invalid+focus`). Each state named
   must be in `states`.
-- A spec names only tokens the pinned sokkel-ui has. A new token lands in sokkel-ui first, then
-  the pin moves (`bun scripts/resolve.ts --ref <ref>`), and then a spec may name it.
+- A spec names only tokens that the pinned sokkel-ui has. A new token goes into sokkel-ui first. Then the
+  pin moves (`bun scripts/resolve.ts --ref <ref>`). After that, a spec may name the token.
 
-**Words said as functions.** sokkel-ui keeps its words as functions (`rows: (count) => ...`), and
-the spec writes them as templates. A word that interpolates or counts carries `samples`: what it
-says at zero, one and many (1200, so the sample shows whether the thousands are grouped) and with
-each value it interpolates. sokkel-ui's parts test calls each function with each sample's values
-and compares; `check.py` fails such a word without samples. A count the part never says of zero (a
-form's issue count, which is not drawn at zero) is sampled at one and many.
+**Words said as functions.** sokkel-ui keeps its words as functions (`rows: (count) => ...`), and the spec
+writes them as templates. A word that interpolates or counts has `samples`. They give what the word says at
+zero, one and many, and with each value it interpolates. Many is 1200, so the sample shows whether the
+thousands are grouped. A count that the part never says at zero is sampled at one and many (the issue count
+of a form, which is not drawn at zero).
 
-**Words by message id.** sokkel-ui gives every word a message id, `<part>.<word>`: the part's
-words constant in camel case and the word's key (`DATA_TABLE_WORDS.rows` is `dataTable.rows`), a
-nested word its path (`emojiPicker.groups.recent`). A word a part takes from another part keeps that
-part's id (`field.required`, `issueCount.errors`), so it is translated once. Each package's English
-catalog (`packages/<package>/messages/en.json`) holds every word as an ICU MessageFormat string: a
-count is a plural (`{count, plural, one {# row} other {# rows}}`), a choice a select, numbers and
-dates `{count, number}` and `{at, date, ::MMMd}`. The resolver writes them as one,
-`messages/en.json`, from the pinned commit; each spec's `messages` names each word's id and its
-English as the catalog holds it, and `check.py` fails an id the catalog lacks, English that is not
-the catalog's, and a word with no entry. Renderers key their strings by these ids and read the same
-catalogs, an app's translation spread over the English one, so one translation serves them all
-(principle 24). A word whose catalog entry is missing (`null`) is a phrase that formats rather than
-says; `open-questions.md` lists them.
+The parts test of sokkel-ui calls each function with the values of each sample and compares the result.
+`check.py` fails such a word without samples.
 
-**Rules for writing a spec** (the egui side's section e, made rules):
-1. **Today's behavior, cited.** A spec states what sokkel-ui does now, with file and prop. A change
-   is written as a `drift` entry or in `open-questions.md`, never written in silently.
-2. **Context becomes an option.** Styling that CSS takes from context (`:has()`, `in-data-[slot=...]`,
-   `aria-expanded`, `has-data-[icon=...]`) is an explicit option or state of the part, so an
-   immediate-mode renderer can be told it.
+**Words by message id.** sokkel-ui gives every word a message id, `<part>.<word>`. The id is the words
+constant of the part in camel case, and the key of the word (`DATA_TABLE_WORDS.rows` is `dataTable.rows`).
+A nested word has its path (`emojiPicker.groups.recent`). A word that a part takes from another part keeps
+the id of that part (`field.required`, `issueCount.errors`), so it is translated once.
+
+The English catalog of each package (`packages/<package>/messages/en.json`) holds every word as an ICU
+MessageFormat string:
+
+- A count is a plural (`{count, plural, one {# row} other {# rows}}`).
+- A choice is a select.
+- Numbers and dates are `{count, number}` and `{at, date, ::MMMd}`.
+
+The resolver writes the catalogs as one, `messages/en.json`, from the pinned commit. The `messages` of each
+spec name the id of each word and its English, as the catalog holds it. `check.py` fails an id that the
+catalog does not have, English that is not the English of the catalog, and a word with no entry.
+
+Renderers key their strings by these ids and read the same catalogs. The translation of an app is spread
+over the English catalog. Thus one translation serves all the renderers (principle 24). A word whose catalog
+entry is missing (`null`) is a phrase that formats rather than says. `open-questions.md` lists these words.
+
+**Rules for writing a spec** (section e of the egui side, made rules):
+1. **Today's behavior, cited.** A spec states what sokkel-ui does now, with file and prop. A change is
+   written as a `drift` entry or in `open-questions.md`. It is never put into the spec without a record.
+2. **Context becomes an option.** CSS takes some styling from context (`:has()`, `in-data-[slot=...]`,
+   `aria-expanded`, `has-data-[icon=...]`). This styling is an explicit option or state of the part, so that
+   an app can give it to an immediate-mode renderer.
 3. **Fixed sizes where a part flows in a row.** egui wraps a row only before a child whose size it
    knows. A part that sits in a flowing row (chips, badges, tiles, buttons in a toolbar) states its
    height and how its width is found.
 4. **Focus says how it was reached.** Each focus state says `on: "keyboard"` (`:focus-visible`) or
-   `on: "any"`. A browser shows the ring of a text input on any focus. Keyboard-only focus requires a
-   renderer to track the last input kind, a key or a pointer, as a browser does.
-5. **Breakpoints as values.** `md` is `breakpoint-md` (768) and `lg` is `breakpoint-lg` (1024);
-   `xl` is 1280, a value until the tokens have `breakpoint-xl`; and the finger size is
-   `spacing-finger` (44). A part's layout by its own box (the table) is stated as px of that box,
-   never as window width.
+   `on: "any"`. A browser shows the ring of a text input on any focus. For keyboard-only focus, a renderer
+   must track the last input kind, a key or a pointer, as a browser does.
+5. **Breakpoints as values.** `md` is `breakpoint-md` (768) and `lg` is `breakpoint-lg` (1024). `xl` is
+   1280, a value until the tokens have `breakpoint-xl`. The finger size is `spacing-finger` (44). If a part
+   has a layout by its own box (the table), the spec states it as px of that box, never as window width.
 
 ## Resolved paints: renderers never mix colors
 
-The color grammar above is how a spec is written. No renderer evaluates it (principle 20). The
-resolver (`scripts/resolve.ts`, `scripts/paints.ts`) resolves every color and ring a spec names
-(alpha and mix alike) for every theme and scheme, and writes the results into a `paints` section of
+The color grammar above is how a spec is written. No renderer evaluates it (principle 20). The resolver
+(`scripts/resolve.ts`, `scripts/paints.ts`) resolves every color and ring that a spec names, alpha and mix
+alike, for every theme and scheme. It writes the results into a `paints` section of
 `tokens/tokens.resolved.json` (`schema/paints.schema.json`):
 
 ```json
@@ -213,95 +244,109 @@ A mix such as `mix(secondary, foreground 5%)` resolves to one opaque color the s
 - **Key:** `<part>.<variant>.<state>.<piece>`. `variant` is `base` for a part without variants.
   `piece` is `container` for a variant's own paint. `state` is a state key, `+` joined for a
   combination.
-- **Complete:** each paint already lays the layers over each other in order: rest, each state the
-  key joins, then the joined key. In each step the part-wide piece (`pieces.container`) is laid
-  first, then the variant's or piece's own paint, each followed in dark by its `dark` layer, then
-  the state's effect ring. A renderer takes one paint and draws it.
+- **Complete:** each paint already has its layers laid over each other. A renderer takes one paint and
+  draws it. The order of the steps is: rest, each state that the key joins, then the joined key. Each step
+  lays these layers, in this order:
+    1. the part-wide piece (`pieces.container`), then its `dark` layer in dark
+    2. the variant's or piece's own paint, then its `dark` layer in dark
+    3. the effect ring of the state.
 - **Rings and outlines:** a ring with an `offset` is an `outline`, drawn that far outside the box
-  (keyboard focus); it stacks with a `ring`. Every other ring replaces the ring before it, as CSS
+  (keyboard focus). It stacks with a `ring`. Every other ring replaces the ring before it, as CSS
   box-shadow rings do. Ring widths and offsets are resolved to px.
-- **Sparse:** only `rest` and the states a spec paints are present. A renderer asked for another
-  state takes `rest`, which is picking a paint, not mixing one. An option's overlay
-  (`destructive-hover`, a variant whose rest paints nothing) is marked `overlay`, holds only its own
-  fields, and is laid over by field.
-- **No density key:** nothing a paint holds varies by density. Lengths per density stay where they
+- **Sparse:** only `rest` and the states that a spec paints are present. For another state, a renderer
+  takes `rest`. This selects a paint and does not mix one. The overlay of an option (`destructive-hover`, a
+  variant whose rest paints nothing) is marked `overlay`. It holds only its own fields and is laid over by
+  field.
+- **No density key:** nothing that a paint holds varies by density. Lengths per density stay where they
   are in the resolved file.
-- **Checked:** `paintSources` keeps each field's expression, the same in every theme, once per
-  scheme. `verify-colors` draws that expression in Chromium (`color-mix(in oklab, var(--primary) 80%,
-  transparent)` for `primary/80`) for each theme and scheme from sokkel-ui's own CSS at the pinned
-  commit, and fails a paint off by more than 2/255, as it does every color token and elevation.
-
+- **Checked:** `paintSources` keeps the expression of each field once per scheme, because it is the same in
+  every theme. For each theme and scheme, `verify-colors` draws that expression in Chromium
+  (`color-mix(in oklab, var(--primary) 80%, transparent)` for `primary/80`). It uses the CSS of sokkel-ui at
+  the pinned commit. It fails a paint that is off by more than 2/255, and does the same for every color
+  token and elevation.
 - **Opaque forms:** a renderer that cannot blend (a terminal) reads `flat[field]`, else the field.
-  `flat` holds each field that is not opaque, or is `inherit`, laid over the surface the piece stands
-  on (the spec's `standsOn`, kept in `paintSources` as `standsOn`) in sRGB, as a browser composites:
-  the ground over the surface; the edge, ink, rule, mark, placeholder and an inset ring over that
-  flat ground; a ring or outline outside the box over the surface. `inherit` is the surface's own
-  ink. `faded` holds, by state, every color field drawn at the opacity a state's effect sets
-  (`disabled` at `disabled-opacity`), on that state's key where the spec paints it, else on rest;
-  an effect on `container` in a part with variants fades each variant's own paint (clip-timeline's
-  faded clips).
-  `button.default.hover.container` in tidevann light: `"flat": {"ground": "#3287b2", "edge":
-  "#3287b2"}`. verify-colors draws both in Chromium, the surface filled on a canvas and the layers
-  over it.
+    - `flat` holds each field that is not opaque, or is `inherit`. The field is laid over the surface that
+      the piece stands on, in sRGB, as a browser composites. That surface is the `standsOn` of the spec, kept
+      in `paintSources` as `standsOn`.
+    - The ground is laid over the surface. The edge, ink, rule, mark, placeholder and an inset ring are laid
+      over that flat ground. A ring or outline outside the box is laid over the surface. `inherit` is the
+      surface's own ink.
+    - `faded` holds, by state, every color field drawn at the opacity that the effect of a state sets
+      (`disabled` at `disabled-opacity`). It is on the key of that state where the spec paints it, else on
+      rest. In a part with variants, an effect on `container` fades each variant's own paint (the faded clips
+      of clip-timeline).
+    - An example is `button.default.hover.container` in tidevann light: `"flat": {"ground": "#3287b2", "edge":
+      "#3287b2"}`.
+    - verify-colors draws both forms in Chromium, with the surface filled on a canvas and the layers over it.
 - **Over other surfaces:** a part that may stand on more than one surface names the others in
-  `alsoStandsOn`, and each paint carries the same two forms over each of them: `flatOn[surface]` and
-  `fadedOn[surface]`, with `inherit` as that surface's ink. A renderer that cannot blend reads the
-  form for the surface the piece is drawn on, else `flat`, else the field. verify-colors draws these
-  too.
-- **A piece in its variant's ink:** a piece of a part with variants whose ink is `inherit` (the
-  chip's remove button) is also keyed by each variant, over each state that variant paints, the variant's state joined first:
-  `chip.good.rest.remove`, `chip.good.selected+hover.remove`; a variant `variantsWithout` names for
-  the piece is left out (`chip.status-pending` has no remove).
-  Its `inherit` is the variant's ink, its `flat` is laid over the variant's flat ground (kept in
-  `paintSources` as `under`), and at an opacity below 1 `solid` holds every color field drawn at it
-  over that ground, `solidOn[surface]` the same over another surface. A renderer that cannot blend
-  reads `solid[field]`, else `flat[field]`, else the field. verify-colors draws these too.
-- **Every combination painted:** a `+` key a piece or variant paints is resolved whether or not the
-  part's `states` lists it (`page-state.base.failed+warning.frame`).
+  `alsoStandsOn`. Each paint carries the same two forms over each of them: `flatOn[surface]` and
+  `fadedOn[surface]`, with `inherit` as the ink of that surface. A renderer that cannot blend reads the form
+  for the surface that the piece is drawn on, else `flat`, else the field. verify-colors draws these too.
+- **A piece in its variant's ink:** this is a piece of a part with variants whose ink is `inherit` (the
+  remove button of the chip).
+    - The piece is also keyed by each variant, over each state that the variant paints. The state of the
+      variant is joined first: `chip.good.rest.remove`, `chip.good.selected+hover.remove`. A variant that
+      `variantsWithout` names for the piece is left out (`chip.status-pending` has no remove).
+    - Its `inherit` is the ink of the variant. Its `flat` is laid over the flat ground of the variant (kept in
+      `paintSources` as `under`).
+    - At an opacity below 1, `solid` holds every color field drawn at that opacity over that ground.
+      `solidOn[surface]` holds the same over another surface.
+    - A renderer that cannot blend reads `solid[field]`, else `flat[field]`, else the field. verify-colors
+      draws these too.
+- **Every combination painted:** a `+` key that a piece or variant paints is resolved, whether or not the
+  `states` of the part list it (`page-state.base.failed+warning.frame`).
 
-sokkel-ui keeps drawing with CSS, where its classes say the same expressions (`hover:bg-primary/80`),
-and its parts test checks that each paint expression has the class it expects. sokkel-egui reads
-`paints` and drops its own `color_at` and gamma blends for anything a spec paints; sokkel-tui reads
-their opaque forms; sokkel-gpui reads `paints` and blends them itself.
+After the paints are resolved, each renderer uses them in its own way:
+
+- sokkel-ui continues to draw with CSS, where its classes give the same expressions (`hover:bg-primary/80`).
+  Its parts test checks that each paint expression has the class it expects.
+- sokkel-egui reads `paints`. For anything that a spec paints, it drops its own `color_at` and gamma blends.
+- sokkel-tui reads the opaque forms of the paints.
+- sokkel-gpui reads `paints` and blends them itself.
 
 ## How each renderer consumes it
 
 | | sokkel-ui (React, CSS) | sokkel-egui (Rust, egui) | sokkel-tui (Rust, ratatui) | sokkel-gpui (Rust, gpui) |
 |---|---|---|---|---|
 | Tokens | `scripts/build-tokens.ts` writes `tokens.css`, `themes/*.css` and `theme-list.ts` from `tokens.json`; the browser settles `var()`, `color-mix()` and `calc()` | sokkel-design's resolver settles every value to plain sRGB hex, px, numbers, ms, easing curves, elevation layers and text roles in `tokens/tokens.resolved.json`, which `tokens.rs` embeds | The same resolved file, at a pinned sokkel-design commit; colors from the paints' `flat` and `faded` forms, at the terminal's depth (`colorDepth`) | The same resolved file, copied by `make tokens` and embedded, which `tokens.rs` reads; colors from `paints`, blended by gpui |
-| Parts | Components keep their idiom (Tailwind classes, Base UI). A test reads `parts/*.json` and checks what can be read from code: words equal the component's defaults, each word's message id and its English in the catalogs, each paint expression's class, the sizes in its class strings, the keys it binds | Widgets read sizes and words from the spec and colors from `paints`, so most drift cannot be written; kittest checks state paint and keys | Widgets read words and keys from the spec, rows and columns from `cells`, glyphs from `glyphs.json`; tests draw into a buffer | Widgets read colors from `paints` and words from the catalog; their sizes are written from the spec, and a saved picture of each story is compared in its tests |
-| Words | `LocaleProvider` and `useWords`: a part's own `words`, then the app's catalog, then English | Each word looked up by its message id in the app's catalog over `messages/en.json`, formatted by an ICU MessageFormat library in the app's locale | The same as egui | Each word looked up by its message id in the app's catalog over the embedded English; plurals know `=n`, `one` and `other`, and numbers and days inside a message are in American English |
+| Parts | Components keep their idiom (Tailwind classes, Base UI). A test reads `parts/*.json` and checks what can be read from code. It checks that words equal the component's defaults, and each word's message id and its English in the catalogs. It checks each paint expression's class, the sizes in its class strings, and the keys it binds | Widgets read sizes and words from the spec and colors from `paints`, so most drift cannot be written; kittest checks state paint and keys | Widgets read words and keys from the spec, rows and columns from `cells`, glyphs from `glyphs.json`; tests draw into a buffer | Widgets read colors from `paints` and words from the catalog. Their sizes are written from the spec. The tests compare a saved picture of each story |
+| Words | `LocaleProvider` and `useWords`: a part's own `words`, then the app's catalog, then English | Each word is looked up by its message id in the app's catalog over `messages/en.json`. An ICU MessageFormat library formats it in the app's locale | The same as egui | Each word is looked up by its message id in the app's catalog over the embedded English. Plurals know `=n`, `one` and `other`. Numbers and days inside a message are in American English |
 | Specimens | The story at each specimen's path, captured by Playwright | The egui story at the same path, captured by egui_kittest | The same path drawn into a buffer at the check sizes, as text and SVG | Stories of its own, drawn without a window and compared with saved pictures; they are not at the specimens' paths yet |
 
 **Drift checks.**
 
 | Side | Check | Fails when |
 |---|---|---|
-| sokkel-design | `check.py` (schema, references, words, message ids, samples, statuses, renderers, surfaces, cells, glyphs) | A part file breaks the schema, names a token the pinned sokkel-ui lacks, paints a state the part does not list, or leaves a counted or templated word without samples; a word has no message id, or one the pinned catalogs lack, or English that is not the catalog's; a stable part sokkel-ui has not built; a piece stands on a surface that is not opaque in every theme; a part names a glyph `glyphs.json` lacks; the index's cells or color depth are incomplete; the resolved file was made from another commit than the pin |
-| sokkel-design | `renderers.py` (CI, `.github/workflows/renderers.yaml`: daily, on main and on pull requests, against each renderer's default branch) | A part or pattern is recorded missing for a renderer whose code has its public symbol (the id in PascalCase, `pub struct`, `enum`, `fn` or `type` in Rust, an exported component in sokkel-ui, or the names `scripts/renderer-symbols.json` gives), or a path in its `sources` is no file there. On a pull request only the parts it changes fail; one recorded built or partial with no symbol is a warning |
-| sokkel-design | `resolve --check`, `verify-colors` (CI, `.github/workflows/contract.yaml`) | The resolved file (tokens and paints) is not what the pinned `tokens.json` and the specs make, or `messages/en.json` is not the pinned catalogs; a resolved token color, paint color (its flat and faded forms included) or elevation is off from Chromium's by more than 2/255 (81216 today: 16 themes, both schemes) |
+| sokkel-design | `check.py` (schema, references, words, message ids, samples, statuses, renderers, surfaces, cells, glyphs) | A part file breaks the schema, names a token the pinned sokkel-ui lacks, or paints a state the part does not list. A counted or templated word has no samples. A word has no message id, or one the pinned catalogs lack, or English that is not the catalog's. sokkel-ui has not built a stable part. A piece stands on a surface that is not opaque in every theme. A part names a glyph `glyphs.json` lacks. The index's cells or color depth are incomplete. The resolved file was made from another commit than the pin |
+| sokkel-design | `renderers.py` (CI, `.github/workflows/renderers.yaml`: daily, on main and on pull requests, against each renderer's default branch) | A part or pattern is recorded missing for a renderer whose code has its public symbol. Or a path in its `sources` is no file there. The symbol is the id in PascalCase: `pub struct`, `enum`, `fn` or `type` in Rust, an exported component in sokkel-ui. It can also be a name that `scripts/renderer-symbols.json` gives. On a pull request only the parts it changes fail. A part recorded built or partial with no symbol is a warning |
+| sokkel-design | `resolve --check`, `verify-colors` (CI, `.github/workflows/contract.yaml`) | The resolved file (tokens and paints) is not what the pinned `tokens.json` and the specs make. `messages/en.json` is not the pinned catalogs. A resolved token color, paint color (its flat and faded forms included) or elevation is off from Chromium's by more than 2/255 (81216 today: 16 themes, both schemes) |
 | sokkel-ui | `bun run tokens --check` | The CSS is not what `tokens.json` makes |
-| sokkel-ui | `parts.test.ts` | A component's word default or sample, a word's message id or its English in the catalog, paint class, size or key binding is not the spec's |
+| sokkel-ui | `parts.test.ts` | One of these is not the spec's: a component's word default or sample, a word's message id or its English in the catalog, a paint class, a size or a key binding |
 | sokkel-egui | `make tokens-check` (exists) | The embedded resolved file is not the contract's |
 | sokkel-egui | `tests/parts.rs` (new) | A widget's measured size, state paint or key handling is not the spec's |
 | sokkel-tui | `make tokens-check` (exists) | The embedded resolved file is not the contract's at the pinned commit |
 | sokkel-gpui | `make tokens-check` (CI) | The embedded resolved file or the English words are not those on this repository's main |
 | Every renderer | Specimens | Nothing fails automatically. The side-by-side page shows each pair for the eye |
 
-**How a change flows.** A token changes in sokkel-ui's `tokens.json` (until 1.0, see D1), and a
-part spec or a principle changes here, in a PR with a changelog line under the version it ships in.
-The pin moves to that sokkel-ui commit (`bun scripts/resolve.ts --ref <ref>`), which writes the
-resolved file again. Each renderer then takes the new version: sokkel-ui moves its `design/` pin,
-sokkel-egui, sokkel-tui and sokkel-gpui take the resolved file, and each runs its checks. A widget or component that no longer
-matches fails its own check in its own repo. The renderer is then fixed, or the spec is questioned
-here. The renderers regenerate their specimens, and the side-by-side shows what changed. A renderer
-that builds or finishes a part moves that part's `renderers` entry here, to its own commit.
+**How a change flows.** A change goes through these steps:
+
+1. A token changes in the `tokens.json` of sokkel-ui (until 1.0, see D1). A part spec or a principle changes
+   here, in a PR with a changelog line under the version it ships in.
+2. The pin moves to that sokkel-ui commit (`bun scripts/resolve.ts --ref <ref>`), which writes the resolved
+   file again.
+3. Each renderer takes the new version. sokkel-ui moves its `design/` pin. sokkel-egui, sokkel-tui and
+   sokkel-gpui take the resolved file. Each renderer runs its checks.
+4. A widget or component that no longer matches fails its own check in its own repo. The renderer is then
+   fixed, or the spec is questioned here.
+5. The renderers regenerate their specimens, and the side-by-side shows what changed.
+6. A renderer that builds or finishes a part moves the `renderers` entry of that part here, to its own
+   commit.
 
 ## From Rust
 
 A `sokkel-design` crate holds hand-written serde types for the part files and the resolved file
-(`Part`, `Size`, `State`, `Paint`, `Paints`), and embeds both. Generating the types from the schema
-would fight Rust's idiom for little gain at this size. The value grammar parses into one enum:
+(`Part`, `Size`, `State`, `Paint`, `Paints`), and embeds both. Types generated from the schema would not
+agree with the idiom of Rust, and the gain is small at this size. The value grammar parses into one enum:
 
 ```rust
 enum ColorRef {
@@ -313,9 +358,9 @@ enum ColorRef {
 fn paint(color: &ColorRef, tokens: &Tokens) -> Color32
 ```
 
-`paint` exists for tools and tests, such as checking a resolved paint against its `source`. With
-`paints` resolved at build time, a widget looks up `button.default.hover.container` and reads plain
-colors. The only token lookups left are those outside a spec's paints (`tokens.color("primary")`).
+`paint` exists for tools and tests, such as a check of a resolved paint against its `source`. With `paints`
+resolved at build time, a widget looks up `button.default.hover.container` and reads plain colors. The only
+token lookups left are those outside the paints of a spec (`tokens.color("primary")`).
 
 ## Where things live
 
@@ -330,67 +375,71 @@ colors. The only token lookups left are those outside a spec's paints (`tokens.c
 
 ## Versions and status
 
-**One release train** (D3, D4). The contract and its renderers, sokkel-ui, sokkel-tui and
-sokkel-egui, share the minor version. A contract minor starts a train: the contract is tagged
-first, then each renderer releases `x.y.0` against it the same day, naming the sokkel-design commit
-it meets. Patch versions are each repository's own: a contract patch needs no renderer release, and
-a renderer's patch needs no contract release. Before 1.0 a breaking change in the contract or in any
-renderer moves the whole train to the next minor, the contract first. sokkel-rs keeps its own
-versions. Parts have no version of their own; `CHANGELOG.md` says what each version changed, part by
-part. When the version moves on main, `.github/workflows/release.yaml` tags that commit `vX.Y.Z`
-and releases it with that version's changelog section.
+**One release train** (D3, D4). The contract and its renderers share the minor version. These renderers are
+sokkel-ui, sokkel-tui and sokkel-egui. A contract minor starts a train. The contract is tagged first. Then
+each renderer releases `x.y.0` against it the same day, and names the sokkel-design commit that it meets.
 
-**Status.** Nothing in the contract is a draft (owner's rule): every part and pattern is `stable`
-or `preview`, in its file and in `index.json`, and `check.py` fails any other. `stable` means the
-contract holds it as sokkel-ui draws it; a change to it is a changelog line, and the renderers
-follow. `preview` is a part new in its round: specified in full, as it landed (its words, options,
-sizes, paints and keys), but its sizes, paints and layout may still move while its looks settle.
-sokkel-ui's `parts.test` holds a preview part to its words, messages, options, keys and routes only,
-and the other renderers may wait before porting it. It becomes `stable` with a changelog line once
-its looks settle. Preview is never a reason to leave any of the spec out. A preview part may start in
-a native renderer, with sokkel-ui recorded `missing`, where it is for what only a program on the
-desktop does (settings in a window of their own, keys heard in every program); it cannot be `stable`
-before sokkel-ui draws it. Whether a renderer has
-built a part and compared it side by side is not its status: that is the part's `renderers` and
-`drift`, which say what is built and what is not compared yet.
+Patch versions are each repository's own. A contract patch needs no renderer release, and a renderer's patch
+needs no contract release. Before 1.0, a breaking change in the contract or in any renderer moves the whole
+train to the next minor, the contract first. sokkel-rs keeps its own versions.
 
-Status is the contract's; how far each renderer has built a part is that part's `renderers`, so a
-third renderer neither blocks a part nor is left out of it.
+Parts have no version of their own. `CHANGELOG.md` says what each version changed, part by part. When the
+version moves on main, `.github/workflows/release.yaml` tags that commit `vX.Y.Z`. It releases the commit
+with the changelog section of that version.
 
-What lands in sokkel-ui is the new normal: a part added or changed there is specified here in the
-same round, as it landed, never a draft. Where egui has not built it yet, its spec says so in a
-`drift` entry for sokkel-egui and in `renderers`, and egui builds it from the spec. `section` and
-`text-field`, drafts from before that rule, are stable too; their `drift` says what each renderer
-has not compared yet.
+**Status.** Nothing in the contract is a draft (owner's rule). Every part and pattern is `stable` or
+`preview`, in its file and in `index.json`, and `check.py` fails any other status.
 
-**Map layers by meaning.** A map layer's spec gives what a reader sees and what an app sets: its
-pieces, the periods and trails of what moves, its tokens, which states move and which hold still.
-It never gives a drawing constant (a shader's edge width, an arc's steps, a glow's blur, a fade's
-exponent); those stay in each renderer's code, so a renderer draws the meaning its own way.
+- `stable` means that the contract holds the part as sokkel-ui draws it. A change to it is a changelog line,
+  and the renderers follow.
+- `preview` is a part new in its round. It is specified in full, as it landed (its words, options, sizes,
+  paints and keys). But its sizes, paints and layout may still move while its looks settle.
 
-**A map's scheme.** Over a dark basemap in the light scheme a map wears the dark scheme, in the
-page's theme: its layers, labels, chips, legend and controls take the dark set's paints, so they read
-on the ground they stand on, as the basemap's own place names do. A light basemap in the dark scheme
-is dimmed to a dark ground, so the map keeps the page's scheme. A map part's paints are read in the
-scheme its map wears.
+The `parts.test` of sokkel-ui checks only the words, messages, options, keys and routes of a preview part. The
+other renderers may wait before they port it. The part becomes `stable` with a changelog line once its looks
+settle. Preview is never a reason to leave any of the spec out.
+
+A preview part may start in a native renderer, with sokkel-ui recorded `missing`. This is only for what only a
+program on the desktop does (settings in a window of their own, keys heard in every program). The part cannot
+be `stable` before sokkel-ui draws it.
+
+The status of a part does not say whether a renderer has built it and compared it side by side. The
+`renderers` and `drift` of the part say what is built and what is not compared yet. Status belongs to the
+contract. Thus a third renderer does not block a part, and is not left out of it.
+
+A part that is added or changed in sokkel-ui is specified here in the same round, as it landed, never as a
+draft. Where egui has not built it yet, its spec says so in a `drift` entry for sokkel-egui and in
+`renderers`. egui then builds it from the spec. `section` and `text-field`, drafts from before that rule, are
+stable too. Their `drift` says what each renderer has not compared yet.
+
+**Map layers by meaning.** The spec of a map layer gives what a reader sees and what an app sets. This is its
+pieces, the periods and trails of what moves, its tokens, and which states move and which hold still. It never
+gives a drawing constant (the edge width of a shader, the steps of an arc, the blur of a glow, the exponent of
+a fade). Those stay in the code of each renderer, so a renderer draws the meaning its own way.
+
+**A map's scheme.** Over a dark basemap in the light scheme, a map takes the dark scheme, in the theme of the
+page. Its layers, labels, chips, legend and controls take the paints of the dark set. Thus they are readable on
+the ground they stand on, as the basemap's own place names are. A light basemap in the dark scheme is dimmed to
+a dark ground, so the map keeps the scheme of the page. The paints of a map part are read in the scheme that
+its map takes.
 
 ## Plans
 
-- **Patterns (D5).** The shell and the prompt now; other patterns (forms with their issue count,
-  list beside detail, dashboards) when an egui app needs them.
-- **One app shape (D6).** The plan is one app shape as data, which every target reads: the places,
-  the route ids, the settings sections, the palette's commands, the shortcuts, the words and the
-  appearance keys, with a starter in each renderer's `examples/`. Its schema and fixtures come when
-  a second app is ported, sokkel-ui's tasks example the first to read it. No web pages inside an
-  egui app, and no scaffolder yet.
-- **The shell's gate (D7).** `patterns/shell.md` lists what egui must have, behavior and
-  accessibility included, before an egui app follows the shell.
-- **Specimens (D8).** An egui story copies the data of the sokkel-ui story at its path, the 500-run
-  tables included; the side-by-side pairs are a CI artifact until the format settles.
+- **Patterns (D5).** The shell and the prompt are here now. Other patterns (forms with their issue count, list
+  beside detail, dashboards) come when an egui app needs them.
+- **One app shape (D6).** The plan is one app shape as data, which every target reads. It holds the places, the
+  route ids, the settings sections, the commands of the palette, the shortcuts, the words and the appearance
+  keys. Each renderer has a starter in its `examples/`. The schema and fixtures of the app shape come when a
+  second app is ported. The tasks example of sokkel-ui is the first to read it. There are no web pages inside
+  an egui app, and no scaffolder yet.
+- **The shell's gate (D7).** `patterns/shell.md` lists what egui must have before an egui app follows the shell,
+  behavior and accessibility included.
+- **Specimens (D8).** An egui story copies the data of the sokkel-ui story at its path, the 500-run tables
+  included. The side-by-side pairs are a CI artifact until the format settles.
 
 ## Order toward an egui app that follows the shell
 
-From the egui side (proposal, section a). Each step is a spec here first, then a widget there.
+This order comes from the egui side (proposal, section a). Each step is a spec here first, then a widget there.
 
 | Step | Parts | Spec here |
 |---|---|---|
@@ -400,8 +449,8 @@ From the egui side (proposal, section a). Each step is a spec here first, then a
 | 4 | Select, Dialog with SettingsDialog, DropdownMenu, Tooltip, CommandPalette | `parts/select`, `parts/dropdown-menu`, `parts/tooltip`, `parts/dialog` (with ConfirmDialog), `parts/settings-dialog`, `parts/command-palette` (stable); the settings route in `patterns/shell` |
 | 5 | The field family: number, date and select fields | `parts/text-field` (stable) sets the frame they share; `parts/select` holds the select field's control; `parts/date-field` (stable) |
 | 6 | Toast, Callout, Banner | `parts/banner` (stable); toast and callout to come |
-| 7 | Add-ons (charts, maps), as the patterns ask | Charts begun: `parts/chart`, `parts/dashboard-panel`, `parts/stat-panel`, `parts/time-series-panel`, `parts/gauge-panel`, `parts/bar-gauge`, `parts/heatmap-panel` and the dashboard around them, `parts/dashboard-grid`, `parts/dashboard-row`, `parts/dashboard-arrange`, `parts/variables-bar`, `parts/time-range-picker`, `parts/refresh-control` (stable); the rest of the family is staged in `open-questions.md`. Maps to come |
+| 7 | Add-ons (charts, maps), as the patterns ask | Charts begun: `parts/chart`, `parts/dashboard-panel`, `parts/stat-panel`, `parts/time-series-panel`, `parts/gauge-panel`, `parts/bar-gauge`, `parts/heatmap-panel` and the dashboard around them. The dashboard is `parts/dashboard-grid`, `parts/dashboard-row`, `parts/dashboard-arrange`, `parts/variables-bar`, `parts/time-range-picker`, `parts/refresh-control`. All of these are stable. The rest of the family is staged in `open-questions.md`. Maps to come |
 | - | The code editor | `parts/code-editor` (stable) |
 
-Button is drafted first because every step uses it. Text field sets the frame the whole field family
+Button is drafted first because every step uses it. Text field sets the frame that the whole field family
 shares.
