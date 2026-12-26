@@ -5,8 +5,8 @@ An app's settings filling the room they are given, such as a window of their own
 backdrop: a dialog that fills a small window is a box in a box, dimmed around nothing. The app gives
 the same groups either way. The structured spec is [`settings-page.json`](settings-page.json).
 
-A window of its own is something only a program on the desktop has, so it starts in sokkel-gpui, and
-sokkel-ui does not draw it.
+A window of its own is something a program on the desktop has: sokkel-gpui's apps, and sokkel-ui's in a
+desktop shell.
 
 ## Anatomy
 
@@ -52,6 +52,11 @@ The column, its entries and the pane wear parts/settings-dialog's paints.
 
 Tab moves from the search through the entries, the pane and the foot. Escape clears the search; with
 nothing in it the key is the app's, to close the window with.
+
+## Where sokkel-ui differs today
+
+As of f342624: built. It is `SettingsPage`, with `SettingCard` and `SettingRow`'s `dense` and `error`. A
+finger's height goes by the window's width (below 768), so a small desktop window has it too.
 
 ## Where sokkel-gpui differs today
 

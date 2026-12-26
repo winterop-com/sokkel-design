@@ -7,6 +7,10 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- settings-page, key-caps, command-palette, page-state and text-field: sokkel-ui builds the settings page,
+  the caps of a sequence and of a shortcut, the launcher, `line` and a text area's `onSubmit`. The specs
+  name its options where they differ, and `onActive` tells a result of the app's own search by its id.
+- hotkey-field stays native only: a browser cannot hear keys pressed in other programs.
 - settings-page, hotkey-field and key-caps (preview, new): an app's settings filling a window of their
   own, with dense rows that follow the density in a quiet card and an error on a setting; a field that
   records keys and leaves it to the app which may be had; and the key caps by themselves. sokkel-gpui

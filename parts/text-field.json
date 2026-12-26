@@ -5,9 +5,9 @@
     "status": "stable",
     "renderers": {
         "sokkel-ui": {
-            "state": "partial",
-            "as_of": "ce337be",
-            "note": "Drawn from the spec, busy among its states: TextField busy holds the value read only with Field's spinner at the control's end, before the issue mark."
+            "state": "built",
+            "as_of": "f342624",
+            "note": "Drawn from the spec, busy among its states, and a text area sent by Enter or by Mod+Enter."
         },
         "sokkel-egui": {
             "state": "partial",
@@ -393,7 +393,8 @@
         "sokkel-ui": [
             "The issue popover is Base UI's Popover; the mark's accessible name is every issue said as one sentence.",
             "describedBy() points the control at its description, help and fallback; an issue speaks from its mark.",
-            "A row of fields lines up through CSS subgrid (Columns with fields)."
+            "A row of fields lines up through CSS subgrid (Columns with fields).",
+            "A text area with onSubmit asks for a touch screen as Enter is pressed (touchTyping), as the composers do; Mod+Enter sends there too. Alt+Enter is left to the browser, and a key held down sends once."
         ],
         "sokkel-egui": [
             "TextEdit has no frame of its own here: the widget draws the frame and sets the inner margin so the text is centered in the control height.",
@@ -405,12 +406,6 @@
         ]
     },
     "drift": [
-        {
-            "renderer": "sokkel-ui",
-            "what": "onSubmit",
-            "spec": "options.onSubmit and submitKey: a text area sent by Enter or by Mod+Enter.",
-            "today": "As of ce337be, a multiline TextField only starts lines; CommentThread and the composers listen for the keys themselves."
-        },
         {
             "renderer": "sokkel-egui",
             "what": "onSubmit",

@@ -6,8 +6,8 @@ they may not: that a letter alone would be taken from every other program, that 
 keys, that the system refused them. No rule about which keys are allowed is the field's. The
 structured spec is [`hotkey-field.json`](hotkey-field.json).
 
-It is for keys heard in every program, which only a program on the desktop has, so it starts in
-sokkel-gpui and sokkel-ui does not draw it.
+It is for keys heard in every program, which a browser cannot hear, so it is native only: sokkel-gpui
+draws it and sokkel-ui does not.
 
 ## Anatomy
 

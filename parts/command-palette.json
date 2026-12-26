@@ -4,7 +4,7 @@
     "kind": "part",
     "status": "stable",
     "renderers": {
-        "sokkel-ui": {"state": "partial", "as_of": "97f92d8"},
+        "sokkel-ui": {"state": "built", "as_of": "f342624"},
         "sokkel-egui": {
             "state": "partial",
             "as_of": "ef28444",
@@ -27,6 +27,7 @@
             "packages/core/src/components/ui/input-group.tsx",
             "packages/core/src/components/Search.tsx",
             "packages/core/src/components/ProseText.tsx",
+            "packages/core/src/components/KeyCaps.tsx",
             "packages/core/src/components/ui/kbd.tsx",
             "packages/core/src/components/ui/spinner.tsx",
             "packages/core/src/lib/commands.ts",
@@ -516,7 +517,10 @@
             "pointer-coarse decides the touch screen's Close; max-md the finger heights and, with md:max-w, the width; max-sm the meta's fold.",
             "The list fades at its foot (scroll-fade-b), and keeps the see-all row in sight under the scrolling rows.",
             "The wait is BUSY_RELEASE, generated from the busy-release token (lib/durations); useBusyRelease releases the palette once it has run, and only Escape (escape-key, close-watcher) and the Close (close-press) are heeded then. A command settling after the palette closed is let go (runCommand's current).",
-            "useSearch says slow once a query has waited WAIT_SHOWN (lib/durations, from wait-shown), timed as useBusyRelease times its wait, and searchWait (lib/search) turns it into the Searching line and the dimmed results; an earlier query's results are out of reach from the wait's first moment, a choice of one ignored."
+            "useSearch says slow once a query has waited WAIT_SHOWN (lib/durations, from wait-shown), timed as useBusyRelease times its wait, and searchWait (lib/search) turns it into the Searching line and the dimmed results; an earlier query's results are out of reach from the wait's first moment, a choice of one ignored.",
+            "The launcher: inPage draws the list with no dialog; the page is a search landmark. Its rows are a finger tall under a coarse pointer only, as a launcher's window is narrow with no phone about it; the text sizes and the meta's fold go by the window's width as everywhere.",
+            "onHeight is the height of its parts with the list as tall as its rows, told as it changes (a ResizeObserver). The active row is told from the list as it is drawn, so a row the app starts on (defaultActive) is told first.",
+            "The trail and the app's keys in the foot (hints) are drawn over the page as well; the hints and the palette's own key give way below 640."
         ],
         "sokkel-egui": [
             "CommandPalette::new(id, groups, &mut query, &mut highlight).words(..).show(ctx) returns PaletteOutcome { run, close }; the app runs the command it names by group and index.",
@@ -529,12 +533,6 @@
         ]
     },
     "drift": [
-        {
-            "renderer": "sokkel-ui",
-            "what": "the launcher",
-            "spec": "options inPage, tab, onActive, onQuery, startAt, trail, onBack, onHeight, folded, mark and filter given; anatomy.trail and anatomy.hints; layout.pageSearch, pageInset, pageFoot and trailChip.",
-            "today": "As of 97f92d8, none of them: the palette stands over the page alone, sorts what it lists, and Tab does nothing of a row's own."
-        },
         {
             "renderer": "sokkel-egui",
             "what": "the launcher",

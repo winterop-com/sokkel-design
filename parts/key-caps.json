@@ -4,11 +4,7 @@
     "kind": "part",
     "status": "preview",
     "renderers": {
-        "sokkel-ui": {
-            "state": "partial",
-            "as_of": "bc89900",
-            "note": "The caps and the row are there; a sequence and a shortcut's own names are the caller's (drift)."
-        },
+        "sokkel-ui": {"state": "built", "as_of": "f342624"},
         "sokkel-egui": {"state": "missing", "as_of": "ed5558c", "note": "Deprecated: sokkel-egui gets no new parts."},
         "sokkel-tui": {
             "state": "missing",
@@ -18,7 +14,13 @@
         "sokkel-gpui": {"state": "built", "as_of": "2416157"}
     },
     "summary": "The keys to press, each as a small cap: the keys of one press side by side, and the presses of a sequence with then between them. For a row of a list, a foot that says what a key does, a tooltip or a help page.",
-    "sources": {"sokkel-ui": ["packages/core/src/components/ui/kbd.tsx"]},
+    "sources": {
+        "sokkel-ui": [
+            "packages/core/src/components/KeyCaps.tsx",
+            "packages/core/src/components/ui/kbd.tsx",
+            "packages/core/src/lib/keys.ts"
+        ]
+    },
     "anatomy": {
         "container": "The caps in a row, 4 apart, never wrapping and never shrinking.",
         "cap": "One key: 20 tall and at least as wide, 4 across, its name centered. A longer name (Space, Ctrl) makes it wider.",
@@ -53,7 +55,10 @@
     "messages": {"then": {"id": "shortcutsDialog.sequence", "en": "then"}},
     "appText": {"names": "Each key's name, where the app gives names."},
     "rendererSpecific": {
-        "sokkel-ui": ["Kbd is one cap and KbdGroup the row; the app writes the word between two presses itself."],
+        "sokkel-ui": [
+            "KeyCaps takes names and next, or a shortcut as useShortcuts binds it (keys). The shortcuts dialog and the command palette draw their keys with it.",
+            "Kbd is one cap and KbdGroup one press, for an app that draws its own row."
+        ],
         "sokkel-gpui": ["KeyCaps::new takes names and KeyCaps::shortcut a shortcut as Shortcut::new does."]
     },
     "cells": {
@@ -62,13 +67,5 @@
         "width": "Each name's width and a column at either side.",
         "pieces": {"cap": {"rows": 1, "padX": 1, "note": "The name on muted."}},
         "glyphs": []
-    },
-    "drift": [
-        {
-            "renderer": "sokkel-ui",
-            "what": "a sequence and a shortcut",
-            "spec": "options.keys, pieces.then and words.then: a shortcut is given as one text, and then stands between two presses.",
-            "today": "As of bc89900 Kbd and KbdGroup draw the names of one press only. The shortcuts dialog and the command palette name the keys and draw then between two groups themselves."
-        }
-    ]
+    }
 }
