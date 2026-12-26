@@ -328,10 +328,11 @@ size of that value.
 
 ## Where sokkel-gpui differs today
 
-As of f5df41a: partial.
+As of 9aa5567: built.
 
-- Only Shift+F10 opens the active row's menu. The menu key does nothing.
-- The grid has its `label` and each row has its name, but the grid does not name its active row. Thus a
-  screen reader does not read the active row when it moves.
+- The menu key opens the active row's menu on Windows and Linux. gpui 0.3.0 gives this key no name on macOS,
+  so only Shift+F10 works there.
+- A screen reader reads the active row each time that it moves. While the table edits, it also reads the row,
+  and not the active cell.
 - A table inside a card is `Section::flush()` with the table `unframed()` in it and its count in the
   section's `meta`. It is not an `inSection` of the table's own.
