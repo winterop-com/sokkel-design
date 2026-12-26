@@ -1,81 +1,144 @@
 # Scripts
 
-The contract reads sokkel-ui's `packages/core/tokens/tokens.json` at the commit `sokkel-ui.json`
-pins (open questions, D1). The TypeScript scripts run with bun and need no install of their own;
-`check.py` runs with uv.
+The contract reads sokkel-ui's `packages/core/tokens/tokens.json` at the commit that `sokkel-ui.json` pins (open
+questions, D1). The TypeScript scripts run with bun and need no install of their own. `check.py` runs with uv.
 
-- `resolve.ts` (with `resolve-tokens.ts`, `paints.ts` and `sokkel-ui.ts`): resolves the tokens and
-  every paint the specs name into `tokens/tokens.resolved.json`: every theme in light and dark, its
-  colors as sRGB hex, lengths in px, numbers, durations in ms, easing curves, elevations as layers,
-  words and text roles, every density level, and the `paints` with their `paintSources`: each
-  paint's `flat` form (each field that is not opaque laid over the surface its piece stands on, the
-  spec's `standsOn`) and `faded` form (drawn at a fading state's opacity), for a renderer that cannot
-  blend, and the same over each other surface a spec names in `alsoStandsOn` (`flatOn`, `fadedOn`).
-  Every combination a spec paints is resolved, whether or not its `states` lists it.
-  From the same commit it writes `messages/en.json`: every package's English catalog
-  (`packages/<package>/messages/en.json`) as one, each word's ICU message by its id, which the
-  specs' `messages` name and `check.py` holds them to; and `vendor/json-schema-2020-12.json`, the
-  JSON Schema 2020-12 meta-schema flattened into one object as sokkel-ui carries it
-  (`JSON_SCHEMA_2020_12`), the copy every renderer's code editor checks a schema against
+## resolve.ts
+
+`resolve.ts` (with `resolve-tokens.ts`, `paints.ts` and `sokkel-ui.ts`) resolves the tokens, and every paint that
+the specs name, into `tokens/tokens.resolved.json`. The file holds:
+
+- every theme in light and dark: its colors as sRGB hex, lengths in px, numbers, durations in ms, easing curves,
+  elevations as layers, words and text roles
+- every density level
+- the `paints` with their `paintSources`.
+
+For a renderer that cannot blend, each paint has two more forms:
+
+- The `flat` form is each field that is not opaque, laid over the surface that its piece stands on (the `standsOn`
+  of the spec).
+- The `faded` form is the paint drawn at the opacity of a fading state.
+
+The paint has the same two forms over each other surface that a spec names in `alsoStandsOn` (`flatOn`, `fadedOn`).
+Every combination that a spec paints is resolved, whether or not its `states` lists it.
+
+From the same commit, the script writes two more files:
+
+- `messages/en.json` is the English catalog of every package (`packages/<package>/messages/en.json`) as one. It has
+  the ICU message of each word by its id. The `messages` of the specs name these, and `check.py` compares the two.
+- `vendor/json-schema-2020-12.json` is the JSON Schema 2020-12 meta-schema, flattened into one object as sokkel-ui
+  carries it (`JSON_SCHEMA_2020_12`). The code editor of every renderer checks a schema against this copy
   (`THIRD_PARTY_NOTICES.md`).
-  - `bun scripts/resolve.ts`: from the pinned commit, fetched over git into `.sokkel-ui/` (ignored).
-  - `bun scripts/resolve.ts --ref main`: moves the pin to a branch, tag or commit, then resolves.
-  - `bun scripts/resolve.ts --from ../sokkel-ui`: from a sokkel-ui checkout as it stands, its
-    uncommitted changes included; the pin is left as it is.
-  - `--check` with either: fails when the file is not what the tokens and the specs make, or the
-    catalog or the meta-schema is not the commit's.
-  It fails on a token it cannot settle that `index.json`'s `tokens.cssOnly` does not list.
-- `verify-colors.ts --from <sokkel-ui>`: draws the checkout's generated CSS (`bun run tokens` there)
-  in Chromium and compares every color token, every elevation and every paint's colors in the
-  resolved file, each theme in both schemes, within 2/255 (a partly transparent color's channels
-  within what a canvas reads back through premultiplied bytes, 255 / alpha), and each paint's flat
-  and faded forms (over each surface it names), laid on a canvas over the surface as the browser composites. Playwright and its
-  Chromium come from the checkout's own install.
-- `check.py [<sokkel-design>] [<tokens.resolved.json>]`: validates every part and pattern against
-  `schema/part.schema.json`, each key's kind of token name against the resolved file (so a spec that
-  names a token the pinned sokkel-ui lacks fails), painted states, word samples (a word that
-  interpolates or counts must have them), each status against `index.json`, the index's version,
-  the resolved paints against `schema/paints.schema.json`, each part's `renderers` (a stable part
-  sokkel-ui has built), each word's message id and English against `messages/en.json`, the status vocabulary, its `standsOn` and `alsoStandsOn` (opaque surfaces in every theme), its `cells` and the glyphs
-  they name, `index.json`'s `renderers`, `cells` and `colorDepth`, and `glyphs.json`'s forms, and
-  that the resolved file was made from
-  the pinned commit. It recounts the specimens from `specimens.json` and fails when its `count`, the
-  count `specimens.md` states or that file's list of story paths falls behind, and when the
-  entries marked `new`, the rows marked (new) in that list and the number of new ones its prose gives
-  differ. Run it as `uv run --with jsonschema python scripts/check.py`.
-- `renderers.py --egui <sokkel-egui> --tui <sokkel-tui> --ui <sokkel-ui> --gpui <sokkel-gpui>` (or
-  `SOKKEL_EGUI`, `SOKKEL_TUI`, `SOKKEL_UI`, `SOKKEL_GPUI`): holds each part's and
-  pattern's `renderers` records to the renderers' code. For each id it looks for the public symbol a
-  renderer draws it with, the id in PascalCase (`command-palette`, `CommandPalette`): `pub struct`, `enum`, `fn` or `type` under `crates/` in
-  sokkel-egui, sokkel-tui and sokkel-gpui, an exported component under `packages/` in sokkel-ui.
-  `renderer-symbols.json` gives the names where a renderer uses another (sokkel-egui's `DataTable`),
-  or `null` where it draws a part with no symbol of its own (sokkel-tui's tooltip, said in the status
-  line), each with its reason. A part recorded missing whose symbol exists fails, naming the file and
-  the renderer's commit, and so does a path in its `sources` that is no file there;
-  one recorded built or partial whose symbol is not found is a warning (a name to add, or removed
-  code). It prints a count per renderer. With `--changed <path>...` (a pull
-  request's files) only the parts those paths name fail and the rest are warnings, unless the paths
-  include the script, its exceptions or its workflow. Run it as
-  `uv run python scripts/renderers.py`; it needs nothing beyond the standard library.
-- `site.ts`: builds the documentation site into `_site/` (ignored) from the files here: the home
-  page, principles, specimens, open questions and changelog from their Markdown (bun's own renderer),
-  every theme's tokens, the cells page (the grid, color depths, text roles and glyphs), and a page per
-  part and pattern `index.json` lists, with each renderer's state, its surfaces, its cells and its
-  resolved paints with their opaque forms; the parts index shows each renderer's state.
-  Its stylesheet and page script are in `site/`. `bun scripts/site.ts`; `.github/workflows/pages.yaml`
-  runs it on main and publishes `_site/` to GitHub Pages.
-- `nerd-fonts.py <tag>`: vendors the codicons of Nerd Fonts' published `glyphnames.json` at a
-  release tag into `vendor/nerd-fonts.json` (v3.5.1 now), which `check.py` holds every icon's
-  `nerdFontName` and `nerdFont` codepoint to, so they cannot drift.
-- `fmt.py <files>`: formats JSON with 4-space indents, keeping an object or array on one line when it
-  fits in 120 columns.
 
-`.github/workflows/contract.yaml` runs them in CI: it checks out sokkel-ui at the pinned commit into
-`build/sokkel-ui`, installs it, generates its CSS, and runs `resolve.ts --check`, `check.py`,
-`fmt.py` (failing on any change) and `verify-colors.ts`. Locally the same steps run against any
-checkout with `--from`.
+The commands are:
 
-`.github/workflows/renderers.yaml` runs `renderers.py` against sokkel-egui, sokkel-tui, sokkel-ui
-and sokkel-gpui at their default branch's head, one commit deep: each day, on a push to main and by
-hand it fails on any record behind its code; on a pull request it passes the files the pull request
-changes, so a renderer moving ahead does not block an unrelated change.
+- `bun scripts/resolve.ts` resolves from the pinned commit, fetched over git into `.sokkel-ui/` (ignored).
+- `bun scripts/resolve.ts --ref main` moves the pin to a branch, tag or commit, then resolves.
+- `bun scripts/resolve.ts --from ../sokkel-ui` resolves from a sokkel-ui checkout as it is, with its uncommitted
+  changes included. The pin does not change.
+- `--check` with either fails when the file is not what the tokens and the specs make. It also fails when the
+  catalog or the meta-schema is not the one of the commit.
+
+The script fails on a token that it cannot settle and that `index.json`'s `tokens.cssOnly` does not list.
+
+## verify-colors.ts
+
+`verify-colors.ts --from <sokkel-ui>` draws the generated CSS of the checkout (`bun run tokens` there) in Chromium.
+It compares these with the resolved file, for each theme in both schemes:
+
+- every color token, every elevation and the colors of every paint, within 2/255
+- the flat and faded forms of each paint (over each surface it names), laid on a canvas over the surface as the
+  browser composites.
+
+The channels of a partly transparent color must be within what a canvas reads back through premultiplied bytes,
+255 / alpha. Playwright and its Chromium come from the checkout's own install.
+
+## check.py
+
+Run it as `uv run --with jsonschema python scripts/check.py`. The full form is
+`check.py [<sokkel-design>] [<tokens.resolved.json>]`. It validates:
+
+- every part and pattern against `schema/part.schema.json`
+- the kind of token name of each key against the resolved file. Thus a spec that names a token that the pinned
+  sokkel-ui does not have fails.
+- painted states
+- word samples. A word that interpolates or counts must have them.
+- each status against `index.json`, and the version of the index
+- the resolved paints against `schema/paints.schema.json`
+- the `renderers` of each part. sokkel-ui must have built a stable part.
+- the message id and the English of each word against `messages/en.json`
+- the status vocabulary
+- the `standsOn` and `alsoStandsOn` of each part (opaque surfaces in every theme)
+- the `cells` of each part and the glyphs that they name
+- the `renderers`, `cells` and `colorDepth` of `index.json`, and the forms of `glyphs.json`
+- that the resolved file was made from the pinned commit.
+
+It also recounts the specimens from `specimens.json`. It fails when one of these is not up to date: the `count` of
+that file, the count that `specimens.md` states, or the list of story paths in `specimens.md`. It also fails when
+these differ: the entries marked `new`, the rows marked (new) in that list, and the number of new ones in its prose.
+
+## renderers.py
+
+`renderers.py --egui <sokkel-egui> --tui <sokkel-tui> --ui <sokkel-ui> --gpui <sokkel-gpui>` compares the
+`renderers` records of each part and pattern with the code of the renderers. You can also give the paths in
+`SOKKEL_EGUI`, `SOKKEL_TUI`, `SOKKEL_UI` and `SOKKEL_GPUI`. Run it as `uv run python scripts/renderers.py`. It
+needs only the standard library.
+
+For each id, the script looks for the public symbol with which a renderer draws it. The symbol is the id in
+PascalCase (`command-palette`, `CommandPalette`):
+
+- in sokkel-egui, sokkel-tui and sokkel-gpui, a `pub struct`, `enum`, `fn` or `type` under `crates/`
+- in sokkel-ui, an exported component under `packages/`.
+
+`renderer-symbols.json` gives the name where a renderer uses another one (sokkel-egui's `DataTable`). It gives
+`null` where a renderer draws a part with no symbol of its own (sokkel-tui's tooltip, said in the status line). Each
+entry has its reason.
+
+The results are:
+
+- A part recorded missing whose symbol exists fails. The message names the file and the commit of the renderer.
+- A path in the `sources` of a part that is no file there fails.
+- A part recorded built or partial whose symbol is not found is a warning (a name to add, or removed code).
+
+The script prints a count per renderer. With `--changed <path>...` (the files of a pull request), only the parts
+that those paths name fail, and the rest are warnings. This does not apply if the paths include the script, its
+exceptions or its workflow.
+
+## site.ts
+
+`bun scripts/site.ts` builds the documentation site into `_site/` (ignored) from the files here. The site has:
+
+- the home page, principles, specimens, open questions and changelog, from their Markdown (bun's own renderer)
+- the tokens of every theme
+- the cells page (the grid, color depths, text roles and glyphs)
+- the parts index, which shows the state of each renderer
+- a page per part and pattern that `index.json` lists. It has the state of each renderer, the surfaces, the cells,
+  and the resolved paints with their opaque forms.
+
+The stylesheet and the page script of the site are in `site/`. `.github/workflows/pages.yaml` runs `site.ts` on main
+and publishes `_site/` to GitHub Pages.
+
+## nerd-fonts.py
+
+`nerd-fonts.py <tag>` vendors the codicons of Nerd Fonts' published `glyphnames.json` at a release tag into
+`vendor/nerd-fonts.json` (v3.5.1 now). `check.py` compares the `nerdFontName` and `nerdFont` codepoint of every icon
+with this file, so they cannot drift.
+
+## fmt.py
+
+`fmt.py <files>` formats JSON with 4-space indents. It keeps an object or array on one line when it fits in 120
+columns.
+
+## In CI
+
+`.github/workflows/contract.yaml` runs the scripts in CI:
+
+1. It checks out sokkel-ui at the pinned commit into `build/sokkel-ui`, installs it, and generates its CSS.
+2. It runs `resolve.ts --check`, `check.py`, `fmt.py` (which fails on any change) and `verify-colors.ts`.
+
+Locally, the same steps run against any checkout with `--from`.
+
+`.github/workflows/renderers.yaml` runs `renderers.py` against sokkel-egui, sokkel-tui, sokkel-ui and sokkel-gpui, at
+the head of their default branch, one commit deep. Each day, on a push to main and by hand, it fails on any record
+that is behind its code. On a pull request, it passes the files that the pull request changes. Thus a renderer that
+moves ahead does not block an unrelated change.

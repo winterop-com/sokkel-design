@@ -1,40 +1,42 @@
 # Specimens
 
-Specimens are a fixed list of stories that every renderer draws, compared by eye. **A specimen's id
-is a Storybook story path**: title and story name, exactly as sokkel-ui's sidebar shows them
-(`Primitives/Actions/Button/Variants`). The egui storybook has a story at the same path, so the two
-captures pair by name with no mapping file. Both capture the story's canvas only, never the
-storybook's chrome. Motion is stopped, the scale is 2, and the file is
-`{slug}--{theme}-{scheme}-{density}.png`. The slug is the id in lower case with `/` and spaces turned
-into `_`, as sokkel-egui's snapshot test already names its files. The list is
-[`specimens.json`](specimens.json).
+Specimens are a fixed list of stories that every renderer draws, and that a person compares by eye. **A
+specimen's id is a Storybook story path**: title and story name, exactly as sokkel-ui's sidebar shows them
+(`Primitives/Actions/Button/Variants`). The egui storybook has a story at the same path, so the two captures
+pair by name with no mapping file. The list is [`specimens.json`](specimens.json).
 
-A renderer whose storybook names its stories its own way (sokkel-egui names them in words, grouped
-as the library's parts are: `Primitives/Menus/Dropdown menu`) gives its path beside the id, in the
-specimen's `paths` keyed by the renderer's repository, as a part's `sources` names a renderer's
-files, and names its captures by that path's slug. The id stays sokkel-ui's, and a part's spec names
-a renderer's story in its `sources` (sokkel-egui's proposal f50).
+Both sides capture only the canvas of the story, never the chrome of the storybook. Motion is stopped, the
+scale is 2, and the file is `{slug}--{theme}-{scheme}-{density}.png`. The slug is the id in lower case, with `/`
+and spaces turned into `_`. The snapshot test of sokkel-egui already names its files in this way.
 
-Specimens fail nothing. They are what a person looks at when a check passes but something still
-looks off, and what the owner looks at to judge whether egui wears the design.
+A storybook can name its stories in its own way. sokkel-egui names them in words, grouped as the library's parts
+are: `Primitives/Menus/Dropdown menu`. Such a renderer gives its path beside the id, in the `paths` of the
+specimen, keyed by the repository of the renderer. The `sources` of a part name the files of a renderer in the
+same way. The renderer names its captures by the slug of that path.
+
+The id stays the id of sokkel-ui. The spec of a part names the story of a renderer in its `sources`
+(sokkel-egui's proposal f50).
+
+Specimens fail nothing. A person looks at them when a check passes but something still looks wrong. The owner
+looks at them to judge whether egui follows the design.
 
 ## The matrices
 
 | Matrix | Themes | Schemes | Densities | For |
 |---|---|---|---|---|
-| full | tidevann, paper, contrast | light, dark | regular, compact | Static states: does the part wear every theme and density the same |
+| full | tidevann, paper, contrast | light, dark | regular, compact | Static states: does the part draw every theme and density the same |
 | pair | tidevann | light, dark | regular | Interaction states (hover, focus, press) and narrow widths: does it behave the same |
 
-The three themes are chosen for spread. **tidevann** is the base that defines every token.
-**paper** has warm surfaces and an amber ink, and takes its surfaces from `derived`. **contrast** has
-pure grounds, strong edges, and the most colors outside sRGB, where egui clips and a P3 screen shows
-the web more vivid.
+The three themes are selected because they are very different. **tidevann** is the base that defines every token.
+**paper** has warm surfaces and an amber ink, and takes its surfaces from `derived`. **contrast** has pure
+grounds, strong edges, and the most colors outside sRGB. There, egui clips, and a P3 screen shows the web more
+vivid.
 
 ## The list
 
-Existing stories are used where one already is the board. The content is what sokkel-ui's story
-draws (its data and doc comment), and the egui story at that path draws the same. Three are **new**:
-sokkel-ui adds them under the real title, from the fixtures in `specimens.json`.
+Where an existing story already is the board, that story is used. The content is what the story of sokkel-ui
+draws (its data and doc comment). The egui story at that path draws the same. Three are **new**: sokkel-ui adds
+them under the real title, from the fixtures in `specimens.json`.
 
 | Story path | Matrix | Shows |
 |---|---|---|
@@ -272,17 +274,17 @@ sokkel-ui adds them under the real title, from the fixtures in `specimens.json`.
 | Primitives/Display/Group label/On surfaces | full | the label on the page, a card, a well and an inset |
 
 That is 169 stories across the full matrix (2028 captures) and 135 captures across the pair matrix
-(270), **2298 per side**. A story counts once in the full matrix however many entries name it; a
-pair entry, and each `also` of any entry, counts a capture per name in its `each`, or one without
-it. `check.py` recounts them from `specimens.json` and fails when its `count`, this sentence or this
-list falls behind.
+(270), **2298 per side**. A story counts once in the full matrix, however many entries name it. A pair entry
+counts a capture per name in its `each`, or one capture without `each`. Each `also` of any entry counts in the
+same way. `check.py` recounts them from `specimens.json`. It fails when the `count` there, this paragraph or this
+list is not up to date.
 
 ## How a state is reached
 
-Static states are what the story draws. A hover, a focus or a press cannot be set by a story: CSS
-cannot force `:hover` or `:focus-visible`, and sokkel-ui's stories must render the same without
-interaction. So the specimen says the steps, each side's runner does them, and the capture's file
-takes the step's name (`{slug}--{each}--...`).
+Static states are what the story draws. A story cannot set a hover, a focus or a press. CSS cannot force `:hover`
+or `:focus-visible`, and the stories of sokkel-ui must render the same without interaction. So the specimen gives
+the steps, and the runner of each side does them. The file of the capture takes the name of the step
+(`{slug}--{each}--...`).
 
 | Step | Web (Playwright) | egui (egui_kittest) |
 |---|---|---|
@@ -293,27 +295,35 @@ takes the step's name (`{slug}--{each}--...`).
 | key | `keyboard.press` | a key event |
 | resize | the viewport's width | the harness's size |
 
-Targets are a role and a name (`button:Run now`, `row:2`, `table`), found by Playwright's
-`getByRole` and by kittest's AccessKit queries alike. A part that cannot be found this way on one
-side is itself a finding.
+A target is a role and a name (`button:Run now`, `row:2`, `table`). Playwright's `getByRole` and kittest's
+AccessKit queries both find it. If one side cannot find a part in this way, that is itself a finding.
 
 ## How each side renders
 
-**sokkel-ui.** The stories already exist, except the three new ones, which go into the existing
-story files. A Playwright spec (`e2e/specimens.spec.ts`) walks the list. It opens each story's
-iframe with the globals `look:<theme>;theme:<scheme>;density:<density>;motion:reduce` at the canvas
-size and `deviceScaleFactor: 2`, does the steps, and saves the canvas with `animations: 'disabled'`
-to `specimens/web/`. It runs in CI on request, never locally, as sokkel-ui's browser suites do.
+**sokkel-ui.** The stories already exist, except the three new ones. Those go into the existing story files. A
+Playwright spec (`e2e/specimens.spec.ts`) goes through the list and does these steps:
 
-**sokkel-egui.** One story per path in `examples/storybook`, drawing what the sokkel-ui story
-draws. The snapshot test already renders one PNG per story path, so `tests/specimens.rs` only adds
-the matrix and the steps: `Harness::builder().with_size(canvas).with_pixels_per_point(2.0)`, then
-the appearance, the steps, `run_steps`, and the canvas into `specimens/egui/` (egui proposal,
-Specimens).
+1. It opens the iframe of each story with the globals
+   `look:<theme>;theme:<scheme>;density:<density>;motion:reduce`, at the canvas size and `deviceScaleFactor: 2`.
+2. It does the steps of the specimen.
+3. It saves the canvas with `animations: 'disabled'` to `specimens/web/`.
 
-**Side by side.** A script in sokkel-design (`scripts/side-by-side.ts`) reads both folders and
-`specimens.json`, and writes one static page. There is a row per story and appearance, web on the
-left and egui on the right. A toggle flips one over the other in place, which shows a shift of a
-pixel or a shade better than looking across. Filters pick part, theme, scheme, density, and the
-captures missing on one side. It is first a CI artifact of sokkel-design, and later a page beside
-sokkel-ui's published Storybook. This draft publishes nothing.
+The spec runs in CI on request, never locally, as the browser suites of sokkel-ui do.
+
+**sokkel-egui.** There is one story per path in `examples/storybook`, which draws what the sokkel-ui story draws.
+The snapshot test already renders one PNG per story path, so `tests/specimens.rs` only adds the matrix and the
+steps. It does these things in order (egui proposal, Specimens):
+
+1. `Harness::builder().with_size(canvas).with_pixels_per_point(2.0)`
+2. the appearance
+3. the steps
+4. `run_steps`
+5. the canvas into `specimens/egui/`.
+
+**Side by side.** A script in sokkel-design (`scripts/side-by-side.ts`) reads both folders and `specimens.json`,
+and writes one static page. There is a row per story and appearance, with web on the left and egui on the right. A
+toggle puts one over the other in the same place. This shows a shift of a pixel or a shade better than a look from
+side to side. Filters select part, theme, scheme, density, and the captures missing on one side.
+
+The page is first a CI artifact of sokkel-design, and later a page beside the published Storybook of sokkel-ui.
+This draft publishes nothing.
