@@ -45,7 +45,7 @@
         "actions": {"type": "node", "does": "Quiet buttons at the head's end, before the clock."},
         "figures": {
             "type": "node",
-            "does": "A row of counters under the head, each a stat. A renderer may take the stats themselves rather than a node and lay them out as the anatomy says: the tiles a reader sees are the same, and what is not a stat goes on the stage, the aside or the foot (open questions, decision 15)."
+            "does": "A row of counters under the head, each a stat. A renderer may take the stats themselves rather than a node and lay them out as the anatomy says: the tiles a reader sees are the same, and what is not a stat goes on the stage, the aside or the foot (open questions, decision 15), or in a row the renderer takes beside the stats, as wide as the frame."
         },
         "children": {"type": "node", "does": "The stage: what fills the room left, such as a map."},
         "aside": {"type": "node", "does": "Beside the stage in a wide room, under it in a narrow one."},

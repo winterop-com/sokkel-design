@@ -43,4 +43,4 @@ None of its own: the button's words are the app's, as only the app knows what th
 
 - sokkel-ui, sokkel-tui: missing.
 - sokkel-egui: missing; it is deprecated and gets no new parts.
-- sokkel-gpui: built in the same round; recorded built once it has landed.
+- sokkel-gpui: built, as of 42d23b6.

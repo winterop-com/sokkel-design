@@ -25,7 +25,7 @@ Only at rest: `muted` ground, `muted-foreground`, `radius-sm`, `text.badge`; "th
 
 ## Where sokkel-ui differs today
 
-As of f342624: built. The shortcuts dialog and the command palette draw their keys with `KeyCaps`.
+As of 1c0e458: built. The shortcuts dialog and the command palette draw their keys with `KeyCaps`.
 
 ## Where sokkel-gpui differs today
 

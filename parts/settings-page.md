@@ -55,7 +55,7 @@ nothing in it the key is the app's, to close the window with.
 
 ## Where sokkel-ui differs today
 
-As of f342624: built. It is `SettingsPage`, with `SettingCard` and `SettingRow`'s `dense` and `error`. A
+As of 1c0e458: built. It is `SettingsPage`, with `SettingCard` and `SettingRow`'s `dense` and `error`. A
 finger's height goes by the window's width (below 768), so a small desktop window has it too.
 
 ## Where sokkel-gpui differs today

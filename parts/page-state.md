@@ -94,7 +94,7 @@ line or its own empty state.
 
 ## Where sokkel-ui differs today
 
-As of f342624: built.
+As of 1c0e458: built.
 
 ## Where sokkel-egui differs today
 
