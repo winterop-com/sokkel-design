@@ -15,7 +15,7 @@
             "as_of": "d7c4a6c",
             "note": "NumberField has prefix and suffix, a stepper that is shut at its bound, Up/Down (x10 with Shift) and PageUp/PageDown. It reads typed text at once and has bounds with Use {bound}. It has integer, NumberFormat, scrub by the label, bare, sizes, read only and disabled. places: a number with more decimals shows numberField.places (numberField.whole at 0) and is not taken. The bound in under, over and use is written another way if a part built on it asks (money-field's sums)."
         },
-        "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
+        "sokkel-gpui": {"state": "built", "as_of": "9faeada"}
     },
     "summary": "A field for a number that a person types. The number is written in one format, with its unit before or after it, and has at most the decimals that places gives. The arrow keys or a stepper step it, and with scrub, a drag on its label changes it. The sizes are xs, sm and md.",
     "sources": {

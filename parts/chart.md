@@ -46,7 +46,7 @@ writes it:
 |---|---|
 | plot | Fills its box and has no ground of its own. The grid keeps 4 at the start and foot, and 10 at the end and top |
 | axis line | The line of the category axis or the time axis, 1 wide in `border`. A value axis draws no line. There are no ticks |
-| axis label | `chart-text-size`, `muted-foreground`. A value axis hides labels that overlap. An axis name is in `chart-text-size-small` |
+| axis label | `chart-text-size`, `muted-foreground`. No label passes an end of the chart: a renderer moves the label in, or makes the plot smaller. A value axis hides labels that overlap. An axis name is in `chart-text-size-small` |
 | grid line | Across at each value step, 1 wide, `border` 65 percent into `card` (oklab). The steps are never closer than `minStep` |
 | series | A series takes its color from the spec's `colors`. Without one, it takes the next color of the `palette`, or of the theme's order: `chart-2`, `chart-3`, `chart-4`, `kind-teal`, `kind-pink`, `kind-green`, `kind-blue`, `chart-5`. A line is 1.5 wide, with points of 5 on hover. An area fades from 40 to 4 percent of `card`. Bars are at most 28 wide, with corners 0.4 of the radius. Points are 7 at 85 percent |
 | reference | A dashed series, 1.25 wide, no area |
