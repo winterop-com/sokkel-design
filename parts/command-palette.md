@@ -124,6 +124,8 @@ app's search, and a command that answers later.
 - **The app hears** the words (`onQuery`), and the active row or search result (`onActive`). It also
   gets how tall the palette would be with every row in sight (`onHeight`), so its window can grow
   and shrink. `folded` draws the search alone.
+- **The app's mark** (`mark`) is in the place of the search icon, at full strength. While the app is
+  at work (`working`), a spinner is there.
 - If the palette has no use for a key, the key goes to the app, and so does Mod+K.
 
 `tab`, `onActive`, `startAt`, `trail`, `onBack` and `given` apply over the page as well.

@@ -65,7 +65,7 @@ writes it:
 
 ## Options
 
-`kind` (the 28 kinds that `KINDS` holds), `label`, `rows` and the fields that a kind reads, with `fieldNames`, `palette` (the theme's order by default), `colors` (a token for each name, `name/45` with an alpha), `statuses` (`true`: each run state in `status-<state>`; or an app's `StatusMap`), `steps`, `marks`, `targets`, `format` with `unit`, `minStep`, `hidden`, `hovered` and `words`.
+`kind` (the 28 kinds that `KINDS` holds), `label`, `rows` and the fields that a kind reads (`fields` in the JSON), with `fieldNames`, `palette` (the theme's order by default), `colors` (a token for each name, `name/45` with an alpha), `statuses` (`true`: each run state in `status-<state>`; or an app's `StatusMap`), `steps`, `marks`, `targets`, `format` with `unit`, `minStep`, `hidden`, `hovered` and `words`.
 
 `targets` are dashed lines across at values, with their label and value at the end. The value axis reaches each one.
 
@@ -276,7 +276,8 @@ sokkel-ui's `BarGauge` is a dashboard panel that draws no chart. It is in
   one AccessKit image node. If a panel's chart gives no name, the title of the panel names it. A
   sunburst names every slice of 18 degrees or more along its ring. The cells of a calendar stretch
   to the room, as the web's do.
-- sokkel-tui, as of e0a6987: built. It draws the lines and areas of the time series panel, stacked
+- sokkel-tui, as of 86b0984: partial. A lone point on a dashed line is not always plotted (see
+  `drift`). It draws the lines and areas of the time series panel, stacked
   and stepped series, the legend that hides series, and marks and targets, on the chart paints
   (c14). The status line says the tooltip. ChartPanel draws the other kinds as the cells note reads
   them (C36). Bars go up and along, grouped and stacked, in the eighths of spark-levels and

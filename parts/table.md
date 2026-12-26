@@ -34,6 +34,8 @@ is a function, the function gives the whole fact ("1 run", "No runs").
 ## Options
 
 The full list is in the JSON. These options shape the look:
+- `columns`: each column has an `id`, a `header`, a `width` and a `cell`. The JSON gives the other fields
+  of a column.
 - `variant`: `table` or `list`. A list has no bar unless it has a search or tools. It has a gap between
   columns and a head row at `density.panel-head`, and it stacks as soon as its columns no longer fit.
 - `selectable`, or `onOpen` with `opened` (one row picked for a detail beside the list), `chevron`

@@ -39,7 +39,7 @@ You can see it drawn here:
 
 ## What is settled
 
-`open-questions.md` records what is decided: the numbered decisions (D1 to D10), and every row of "Findings that
+`open-questions.md` records what is decided: the numbered decisions (D1 to D17), and every row of "Findings that
 need a call" marked **Decided** or **Done**. Each record gives what was chosen and where it landed. Raise one of
 them again only if you have something that the record did not consider. Say what that is.
 
@@ -61,9 +61,20 @@ Mark such a finding as input.
 
 ## What is out of scope
 
-`open-questions.md` lists the families that are out of scope, under "Scope: what the contract does not cover yet".
-They are the maps and graph add-ons, the media players, and stages 2 to 4 of the chart family. A missing part
-there is known. If sokkel-ui has a part that is in neither the contract nor that list, that is a finding.
+`open-questions.md` lists what is out of scope, under "Scope: what the contract does not cover yet". These are
+out of scope:
+
+- the map view of the maps add-on, with its controls and its country layer
+- the graph add-on
+- the media players
+- the terminal add-on
+- stage 4 of the chart family.
+
+The parts over a map (`parts/map-area`, `parts/track-layer` and others) and stages 1 to 3 of the chart family
+are in the contract. Review them as you review any other part.
+
+A missing part in that list is known. If sokkel-ui has a part that is in neither the contract nor that list,
+that is a finding.
 
 ## What to look for
 

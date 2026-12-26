@@ -287,7 +287,7 @@
         {
             "keys": ["Alt+ArrowDown"],
             "does": "Opens the calendar.",
-            "when": "the input has the focus and a user can change the field"
+            "when": "the input has focus and the user can change the field"
         },
         {
             "keys": ["Enter", "Space"],

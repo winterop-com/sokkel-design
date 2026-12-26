@@ -20,6 +20,23 @@ sokkel-gpui draws it and sokkel-ui does not.
 | default | A ghost button beside the field, "Default (⌥ Space)", shown while the field does not have the default |
 | error | Why the keys are not allowed, 4 under them. A screen reader announces it when it appears |
 
+## Options
+
+- `label`: what the keys do. A screen reader reads it as the name of the field.
+- `prompt`: the words in the place of the keys.
+- `value`: the names of the keys that the field has, one for each cap. An empty list is no keys. The app
+  keeps it.
+- `onRecord`: gets each press while the field records (see "Recording"). It gets every press except a plain
+  Escape. A letter alone and Tab are included, because only the app knows which keys it can use.
+- `onRecording`: called with true when a recording starts, and with false when it ends.
+- `recordAtStart` (off by default): the field gets the focus and records when it is first drawn, once. It
+  does not do this while it is disabled, or in a window that is behind another program.
+- `onClear`: adds the clear button. A press on the button removes the keys.
+- `default`: the names of the keys of the default, and the function that goes back to them.
+- `error`: why the keys that the field has are not allowed now. The answer to a press is in its place until
+  the recording ends.
+- `reason`: why the keys cannot be changed. It disables the field, and the tooltip shows the reason.
+
 ## Recording
 
 A press on the field, or Enter or Space on it, starts recording. With `recordAtStart` the field gets

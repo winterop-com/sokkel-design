@@ -41,6 +41,7 @@ confirm's `reason` and `busy`). sokkel-egui: `crates/core/src/widgets/overlay.rs
 
 ## Options
 
+- `open` with `onOpenChange`: the dialog is shown over the page. `children` is the body.
 - `width`, from 768: `sm` 384, `md` 512 (default), `lg` 672, `xl` 896, or `full`, the window less 32
   across and down (a workbench). ConfirmDialog is always `sm`.
 - `phone`, below 768: `sheet` (default) or `fit`. `sheet` fills the screen with square corners, no

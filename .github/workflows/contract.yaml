@@ -32,6 +32,26 @@ jobs:
               run: |
                   echo "repo=$(jq -r '.repo | sub("^https://github.com/"; "")' sokkel-ui.json)" >> "$GITHUB_OUTPUT"
                   echo "commit=$(jq -r .commit sokkel-ui.json)" >> "$GITHUB_OUTPUT"
+            # The job installs the pinned checkout and runs its scripts. GitHub also gives a commit of
+            # a fork under the name of the repository. Thus the pin must be a full commit id on main
+            # of sokkel-ui, and this step refuses any other pin before code from the checkout runs.
+            - name: Refuse a pin that is not on main of sokkel-ui
+              env:
+                  SOKKEL_UI: https://github.com/winterop-com/sokkel-ui
+                  COMMIT: ${{ steps.pin.outputs.commit }}
+              run: |
+                  if [ "$(jq -r .repo sokkel-ui.json)" != "$SOKKEL_UI" ]; then
+                      echo "::error file=sokkel-ui.json::The repo of the pin is not $SOKKEL_UI."
+                      exit 1
+                  fi
+                  git init -q --bare "$RUNNER_TEMP/sokkel-ui-main"
+                  git -C "$RUNNER_TEMP/sokkel-ui-main" remote add origin "$SOKKEL_UI"
+                  git -C "$RUNNER_TEMP/sokkel-ui-main" fetch -q --filter=tree:0 origin main
+                  git -C "$RUNNER_TEMP/sokkel-ui-main" rev-list FETCH_HEAD > "$RUNNER_TEMP/sokkel-ui-main.txt"
+                  if ! grep -qxF "$COMMIT" "$RUNNER_TEMP/sokkel-ui-main.txt"; then
+                      echo "::error file=sokkel-ui.json::The commit $COMMIT of the pin is not on main of $SOKKEL_UI."
+                      exit 1
+                  fi
             # sokkel-ui is public: its pinned commit, its CSS generated from its tokens.json, and its
             # install, which verify-colors takes Playwright and Chromium from.
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

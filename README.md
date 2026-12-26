@@ -75,6 +75,7 @@ Each part says how far each renderer has built it (`renderers`).
 
 The `.md` file is for people. It explains the part and cites where sokkel-ui does each thing. The `.json`
 file is what a renderer tests against. When the two disagree, the JSON wins and the `.md` is fixed.
+Each part and each pattern has both files, and the `.md` names each option of the JSON in a code span.
 
 
 ```
@@ -92,7 +93,7 @@ sokkel-design/
     patterns/   shell  prompt  kiosk                                (.md + .json)
     tokens/     tokens.resolved.json: the tokens and the paints, for renderers that read no CSS
     vendor/     json-schema-2020-12.json (the meta-schema a code editor checks a schema against, sokkel-ui's copy at the pin) and nerd-fonts.json
-    scripts/    the resolver, verify-colors, check.py, fmt.py (scripts/README.md)
+    scripts/    the resolver, verify-colors, check.py, contrast.py, renderers.py, fmt.py (scripts/README.md)
     .github/workflows/contract.yaml   the checks, against the pinned sokkel-ui
     .github/workflows/renderers.yaml  each renderer's recorded state against its default branch
     .github/workflows/pages.yaml      the specs site
@@ -227,19 +228,25 @@ alike, for every theme and scheme. It writes the results into a `paints` section
 
 ```json
 "paints": { "tidevann": { "light": {
-    "button.default.hover.container": {"ground": "#006aa0cc", "edge": "#00000000", "ink": "#f9fafb"},
+    "button.default.hover.container": {"ground": "#005b91", "edge": "#00000000", "ink": "#f9fafb",
+        "flat": {"edge": "#005b91"}},
     "button.outline.invalid+focus.container": {"ground": "#f9fafb", "edge": "#c92f33cc", "ink": "inherit",
-        "ring": {"color": "#c92f3333", "width": 3}, "outline": {"color": "#006aa0", "width": 2, "offset": 2}},
+        "ring": {"color": "#c92f3333", "width": 3}, "outline": {"color": "#006aa0", "width": 2, "offset": 2},
+        "flat": {"edge": "#d2585b", "ink": "#0e1217", "ring": "#efd1d3"}},
     "text-field.base.invalid+focus.control": {"ground": "#ffffff", "edge": "#c92f33", "ink": "#0e1217",
-        "placeholder": "#585e66", "ring": {"color": "#c92f3333", "width": 3}}
+        "placeholder": "#555b63", "ring": {"color": "#c92f3333", "width": 3}, "flat": {"ring": "#efd1d3"}}
 } } },
 "paintSources": { "light": {
-    "button.default.hover.container": {"ground": "primary/80", "edge": "none", "ink": "primary-foreground"}
+    "button.default.hover.container": {"ground": "primary-hover", "edge": "none", "ink": "primary-foreground",
+        "standsOn": "background"},
+    "button.outline.invalid+focus.container": {"ground": "background", "edge": "critical/80", "ink": "inherit",
+        "ring": "invalid-ring", "outline": "ring", "standsOn": "background"}
 } }
 ```
 
-(tidevann light: `primary` is `#006aa0`, so `primary/80` is `#006aa0cc`; `critical` is `#c92f33`.
-A mix such as `mix(secondary, foreground 5%)` resolves to one opaque color the same way.)
+These are the values of tidevann in light. `primary-hover` is `#005b91`. `critical` is `#c92f33`, so
+`critical/80` is `#c92f33cc`. A mix such as `mix(secondary, foreground 5%)` resolves to one opaque color in the
+same way. The example leaves out the `flatOn` of the two buttons (see "Opaque forms" below).
 
 - **Key:** `<part>.<variant>.<state>.<piece>`. `variant` is `base` for a part without variants.
   `piece` is `container` for a variant's own paint. `state` is a state key, `+` joined for a
@@ -275,8 +282,8 @@ A mix such as `mix(secondary, foreground 5%)` resolves to one opaque color the s
       (`disabled` at `disabled-opacity`). It is on the key of that state where the spec paints it, else on
       rest. In a part with variants, an effect on `container` fades each variant's own paint (the faded clips
       of clip-timeline).
-    - An example is `button.default.hover.container` in tidevann light: `"flat": {"ground": "#3287b2", "edge":
-      "#3287b2"}`.
+    - An example is `button.outline.invalid+focus.container` in tidevann light: `"flat": {"edge": "#d2585b",
+      "ink": "#0e1217", "ring": "#efd1d3"}`.
     - verify-colors draws both forms in Chromium, with the surface filled on a canvas and the layers over it.
 - **Over other surfaces:** a part that may stand on more than one surface names the others in
   `alsoStandsOn`. Each paint carries the same two forms over each of them: `flatOn[surface]` and
@@ -298,7 +305,7 @@ A mix such as `mix(secondary, foreground 5%)` resolves to one opaque color the s
 
 After the paints are resolved, each renderer uses them in its own way:
 
-- sokkel-ui continues to draw with CSS, where its classes give the same expressions (`hover:bg-primary/80`).
+- sokkel-ui continues to draw with CSS, where its classes give the same expressions (`hover:bg-primary-hover`).
   Its parts test checks that each paint expression has the class it expects.
 - sokkel-egui reads `paints`. For anything that a spec paints, it drops its own `color_at` and gamma blends.
 - sokkel-tui reads the opaque forms of the paints.
@@ -310,14 +317,14 @@ After the paints are resolved, each renderer uses them in its own way:
 |---|---|---|---|---|
 | Tokens | `scripts/build-tokens.ts` writes `tokens.css`, `themes/*.css` and `theme-list.ts` from `tokens.json`; the browser settles `var()`, `color-mix()` and `calc()` | sokkel-design's resolver settles every value to plain sRGB hex, px, numbers, ms, easing curves, elevation layers and text roles in `tokens/tokens.resolved.json`, which `tokens.rs` embeds | The same resolved file, at a pinned sokkel-design commit; colors from the paints' `flat` and `faded` forms, at the terminal's depth (`colorDepth`) | The same resolved file, copied by `make tokens` and embedded, which `tokens.rs` reads; colors from `paints`, blended by gpui |
 | Parts | Components keep their idiom (Tailwind classes, Base UI). A test reads `parts/*.json` and checks what can be read from code. It checks that words equal the component's defaults, and each word's message id and its English in the catalogs. It checks each paint expression's class, the sizes in its class strings, and the keys it binds | Widgets read sizes and words from the spec and colors from `paints`, so most drift cannot be written; kittest checks state paint and keys | Widgets read words and keys from the spec, rows and columns from `cells`, glyphs from `glyphs.json`; tests draw into a buffer | Widgets read colors from `paints` and words from the catalog. Their sizes are written from the spec. The tests compare a saved picture of each story |
-| Words | `LocaleProvider` and `useWords`: a part's own `words`, then the app's catalog, then English | Each word is looked up by its message id in the app's catalog over `messages/en.json`. An ICU MessageFormat library formats it in the app's locale | The same as egui | Each word is looked up by its message id in the app's catalog over the embedded English. Plurals know `=n`, `one` and `other`. Numbers and days inside a message are in American English |
+| Words | `LocaleProvider` and `useWords`: a part's own `words`, then the app's catalog, then English | Each word is looked up by its message id in the app's catalog over `messages/en.json`. An ICU MessageFormat library formats it in the app's locale | The same as egui | Each word is looked up by its message id in the app's catalog over the embedded English. Plural forms, numbers and days follow the app's locale (CLDR through ICU4X). A message that the catalog does not have is in English, with its numbers and days |
 | Specimens | The story at each specimen's path, captured by Playwright | The egui story at the same path, captured by egui_kittest | The same path drawn into a buffer at the check sizes, as text and SVG | Stories of its own, drawn without a window and compared with saved pictures; they are not at the specimens' paths yet |
 
 **Drift checks.**
 
 | Side | Check | Fails when |
 |---|---|---|
-| sokkel-design | `check.py` (schema, references, words, message ids, samples, statuses, renderers, surfaces, cells, glyphs) | A part file breaks the schema, names a token the pinned sokkel-ui lacks, or paints a state the part does not list. A counted or templated word has no samples. A word has no message id, or one the pinned catalogs lack, or English that is not the catalog's. A stable part is not built in sokkel-ui. A piece stands on a surface that is not opaque in every theme. A part names a glyph `glyphs.json` lacks. The index's cells or color depth are incomplete. The resolved file was made from another commit than the pin |
+| sokkel-design | `check.py` (schema, references, words, message ids, samples, statuses, renderers, surfaces, cells, glyphs, pages) | A part file breaks the schema, names a token the pinned sokkel-ui lacks, or paints a state the part does not list. A counted or templated word has no samples. A word has no message id, or one the pinned catalogs lack, or English that is not the catalog's. A stable part is not built in sokkel-ui. A piece stands on a surface that is not opaque in every theme. A part names a glyph `glyphs.json` lacks. The index's cells or color depth are incomplete. A part has no `.md` page, or its page does not name an option of the JSON. The resolved file was made from another commit than the pin |
 | sokkel-design | `renderers.py` (CI, `.github/workflows/renderers.yaml`: daily, on main and on pull requests, against each renderer's default branch) | A part or pattern is recorded missing for a renderer whose code has its public symbol. Or a path in its `sources` is no file there. The symbol is the id in PascalCase: `pub struct`, `enum`, `fn` or `type` in Rust, an exported component in sokkel-ui. It can also be a name that `scripts/renderer-symbols.json` gives. On a pull request only the parts it changes fail. A part recorded built or partial with no symbol is a warning |
 | sokkel-design | `resolve --check`, `verify-colors` (CI, `.github/workflows/contract.yaml`) | The resolved file (tokens and paints) is not what the pinned `tokens.json` and the specs make. `messages/en.json` is not the pinned catalogs. A resolved token color, paint color or elevation is off from Chromium's by more than 2/255, in every theme and both schemes. The flat and faded forms of a paint color are included |
 | sokkel-ui | `bun run tokens --check` | The CSS is not what `tokens.json` makes |
@@ -344,9 +351,16 @@ After the paints are resolved, each renderer uses them in its own way:
 
 ## From Rust
 
-A `sokkel-design` crate holds hand-written serde types for the part files and the resolved file
-(`Part`, `Size`, `State`, `Paint`, `Paints`), and embeds both. Types generated from the schema would not
-agree with the idiom of Rust, and the gain is small at this size. The value grammar parses into one enum:
+There is no `sokkel-design` crate yet. It comes at 1.0 (see "Where things live"). Until then, each Rust
+renderer copies `tokens/tokens.resolved.json` and `messages/en.json` into its own repository and embeds them
+(see "How each renderer consumes it"). A widget looks up a paint by its key, such as
+`button.default.hover.container`, and reads plain colors. It looks up a token only for a color that is not
+in the paints of a spec.
+
+The rest of this section is the plan for the crate. It will hold hand-written serde types for the part
+files and the resolved file (`Part`, `Size`, `State`, `Paint`, `Paints`), and it will embed both. Types
+generated from the schema would not agree with the idiom of Rust, and the gain is small at this size. The
+value grammar will parse into one enum:
 
 ```rust
 enum ColorRef {
@@ -355,12 +369,11 @@ enum ColorRef {
     None,
     Inherit,
 }
-fn paint(color: &ColorRef, tokens: &Tokens) -> Color32
+fn paint(color: &ColorRef, tokens: &Tokens) -> [u8; 4] // sRGB with alpha
 ```
 
-`paint` exists for tools and tests, such as a check of a resolved paint against its `source`. With `paints`
-resolved at build time, a widget looks up `button.default.hover.container` and reads plain colors. The only
-token lookups left are those outside the paints of a spec (`tokens.color("primary")`).
+`paint` will be for tools and tests, such as a check of a resolved paint against its `source`. A renderer
+does not call it, because the paints are resolved before the build.
 
 ## Where things live
 
@@ -369,7 +382,7 @@ token lookups left are those outside the paints of a spec (`tokens.color("primar
 | `tokens.json` | `sokkel-ui/packages/core/tokens/tokens.json`, read here at the commit `sokkel-ui.json` pins | Moves here with the open-sourcing, published as `@winterop-com/sokkel-design` and as a crate `sokkel-design` |
 | CSS from tokens | `sokkel-ui/scripts/build-tokens.ts` | Stays in sokkel-ui, which reads the contract's `tokens.json` |
 | The resolver | `sokkel-design/scripts/resolve.ts`, `resolve-tokens.ts`, `paints.ts` | Here |
-| `tokens.resolved.json` | `sokkel-design/tokens/`; egui takes it from here | Here, embedded by the crate |
+| `tokens.resolved.json` | `sokkel-design/tokens/`; each Rust renderer copies it from here | Here, embedded by the crate |
 | `verify-colors` | `sokkel-design/scripts/verify-colors.ts`, in this repository's CI against the CSS the pinned sokkel-ui's build makes | Here |
 | Part specs | `sokkel-design/parts/`, with a pinned copy in sokkel-ui's `design/` | Here |
 

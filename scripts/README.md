@@ -33,7 +33,8 @@ From the same commit, the script writes two more files:
 The commands are:
 
 - `bun scripts/resolve.ts` resolves from the pinned commit, fetched over git into `.sokkel-ui/` (ignored).
-- `bun scripts/resolve.ts --ref main` moves the pin to a branch, tag or commit, then resolves.
+- `bun scripts/resolve.ts --ref main` moves the pin to a branch, tag or commit, then resolves. CI accepts only a
+  pin that is a commit on main of sokkel-ui.
 - `bun scripts/resolve.ts --from ../sokkel-ui` resolves from a sokkel-ui checkout as it is, with its uncommitted
   changes included. The pin does not change.
 - `--check` with either fails when the file is not what the tokens and the specs make. It also fails when the
@@ -70,12 +71,36 @@ Run it as `uv run --with jsonschema python scripts/check.py`. The full form is
 - the status vocabulary
 - the `standsOn` and `alsoStandsOn` of each part (opaque surfaces in every theme)
 - the `cells` of each part and the glyphs that they name
+- the page of each part and pattern (`<id>.md` beside the JSON). The page must be there, and it must name each
+  option of the JSON in a code span.
 - the `renderers`, `cells` and `colorDepth` of `index.json`, and the forms of `glyphs.json`
+- the contrast of text in the resolved paints (see `contrast.py` below)
 - that the resolved file was made from the pinned commit.
 
 It also recounts the specimens from `specimens.json`. It fails when one of these is not up to date: the `count` of
 that file, the count that `specimens.md` states, or the list of story paths in `specimens.md`. It also fails when
 these differ: the entries marked `new`, the rows marked (new) in that list, and the number of new ones in its prose.
+
+The output also counts the words and the states that their page does not name. This count is not a failure.
+
+## contrast.py
+
+`check.py` runs the check of this script. For every theme and scheme, the script takes each resolved paint
+whose ink and ground are colors. It lays the ink over its ground, and the ground over the surface that the
+piece stands on. Text must keep 4.5:1. A disabled state is exempt.
+
+`tokens/contrast-baseline.json` lists the pairs that were below 4.5:1 when the check started, each with its
+ratio. `check.py` fails in these conditions:
+
+- a pair is below 4.5:1 and is not in the list
+- a pair in the list now passes, or is not in the resolved file
+- the ratio of a pair in the list became lower.
+
+The commands are:
+
+- `python3 scripts/contrast.py` prints the pairs below 4.5:1, with the lowest ratio first.
+- `python3 scripts/contrast.py --record` writes the list again after you corrected a pair. It only removes
+  pairs. If a new pair fails, correct the paint.
 
 ## renderers.py
 
@@ -133,8 +158,9 @@ columns.
 
 `.github/workflows/contract.yaml` runs the scripts in CI:
 
-1. It checks out sokkel-ui at the pinned commit into `build/sokkel-ui`, installs it, and generates its CSS.
-2. It runs `resolve.ts --check`, `check.py`, `fmt.py` (which fails on any change) and `verify-colors.ts`.
+1. It refuses a pin that is not a full commit id on main of sokkel-ui. The job runs code from the pinned checkout.
+2. It checks out sokkel-ui at the pinned commit into `build/sokkel-ui`, installs it, and generates its CSS.
+3. It runs `resolve.ts --check`, `check.py`, `fmt.py` (which fails on any change) and `verify-colors.ts`.
 
 Locally, the same steps run against any checkout with `--from`.
 

@@ -41,7 +41,7 @@ Sources: sokkel-ui `packages/core/src/components/dashboard/DashboardArrange.tsx`
 `configurable`), `dense`, `words`.
 
 Edit mode has two pieces. `useDashboardEdit` takes `layout`, `defaultLayout`, `onSave` (which may return a
-promise) and `same`. `DashboardEditActions` takes `edit`, `size` (sm or md), `children` before Edit and
+promise) and `same`. `DashboardEditActions` takes `edit`, `size` (sm or md, `editSize` in the JSON), `children` before Edit and
 `primary` after it (both hidden while editing), and `words`.
 
 ## States and tokens

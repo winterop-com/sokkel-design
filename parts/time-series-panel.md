@@ -47,14 +47,14 @@ A check reads each value here:
 `x`, `series` (`{ name, values, color?, stack?, dashed? }`), `fill` (`none`, `gradient`, `solid`),
 `stacked`, `step`, `thresholds`, `unit`, `decimals`, `format`, `min`, `max`, `labelEvery`, `legend`
 (`list`, `table`, `none`), `legendStats`, `span` (`sixth`, `quarter`, `third`, `half`, `two-thirds`,
-`full`), and the frame's own (parts/dashboard-panel).
+`full`), and the frame's own (`frame` in the JSON, see parts/dashboard-panel).
 
 `decimals` is the number of places that each figure is written with. The value axis never ticks
 closer than one step of the last place, with or without `format`, as `minStep` in
 [parts/chart](chart.md). That step is 1 for 0 places, so a panel of counts ticks at whole figures.
 
 `ThresholdLegend`: `layout` (`list`, `bar`), `labels`, `title`, `unit`, `decimals`, `format`,
-`noData`.
+`noData`. In the JSON, `layout` is `thresholdLayout` and `labels` is `thresholdLabels`.
 
 ## Words
 

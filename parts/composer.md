@@ -49,8 +49,8 @@ The corners ease between the two over `motion-base`.
 
 ## Options
 
-`value`, `onValueChange`, `onSend`, `onStop`, `busy`; `attachments` (kind `image`, `file`, `audio`,
-`video`), `onAttach`, `onRemove`, `onCancel`, `accept`, `onRefuse`; `context` (`{ id, label, icon? }`) and
+`value`, `onValueChange`, `onSend`, `onStop`, `busy`; `attachments` (each with a `kind`: `image`, `file`, `audio`
+or `video`), `onAttach`, `onRemove`, `onCancel`, `accept`, `onRefuse`; `context` (`{ id, label, icon? }`) and
 `onRemoveContext(id)`; `note`; `tools`; `dictation`; `mentions`; `layout` (`stacked` by default, or
 `inline`); `disabled`.
 

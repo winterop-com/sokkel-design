@@ -49,7 +49,8 @@ Such a part continues to show it there, not in the foot.
 
 - `note`; `tone`: `quiet` (default), `live` (something in progress now, shown as information, not as
   a warning), `warn`, `error`; `live` for the pulsing dot.
-- The facts: `StatusItem` with `label`, the value, and `code`.
+- The facts (`facts`): `StatusItem` with `label`, the value, and `code`.
+- A server among the facts (`server`): `StatusServer` with `name`, `state`, `states` and `code`.
 
 ## Sizes
 

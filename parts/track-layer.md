@@ -62,7 +62,8 @@ Sources: sokkel-ui `packages/maps/src/TrackLayer.tsx`, `packages/maps/src/layer.
 
 ## Where each renderer stands
 
-- sokkel-egui, as of bf83556: built. TrackLayer (sokkel-egui-maps) is a MapLayer kept between frames. It
+- sokkel-egui, as of bf83556: partial. It gathers clusters on the screen (see `drift`). TrackLayer
+  (sokkel-egui-maps) is a MapLayer kept between frames. It
   is given the tracks as reported (set_tracks), and is given to the map's MapView::show_with. Each track
   has TrackKind's shape (the glyph's 48-square outlines, a ring round a dot for a sensor). The shape is
   at size (24) times track_scale with effects.scale (0.72 at zoom 3, 1 at 6, 1.25 at 11), turned to its
