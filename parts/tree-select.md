@@ -109,5 +109,7 @@ Unavailable rows are disabled, with their reason.
 The app can keep open, and there is default_query. The tree has its keys. In multiple choice, Shift with
 the arrows or a press ticks a run. Its words come from the catalog under treeSelect.*.
 
-sokkel-tui, as of f137bfe: built. It follows its cells note. Without the app's search, the matches are
+## Where sokkel-tui differs today
+
+As of f137bfe: built. It follows its cells note. Without the app's search, the matches are
 listed flat with their path (c12). Down moves from the search to the tree.

@@ -69,7 +69,8 @@ promise) and `same`. `DashboardEditActions` takes `edit`, `size` (sm or md), `ch
 ## In cells
 
 The cells note of parts/dashboard-panel gives the arranged tools in a panel's head (C35). The
-palette, the end and the outline have no form in cells yet. They wait for sokkel-tui's proposal.
+palette, the end, the outline and the pick-up by keyboard follow sokkel-tui's proposals c124 and c125. See
+`renderers` in the JSON.
 
 ## Words
 

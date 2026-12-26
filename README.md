@@ -319,14 +319,14 @@ After the paints are resolved, each renderer uses them in its own way:
 |---|---|---|
 | sokkel-design | `check.py` (schema, references, words, message ids, samples, statuses, renderers, surfaces, cells, glyphs) | A part file breaks the schema, names a token the pinned sokkel-ui lacks, or paints a state the part does not list. A counted or templated word has no samples. A word has no message id, or one the pinned catalogs lack, or English that is not the catalog's. sokkel-ui has not built a stable part. A piece stands on a surface that is not opaque in every theme. A part names a glyph `glyphs.json` lacks. The index's cells or color depth are incomplete. The resolved file was made from another commit than the pin |
 | sokkel-design | `renderers.py` (CI, `.github/workflows/renderers.yaml`: daily, on main and on pull requests, against each renderer's default branch) | A part or pattern is recorded missing for a renderer whose code has its public symbol. Or a path in its `sources` is no file there. The symbol is the id in PascalCase: `pub struct`, `enum`, `fn` or `type` in Rust, an exported component in sokkel-ui. It can also be a name that `scripts/renderer-symbols.json` gives. On a pull request only the parts it changes fail. A part recorded built or partial with no symbol is a warning |
-| sokkel-design | `resolve --check`, `verify-colors` (CI, `.github/workflows/contract.yaml`) | The resolved file (tokens and paints) is not what the pinned `tokens.json` and the specs make. `messages/en.json` is not the pinned catalogs. A resolved token color, paint color (its flat and faded forms included) or elevation is off from Chromium's by more than 2/255 (81216 today: 16 themes, both schemes) |
+| sokkel-design | `resolve --check`, `verify-colors` (CI, `.github/workflows/contract.yaml`) | The resolved file (tokens and paints) is not what the pinned `tokens.json` and the specs make. `messages/en.json` is not the pinned catalogs. A resolved token color, paint color (its flat and faded forms included) or elevation is off from Chromium's by more than 2/255 (every theme, both schemes) |
 | sokkel-ui | `bun run tokens --check` | The CSS is not what `tokens.json` makes |
 | sokkel-ui | `parts.test.ts` | One of these is not the spec's: a component's word default or sample, a word's message id or its English in the catalog, a paint class, a size or a key binding |
 | sokkel-egui | `make tokens-check` (exists) | The embedded resolved file is not the contract's |
 | sokkel-egui | `tests/parts.rs` (new) | A widget's measured size, state paint or key handling is not the spec's |
 | sokkel-tui | `make tokens-check` (exists) | The embedded resolved file is not the contract's at the pinned commit |
 | sokkel-gpui | `make tokens-check` (CI) | The embedded resolved file or the English words are not those on this repository's main |
-| Every renderer | Specimens | Nothing fails automatically. The side-by-side page shows each pair for the eye |
+| Every renderer | Specimens | Nothing fails automatically. The side-by-side page is a plan (`specimens.md`) |
 
 **How a change flows.** A change goes through these steps:
 
@@ -338,7 +338,7 @@ After the paints are resolved, each renderer uses them in its own way:
    sokkel-gpui take the resolved file. Each renderer runs its checks.
 4. A widget or component that no longer matches fails its own check in its own repo. The renderer is then
    fixed, or the spec is questioned here.
-5. The renderers regenerate their specimens, and the side-by-side shows what changed.
+5. Each renderer makes its own pictures again, and a person looks at what changed.
 6. A renderer that builds or finishes a part moves the `renderers` entry of that part here, to its own
    commit.
 
@@ -376,7 +376,8 @@ token lookups left are those outside the paints of a spec (`tokens.color("primar
 ## Versions and status
 
 **One release train** (D3, D4). The contract and its renderers share the minor version. These renderers are
-sokkel-ui, sokkel-tui and sokkel-egui. A contract minor starts a train. The contract is tagged first. Then
+sokkel-ui, sokkel-tui and sokkel-gpui. sokkel-egui is archived since 2026-12-26 and has no more releases. A
+contract minor starts a train. The contract is tagged first. Then
 each renderer releases `x.y.0` against it the same day, and names the sokkel-design commit that it meets.
 
 Patch versions are each repository's own. A contract patch needs no renderer release, and a renderer's patch
@@ -408,8 +409,8 @@ The status of a part does not say whether a renderer has built it and compared i
 contract. Thus a third renderer does not block a part, and is not left out of it.
 
 A part that is added or changed in sokkel-ui is specified here in the same round, as it landed, never as a
-draft. Where egui has not built it yet, its spec says so in a `drift` entry for sokkel-egui and in
-`renderers`. egui then builds it from the spec. `section` and `text-field`, drafts from before that rule, are
+draft. If a renderer has not built it yet, its spec says so in a `drift` entry for that renderer and in
+`renderers`. The renderer then builds it from the spec. `section` and `text-field`, drafts from before that rule, are
 stable too. Their `drift` says what each renderer has not compared yet.
 
 **Map layers by meaning.** The spec of a map layer gives what a reader sees and what an app sets. This is its
@@ -435,11 +436,12 @@ its map takes.
 - **The shell's gate (D7).** `patterns/shell.md` lists what egui must have before an egui app follows the shell,
   behavior and accessibility included.
 - **Specimens (D8).** An egui story copies the data of the sokkel-ui story at its path, the 500-run tables
-  included. The side-by-side pairs are a CI artifact until the format settles.
+  included. The side-by-side pairs are not built yet.
 
 ## Order toward an egui app that follows the shell
 
-This order comes from the egui side (proposal, section a). Each step is a spec here first, then a widget there.
+This section is a record. sokkel-egui is archived since 2026-12-26, and sokkel-gpui is the native renderer. The
+order came from the egui side (proposal, section a). Each step was a spec here first, then a widget there.
 
 | Step | Parts | Spec here |
 |---|---|---|
@@ -448,9 +450,9 @@ This order comes from the egui side (proposal, section a). Each step is a spec h
 | 3 | DataTable, the list variant first | `parts/table` (stable) |
 | 4 | Select, Dialog with SettingsDialog, DropdownMenu, Tooltip, CommandPalette | `parts/select`, `parts/dropdown-menu`, `parts/tooltip`, `parts/dialog` (with ConfirmDialog), `parts/settings-dialog`, `parts/command-palette` (stable); the settings route in `patterns/shell` |
 | 5 | The field family: number, date and select fields | `parts/text-field` (stable) sets the frame they share; `parts/select` holds the select field's control; `parts/date-field` (stable) |
-| 6 | Toast, Callout, Banner | `parts/banner` (stable); toast and callout to come |
-| 7 | Add-ons (charts, maps), as the patterns ask | Charts begun: `parts/chart`, `parts/dashboard-panel`, `parts/stat-panel`, `parts/time-series-panel`, `parts/gauge-panel`, `parts/bar-gauge`, `parts/heatmap-panel` and the dashboard around them. The dashboard is `parts/dashboard-grid`, `parts/dashboard-row`, `parts/dashboard-arrange`, `parts/variables-bar`, `parts/time-range-picker`, `parts/refresh-control`. All of these are stable. The rest of the family is staged in `open-questions.md`. Maps to come |
+| 6 | Toast, Callout, Banner | `parts/banner`, `parts/toast` (stable) |
+| 7 | Add-ons (charts, maps), as the patterns ask | Charts begun: `parts/chart`, `parts/dashboard-panel`, `parts/stat-panel`, `parts/time-series-panel`, `parts/gauge-panel`, `parts/bar-gauge`, `parts/heatmap-panel` and the dashboard around them. The dashboard is `parts/dashboard-grid`, `parts/dashboard-row`, `parts/dashboard-arrange`, `parts/variables-bar`, `parts/time-range-picker`, `parts/refresh-control`. All of these are stable. The rest of the family is staged in `open-questions.md`. Maps: `parts/map-area` and the other map parts |
 | - | The code editor | `parts/code-editor` (stable) |
 
-Button is drafted first because every step uses it. Text field sets the frame that the whole field family
+Button came first because every step uses it. Text field sets the frame that the whole field family
 shares.
