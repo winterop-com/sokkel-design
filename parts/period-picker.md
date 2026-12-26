@@ -100,7 +100,9 @@ returns the issue in each frame, and None when the id can be read or the input i
 enabled(false) fades both, and the pointer shows not allowed. It has width. Its words are by message id
 (periodPicker.*), and the periods' labels and issues come from the catalog (PeriodWords).
 
-sokkel-tui, as of f137bfe: built. It follows its cells note. The typed input's issue shows when the text
+## Where sokkel-tui differs today
+
+As of f137bfe: built. It follows its cells note. The typed input's issue shows when the text
 is not empty (c12).
 
 ## Where sokkel-gpui differs today

@@ -300,17 +300,18 @@ AccessKit queries both find it. If one side cannot find a part in this way, that
 
 ## How each side renders
 
-**sokkel-ui.** The stories already exist, except the three new ones. Those go into the existing story files. A
-Playwright spec (`e2e/specimens.spec.ts`) goes through the list and does these steps:
+**sokkel-ui.** The stories already exist, except the three new ones. Those go into the existing story files. The
+Playwright spec for this is a plan: `e2e/specimens.spec.ts` does not exist yet. It will go through the list and
+do these steps:
 
 1. It opens the iframe of each story with the globals
    `look:<theme>;theme:<scheme>;density:<density>;motion:reduce`, at the canvas size and `deviceScaleFactor: 2`.
 2. It does the steps of the specimen.
 3. It saves the canvas with `animations: 'disabled'` to `specimens/web/`.
 
-The spec runs in CI on request, never locally, as the browser suites of sokkel-ui do.
+The spec will run in CI on request, never locally, as the browser suites of sokkel-ui do.
 
-**sokkel-egui.** There is one story per path in `examples/storybook`, which draws what the sokkel-ui story draws.
+**sokkel-egui.** This is a record: sokkel-egui is archived, and `tests/specimens.rs` was not made. There is one story per path in `examples/storybook`, which draws what the sokkel-ui story draws.
 The snapshot test already renders one PNG per story path, so `tests/specimens.rs` only adds the matrix and the
 steps. It does these things in order (egui proposal, Specimens):
 
@@ -320,10 +321,11 @@ steps. It does these things in order (egui proposal, Specimens):
 4. `run_steps`
 5. the canvas into `specimens/egui/`.
 
-**Side by side.** A script in sokkel-design (`scripts/side-by-side.ts`) reads both folders and `specimens.json`,
-and writes one static page. There is a row per story and appearance, with web on the left and egui on the right. A
-toggle puts one over the other in the same place. This shows a shift of a pixel or a shade better than a look from
-side to side. Filters select part, theme, scheme, density, and the captures missing on one side.
+**Side by side.** This is also a plan: `scripts/side-by-side.ts` does not exist yet. The script will read both
+folders and `specimens.json`, and write one static page. There is a row per story and appearance, with
+web on the left and egui on the right. A toggle puts one over the other in the same place. This shows a shift of a
+pixel or a shade better than a look from side to side. Filters select part, theme, scheme, density, and the captures
+missing on one side.
 
-The page is first a CI artifact of sokkel-design, and later a page beside the published Storybook of sokkel-ui.
-This draft publishes nothing.
+The page will first be a CI artifact of sokkel-design, and later a page beside the published Storybook of
+sokkel-ui. Nothing is published today.
