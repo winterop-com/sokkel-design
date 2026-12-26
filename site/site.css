@@ -398,7 +398,8 @@ a.badge {
     font-style: italic;
 }
 
-.hero .lede p {
+.hero .lede p,
+.hero .lede li {
     color: var(--foreground);
 }
 
