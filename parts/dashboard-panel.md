@@ -93,8 +93,8 @@ C35):
   passes. There is no drop line, no copy and no dashed outline.
 - **The size menu:** the popup of a dropdown menu, with the offered widths as radio rows and the
   panel's own width chosen. It is under the tool, lined up with the tool's end.
-- **A narrow head:** where the title group would have under 15 columns and a column, the stale mark,
-  the actions and the tools take a second row. The stale mark is at the start of that row, the tools
+- **A narrow head:** the title group needs 15 columns, and a column after it. If the head does not have
+  this room beside the stale mark, the actions and the tools, these take a second row. The stale mark is at the start of that row, the tools
   are at its end, and the rule is under both rows. If there is still no room, the panel's own tools
   are left out before those of the arranged grid.
 

@@ -48,7 +48,7 @@ writes it:
 | axis line | The line of the category axis or the time axis, 1 wide in `border`. A value axis draws no line. There are no ticks |
 | axis label | `chart-text-size`, `muted-foreground`. A value axis hides labels that overlap. An axis name is in `chart-text-size-small` |
 | grid line | Across at each value step, 1 wide, `border` 65 percent into `card` (oklab). The steps are never closer than `minStep` |
-| series | The colors come in this order: the spec's `colors`, its `palette`, the theme's order `chart-2`, `chart-3`, `chart-4`, `kind-teal`, `kind-pink`, `kind-green`, `kind-blue`, `chart-5`. A line is 1.5 wide, with points of 5 on hover. An area fades from 40 to 4 percent of `card`. Bars are at most 28 wide, with corners 0.4 of the radius. Points are 7 at 85 percent |
+| series | A series takes its color from the spec's `colors`. Without one, it takes the next color of the `palette`, or of the theme's order: `chart-2`, `chart-3`, `chart-4`, `kind-teal`, `kind-pink`, `kind-green`, `kind-blue`, `chart-5`. A line is 1.5 wide, with points of 5 on hover. An area fades from 40 to 4 percent of `card`. Bars are at most 28 wide, with corners 0.4 of the radius. Points are 7 at 85 percent |
 | reference | A dashed series, 1.25 wide, no area |
 | lone point | A figure on a line with none before it and none after it, so there is nothing to join it to. It is a dot 5 across in the series' color. It always shows, in every kind that draws a line |
 | step line | The steps of a scale after the first, dashed across in their color (`muted-foreground` by default). The figure is at the end in `chart-text-size-small` |
@@ -248,7 +248,8 @@ sokkel-ui's `BarGauge` is a dashboard panel that draws no chart. It is in
 - **sokkel-ui:** it uses ECharts on its canvas renderer, and loads the parts of ECharts when an
   option first uses them. `useChartLook` resolves the colors from the theme to hex, and does this
   again when the theme changes. A server draws only the box.
-- **sokkel-egui:** draws charts with its painter. As of d355ad9, built. It draws the look with the
+- **sokkel-egui:** draws charts with its painter. Partial as of ec8e76b8; see `drift` in
+  [`chart.json`](chart.json) for what is left. It draws the look with the
   painter, and all 28 kinds as ChartKinds from rows. The kinds are bar, line, area, pie, donut,
   heatmap, scatter, histogram, boxplot, waterfall, funnel, bullet, step, range, fan, stream, dual,
   linked, candlestick, radar, rose, gauge, rings, treemap, sunburst, sankey, calendar and parallel.

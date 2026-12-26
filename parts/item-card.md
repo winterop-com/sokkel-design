@@ -81,7 +81,7 @@ Sources: sokkel-ui `packages/core/src/components/ItemCard.tsx`, `packages/core/s
 
 ## Where each renderer stands
 
-- sokkel-egui: As of fc9d27e: The card is always a control. It has no titleLines cap or hover text, and no media, icon tile, menu or href. selected is a 2px stroke with no check. The status is one line, and the description is not capped. Facts split the width equally and do not fit columns of at least 80.
+- sokkel-egui, as of cb26531: built. The card is a control only with href or onSelect. It has the title cap, the menu, selected, status, description and the fit of the facts.
 - sokkel-tui, as of f137bfe: built. It is as proposal c13 reads it. selected is the edge in primary,
   and keyboard focus is the edge in ring. The menu is a stop of its own.
 - sokkel-gpui, as of e224d77: built.

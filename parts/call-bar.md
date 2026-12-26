@@ -129,8 +129,8 @@ Docked (CallBarPlacement::Docked), it is a strip on call-bar.base.rest.frame wit
 along the top, padded 12 across and 8 down.
 
 The room is the bar's own width. Under CALL_BAR_MID_ROOM (576), share and raise hand move into more
-as check rows. Under CALL_BAR_NARROW_ROOM (416), the device lists also move there as submenus
-(egui's SubMenu), and Leave is round.
+as check rows, and Leave is round. Under CALL_BAR_NARROW_ROOM (416), the device lists also move there as
+submenus (egui's SubMenu).
 
 The devices and more menus open 12 above their trigger (start-aligned and centered). They have the
 popup's look, padded 8, with the corners of the open bar. In a devices menu, each list is under its
