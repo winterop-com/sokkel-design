@@ -105,14 +105,16 @@ the `reason`, the `tooltip` and the `shortcut` (as `shortcutLabel` writes it).
 
 ## Renderer-specific
 
-- **sokkel-ui:** Base UI's `Button` with `focusableWhenDisabled`. The tooltip is the library's
-  (`parts/tooltip`), wrapped around the button. With a `reason` it opens on a tap (`tap`), so a touch
-  screen, which has no hover, shows the reason too. This is also true of `IconButton`. A `reason` is
-  also the description of the button: `aria-describedby` names a visually hidden copy of it. The copy
-  is always in the page beside the button (for `IconButton` too). Thus a screen reader reads it, whether
-  the tooltip is open or not. The spinner is hidden from a screen reader, and the button has
-  `aria-busy`. The hover expressions stay in its classes (`hover:bg-primary-hover`). Its parts test maps
-  each paint expression to the class that it expects.
+- **sokkel-ui:** Base UI's `Button` with `focusableWhenDisabled`.
+  - The tooltip is the library's (`parts/tooltip`), wrapped around the button. With a `reason` it opens
+    on a tap (`tap`), so a touch screen, which has no hover, shows the reason too. This is also true of
+    `IconButton`.
+  - A `reason` is also the description of the button: `aria-describedby` names a visually hidden copy of
+    it. The copy is always in the page beside the button (for `IconButton` too). Thus a screen reader
+    reads it, whether the tooltip is open or not.
+  - The spinner is hidden from a screen reader, and the button has `aria-busy`. The hover expressions
+    stay in its classes (`hover:bg-primary-hover`). Its parts test maps each paint expression to the
+    class that it expects.
 - **sokkel-egui:** it reads `paints` (`button.<variant>.<state>.container`) and never mixes. The
   spinner is painted, with a repaint in each frame (it should not move with reduced motion). A busy
   button, or one with a reason, keeps its focus with `Sense::focusable_noninteractive`. The tooltip of a

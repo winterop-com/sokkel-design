@@ -25,7 +25,9 @@ Sources: sokkel-ui `packages/core/src/components/schema/SchemaForm.tsx`, `packag
 ## Options
 
 - `form`: The form's state, from useSchemaForm: the schema, the value, what the user has left and submitted, and the issues.
-- `layout` (`grid`, `inline`), default `"grid"`: grid lays out the fields as a form's rows, with short ones two to a row when it is wide enough. inline draws them as an inspector's compact rows, with each nested object a component section.
+- `layout` (`grid`, `inline`), default `"grid"`:
+  - grid lays out the fields as a form's rows, with short ones two to a row when it is wide enough.
+  - inline draws the fields as an inspector's compact rows, with each nested object a component section.
 - `marks`, default `true`: The strip along the scroll area's edge that marks where each issue is.
 - `field`: An app's own control for any field, or its parts (control, below, note), or nothing for the form's own. It has priority over every built-in control and widget. The form keeps the label, the help and the issue mark around it.
 - `requiredMark` (`star`, `word`), default `"star"`: How a required field is marked: a star in its label, or words.required after it.
@@ -34,7 +36,13 @@ Sources: sokkel-ui `packages/core/src/components/schema/SchemaForm.tsx`, `packag
 - `references`: The things a reference widget can point at ({ id, label, kind? }), narrowed to its x-accept kinds.
 - `loadReferences`: Answers a reference widget's search instead of references, as the reference field's loadOptions does.
 - `renderReferenceIcon`: A reference's icon, before its name in a reference widget.
-- `widgets` (from the field's schema): The built-in widget that a field uses, by its schema. A list of two to four numbers whose minItems and maxItems are the same is a vector field, with axes xy, xyz or xyzw, starting at zeros. A string of format color is a color field. It has its alpha (#rrggbbaa) when x-alpha is true or, without x-alpha, when its pattern accepts eight hex digits. A number with minimum, maximum and x-widget slider is an editable slider field. Its step is multipleOf (else 1 for an integer, and a hundredth of the span for other numbers). A string with x-widget reference is a reference field that has the id of what it points at. It accepts the kinds that x-accept names (one kind or a list). x-widget (vector, color, slider or reference) picks a widget that the schema fits. Any other x-widget keeps the form's own control. The field option has priority over all of them.
+- `widgets` (from the field's schema): The built-in widget that a field uses, by its schema.
+  - A list of two to four numbers whose minItems and maxItems are the same is a vector field. Its axes are xy, xyz or xyzw, and it starts at zeros.
+  - A string of format color is a color field. It has its alpha (#rrggbbaa) when x-alpha is true or, without x-alpha, when its pattern accepts eight hex digits.
+  - A number with minimum, maximum and x-widget slider is an editable slider field. Its step is multipleOf (else 1 for an integer, and a hundredth of the span for other numbers).
+  - A string with x-widget reference is a reference field that has the id of what it points at. It accepts the kinds that x-accept names (one kind or a list).
+  - x-widget (vector, color, slider or reference) picks a widget that the schema fits. Any other x-widget keeps the form's own control.
+  - The field option has priority over all of them.
 
 ## Built-in widgets
 
@@ -115,17 +123,21 @@ None of its own: each control keeps its part's keys, and a list's Move up, Move 
 
 Fields are a blank row apart at regular, and none at compact. From 64 columns (512 px), there are two
 columns 3 apart: short fields use one each and the rest span both. Each field is its part's frame, and a
-boolean is a switch field. A nested object in the grid is a box in the section's edge. Its title is the
-legend in the top edge, two columns in, and its fields are two columns in. Inline, it is a component
-section. The inline rows have no row between them, and each control is at `sm` and drawn bare (a bare
-switch at `md`). Long text and JSON keep their block.
+boolean is a switch field.
+
+A nested object in the grid is a box in the section's edge. Its title is the legend in the top edge, two
+columns in, and its fields are two columns in. Inline, it is a component section. The inline rows have
+no row between them, and each control is at `sm` and drawn bare (a bare switch at `md`). Long text and
+JSON keep their block.
 
 An issue shows after a user leaves the field or submits the form. The control's edge is in the issue's
 tone, with its mark at its end. For a control with no mark of its own, two columns are kept at its end
-for the mark. The status line shows the issue's words. That mark is a button, as sokkel-ui's IssueMark
-is. It is a stop right after its control while the field shows an issue, with its ring beside it. Enter,
-Space or a press opens the issue popover. Enter there puts the fix in, and the focus goes back to the
-control. Escape closes it (proposal c92).
+for the mark. The status line shows the issue's words.
+
+The mark of such a control is a button, as sokkel-ui's IssueMark is. It is a stop right after its
+control while the field shows an issue, with its ring beside it. Enter, Space or a press opens the issue
+popover. Enter there puts the fix in, and the focus goes back to the control. Escape closes it (proposal
+c92).
 
 The marks' strip is the form's last column, with a clear column before it. Fold is one ghost `sm` button
 with `chevron-down` or `chevron-up` at its end. The wheel scrolls the form. A field that the top edge
@@ -140,8 +152,9 @@ when it cannot compile a schema (proposal c82).
 Lists, records, sets of choices, maps of scalars and choices of scalar types are blocks across the two
 columns. They are under parts/repeated-group's head row (the label, the description, Add with `plus`).
 
-- **A list of scalars** is a row for each item: its control bare, then Move up, Move down and Remove
-  (`arrow-up`, `arrow-down`, `x`), three columns each. The disabled ones give `first` and `last`.
+- **A list of scalars** is a row for each item: its control bare, then Move up, Move down and
+  Remove. These buttons (`arrow-up`, `arrow-down`, `x`) are three columns each. The disabled ones
+  give `first` and `last`.
 - **A list of objects** is a repeated group, with `item` at each box's head.
 - **A set of choices** is one stop of `checkbox-on` and `checkbox-off` that wraps. Tab goes through the
   choices. A choice that is turned on goes to the array's end.
@@ -157,6 +170,7 @@ field is one stop. It gives the app every key but Tab and Shift+Tab, a press and
 The switch is one row. Its track is `spacing-switch-width` in columns (4, 3 at `sm`), on `primary` while
 on and `input` while off. Its thumb is `status-dot` in the thumb's ink, at the track's first column when
 off and its last when on. Without color, it is the dot and `rule`, with the on track in reverse video.
+
 Focus is `focus-ring-start` and `focus-ring-end`. When disabled, the track is on `muted` and the dot is
 in `faint`. Where `muted` falls to the page's ground, it is drawn as without color, in `faint`.
 
@@ -171,28 +185,35 @@ the label (proposals c46 and c47).
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 2668f52: built. SchemaForm draws the grid layout and the inline one. The inline
-  layout (SchemaFormLayout::Inline) is a PropertyGroup of PropertyRows at the small size. Each nested
-  object is a ComponentSection and a boolean is a bare Switch. A drag on a number's label scrubs the
-  number. The form draws its issue marks, and the gap that the marks' strip keeps before the fields
-  (marks, off for an inspector). It draws the vector, color, slider and reference widgets, chosen as the
-  web chooses them (x-widget, format color, a list of two to four numbers). The slider is an editable
-  inline SliderField on a number with both bounds. References are narrowed by x-accept, or answered by
-  the app's search with reference_search. An inline row's label shows its description on hover, a star
-  when required, and an untitled key in mono. If its engine cannot read a pattern, or a pattern's test
-  runs out of steps, the value is unchecked. There is then one critical issue at the root in the banner,
-  with the pattern and the reason on a line under it, and the form is not sent.
-- sokkel-tui, as of 0b8d41c: built. SchemaForm draws the grid (two columns from 64, nested objects in a
-  box with their legend) and the inline rows (property rows, a section for each object, bare controls, a
-  switch). It has strings, long text, numbers, choices and switches, plus the vector, color (with its
-  alpha) and slider widgets, and the reference widget with loadReferences (c83). Lists, records, sets of
-  choices, maps and scalar unions are their own blocks (c81). It has the app's own control, field (c83),
-  and JSON for the rest. Checks show after a user leaves the field or submits the form, with Use {fix}.
-  The regex crate checks pattern. If it cannot read a pattern, the value is unchecked in the banner over
-  the fields, and the form is not sent (c82). It also has the marks' strip, fold, fallbacks,
-  requiredMark, Tab, the pointer and scrolling. The issue mark follows its cells note (c92). Beside a
-  control with no mark of its own (a select, a bare number, a switch, a widget), it is a stop right after
-  the control while an issue shows. Its ring is beside it, and its issues' words are in the status line.
-  Enter, Space or a press opens the issue popover under it. Enter there puts the fix in, and the focus
-  goes back to the control. Escape closes it.
+- sokkel-egui, as of 2668f52: built. SchemaForm draws the grid layout and the inline one.
+  - The inline layout (SchemaFormLayout::Inline) is a PropertyGroup of PropertyRows at the small size.
+    Each nested object is a ComponentSection and a boolean is a bare Switch. A drag on a number's label
+    scrubs the number.
+  - The form draws its issue marks, and the gap that the marks' strip keeps before the fields (marks,
+    off for an inspector).
+  - It draws the vector, color, slider and reference widgets, chosen as the web chooses them (x-widget,
+    format color, a list of two to four numbers). The slider is an editable inline SliderField on a
+    number with both bounds. References are narrowed by x-accept, or answered by the app's search with
+    reference_search.
+  - An inline row's label shows its description on hover, a star when required, and an untitled key in
+    mono.
+  - If its engine cannot read a pattern, or a pattern's test runs out of steps, the value is unchecked.
+    There is then one critical issue at the root in the banner, with the pattern and the reason on a
+    line under it. The form is not sent.
+- sokkel-tui, as of 0b8d41c: built.
+  - SchemaForm draws the grid: two columns from 64, nested objects in a box with their legend. It also
+    draws the inline rows: property rows, a section for each object, bare controls, a switch.
+  - It has strings, long text, numbers, choices and switches. It also has the vector, color (with its
+    alpha) and slider widgets, and the reference widget with loadReferences (c83). Lists, records, sets
+    of choices, maps and scalar unions are their own blocks (c81). It has the app's own control, field
+    (c83), and JSON for the rest.
+  - Checks show after a user leaves the field or submits the form, with Use {fix}. The regex crate checks
+    pattern. If it cannot read a pattern, the value is unchecked in the banner over the fields, and the
+    form is not sent (c82).
+  - It also has the marks' strip, fold, fallbacks, requiredMark, Tab, the pointer and scrolling.
+  - The issue mark follows its cells note (c92). Some controls have no mark of their own (a select, a
+    bare number, a switch, a widget). Beside such a control, it is a stop right after the control while
+    an issue shows. Its ring is beside it, and its issues' words are in the status line.
+  - Enter, Space or a press opens the issue popover under it. Enter there puts the fix in, and the focus
+    goes back to the control. Escape closes it.
 - sokkel-gpui, as of e224d77: built.

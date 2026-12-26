@@ -44,10 +44,10 @@ again). sokkel-egui: `crates/core/src/widgets/page.rs` (`PageState`, `PageStateT
   content.
 - `tone`: `critical` (default, the page's own read) or `warning` (secondary data that the page can do
   without).
-- `headingLevel`: `p` (default), `h2` for a part under the page's heading, or `h1` where the state is in
-  the place of a whole page, so the page still has its heading.
-- `frame` (default true); `line`: no box and no padding, only one quiet line in the place of a section's
-  rows, under a heading that is already there ("No links yet." in a side panel). `words`.
+- `headingLevel`: `p` (default), `h2` for a part under the page's heading, or `h1`. It is `h1` where the
+  state is in the place of a whole page, so the page still has its heading.
+- `frame` (default true). `line`: no box and no padding, only one quiet line in the place of a section's
+  rows. It is under a heading that is already there ("No links yet." in a side panel). `words`.
 
 ## Sizes
 
@@ -105,8 +105,10 @@ As of 1c0e458: built.
 Partial as of 9bb6d83. It has loading, refused, missing, not answering, a part refused and empty, framed or
 not, in both tones. It has the diagnostic with code chips, the problems with a hanging indent, Try again
 with its arrow, and words. The mark is at 10. `headingLevel` is an AccessKit heading level
-(`heading_level(PageStateHeading::H1)` or `H2`). Loading is announced politely, and a failure is
-announced as an alert (a status in the warning tone). `line` is not built.
+(`heading_level(PageStateHeading::H1)` or `H2`).
+
+Loading is announced politely, and a failure is announced as an alert (a status in the warning tone).
+`line` is not built.
 
 ## Where sokkel-tui differs today
 

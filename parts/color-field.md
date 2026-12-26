@@ -26,7 +26,7 @@ Sources: sokkel-ui `packages/core/src/components/ColorField.tsx`, `packages/core
 - `required`: A required field has no clear button.
 - `open`: Whether the picker is open.
 - `alpha`, `false` by default: The color has its alpha, as #rrggbbaa. The input writes only the hex, with the alpha percent beside it. A color typed with an alpha (#rgba, #rrggbbaa, rgba(), rgb(r g b / a)) sets both. A color typed without an alpha keeps the alpha that it had. The swatch shows the color over a checkerboard, and the picker also has the alpha strip. Without `alpha`, every color is #rrggbb, as before.
-- `size` (`xs`, `sm`, `md`), `md` by default: The height and the text of the frame, as in parts/vector-field: md in a form, sm and xs in a dense row such as a property row.
+- `size` (`xs`, `sm`, `md`), `md` by default: The height and the text of the frame, as in parts/vector-field. Use md in a form, and sm and xs in a dense row such as a property row.
 
 - `reason`: Why it cannot be used now, in the app's words. The field is shut as when it is disabled, but it stays in the tab order as one group, named by its label. A tooltip shows the reason on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as the reason of parts/button does.
 
@@ -86,9 +86,11 @@ is one row at `xs`, `sm` and `md` (proposal c62).
 ## Where each renderer stands
 
 - sokkel-egui, as of 7532ea1: built. ColorField draws the hex input, the swatch, the picker with its swatches, and the sizes. It draws alpha: eight-digit hex, the percent box, the checkerboard under the swatch, and the alpha strip in the picker.
-- sokkel-tui, as of c350c86: built. As proposal c12 reads it, the area and the hue are rows of words
-  that the arrows change (a gradient is a mix), and the swatches are eight to a row. Down opens the
-  picker, and PageUp and PageDown step a tenth. Alpha is #rrggbbaa (c62): the percent is after the
-  hex, and the picker has an alpha row. The swatch is drawn whole, because a checkerboard would mix
-  colors. The sizes are xs, sm and md, one row each.
+- sokkel-tui, as of c350c86: built.
+  - As proposal c12 reads it, the area and the hue are rows of words that the arrows change (a
+    gradient is a mix). The swatches are eight to a row. Down opens the picker, and PageUp and
+    PageDown step a tenth.
+  - Alpha is #rrggbbaa (c62): the percent is after the hex, and the picker has an alpha row. The
+    swatch is drawn whole, because a checkerboard would mix colors.
+  - The sizes are xs, sm and md, one row each.
 - sokkel-gpui, as of e224d77: built.

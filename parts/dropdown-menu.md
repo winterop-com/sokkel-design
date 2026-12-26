@@ -30,7 +30,7 @@ which the menus share with the popover),
 | popup | The box under the trigger, 4 away, its start level with the trigger's; padded 4, in every popup's look. It is as wide as its widest row, at least the trigger and 128, at most the window less 32. It scrolls when it is taller than the room |
 | item | An action: its icon, its label, and the keys that do the same at its end |
 | check item | A check row or a radio row. While it is on, its check is in the gutter, 6 from its start |
-| gutter | While the menu has a check or radio row, every other row, label and submenu row moves in 28, so all words start at one edge |
+| gutter | While the menu has a check or radio row, every other row, label and submenu row moves in 28. Thus all words start at one edge |
 | label | A group's name, small and muted |
 | separator | A rule between groups, the menu's full width |
 | shortcut | The keys at a row's end, small, tracked wide, muted |
@@ -93,19 +93,22 @@ groups and the name of the trigger.
 ## Renderer-specific
 
 - **sokkel-ui:** This is Base UI's Menu, which is fetched after the page is drawn. Until it arrives, the
-  trigger is a stand-in that looks and reads the same. A press or an arrow on the stand-in opens the
-  menu when the menu arrives. The menu is a portal. A submenu also opens when the pointer rests on its
-  row. The menu and its submenus stop at their ends (Base UI's `loopFocus` off). Focus goes back to the
-  trigger only after a keyboard close. The trigger takes the finger hit area unless its `render` element
-  places itself. `AccountMenu` and `NavBar` draw their menus with Base UI's menu at once, in the same
-  popup look (`lib/popup`), rows and highlight.
+  trigger is a stand-in that looks and reads the same.
+  - A press or an arrow on the stand-in opens the menu when the menu arrives.
+  - The menu is a portal. A submenu also opens when the pointer rests on its row. The menu and its
+    submenus stop at their ends (Base UI's `loopFocus` off).
+  - Focus goes back to the trigger only after a keyboard close. The trigger takes the finger hit area
+    unless its `render` element places itself.
+  - `AccountMenu` and `NavBar` draw their menus with Base UI's menu at once, in the same popup look
+    (`lib/popup`), rows and highlight.
 - **sokkel-egui:** `DropdownMenu::new(&items).show(&trigger)` returns the index of the pressed row.
-  `MenuItem` is an action, a label or a separator. `end()` lines up the menu's end with the trigger's.
-  `tint`, `hint`, `id` and `keywords` are for the palette and the board. The menu is shown for a
-  trigger that is already sensed, and cannot make the trigger wider. Thus every trigger that the library
-  draws takes a finger-sized area itself. These are `Button`, `IconButton`, and `finger_hit` for the
-  triggers that its parts draw by hand. An app's own trigger uses `finger_hit` too. The popup is placed
-  by the trigger's drawn rect (proposal f46, decision 15).
+  - `MenuItem` is an action, a label or a separator. `end()` lines up the menu's end with the trigger's.
+    `tint`, `hint`, `id` and `keywords` are for the palette and the board.
+  - The menu is shown for a trigger that is already sensed, and cannot make the trigger wider. Thus
+    every trigger that the library draws takes a finger-sized area itself. These are `Button`,
+    `IconButton`, and `finger_hit` for the triggers that its parts draw by hand. An app's own trigger
+    uses `finger_hit` too.
+  - The popup is placed by the trigger's drawn rect (proposal f46, decision 15).
 
 ## In cells
 

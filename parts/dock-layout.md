@@ -97,7 +97,7 @@ On a phone, below `breakpoint-md` (phone 360, 390, 430, and foldable 344):
 | rest | The panes are open at their sizes around the documents | |
 | folded | A pane is folded to its strip at its edge | The fold button, fold in the pane menu, `folded` in the layout |
 | maximized | One pane has the whole workspace. The other panes and the documents are hidden, and the documents stay mounted. The fold button shows as restore, pressed | A double click on a tab, maximize in the pane menu, `maximized` in the layout |
-| dragging | A tab is dragged. A copy of its title follows the pointer on a card. The tab itself is at half opacity, and every empty pane shows its drop edge | A press that moves on a tab or a strip button, a finger held on one without a move, Space or Enter on the shown tab |
+| dragging | A tab is dragged. A copy of its title follows the pointer on a card. The tab itself is at half opacity, and every empty pane shows its drop edge | A press that moves on a tab or a strip button, or a finger held on one without a move. Also, Space or Enter on the shown tab |
 | dropOver | A dragged tab is over a pane, a strip or a drop edge. If it is dropped, it goes to the end of that place | A drag over the place |
 | insertOver | A dragged tab is over a tab. The insert line shows at the start of that tab | A drag over a tab |
 | overlay | On a phone, a side pane is open over the documents | A press on a button of a side strip, below `breakpoint-md` |
@@ -159,14 +159,16 @@ The part takes all of the box that it is given: the panes in columns and rows, a
 the remaining cells. Density changes nothing: the panes keep their sizes in columns and rows.
 
 - **pane.** A side pane has its size in columns (280 and 300 px: 33 and 36). The bottom pane has its
-  size in rows (200 px: 12). It is on `sidebar`. Its last column toward the documents (the first row
-  of the bottom pane) is the 1 px rule. That line of cells is also its resize edge, because a cell
-  cannot have a rule and a handle beside it. Inside is pane-tabs at `sm` (two rows), with three
-  columns at its end for the fold button. Then come the rows of the shown panel, which are the app's.
-  A side pane is limited to half the workspace less 10 columns (80 px). The bottom pane is limited to
-  its height less 10 rows (160 px). A pane too short for its strip draws only its ground. With
-  `dropOver`, it has its flat ground, with `focus-ring-start` and `focus-ring-end` in `ring` in its
-  first and last columns.
+  size in rows (200 px: 12).
+  - It is on `sidebar`. Its last column toward the documents (the first row of the bottom pane) is
+    the 1 px rule. That line of cells is also its resize edge, because a cell cannot have a rule and
+    a handle beside it.
+  - Inside is pane-tabs at `sm` (two rows), with three columns at its end for the fold button. Then
+    come the rows of the shown panel, which are the app's.
+  - A side pane is limited to half the workspace less 10 columns (80 px). The bottom pane is limited
+    to its height less 10 rows (160 px). A pane too short for its strip draws only its ground.
+  - With `dropOver`, it has its flat ground, with `focus-ring-start` and `focus-ring-end` in `ring`
+    in its first and last columns.
 - **end.** The buttons are the ghost `xs` icon buttons of button, three columns each. Fold is
   `panel-left-close`, `panel-right-close` or `panel-bottom-close`, by the side. Restore is
   `minimize-2`, pressed.
@@ -174,9 +176,11 @@ the remaining cells. Density changes nothing: the panes keep their sizes in colu
   restores it, read by the clock of the renderer (the pointer rule of `index.json`).
 - **edge.** With the focus, under the pointer or dragged, it is `scroll-thumb` in `primary` down the
   edge of a side. Across the edge of the bottom, it is `rule-heavy`. Without color, it is the glyph of
-  the focus ring. The arrows step 16 px: 2 columns at a side, and a row at the bottom. Home and End go
-  to the least and the most. Enter or a double click goes back to the default of the side. A drag on
-  it resizes by whole cells. It is not drawn on a phone.
+  the focus ring.
+  - The arrows step 16 px: 2 columns at a side, and a row at the bottom. Home and End go to the least
+    and the most. Enter or a double click goes back to the default of the side. A drag on it resizes
+    by whole cells.
+  - It is not drawn on a phone.
 - **strip.** It is at its edge on `sidebar` with the rule of the pane. At a side, it is three columns
   and the rule. The open button is at its top (`panel-left-open` or `panel-right-open`), then each
   panel has a button on a row. At the bottom, it is a row under the rule: the open button
@@ -243,12 +247,16 @@ proposal, sections c53 and c84.
 - sokkel-ui, as of e53881b: built.
 - sokkel-egui, as of d2c60e2: built. It draws the panes, the tabs dragged between them, the resize
   edges and the drop edge of an empty pane. It also draws the folded strips, the reopen menu, the pane
-  menu, maximize and `bottomSpan`. It carries a tab from the keyboard. On a phone, a pane opens over
-  the documents. The layout is plain data (`dock_layout`, `dock_layout_reduce`), kept by the app or by
-  the part, and remembered under an id. The JSON gives the full record.
+  menu, maximize and `bottomSpan`.
+  - It carries a tab from the keyboard. On a phone, a pane opens over the documents.
+  - The layout is plain data (`dock_layout`, `dock_layout_reduce`), kept by the app or by the part,
+    and remembered under an id.
+  - The JSON gives the full record.
 - sokkel-tui, as of 9a69666: built. It has panes with tab strips, resize edges, folded strips, the add
-  and pane menus, and maximize. It carries a tab from the keyboard. The pointer drags a tab from its
-  strip to a tab, an open pane, a strip or a drop edge. It has the form of a phone, and the layout as
-  data. The layout is kept under an id where the app keeps its look. The rest follows its cells note
-  (c84).
+  and pane menus, and maximize.
+  - It carries a tab from the keyboard. The pointer drags a tab from its strip to a tab, an open pane,
+    a strip or a drop edge.
+  - It has the form of a phone, and the layout as data. The layout is kept under an id where the app
+    keeps its look.
+  - The rest follows its cells note (c84).
 - sokkel-gpui, as of e224d77: built.

@@ -72,9 +72,10 @@ show with `onMove` and more than one row. `readOnly` removes them all.
 
 `add` Add, `remove` Remove, `moveUp` Move up, `moveDown` Move down, `item` Item {place},
 `itemAction` {action}: {item}, `first` Already first, `last` Already last, `required` required, and
-the issue words `issueCritical` Error: and `issueWarning` Warning: (message ids `issue.*`). `item`
-takes the row's place counted from 1. Every row control is named in one way, `itemAction` of its
-action and the row's name: "Move up: Item 2", "Move down: Item 2", "Remove: Item 2".
+the issue words `issueCritical` Error: and `issueWarning` Warning: (message ids `issue.*`).
+
+`item` takes the row's place counted from 1. Every row control is named in one way, `itemAction` of
+its action and the row's name: "Move up: Item 2", "Move down: Item 2", "Remove: Item 2".
 
 ## Cells
 
@@ -89,9 +90,10 @@ while the title has focus (principle 23).
 As of d3f6de8, built. RepeatedGroup has a head at least control-sm tall, with the title in
 text.action cut at the end on one line. Required is the star (a screen reader reads words.required)
 or the word. The issue mark is for error and issues, with their details and actions. The app can
-keep issue_open, and a pressed action is answered in RepeatedOutcome::action. Add is a ghost sm
-button with a plus, at the head's end while adds, under max and not read_only. The description is 4
-under the head.
+keep issue_open, and a pressed action is answered in RepeatedOutcome::action.
+
+Add is a ghost sm button with a plus, at the head's end while adds, under max and not read_only.
+The description is 4 under the head.
 
 Each row is a 1px border box on radius-surface, padded 12. Its head is pulled 4 into the padding,
 with the row's name, and Move up, Move down and Remove at its end. Move up and Move down are shut on
@@ -101,9 +103,10 @@ name. A move is answered in RepeatedOutcome::moved. title_id lets the app put th
 title, which Tab passes by (proposal f27).
 
 With grip, each row has a grip 4 before its box and 12 down, named sortable.move. It drags the row
-with SortableRow's engine. The row is at 40 percent where it will land, and the others move aside. A
-copy follows the pointer as the web's drag overlay draws it. The copy is of the row's size, on card
-with the pop shadow. The row's name is in a chip along its top. Escape puts the row back.
+with SortableRow's engine. The row is at 40 percent where it will land, and the others move aside.
+
+A copy follows the pointer as the web's drag overlay draws it. The copy is of the row's size, on
+card with the pop shadow. The row's name is in a chip along its top. Escape puts the row back.
 
 A finger lifts the row when it has held the grip still for 300 ms within 8, and a swipe sooner lifts
 nothing.
@@ -114,9 +117,10 @@ picked up. A live region announces each move (proposal f26).
 
 sokkel-tui, as of e996bdf: built. It is as its cells note gives. Inside a RepeatedDrag
 (RepeatedGroup::drags), each row that can move has its grip. The grip is grip-vertical, one column
-before a gap of one before its box, level with its head. It is a stop before Move up. Up and Down
-move the row, and the focus follows. Space or Enter picks it up and puts it down, and Escape puts it
-back.
+before a gap of one before its box, level with its head.
+
+The grip is a stop before Move up. Up and Down move the row, and the focus follows. Space or Enter
+picks it up and puts it down, and Escape puts it back.
 
 A press on the grip picks up the row, and a drag over another row's box moves it there. The next
 points are as proposal c13 reads the sortable grid. There is no 40 percent lift: the held row moves

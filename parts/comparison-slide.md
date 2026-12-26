@@ -44,23 +44,26 @@ Before the after panel is revealed, the panel and the arrow keep their places bu
 ## Where each renderer stands
 
 - sokkel-ui: built.
-- sokkel-egui, as of 4b5ff68: built. ComparisonSlide::new(before, after) has kicker, headline,
-  revealed and words (ComparisonSlideWords, comparisonSlide.before and comparisonSlide.after from
-  the catalog). The panels are centered in the room under the header, in equal shares, 24 from a 48
-  ArrowRight in terminal-accent. Each panel is on comparison-slide.base.rest.panel, rounded by
-  radius-surface at the canvas's scale and padded 32. A kicker label (Before in terminal-muted, After in
-  the accent) is 16 over the words, which are at text.stat at 500, balanced. The after panel's start edge
-  is a 4 bar in the accent. The after panel and the arrow fade in over motion-base from a two-step
-  slide's second step, or as revealed sets it. With reduced motion (the app's or the system's), they show
-  at once. A screen reader reads the kicker and the headline (a heading at level 2), then each side as a
-  section, inside the stage's group. The label of a section is a heading at level 3 over its words. The
-  after side is read only when it shows. The arrow is drawn only for the eye.
-- sokkel-tui, as of 6c966a1: built. ComparisonSlide follows its cells note (c110). It draws the header,
-  then two equal panels on comparison-slide.base.rest.panel's flat ground, padded 32 px. Both are as tall
-  as the words of the taller one need. Each panel is a kicker (Before in terminal-muted, After in the
-  accent) over its words, bold and balanced. The arrow is between them, 24 px from each: 48 px of rule
-  that ends in arrow-right, in comparison-slide.base.rest.arrow on the panels' middle row. The after
-  panel's bar is a column of bar-levels' half block in comparison-slide.base.rest.bar. Before the after
-  panel is revealed (revealed, else the deck slide's second step), the panel and the arrow are not drawn,
-  but keep their places. The words are before and after (ComparisonSlideWords).
+- sokkel-egui, as of 4b5ff68: built. ComparisonSlide::new(before, after) has kicker, headline, revealed
+  and words (ComparisonSlideWords, comparisonSlide.before and comparisonSlide.after from the catalog).
+  - The panels are centered in the room under the header, in equal shares, 24 from a 48 ArrowRight in
+    terminal-accent. Each panel is on comparison-slide.base.rest.panel, rounded by radius-surface at the
+    canvas's scale and padded 32. A kicker label (Before in terminal-muted, After in the accent) is 16
+    over the words, which are at text.stat at 500, balanced. The after panel's start edge is a 4 bar in
+    the accent.
+  - The after panel and the arrow fade in over motion-base from a two-step slide's second step, or as
+    revealed sets it. With reduced motion (the app's or the system's), they show at once.
+  - A screen reader reads the kicker and the headline (a heading at level 2), then each side as a
+    section, inside the stage's group. The label of a section is a heading at level 3 over its words. The
+    after side is read only when it shows. The arrow is drawn only for the eye.
+- sokkel-tui, as of 6c966a1: built. ComparisonSlide follows its cells note (c110).
+  - It draws the header, then two equal panels on comparison-slide.base.rest.panel's flat ground, padded
+    32 px. Both are as tall as the words of the taller one need. Each panel is a kicker (Before in
+    terminal-muted, After in the accent) over its words, bold and balanced.
+  - The arrow is between the panels, 24 px from each: 48 px of rule that ends in arrow-right, in
+    comparison-slide.base.rest.arrow on the panels' middle row.
+  - The after panel's bar is a column of bar-levels' half block in comparison-slide.base.rest.bar. Before
+    the after panel is revealed (revealed, else the deck slide's second step), the panel and the arrow
+    are not drawn, but keep their places.
+  - The words are before and after (ComparisonSlideWords).
 - sokkel-gpui, as of e224d77: built.

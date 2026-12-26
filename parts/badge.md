@@ -1,6 +1,8 @@
 # Badge
 
-A short value as a chip: a state, a version, a count, a tag. Its variants set how strong it looks. With kind, it is in one of the six kind colors: a wash with a faint edge in the color, and the color's ink. Use kind for a categorical value that a reader learns to recognize quickly (what sort of form a card is, or which domain a code belongs to). The same value has the same color in every place. The structured spec is [`badge.json`](badge.json).
+A short value as a chip: a state, a version, a count, a tag. Its variants set how strong it looks. With kind, it is in one of the six kind colors: a wash with a faint edge in the color, and the color's ink.
+
+Use kind for a categorical value that a reader learns to recognize quickly. Examples are what sort of form a card is, or which domain a code belongs to. The same value has the same color in every place. The structured spec is [`badge.json`](badge.json).
 
 Sources: sokkel-ui `packages/core/src/components/ui/badge.tsx`, `packages/core/src/lib/kind.ts (KIND_CHIP, kindOf)`.
 

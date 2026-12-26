@@ -25,7 +25,7 @@ sending, mentions and files both composers share), `IconButton.tsx`, `ui/textare
 | dictate | A round microphone before Send. It is a check while it listens, and disabled while it transcribes. Where the renderer has no microphone or recognition, the recording is the app's. The composer then draws the dictation that the app keeps, and asks the app to start, finish and cancel it (sokkel-egui's proposal f71, sokkel-tui's C37) |
 | send, stop | Round. Send is filled (`primary`), and disabled at `disabled-opacity` while the composer is not ready. Stop is in its place while the composer is busy |
 | context | What the message is about, a chip for each thing, over the text and the files, 4 apart. Each is `parts/chip` at `sm` in the `info` tone, with its icon and label. With `onRemoveContext`, it has a remove button named `Remove` and the label |
-| attachments | Files over the text: file chips (56 tall, at most 224 wide, `card`, `radius-md`), image squares, recordings with a player, and videos that play in a dialog. Each has a 20 round remove button at its corner |
+| attachments | Files over the text: file chips, image squares, recordings with a player, and videos that play in a dialog. A file chip is 56 tall, at most 224 wide, `card`, `radius-md`. Each attachment has a 20 round remove button at its corner |
 | dropOverlay | `Drop files to attach them` over the box on `background/80` |
 | failure | The reason that a dictation failed, `critical-ink`, `text.help`, on a line of its own over the row |
 | dictationStrip | A pulsing `critical` mark, the level or the words so far, and the time, 32 tall |
@@ -102,15 +102,18 @@ The drop, dictation and the files' chips, from sokkel-tui's proposal c37 (open q
   `onAttach`, the rest to `onRefuse`.
 - **No drag over, so no over state and no overlay.** The status line shows `drop` after attach's name
   while attach has the focus (Attach files  Drop files to attach them).
-- **Dictation is the app's.** The app records, turns speech into text and gives the state. The composer
-  draws the state, takes its keys and puts the text in at the caret. The microphone is a three-column
-  button a column before Send (`mic`; `check` while it listens). While it transcribes, the button is faded
-  and disabled, but is still a Tab stop. The cancel `x` is in attach's place while it listens. The strip
-  is one row in the tools' place. It has `status-dot` in `critical`, not pulsing, then the level in
-  `spark-levels` in `primary`, or the words so far, cut at their start, or `dictation.recording`. The time
-  is after it in `muted-foreground`. While it transcribes, the strip has the spinner and its word. A
-  failure is on rows of its own over the controls, with `circle-alert` and the words in `critical-ink`.
-  Escape cancels or clears, after the mention list has had its Escape.
+- **Dictation is the app's.** The app records, turns speech into text and gives the state.
+  - The composer draws the state, takes its keys and puts the text in at the caret.
+  - The microphone is a three-column button a column before Send (`mic`; `check` while it listens). While
+    it transcribes, the button is faded and disabled, but is still a Tab stop. The cancel `x` is in
+    attach's place while it listens.
+  - The strip is one row in the tools' place. It has `status-dot` in `critical`, not pulsing, then the
+    level in `spark-levels` in `primary`, or the words so far, cut at their start, or
+    `dictation.recording`. The time is after it in `muted-foreground`. While it transcribes, the strip has
+    the spinner and its word.
+  - A failure is on rows of its own over the controls, with `circle-alert` and the words in
+    `critical-ink`.
+  - Escape cancels or clears, after the mention list has had its Escape.
 - **`dictation.refused`** names no site: sokkel-ui words it for any renderer (open questions, findings),
   and a renderer adds no phrase of its own.
 - **Files.** A file is a row and one Tab stop: Delete and Backspace remove it (or cancel its upload). A
@@ -151,8 +154,10 @@ refuse it.
 Attachments are drawn by kind (AttachmentKind). A picture is a 56 square of its url. A video is a square
 of its poster with a play mark, which opens the app's body in a dialog at lg (Composer::video). A
 recording is its player line (play, the scrubber over its waveform, the times), which asks the app to play
-and seek. A file has its icon, and Uploading with its share. An uploading file has Cancel upload at its
-corner (cancelled). Remove and cancel show near the pointer, on focus, and always on a touch screen.
+and seek. A file has its icon, and Uploading with its share.
+
+An uploading file has Cancel upload at its corner (cancelled). Remove and cancel show near the pointer, on
+focus, and always on a touch screen.
 
 Dictation is drawn from the app's Dictation, which is idle, recording, transcribing, or failed with its
 reason. While it records, it shows the words so far or 32 levels, and the time. The microphone is before
@@ -171,28 +176,33 @@ MentionPerson has no picture (f74). The contract allows each of these to a nativ
 ## Where sokkel-tui differs today
 
 - sokkel-tui, as of e4527df: built. It follows proposal c16, stacked and inline, with files as one-row
-  chips. The line feed (Ctrl+J) breaks a line where Shift+Enter is not reported. The mention list (c16, 9)
-  shows the people suggested at the caret, from the app's list or its search. It is a popup over the
-  caret's line in the dropdown menu's paints, with the chosen row on accent. Each person is a row (name,
-  detail, @handle), and there are the empty and searching words. Up and Down stop at the ends, and Home
-  and End work. Enter or Tab puts @handle and a space in, never sends, and waits while the search answers.
-  Escape closes the list until the next @. The pointer works too. There is no avatar, because its picture
-  is the app's, as the cells note gives it. The rest follows its cells note (C37). A paste of nothing but
-  paths to files that exist is the drop. accept is read by the name. Taken files go to onAttach and the
-  rest to onRefuse. There is no over state or drop overlay, and attach's tip shows words.drop. The
-  dictation is the app's. The mic glyph is before Send. It is the secondary check while it listens, and
-  the faded stop while it transcribes (still a stop). The cancel is in attach's place. The strip has the
-  critical mark and the time as m:ss. Between them is the level in spark-levels in primary, or the words
-  so far in muted-foreground, cut at their start. The failure rows are in critical-ink with the catalog's
-  words (composerDictation.refused, missing, failed) or the app's. The composer's Escape comes after the
-  mention list's. A file is one Tab stop with Delete and Backspace. A video's row has play before its
-  name, and is named player.play and the file. Enter or Space opens the lg dialog, with the file as its
-  title and its 16:9 body given to the app. A recording's row is a file's row with its duration as m:ss
-  and no waveform. The note is under the controls and opens the inline pill (c63). The context (c63) is
-  parts/chip's one-row chips at sm in the info tone, with the icon before the label. They are cut, a
-  column apart, and wrap, in rows over the files and the text. With onRemoveContext, each ends in its x
-  and is a Tab stop before the files. Enter, Space, Delete, Backspace or a press on its x removes it.
-  Inline, any chip opens the pill.
+  chips.
+  - The line feed (Ctrl+J) breaks a line where Shift+Enter is not reported.
+  - The mention list (c16, 9) shows the people suggested at the caret, from the app's list or its search.
+    It is a popup over the caret's line in the dropdown menu's paints, with the chosen row on accent. Each
+    person is a row (name, detail, @handle), and there are the empty and searching words.
+  - In the list, Up and Down stop at the ends, and Home and End work. Enter or Tab puts @handle and a
+    space in, never sends, and waits while the search answers. Escape closes the list until the next @.
+    The pointer works too. There is no avatar, because its picture is the app's, as the cells note gives
+    it.
+  - The rest follows its cells note (C37).
+  - A paste of nothing but paths to files that exist is the drop. accept is read by the name. Taken files
+    go to onAttach and the rest to onRefuse. There is no over state or drop overlay, and attach's tip
+    shows words.drop.
+  - The dictation is the app's. The mic glyph is before Send. It is the secondary check while it listens,
+    and the faded stop while it transcribes (still a stop). The cancel is in attach's place.
+  - The strip has the critical mark and the time as m:ss. Between them is the level in spark-levels in
+    primary, or the words so far in muted-foreground, cut at their start.
+  - The failure rows are in critical-ink with the catalog's words (composerDictation.refused, missing,
+    failed) or the app's. The composer's Escape comes after the mention list's.
+  - A file is one Tab stop with Delete and Backspace. A video's row has play before its name, and is named
+    player.play and the file. Enter or Space opens the lg dialog, with the file as its title and its 16:9
+    body given to the app. A recording's row is a file's row with its duration as m:ss and no waveform.
+  - The note is under the controls and opens the inline pill (c63).
+  - The context (c63) is parts/chip's one-row chips at sm in the info tone, with the icon before the
+    label. They are cut, a column apart, and wrap, in rows over the files and the text. With
+    onRemoveContext, each ends in its x and is a Tab stop before the files. Enter, Space, Delete,
+    Backspace or a press on its x removes it. Inline, any chip opens the pill.
 
 ## Where sokkel-gpui differs today
 

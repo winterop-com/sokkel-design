@@ -79,14 +79,17 @@ choose and wrap. The status line says the label of the group and the label of th
 ## Where each renderer stands
 
 - sokkel-egui, as of 586f905: built. SwatchPicker is in the core, and BasemapGallery is built on it.
-  Each picture has a tile. The picture is 4 by 3 with radius-mini and a 1 ring of foreground at 15
-  percent. It is an image that egui loads, or the app paints it. Its name is on one line in
-  muted-foreground, cut. A row has as many tiles as the size's least width holds (sm 64, md 88, lg
-  128), which share the rest, 6 apart, or the columns given. The chosen tile is ringed 2 in primary,
-  with its name in foreground at 450. The hover wash is drawn. It is a radio group named by label.
-  Tab reaches the chosen tile (the first when none is chosen). The arrows move and choose, and wrap.
-  A press chooses. enabled(false) is at disabled-opacity and takes no press. The app keeps value
-  (&mut Option<String>).
+  - Each picture has a tile. The picture is 4 by 3 with radius-mini and a 1 ring of foreground at 15
+    percent. It is an image that egui loads, or the app paints it. Its name is on one line in
+    muted-foreground, cut.
+  - A row has as many tiles as the size's least width holds (sm 64, md 88, lg 128), or the columns
+    given. The tiles share the rest, 6 apart.
+  - The chosen tile is ringed 2 in primary, with its name in foreground at 450. The hover wash is
+    drawn.
+  - It is a radio group named by label. Tab reaches the chosen tile (the first when none is chosen).
+    The arrows move and choose, and wrap. A press chooses.
+  - enabled(false) is at disabled-opacity and takes no press. The app keeps value (&mut
+    Option<String>).
 - sokkel-tui, as of edede76: built. It has the tiles, the heavy ring of a chosen tile, the keys, the
   press and disabled. The app draws the picture of a swatch in its cells.
 - sokkel-gpui, as of e224d77: built. A picture rounds its own corners, because gpui clips to

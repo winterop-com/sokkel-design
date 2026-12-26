@@ -2,10 +2,11 @@
 
 The app's places, down the start of the window. It has a head with the mark and the name, groups of
 entries, and a foot cell for the account. Expanded, an entry is its icon and label, with a description
-under it when it has one. Collapsed, the rail is only its icons, and a tooltip names each one. As a
-strip, it is a narrow column of icons over short labels. With `labels={false}`, a strip is icons alone at
-the size of the collapsed rail. The end edge resizes the rail, and expands a collapsed rail when the
-reader pulls it outward.
+under it when it has one. Collapsed, the rail is only its icons, and a tooltip names each one.
+
+As a strip, it is a narrow column of icons over short labels. With `labels={false}`, a strip is icons
+alone at the size of the collapsed rail. The end edge resizes the rail, and expands a collapsed rail when
+the reader pulls it outward.
 
 The rail also lists an app's own things, as the sidebar of a chat or notes app does. It then has titles
 as written, folders that open, a menu on each entry, and the place shown on its wash alone. As an editor's
@@ -80,11 +81,12 @@ the same on every target. The command palette lists them too (`placeCommands`).
   - `docked`: a shell with a foot (`ShellFootCell`). The foot cell is in the shell's foot row, under any
     bottom strip. In a shell with no foot, it stays in the rail.
   - `trafficLights`: a desktop window with its title bar hidden (`ShellDesktop`). The head leaves
-    `spacing-traffic-lights` at its start and drags the window. The mark and the name are in a row 40
-    tall just below the head. In a rail that collapses, the mark is the toggle in both states, as with
-    `collapseWith="mark"`, and the name alone is the link home. Thus nothing is beside the window's
-    buttons. The content of the rail is 12 further in, and the collapsed rail is 81 wide. Thus the mark
-    and the icons are centered under the buttons in both states, and the edge runs straight up past them.
+    `spacing-traffic-lights` at its start and drags the window.
+    - The mark and the name are in a row 40 tall just below the head. In a rail that collapses, the mark
+      is the toggle in both states, as with `collapseWith="mark"`, and the name alone is the link home.
+      Thus nothing is beside the window's buttons.
+    - The content of the rail is 12 further in, and the collapsed rail is 81 wide. Thus the mark and the
+      icons are centered under the buttons in both states, and the edge runs straight up past them.
 
 ## Ribbon
 
@@ -200,19 +202,23 @@ label, description and keyword, and the title of a body.
 
 ## Renderer-specific
 
-- **sokkel-ui:** entries and the home link are `Link`, drawn as the app's `LinkProvider` says. The
-  active entry has `aria-current="page"`, in a ribbon too, where it is drawn at rest. Tooltips are the
-  library's one (`parts/tooltip`), and flyouts are Base UI's popover. A flyout that the keyboard opens
-  gives the focus to its first entry. Only inside `RailDrops` does reordering load the drag engine. A body
-  stays mounted while it is hidden. In a desktop window the head is a drag region.
-- **sokkel-egui:** there are no URLs, so a press sets the app's active place. The rail fills the
-  rect that the `Shell` gives it. A width that the reader drags is app state, and the `Shell` is told of
-  it. The name of a collapsed entry shows in the library's tooltip. As of ec82cfe, a parent that is or
-  holds the active entry starts unfolded. A parent that the active entry later moves to or into unfolds.
-  The widget keeps the unfolded set, and the app cannot keep `expanded`. An entry's menu is the library's
-  `DropdownMenu` from its more button, and its context form at the pointer on a secondary click. Both have
-  the same `MenuItem`s, as the tree's row menu. The chosen item comes back as a `RailAction` (the entry's
-  id and the item's index) for the app to apply.
+- **sokkel-ui:** entries and the home link are `Link`, drawn as the app's `LinkProvider` says.
+  - The active entry has `aria-current="page"`, in a ribbon too, where it is drawn at rest.
+  - Tooltips are the library's one (`parts/tooltip`), and flyouts are Base UI's popover. A flyout that the
+    keyboard opens gives the focus to its first entry.
+  - Only inside `RailDrops` does reordering load the drag engine.
+  - A body stays mounted while it is hidden.
+  - In a desktop window the head is a drag region.
+- **sokkel-egui:** there are no URLs, so a press sets the app's active place.
+  - The rail fills the rect that the `Shell` gives it. A width that the reader drags is app state, and the
+    `Shell` is told of it.
+  - The name of a collapsed entry shows in the library's tooltip.
+  - As of ec82cfe, a parent that is or holds the active entry starts unfolded. A parent that the active
+    entry later moves to or into unfolds. The widget keeps the unfolded set, and the app cannot keep
+    `expanded`.
+  - An entry's menu is the library's `DropdownMenu` from its more button, and its context form at the
+    pointer on a secondary click. Both have the same `MenuItem`s, as the tree's row menu. The chosen item
+    comes back as a `RailAction` (the entry's id and the item's index) for the app to apply.
 
 ## In cells
 
@@ -242,6 +248,7 @@ buttons.
 As of 82ee4f5, built. For collapseWith there is Rail::collapse_with(RailCollapse::Mark). The mark
 toggles in both states, and the drawer and a rail with no mark keep the head's control. A parent that is
 or holds the active entry starts unfolded, and one that the active entry later moves to or into unfolds.
+
 A described entry takes the line heights of its label and description from the tokens (body and
 text.help), as describedEntry says. A group's title line takes the line height of text-xs, and the
 collapsed rail centers its rule in that line. The tasks and analytics rails match web shots at 0.38.3 to
@@ -283,9 +290,13 @@ there is Rail::expanded, which the app keeps.
 
 ## Where sokkel-tui differs today
 
-As of c92d0cf, built, as the cells note says (open questions, C29): the strip with and without
-labels, the account's compact face, foot items stacked up from the foot row, the link home, and
-reordering on , and . in a group that reorders.
+As of c92d0cf, built, as the cells note says (open questions, C29):
+
+- the strip with and without labels
+- the account's compact face
+- foot items stacked up from the foot row
+- the link home
+- reordering on , and . in a group that reorders
 
 With the pin at 1b8d8e7, the four options of the app's own list are built:
 

@@ -60,24 +60,27 @@ The speaking ring is a box in good round the tile's outermost cells, with the pi
 ## Where each renderer stands
 
 - sokkel-egui, as of e7c2d1e: built. CallTile follows sokkel-ui's. It is as wide as its room and
-  16:9 (call_tile_height), and rounded by radius-surface. It is on terminal-foreground/10, or with
-  color (KindColor) on kind-<color>/25. Without video, the person's PersonAvatar is round in the
-  middle. Its size is call_tile_picture(width): 16 percent of the tile's width clamped to 64..160.
-  Its two initials are at 5 percent of the width clamped to text.page..text.display. They are on the
-  kind's wash (color, else the one that the name picks), with the image over them after it loads.
-  PersonAvatar gains fit(side, letters) for this. With video, the app's closure paints into the
-  tile's rect, as VideoPlayer::picture does. The video fills the tile in place of the picture. Its
-  square corners are cut back to the ground under the tile (CallTile::ground, background by default;
-  a stage passes terminal). While speaking, a ring 3 wide in good is inside the tile's edge. It
-  follows the tile's corners, is over the video too, and a screen reader reads it as words.speaking.
-  At the foot, 8 in from its start and foot, is a chip on terminal/70. The chip is rounded by
-  radius-control, padded 6 across, and as tall as a line of text.help. It has a struck microphone
-  (MicOff, words.muted) while muted and a hand (words.hand_raised) while hand_raised, 14 square, 4
-  apart. Then it has the name in text.help in terminal-foreground, cut with an ellipsis before the
-  tile's edge. A screen reader reads the name, the picture by the name, and each mark and the ring
-  by its word. The tile takes no press or focus, and nothing in it is selectable. Every word is a
-  field of CallTileWords. The paints are read from tokens(ctx), so the call stage can draw it in the
-  dark scheme with scope(ui, theme, Some(true), ..).
+  16:9 (call_tile_height), and rounded by radius-surface.
+  - It is on terminal-foreground/10, or with color (KindColor) on kind-<color>/25.
+  - Without video, the person's PersonAvatar is round in the middle. Its size is
+    call_tile_picture(width): 16 percent of the tile's width clamped to 64..160. Its two initials
+    are at 5 percent of the width clamped to text.page..text.display. They are on the kind's wash
+    (color, else the one that the name picks), with the image over them after it loads. PersonAvatar
+    gains fit(side, letters) for this.
+  - With video, the app's closure paints into the tile's rect, as VideoPlayer::picture does. The
+    video fills the tile in place of the picture. Its square corners are cut back to the ground
+    under the tile (CallTile::ground, background by default; a stage passes terminal).
+  - While speaking, a ring 3 wide in good is inside the tile's edge. It follows the tile's corners,
+    is over the video too, and a screen reader reads it as words.speaking.
+  - At the foot, 8 in from its start and foot, is a chip on terminal/70. The chip is rounded by
+    radius-control, padded 6 across, and as tall as a line of text.help. It has a struck microphone
+    (MicOff, words.muted) while muted and a hand (words.hand_raised) while hand_raised, 14 square, 4
+    apart. Then it has the name in text.help in terminal-foreground, cut with an ellipsis before the
+    tile's edge.
+  - A screen reader reads the name, the picture by the name, and each mark and the ring by its word.
+  - The tile takes no press or focus, and nothing in it is selectable. Every word is a field of
+    CallTileWords. The paints are read from tokens(ctx), so the call stage can draw it in the dark
+    scheme with scope(ui, theme, Some(true), ..).
 - sokkel-tui, as of 7a57efe: built. It has the six color variants and plain. In sixteen colors,
   the tile is on terminal and only the initials show the color. Inks on ansi-black keep their
   index (onBlack).

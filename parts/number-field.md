@@ -115,18 +115,21 @@ has one face (proposal c43).
 
 ## Where each renderer stands
 
-- sokkel-egui, as of ff63c38: built. NumberField draws the labeled field, required or optional. It
-  shows min and max, and the issue mark's action puts in the bound. It has integer, the stepper,
-  prefix and suffix, format and parse, mono and bare. It has ArrowUp and ArrowDown (ten steps with
-  Shift), PageUp and PageDown, and scrub (by the label, or by a property row's label). It has the
-  sizes, disabled and read-only. onIssueChange is own_issue, a slot that the field puts its own
-  issue in for each frame that it is drawn (told at once, the bound with it). The app's issues set
-  the edge of a bare field. places: a number with more decimals shows numberField.places
-  (numberField.whole at 0) and is not taken. It has placeholder. The bound in under, over and use is
-  written another way if a part built on it asks (money-field's sums). Its words come from the
-  catalog under numberField.*. As of ff63c38, it has reason: the field is shut with no stepper or
-  scrub, and is one stop that gives the reason. It also has issues_below: the issues are lines under
-  the field, and the bound's action is a link under its line.
+- sokkel-egui, as of ff63c38: built. NumberField draws the labeled field, required or optional.
+  - It shows min and max, and the issue mark's action puts in the bound.
+  - It has integer, the stepper, prefix and suffix, format and parse, mono and bare. It has ArrowUp
+    and ArrowDown (ten steps with Shift), PageUp and PageDown, and scrub (by the label, or by a
+    property row's label). It has the sizes, disabled and read-only.
+  - onIssueChange is own_issue, a slot that the field puts its own issue in. The field does this for
+    each frame that it is drawn (told at once, the bound with it). The app's issues set the edge of
+    a bare field.
+  - places: a number with more decimals shows numberField.places (numberField.whole at 0) and is not
+    taken.
+  - It has placeholder. The bound in under, over and use is written another way if a part built on
+    it asks (money-field's sums). Its words come from the catalog under numberField.*.
+  - As of ff63c38, it has reason: the field is shut with no stepper or scrub, and is one stop that
+    gives the reason. It also has issues_below: the issues are lines under the field, and the
+    bound's action is a link under its line.
 - sokkel-tui, as of d7c4a6c: built. NumberField has prefix and suffix, a stepper that is shut at its
   bound, Up/Down (x10 with Shift) and PageUp/PageDown. It reads typed text at once and has bounds
   with Use {bound}. It has integer, NumberFormat, scrub by the label, bare, sizes, read only and

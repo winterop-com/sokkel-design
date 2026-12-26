@@ -59,13 +59,16 @@ Sources: sokkel-ui `packages/core/src/components/TrackCard.tsx`, `packages/core/
 ## Where each renderer stands
 
 - sokkel-egui, as of cc609fb: built. TrackCard is laid out as sokkel-ui's, from track-card.base.*
-  paints. It is a row 10 apart of the optional 40 square thumbnail and two lines 4 apart. The head
-  has the TrackGlyph (md, named), the name and the id 8 apart, with Freshness at the line's end. The
-  id is left out where it is the name. Under the head are the affiliation Chip with its dot, the
-  state chips and the detail, 6 apart and wrapping. The option onSelect is selectable(), and
-  onAffiliationChange is affiliation_menu(). This is a DropdownMenu of the five with their dots
-  (MenuItem::dot), which reports the new affiliation in its response. The card is an article named
-  by its track. Tab reaches the card, then the affiliation chip.
+  paints.
+  - It is a row 10 apart of the optional 40 square thumbnail and two lines 4 apart. The head has the
+    TrackGlyph (md, named), the name and the id 8 apart, with Freshness at the line's end. The id is
+    left out where it is the name.
+  - Under the head are the affiliation Chip with its dot, the state chips and the detail, 6 apart
+    and wrapping.
+  - The option onSelect is selectable(), and onAffiliationChange is affiliation_menu(). This is a
+    DropdownMenu of the five with their dots (MenuItem::dot), which reports the new affiliation in
+    its response.
+  - The card is an article named by its track. Tab reaches the card, then the affiliation chip.
 - sokkel-tui, as of f137bfe: built. As proposal c17 reads it, it is two rows, framed or not. The
   thumbnail is the app's picture, and the affiliation menu is a dropdown of the five.
 - sokkel-gpui, as of e224d77: built.

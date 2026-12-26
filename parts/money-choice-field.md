@@ -45,14 +45,18 @@ that field goes back to Other (sokkel-tui's proposal c66).
 
 - sokkel-ui: built.
 - sokkel-egui, as of 586f905: built. MoneyChoiceField draws the field's label, hint, description and
-  help over one Segmented choice at md with fill (and variant). Each sum is written with trim, then
-  comes Other (words.other). With Other, a MoneyField labeled words.amount is 12 under the choices,
-  held to min and max, with the placeholder. The help moves under it. It gets the focus when Other
-  is chosen (a press, Enter or Space). If none of the offered sums is the value, Other opens with
-  it. It takes required and enabled. The sums are as money's (proposal f7).
+  help over one Segmented choice at md with fill (and variant).
+  - Each sum is written with trim, then comes Other (words.other).
+  - With Other, a MoneyField labeled words.amount is 12 under the choices, held to min and max, with
+    the placeholder. The help moves under it. It gets the focus when Other is chosen (a press, Enter
+    or Space).
+  - If none of the offered sums is the value, Other opens with it.
+  - It takes required and enabled. The sums are as money's (proposal f7).
 - sokkel-tui, as of d7c4a6c: built. It is as its cells note reads it (c66). It draws the text
-  field's frame, and the choices as the segmented control at md with fill (c43). Each sum is written
-  with trim, then comes Other. With Other, the money field, labeled words.amount, is under the
-  choices, a blank row apart at regular and none at compact. When Enter or Space is pressed on
-  Other, that field gets the focus. Tab runs on into it, and Shift+Tab goes back to Other.
+  field's frame, and the choices as the segmented control at md with fill (c43).
+  - Each sum is written with trim, then comes Other.
+  - With Other, the money field, labeled words.amount, is under the choices, a blank row apart at
+    regular and none at compact.
+  - When Enter or Space is pressed on Other, that field gets the focus. Tab runs on into it, and
+    Shift+Tab goes back to Other.
 - sokkel-gpui, as of e224d77: built.

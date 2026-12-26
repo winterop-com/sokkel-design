@@ -62,15 +62,16 @@ Sources: sokkel-ui `packages/core/src/components/AlertTicker.tsx`, `packages/cor
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 4b5ff68: built. The slide eases up 8 and fades in over motion-base with
-  motion-ease, and the critical dot pulses as animate-live. Neither moves with reduced motion (the
-  app's or the system's). With reduced motion, the ticker still moves on at every interval, and the
-  next alert replaces the old one in place. The app keeps the index through .index(&mut usize). The
-  response's moved and selected replace onIndexChange and onSelect (.selectable(true)). Built since (to
-  4b5ff68): Motion::System reads the system's reduced-motion setting where it sets egui's animation
-  time. It reads it when it is first installed, and at most every five seconds after that. The
-  setting is macOS's accessibilityDisplayShouldReduceMotion, Windows' client area animations, GNOME's
-  enable-animations, or the browser's prefers-reduced-motion on wasm.
+- sokkel-egui, as of 4b5ff68: built.
+  - The slide eases up 8 and fades in over motion-base with motion-ease, and the critical dot pulses as
+    animate-live. Neither moves with reduced motion (the app's or the system's). With reduced motion,
+    the ticker still moves on at every interval, and the next alert replaces the old one in place.
+  - The app keeps the index through .index(&mut usize). The response's moved and selected replace
+    onIndexChange and onSelect (.selectable(true)).
+  - Built since (to 4b5ff68): Motion::System reads the system's reduced-motion setting where it sets
+    egui's animation time. It reads it when it is first installed, and at most every five seconds after
+    that. The setting is macOS's accessibilityDisplayShouldReduceMotion, Windows' client area
+    animations, GNOME's enable-animations, or the browser's prefers-reduced-motion on wasm.
 - sokkel-tui, as of 1ede106: built. As proposal c15 reads it (there is no cells note), it is one row
   on card in its border-strong edge glyphs. The slide steps in one column at a time on the app's
   clock. With reduced motion (reduced_motion), the whole alert is replaced at once. The critical pulse

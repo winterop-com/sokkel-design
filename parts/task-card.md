@@ -66,19 +66,25 @@ Sources: sokkel-ui `packages/core/src/components/TaskCard.tsx`, `packages/core/s
 ## Where each renderer stands
 
 - sokkel-egui, as of 4b5ff68: built. TaskCard is laid out as sokkel-ui's, from task-card.base.*
-  paints. It has the head (title, id, a status Chip with its dot, the elapsed clock at the end) and
-  the line. It has the facts as a DescriptionList in its row layout at sm, and small Buttons in a
-  wrapping row. A ConfirmDialog has a Cancel that shows Keep. The executing dot breathes with the
-  shared live pulse, and does not move with reduced motion (the app's or the system's). Without now,
-  the clock ticks each second on the system clock. TaskCardResponse::chosen gives the action that
-  was run. The card is an article named by its title, and the title is a heading. A screen reader
-  reads the line as one label (Patrol 7 to Contact 14), and the elapsed time with its word (Elapsed
-  18:00). It reads the facts as a description list. Each end's glyph is a TrackGlyph
-  (TaskEnd::track) or a Lucide icon.
+  paints.
+  - It has the head (title, id, a status Chip with its dot, the elapsed clock at the end) and the
+    line. It has the facts as a DescriptionList in its row layout at sm, and small Buttons in a
+    wrapping row.
+  - A ConfirmDialog has a Cancel that shows Keep.
+  - The executing dot breathes with the shared live pulse, and does not move with reduced motion
+    (the app's or the system's).
+  - Without now, the clock ticks each second on the system clock.
+  - TaskCardResponse::chosen gives the action that was run.
+  - The card is an article named by its title, and the title is a heading. A screen reader reads the
+    line as one label (Patrol 7 to Contact 14), and the elapsed time with its word (Elapsed 18:00).
+    It reads the facts as a description list.
+  - Each end's glyph is a TrackGlyph (TaskEnd::track) or a Lucide icon.
 - sokkel-tui, as of ebfa6e0: built. It is as proposal c13 reads it, with the actions and the confirm
-  (Keep). The state is a status chip (Chip::status), on card's flatOn ground. It is the chip variant
-  that its color names in index.json's statuses. The state pending is chip.status-pending, and
-  executing is chip.status-running. The states paused, done and failed are the chips of their tones.
-  The state's status dot is before its word (Chip::dot), and executing's dot is drawn still
-  (principle 21).
+  (Keep).
+  - The state is a status chip (Chip::status), on card's flatOn ground. It is the chip variant that
+    its color names in index.json's statuses. The state pending is chip.status-pending, and
+    executing is chip.status-running. The states paused, done and failed are the chips of their
+    tones.
+  - The state's status dot is before its word (Chip::dot), and executing's dot is drawn still
+    (principle 21).
 - sokkel-gpui, as of e224d77: built.

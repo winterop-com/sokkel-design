@@ -68,7 +68,7 @@ The states are:
 | Tab | Each card's control, then its grip and menu. A lane's fold button comes before its cells | |
 | Enter, Space | Opens the card's item | a card's control has focus |
 | Space, Enter | Picks the card up. A second press lets it go | a card's grip has focus |
-| Arrows | Carry the picked-up card between cards and columns, and past the last card to the zone's end. A renderer may step by the places themselves: Up and Down along the zone and past its ends, Left and Right to the nearest zone in that direction, past a locked zone (sokkel-egui's proposal f70) | a card is picked up |
+| Arrows | Carry the picked-up card between cards and columns, and past the last card to the zone's end. A renderer may step by the places themselves. Then Up and Down go along the zone and past its ends. Left and Right go to the nearest zone in that direction, past a locked zone (sokkel-egui's proposal f70) | a card is picked up |
 | Escape | Puts a carried card or column back | carrying |
 | Space, Enter | Picks the column up. The arrows carry it beside the next column | a column's grip has focus, with `onColumnMove` |
 | Enter, Space | Folds or unfolds the lane | a lane's fold button has focus |
@@ -134,8 +134,10 @@ covers the card.
 sokkel-egui: `Board::show` returns a `BoardResponse` (`moved`, `column_moved`), a card a `CardResponse`,
 and a lane a `LaneResponse`. A touch is a pointer with no hold. Thus a card lifts as soon as a finger
 moves on it, and the board scrolls from outside its cards. A renderer whose drag starts at once does this
-(f68). A polite live region announces each step of a carry with `dragDrop`'s words. A card that the
-keyboard carries moves by places. It fades in its place while the line shows where it lands (f70).
+(f68).
+
+A polite live region announces each step of a carry with `dragDrop`'s words. A card that the keyboard
+carries moves by places. It fades in its place while the line shows where it lands (f70).
 
 ## Drift
 

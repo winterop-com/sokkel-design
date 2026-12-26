@@ -105,7 +105,10 @@ names it.
 
 ## Renderer-specific
 
-- **sokkel-ui:** the header is a size container (`@container/page-header`, `@lg` = 512). `Toolbar` measures the widths of the items on the header and folds them. More is Base UI's menu. The title is the page's `h1`, so `Shell`'s `routeKey` moves focus to it. Crumbs are `Link`. Inside a `Shell`, unless `trailInTop` is false, the header calls `useShellTrail(trail, { ends: 'ancestor' })`. A title or code that is cut short has all of its text in its `title` attribute.
+- **sokkel-ui:** the header is a size container (`@container/page-header`, `@lg` = 512). `Toolbar` measures the widths of the items on the header and folds them.
+  - More is Base UI's menu. The title is the page's `h1`, so `Shell`'s `routeKey` moves focus to it. Crumbs are `Link`.
+  - Inside a `Shell`, unless `trailInTop` is false, the header calls `useShellTrail(trail, { ends: 'ancestor' })`.
+  - A title or code that is cut short has all of its text in its `title` attribute.
 - **sokkel-egui:** `PageHeader::show(ui, actions)` lays the actions out right to left from the row's
   end, so the app adds the primary first. The header lays out by the available rect. In a `Shell`,
   the top bar is drawn before the page. Thus the trail that the header states (`in_shell`) reaches

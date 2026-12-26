@@ -140,18 +140,24 @@ no grip, as on the web (proposal c94).
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 72342c8: built. AssetGrid and AssetTile draw the grid and the list views with the view switch, the toolbar and the empty state. They draw tile sizes, kind icons and pictures (16 across in the list). A press chooses one tile, Cmd one more, and Shift the run. The arrows with Shift, Space and Cmd+A choose too. A double click or Enter opens. A tile or a list row can be dragged as a DragData of kind asset. Tab from a tile reaches its grip. There, Space or Enter picks up the asset, and the arrows go from one drop target to the next. Space or Enter drops it, and Escape puts it back. A target takes it through carry_target, as Tree's drops do. The thumb's kind icon is drawn at the icon font's one stroke, as anatomy.thumb allows. The reason is that egui draws Lucide from its font, whose glyphs have no stroke width (proposal f64).
+- sokkel-egui, as of 72342c8: built. AssetGrid and AssetTile draw the grid and the list views with the view switch, the toolbar and the empty state. They draw tile sizes, kind icons and pictures (16 across in the list).
+  - A press chooses one tile, Cmd one more, and Shift the run. The arrows with Shift, Space and Cmd+A choose too. A double click or Enter opens.
+  - A tile or a list row can be dragged as a DragData of kind asset. Tab from a tile reaches its grip. There, Space or Enter picks up the asset, and the arrows go from one drop target to the next. Space or Enter drops it, and Escape puts it back. A target takes it through carry_target, as Tree's drops do.
+  - The thumb's kind icon is drawn at the icon font's one stroke, as anatomy.thumb allows. The reason is that egui draws Lucide from its font, whose glyphs have no stroke width (proposal f64).
 - sokkel-tui, as of 0b8d41c: built. It has tiles or a list, the view switch and the toolbar in the
-  bar, and the kinds' icons. The app gets the pictures' cells. Keys and a press choose one or more,
-  Enter opens, and the grid scrolls. The next points are as its cells note reads them (c84, c86). A
-  double click opens, and Ctrl and Shift with a press add one or the run. With draggable, a tile or
-  a list row can be dragged off its cell. It is faint in its place, and the status line shows its
-  name. The app gets the drag (AssetEvent::Carry, Drop) with what it has (AssetGrid::drag_data, kind
-  asset). The app gives it to the part under the pointer (a tree's drag_over and drop_on). The grip
-  (c94) is grip-vertical on the card ground in the current tile's top corner, one column in from its
-  end. It shows on focus and under the pointer. Tab from the tile reaches it, with Drag {name} in
-  the status line. Space or Enter picks up the asset (AssetEvent::Lift). The tile is then faint, and
-  the status line shows its name. The app gives the keys to AssetGrid::carry with the places that
-  take the asset (a tree's Tree::carry_targets). The arrows move it to the nearest place that way
-  (carried_to, KeyCarry). Space or Enter drops it, and Escape puts it back.
+  bar, and the kinds' icons. The app gets the pictures' cells.
+  - Keys and a press choose one or more, Enter opens, and the grid scrolls.
+  - The next points are as its cells note reads them (c84, c86).
+  - A double click opens, and Ctrl and Shift with a press add one or the run.
+  - With draggable, a tile or a list row can be dragged off its cell. It is faint in its place, and
+    the status line shows its name. The app gets the drag (AssetEvent::Carry, Drop) with what it has
+    (AssetGrid::drag_data, kind asset). The app gives it to the part under the pointer (a tree's
+    drag_over and drop_on).
+  - The grip (c94) is grip-vertical on the card ground in the current tile's top corner, one column
+    in from its end. It shows on focus and under the pointer. Tab from the tile reaches it, with
+    Drag {name} in the status line.
+  - Space or Enter picks up the asset (AssetEvent::Lift). The tile is then faint, and the status
+    line shows its name. The app gives the keys to AssetGrid::carry with the places that take the
+    asset (a tree's Tree::carry_targets). The arrows move it to the nearest place that way
+    (carried_to, KeyCarry). Space or Enter drops it, and Escape puts it back.
 - sokkel-gpui, as of e224d77: built.

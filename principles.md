@@ -33,7 +33,7 @@ has to know this.
 (a 24 button caps at 10), but it never invents a radius. A native renderer that keeps a corner in
 whole points rounds a half-point radius down (4.5 draws as 4). The reason is that egui feathers its
 edges. At 2x, a radius of 5 looked about 40 percent rounder than in Chromium (10 px against 7,
-measured), but a radius of 4 gives 8 against 7.
+measured). A radius of 4 gives 8 against 7.
 
 ### 3. Text by role
 
@@ -455,8 +455,8 @@ way of the renderer in `rendererSpecific`.
 
 These are allowed:
 
-- state that the app holds and hands in each pass, where the web holds it in the part (an open settings
-  dialog, the hidden series of a legend, the clock of a narration)
+- state that the app holds and hands in each pass, where the web holds it in the part. Examples are an
+  open settings dialog, the hidden series of a legend and the clock of a narration
 - events answered through the app's own values in place of callbacks (sokkel-egui's proposal f80)
 - work that the app does, where the renderer has no platform for it (a recording, a microphone, a file
   export, full screen)

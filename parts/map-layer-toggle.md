@@ -50,15 +50,17 @@ it. `defaultVisible` is the app's own flag (sokkel-tui's proposal c74).
 ## Where each renderer stands
 
 - sokkel-egui, as of 586f905: built. MapLayerToggle is one of the map's control buttons (control-sm
-  square, a finger on a phone) in its corner, the top right by default. It has the layer's icon on
-  card. It is pressed (the accent ground, a primary edge) while the layer is shown. Its label is its
-  name and its tooltip, which opens away from the corner. A screen reader reads it as pressed or not
-  (IconButton's pressed, as of 586f905). A press, Enter or Space changes it. The app keeps visible
-  (&mut bool, egui's form of visible and onVisibleChange), and its first value is the
-  defaultVisible.
+  square, a finger on a phone) in its corner, the top right by default.
+  - It has the layer's icon on card. It is pressed (the accent ground, a primary edge) while the
+    layer is shown. Its label is its name and its tooltip, which opens away from the corner.
+  - A screen reader reads it as pressed or not (IconButton's pressed, as of 586f905). A press, Enter
+    or Space changes it.
+  - The app keeps visible (&mut bool, egui's form of visible and onVisibleChange), and its first
+    value is the defaultVisible.
 - sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c74), it is a map button in its
-  corner, three columns wide. The layer's icon is between the edge's glyphs. While shown, it is on
-  the on paint, in reverse video in sixteen colors. Without color, its face is then in reverse
-  video, and focus is the ring's typed glyphs beside it. Enter or Space changes it, and the status
-  line shows its name. The app keeps visible.
+  corner, three columns wide.
+  - The layer's icon is between the edge's glyphs. While shown, it is on the on paint, in reverse
+    video in sixteen colors. Without color, its face is then in reverse video, and focus is the
+    ring's typed glyphs beside it.
+  - Enter or Space changes it, and the status line shows its name. The app keeps visible.
 - sokkel-gpui, as of e224d77: built.

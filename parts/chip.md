@@ -20,14 +20,14 @@ Sources: sokkel-ui `packages/core/src/components/Chip.tsx`, `packages/core/src/l
 ## Options
 
 - `tone` (`neutral`, `good`, `critical`, `warning`, `info`, `outline`, `absent`; `neutral` by default): The meaning of the chip. neutral is on a faint wash. good, critical, warning and info are on their color's wash at 15 percent with its ink. outline has only an edge. absent is dashed in border-strong around muted words, for a value that is not there.
-- `hue` (`1`, `2`, `3`, `4`, `5`, `blue`, `green`, `jade`, `pink`, `teal`, `violet`): A category's color, in place of the tone, for chips that tell kinds apart. It is one of the chart palette's five, which a theme sets with the charts', or a kind color, with the same paints as a badge's kind. Its wash is at 12 percent, its edge at 30, and it has its ink.
+- `hue` (`1`, `2`, `3`, `4`, `5`, `blue`, `green`, `jade`, `pink`, `teal`, `violet`): A category's color, in place of the tone, for chips that tell kinds apart. It is one of the chart palette's five or a kind color. A theme sets the five with the charts', and a kind color has the same paints as a badge's kind. The wash of the hue is at 12 percent, its edge at 30, and it has its ink.
 - `size` (`sm`, `md`; `sm` by default): sm is in a line of text or a table cell. md is on its own as a control is: as tall as a field or a button, and spacing-finger tall below md.
 - `mono` (`false` by default): The words in the code face, for an id, a tag or a key.
 - `icon`: Drawn before the words.
 - `title`: Shown on hover: the whole value when the chip cuts it short, or what it means.
 - `onSelect`: Makes the face a button. Its press stops at the chip.
 - `selectLabel`: The name and tooltip of the button or the link, when a press does more than the words tell ("Filter by harbor"). It is the words by default.
-- `selected`: With onSelect, a toggle: a screen reader reads the button as pressed, and the chip shows an edge in its own ink over a stronger wash.
+- `selected`: With onSelect, a toggle. A screen reader reads the button as pressed, and the chip shows an edge in its own ink over a stronger wash.
 - `menu`: Makes the face a menu's trigger, with a chevron after the words. A press opens the items (label, icon, onSelect, disabled, destructive) in parts/dropdown-menu's menu under the chip. An item with href is a link instead of onSelect, so a modified or middle click opens it in a new tab. menu takes the place of onSelect and href.
 - `menuAlign` (`start`, `center`, `end`; `start` by default): The menu's alignment under the chip.
 - `href`: Makes the face a link to what the chip names, through the app's link provider. It takes the place of onSelect.

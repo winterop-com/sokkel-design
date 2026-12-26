@@ -110,10 +110,12 @@ As of d501ba6, built. These are drawn:
 
 The server is among the facts (StatusLine::server with StatusServer). It has an 8 dot in the color
 of its state, which pulses while the app asks. The dot does not move when motion is off. Its name
-follows (in the foreground's code face with code). While the server is not well and is not being
-asked, the words of its state show. They are 6 after the name, at 500, in the ink of the state. The
-states and their words are those of the server menu (ServerOwnState, ServerMenuWords). If the fact
-is alone and too wide, its name is cut with an ellipsis, and the dot and the words stay.
+follows (in the foreground's code face with code).
+
+While the server is not well and is not being asked, the words of its state show. They are 6 after
+the name, at 500, in the ink of the state. The states and their words are those of the server menu
+(ServerOwnState, ServerMenuWords). If the fact is alone and too wide, its name is cut with an
+ellipsis, and the dot and the words stay.
 
 ## Where sokkel-tui stands
 

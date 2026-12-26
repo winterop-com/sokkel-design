@@ -63,16 +63,19 @@ closer than one step of the last place, with or without `format`, as `minStep` i
 
 ## Where the renderers differ from the spec today
 
-- **sokkel-egui:** as of d355ad9, built. TimeSeriesPanel is in the chart frame. The frame has title,
-  subtitle, info, actions, figure, stale, the failed state with its technical details and Retry,
-  empty and loading. It has the data view (data, default_data, and view, which the app keeps). The
-  panel draws lines over gradient or solid fills, step, stacking, dashed references, min and max,
-  thresholds and a target. The legend is ChartLegend, a table whose names hide and emphasize their
-  series, or none. ThresholdLegend is in the core. file and fullscreen are the app's, as the frame's
-  options allow (proposal f77).
-- **decimals' least step:** every renderer has built it: sokkel-ui as of 5cfbc94 (its PR 1158),
-  sokkel-egui as of d355ad9 (its PR 142, `TimeSeriesPanel::decimals` through `min_step_of`) and
-  sokkel-tui as of e0a6987 (its PR 130). A panel of counts with `decimals` 0 ticks at whole figures.
+- **sokkel-egui:** as of d355ad9, built. TimeSeriesPanel is in the chart frame.
+  - The frame has title, subtitle, info, actions, figure, stale, the failed state with its technical
+    details and Retry, empty and loading. It has the data view (data, default_data, and view, which
+    the app keeps).
+  - The panel draws lines over gradient or solid fills, step, stacking, dashed references, min and
+    max, thresholds and a target.
+  - The legend is ChartLegend, a table whose names hide and emphasize their series, or none.
+    ThresholdLegend is in the core.
+  - file and fullscreen are the app's, as the frame's options allow (proposal f77).
+- **decimals' least step:** every renderer has built it. As of 5cfbc94 (its PR 1158), sokkel-ui has
+  it. As of d355ad9 (its PR 142, `TimeSeriesPanel::decimals` through `min_step_of`), sokkel-egui has
+  it. As of e0a6987 (its PR 130), sokkel-tui has it. A panel of counts with `decimals` 0 ticks at
+  whole figures.
 - **sokkel-tui:** built as of e0a6987. It draws lines in braille, the area of one series in blocks,
   stacked and stepped series, and dashed references. The legend is a row or a table, as the cells
   notes here say.

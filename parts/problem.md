@@ -75,8 +75,8 @@ the wash.
   24 in, with code chips. The technical details unfold, and the actions are 24 in. A screen reader
   gets an error as an alert and a warning as a status.
 - sokkel-tui, as of fe1be36: built. It follows its cells note. When the pointer is over the
-  technical row, its chevron and words are in foreground (Problem::hovers, technical_hovered), and
-  the ground of the box is kept (c105).
+  technical row, its chevron and words are in foreground (Problem::hovers, technical_hovered). The
+  ground of the box is kept (c105).
 
 ## Where sokkel-gpui differs today
 

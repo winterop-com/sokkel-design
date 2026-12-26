@@ -5,9 +5,10 @@ Reactions, in two parts that work together.
 - `ReactionBar` is a row of quick reactions as round buttons with a large emoji. A more button
   at its end opens the full emoji picker (parts/emoji-picker) in a popover. In both cases,
   `onReact` gets the emoji and its name. The reactions that the person already gave are drawn
-  pressed. Framed, the bar floats over a video or a message with the popup's look. Unframed, it
-  is in a toolbar or in `ReactionPopover`. In a narrow room, the reactions scroll sideways and
-  the more button stays at the end.
+  pressed.
+  - Framed, the bar floats over a video or a message with the popup's look. Unframed, it is in a
+    toolbar or in `ReactionPopover`.
+  - In a narrow room, the reactions scroll sideways and the more button stays at the end.
 - `ReactionChips` are the reactions under a message. Each chip has an emoji with its count, and
   yours are marked. A press adds your reaction or takes it back. A button opens the bar.
 

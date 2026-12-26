@@ -16,7 +16,7 @@ Sources: sokkel-ui `packages/core/src/components/Freshness.tsx`, `packages/core/
 ## Options
 
 - `at`: When the last reading came; none if there is no reading.
-- `now`: The moment to count from. Without it, a clock that every mark shares. A renderer that draws every mark in one pass may let each mark read the clock when it is drawn, and ask for the next pass at its own tick. One pass draws them all again, so they change on the same frame, as with one clock (open questions, decision 15).
+- `now`: The moment to count from. Without it, a clock that every mark shares. A renderer that draws every mark in one pass may let each mark read the clock when it is drawn. Each mark then asks for the next pass at its own tick. One pass draws them all again, so they change on the same frame, as with one clock (open questions, decision 15).
 - `thresholds`: live, stale and lost, in milliseconds of age: 5000, 60000 and 300000 by default.
 - `dot`: The dot before the words.
 

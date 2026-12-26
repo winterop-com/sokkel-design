@@ -142,8 +142,8 @@ by place). The confirm can be shut with why. It can also be busy, with busy-rele
 confirm's on top.
 
 ConfirmDialog has busy-release. initialFocus can be one of the app's own controls.
-Dialog::initial_focus and DialogShell::initial_focus take its id and give it the focus when the
-dialog opens, in place of the first control or the confirm.
+Dialog::initial_focus and DialogShell::initial_focus take its id. That control gets the focus when
+the dialog opens, in place of the first control or the confirm.
 
 ## Where sokkel-tui differs today
 

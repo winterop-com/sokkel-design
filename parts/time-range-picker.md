@@ -2,8 +2,9 @@
 
 The range that a dashboard covers. A trigger names the current range and opens a popover, with a
 column of presets beside a calendar for a custom span. A preset applies immediately. A custom span
-applies with Apply. With `times`, a custom span starts and ends at a time of day. `min`, `max` and
-`maxDays` keep a range to the days that an app can show. The structured spec is
+applies with Apply. With `times`, a custom span starts and ends at a time of day.
+
+`min`, `max` and `maxDays` keep a range to the days that an app can show. The structured spec is
 [`time-range-picker.json`](time-range-picker.json).
 
 Sources: sokkel-ui `packages/core/src/components/dashboard/TimeRange.tsx` (`TimeRangePicker`,

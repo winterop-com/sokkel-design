@@ -98,18 +98,21 @@ Replace as a one-row ghost button. Cancel is a one-row ghost button too.
 
 ## Where sokkel-egui and sokkel-tui differ today
 
-- sokkel-egui, as of ff63c38: built. SecretField is over Field. The open field is masked while the reader
-  types, in the code face by default (mono). The reveal after the input shows words.show or words.hide. A
-  press anywhere in the frame, except on a button, puts the focus in the input. The sealed field has the
-  key, eight dots and Set, or Set {when}. The time is set_at, already in words, or set_at_time, written
-  relative to now (the clock when not given). Replace is named replaceLabel, with the label as in the
-  middle of a sentence (Replace password, Replace API token). Cancel and Escape seal the field again: the
-  typed secret is dropped and the focus is on Replace. Tab reaches the input, the reveal, then Cancel. The
-  frame has the ring edge and ring while the focus is anywhere in it. It has required with the star or the
-  word, hint, description, help and error. Its issues have their details and actions, in the worst tone's
-  edge, with the issue mark or the issues below. The app can keep issue_open. It has read_only, enabled,
-  reason, bare and focus. It does not ask the platform for autoComplete, because egui's input asks only for
-  a text or a password keyboard.
+- sokkel-egui, as of ff63c38: built. SecretField is over Field.
+  - The open field is masked while the reader types, in the code face by default (mono). The reveal after
+    the input shows words.show or words.hide.
+  - A press anywhere in the frame, except on a button, puts the focus in the input.
+  - The sealed field has the key, eight dots and Set, or Set {when}. The time is set_at, already in words,
+    or set_at_time, written relative to now (the clock when not given). Replace is named replaceLabel, with
+    the label as in the middle of a sentence (Replace password, Replace API token).
+  - Cancel and Escape seal the field again: the typed secret is dropped and the focus is on Replace. Tab
+    reaches the input, the reveal, then Cancel.
+  - The frame has the ring edge and ring while the focus is anywhere in it.
+  - It has required with the star or the word, hint, description, help and error. Its issues have their
+    details and actions, in the worst tone's edge, with the issue mark or the issues below. The app can
+    keep issue_open.
+  - It has read_only, enabled, reason, bare and focus. It does not ask the platform for autoComplete,
+    because egui's input asks only for a text or a password keyboard.
 - sokkel-tui, as of 248f24e: built. It follows its cells note: the mask, the reveal, and sealed with
   Replace and Cancel. Replace is a column before the control's end. setWhen is Set {when} with the app's
   relative time in its place (c12).
@@ -118,5 +121,5 @@ Replace as a one-row ghost button. Cancel is a one-row ghost button too.
 
 As of e224d77: built.
 
-- The exact moment when it was set is the tooltip of the whole sentence, because the time in it is not an
-  element of its own.
+- The exact moment when it was set is the tooltip of the whole sentence. The reason is that the time in
+  it is not an element of its own.

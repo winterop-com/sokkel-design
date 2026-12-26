@@ -62,22 +62,25 @@ Checklist done.
 ## Where sokkel-egui differs today
 
 As of 8aa9603, built. BoardItemPanel follows sokkel-ui's. It stands on the side panel's sidebar and has
-no ground of its own. Its head (PaneHeader at PaneHeaderSize::Lg) is padded 16 across and 12 down, and is
-at least density.panel-head tall, with a 1 rule in border under it. The head has these
-pieces in a column, 8 apart:
+no ground of its own. Its head (PaneHeader at PaneHeaderSize::Lg) is padded 16 across and 12 down. It is
+at least density.panel-head tall, with a 1 rule in border under it. The head has these pieces in a
+column, 8 apart:
 
 - the code in the code face at text.xs in muted-foreground, cut with an ellipsis
 - the title in the detail-title role in section-head-ink, wrapping
-- with state or labels, a line that wraps, its pieces 6 apart: the column's chip, then the app's labels
-  (a closure, as the web's labels node). The chip is Badge secondary: 20 tall, 6 across, its 12 icon 4
-  before the label, radius-chip, text.badge, secondary ground and secondary-foreground ink.
+- with state or labels, a line that wraps, its pieces 6 apart. They are the column's chip, then the
+  app's labels (a closure, as the web's labels node). The chip is Badge secondary: 20 tall, 6 across,
+  its 12 icon 4 before the label, radius-chip, text.badge, secondary ground and secondary-foreground
+  ink.
 
 Then come description, fields, checklist and activity. Each is a panel section, drawn only when it is
 given and not empty. A section is 16 by 12, with its pieces 8 apart and a 1 rule in border under each
 section but the last. Its heading is in text.xs at font-weight-medium (450), uppercase, tracked 0.025em,
-in board-item-panel's heading ink (faint). The description is in text.sm on lines 24 tall in foreground,
-and wraps as text-pretty does. The fields are a DescriptionList with its term column as wide as the
-longest term. The activity is a Timeline, oldest first as given.
+in board-item-panel's heading ink (faint).
+
+The description is in text.sm on lines 24 tall in foreground, and wraps as text-pretty does. The fields
+are a DescriptionList with its term column as wide as the longest term. The activity is a Timeline,
+oldest first as given.
 
 BoardChecklist is also its own widget. Its heading is words.title (Checklist 2/4, thousands grouped). Its
 Progress is 4 tall in muted, fully round, filled in primary as far as the share done. It is named
@@ -85,11 +88,12 @@ words.progress, and a screen reader reads it as a progress indicator with its pe
 tooltip.
 
 Then come the steps, which go 4 past the section's padding on each side. Each is a Checkbox field, and
-the whole row is its label. The row is 8 across and 6 down, with 10 between box and words,
-radius-control, and its label in the body role on lines 20 tall. The 16 box is radius-sm, 2 under the
-row's top, with an input edge, and input/30 in dark. When checked, it is primary with a 14 check in
-primary-foreground. A done step's words are in muted-foreground and struck through
-(Checkbox::quiet_checked). On hover, the row has a wash in hover.
+the whole row is its label. The row is 8 across and 6 down, with 10 between box and words, and
+radius-control. Its label is in the body role on lines 20 tall.
+
+The 16 box is radius-sm, 2 under the row's top, with an input edge, and input/30 in dark. When
+checked, it is primary with a 14 check in primary-foreground. A done step's words are in
+muted-foreground and struck through (Checkbox::quiet_checked). On hover, the row has a wash in hover.
 
 With on_step_change (on the panel, on_checklist_change), a press anywhere on the row ticks the step or
 clears the tick. Space or Enter on a box that Tab reached does the same. The change is returned

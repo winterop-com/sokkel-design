@@ -32,11 +32,11 @@ Clear), `yesOnly` (off), `description`, `help`, `error`, `issues`, `disabled` (o
   is disabled, but it stays in the tab order as one group named by its label. A tooltip shows the
   reason on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as the reason of
   parts/button does.
-- `issuePlacement` (`mark`, `below`), `mark` by default: Where the issues are shown. mark: the issue
-  mark at the end of the control with its popover, so a form never changes height. below: each issue
-  is a line under the control. Its icon and text are in the ink of the tone (critical-ink,
-  warning-ink) at text.help, with its detail and actions after it. Use below in a narrow place that
-  has no room for the mark.
+- `issuePlacement` (`mark`, `below`), `mark` by default: Where the issues are shown.
+  - mark: the issue mark at the end of the control with its popover, so a form never changes height.
+  - below: each issue is a line under the control. Its icon and text are in the ink of the tone
+    (critical-ink, warning-ink) at text.help, with its detail and actions after it. Use below in a
+    narrow place that has no room for the mark.
 
 ## States and tokens
 
@@ -68,13 +68,16 @@ its eraser before its word) follow after a gap of 1.
 
 ## Where sokkel-egui and sokkel-tui differ today
 
-- sokkel-egui, as of ff63c38: built. YesNoField is over Field. Yes and No are a Segmented at md (a
-  finger tall on a phone), with the selected answer on input/50 in dark. Not answered is beside them
-  while unanswered. Clear, a ghost sm button with the eraser, is there when answered unless
-  required. It has yes_only, required with the star or the word, description and help. error and
-  issues edge the choice in the worst tone at 80 percent, with the issue mark or with issues below.
-  The app keeps issue_open, and FieldOutput::action answers an action. enabled(false) fades the
-  choice, removes it from the tab order and disables Clear. It has reason.
+- sokkel-egui, as of ff63c38: built. YesNoField is over Field.
+  - Yes and No are a Segmented at md (a finger tall on a phone), with the selected answer on
+    input/50 in dark. Not answered is beside them while unanswered. Clear, a ghost sm button with
+    the eraser, is there when answered unless required.
+  - It has yes_only, required with the star or the word, description and help.
+  - error and issues edge the choice in the worst tone at 80 percent, with the issue mark or with
+    issues below.
+  - The app keeps issue_open, and FieldOutput::action answers an action.
+  - enabled(false) fades the choice, removes it from the tab order and disables Clear. It has
+    reason.
 - sokkel-tui, as of f137bfe: built. It follows its cells note. When disabled, only bold shows the
   answer, because the selected option has no faded form (c12).
 

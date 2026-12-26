@@ -26,7 +26,7 @@ Lazy, File tree, Hierarchy, Long labels, Fifty thousand).
 | icon | The `icon` of the node at 16 in `muted-foreground`; an open branch shows its `openIcon` |
 | checkbox | Multiple choice with `selectionBehavior="toggle"`: 16, with a tick when selected, and a dash on a branch that has selected rows below it |
 | label | One line, cut with an ellipsis at its end (or before its tail with `cut="middle"`). If it is cut, a tooltip shows its whole text on hover and keyboard focus. The match of the query is marked in `primary/15` under `primary-ink` |
-| reason, meta | On a row that is off, its reason (at most half the row); a short fact at the end in tabular figures; both `text.help` in `muted-foreground` |
+| reason, meta | On a row that is off, its reason (at most half the row); a short fact at the end in tabular figures. Both are `text.help` in `muted-foreground` |
 | row toggles | `rowToggles`: ghost xs square buttons at the end, with the icon while set and `iconOff` while not set. A toggle that is not set shows on hover or keyboard focus only (always on a coarse pointer) |
 | actions | With `actions`: a ghost xs square more button 4 from the end, named `words.actions`, shown on hover, on keyboard focus or while open. It opens the menu of the row (parts/dropdown-menu, 192 wide), and a right-click opens the same menu. While the button shows, the words of the row fade out under it |
 | rename field | While the row is renamed: the label becomes a field 24 tall, padded 4, on `field` with a `primary` edge, `radius-sm`. Its text is selected, and its name is `words.rename` |
@@ -44,12 +44,14 @@ Lazy, File tree, Hierarchy, Long labels, Fifty thousand).
 - `query`, `defaultExpanded`, `openOnChoose`, `cut` (`end` or `middle`).
 - `loadChildren`, `childrenVersion`, `search`, `trails`, `unavailable`.
 - `actions(node, row)`: the menu items of the row; `row.rename()` opens the rename field.
-- `onRename(id, name)`: renames in place, by a double-click, F2 or `row.rename()`. Enter, or a move
-  out of the field, keeps the name. Escape drops it, and an unchanged or empty name is dropped.
-  `onRename` returns nothing to keep the name, or a reason to refuse it (immediately, from a
-  promise, or as the message of a rejection). After a refusal, the field stays open with the name in
-  the `critical` edge and the reason under it. It stays until the reader changes the name and keeps
-  it again, or drops it. `renamable: false` on a node prevents a rename.
+- `onRename(id, name)`: renames in place, by a double-click, F2 or `row.rename()`.
+  - Enter, or a move out of the field, keeps the name. Escape drops it, and an unchanged or empty
+    name is dropped.
+  - `onRename` returns nothing to keep the name, or a reason to refuse it (immediately, from a
+    promise, or as the message of a rejection). After a refusal, the field stays open with the name
+    in the `critical` edge and the reason under it. It stays until the reader changes the name and
+    keeps it again, or drops it.
+  - `renamable: false` on a node prevents a rename.
 - `rowToggles` (`{ id, icon, iconOff?, label, value, onValueChange }`).
 - `onMove(id, into, index)`, `canMove`, `order` (`band`, `sorted`), `onDrop`, `accepts`, `nodeOf`.
 
@@ -126,43 +128,52 @@ inside, a box in `ring` is around the row of the branch. For the top level, the 
 go down the sides of the tree.
 
 A closed branch under a held drag opens after `openAfter` by the clock of the app. The app gives the
-tree a thing from another part, and `accepts` and `nodeOf` read it as on the web (index.json's
-pointer rule; proposals c84 and c85).
-pointer rule; proposals c84 and c85).
+tree a thing from another part. `accepts` and `nodeOf` read it as on the web (index.json's pointer
+rule; proposals c84 and c85).
 
 ## Where the other renderers differ today
 
 - sokkel-egui, as of d501ba6: built. Tree draws one choice, none, or several (boxes with a dash on a
-  branch, or replace with Cmd and Shift). It has rename in place with its refusal. Tab moves to the
-  row toggles from the focused row only, and the tree is one tab stop. It has a query with its match
-  marked, icons and meta. It has lazy levels (loadChildren as Tree::lazy: the loading, failed with
-  Try again, and empty rows; childrenVersion). The search of the app goes over the whole hierarchy,
-  with the trail of each answer and its searching, failed and empty notes. It has trails,
-  unavailable rows with their reason, openOnChoose, and a cut at the end or before the tail. The row
-  menu opens from its button and from a right-click. Drag moves follow the bands of order, and a
-  closed branch opens after 600 ms held. Alt and the arrows move a row from the keyboard, and
-  words.moved tells the new place. It has onDrop with accepts and nodeOf (a DragData from egui's
-  drag and drop, or carried from the keyboard by the grip of another part). These were added later
-  (to d501ba6). The first choice, and a choice changed from outside, opens the levels above it. The
-  tree scrolls to that row and makes it the stop of the tree, and the focus stays where it is. If
-  the choice is not loaded yet, the tree opens to it when it arrives. While the actions button
-  shows, the words of the row fade out under it (toggles moved 24 over for it). Only the rows in
-  view and a few around them are drawn, and the other rows keep their place. The stop, and a row
-  that is renamed or dragged, are always drawn. A screen reader focuses the one stop of the tree and
-  gets to the other rows with the arrows (proposal f61).
-- sokkel-tui, as of 0b8d41c: built. It has one, several or no choices; query, search and lazy
-  levels; row toggles and the row menu; rename (F2); moves by , . < >. It follows its cells note
-  (c84, c85). A row that is dragged off its cell is carried inside a branch, after a leaf, before a
-  row (over its indent and toggle), or to the end of the top level below the rows. It never goes
-  into itself, and the dragged row is faint. The drop line is the underline in the color of the drop
-  line (that of the row above for a drop before a row). The box of the ring is around the row of a
-  branch, or its glyphs go down the sides of the tree. A closed branch under a held drag opens after
-  600 ms of the ticks of the app (Tree::tick). Drags and keys both use the bands and sorted of order
-  (TreeOrder). The app gives the tree things from another part (Tree::drag_over, drop_on,
-  drag_leave, DragData), with onDrop (drops, TreeViewEvent::Drop), accepts and nodeOf (node_of). A
-  double click renames, and the right button opens the row menu. Ctrl with a press adds one row, and
-  Shift with a press adds a run. A thing that the keyboard carries from another part can go to the
-  visible rows of the tree (Tree::carry_targets, c94).
+  branch, or replace with Cmd and Shift).
+  - It has rename in place with its refusal.
+  - Tab moves to the row toggles from the focused row only, and the tree is one tab stop.
+  - It has a query with its match marked, icons and meta. It has lazy levels (loadChildren as
+    Tree::lazy: the loading, failed with Try again, and empty rows; childrenVersion). The search of
+    the app goes over the whole hierarchy, with the trail of each answer and its searching, failed
+    and empty notes.
+  - It has trails, unavailable rows with their reason, openOnChoose, and a cut at the end or before
+    the tail. The row menu opens from its button and from a right-click.
+  - Drag moves follow the bands of order, and a closed branch opens after 600 ms held. Alt and the
+    arrows move a row from the keyboard, and words.moved tells the new place. It has onDrop with
+    accepts and nodeOf (a DragData from egui's drag and drop, or carried from the keyboard by the
+    grip of another part).
+  - The items that follow were added later (to d501ba6).
+  - The first choice, and a choice changed from outside, opens the levels above it. The tree scrolls
+    to that row and makes it the stop of the tree, and the focus stays where it is. If the choice is
+    not loaded yet, the tree opens to it when it arrives.
+  - While the actions button shows, the words of the row fade out under it (toggles moved 24 over
+    for it).
+  - Only the rows in view and a few around them are drawn, and the other rows keep their place. The
+    stop, and a row that is renamed or dragged, are always drawn.
+  - A screen reader focuses the one stop of the tree and gets to the other rows with the arrows
+    (proposal f61).
+- sokkel-tui, as of 0b8d41c: built.
+  - It has one, several or no choices; query, search and lazy levels; row toggles and the row menu;
+    rename (F2); moves by , . < >. It follows its cells note (c84, c85).
+  - A row that is dragged off its cell is carried inside a branch, after a leaf or before a row
+    (over its indent and toggle). It can also go to the end of the top level below the rows. It
+    never goes into itself, and the dragged row is faint.
+  - The drop line is the underline in the color of the drop line (that of the row above for a drop
+    before a row). The box of the ring is around the row of a branch, or its glyphs go down the
+    sides of the tree.
+  - A closed branch under a held drag opens after 600 ms of the ticks of the app (Tree::tick). Drags
+    and keys both use the bands and sorted of order (TreeOrder).
+  - The app gives the tree things from another part (Tree::drag_over, drop_on, drag_leave,
+    DragData), with onDrop (drops, TreeViewEvent::Drop), accepts and nodeOf (node_of).
+  - A double click renames, and the right button opens the row menu. Ctrl with a press adds one row,
+    and Shift with a press adds a run.
+  - A thing that the keyboard carries from another part can go to the visible rows of the tree
+    (Tree::carry_targets, c94).
 
 ## Where sokkel-gpui differs today
 

@@ -840,8 +840,8 @@ the shell of sokkel-ui agrees:
 - **c25, the toggle's glyph:** `glyphs.json` names `panel-right`, the icon that sokkel-ui's toggle
   draws (lucide `PanelRight` at 16). It is Nerd Font `nf-cod-layout_sidebar_right` (U+EBF4), `◨`,
   ASCII `]`. It is the same open or shut, and its ink says which. The cells of the toggle are the
-  shell's `cells.pieces.panelToggle`: three columns, with its ring in the column before it and the
-  last column of the window.
+  shell's `cells.pieces.panelToggle`. They are three columns, with the toggle's ring in the column
+  before it and the last column of the window.
 
   Done in the contract. sokkel-tui still draws its own `◨` by hand (the shell's drift).
 - **c26, xl in columns:** the `breakpoints.xl` of `index.json` is 1280 px. At this width,
@@ -2068,8 +2068,10 @@ are 107 and 80 columns. The cells note of dashboard-panel had read them as 1024 
 The JSON of each part gives its state in each renderer. sokkel-gpui has built all of stage 3.
 sokkel-egui (archived) has built all of it except a part of the range picker. sokkel-tui has built the
 grid, the row, the variables bar, the range picker and the refresh control, and the arranged tools in
-part. Its proposals c123 to c125 and c130 to c133 give the forms of these parts in cells. In the
-contract, only the grid has a `cells` reading. A message id may now hold a hyphen after its first dot
+part.
+
+Its proposals c123 to c125 and c130 to c133 give the forms of these parts in cells. In the contract,
+only the grid has a `cells` reading. A message id may now hold a hyphen after its first dot
 (`dashboardArrange.spans.two-thirds`), because the catalogs key the spans by their names.
 
 The terminal read the kinds of stages 2 and 4 that a cell can hold before their specs (C36). The

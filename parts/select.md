@@ -27,7 +27,7 @@ every popup has), `lib/issue-edge.ts` (`INVALID_EDGE`) and `lib/focus.ts`
 
 | Piece | What it is |
 |---|---|
-| trigger | The control. It shows the chosen option's lead and label (and its detail with `chosenDetail`), else the placeholder, and the chevron. It is as wide as what it shows, as the widest label with `widest`, or as the room that it is given (a field's select fills its row) |
+| trigger | The control. It shows the chosen option's lead and label (and its detail with `chosenDetail`), else the placeholder, and the chevron. It is as wide as what it shows, as the widest label with `widest`, or as the room that it is given. A field's select fills its row |
 | value | What the trigger shows, on one line, cut short |
 | chevron | A down chevron at the trigger's end, muted |
 | list | The popup, with the look of every popup (`popover`, `radius-surface`, a 1px `border-strong` edge, `elevation-pop`), padded 4. It scrolls when it is taller than the room. It is laid over the trigger, with the chosen row level with the value (`alignItemWithTrigger`), or is under it, 4 away. It is as wide as the trigger and at least 144 |
@@ -97,40 +97,45 @@ The swatch draws its own theme (`data-theme-scope`): `background` ground, `borde
 - On the trigger: Enter, Space, ArrowDown or ArrowUp open the list with the chosen row highlighted.
   A character chooses the next option whose label starts with it, and the list stays closed. While
   `readOnly`, a character does nothing.
-- In the list: ArrowDown and ArrowUp move the highlight and stop at the ends. Home and End go to the
-  first and the last. A character moves to the next matching row, past disabled ones. Enter or Space
-  chooses and closes. Escape closes and does not choose. After both, the trigger gets the focus
-  again.
+- In the list: ArrowDown and ArrowUp move the highlight and stop at the ends.
+  - Home and End go to the first and the last.
+  - A character moves to the next matching row, past disabled ones.
+  - Enter or Space chooses and closes. Escape closes and does not choose. After both, the trigger
+    gets the focus again.
 
 ## Words
 
-None of its own. The app gives the select's name (its field's label, or an `aria-label`), the label
-and the detail of every option, the groups' labels and the placeholder.
+None of its own. The app gives the select's name: its field's label, or an `aria-label`. It also
+gives the label and the detail of every option, the groups' labels and the placeholder.
 
 ## Renderer-specific
 
-- **sokkel-ui:** it uses Base UI's Select. The list is a portal and opens on a mouse down. It is
-  laid over the trigger only for a pointer and where there is room. The trigger gets the focus again
-  only after the keyboard closes the list (`returnFocusOnKeyboard`). `widest` lays every label, not
-  visible, in one grid cell. A hidden input holds the value. The list has the look that every popup
-  shares (`lib/popup`). The theme select draws each swatch in its theme and opens under the trigger.
-  It is at most 320 tall, and as wide as its widest row up to 384. A `SelectField` whose options
-  name a swatch draws the same `ThemeSwatch`.
+- **sokkel-ui:** it uses Base UI's Select.
+  - The list is a portal and opens on a mouse down. It is laid over the trigger only for a pointer
+    and where there is room. The trigger gets the focus again only after the keyboard closes the
+    list (`returnFocusOnKeyboard`).
+  - `widest` lays every label, not visible, in one grid cell.
+  - A hidden input holds the value.
+  - The list has the look that every popup shares (`lib/popup`).
+  - The theme select draws each swatch in its theme and opens under the trigger. It is at most 320
+    tall, and as wide as its widest row up to 384. A `SelectField` whose options name a swatch draws
+    the same `ThemeSwatch`.
 - **sokkel-egui:** `Select::new(&mut chosen, options, label)` takes the chosen option as an index.
-  The list is egui's `Popup`, and swatches come from `tokens::swatch(theme, dark)`. egui's popup
-  takes no keyboard focus. Thus the trigger keeps the focus while the list is open, and the select
-  holds the highlighted row. AccessKit has an active descendant, but egui gives a widget no way to
-  name one. Thus a screen reader reads a row only when the pointer or a press reaches it. The list
-  opens on a press's release and shows a frame after it, because it is laid out unseen in the frame
-  in which it opens (proposal f17).
+  - The list is egui's `Popup`, and swatches come from `tokens::swatch(theme, dark)`. The popup of
+    egui takes no keyboard focus. Thus the trigger keeps the focus while the list is open, and the
+    select holds the highlighted row.
+  - AccessKit has an active descendant, but egui gives a widget no way to name one. Thus a screen
+    reader reads a row only when the pointer or a press reaches it.
+  - The list opens on a press's release and shows a frame after it. The reason is that it is laid
+    out unseen in the frame in which it opens (proposal f17).
 
 ## Where sokkel-egui differs today
 
 As of ff63c38, built. Select draws the field trigger at density.control (control-sm with small, as
 tall as a touch target on a phone). The trigger is as wide as what it shows, as the widest option
-with widest, as a given width, or as the row where the row justifies. It has quiet and bare. It
-shows the value or the placeholder with its lead (icons, swatches, dots, rows of dots), codes and
-chosen_detail, and the chevron.
+with widest, or as a given width. Where the row justifies, it is as wide as the row. It has quiet
+and bare. It shows the value or the placeholder with its lead (icons, swatches, dots, rows of
+dots), codes and chosen_detail, and the chevron.
 
 The trigger has the input edge. Under keyboard focus it has the ring edge with a 1px ring, and while
 open it has nothing of its own. While the pointer is over it, it has no look in light and input/50

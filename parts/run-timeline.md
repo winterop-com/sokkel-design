@@ -27,7 +27,7 @@ Sources: sokkel-ui `packages/core/src/components/RunTimeline.tsx` (`RunTimeline`
 | tick, gridLine | The label of a tick, and its line down every lane. The label is the day at the zone's midnight or for a step of a day, else the time on a 24-hour clock |
 | nowLine, nowLabel | The line of the current time and its `Now` tab on the ruler, in capitals |
 | lane | The row of a job, with a rule under it. The selected lane is on `accent`. A total lane has a rule over it in `border-strong` |
-| name | The name and detail, 192 wide (112 below 640), padded 12 by 8, with a 2 wide start edge that the selected lane draws in `primary`. It is a button when `onSelect` is given |
+| name | The name and detail, 192 wide (112 below 640), padded 12 by 8. It has a 2 wide start edge, which the selected lane draws in `primary`. It is a button when `onSelect` is given |
 | track | The rest of the lane, at least 48 tall. A press in the track of another lane selects that lane |
 | run | A mark 4 wide or a bar, 16 tall, `radius-mini`, in the color of its state; hollow while upcoming |
 | ghost | During a drag, the place of each carried run before the drag, dashed |
@@ -89,12 +89,13 @@ paint (principle 20).
 
 ## Renderer-specific
 
-- **sokkel-ui:** a ResizeObserver measures the axis (640 until it is measured). The drag uses the
-  one drag engine of the library. The layer of the engine is fetched the first time that a timeline
-  with `onShift` is drawn. A mouse or pen drags after 4 px, and a touch after a 300 ms hold. A
-  screen reader reads the shift. The day and the time of a run are written apart. They are joined by
-  the mark that the locale's short date and time use (`dateTimeWriter`): Nov 17, 14:00 in every
-  browser.
+- **sokkel-ui:** a ResizeObserver measures the axis (640 until it is measured).
+  - The drag uses the one drag engine of the library. The layer of the engine is fetched the first
+    time that a timeline with `onShift` is drawn. A mouse or pen drags after 4 px, and a touch after
+    a 300 ms hold.
+  - A screen reader reads the shift.
+  - The day and the time of a run are written apart. They are joined by the mark that the locale's
+    short date and time use (`dateTimeWriter`): Nov 17, 14:00 in every browser.
 
 ## Where sokkel-egui differs today
 

@@ -78,8 +78,8 @@ that is a finding.
 
 ## What to look for
 
-- **One thing, two looks.** The same idea is drawn differently in two parts (a count, a focus ring, a highlight,
-  an empty value, a disabled state, the edge of a popup).
+- **One thing, two looks.** The same idea is drawn differently in two parts. Examples are a count, a focus ring,
+  a highlight, an empty value, a disabled state and the edge of a popup.
 - **A value with no token.** A spec gives a size, color, corner, gap or duration as a literal, where a token or the
   radius ladder should hold it.
 - **States.** A part has no hover, focus, pressed, disabled, invalid, busy or empty state, but it can be in that

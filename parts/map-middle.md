@@ -9,7 +9,7 @@ It is a `preview` part that starts in sokkel-gpui. sokkel-ui does not draw it ye
 | Piece | What it is |
 |---|---|
 | cross | In the middle of the map, over every layer and under the corners. It has four arms 10 long, 2 wide in map-selection over a casing 4 wide in card at 80 percent, both with round ends. They leave the middle open, 4 from it, so that the place itself can be seen. The cross takes no press: a press goes to what is under it. A screen reader does not read it. |
-| button | In its corner, stacked as the map's other overlays: a crosshair 16 square and the app's words, 6 apart, on card, control-sm tall, with the surface's elevation. The words are always shown, not only in a tooltip, because they tell what the place will be. |
+| button | In its corner, stacked as the map's other overlays. It is a crosshair 16 square and the app's words, 6 apart, on card, control-sm tall, with the surface's elevation. The words are always shown, not only in a tooltip, because they tell what the place will be. |
 
 ## Options
 

@@ -51,43 +51,54 @@ Sources: sokkel-ui `packages/core/src/components/calendar/Agenda.tsx`, `packages
 
 ## Cells
 
-A head is a row, and its rule is the row under it. Days are a blank row apart at regular. An event is a row: the focus mark's column, the times (24-hour, or All day), rule-start in the calendar's color as the bar, the title, two columns, the detail. The line at now is a row: the time in critical-ink, then rule in critical. The heads stay at the top as two rows drawn over the list. The container's scroll keys move the list.
+A head is a row, and its rule is the row under it. Days are a blank row apart at regular.
+
+An event is a row. It has the focus mark's column, the times (24-hour, or All day), and rule-start in the calendar's color as the bar. After the bar are the title, two columns and the detail.
+
+The line at now is a row: the time in critical-ink, then rule in critical. The heads stay at the top as two rows drawn over the list. The container's scroll keys move the list.
 
 ## Where each renderer stands
 
 - sokkel-egui, as of 237b5f8: built. Agenda follows sokkel-ui's. It is as wide as its container, and the
-  app's ScrollArea scrolls it. Each day is listed under a head 37 tall (px 12, py 8, then a 1 rule in
-  border), on background. The head has words.day (Day::full, agenda.day's en-US words: Thursday, December
-  3) in the action role in foreground, or in primary-ink for today. words.today or words.tomorrow is 8
-  after it on its baseline, in the help role in muted-foreground. The head sticks at the top of the
-  scroll's view while its day's events pass under it. The next day's head pushes it up. A stuck head
-  takes the presses over the rows under it. A screen reader reads it as a heading: the day, then Today or
-  Tomorrow after a comma. Each day's events are DayAgenda's (also built, its own widget). They are in the
-  order of events_on: all-day ones first, then timed ones by start. Each row is a button at least
-  spacing-finger (44) tall, px 12, py 8. The times are in a 48 column in the help role. They are the
-  start in foreground over the end in muted-foreground, 24-hour, or calendar_words.all_day in
-  muted-foreground. 12 on is a 4 bar in kind-<color> with round ends, from 2 under the row's padding to
-  its foot. 12 on from the bar is the title in the action role in foreground (wrapping). Under it is the
-  detail in the help role in muted-foreground, cut with an ellipsis. Hover is on the hover ground, and
-  the open event is on secondary. A muted event is at 60% with its title struck through. The focus ring
-  (focus-ring-width in ring) is inset by focus-ring-offset, because the rows touch the container's edges.
-  It shows from the keyboard only, because a press gives no focus. On today, the line at now is before
-  the first timed event that starts after now, or after the last event. It is a row 26 tall. The time is
-  in the help role at medium weight in critical-ink. Then a 2 line in critical, with an 8 dot at its
-  start, goes from 8 after the times' column to 12 from the end. A screen reader reads it as
-  calendar_words.now. A listed day with no events (EmptyDays::Show) shows calendar_words.empty in the
-  body role in muted-foreground, centered, 12 over and under. With EmptyDays::Hide (the default) and no
-  events on any day, only words.empty shows, 32 over and under. Tab reaches each event in turn and
-  scrolls it clear of the stuck head. Enter, Space or a press reports the event (AgendaResponse::pressed,
-  as onSelectEvent). If detail is given (the app's closure, as renderDetail), it also opens the event's
-  details in a popover under the row. The popover has the popup's look (popover ground, border-strong
-  edge, radius-surface, elevation-pop). It is 320 wide, or the window less overlay-inset each side on a
-  phone. It is 14 padded, and its children are 12 apart. It is 6 under the event and stays overlay-inset
-  from the window's edges. It closes on a second press on the event, on Escape (the focus goes back to
-  the event) or on a press away from it. open_event is the open event's id, kept by the app, as openEvent
-  with onOpenEventChange. Every word is a field of AgendaWords (day a closure of the Day) and
-  CalendarViewWords (all_day, time a closure of the minutes, now, empty). CalendarEvent also has all_day,
-  and the week grid's layout leaves such events out.
+  app's ScrollArea scrolls it.
+  - Each day is listed under a head 37 tall (px 12, py 8, then a 1 rule in border), on background. The
+    head has words.day (Day::full, agenda.day's en-US words: Thursday, December 3) in the action role in
+    foreground, or in primary-ink for today. words.today or words.tomorrow is 8 after it on its baseline,
+    in the help role in muted-foreground.
+  - The head sticks at the top of the scroll's view while its day's events pass under it. The next day's
+    head pushes it up. A stuck head takes the presses over the rows under it. A screen reader reads it as
+    a heading: the day, then Today or Tomorrow after a comma.
+  - Each day's events are DayAgenda's (also built, its own widget). They are in the order of events_on:
+    all-day ones first, then timed ones by start. Each row is a button at least spacing-finger (44) tall,
+    px 12, py 8.
+  - The times are in a 48 column in the help role. They are the start in foreground over the end in
+    muted-foreground, 24-hour, or calendar_words.all_day in muted-foreground. 12 on is a 4 bar in
+    kind-<color> with round ends, from 2 under the row's padding to its foot. 12 on from the bar is the
+    title in the action role in foreground (wrapping). Under it is the detail in the help role in
+    muted-foreground, cut with an ellipsis.
+  - Hover is on the hover ground, and the open event is on secondary. A muted event is at 60% with its
+    title struck through. The focus ring (focus-ring-width in ring) is inset by focus-ring-offset,
+    because the rows touch the container's edges. It shows from the keyboard only, because a press gives
+    no focus.
+  - On today, the line at now is before the first timed event that starts after now, or after the last
+    event. It is a row 26 tall. The time is in the help role at medium weight in critical-ink. Then a 2
+    line in critical, with an 8 dot at its start, goes from 8 after the times' column to 12 from the end.
+    A screen reader reads it as calendar_words.now.
+  - A listed day with no events (EmptyDays::Show) shows calendar_words.empty in the body role in
+    muted-foreground, centered, 12 over and under. With EmptyDays::Hide (the default) and no events on
+    any day, only words.empty shows, 32 over and under.
+  - Tab reaches each event in turn and scrolls it clear of the stuck head. Enter, Space or a press
+    reports the event (AgendaResponse::pressed, as onSelectEvent).
+  - If detail is given (the app's closure, as renderDetail), the same action also opens the event's
+    details in a popover under the row. The popover has the popup's look (popover ground, border-strong
+    edge, radius-surface, elevation-pop). It is 320 wide, or the window less overlay-inset each side on a
+    phone. It is 14 padded, and its children are 12 apart. It is 6 under the event and stays
+    overlay-inset from the window's edges. It closes on a second press on the event, on Escape (the focus
+    goes back to the event) or on a press away from it.
+  - open_event is the open event's id, kept by the app, as openEvent with onOpenEventChange. Every word
+    is a field of AgendaWords (day a closure of the Day) and CalendarViewWords (all_day, time a closure
+    of the minutes, now, empty). CalendarEvent also has all_day, and the week grid's layout leaves such
+    events out.
 - sokkel-tui, as of 248f24e: built. All day is from calendar.allDay. The details popover is the app's,
   anchored by Agenda::event_area. The day is in agenda.day's en-US words (Thursday, December 3).
 - sokkel-gpui, as of e224d77: built.

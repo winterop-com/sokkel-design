@@ -22,7 +22,9 @@ Sources: sokkel-ui `packages/core/src/components/Sortable.tsx (SortableGrid, Sor
 - `itemLabel`: The name of a card for a screen reader and for a grip.
 - `renderItem`: Draws the content of a card. It gets the place of the card, whether the card is dragged, and whether it is the copy that follows the pointer.
 - `onMove`: Moves the card at from to to. The grid draws the order that the app gives.
-- `handle` (`item`, `grip`; `item` by default): item: the whole card is the grip and gets the focus. grip: the app draws a SortableGrip in each card.
+- `handle` (`item`, `grip`; `item` by default):
+  - item: the whole card is the grip and gets the focus.
+  - grip: the app draws a SortableGrip in each card.
 - `minItemWidth` (`192` by default): The minimum width of a cell. The grid puts as many cells in a row as its room allows.
 - `kind`: The kind that a target outside the grid gets the cards as, such as the folders of a tree.
 - `disabled` (`false` by default): Nothing moves.
@@ -75,17 +77,21 @@ grid (proposal c93).
 
 ## Where each renderer stands
 
-- sokkel-egui: As of fc9d27e: The placeholder is at 0.5 (spec 0.4). There is no lifted copy, and the
-  other cards do not move aside (a bar marks where the card lands). Escape does not put the card
-  back. There are no keys, no move and moved words, and no handle, kind or disabled. The columns
-  match.
-- sokkel-tui, as of 0b8d41c: built. It follows its cells note (c13, c93). A picked-up card moves
-  through the grid itself, with its ring in grip-vertical. The words of the screen reader are in the
-  status line. With handle grip, each card has a grip-vertical in muted-foreground, one column in
-  from the end of its first row (SortCell::grip). It is a tab stop with its ring beside it. A press
-  on it picks the card up, and a press on another part of the card is for the app. With kind, a card
-  that is dragged out of the grid goes back to its place, and is faint there. The status line shows
-  its label. The grid gives the card to the app (SortEvent::Carry, Drop) with what it carries
-  (SortableGrid::drag_data), and the app gives it to the part under the pointer. When the card is
-  over the grid again, the grid sorts it again.
+- sokkel-egui: As of fc9d27e: The placeholder is at 0.5 (spec 0.4).
+  - There is no lifted copy, and the other cards do not move aside (a bar marks where the card
+    lands).
+  - Escape does not put the card back. There are no keys, no move and moved words, and no handle,
+    kind or disabled.
+  - The columns match.
+- sokkel-tui, as of 0b8d41c: built. It follows its cells note (c13, c93).
+  - A picked-up card moves through the grid itself, with its ring in grip-vertical. The words of the
+    screen reader are in the status line.
+  - With handle grip, each card has a grip-vertical in muted-foreground, one column in from the end
+    of its first row (SortCell::grip). It is a tab stop with its ring beside it. A press on it picks
+    the card up, and a press on another part of the card is for the app.
+  - With kind, a card that is dragged out of the grid goes back to its place, and is faint there.
+    The status line shows its label.
+  - The grid gives the card to the app (SortEvent::Carry, Drop) with what it carries
+    (SortableGrid::drag_data). The app gives it to the part under the pointer. When the card is over
+    the grid again, the grid sorts it again.
 - sokkel-gpui, as of e224d77: built.

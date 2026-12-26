@@ -87,18 +87,22 @@ time a row. The chosen time is bold on its flat ground, and the focused one has 
 
 ## Where sokkel-egui and sokkel-tui differ today
 
-- sokkel-egui, as of ff63c38: built. TimeField is over the typed field (entry.rs): hh:mm on the 24-hour
-  clock, or the 12-hour clock with the words' periods (twelve_hour), and seconds. 930, 9.30 and 9:30 pm
-  read. When the user leaves the field, a time that reads is written on the field's clock. zone is written
-  after the input. With min and max, a time outside them is kept, and the field shows the issue with the
-  action that puts the bound in. The list offers no time beyond them. The clear button and the pick button
-  are control-xs square, 4 apart. The list is aligned with the frame's start, 128 wide, padded 6 and at
-  most 256 tall. Its times are 32 tall in text.sm, 2 apart, with the chosen one on secondary at 450. The
-  list opens on the chosen time or the first after it. TimeFieldResponse gives the field's own issue in
-  each frame (proposal f20). It has required with the star or the word, hint, description, help, fallback,
-  and error and issues with the issue mark or issues below. The app can hold issue_open and open from
-  outside. It also has mono, read_only, enabled and reason. Alt+ArrowDown opens the list. The field takes
-  the list's keys while the focus stays on the input or the pick button (proposal f22).
+- sokkel-egui, as of ff63c38: built.
+  - TimeField is over the typed field (entry.rs): hh:mm on the 24-hour clock, or the 12-hour clock with
+    the words' periods (twelve_hour), and seconds. The field reads 930, 9.30 and 9:30 pm. When the user
+    leaves the field, a time that reads is written on the field's clock. zone is written after the input.
+  - With min and max, a time outside them is kept, and the field shows the issue with the action that puts
+    the bound in. The list offers no time beyond them.
+  - The clear button and the pick button are control-xs square, 4 apart.
+  - The list is aligned with the frame's start, 128 wide, padded 6 and at most 256 tall. Its times are 32
+    tall in text.sm, 2 apart, with the chosen one on secondary at 450. The list opens on the chosen time
+    or the first after it.
+  - TimeFieldResponse gives the field's own issue in each frame (proposal f20).
+  - It has required with the star or the word, hint, description, help, fallback, and error and issues
+    with the issue mark or issues below. The app can hold issue_open and open from outside. It also has
+    mono, read_only, enabled and reason.
+  - Alt+ArrowDown opens the list. The field takes the list's keys while the focus stays on the input or
+    the pick button (proposal f22).
 - sokkel-tui, as of f137bfe: built. As its cells note gives it, with the zone a column before the buttons.
   Down opens the list (c12).
 

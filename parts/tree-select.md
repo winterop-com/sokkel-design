@@ -91,11 +91,12 @@ row has `focus-mark` at its start.
 
 ## Where sokkel-egui differs today
 
-As of ff63c38, built. TreeSelect has one choice (new), or several (multiple). Several choices have
-checkboxes and are in the order chosen, and the popover stays open. The trigger fills its row. It shows the placeholder, one choice's
-label with its path 6 after it, or several labels joined, with their count at the end in tabular figures.
-Every choice is in its hover text. The trigger has the chevrons, and its edge and ring are by state,
-invalid included.
+As of ff63c38, built. TreeSelect has one choice (new), or several (multiple). Several choices have checkboxes
+and are in the order chosen, and the popover stays open.
+
+The trigger fills its row. It shows the placeholder, one choice's label with its path 6 after it, or several
+labels joined. Several labels have their count at the end in tabular figures. Every choice is in its hover
+text. The trigger has the chevrons, and its edge and ring are by state, invalid included.
 
 The popover has the search bar, which has the focus when the popover opens, and its clear button (not when
 optional). Then come the Clear row (when optional) and the tree. The tree is opened to the choices and the

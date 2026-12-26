@@ -224,20 +224,23 @@ sokkel-tui's proposals c4, c14 and c36 (open questions, C36):
   candle's flat tone.
 - **Zoom** (c101): the window of the linked kind and of the candlestick is a slider of two thumbs,
   in a row under the last panel. The axis is in `rule` and the window is `rule-heavy` in `primary`.
-  Each end is a `status-dot` in `ring`, and a Tab stop after the legend. The arrows move the end
-  that has focus by a category. PageUp and PageDown move the whole window by its own width. Home and
-  End move the end to the first or last category of the axis. Where the terminal reports the
-  pointer, a drag on an end, on the window or across a panel also works, and so do Ctrl and the
-  wheel. The status line says the window (`Mon to Fri`, `words.to`). The app keeps the window that
-  the chart gives it. The web's zoom answers only the pointer. In cells, the keys are the way to
-  zoom.
+  - Each end is a `status-dot` in `ring`, and a Tab stop after the legend. The arrows move the end
+    that has focus by a category. PageUp and PageDown move the whole window by its own width. Home
+    and End move the end to the first or last category of the axis.
+  - Where the terminal reports the pointer, a drag on an end, on the window or across a panel also
+    works. Ctrl and the wheel also work there.
+  - The status line says the window (`Mon to Fri`, `words.to`). The app keeps the window that the
+    chart gives it.
+  - The web's zoom answers only the pointer. In cells, the keys are the way to zoom.
 - **Calendar:** a heatmap of days in the four glyphs of `shades`, in the token of `colors.value`
-  (`chart-2`), with the week from Monday. One month is a wall calendar of 34 columns, with the weeks
-  down and the letters of the weekdays over seven columns. There, a day is four columns (its date in
-  two, then two of its shade). More months run their weeks across in seven rows, with the letters
-  before them and the short names of the months over them. There, a day is two columns (one where
-  the weeks do not all fit at two), and there are no lines between months. A day with no figure is
-  `missing`. The status line says the day under the pointer (`2026-03-04  runs 12`).
+  (`chart-2`), with the week from Monday.
+  - One month is a wall calendar of 34 columns, with the weeks down and the letters of the weekdays
+    over seven columns. There, a day is four columns (its date in two, then two of its shade).
+  - More months run their weeks across in seven rows, with the letters before them and the short
+    names of the months over them. There, a day is two columns (one where the weeks do not all fit
+    at two), and there are no lines between months.
+  - A day with no figure is `missing`. The status line says the day under the pointer
+    (`2026-03-04  runs 12`).
 - **Left out:** radar, rose, rings, sunburst, treemap, sankey and parallel at a panel's size.
 
 sokkel-ui's `BarGauge` is a dashboard panel that draws no chart. It is in
@@ -249,87 +252,103 @@ sokkel-ui's `BarGauge` is a dashboard panel that draws no chart. It is in
   option first uses them. `useChartLook` resolves the colors from the theme to hex, and does this
   again when the theme changes. A server draws only the box.
 - **sokkel-egui:** draws charts with its painter. Partial as of ec8e76b8; see `drift` in
-  [`chart.json`](chart.json) for what is left. It draws the look with the
-  painter, and all 28 kinds as ChartKinds from rows. The kinds are bar, line, area, pie, donut,
-  heatmap, scatter, histogram, boxplot, waterfall, funnel, bullet, step, range, fan, stream, dual,
-  linked, candlestick, radar, rose, gauge, rings, treemap, sunburst, sankey, calendar and parallel.
-  They are on shared axes (axis.rs), with a second value axis lined up with the first. statuses are
-  in the status colors. steps are dashed across with their figures (the bands of a bullet, the
-  colors of a gauge). targets and marks are dashed with their labels, and the value axis reaches
-  each target. These options are drawn too: dashed; palette, and colors with an alpha; format and
-  unit; field_names. words are over the English defaults, and each word left in English is read from
-  the installed catalog (ChartWords::resolved). hidden and hovered are on ChartSpec. A hidden
-  series, slice, band or stage is left out. The others keep their colors, and the axes fit the rest.
-  An emphasized series is drawn whole, and the others are blurred as blurred says. A line is at 20
-  percent, an area at 4, and a bar or mark at 25, which includes the waterfall's bars and the
-  bullet's target ticks. The tooltip is one popup with the look of the popover, at least 144 wide.
-  Its title is at the medium weight, its swatches are 10 square rounded radius-mini, and its figures
-  are in the code face at 450. The axis pointer is a dashed muted line over lines, and a muted band
-  at 14 percent behind bars. ChartLegend is made of buttons. A press, Enter or Space hides an entry,
-  which is then struck through with a hollow swatch. Hover or focus emphasizes it. Each kind lists
-  what the web's lists: nothing for a heatmap, box plot, gauge or calendar. The linked and
-  candlestick kinds zoom by the slider under the last panel, a drag, a pinch or Ctrl and the wheel,
-  and open on zoom. ohlc with its volume panel is drawn, and averages. The zoom's drag belongs to
-  the chart, and its handles are grips 8 wide (f78). A half dial keeps within its box (f82), and the
-  bands of a sankey overlap by half a point (f83). The dates of a stream are placed by time (f85),
-  and smooth is a monotone cubic (f86), as Kinds and Options allow. label names the chart, which is
-  one AccessKit image node. If a panel's chart gives no name, the title of the panel names it. A
-  sunburst names every slice of 18 degrees or more along its ring. The cells of a calendar stretch
-  to the room, as the web's do.
+  [`chart.json`](chart.json) for what is left.
+  - It draws the look with the painter, and all 28 kinds as ChartKinds from rows. The kinds are bar,
+    line, area, pie, donut, heatmap, scatter, histogram, boxplot, waterfall, funnel, bullet, step,
+    range, fan, stream, dual, linked, candlestick, radar, rose, gauge, rings, treemap, sunburst,
+    sankey, calendar and parallel. They are on shared axes (axis.rs), with a second value axis lined
+    up with the first.
+  - statuses are in the status colors. steps are dashed across with their figures (the bands of a
+    bullet, the colors of a gauge). targets and marks are dashed with their labels, and the value
+    axis reaches each target.
+  - These options are drawn too: dashed; palette, and colors with an alpha; format and unit;
+    field_names. words are over the English defaults, and each word left in English is read from the
+    installed catalog (ChartWords::resolved).
+  - hidden and hovered are on ChartSpec. A hidden series, slice, band or stage is left out. The
+    others keep their colors, and the axes fit the rest.
+  - An emphasized series is drawn whole, and the others are blurred as blurred says. A line is at 20
+    percent, an area at 4, and a bar or mark at 25. The waterfall's bars and the bullet's target
+    ticks are at 25 too.
+  - The tooltip is one popup with the look of the popover, at least 144 wide. Its title is at the
+    medium weight, its swatches are 10 square rounded radius-mini, and its figures are in the code
+    face at 450. The axis pointer is a dashed muted line over lines, and a muted band at 14 percent
+    behind bars.
+  - ChartLegend is made of buttons. A press, Enter or Space hides an entry, which is then struck
+    through with a hollow swatch. Hover or focus emphasizes it. Each kind lists what the web's
+    lists: nothing for a heatmap, box plot, gauge or calendar.
+  - The linked and candlestick kinds zoom by the slider under the last panel, a drag, a pinch or
+    Ctrl and the wheel. They open on zoom. ohlc with its volume panel is drawn, and averages. The
+    zoom's drag belongs to the chart, and its handles are grips 8 wide (f78).
+  - A half dial keeps within its box (f82), and the bands of a sankey overlap by half a point (f83).
+    The dates of a stream are placed by time (f85), and smooth is a monotone cubic (f86), as Kinds
+    and Options allow.
+  - label names the chart, which is one AccessKit image node. If a panel's chart gives no name, the
+    title of the panel names it.
+  - A sunburst names every slice of 18 degrees or more along its ring. The cells of a calendar
+    stretch to the room, as the web's do.
 - sokkel-tui, as of 86b0984: partial. A lone point on a dashed line is not always plotted (see
-  `drift`). It draws the lines and areas of the time series panel, stacked
-  and stepped series, the legend that hides series, and marks and targets, on the chart paints
-  (c14). The status line says the tooltip. ChartPanel draws the other kinds as the cells note reads
-  them (C36). Bars go up and along, grouped and stacked, in the eighths of spark-levels and
-  bar-levels (in ASCII whole cells, # from half). A bar that starts inside a cell is in the ground's
-  block over its color. In sixteen colors it is reverse video with the bar's index as ink. Without
-  color, each series is a shade by its order from the darkest, and the first keeps its eighths at a
-  free end. A waterfall is at most 5 columns, with rises good, falls critical and the total chart-2,
-  and dashed-across joins its steps. A gauge is on the meter of the stat tile. A heatmap is in the
-  four glyphs of shades on one token. On several tokens, it is the first token's two shades, then
-  whole blocks. It has showScale and missing cells. A donut and a pie are a bar of their slices
-  (with the donut's total over it), and a funnel is in chart-2. BarGauge has one row for each
-  reading. A hidden legend entry is in the faded.hidden ink of chart.base.hidden.legendItem with
-  swatch-hollow, and its name is struck. The next kinds are also as the cells note reads them (c98
-  to c101). The points of a scatter are two by two dots on two value axes, and the status line says
-  their size. The bins of a histogram are cut as binsFor cuts them, each a whole band. A box plot
-  goes up and along in the lightest shade, with the median heavy, the whiskers capped by the box's
-  tees and the outliers hollow. The bands of a bullet are shades, with the bar in eighths and the
-  target a heavy tick. A range is in the lightest shade with its middle through it. The bands of a
-  fan become deeper inward, with its median bridged from the history and the truth in foreground. A
-  stream is stacked in eighths about the middle. A two-axis chart has the figures of the end axis
-  without a grid. Linked panels each have a name row, an axis and a weight of their own, and a
-  hanging one is drawn from its top. A candlestick is one column for each category, with OHLC bars, the
-  volume panel and the moving averages. Without color, the fall is a shade of its own. The app gives
-  the window of the zoom (ChartPanel::zoom, ChartZoom, in percent or by its first and last
-  category). Linked panels and the candlestick are then drawn and said for the categories in view
-  only, and each value axis fits them. The moving averages also read the closes before the window.
-  The zoom's slider is as the cells note reads it with the pin at dc8852e. It has two thumbs, in a
-  row under the categories of the last panel, with the axis in rule and the window rule-heavy in
-  primary. Each end is a status-dot in ring, and a Tab stop with the focus ring beside it
-  (ChartPanel::zoom_focus, ZoomEnd; reverse video without color). The arrows move the end that has
-  focus by a category. PageUp and PageDown move the window by its width, and Home and End move the
-  end to the ends of the axis (ChartPanel::zoom_key). Where the terminal reports the pointer, a drag
-  works on an end, on the window or across a panel, and so does Ctrl with the wheel
-  (ChartPanel::zoom_pointer, ZoomGrab). Each of these answers with a window (ChartZoom::Window) that
-  the app keeps. The status line says it (ChartPanel::say_window, Mon to Fri, words.to). The
-  calendar (ChartKind::Calendar) is a heatmap of days in the four glyphs of shades, in the token of
-  colors.value, and a day with no figure is missing. One month is a wall calendar of 34 columns,
-  where a day is its date, then two columns of its shade. More months run their weeks across in
-  seven rows, where a day is two columns, or one where the weeks do not all fit. The status line
-  says the day under the pointer. One difference is its own: the names of the weekdays and months
-  are sokkel-tui's words (ChartWords::weekdays, months). They are English unless the app gives the
-  names of its locale, and the web's come from its locale library. It does not draw the kinds that
-  the cells note does not read at a panel's size.
+  `drift`).
+  - It draws the lines and areas of the time series panel, and stacked and stepped series. It draws the
+    legend that hides series, and marks and targets. All of these are on the chart paints (c14). The
+    status line says the tooltip.
+  - ChartPanel draws the other kinds as the cells note reads them (C36).
+  - Bars go up and along, grouped and stacked, in the eighths of spark-levels and bar-levels (in ASCII
+    whole cells, # from half). A bar that starts inside a cell is in the ground's block over its color.
+    In sixteen colors it is reverse video with the bar's index as ink. Without color, each series is a
+    shade by its order from the darkest, and the first keeps its eighths at a free end.
+  - A waterfall is at most 5 columns, with rises good, falls critical and the total chart-2, and
+    dashed-across joins its steps. A gauge is on the meter of the stat tile.
+  - A heatmap is in the four glyphs of shades on one token. On several tokens, it is the first token's
+    two shades, then whole blocks. It has showScale and missing cells.
+  - A donut and a pie are a bar of their slices (with the donut's total over it), and a funnel is in
+    chart-2. BarGauge has one row for each reading.
+  - A hidden legend entry is in the faded.hidden ink of chart.base.hidden.legendItem with
+    swatch-hollow, and its name is struck.
+  - The next kinds are also as the cells note reads them (c98 to c101).
+  - The points of a scatter are two by two dots on two value axes, and the status line says their size.
+    The bins of a histogram are cut as binsFor cuts them, each a whole band.
+  - A box plot goes up and along in the lightest shade. Its median is heavy, its whiskers are capped by
+    the box's tees, and its outliers are hollow.
+  - The bands of a bullet are shades, with the bar in eighths and the target a heavy tick. A range is
+    in the lightest shade with its middle through it. The bands of a fan become deeper inward, with its
+    median bridged from the history and the truth in foreground.
+  - A stream is stacked in eighths about the middle. A two-axis chart has the figures of the end axis
+    without a grid. Linked panels each have a name row, an axis and a weight of their own, and a
+    hanging one is drawn from its top.
+  - A candlestick is one column for each category, with OHLC bars, the volume panel and the moving
+    averages. Without color, the fall is a shade of its own.
+  - The app gives the window of the zoom (ChartPanel::zoom, ChartZoom, in percent or by its first and
+    last category). Linked panels and the candlestick are then drawn and said for the categories in
+    view only, and each value axis fits them. The moving averages also read the closes before the
+    window.
+  - The zoom's slider is as the cells note reads it with the pin at dc8852e. It has two thumbs, in a
+    row under the categories of the last panel, with the axis in rule and the window rule-heavy in
+    primary. Each end is a status-dot in ring, and a Tab stop with the focus ring beside it
+    (ChartPanel::zoom_focus, ZoomEnd; reverse video without color). The arrows move the end that has
+    focus by a category. PageUp and PageDown move the window by its width, and Home and End move the
+    end to the ends of the axis (ChartPanel::zoom_key).
+  - Where the terminal reports the pointer, a drag works on an end, on the window or across a panel.
+    Ctrl with the wheel works there too (ChartPanel::zoom_pointer, ZoomGrab). Each of these answers
+    with a window (ChartZoom::Window) that the app keeps. The status line says it
+    (ChartPanel::say_window, Mon to Fri, words.to).
+  - The calendar (ChartKind::Calendar) is a heatmap of days in the four glyphs of shades, in the token
+    of colors.value. A day with no figure is missing. One month is a wall calendar of 34 columns, where
+    a day is its date, then two columns of its shade. More months run their weeks across in seven rows,
+    where a day is two columns, or one where the weeks do not all fit. The status line says the day
+    under the pointer.
+  - One difference is its own: the names of the weekdays and months are sokkel-tui's words
+    (ChartWords::weekdays, months). They are English unless the app gives the names of its locale, and
+    the web's come from its locale library.
+  - It does not draw the kinds that the cells note does not read at a panel's size.
 
 Every renderer has built `minStep`:
 
 - sokkel-ui as of 5cfbc94 (its PR 1158)
 - sokkel-egui as of d355ad9 (its PR 142): `ChartSpec::min_step` on every value axis that a spec
-  draws, which includes linked panels that share one scale, and `ChartAxis::min_step` for each axis
-  of a two-axis chart
+  draws. This includes linked panels that share one scale. `ChartAxis::min_step` is for each axis of
+  a two-axis chart.
 - sokkel-tui as of e0a6987 (its PR 130): `ChartPanel::min_step` and `right_min_step`. Where neither
-  is set, the least step is one step of the last place that `decimals` writes, because a terminal
-  axis writes its figures to `decimals`.
+  is set, the least step is one step of the last place that `decimals` writes. The reason is that a
+  terminal axis writes its figures to `decimals`.
 
 Counts from 0 to 1 tick at 0 and 1 in all three.

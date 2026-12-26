@@ -82,43 +82,48 @@ status line still shows it.
 During a drawing, the status line shows the hint's words until the cursor moves or a point is placed.
 Then it shows `cursor` and `placed`, where the web's live region says them.
 
-Two questions are open: whether that is the focused name's look, and whether the focused name is placed
-first so that it is always drawn. sokkel-ui draws every name, with the ring round the focused one's chip.
+Two questions are open. Is that the focused name's look? Is the focused name placed first so that it is
+always drawn? sokkel-ui draws every name, with the ring round the focused one's chip.
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 6bfea0d: built. PictureZones draws the zones over the app's picture in their tones
-  with their names. The names are a list (with onSelect) with one Tab stop: the focused name, or the
-  picked one, or the first. The arrows move along the list and stop at the ends. Home and End go to the
-  first and the last. Enter or Space picks the zone or clears the pick. During a drawing, the layer is an
-  application named by words.drawing. The arrows move a cursor, which has a ring, by a hundredth of the
-  picture (Shift, five), and its place is announced (words.cursor). Enter places a point at the cursor and
-  announces it (words.placed). On the zone's last point, Enter finishes the zone. Escape cancels it. A
-  polite live region makes these announcements.
-- sokkel-tui, as of 6c966a1: built. It follows its cells note (c28). Regions and lines are over the app's
-  picture. They are stepped through cells in the box's across and down and glyphs.json's line-rising and
-  line-falling, in the tone's edge (picture-zones.<tone>.rest.container). When picked, they are in the
-  heavy box's across and down. A line is dashed two cells of three. A region's fill is its tone's flat
-  ground, rest.container at rest and selected.container when picked. The fill is drawn only where no
-  picture is drawn, and not in sixteen colors. Each name is a one-row chip above its first point, and no
-  line crosses it. The picked zone has handles (one cell, status-dot on terminal). Tab reaches them, and
-  an arrow moves one to the next cell's middle or a hundredth. The larger step (five hundredths or the
-  fifth cell's middle) is on Shift with an arrow where the terminal reports it, and on PageUp, PageDown,
-  Home and End. A press and a drag move a handle too. A zone is drawn point by point, with the hint and
-  the ring round the layer. A press on the last point's cell or Enter finishes it. Presses pick a zone.
-  The keys follow proposal c107. With `selects` (`onSelect`), while nothing is drawn, the names are a list
-  with one tab stop before the handles. The stop is on the zone that the arrows last reached, else the
-  picked one, else the first. The arrows move along the zones in the given order and stop at the ends.
-  Home and End go to the first and the last. Enter or Space picks the zone or clears the pick. A focused
-  name has focus-ring-start and focus-ring-end in the focus ring's flat color in the columns beside its
-  chip. Without color, the chip is in reverse video. A name that is not drawn, because there is no room,
-  has no focus mark. The status line shows `words.zones` and the zone's name. The drawing cursor is a cell
-  in reverse video, in the middle cell at the start. An arrow moves it a cell (five with Shift, or PageUp,
-  PageDown, Home and End; a hundredth before the picture is drawn). It stays inside the picture and goes to
-  each point that a press adds. Enter places a point at its cell's middle, and finishes on the last point's
-  cell. The status line shows the hint's words at first. Then it shows `words.cursor` as the cursor moves
-  and `words.placed` when Enter places a point. As of 6c966a1, if draw is not the one that the state last
-  met, the drawing starts again, as sokkel-ui's does. The points drawn so far are set aside, and the cursor
-  goes back to the middle cell. The part does not ask for the crosshair pointer (no OSC 22). It is on the
-  video sheet.
+- sokkel-egui, as of 6bfea0d: built.
+  - PictureZones draws the zones over the app's picture in their tones with their names.
+  - The names are a list (with onSelect) with one Tab stop: the focused name, or the picked one, or the
+    first. The arrows move along the list and stop at the ends. Home and End go to the first and the last.
+    Enter or Space picks the zone or clears the pick.
+  - During a drawing, the layer is an application named by words.drawing. The arrows move a cursor, which
+    has a ring, by a hundredth of the picture (Shift, five), and its place is announced (words.cursor).
+    Enter places a point at the cursor and announces it (words.placed). On the zone's last point, Enter
+    finishes the zone. Escape cancels it. A polite live region makes these announcements.
+- sokkel-tui, as of 6c966a1: built. It follows its cells note (c28).
+  - Regions and lines are over the app's picture. They are stepped through cells in the box's across and
+    down and glyphs.json's line-rising and line-falling, in the tone's edge
+    (picture-zones.<tone>.rest.container). When picked, they are in the heavy box's across and down. A line
+    is dashed two cells of three.
+  - A region's fill is its tone's flat ground, rest.container at rest and selected.container when picked.
+    The fill is drawn only where no picture is drawn, and not in sixteen colors.
+  - Each name is a one-row chip above its first point, and no line crosses it.
+  - The picked zone has handles (one cell, status-dot on terminal). Tab reaches them, and an arrow moves
+    one to the next cell's middle or a hundredth. The larger step is five hundredths or the fifth cell's
+    middle. It is on Shift with an arrow where the terminal reports it, and on PageUp, PageDown, Home and
+    End. A press and a drag move a handle too.
+  - A zone is drawn point by point, with the hint and the ring round the layer. A press on the last point's
+    cell or Enter finishes it. Presses pick a zone. The keys follow proposal c107.
+  - With `selects` (`onSelect`), while nothing is drawn, the names are a list with one tab stop before the
+    handles. The stop is on the zone that the arrows last reached, else the picked one, else the first. The
+    arrows move along the zones in the given order and stop at the ends. Home and End go to the first and
+    the last. Enter or Space picks the zone or clears the pick.
+  - A focused name has focus-ring-start and focus-ring-end in the focus ring's flat color in the columns
+    beside its chip. Without color, the chip is in reverse video. A name that is not drawn, because there
+    is no room, has no focus mark. The status line shows `words.zones` and the zone's name.
+  - The drawing cursor is a cell in reverse video, in the middle cell at the start. An arrow moves it a
+    cell (five with Shift, or PageUp, PageDown, Home and End; a hundredth before the picture is drawn). It
+    stays inside the picture and goes to each point that a press adds. Enter places a point at its cell's
+    middle, and finishes on the last point's cell.
+  - The status line shows the hint's words at first. Then it shows `words.cursor` as the cursor moves and
+    `words.placed` when Enter places a point.
+  - As of 6c966a1, if draw is not the one that the state last met, the drawing starts again, as sokkel-ui's
+    does. The points drawn so far are set aside, and the cursor goes back to the middle cell.
+  - The part does not ask for the crosshair pointer (no OSC 22). It is on the video sheet.
 - sokkel-gpui, as of e224d77: built.
