@@ -152,7 +152,7 @@
         }
     },
     "states": {
-        "rest": {"means": "Empty, the toolbar shown: the placeholder, Send shut and faint."},
+        "rest": {"means": "Empty, the toolbar shown: the placeholder. Send is disabled, in muted-foreground."},
         "within": {
             "means": "Anything in the composer has focus, by any means: the box's edge ring.",
             "on": "any",
@@ -181,7 +181,7 @@
             "effect": {"piece": "action", "opacity": "disabled-opacity"}
         },
         "empty": {
-            "means": "Nothing written and no files held: Send and the chevron shut, faint, with no ground; Enter does nothing.",
+            "means": "There is no text and no file: Send and the chevron are disabled, in muted-foreground, with no ground. Enter does nothing.",
             "reached": "a text with nothing but spaces, and no files"
         },
         "over": {

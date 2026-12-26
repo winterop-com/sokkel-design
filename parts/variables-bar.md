@@ -41,7 +41,7 @@ Sources: sokkel-ui `packages/core/src/components/dashboard/VariablesBar.tsx` (`V
 
 ## In cells
 
-The part has no form in cells yet. It waits for sokkel-tui's proposal.
+The form in cells comes from sokkel-tui's proposal c123. See `renderers` in the JSON.
 
 ## Words
 

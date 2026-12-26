@@ -24,7 +24,7 @@ Sources: sokkel-ui `packages/core/src/components/MessageComposer.tsx` (`MessageC
 | row | 8 in and 6 under, 2 apart |
 | add | A 28 round button on `secondary`, a plus in `muted-foreground`; with `attach` it opens the file picker |
 | attachments | With `attach`, the files that wait to be sent, between the text and the row. The attachment list draws them at `xs`: a thumbnail or a file's mark, the name, the type and size, and a remove button. Files that are picked, pasted or dropped on the composer join them. When files are dragged over the composer, its edge has a ring, on `primary/5` |
-| send | 28 round. It is `primary` when there is text or a waiting file, and `faint` and disabled when empty. With a schedule, it is the left of a pair with the chevron, with a rule between them in `primary-foreground/25` |
+| send | 28 round. It is `primary` when there is text or a waiting file, and `muted-foreground` and disabled when empty. With a schedule, it is the left of a pair with the chevron, with a rule between them in `primary-foreground/25` |
 
 ## Options
 
