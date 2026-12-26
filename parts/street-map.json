@@ -11,11 +11,7 @@
         },
         "sokkel-egui": {"state": "missing", "as_of": "ed5558c", "note": "Deprecated: sokkel-egui gets no new parts."},
         "sokkel-tui": {"state": "missing", "as_of": "86b0984", "note": "Its maps stand on outlines."},
-        "sokkel-gpui": {
-            "state": "missing",
-            "as_of": "4adaab0",
-            "note": "Built in two rounds: the ground and the names of places, then the names of streets and the app's own streets; recorded built once both have landed."
-        }
+        "sokkel-gpui": {"state": "built", "as_of": "89a9acd"}
     },
     "summary": "A quiet ground of streets for a map, for zoom 10 to 17: water, green areas, roads by class, borders, the names of places and the names of streets along them. One fixed look made of the theme's card and foreground, light or dark, so what stands on the map is what is seen; there is no style language. It is drawn from vector tiles or from streets the app has itself.",
     "sources": {},
