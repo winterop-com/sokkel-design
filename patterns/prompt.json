@@ -13,7 +13,7 @@
         "sokkel-tui": {
             "state": "built",
             "as_of": "e4527df",
-            "note": "Rest, empty, invalid, busy and failed as specified, with the five words and the keys, a box sized to its content at every width, paste and the pointer. A secret is parts/secret-field, masked with its Show and Hide reveal a stop of its own after the input (Enter or Space on it turns it, Enter in the input submits), read only while busy."
+            "note": "Rest, empty, invalid, busy and failed are as specified, with the five words and the keys. It has a box with the size of its content at every width, paste and the pointer. A secret is parts/secret-field, masked, and read only while busy. Its Show and Hide reveal is a stop of its own after the input. Enter or Space on the reveal turns it, and Enter in the input submits."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },

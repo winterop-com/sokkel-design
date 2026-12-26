@@ -8,7 +8,7 @@
         "sokkel-egui": {
             "state": "built",
             "as_of": "ebf2a56",
-            "note": "ClipTimeline (4686236, c9d6add): tracks with the kind icon and toggles, the ruler with minor ticks, the knob and corner timecode, clips in kind colors with waveforms, moves, trims and snap with the card and landing, drops, zoom and fit, narrow headers and the keys."
+            "note": "ClipTimeline (4686236, c9d6add) has tracks with the kind icon and toggles, the ruler with minor ticks, the knob and the corner timecode. It has clips in kind colors with waveforms, moves, trims and snap with the card and landing, and drops. It also has zoom and fit, narrow headers and the keys."
         },
         "sokkel-tui": {
             "state": "built",

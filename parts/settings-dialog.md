@@ -1,13 +1,17 @@
 # Settings dialog
 
-An app's preferences as one large dialog over the page it was opened from, on its own route
-(principle 9). A head with the title and a close; the sections in a column under their group titles,
-with a search over every setting at its top; the shown section's rows beside it, scrolling on their
-own; and a footer with Reset to defaults for the shown section, a note that changes are kept as they
-are made, and Done. Below 768 it fills the screen and the column is a list of sections to go into,
-at the dialog's own line. It wears the box and the footer of [`parts/dialog`](dialog.md), and its
-reset asks through a ConfirmDialog. The structured spec is
-[`settings-dialog.json`](settings-dialog.json).
+An app's preferences as one large dialog over the page that it was opened from, on its own route
+(principle 9). It has:
+
+- a head with the title and a close
+- the sections in a column under their group titles, with a search over every setting at the top
+- the shown section's rows beside the column, which scroll on their own
+- a footer with Reset to defaults for the shown section, a note that changes are kept as they are made,
+  and Done.
+
+Below 768, the dialog fills the screen, and the column is a list of sections to go into, at the dialog's
+own line. It has the box and the footer of [`parts/dialog`](dialog.md), and its reset asks through a
+ConfirmDialog. The structured spec is [`settings-dialog.json`](settings-dialog.json).
 
 Sources: sokkel-ui `packages/core/src/components/SettingsDialog.tsx` (`SettingsDialog`,
 `SETTINGS_DIALOG_WORDS`, `phoneStart`, `resetScope`), `settings-parts.tsx` (`SettingsGroup`,
@@ -23,32 +27,32 @@ Sources: sokkel-ui `packages/core/src/components/SettingsDialog.tsx` (`SettingsD
 | Piece | What it is |
 |---|---|
 | box | parts/dialog's box with no padding: 896 by 704, at most the window less 32 across and 64 down |
-| head | 48 tall under a rule: the title, the close at its end; on a phone in a section, Back before the title |
-| column | 224 wide under a rule at its end, scrolling on its own: the search, then each group under its title, 16 apart |
-| search | Over every setting: it narrows the column to the sections with a match and the pane to the matching rows |
-| group title | Small and muted over its sections; a group may have none |
-| entry | A section: its icon and label, cut short. The shown one is marked. On a phone a finger tall with a chevron, none marked |
-| pane | The shown section, scrolling on its own: its heading, its lead, its rows, its foot; "No setting matches the search." when nothing is left |
-| row | One setting: its title, what it does under it, its control at the end while the row is 512 wide (else under its words), a note under both; rows ruled apart |
+| head | 48 tall with a rule along its foot: the title, and the close at its end; on a phone in a section, Back before the title |
+| column | 224 wide with a rule at its end. It scrolls on its own: the search, then each group under its title, 16 apart |
+| search | Over every setting. It narrows the column to the sections with a match, and the pane to the matching rows |
+| group title | Small and muted over its sections; a group can have none |
+| entry | A section: its icon and label, cut short. The shown one is marked. On a phone, it is a finger tall with a chevron, and none is marked |
+| pane | The shown section, which scrolls on its own: its heading, its lead, its rows, its foot. When nothing is left, it shows "No setting matches the search." |
+| row | One setting: its title, and what it does under the title. Its control is at the end while the row is 512 wide, else under its words. A note is under both. The rows have rules between them |
 | footer | parts/dialog's band: Reset to defaults, the note, Done |
-| reset | Reset to defaults, ghost, asking once more before it resets the shown section (or every setting with `resetScope="all"`); left out while the shown section says `reset: false` |
-| saved | The note: "Changes are saved as you make them", or the app's own, announced as a status |
-| done | Done, default, closing the dialog |
+| reset | Reset to defaults, ghost. It asks once more before it resets the shown section (or every setting with `resetScope="all"`). It is not shown while the shown section has `reset: false` |
+| saved | The note: "Changes are saved as you make them", or the app's own. A screen reader reads it as a status |
+| done | Done, default; it closes the dialog |
 
-**The search** keeps a setting that holds every word typed in its title, its description, its
-keywords, or its section's label or heading, so a search for a section's name keeps the whole
-section. A section or group left empty is dropped, and the first section left is shown when the
-chosen one has no match.
+**The search** keeps a setting that has every typed word in its title, its description, its keywords, or
+its section's label or heading. Thus a search for a section's name keeps the whole section. A section or
+group that is left empty is dropped. When the chosen section has no match, the first section left is
+shown.
 
 ## Options
 
-- `groups`: `[{ id, title?, sections: [{ id, label, icon?, heading?, lead?, foot?, settings, reset?
-  }] }]`, each setting `{ id, title, description?, note?, control, layout?, keywords? }`. Data, the
-  same on every target. A setting's words are data beside its control, so a renderer may take
-  them as data and find the rows a search keeps without drawing them (sokkel-egui's proposal f6).
+- `groups`: `[{ id, title?, sections: [{ id, label, icon?, heading?, lead?, foot?, settings, reset? }]
+  }]`, each setting `{ id, title, description?, note?, control, layout?, keywords? }`. This is data, the
+  same on every target. A setting's words are data beside its control. Thus a renderer can take them as
+  data and find the rows that a search keeps without drawing them (sokkel-egui's proposal f6).
 - `active` (the shown section), `search`, `phoneStart` (`list` by default, or `section`), `footer`
   (the app's note), `onReset` with `resetScope` (`section` by default, or `all`).
-- A section's `reset: false` leaves Reset to defaults out while it is shown.
+- A section's `reset: false` leaves out Reset to defaults while the section is shown.
 - A setting's `layout`: `auto` (default; at the end while the row is 512 wide, else below),
   `trailing` or `below`.
 
@@ -57,12 +61,12 @@ chosen one has no match.
 | | Value |
 |---|---|
 | box | 896 by 704, `radius-surface` |
-| head | 48, padded 16 across (8 at its start on a phone), 4 between its pieces; the title `text.detail-title`; the close `density.control-sm` square, a finger square below 768 |
+| head | 48, padded 16 across (8 at its start on a phone), with 4 between its pieces. The title is `text.detail-title`. The close is `density.control-sm` square, and a finger square below 768 |
 | column | 224 (the whole width on a phone), padded 12, 16 between the search and each group |
 | group title | 8 across, 4 under it, `text.badge` |
-| entry | 8 across, 6 down: 34 tall from 768; a finger tall below 768, where the column is a list; 10 between the icon (16) and the label; `radius-md`; `text.body`; 2 apart |
+| entry | 8 across, 6 down; 10 between the icon (16) and the label; `radius-md`; `text.body`; 2 apart. It is 34 tall from 768. Below 768, where the column is a list, it is a finger tall |
 | pane | 32 across (16 on a phone) and 20 down; the heading `text.detail-title`, 4 under it |
-| row | 16 down; 32 between the words and a trailing control; the title `text.action`, the description `text.body` 2 under it; a control below its words 12 under them; the note 8 under, padded 10 by 6, `radius-control`, `text.help` |
+| row | 16 down, with 32 between the words and a trailing control. The title is `text.action`, and the description is `text.body` 2 under it. A control below its words is 12 under them. The note is 8 under, padded 10 by 6, `radius-control`, `text.help` |
 | footer | parts/dialog's: 16 all round, 8 between its pieces, 65 tall at regular; the note `text.help` |
 
 ## States and tokens
@@ -73,17 +77,17 @@ chosen one has no match.
 | hover | entry: `hover` ground, `foreground` ink |
 | focus (keyboard) | entry: a 2px `ring` outline |
 | shown | entry: `secondary` ground, `foreground`, `text.action` |
-| searching | the column and the pane narrowed, as above |
+| searching | the column and the pane are narrowed, as above |
 | noReset | no Reset to defaults in the footer |
-| confirming | a ConfirmDialog over it ("Reset General to its defaults?", "Every setting in General goes back to its default.", a destructive Reset and Cancel); the settings dialog under it wears the nested shade |
-| phoneList | below 768: the column fills the screen; entries a finger tall with a `faint` chevron, the box's ink, none marked; a section's reset left out |
+| confirming | a ConfirmDialog over it ("Reset General to its defaults?", "Every setting in General goes back to its default.", a destructive Reset and Cancel). The settings dialog under it has the nested shade |
+| phoneList | below 768: the column fills the screen. The entries are a finger tall with a `faint` chevron, in the box's ink, and none is marked. A section's reset is left out |
 | phoneSection | below 768: the pane fills the screen, with Back in the head |
 
 ## Keyboard
 
-- Tab moves from the search through the entries, the pane and the footer, inside the dialog.
+- Tab moves from the search through the entries, the pane and the footer, and stays inside the dialog.
 - Enter or Space on an entry shows that section (on a phone, goes into it).
-- Escape closes the dialog: on `#/settings`, back to the page it was opened from.
+- Escape closes the dialog: on `#/settings`, it goes back to the page that the dialog was opened from.
 
 ## Words
 
@@ -97,41 +101,47 @@ section goes back to its default.", `resetConfirm` "Reset", `cancel` "Cancel", `
 
 ## The route
 
-`#/settings` draws the dialog over the page it was opened from; Back, Done, the close or Escape
-returns there. The shell owns the route (`patterns/shell`); in sokkel-ui `useOverlayRoute` draws it,
-and a renderer without routes (a native window, a terminal) holds the dialog as open state over
-the page, its own back stack returning to that page (principle 9, sokkel-egui's proposal f49).
+`#/settings` draws the dialog over the page that it was opened from. Back, Done, the close or Escape goes
+back there. The shell owns the route (`patterns/shell`), and in sokkel-ui `useOverlayRoute` draws it. A
+renderer without routes (a native window, a terminal) keeps the dialog as open state over the page. Its
+own back stack goes back to that page (principle 9, sokkel-egui's proposal f49).
 
 ## Renderer-specific
 
-- **sokkel-ui:** the app holds `open`, `active` and `search`. From 768 the search takes focus on
-  opening; on a phone the view in sight does, so no keyboard rises. The pane is keyed by the shown
-  section, so a new section starts at its top. A row's `auto` layout is a container query (`@lg`,
-  32rem). On a phone the footer pads its foot by the home indicator's inset. The sheet below 768 is
-  parts/dialog's (`SHEET`). `SettingsNavList` also draws the sections beside a settings page on
-  the rail's ground; that page is not this part.
+- **sokkel-ui:** The app keeps `open`, `active` and `search`. From 768, the search gets the focus when the
+  dialog opens. On a phone, the view in sight gets it, so no keyboard comes up. The pane is keyed by the
+  shown section, so a new section starts at its top. A row's `auto` layout is a container query (`@lg`,
+  32rem). On a phone, the footer pads its foot by the home indicator's inset. The sheet below 768 is
+  parts/dialog's (`SHEET`). `SettingsNavList` also draws the sections beside a settings page on the rail's
+  ground; that page is not this part.
 - **sokkel-egui:** `SettingsDialog::new(id, sections, &mut active).show(ctx, rows)` returns
-  `SettingsOutcome { close, reset }`, with `phone_start`, `reset_scope` and `search` (the app's own)
-  as options; `rows` draws a section with `setting_row` or `setting_row_found_by`. Unless the app
-  holds the search, the dialog holds it and clears it on closing. A section's rows are the app's
-  code, so while the search holds words the dialog learns which sections match by calling each
-  section's rows once more, unseen, counting the rows the search keeps (proposal f6).
-  `theme_settings` draws the appearance rows every app shares.
+  `SettingsOutcome { close, reset }`. Its options are `phone_start`, `reset_scope` and `search` (the app's
+  own). `rows` draws a section with `setting_row` or `setting_row_found_by`. If the app does not keep the
+  search, the dialog keeps it and clears it when it closes. A section's rows are the app's code. While the
+  search has words, the dialog must learn which sections match. Thus it calls each section's rows once
+  more, unseen, and counts the rows that the search keeps (proposal f6). `theme_settings` draws the
+  appearance rows that every app shares.
 
 ## Where sokkel-egui differs today
 
-As of d501ba6, built. Drawn: the 896 by 704 box held to the window, the head with its close (and
-Back) at density.control-sm, a finger on a phone, the column with search, group titles and entries
-(a focus ring, the foreground under the pointer), the pane with headings, a section's lead and foot,
-and rows (trailing from 512, else below; notes; rules between), the footer, and the phone list and
-section with Back (phone_start); the search narrows the column to the sections with a match and the
-pane to the shown section's matching rows, held by the dialog or by the app (proposal f6); Reset to
-defaults asks through a ConfirmDialog over a nested shade, for the shown section or every setting
-(reset_scope); every word the spec names. Settings is open state the app holds, not a route, and
-going back is the app's back stack (proposal f49).
+As of d501ba6, built. It draws the 896 by 704 box, limited to the window. The head has its close (and
+Back) at density.control-sm, a finger on a phone. The column has the search, group titles and entries (a
+focus ring, and the foreground under the pointer). The pane has headings, a section's lead and foot, and
+rows (trailing from 512, else below; notes; rules between). It also draws the footer, and the phone list
+and section with Back (phone_start).
+
+The search narrows the column to the sections with a match and the pane to the shown section's matching
+rows. The dialog or the app keeps the search (proposal f6). Reset to defaults asks through a ConfirmDialog
+over a nested shade, for the shown section or every setting (reset_scope). It has every word that the spec
+names. Settings is open state that the app keeps, not a route, and going back is the app's back stack
+(proposal f49).
+
+## Where sokkel-tui differs today
+
+As of 64f4b19: built.
 
 ## Where sokkel-gpui differs today
 
 As of e224d77: built.
 
-- Which section is open is the app's state; there is no route.
+- The app's state gives the section that is open; there is no route.
