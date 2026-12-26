@@ -108,7 +108,7 @@
             },
             "label": {
                 "width": "labelWidth's steps in columns by the rule: 24 (96 px) is 11 columns.",
-                "note": "In the help role and muted-foreground, cut with the ellipsis. Scrub underlines it (a plain underline: a dotted one at 60 percent has no cell form) and inks it foreground under the pointer. The hint is said in the status line."
+                "note": "In the help role and muted-foreground, cut with the ellipsis. Scrub underlines it with a plain underline, because a dotted one at 60 percent has no cell form. Under the pointer it is in foreground. The status line shows the hint."
             }
         },
         "glyphs": ["ellipsis"],
