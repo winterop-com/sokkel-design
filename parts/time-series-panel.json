@@ -51,7 +51,7 @@
         "x": {"type": "rows", "does": "The time of each value, written for a reader."},
         "series": {
             "type": "rows",
-            "does": "Each series: { name, values (a figure or null per time), color? (a color token), stack?, dashed? }. Keep the list the same object between renders."
+            "does": "Each series: { name, values (a figure or null per time), color? (a color token), stack?, dashed? }. Keep it stable between renders."
         },
         "fill": {
             "values": ["none", "gradient", "solid"],
@@ -235,7 +235,7 @@
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "The panel makes rows from its props and draws them with Chart and a kind (area, line or step), so it looks as the kind does (series.ts seriesSpec, legendItems). The frame is ChartFrame.",
+            "The panel makes rows from its props and draws them with Chart and a kind (area, line or step). Thus it looks as the kind does (series.ts seriesSpec, legendItems). The frame is ChartFrame.",
             "category, series and value name the data view's columns (usePanelFields in series.ts). Their defaults are written inline.",
             "ThresholdLegend's words are a private default object in ThresholdLegend.tsx (WORDS, ThresholdWords). A band's range writes its values with formatValue (en-US grouping) and the unit, or with the app's format.",
             "The threshold lines are on a series of their own that is not visible (markSeries), so they stay when a series is hidden in the legend."

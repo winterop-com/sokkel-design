@@ -13,7 +13,7 @@
         "sokkel-tui": {
             "state": "built",
             "as_of": "1b687af",
-            "note": "As proposal c15 reads it and its cells note says. The legend and the ruler each have a rule under them. The legend's entries wrap onto further rows (4 px between lines is no row), and the hint is at the end of their last row or on a row of its own. The ruler and the lanes are under all of the legend's rows. The runs are on the name's row, and the handle and its drag move by whole columns. Left and Right shift a snap. Shift with an arrow, where the terminal reports it, and PageDown and PageUp shift a tick's step (the cell rule). timeZone is an IANA name from the system's zone database (jiff), and the system's own zone when left out. A step of a day lands on the zone's midnight across a change of its clock."
+            "note": "As proposal c15 reads it and its cells note says. The legend and the ruler each have a rule under them. The legend's entries wrap onto further rows (4 px between lines is no row). The hint is at the end of their last row or on a row of its own. The ruler and the lanes are under all of the legend's rows. The runs are on the name's row, and the handle and its drag move by whole columns. Left and Right shift a snap. Shift with an arrow, where the terminal reports it, and PageDown and PageUp shift a tick's step (the cell rule). timeZone is an IANA name from the system's zone database (jiff), and the system's own zone when left out. A step of a day lands on the zone's midnight across a change of its clock."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
@@ -49,7 +49,7 @@
         "track": "The rest of the lane, at least laneMinHeight tall, with the grid lines, the now line and the runs. A press anywhere in the track of another lane selects that lane, as its name does.",
         "run": "A run at the time when it occurred: a mark at its start (4 wide) or a bar from its start to its end (at least 4). It is 16 tall, centered in the track, in the color of its state. Its title is its state and when it was (Nov 17, 14:00). A run after now is upcoming and is drawn hollow. A run fully outside the axis is not drawn.",
         "ghost": "During a drag, the place of each carried run before the drag: a dashed outline as large as a mark.",
-        "handle": "The upcoming runs of the selected lane as one thing to drag. It is drawn only while onShift is given and the selected lane has upcoming runs. It is a dashed primary box from the current time (or the first upcoming run) to handlePast past the last upcoming run, 4 in from the top and bottom of the track. It has a grip at its start. It is named words.upcoming and is a tab stop.",
+        "handle": "The upcoming runs of the selected lane as one thing to drag. It is drawn only while onShift is given and the selected lane has upcoming runs. It is a dashed primary box from the current time (or the first upcoming run) to handlePast past the last upcoming run. It is 4 in from the top and bottom of the track. It has a grip at its start. It is named words.upcoming and is a tab stop.",
         "grip": "The grip icon of the handle, 14, 2 in from its start, centered from top to bottom.",
         "card": "While a pointer drags the handle: words.by, which shows how far the runs move. It is on a card that follows the pointer, cardOffset right of and below it."
     },

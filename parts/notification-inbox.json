@@ -116,7 +116,7 @@
         "pieces": {
             "bell": {
                 "rows": 1,
-                "note": "parts/button, ghost, icon. While there are unread notices, the count is in its end pad (parts/count in the badge role, 99+ past 99), because a cell cannot put a badge over a glyph's corner."
+                "note": "parts/button, ghost, icon. While there are unread notices, the count is in its end pad (parts/count in the badge role, 99+ past 99). The reason is that a cell cannot put a badge over a glyph's corner."
             },
             "head": {
                 "rows": 1,

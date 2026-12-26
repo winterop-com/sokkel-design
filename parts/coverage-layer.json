@@ -122,7 +122,7 @@
         "sweep": {
             "rest": {
                 "ground": "muted-foreground/60",
-                "note": "The glow immediately behind the beam, in the token of the cone's tone. The leading edge is at 70, and lighter in the dark scheme."
+                "note": "The glow immediately behind the beam, in the token of the cone's tone. The leading edge is at 70, and mixed toward white in the dark scheme."
             }
         }
     },

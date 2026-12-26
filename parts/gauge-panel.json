@@ -35,7 +35,7 @@
         ]
     },
     "anatomy": {
-        "frame": "The dashboard panel's frame around it (parts/dashboard-panel), spanning span of the dashboard grid's columns. When the grid is narrower than 672 px (its @2xl container, 42rem), every span below full takes half the row, so a group of gauges stays in sight together. It has no data view, because a single figure has no rows to show. The frame's export, expand, menu, loading, failed and stale are its own.",
+        "frame": "The dashboard panel's frame around it (parts/dashboard-panel), spanning span of the dashboard grid's columns. When the grid is narrower than 672 px (its @2xl container, 42rem), every span below full takes half the row. Thus a group of gauges stays in sight together. It has no data view, because a single figure has no rows to show. The frame's export, expand, menu, loading, failed and stale are its own.",
         "dial": "The chart (parts/chart's gauge kind) in the body, 128 tall (112 below md) by default and as wide as the frame. It is an open arc from 215 degrees round to -35 (250 degrees, clockwise). Its center is at the middle across and 60 percent down the box. Its radius is ECharts' percentage of half the box's shorter side: the band's is 98 percent, the arc's 88.",
         "band": "The thresholds as a thin band 3 wide immediately outside the arc (radius 98 percent). Each step is in its color token from its value to the next step's, and the last step goes to max. Without thresholds, it is one band in the dial's color. It does not respond to the pointer.",
         "track": "The arc itself, 14 wide (radius 88 percent). Its whole sweep is in the chart's grid color (mix-oklab(border 65%, card), look.grid).",
