@@ -32,7 +32,7 @@
         ]
     },
     "anatomy": {
-        "container": "A group named by the label: a grid of as many equal columns as axes, 4 apart, filling its container's width. Below breakpoint-md the axes wrap (see breakpoints).",
+        "container": "A group that the label names. It is a grid of as many equal columns as axes, 4 apart, and fills its container's width. Below breakpoint-md the axes wrap (see breakpoints).",
         "tag": "Before each axis's field, as tall as it: a block 16 wide (28 below breakpoint-md) in the axis's color (axis-x, axis-y, axis-z, axis-w). Its start corners are rounded by radius-control. The axis's letter is centered in it, in text.2xs semibold in the code face, in on-fill. It is the axis's scrub handle: the cursor is a sideways arrow, and the page still scrolls up and down under a finger. It is hidden from a screen reader, which reads each field's own name.",
         "field": "The axis's number: a number field (parts/text-field's frame) drawn bare at the vector's size. Its start edge is squared and has no border against the tag. The label and the axis's word name it (Position X). For the first axis, its input's id is the vector's id. For the others it is the id with -y, -z or -w."
     },
@@ -145,20 +145,20 @@
     "cells": {
         "rows": 1,
         "gap": 1,
-        "width": "The width its container gives it, the axes sharing it a column apart (4 px).",
+        "width": "The width that its container gives it. The axes share it, a column apart (4 px).",
         "density": "Nothing changes: each axis is one row.",
         "pieces": {
             "container": {
                 "gap": 1,
-                "note": "Below 10 columns an axis (the tag and a six-figure number) the axes wrap as the phone's do: two side by side, three stacked, four two by two. 10 columns an axis is the wrap point, since a part in a terminal does not know the breakpoint."
+                "note": "Below 10 columns for each axis (the tag and a six-figure number), the axes wrap as on the phone: two side by side, three one under another, four two by two. The wrap point is 10 columns for each axis, because a part in a terminal does not know the breakpoint."
             },
             "tag": {
-                "width": "3 columns (16 px rounds to two, and one letter centers only in an odd width), at every width.",
-                "note": "The letter centered on its axis's ground. It is the axis's scrub handle, a step a column as parts/number-field's scrub; read only and disabled it does not scrub."
+                "width": "3 columns at every width (16 px rounds to two, but one letter centers only in an odd width).",
+                "note": "The letter is centered on its axis's ground. It is the axis's scrub handle, a step for each column, as parts/number-field's scrub. When the field is read only or disabled, it does not scrub."
             },
             "field": {
                 "rows": 1,
-                "note": "A bare parts/number-field with no start edge, as the web squares it against the tag. An emptied axis keeps its number and is written again once left."
+                "note": "A bare parts/number-field with no start edge, as the web squares it against the tag. An emptied axis keeps its number, which is written again when the reader leaves the field."
             }
         },
         "glyphs": ["edge-end"],
