@@ -81,6 +81,6 @@ character (proposal c51).
   a phone), value, defaultValue and onValueChange. When it is drawn over a SceneCanvas, it has the
   canvas's tool. It is one Tab stop: the focused tool, or else the pressed one. The arrows move the focus
   along it and wrap. Enter or Space picks.
-- sokkel-tui, as of 3c101e9: built. In the scene crate: three-column toggles down or across, with keys Q
+- sokkel-tui, as of e996bdf: built. In the scene crate: three-column toggles down or across, with keys Q
   W E R.
 - sokkel-gpui, as of e224d77: built.

@@ -91,8 +91,10 @@ Sources: sokkel-ui `packages/core/src/components/StatusWall.tsx`, `packages/core
   A tile is a button with selectable/selected or a link with href. Enter and Space press a button, but
   only Enter follows a link. fill and columns are status_wall_columns (sokkel-ui's statusWallColumns). A
   tile's detail_lines is detailLines, and the detail is cut with an ellipsis past them.
-- sokkel-tui, as of 1ede106: built. It follows proposal c15. The glow is under the head's rows, and the
+- sokkel-tui, as of e996bdf: built. It follows proposal c15. The glow is under the head's rows, and the
   series is one row of spark-levels. Unknown is a plain box in border-strong (no dashed side). The flag
   is an outline chip. The down pulse is drawn still (principle 21). A short row keeps its empty places.
   fill shares the row among the given tiles. columns puts a cap on a row, with fewer where it is narrow.
+  detailLines shows the detail on up to that many rows, and the last is cut with the ellipsis
+  (StatusTile::detail_lines, height_at).
 - sokkel-gpui, as of e224d77: built.

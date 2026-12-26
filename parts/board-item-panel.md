@@ -63,9 +63,8 @@ Checklist done.
 
 As of 8aa9603, built. BoardItemPanel follows sokkel-ui's. It stands on the side panel's sidebar and has
 no ground of its own. Its head (PaneHeader at PaneHeaderSize::Lg) is padded 16 across and 12 down, and is
-at least density.panel-head tall, with a 1 rule in border under it.
-The head has these pieces in a
-column, 8 apart:
+at least density.panel-head tall, with a 1 rule in border under it. The head has these
+pieces in a column, 8 apart:
 
 - the code in the code face at text.xs in muted-foreground, cut with an ellipsis
 - the title in the detail-title role in section-head-ink, wrapping
@@ -101,3 +100,13 @@ disabled-opacity once, Tab does not reach it, and the cursor is not-allowed.
 
 Every word is a field of BoardItemPanelWords (description, fields, activity, checklist) and
 BoardChecklistWords (title a closure of done and total, progress). Nothing differs.
+
+## Where sokkel-tui differs today
+
+As of f137bfe: built. It follows proposal c13. The sections are as parts/detail-pane's, and the bar is one row
+of rule-heavy. When read only, the box is in faint and the words are in muted-foreground, because the step's
+faded.readOnly has no colors.
+
+## Where sokkel-gpui differs today
+
+As of e224d77: built.

@@ -102,11 +102,15 @@ As of 1c0e458: built.
 
 ## Where sokkel-egui differs today
 
-Built as of 9bb6d83. It has loading, refused, missing, not answering, a part refused and empty, framed or
+Partial as of 9bb6d83. It has loading, refused, missing, not answering, a part refused and empty, framed or
 not, in both tones. It has the diagnostic with code chips, the problems with a hanging indent, Try again
 with its arrow, and words. The mark is at 10. `headingLevel` is an AccessKit heading level
 (`heading_level(PageStateHeading::H1)` or `H2`). Loading is announced politely, and a failure is
 announced as an alert (a status in the warning tone). `line` is not built.
+
+## Where sokkel-tui differs today
+
+As of 64f4b19: partial.
 
 ## Where sokkel-gpui differs today
 

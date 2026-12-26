@@ -57,6 +57,9 @@ space's word (proposal c51).
 
 ## Where each renderer stands
 
-- sokkel-egui: As of 512295a: there is no such part.
-- sokkel-tui, as of 3c101e9: built. It is a World or Local button, in the scene crate.
+- sokkel-egui, as of f2f85ae: built. TransformSpace is in the add-on crate sokkel-egui-scene. It is one
+  toggle with the globe and World, or the box and Local (pressed, muted). A click, Enter or Space changes
+  it, and its tooltip names it. It has the sm and md sizes, value, defaultValue and onValueChange. When it
+  is drawn over a SceneCanvas, it has the canvas's space.
+- sokkel-tui, as of e996bdf: built. It is a World or Local button, in the scene crate.
 - sokkel-gpui, as of e224d77: built.

@@ -12,7 +12,7 @@ Sources: sokkel-ui `packages/core/src/components/DescriptionList.tsx (Descriptio
 |---|---|
 | list | The pairs: text.sm on 20 lines (sm: text.xs on 16), with the rows 8 apart (sm: 4). |
 | term | A fact's term: text.xs in muted-foreground. Side by side, it is in the list's term column, as wide as termWidth. Beside its value (side by side and in a row), it is on the xs line (16), with its baseline on the value's. Thus the row keeps the list's line. |
-| value | A fact's value in the list's text. It is in the code face where the fact says code, and in tabular figures where it says numeric. It wraps at any point where it must. A value that is not given is a dash in faint. |
+| value | A fact's value in the list's text. It is in the code face where the fact says code, and in tabular figures where it says numeric. It wraps at any point where it must. A value that is not given is a dash in muted-foreground. |
 | wide | A wide fact has the list's full width. Side by side, its value goes under its term. In a two-column stacked list, it spans both columns. |
 
 ## Options
@@ -35,7 +35,7 @@ Sources: sokkel-ui `packages/core/src/components/DescriptionList.tsx (Descriptio
 ## States and tokens
 
 - rest: The facts as drawn.
-- missing: A fact with no value: a dash in faint.
+- missing: A fact with no value: a dash in muted-foreground.
 - term at rest: ink `muted-foreground`, text `text.xs`.
 - value at rest: text `text.sm`.
 - value at missing: ink `muted-foreground`.

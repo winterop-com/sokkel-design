@@ -50,7 +50,8 @@ None: every word is the app's.
 
 ## Where each renderer stands
 
-- sokkel-egui: As of fc9d27e: There is no kind on the badge (its paints are on Chip as ChipTone::Kind). There is no ghost or link hover. It is never drawn as a link. There is no icon after the words. The six variants and their sizes match.
+- sokkel-egui, as of cb26531: built. It is drawn from the spec: kind, the trailing icon, links with focus
+  and a hover wash, and the ghost and link hovers.
 - sokkel-tui, as of f137bfe: built. It follows proposal c11: one row, with the edge in the pad cells, and
   a link badge is a tab stop. kindOf is a 32-bit FNV-1a hash of the name modulo six (blue, green, jade,
   pink, teal, violet). The spec does not name this hash.

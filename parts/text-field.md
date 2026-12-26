@@ -92,8 +92,8 @@ The other pieces have these paints:
 
 - the label: `text.label` (15/20/500) in the ink around it
 - the star: `critical-ink`
-- the required word, the hint, the help and the fallback: `text.help` (13/20/400), the hint in
-  `muted-foreground` and the others in `muted-foreground`
+- the required word, the hint, the help and the fallback: `text.help` (13/20/400) in
+  `muted-foreground`
 - a `keyHint`: the code face in `muted-foreground`
 - the description: `text.body` in `muted-foreground`.
 
@@ -147,8 +147,8 @@ issue mark is at its end, and its label names it in the status line (proposal c4
 
 ## Where the renderers differ from the spec today
 
-sokkel-egui, as of ef28444: built, and compared side by side with sokkel-ui's stories in light and dark.
-Nothing differs except `onSubmit` on a text area, which it does not have. TextField is over Field, the
+sokkel-egui, as of ef28444: partial. It was compared side by side with sokkel-ui's stories in light and
+dark. Nothing differs except `onSubmit` on a text area, which it does not have. TextField is over Field, the
 frame that every field shares:
 
 - **Label row.** The label is in the code face with mono_label. Required has the star, which a screen
@@ -190,9 +190,16 @@ are built as of 1c0e458. Nothing is left.
 
 ## Where sokkel-tui differs today
 
-Built as of 248f24e: the frame, the issue mark and its popover, multiline, `inRow`, busy and read only.
-The spinner of busy is in `text-field.base.rest.spinner`, and Enter and Escape call nothing until it is
-done. A masked control is parts/secret-field's. `onSubmit` on a text area is not built.
+Partial as of e996bdf. It has the frame, the issue mark and its popover, multiline, `inRow`, busy and
+read only. The spinner of busy is in `text-field.base.rest.spinner`, and Enter and Escape call nothing
+until it is done. A masked control is parts/secret-field's. `onSubmit` on a text area is not built.
+
+It was compared side by side with sokkel-ui's text field stories. These are built too:
+
+- **issuePlacement below.** Each issue is a line under the control in its tone's ink, with its detail and
+  actions under it, and no mark.
+- **reason.** The field is disabled, with the words of the reason under the label. It is still a stop
+  that shows them in the status line, with the ring beside the control.
 
 ## Where sokkel-gpui differs today
 

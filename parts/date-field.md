@@ -111,6 +111,12 @@ As of ff63c38, built. DateField is over the typed field (entry.rs).
 
 The calendar draws on the frame in which it opens, with no spinner (proposal f23).
 
+## Where sokkel-tui differs today
+
+As of f137bfe: built. It follows proposal c12. The pick button is chevron-down (no calendar icon), and Down
+opens the calendar. A disabled day is in faint. The month and weekday names are sokkel-tui's words, which
+the spec does not have.
+
 ## Where sokkel-gpui differs today
 
 As of e224d77: built.

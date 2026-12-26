@@ -48,7 +48,7 @@ Sources: sokkel-ui `packages/maps/src/LinkLayer.tsx`, `packages/maps/src/geodesy
 
 ## Where each renderer stands
 
-- sokkel-egui, as of d22cf9d: built. LinkLayer follows sokkel-ui's. It is a MapLayer given to
+- sokkel-egui, as of 4b5ff68: built. LinkLayer follows sokkel-ui's. It is a MapLayer given to
   MapView::show_with. Each MapLink { id, from, to, tone, path, dashed, measure, rate } is along the great
   circle (in steps of at most 50 km, at most 64) or straight on the map (LinkPath). It is width 1.5 in
   its MapTone's token, round-capped, over a casing 2.5 wider in card/80. Dashed is 3 on 2 line widths.

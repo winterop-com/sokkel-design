@@ -198,13 +198,3 @@ section comes from sokkel-tui's proposal, section c31 (open questions, C31).
   chip's words. A value's format is FilterBarWords' number and date, not a per-field format. The track
   roster's bar has it.
 - sokkel-gpui, as of e224d77: built.
-
-## Where the renderers differ today
-
-- sokkel-tui, set fields only, no search: As of 08d710e, it has only set fields, and no text, number or
-  date editor. There is no search row over more than eight fields or values (Up, Down and a typed letter
-  reach a row). The spec: anatomy.editor; cells.pieces.editor and search.
-- sokkel-tui, Add and Clear all: As of 08d710e, both are in the ghost button's own ink, not
-  muted-foreground. Filter has no list-filter (glyphs.json had none). Each wraps on its own, so Clear all
-  may start a row alone. The spec: cells.pieces.add and clear: filter-bar.base.<state>.add and clear;
-  list-filter before words.add; one piece for the flow.

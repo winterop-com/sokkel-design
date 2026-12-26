@@ -78,6 +78,6 @@ off, the title is in its off ink and the body's inks are in `faint`, because a c
 ## Where each renderer stands
 
 - sokkel-egui, as of 9bd58c9: built. ComponentSection draws the header with its fold. The chevron turns from right to down over motion-fast. It also draws the enabled box, the icon, the title, the more-actions menu and the rule under the section. The body is faded while the component is off.
-- sokkel-tui, as of fb4d3f3: built. ComponentSection has the chevron, enabled box, icon, title, more
+- sokkel-tui, as of e996bdf: built. ComponentSection has the chevron, enabled box, icon, title, more
   menu, fold, body and rule. The off state is dimmed to faint.
 - sokkel-gpui, as of e224d77: built.
