@@ -1,6 +1,6 @@
 # Title slide
 
-A deck's opening slide: a kicker, a headline half again as large as the display size, and a muted subtitle under it, stacked at the stage's start and centered from top to bottom. The structured spec is [`title-slide.json`](title-slide.json).
+A deck's opening slide. It has a kicker, a headline one and a half times the display size, and a muted subtitle under it. They are stacked at the stage's start and centered from top to bottom. The structured spec is [`title-slide.json`](title-slide.json).
 
 Sources: sokkel-ui `packages/presentation/src/TitleSlide.tsx`, `packages/presentation/src/slide-look.ts`.
 
@@ -8,10 +8,10 @@ Sources: sokkel-ui `packages/presentation/src/TitleSlide.tsx`, `packages/present
 
 | Piece | What it is |
 |---|---|
-| container | The slide, filling the stage, padded 48 on every side, on the terminal ground. Its lines stacked 16 apart and centered from top to bottom. |
-| kicker | The small line over the headline, the app's: a kicker part, in the accent, in capitals. |
-| headline | The title, the app's: 1.5 × text.display (72) at 600, leading tight, balanced, in terminal-foreground. |
-| subtitle | Under it, the app's: text.page (24) in terminal-muted, at most four fifths of the slide wide. |
+| container | The slide, which fills the stage, padded 48 on every side, on the terminal ground. Its lines are stacked 16 apart and centered from top to bottom. |
+| kicker | The small line over the headline, which the app gives: a kicker part, in the accent, in capitals. |
+| headline | The title, which the app gives: 1.5 × text.display (72) at 600, leading tight, balanced, in terminal-foreground. |
+| subtitle | Under it, a line that the app gives: text.page (24) in terminal-muted, at most four fifths of the slide wide. |
 
 ## Options
 
@@ -25,24 +25,25 @@ Sources: sokkel-ui `packages/presentation/src/TitleSlide.tsx`, `packages/present
 
 ## Words
 
-None of its own: its lines are the app's.
+None of its own: the app gives its lines.
 
 ## In cells
 
-On parts/slide's stage and canvas: the kicker, the title in the page title's role (bold) balanced
-over the frame, the subtitle plain wrapped to four fifths of it, 16 px apart and centered from top
-to bottom (sokkel-tui's proposal c109).
+On parts/slide's stage and canvas: the kicker, the title, then the subtitle, 16 px apart and
+centered from top to bottom. The title is in the page title's role (bold), balanced over the
+frame. The subtitle is plain and wraps to four fifths of the frame (sokkel-tui's proposal c109).
 
 ## Where each renderer stands
 
 - sokkel-ui: built.
-- sokkel-egui, as of 62cce70: built. TitleSlide::new(headline) with kicker and subtitle: the kicker,
-  the headline at 1.5 × text.display (72) at 600 with leading 1.25, balanced, and the subtitle at
-  text.page in terminal-muted at most four fifths wide, 16 apart, set from the start edge and
-  centered down the slide, at the canvas's scale. A screen reader reads the kicker, the headline (a
-  heading at level 2) and the subtitle in that order, inside the stage's group.
-- sokkel-tui, as of 6c966a1: built. As its cells note reads it (c109): TitleSlide, the kicker, the
-  title bold in title-slide.base.rest.headline balanced over the frame, the subtitle plain in
-  title-slide.base.rest.subtitle wrapped to four fifths of it, from the frame's start, 16 px apart
-  and centered from top to bottom, on the stage's canvas.
+- sokkel-egui, as of 62cce70: built. TitleSlide::new(headline) has kicker and subtitle. The headline
+  is at 1.5 × text.display (72) at 600 with leading 1.25, balanced. The subtitle is at text.page in
+  terminal-muted at most four fifths wide. The kicker, the headline and the subtitle are 16 apart,
+  set from the start edge and centered down the slide, at the canvas's scale. A screen reader reads
+  the kicker, the headline (a heading at level 2) and the subtitle in that order, inside the stage's
+  group.
+- sokkel-tui, as of 6c966a1: built. It follows its cells note (c109). TitleSlide has the kicker,
+  then the title, bold in title-slide.base.rest.headline and balanced over the frame. The subtitle
+  is plain in title-slide.base.rest.subtitle and wraps to four fifths of the frame. The lines are
+  from the frame's start, 16 px apart and centered from top to bottom, on the stage's canvas.
 - sokkel-gpui, as of e224d77: built.

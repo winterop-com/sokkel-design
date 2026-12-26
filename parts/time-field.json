@@ -8,12 +8,12 @@
         "sokkel-egui": {
             "state": "built",
             "as_of": "ff63c38",
-            "note": "TimeField over the typed field (entry.rs): hh:mm on the 24-hour clock, or the 12-hour clock with the words' periods (twelve_hour), and seconds; 930, 9.30 and 9:30 pm read, and what reads written on the field's clock once the field is left; zone written after the input; min and max, a time outside them kept and said with the action that puts the bound in, the list offering none beyond them; the clear button and the pick button control-xs square, 4 apart; the list lined up with the frame's start, 128 wide, padded 6, its times 32 tall in text.sm 2 apart, the chosen one on secondary at 450, at most 256 tall, opening on the chosen time or the first after it; the field's own issue answered each frame in TimeFieldResponse (proposal f20); required with the star or the word, hint, description, help, fallback, error and issues with the issue mark or issues below, issue_open held from outside; mono, read_only, enabled, reason, open held from outside; Alt+ArrowDown opening the list, and its keys taken by the field while the focus stays on the input or the pick button (proposal f22)."
+            "note": "TimeField is over the typed field (entry.rs): hh:mm on the 24-hour clock, or the 12-hour clock with the words' periods (twelve_hour), and seconds. 930, 9.30 and 9:30 pm read. When the user leaves the field, a time that reads is written on the field's clock. zone is written after the input. With min and max, a time outside them is kept, and the field shows the issue with the action that puts the bound in. The list offers no time beyond them. The clear button and the pick button are control-xs square, 4 apart. The list is aligned with the frame's start, 128 wide, padded 6 and at most 256 tall. Its times are 32 tall in text.sm, 2 apart, with the chosen one on secondary at 450. The list opens on the chosen time or the first after it. TimeFieldResponse gives the field's own issue in each frame (proposal f20). It has required with the star or the word, hint, description, help, fallback, and error and issues with the issue mark or issues below. The app can hold issue_open and open from outside. It also has mono, read_only, enabled and reason. Alt+ArrowDown opens the list. The field takes the list's keys while the focus stays on the input or the pick button (proposal f22)."
         },
         "sokkel-tui": {
             "state": "built",
             "as_of": "f137bfe",
-            "note": "As its cells note says, the zone a column before the buttons; Down opens the list (c12)."
+            "note": "As its cells note gives it, with the zone a column before the buttons. Down opens the list (c12)."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
@@ -88,7 +88,7 @@
         "disabled": {"type": "boolean", "default": false, "does": "Cannot be used: faded, no buttons."},
         "reason": {
             "type": "text",
-            "does": "Why it cannot be used now, in the app's words: the field is shut as disabled, yet stays in the tab order as one group named by its label, and says the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.",
+            "does": "Why it cannot be used now, in the app's words. The field is disabled, but stays in the tab order as one group named by its label. It shows the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.",
             "sokkel-ui": "reason, on Field and every field built on it"
         },
         "readOnly": {
@@ -107,7 +107,7 @@
         "issuePlacement": {
             "values": ["mark", "below"],
             "default": "mark",
-            "does": "Where the issues are said: mark, the issue mark at the control's end with its popover, so a form never changes height; below, each issue a line under the control, its icon and text in the tone's ink (critical-ink, warning-ink) at text.help, its detail and actions after it, for a narrow place where the mark has no room."
+            "does": "Where the issues show. With mark, the issue mark is at the control's end with its popover, so a form never changes height. With below, each issue is a line under the control, for a narrow place where the mark has no room. Its icon and text are in the tone's ink (critical-ink, warning-ink) at text.help, with its detail and actions after it."
         },
         "onIssueChange": {
             "type": "callback",

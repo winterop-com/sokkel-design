@@ -8,16 +8,16 @@
         "sokkel-egui": {
             "state": "built",
             "as_of": "586f905",
-            "note": "CodeReadout: a column, the label (text.xs in muted-foreground, or the label's text in foreground as a tile) wrapping with words.expired after it at 450, the copy button at the label row's end (an xs IconButton, Copy then Check, words.copy then words.copied for 1.5 s), the code in the code face spaced widest in tabular figures at text.statistic (text.statistic-hero at lg), 4 more above it in a tile, in groups of group half a character apart wrapping between them, said one character at a time; the note (text.xs, the help text in a tile) in muted-foreground; expired faint without the copy button; copy(false); Tile on card with a border-strong edge, radius-surface, padded 16."
+            "note": "CodeReadout is a column. The label (text.xs in muted-foreground, or the label's text in foreground as a tile) wraps, with words.expired after it at 450. The copy button is at the label row's end (an xs IconButton, Copy then Check, words.copy then words.copied for 1.5 s). The code is in the code face, spaced widest, in tabular figures at text.statistic (text.statistic-hero at lg), with 4 more above it in a tile. It is in groups of group, half a character apart, and wraps between them. A screen reader reads it one character at a time. The note (text.xs, the help text in a tile) is in muted-foreground. An expired code is faint, without the copy button. It has copy(false). Tile is on card with a border-strong edge, radius-surface, padded 16."
         },
         "sokkel-tui": {
             "state": "built",
             "as_of": "fe1be36",
-            "note": "As its cells note reads it (c70): a column with no blank rows, the label row with words.expired and the copy button, the code in the statistic role (lg drawn as md, a cell having one size) with groups a column apart and wrapping between them, the note; the tile in border-strong on card; the copy button the one stop, Enter or Space handing the app the code, the status line saying words.copy, then words.copied. Its copy glyph is glyphs.json's copy."
+            "note": "It follows its cells note (c70). It is a column with no blank rows. The label row has words.expired and the copy button. The code is in the statistic role (lg is drawn as md, because a cell has one size). Its groups are a column apart, and it wraps between them. Then comes the note. The tile is in border-strong on card. The copy button is the one stop. Enter or Space gives the app the code, and the status line shows words.copy, then words.copied. Its copy glyph is glyphs.json's copy."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
-    "summary": "A short code shown to be read out or typed by hand elsewhere, such as a pairing or a pickup code: large in the code face, its characters spaced and, with group, set in groups, its label over it, a button that copies it at the label's end, and a note under it. A screen reader hears it one character at a time. expired draws a code that no longer works quiet, without the copy button, and says so beside the label.",
+    "summary": "A short code that a person reads out or types by hand elsewhere, such as a pairing or a pickup code. It is large, in the code face, with its characters spaced and, with group, set in groups. Its label is over it, a button that copies it is at the label's end, and a note is under it. A screen reader reads it one character at a time. expired draws a code that no longer works quiet, without the copy button, and shows the word for this beside the label.",
     "sources": {
         "sokkel-ui": [
             "packages/core/src/components/CodeReadout.tsx",

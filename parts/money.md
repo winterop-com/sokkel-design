@@ -1,10 +1,10 @@
 # Money
 
-A sum of money given in whole minor units of its currency, written in the locale with the currency's
-decimals and its symbol or code, a negative sum with the minus sign (U+2212), in tabular figures on
-one line, so a column of sums lines up: a stat's value, a table's cell, a row's aside. With `was`,
-the sum it replaces stands before it struck through, as a price lowered from 90 to 72. The structured
-spec is [`money.json`](money.json).
+A sum of money, given in whole minor units of its currency. It is written in the locale, with the
+currency's decimals and its symbol or code. A negative sum has the minus sign (U+2212). The sum is in
+tabular figures on one line, so a column of sums is aligned: a stat's value, a table's cell, a row's
+aside. With `was`, the sum that it replaces is before it, struck through, as for a price lowered from
+90 to 72. The structured spec is [`money.json`](money.json).
 
 Sources: sokkel-ui `packages/core/src/components/Money.tsx`, `packages/core/src/lib/money.ts`.
 
@@ -12,37 +12,46 @@ Sources: sokkel-ui `packages/core/src/components/Money.tsx`, `packages/core/src/
 
 | Piece | What it is |
 |---|---|
-| sum | The sum as the locale writes it with the currency: `$72.50` and `−$15.00` in en-US, `72,50 kr` in nb-NO, `¥1,250`; tabular figures, never broken across lines, in the ink and text of what holds it (Where a sum stands). |
-| former | With `was`: the sum it replaces, before the sum and 6 apart, struck through in muted-foreground; the sum after it is then in foreground, even in a muted aside. A screen reader hears `words.was` instead of the two figures. |
+| sum | The sum as the locale writes it with the currency: `$72.50` and `−$15.00` in en-US, `72,50 kr` in nb-NO, `¥1,250`. It has tabular figures and never breaks across lines. It has the ink and text of the part that it is in (Where a sum stands). |
+| former | With `was`: the sum that it replaces, before the sum and 6 apart, struck through in muted-foreground. The sum after it is then in foreground, even in a muted aside. A screen reader reads `words.was` in place of the two figures. |
 
 ## Where a sum stands
 
-As sokkel-ui draws it: in running text and a table's cell the sum inherits the ink and text; a
-choice-list row's aside writes it in `muted-foreground` at the row's `text.sm`; line items at
-`text.sm`, a credit (below zero) in `good-ink` and the total at 600; a money-choice-field's choices
-as trimmed labels; a money-field in the field's own text. A renderer that hands a widget no ink or
-text from what holds it takes them as options, and each of these holders gives the sum its own
-(sokkel-egui's proposal f8).
+As sokkel-ui draws it:
+
+- In running text and a table's cell, the sum inherits the ink and text.
+- A choice-list row's aside writes it in `muted-foreground` at the row's `text.sm`.
+- Line items write it at `text.sm`, with a credit (below zero) in `good-ink` and the total at
+  600.
+- A money-choice-field's choices write it as trimmed labels.
+- A money-field writes it in the field's own text.
+
+In some renderers, a widget does not get the ink or text of the part that it is in. Such a renderer
+takes them as options, and each of these parts gives the sum its own (sokkel-egui's proposal f8).
 
 ## Locale data
 
-The contract carries no locale data: it names a currency by its ISO 4217 code and its minor units
-by ISO 4217's exponent, and each renderer writes the sum with its own locale library
-(`Intl.NumberFormat` on the web, CLDR data a native renderer carries), so marks, spacing and symbols
-are each locale library's. A locale a renderer does not hold is written as en-US, a currency it does
-not know as its code with two decimals unless `exponent` says, and a currency's name it does not
-hold in the locale as its code (sokkel-egui's proposal f7, sokkel-tui's c64).
+The contract has no locale data. It names a currency by its ISO 4217 code and its minor units by ISO
+4217's exponent. Each renderer writes the sum with its own locale library (`Intl.NumberFormat` on
+the web, CLDR data that a native renderer has). Thus marks, spacing and symbols come from each
+locale library.
+
+- If a renderer does not have a locale, it writes the sum as en-US.
+- If a renderer does not know a currency, it writes its code, with two decimals unless
+  `exponent` says otherwise.
+- If a renderer does not have a currency's name in the locale, it writes its code (sokkel-egui's
+  proposal f7, sokkel-tui's c64).
 
 ## Options
 
 - `value`: The sum in whole minor units (7250 is 72.50 NOK).
 - `currency`: An ISO 4217 code.
-- `was`: The sum this one replaces, in the same minor units.
-- `exponent`: The digits after the decimal mark; the currency's own from ISO 4217 when left out (2 for NOK, 0 for JPY, 3 for KWD).
+- `was`: The sum that this one replaces, in the same minor units.
+- `exponent`: The digits after the decimal mark. When left out, it is the currency's own from ISO 4217 (2 for NOK, 0 for JPY, 3 for KWD).
 - `display` (`symbol`, `narrowSymbol`, `code`, `name`, `none`; `symbol` by default): How the currency is named.
-- `sign` (`auto`, `always`, `exceptZero`; `auto` by default): When the sum carries a sign; `always` writes a change, `+$4.00`.
-- `trim`: A whole sum without its decimals, `50 kr` rather than `50,00 kr`.
-- `locale`: The locale; the app's when left out.
+- `sign` (`auto`, `always`, `exceptZero`; `auto` by default): When the sum has a sign. `always` writes a change, `+$4.00`.
+- `trim`: Writes a whole sum without its decimals, `50 kr` and not `50,00 kr`.
+- `locale`: The locale. When left out, it is the app's.
 
 ## Words
 
@@ -50,31 +59,36 @@ hold in the locale as its code (sokkel-egui's proposal f7, sokkel-tui's c64).
 
 ## In cells
 
-One row, never wrapped: the former, a column (6 px), then the sum. The former is struck through (the
-terminal's crossed-out attribute, which the ASCII set and no color keep) in `muted-foreground`, the
-sum after it in `foreground`; at rest the sum takes the ink of what holds it. Where the room is
-narrower than both the former is left out, and narrower than the sum the sum is cut at its end with
-the ellipsis. In the ASCII set the minus sign is a hyphen, a no-break space a space, and a mark that
-is not ASCII (`€`, `£`, `¥`) is written as the currency's code (`EUR 72.50`). A terminal has no
-`Intl` and writes sums from locale data of its own, as Locale data leaves to each renderer
-(sokkel-tui's proposal c64).
+One row, never wrapped: the former, a column (6 px), then the sum. The former is struck through in
+`muted-foreground`, and the sum after it is in `foreground`. The strike is the terminal's
+crossed-out attribute, which the ASCII set and no color keep. At rest, the sum takes the ink of the
+part that it is in.
+
+If there is no room for both, the former is left out. If there is no room for the sum, it is cut at
+its end with the ellipsis. In the ASCII set, the minus sign is a hyphen and a no-break space is a
+space. A mark that is not ASCII (`€`, `£`, `¥`) is written as the currency's code (`EUR 72.50`).
+
+A terminal has no `Intl`. It writes sums from locale data of its own, as Locale data leaves to each
+renderer (sokkel-tui's proposal c64).
 
 ## Where each renderer stands
 
-- sokkel-ui: built. The sums are written by `formatMoney` in `lib/money` on `Intl.NumberFormat`.
-- sokkel-egui, as of 586f905: built. Money: value, was (the former struck through in
-  muted-foreground 6 before the sum, the sum then in foreground, words.was to a screen reader),
-  exponent, display, sign, trim and locale, in tabular figures on one line. Sums are written by
-  MoneyFormat from CLDR data egui carries, having no Intl (proposal f7, the question sokkel-tui's
-  c64 raised too): en-US (the default), en-GB, nb-NO (nb, no and nn too), sv-SE, da-DK, de-DE, fr-FR
-  and ja-JP, another tag written as en-US; sixteen currencies' exponents, symbols and English names,
-  another code written as its code with two decimals unless exponent says, a name in a locale other
-  than English as the code. The ink and text of what holds it are options (role, weight, ink: the
-  Ui's text color and text.sm unless given), and the parts that hold a sum give theirs, a list row's
-  aside (RowAside::Money) the help text in muted-foreground (proposal f8).
-- sokkel-tui, as of d7c4a6c: built. As its cells note reads it (c64): one row, the former struck
-  through before the sum and left out first where the room is short, the sum cut at its end; the
-  ASCII forms. A terminal has no Intl: its locale data is its own, en-US (the default), en-GB,
-  nb-NO, sv-SE, da-DK, de-DE and fr-FR, another tag read as en-US; only English writes the
-  currencies' names, another locale naming a currency by its code.
+- sokkel-ui: built. `formatMoney` in `lib/money` writes the sums on `Intl.NumberFormat`.
+- sokkel-egui, as of 586f905: built. Money has value, was, exponent, display, sign, trim and locale,
+  in tabular figures on one line. With was, the former is struck through in muted-foreground 6
+  before the sum, and the sum is then in foreground. A screen reader reads words.was. egui has no
+  Intl, so MoneyFormat writes the sums from CLDR data that egui has (proposal f7, the question that
+  sokkel-tui's c64 raised too). The locales are en-US (the default), en-GB, nb-NO (nb, no and nn
+  too), sv-SE, da-DK, de-DE, fr-FR and ja-JP. Another tag is written as en-US. It has sixteen
+  currencies' exponents, symbols and English names. Another code is written as its code with two
+  decimals unless exponent says otherwise. In a locale other than English, a name is written as the
+  code. The ink and text of the part that the sum is in are options (role, weight, ink: the Ui's
+  text color and text.sm unless given). The parts that have a sum give theirs. A list row's aside
+  (RowAside::Money) gives the help text in muted-foreground (proposal f8).
+- sokkel-tui, as of d7c4a6c: built. It follows its cells note (c64). It is one row, with the
+  former struck through before the sum. If there is no room, the former is left out first, then
+  the sum is cut at its end. It has the ASCII forms. A terminal has no Intl, so its locale data
+  is its own: en-US (the default), en-GB, nb-NO, sv-SE, da-DK, de-DE and fr-FR. Another tag is
+  read as en-US. Only English writes the currencies' names. Another locale names a currency by
+  its code.
 - sokkel-gpui, as of e224d77: built.

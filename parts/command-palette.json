@@ -13,7 +13,7 @@
         "sokkel-tui": {
             "state": "partial",
             "as_of": "f137bfe",
-            "note": "Groups go by their best command under fuzzy and terms, ties by rank, the app's results last; a chooser's description, tones, ranks, kinds and verbs, See all, minQuery and debounce (c14). Every row is one row as its cells note says, so wrap is not drawn; a two-line row's artwork is its icon."
+            "note": "Groups go by their best command under fuzzy and terms, ties go by rank, and the app's results are last. It has a chooser's description, tones, ranks, kinds and verbs, See all, minQuery and debounce (c14). Every row is one row, as its cells note gives, so wrap is not drawn. A two-line row's artwork is its icon."
         },
         "sokkel-gpui": {"state": "built", "as_of": "2416157"}
     },

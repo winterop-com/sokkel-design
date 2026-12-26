@@ -1,6 +1,6 @@
 # Tags field
 
-Several short values typed into one field, each a chip: Enter or a comma adds one, Backspace in an empty input takes the last off, and suggestions are offered as the viewer types. The structured spec is [`tags-field.json`](tags-field.json).
+Several short values typed into one field, each a chip. Enter or a comma adds one, and Backspace in an empty input removes the last. The field offers suggestions while the viewer types. The structured spec is [`tags-field.json`](tags-field.json).
 
 Sources: sokkel-ui `packages/core/src/components/TagsField.tsx`, `packages/core/src/components/Chip.tsx`, `packages/core/src/components/Field.tsx`.
 
@@ -9,22 +9,22 @@ Sources: sokkel-ui `packages/core/src/components/TagsField.tsx`, `packages/core/
 | Piece | What it is |
 |---|---|
 | container | A field (parts' Field: label, hint, description, help, issue mark) around the frame. |
-| frame | At least the control's height, wrapping, 4 apart, padded 6 across and 4 down, on field, edged in input, rounded by radius-control: the chips, then the input taking the rest of the line, never narrower than 96. Focused, edged and ringed 1 in ring; with an issue, edged in critical at 80 percent. |
+| frame | At least the control's height, wrapping, 4 apart, padded 6 across and 4 down. It is on field, with an edge in input, rounded by radius-control. It holds the chips, then the input, which takes the rest of the line and is never narrower than 96. When focused, it has an edge and a 1 ring in ring. With an issue, it has an edge in critical at 80 percent. |
 | chip | Each tag as parts/chip with its remove button, named by remove. |
-| input | 24 tall, padded 4 across, at text.sm, no frame of its own; the placeholder only while there are no tags. |
-| suggestions | While the text matches suggestions not in already: a list under the frame, 4 below it, of up to six, on the popup layer (layer-popover), wearing every popup's look (popover ground, radius-surface, a 1px border-strong edge, elevation-pop) and padded 4. |
-| option | A suggestion in the list, a row as every list of choices draws it: density.control tall and a finger tall below 768, padded 6 across and 2 down, at text.body, rounded by radius-md; marked by the arrows or the pointer, on accent in accent-foreground. |
+| input | 24 tall, padded 4 across, at text.sm, with no frame of its own. The placeholder shows only while there are no tags. |
+| suggestions | A list under the frame, while the text matches suggestions that are not in already. It is 4 below the frame, has up to six suggestions, and is on the popup layer (layer-popover). It has every popup's look (popover ground, radius-surface, a 1px border-strong edge, elevation-pop) and is padded 4. |
+| option | A suggestion in the list, a row as every list of choices draws it. It is density.control tall and a finger tall below 768, padded 6 across and 2 down, at text.body, rounded by radius-md. When the arrows or the pointer mark it, it is on accent in accent-foreground. |
 
 ## Options
 
 - `value`: The tags.
-- `onValueChange`: Called with the tags after each one added or removed.
-- `suggestions`: Tags offered as the viewer types.
+- `onValueChange`: Called with the tags after each one is added or removed.
+- `suggestions`: The tags that the field offers while the viewer types.
 - `max`: The most tags it takes.
-- `normalize`: Turns what is typed into a tag; trimmed by default.
-- `disabled`: Turns it off: no input and no remove buttons.
+- `normalize`: Turns what is typed into a tag; by default, it removes the spaces at the ends.
+- `disabled`: Turns the field off: no input and no remove buttons.
 
-- `reason`: Why it cannot be used now, in the app's words: the field is shut as disabled, yet stays in the tab order as one group named by its label, and says the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.
+- `reason`: Why it cannot be used now, in the app's words. The field is disabled, but stays in the tab order as one group named by its label. It shows the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.
 
 ## Sizes
 
@@ -35,21 +35,21 @@ Sources: sokkel-ui `packages/core/src/components/TagsField.tsx`, `packages/core/
 ## States
 
 - rest: The tags and the input.
-- focus: The input focused: the frame edged and ringed in ring.
+- focus: The input has the focus: the frame has its edge and ring in ring.
 - suggesting: Suggestions open under the frame.
-- hover: The pointer over a suggestion marks it, as the arrows do: marked's paint.
-- marked: A suggestion marked by the arrow keys or the pointer: on accent in accent-foreground, as every list of choices highlights, and taken by Enter.
-- refused: A tag in already or past max: not added, the issue said.
+- hover: The pointer is over a suggestion and marks it, as the arrows do: marked's paint.
+- marked: A suggestion that the arrow keys or the pointer mark. It is on accent in accent-foreground, as every list of choices highlights, and Enter takes it.
+- refused: A tag that is in already or past max: the field does not add it, and shows the issue.
 - disabled: Turned off.
 
 ## Keyboard
 
 - Enter (the input has focus): Adds what is typed, or the marked suggestion. Not while an input method composes.
-- , (the input has focus): Adds what is typed. Not while an input method composes. Text pasted with commas adds each part before the last comma in one change, each checked against the ones before it.
-- Backspace (the input is empty): Takes the last tag off.
-- ArrowDown, ArrowUp (suggestions are open): Marks the next or the previous suggestion, stopping at the first and the last, as every list of choices does; ArrowUp with none marked marks the last.
+- , (the input has focus): Adds what is typed. Not while an input method composes. Text pasted with commas adds each part before the last comma in one change. Each part is checked against the ones before it.
+- Backspace (the input is empty): Removes the last tag.
+- ArrowDown, ArrowUp (suggestions are open): Marks the next or the previous suggestion, and stops at the first and the last, as every list of choices does. With none marked, ArrowUp marks the last.
 - Home, End (suggestions are open): Marks the first or the last suggestion.
-- Escape (suggestions are open): Clears what is typed, closing the suggestions.
+- Escape (suggestions are open): Clears what is typed and closes the suggestions.
 
 ## Words
 
@@ -60,9 +60,11 @@ Sources: sokkel-ui `packages/core/src/components/TagsField.tsx`, `packages/core/
 
 ## In sokkel-ui
 
-`TagsField.tsx`: the suggestions wear `POPUP` (`lib/popup`) on `z-popover`; each row is `min-h-(--density-control)` with `bg-accent text-accent-foreground` while marked, the pointer marking the row it is over; `markAfter` in `TagsField.shared.ts` stops the arrows at the ends and takes Home and End.
+`TagsField.tsx`: the suggestions have `POPUP` (`lib/popup`) on `z-popover`. Each row is `min-h-(--density-control)`, with `bg-accent text-accent-foreground` while marked, and the pointer marks the row that it is over. `markAfter` in `TagsField.shared.ts` stops the arrows at the ends and handles Home and End.
 
 ## Where each renderer stands
 
 - sokkel-egui: built as of f75a8a6.
+- sokkel-tui, as of e14b359: built. The field frame wraps its chips and input onto more rows. The suggestions are
+  in a box under it.
 - sokkel-gpui, as of e224d77: built.

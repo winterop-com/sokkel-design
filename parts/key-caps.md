@@ -1,8 +1,8 @@
 # Key caps
 
-The keys to press, each as a small cap: the keys of one press side by side, and the presses of a
-sequence with "then" between them. For a row of a list, a foot that says what a key does, a tooltip
-or a help page. The structured spec is [`key-caps.json`](key-caps.json).
+The keys to press, each as a small cap. The keys of one press stand side by side. The presses of a
+sequence have "then" between them. Use it in a row of a list, in a foot that says what a key does,
+in a tooltip or in a help page. The structured spec is [`key-caps.json`](key-caps.json).
 
 Sources: sokkel-ui `packages/core/src/components/KeyCaps.tsx` (`KeyCaps`) and `ui/kbd.tsx` (`Kbd`,
 `KbdGroup`).
@@ -11,17 +11,19 @@ Sources: sokkel-ui `packages/core/src/components/KeyCaps.tsx` (`KeyCaps`) and `u
 
 | Piece | What it is |
 |---|---|
-| container | The caps in a row, 4 apart, never wrapping and never shrinking |
+| container | The caps in a row, 4 apart. The row never wraps and never shrinks |
 | cap | One key: 20 tall and at least as wide, 4 across, its name centered |
 | then | "then" between two presses of a sequence, 6 from each |
 
-An app gives the names of one press, one cap each, as any text (`⌥`, `Space`, `↑`); or a shortcut as
-the renderer writes one (`mod-k`, `g d`; in sokkel-ui a binding, `{ key: 'k', mod: true }`), which is named as the platform's keyboard writes its keys.
+An app gives the names of one press, one cap for each name, as any text (`⌥`, `Space`, `↑`). Or it
+gives a shortcut in the form that the renderer uses (`mod-k`, `g d`). In sokkel-ui, that form is a
+binding, `{ key: 'k', mod: true }`. The caps then name the keys as the keyboard of the platform
+does.
 
 ## States and tokens
 
-Only at rest: `muted` ground, `muted-foreground`, `radius-sm`, `text.badge`; "then" in
-`muted-foreground` at `text.help`. It is never pressed and takes no focus.
+There is only the rest state: `muted` ground, `muted-foreground`, `radius-sm`, `text.badge`. "then"
+is in `muted-foreground` at `text.help`. The part cannot be pressed and never gets the focus.
 
 ## Where sokkel-ui differs today
 

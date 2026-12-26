@@ -211,7 +211,7 @@
         ],
         "sokkel-egui": [
             "Section::new(title) with flat, meta, description, actions, flush, fill and tone (SectionTone::Graph or Critical), drawn with show(ui, body).",
-            "The head's actions are measured on the frame before: when their size changes the frame is drawn again."
+            "The head's actions are measured on the frame before. If their size changes, the frame is drawn again."
         ]
     }
 }
