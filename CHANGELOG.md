@@ -612,7 +612,7 @@ which messages/en.json now has.
   four drift entries were removed, and the part had no drift left.
 
 - description-list: sokkel-ui built it as of ebd3130 (its PR 1155). Side by side and in a row, a
-  term beside its value stands on the xs line (16) inside the value's 20, with their baselines lined
+  term beside its value stands on the xs line (16) inside the value's 20. Their baselines are lined
   up. Thus every such row, also the row of a code value, is 20 tall, the line of the list. The term
   in the anatomy says so. Its drift entry "a code value's row" was removed.
 - table: sokkel-tui built it as of a33431a (its PR 126). `Table::plain_bar` is the bar without a
