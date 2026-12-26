@@ -80,7 +80,7 @@ Sources: sokkel-ui `packages/maps/src/TrackLayer.tsx`, `packages/maps/src/layer.
   plotCourse and courseAt. A track coasts (60 s) along the heading, settles over blend (1 s) easing out,
   and holds when it is drawn ahead. Any other track takes transition (0.6 s), the short way round.
   Motion::Off (still) moves nothing, and the halo, ripple and pulse do not move. cluster (radius 40, max
-  zoom 10) gathers tracks into circles of foreground 86% into card, 12/15/18/22 across by count. Their
+  zoom 10) gathers tracks into circles of foreground 86% into card, 12/15/18/22 in radius by count. Their
   ring is 2 in card or 3 in track-hostile, with the count in text.2xs medium in card with tabular
   figures. A press on one gives its tracks' bounds to take_zoom for MapView::zoom_to. A press selects a
   track as the map's selected one, and a selection made outside stays while the track is drawn. The

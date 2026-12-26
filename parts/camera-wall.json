@@ -34,7 +34,7 @@
         "enlarge": "With onFocusChange, on a tile that draws the app's picture: an icon button (extra small) at the top end on terminal/70. It has an enlarge or shrink icon, and enlarge names it.",
         "name": "At the foot: the camera's name at text.xs 450, cut with an ellipsis, padded 8 across, 16 above and 6 below. It is on a fade from terminal/85 up to nothing.",
         "wake": "Asleep: the camera's poster at 60 percent, with a button in the middle. The button is on terminal/75, rounded by radius-control, padded 12 across and 6 down, at text.sm, with a moon 16 square and words.wake. Without onWake, only a moon 24 square is there, in terminal-foreground at 60 percent.",
-        "fact": "After the name at the foot of the tile: the camera's facts (its battery, its signal, how far it is behind live). Each is a chip on terminal/70, padded 6 across and 2 down, rounded by radius-mini, at text.2xs 450 in tabular figures. Its icon, 12 square, is before the value. A screen reader reads its label, and the label shows on hover. The facts take the room that the name leaves, and are clipped from the end."
+        "fact": "After the name at the foot of the tile: the camera's facts (its battery, its signal, how far it is behind live). Each is a chip on terminal/70, padded 6 across and 2 down, rounded by radius-mini, at text.2xs 450 in tabular figures. Its icon, 12 square, is before the value. A screen reader reads its label, and the label shows on hover. The facts take the room that the name leaves. Only whole chips show, and the last facts are left out first."
     },
     "standsOn": {
         "default": "background",

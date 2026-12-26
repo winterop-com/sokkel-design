@@ -62,7 +62,7 @@ None: the app gives every word.
 - sokkel-ui only: `labelledBy` names the list by the id of a visible heading (`aria-labelledby`), for use where `label` is not given.
 - sokkel-ui only: `readOnly` is the `readOnly` of Base UI's `RadioGroup`. It sets `aria-readonly` and `data-readonly` on the group. A press, the arrows and Space then choose nothing.
 
-- sokkel-egui: As of fc9d27e: Each row is a Tab stop of its own (no roving focus, no arrows), and Enter also chooses. There is no dark input/30 ground. The radio is centered on a wrapped label, not level with its first line. To assistive technology, the list is not a radio group. Paints and sizes match.
+- sokkel-egui, as of cb26531: built. The list is one Tab stop. The arrows move and choose, and Space chooses. It has the dark ground, and the radio is level with the first line of the label.
 - sokkel-tui, as of f137bfe: built. As proposal c11 reads it: the list is one stop, and the arrows
   choose. A chosen radio is status-dot and a radio that is not chosen is grid-dot, because glyphs.json
   has no radio.
