@@ -272,7 +272,7 @@
             "Shiki highlights code in one theme drawn in var(--code-*), so code follows the theme with no second pass.",
             "A folding callout is a details element with the title as its summary.",
             "The callout markers beyond GitHub's five: info, todo, abstract, summary, tldr, example, quote and cite draw as note; hint, success, check and done as tip; question, help and faq as important; attention as warning; danger, error, failure, fail, missing and bug as caution. Any other marker leaves a quote.",
-            "Not read, so shown as typed: %%comments%%, inline footnotes ^[...] and block ids ^id.",
+            "These are not read, so they show as typed: %%comments%%, inline footnotes ^[...] and block ids ^id.",
             "splitFrontmatter hands an app the frontmatter to read, markdownSection the text under a heading for a section embed, and markdownHeadings the headings and their ids for a table of contents.",
             "While streaming the text drawn trails the text given when React is busy, so tokens that land faster than a parse are drawn together."
         ],
@@ -290,7 +290,7 @@
         ],
         "sokkel-gpui": [
             "A formula and a diagram are drawn as their source.",
-            "An image among words is its alt text and address, and a part among words stands under them.",
+            "An image among words is its alt text and address, and a part among words is under them.",
             "The link back from a footnote is named in English, as no message holds it."
         ]
     },
@@ -302,5 +302,7 @@
             "today": "As of e224d77, a mermaid fence stays its source, as a code block."
         }
     ],
-    "cells": {"note": "A mention's 2 of padding across is a column each side; its 500 weight is not drawn bold."}
+    "cells": {
+        "note": "The padding of a mention, 2 across, is a column on each side. The 500 weight of a mention is not drawn bold."
+    }
 }

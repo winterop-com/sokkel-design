@@ -1,6 +1,6 @@
 # Service notice
 
-A notice of trouble on a line, as a traffic page lists them: an incident, work under way or work planned, its stretch and times, unfolding into what happens, the lines and stations it may touch, and links out. The structured spec is [`service-notice.json`](service-notice.json).
+A notice of trouble on a line, as a traffic page lists them: an incident, work under way or work planned. It shows its stretch and its times. It unfolds into what happens, the lines and stations that it may touch, and links out. The structured spec is [`service-notice.json`](service-notice.json).
 
 Sources: sokkel-ui `packages/core/src/components/ServiceNotice.tsx`.
 
@@ -8,27 +8,27 @@ Sources: sokkel-ui `packages/core/src/components/ServiceNotice.tsx`.
 
 | Piece | What it is |
 |---|---|
-| container | parts/unfoldable: its heading the kind's mark and the stretch, its summary the times while folded. |
-| mark | A dot 10 across in the kind's color: critical for an incident, warning for work under way, info for planned work. The kind's name is said before the stretch to a screen reader. |
-| times | From, To and Updated, each word in muted-foreground before its value in tabular figures, wrapping as the room needs; unfolded, they stand first. |
+| container | parts/unfoldable. Its heading is the kind's mark and the stretch. Its summary is the times while it is folded. |
+| mark | A dot 10 across in the kind's color: critical for an incident, warning for work under way, info for planned work. A screen reader reads the kind's name before the stretch. |
+| times | From, To and Updated. Each word is in muted-foreground before its value in tabular figures. They wrap as the room needs. When the notice is unfolded, they are first. |
 | body | What happens, at most a reading measure wide. |
-| lines | Under its head in muted-foreground, each line its badge (parts/line-badge) and where it runs. |
-| stations | Under its head, the stations it may touch, joined by commas. |
-| links | Under its head, each link out in primary-ink with an external mark, saying to a screen reader that it opens another site. |
-| head | Each section's head (the lines, the stations, the links) in muted-foreground, in the help text. |
-| link | A link out in primary-ink with an external mark, underlined under the pointer. |
+| lines | Under its head in muted-foreground, each line has its badge (parts/line-badge) and where it runs. |
+| stations | Under its head, the stations that it may touch, joined by commas. |
+| links | Under its head, each link out in primary-ink with an external mark. A screen reader reads that it opens another site. |
+| head | The head of each section (the lines, the stations, the links) in muted-foreground, in the help text. |
+| link | A link out in primary-ink with an external mark. It is underlined while the pointer is over it. |
 
 ## Options
 
 - `title`: The stretch or the station it is about.
-- `kind` (`incident`, `work`, `planned`): What it tells of.
+- `kind` (`incident`, `work`, `planned`): What the notice is about.
 - `from`: When it starts, as the app writes it.
-- `to`: When it ends; an incident may have none yet.
+- `to`: When it ends. An incident may have no end yet.
 - `updated`: When it was last changed.
-- `lines`: The lines it may touch, each a code, a hue and where it runs.
-- `stations`: The stations it may touch.
-- `links`: Links out, each a label and an address, opening another site.
-- `open`: Whether it is unfolded, held from outside with onOpenChange.
+- `lines`: The lines that it may touch. Each has a code, a hue and where it runs.
+- `stations`: The stations that it may touch.
+- `links`: Links out. Each has a label and an address, and opens another site.
+- `open`: Whether it is unfolded. The app keeps this state, with onOpenChange.
 - `defaultOpen`: Whether it starts unfolded.
 
 ## States
@@ -38,7 +38,7 @@ Sources: sokkel-ui `packages/core/src/components/ServiceNotice.tsx`.
 - incident: Something that happened: the mark in critical.
 - work: Work under way: the mark in warning.
 - planned: Work planned ahead: the mark in info.
-- hover: The pointer over a link out: underlined.
+- hover: The pointer is over a link out, which is underlined.
 
 ## Paints
 
@@ -52,12 +52,18 @@ Sources: sokkel-ui `packages/core/src/components/ServiceNotice.tsx`.
 
 ## Cells
 
-Pieces 1 column apart. Glyphs: `status-dot`, `arrow-up-right`. An unfoldable whose row is the kind's mark (status-dot in the mark paint), a column, then the stretch. Folded, the times stand under it at the indent: each its word in muted-foreground, a column, its value in the foreground, two columns between times, wrapping whole. Unfolded, what it holds starts at the indent: the times in the help role, what happens wrapped at 65 columns, then the lines, the stations and the links, each under its head in the help role and muted-foreground, sections a blank row apart at regular and none at compact. A line is its md badge, as wide as the widest, a column before where it runs; the stations joined by commas and wrapped; the links in a row two columns apart, wrapping, each its label in primary-ink, a column, then arrow-up-right, underlined under the pointer. Tab reaches the row, then each link while open; a link with focus takes focus-ring-start and focus-ring-end in ring beside it, as a one-row control does. The kind's name is the row's tip; a link's tip says its address and that it opens another site.
+Pieces 1 column apart. Glyphs: `status-dot`, `arrow-up-right`. The notice is an unfoldable. Its row is the kind's mark (status-dot in the mark paint), a column, then the stretch. Tab reaches the row, then each link while the notice is open. The kind's name is the row's tip.
+
+Folded, the times are under the row at the indent. Each time is its word in muted-foreground, a column, and its value in the foreground. There are two columns between times, and each time wraps whole.
+
+Unfolded, what the notice holds starts at the indent. The times come first, in the help role, then what happens, wrapped at 65 columns. The lines, the stations and the links follow, each under its head in the help role and muted-foreground. Sections are a blank row apart at regular, and none at compact.
+
+A line is its md badge, as wide as the widest, and a column before where it runs. The stations are joined by commas and wrapped. The links are in a row that wraps, two columns apart. Each link is its label in primary-ink, a column, then arrow-up-right, underlined while the pointer is over it. A link with focus has focus-ring-start and focus-ring-end in ring beside it, as a one-row control does. The tip of a link says its address and that it opens another site.
 
 ## Keyboard
 
-- Enter, Space (its row has focus): Unfolds or folds it, as parts/unfoldable does.
-- Tab: Reaches its row, then each link while unfolded.
+- Enter, Space (its row has focus): Unfolds or folds the notice, as parts/unfoldable does.
+- Tab: Reaches its row, then each link while the notice is unfolded.
 
 ## Words
 
@@ -74,9 +80,9 @@ Pieces 1 column apart. Glyphs: `status-dot`, `arrow-up-right`. An unfoldable who
 
 ## Where each renderer stands
 
-- sokkel-egui, as of fbe73ef: built. Built on Unfoldable, with the kind's name said before the
-  stretch and the times as its summary. What happens is plain text, and a link's tooltip gives its
-  address.
-- sokkel-tui, as of c927669: built. As its cells note says: times two columns apart, a focused link's
-  ring in ring, arrow-up-right.
+- sokkel-egui, as of fbe73ef: built. It is built on Unfoldable. A screen reader reads the kind's
+  name before the stretch, and the times are the summary. What happens is plain text, and a link's
+  tooltip gives its address.
+- sokkel-tui, as of c927669: built. It is as its cells note says. The times are two columns apart, a
+  focused link has its ring in ring, and the external mark is arrow-up-right.
 - sokkel-gpui, as of e224d77: built.

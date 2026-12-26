@@ -279,7 +279,7 @@
         "sokkel-egui": [
             "PageHeader::show(ui, actions) lays the actions out from the row's end, right to left, so the app adds the primary one first.",
             "The width the header lays out by is the available rect's, as for every part that fills its container.",
-            "In a Shell the top bar is drawn before the page, so the trail the header states (in_shell) reaches the bar from the frame before; when it changes the frame is drawn again, so no frame shows the old trail (proposal f4)."
+            "In a Shell, the top bar is drawn before the page. Thus the trail that the header states (in_shell) reaches the bar from the frame before. When the trail changes, the frame is drawn again, so no frame shows the old trail (proposal f4)."
         ]
     }
 }

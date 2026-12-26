@@ -13,7 +13,7 @@
         "sokkel-tui": {
             "state": "built",
             "as_of": "f137bfe",
-            "note": "One row as its cells note says: the tone's mark or the app's icon, the app's actions as sm outline buttons and the dismiss at the row's end, stops after the top bar's; its words by message id. Below 256 px the words are cut, not wrapped."
+            "note": "It is one row, as its cells note says: the mark of the tone or the app's icon, then the words. The app's actions, as sm outline buttons, and the dismiss are at the end of the row. They are stops after the stops of the top bar. Its words are by message id. Below 256 px the words are cut, not wrapped."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
@@ -177,7 +177,7 @@
     },
     "rendererSpecific": {
         "sokkel-ui": [
-            "role=alert in the critical tone, role=status in the others.",
+            "role=alert in the critical tone, and role=status in the others.",
             "The strip is a flex row that wraps (flex-wrap, gap-x-2 gap-y-1); the words take basis-3xs (256) and the rest, and the actions take ms-auto, so they move under the words where the strip is narrow.",
             "The dismiss is IconButton with text-current, so its icon wears the tone's ink; its label is its accessible name and its tooltip.",
             "Shell draws the banner slot as a shrink-0 box between the top bar and the page column, outside the scroller, so the banner neither scrolls nor covers the content.",

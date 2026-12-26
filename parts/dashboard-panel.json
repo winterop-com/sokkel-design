@@ -8,7 +8,7 @@
         "sokkel-egui": {
             "state": "built",
             "as_of": "9bb6d83",
-            "note": "DashboardPanel draws the frame, the head with title and subtitle, a PanelFigure beside the title (dropping under it when the two do not fit), actions, expand and the panel menu (PanelMenu, PanelWindow), an arranged grid's tools, a padded or flush body, the foot and the spans; loading (dimmed with a sliding bar after 300 ms), empty, failed with Retry and technical details, and the stale mark with since."
+            "note": "DashboardPanel draws the frame, a padded or flush body, the foot and the spans. The head has the title and subtitle, a PanelFigure beside the title, actions, expand, the panel menu (PanelMenu, PanelWindow) and the tools of an arranged grid. The PanelFigure moves under the title when the two do not fit. It draws these states: loading (dimmed, with a sliding bar after 300 ms), empty, failed with Retry and technical details, and the stale mark with since."
         },
         "sokkel-tui": {
             "state": "built",
