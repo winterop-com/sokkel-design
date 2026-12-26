@@ -45,7 +45,7 @@ form has the nearest band (the tone at 28) and the edge (at 55). The paints of a
 
 ## Where each renderer stands
 
-- sokkel-egui, as of 4b5ff68: built. CoverageLayer follows sokkel-ui's. It is a MapLayer given to
+- sokkel-egui, as of 4b5ff68: built. CoverageLayer is as sokkel-ui's. It is a MapLayer given to
   MapView::show_with, which draws layers over the areas and under the routes and markers, with their
   labels over the markers. Each SensorCone { id, lat, lon, range, bearing, width, tone } is cut into
   bands (6) from the sensor out. Each band is a ring of triangles (a fan for the nearest) along
