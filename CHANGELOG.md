@@ -7,6 +7,9 @@ own (D4); a change to a part is a line here under its name.
 
 ## Unreleased
 
+- street-map (preview, new): a quiet ground of streets in the theme's own colors, light and dark, with the
+  names of places upright and those of streets along them, from vector tiles or from streets the app has
+  itself, its credits always written. sokkel-gpui builds it in two rounds.
 - settings-page, key-caps, command-palette, page-state and text-field: sokkel-ui builds the settings page,
   the caps of a sequence and of a shortcut, the launcher, `line` and a text area's `onSubmit`. The specs
   name its options where they differ, and `onActive` tells a result of the app's own search by its id.
