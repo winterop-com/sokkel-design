@@ -17,7 +17,7 @@
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
-    "summary": "How far a thing with counted steps has come, small enough for a table's cell: a thin bar on its track and the count after it (2/3). Partial in primary, good once every step is done, critical when it failed; the count fainter with nothing done; faded for a row that is no longer going. A column of them sorts by the share done.",
+    "summary": "How far a thing with counted steps has come, small enough for a table's cell. It is a thin bar on its track, with the count after it (2/3). The bar is in primary while partial, in good when every step is done, and in critical when it failed. The count is fainter with nothing done. The cell is faded for a row that no longer runs. A column of them sorts by the share done.",
     "sources": {
         "sokkel-ui": [
             "packages/core/src/components/ProgressCell.tsx",
