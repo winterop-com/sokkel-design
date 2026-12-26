@@ -94,7 +94,7 @@ anatomy.toneButton allows (proposal f65). The box is 384 tall, and the grid take
 head and the tabs leave. The group heads stay at the grid's top as it scrolls, and the next one
 pushes the last one up.
 
-recent is the app's. If it is not given, the picker keeps it in egui's persisted memory under
+The app gives recent. If it is not given, the picker keeps it in egui's persisted memory under
 <store_key>.recent (emoji_recent_storage_id). eframe saves this memory between runs in the app's
 storage (proposal f28). Each pick answers the new list, cut to recent_limit (24), in
 EmojiPickerResponse::recent, as onRecentChange. Its words come from the catalog under emojiPicker.*.
