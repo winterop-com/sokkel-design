@@ -11,11 +11,7 @@
         },
         "sokkel-egui": {"state": "missing", "as_of": "ed5558c", "note": "Deprecated: sokkel-egui gets no new parts."},
         "sokkel-tui": {"state": "missing", "as_of": "86b0984", "note": "No part that takes the map's middle."},
-        "sokkel-gpui": {
-            "state": "missing",
-            "as_of": "2416157",
-            "note": "Built in the same round; recorded built once it has landed."
-        }
+        "sokkel-gpui": {"state": "built", "as_of": "42d23b6"}
     },
     "summary": "Sets a place on a map without a pointer: a cross stands in the map's middle, the reader moves the map under it, and a button takes the position it stands on. With a pointer or a finger it is the steadier way too, as nothing covers the place being set.",
     "sources": {},
