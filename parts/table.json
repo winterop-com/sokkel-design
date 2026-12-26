@@ -273,7 +273,7 @@
         "rows": 1,
         "padX": 1,
         "gap": 2,
-        "width": "It fills its container. A column given in px is round(px / 8.4) columns. A column sized by its content starts at its widest drawn cell or its whole head with its sort glyph, whichever is wider, at most 320 px (38 columns). When the table has no more room, it becomes as narrow as its head's longest word. Below 576 px of its own box (69 columns), its rows become cards.",
+        "width": "It fills its container. A column given in px is round(px / 8.4) columns. A column sized by its content starts at its widest drawn cell or its whole head with its sort glyph, whichever is wider, at most 320 px (38 columns). When the table has no more room, such a column gets narrower, down to its head's longest word. Below 576 px of its own box (69 columns), its rows become cards.",
         "density": "A row, the head and the foot are one row at both levels, and a wrapped head is two. compact decreases the list's side padding from 2 to 1 and removes a card's blank row.",
         "sizes": {
             "table": {"rows": 1, "padX": 1, "note": "Every row and the head are one row. Cells are 2 apart."},
