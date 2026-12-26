@@ -13,7 +13,7 @@
         "sokkel-tui": {
             "state": "built",
             "as_of": "fe1be36",
-            "note": "As its cells note says; the technical row under the pointer with its chevron and words in foreground (Problem::hovers, technical_hovered), the box's ground kept (c105)."
+            "note": "It follows its cells note. When the pointer is over the technical row, its chevron and words are in foreground (Problem::hovers, technical_hovered), and the ground of the box is kept (c105)."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },

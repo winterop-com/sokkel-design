@@ -8,7 +8,7 @@
         "sokkel-egui": {
             "state": "built",
             "as_of": "d501ba6",
-            "note": "Built from this spec. Built since (to d501ba6): on the handle, Left and Right shift the upcoming runs a snap and with Shift a tick's step, a shift that would put the first upcoming run at or before now doing nothing, the arrows held by the handle rather than moving egui's focus; a touch holds still 300 ms before it drags, one that moves first let go; Escape during a drag puts the runs back."
+            "note": "Built from this spec. These were added later (to d501ba6). On the handle, Left and Right shift the upcoming runs by one snap, and with Shift by the step of a tick. A shift that would put the first upcoming run at or before now does nothing. The handle keeps the arrows, so they do not move egui's focus. A touch must hold for 300 ms without movement before it drags. If a touch moves first, there is no drag. Escape during a drag puts the runs back."
         },
         "sokkel-tui": {
             "state": "built",
@@ -304,6 +304,6 @@
     },
     "drift": [],
     "cells": {
-        "note": "In sixteen colors the chosen lane draws no wash, its start edge carrying the choice, so its runs keep their states' colors (colorDepth.ansi16.stateWash)."
+        "note": "In sixteen colors, the selected lane draws no wash. Its start edge shows the selection, so its runs keep the colors of their states (colorDepth.ansi16.stateWash)."
     }
 }
