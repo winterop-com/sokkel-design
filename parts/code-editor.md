@@ -170,7 +170,7 @@ The words of the schema check are `SCHEMA_WORDS` in `code/schema.ts`, merged wit
 that completion offers.
 
 The editor's own word is `CODE_EDITOR_WORDS` (`codeEditor.leave`), also merged with `words`:
-`leave`, Tab indents. Press Escape, then Tab, to move on. A screen reader reads it on the editable
+`leave`: Tab indents. Press Escape, then Tab, to move on. A screen reader reads it on the editable
 text (its `aria-describedby`). It is there while the editor is editable and is not one line, because
 Tab in one line moves on, as in a field. Thus a keyboard user learns how to leave an editor in which
 Tab indents.
@@ -273,10 +273,10 @@ This is the cells note in `code-editor.json`, from sokkel-tui's proposal c33 (op
   document. If not, it is matched one line at a time. A match across lines is drawn on `searchMatch`
   in the part of each line that it covers. In the query and the replacement, `\n`, `\r`, `\t` and
   `\\` are the characters that they name.
-- **The 2020-12 dialect** (c96): this is for a document that names the dialect when the app answers
-  no schema for it. The document is checked against the copy of the meta-schema that the contract
-  ships, `vendor/json-schema-2020-12.json`. This is sokkel-ui's `JSON_SCHEMA_2020_12`, which
-  `resolve.ts` writes from the pinned commit. Thus every renderer checks against the same copy.
+- **The 2020-12 dialect** (c96): if a document names the dialect and the app answers no schema for
+  it, the document is checked against the copy of the meta-schema that the contract ships,
+  `vendor/json-schema-2020-12.json`. This is sokkel-ui's `JSON_SCHEMA_2020_12`, which `resolve.ts`
+  writes from the pinned commit. Thus every renderer checks against the same copy.
 - **Open** (c96): a word of its own for a `oneOf` that more than one branch passes. Also open is
   whether the pauses become values that the contract names. Open (c108): whether `offsets` name the
   unit that each renderer counts. Those of the web are UTF-16 code units, and those of a Rust
@@ -293,8 +293,8 @@ This is the cells note in `code-editor.json`, from sokkel-tui's proposal c33 (op
 
 ## Where sokkel-egui differs today
 
-As of 2668f52, built. This is for a document that names the 2020-12 dialect when the app answers no
-schema for it, or when there is no resolver. The document is checked against the contract's
+As of 2668f52, built. A document can name the 2020-12 dialect when the app answers no schema for it,
+or when there is no resolver. Such a document is checked against the contract's
 `vendor/json-schema-2020-12.json`. `make tokens` copies that file in beside the resolved tokens.
 
 ## Where sokkel-tui differs today
