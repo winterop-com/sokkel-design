@@ -50,7 +50,7 @@
         },
         "reason": {
             "type": "text",
-            "does": "Why the field cannot be used now, in the app's words. The field is off as disabled, yet stays in the tab order as one group named by its label. A tooltip shows the reason on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.",
+            "does": "Why it cannot be used now, in the app's words. The field is disabled, but stays in the tab order as one group named by its label. It shows the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.",
             "sokkel-ui": "reason, on Field and every field built on it"
         }
     },

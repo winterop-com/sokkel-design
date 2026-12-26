@@ -24,7 +24,7 @@ Sources: sokkel-ui `packages/core/src/components/TagsField.tsx`, `packages/core/
 - `normalize`: Turns what is typed into a tag; by default, it removes the spaces at the ends.
 - `disabled`: Turns the field off: no input and no remove buttons.
 
-- `reason`: Why the field cannot be used now, in the app's words. The field is off as disabled, yet stays in the tab order as one group named by its label. A tooltip shows the reason on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.
+- `reason`: Why it cannot be used now, in the app's words. The field is disabled, but stays in the tab order as one group named by its label. It shows the reason in a tooltip on hover and focus, and on a tap by touch or pen (parts/tooltip tap), as parts/button's reason does.
 
 ## Sizes
 
