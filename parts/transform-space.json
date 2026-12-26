@@ -10,10 +10,14 @@
             "as_of": "f2f85ae",
             "note": "TransformSpace is in the add-on crate sokkel-egui-scene: one toggle with the globe and World, or the box and Local (pressed, muted), switched by a click, Enter or Space, its tooltip naming it; the sm and md sizes, value, defaultValue and onValueChange, and the canvas's space when drawn over a SceneCanvas."
         },
-        "sokkel-tui": {"state": "built", "as_of": "e996bdf", "note": "World or Local button, in the scene crate."},
+        "sokkel-tui": {
+            "state": "built",
+            "as_of": "e996bdf",
+            "note": "It is a World or Local button, in the scene crate."
+        },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
-    "summary": "The switch between world and local axes for a viewport's handles: one button that says which is in use, World with a globe or Local with a box, and switches to the other when pressed; drawn pressed while local. Inside a scene-canvas and without value it shows and sets the canvas's space; elsewhere it holds the space itself or follows value. sokkel-ui's TransformSpace, in the scene add-on, on the core's toggle.",
+    "summary": "The switch between world and local axes for a viewport's handles. It is one button that shows which axes are in use: World with a globe, or Local with a box. A press switches to the other. It is drawn pressed while local. Inside a scene-canvas and without value, it shows and sets the canvas's space. Elsewhere, it keeps the space itself or follows value. This is sokkel-ui's TransformSpace, in the scene add-on, on the core's toggle.",
     "sources": {
         "sokkel-ui": [
             "packages/scene/src/TransformSpace.tsx (TransformSpace, TransformSpaceProps)",
@@ -27,21 +31,21 @@
         ]
     },
     "anatomy": {
-        "button": "A toggle: the icon (a globe for world, a box for local) and the space's word after it, 4 apart, 10 in at its sides; pressed while local.",
-        "tooltip": "On hover and focus: the label word, opening into the viewport."
+        "button": "A toggle: the icon (a globe for world, a box for local) and the space's word after it, 4 apart, 10 in at its sides. It is pressed while local.",
+        "tooltip": "On hover and focus: the label word. It opens into the viewport."
     },
     "standsOn": {"default": "popover"},
     "options": {
         "value": {
             "values": ["world", "local"],
-            "does": "The axes the handles use, held from outside with onValueChange. Inside a scene-canvas and without it, the canvas's."
+            "does": "The axes that the handles use, kept by the app with onValueChange. Inside a scene-canvas and without value, it is the canvas's."
         },
         "defaultValue": {
             "values": ["world", "local"],
             "default": "world",
-            "does": "The space at the start when value is not given and it stands outside a scene-canvas."
+            "does": "The space at the start, when value is not given and the button is outside a scene-canvas."
         },
-        "onValueChange": {"type": "callback", "does": "Hears the space switched by a press."},
+        "onValueChange": {"type": "callback", "does": "Tells the app when a press switches the space."},
         "size": {
             "values": ["sm", "md"],
             "default": "sm",
@@ -68,7 +72,7 @@
     },
     "states": {
         "rest": {"means": "World."},
-        "hover": {"means": "The pointer over it.", "reached": "pointer over"},
+        "hover": {"means": "The pointer is over it.", "reached": "pointer over"},
         "pressed": {"means": "Local.", "reached": "a press, value", "sokkel-ui": "aria-pressed"},
         "focus": {"means": "Keyboard focus.", "reached": "Tab", "on": "keyboard"}
     },

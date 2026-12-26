@@ -31,7 +31,7 @@
         "box": "With enabled or defaultEnabled: parts/checkbox-field's box, bare, named words.enabled, ticked while the component is on.",
         "icon": "The component's icon, 14, in muted-foreground.",
         "title": "The component's name on one line in text.xs at 450, cut with an ellipsis. It is in foreground while on and muted-foreground while off.",
-        "menu": "With menu: a ghost icon button, square at xs, with a horizontal ellipsis, named words.menu. It opens parts/dropdown-menu, aligned to its end, 192 wide. The dropdown menu has the menu's entries (a label with its icon, destructive in the critical tone, closed to a press when disabled) and its separators.",
+        "menu": "With menu: a ghost icon button, square at xs, with a horizontal ellipsis, named words.menu. It opens parts/dropdown-menu, aligned to its end, 192 wide. The dropdown menu has the menu's entries (a label with its icon, destructive in the critical tone; a user cannot pick a disabled one) and its separators.",
         "body": "The component's rows under the header, 8 in at the sides, 6 over and 8 under, 4 apart. It is at disabled-opacity while the component is off. It is hidden while folded.",
         "section": "The whole: the header over the body, with a border rule under it."
     },
