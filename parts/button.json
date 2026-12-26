@@ -273,7 +273,7 @@
             "rest": {"ground": "primary", "edge": "none", "ink": "primary-foreground"},
             "hover": {
                 "ground": "primary-hover",
-                "note": "The ground is replaced, so 20 percent of what is below shows through."
+                "note": "The ground is replaced. primary-hover is the paired fill that keeps primary-foreground at 4.5:1."
             }
         },
         "outline": {
@@ -362,7 +362,7 @@
             "Base UI's Button. focusableWhenDisabled keeps a busy button, or one with a reason, in the tab order.",
             "The tooltip is the library's (parts/tooltip), around the button. With a reason it opens on a tap (tap), so a touch screen, which has no hover, shows the reason too. The reason is also the button's description: aria-describedby names a visually hidden copy of it. The copy is always in the page beside the button. Thus a screen reader reads it, whether the tooltip is open or not. An icon button's reason is described, and shown on a tap, in the same way.",
             "The busy spinner is aria-hidden. The button has aria-busy.",
-            "The hover expressions stay in its classes (hover:bg-primary/80). Its parts test maps each paint expression to the class that it expects."
+            "The hover expressions stay in its classes (hover:bg-primary-hover). Its parts test maps each paint expression to the class that it expects."
         ],
         "sokkel-egui": [
             "Reads paints (button.<variant>.<state>.container) and never mixes colors.",

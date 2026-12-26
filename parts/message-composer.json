@@ -159,7 +159,7 @@
             "reached": "focus inside the box"
         },
         "hover": {
-            "means": "The pointer is over an action: it is on hover, with its icon in foreground. Over add, its icon is foreground. Over Send or the chevron, when there is text, it is primary at 90 percent.",
+            "means": "The pointer is over an action: it is on hover, with its icon in foreground. Over add, its icon is foreground. Over Send or the chevron, when there is text, it is primary-hover.",
             "reached": "the pointer"
         },
         "focus": {
@@ -361,7 +361,7 @@
             "The menus and the emoji picker's popover are Base UI's. When a menu closes after a choice, the text gets the focus. When the keyboard closes it without a choice, its button gets the focus.",
             "The text's selection is kept during Preview and restored on Write. An emoji goes in where the selection was when the picker opened."
         ],
-        "sokkel-gpui": ["A formula and a diagram in the preview are drawn as their source."]
+        "sokkel-gpui": ["A diagram in the preview is drawn as its source."]
     },
     "cells": {
         "pieces": {"mentionList": {"note": "As parts/composer's cells draw it."}},

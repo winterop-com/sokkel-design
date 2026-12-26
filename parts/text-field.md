@@ -82,11 +82,9 @@ sokkel-ui does this with the `FieldRows` context and CSS subgrid.
 | warning | a warning issue | edge `warning/80`; mark in `warning-ink` |
 | warning+focus | focus with a warning | edge `warning`; effect: a 1px `warning/25` ring |
 | issueOpen | a press on the mark, Enter or Space, or `issueOpen` | mark ground `hover`; popover on `popover` / `popover-foreground`, corners `radius-surface` |
-| busy (proposed) | | the text is kept read only, with a spinner at the control's end, and the focus is kept |
+| busy | | the text is kept read only, with a spinner at the control's end, and the focus is kept |
 
-`busy` is not in `TextField` today. `QuickAdd` (a spinner while the app's add runs) and the inline edit
-cycle in `lib/edit` (a spinner while the save runs) each draw it on their own. The spec proposes that the
-field frame owns it.
+`TextField` has `busy`, for a value that the app adds or saves.
 
 The other pieces have these paints:
 
