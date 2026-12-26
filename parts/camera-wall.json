@@ -13,11 +13,11 @@
         "sokkel-tui": {
             "state": "built",
             "as_of": "83a2c31",
-            "note": "Drawn as its cells note says: 16:9 tiles at min, the focused two by two from 80 columns, the state and detections chips (the count alone where the phrase has no room), enlarge, the name row, the alert and focus rings, offline's video-off, and the hover wash (base.hover.tile's flat form over terminal) under the pointer on the tile's cells where no picture is drawn, reverse video in sixteen colors; each picture handed to the app, an asleep one's poster and dimming the app's too. Asleep with onWake: the wake one row in the middle of the picture (a pad column, moon from glyphs.json, a column, the words cut with an ellipsis, a pad column, at most nine tenths of the tile) on wake's flat ground, on the tile's hover flat ground under the pointer (reverse video in sixteen colors and without color), the tile's one stop in place of its own, Enter or a press waking it, its ring beside its ends in wake's flat ring; on a tile drawing the app's picture with onFocusChange, enlarge a Tab stop of its own after the wake, its ring beside its three columns in the button's flat ring, reverse video without color, enlarge's words in the status line. Without onWake, moon alone in terminal-faint. The facts as chips after the name on the foot row, whole ones only, the last going first, the app's icon where given, the label in the status line under the pointer (C38)."
+            "note": "It is drawn as its cells note says. The tiles are 16:9 at min, and the focused one is two by two from 80 columns. It draws the state and detections chips (only the count if there is no room for the phrase) and the name row. It also draws enlarge, the alert and focus rings, and offline's video-off. When the pointer is over the tile, the hover wash (base.hover.tile's flat form over terminal) is on the tile's cells where no picture is drawn. In sixteen colors it is reverse video. Each picture is given to the app. The poster of an asleep camera, and its dimming, are the app's too. Asleep with onWake, the wake is one row in the middle of the picture: a pad column, moon from glyphs.json, a column, the words cut with an ellipsis, a pad column. The wake is at most nine tenths of the tile, on wake's flat ground. Under the pointer it is on the tile's hover flat ground (reverse video in sixteen colors and without color). It is the tile's one stop, in place of the tile's own, and Enter or a press wakes the camera. Its ring is beside its ends in wake's flat ring. On a tile that draws the app's picture with onFocusChange, enlarge is a Tab stop of its own after the wake. Its ring is beside its three columns in the button's flat ring (reverse video without color), and its words are in the status line. Without onWake, only moon is there, in terminal-faint. The facts are chips after the name on the foot row. Only whole ones are drawn, and the last is removed first. A fact has the app's icon where given, and its label is in the status line under the pointer (C38)."
         },
         "sokkel-gpui": {"state": "built", "as_of": "e224d77"}
     },
-    "summary": "Cameras side by side, as a watch room shows them: each feed in a tile of the video's shape with its name, its state, how many things the finder sees in it and a critical ring on one that calls for a look; the focused camera first and two tiles across, so one feed is watched closely with the rest in view.",
+    "summary": "Cameras side by side, as a watch room shows them. Each feed is in a tile of the video's shape, with its name, its state, and how many things the finder sees in it. A camera that needs a look has a critical ring. The focused camera is first and two tiles across, so that the reader can watch one feed closely and still see the others.",
     "sources": {
         "sokkel-ui": ["packages/core/src/components/CameraWall.tsx", "packages/core/src/components/Layout.tsx"],
         "sokkel-gpui": [
@@ -26,15 +26,15 @@
         ]
     },
     "anatomy": {
-        "container": "A grid of equal columns (parts' Columns, fill), as many as fit with no tile narrower than min, 8 apart, rows packed dense.",
-        "tile": "16:9, on terminal, rounded by radius-surface, its picture clipped to it, in terminal-foreground. With alert: ringed 2 wide in critical. Focused: first in the grid, and two columns wide and two rows tall once the wall is 42rem wide.",
-        "picture": "The feed contained in the tile: the camera's src played muted and looping (playing on by default), its poster without one, or the app's picture, a player in which leaves out its own controls, since the tile names and states the feed itself. Offline: no picture, a camera-off icon 24 square in terminal-foreground at 50 percent in the middle.",
-        "state": "At the top start, 8 in: a chip on terminal/70, padded 6 across and 2 down, rounded by radius-mini, at text.2xs 450: a dot 6 across (live good; recording critical, breathing; offline faint; connecting a spinner 12 square in its place) then the state's word.",
-        "detections": "At the top end with more than none and not offline: a chip like the state's with an eye-scan icon 12 square and the count's phrase.",
-        "enlarge": "With onFocusChange on a tile that draws the app's picture: an icon button (extra small) at the top end on terminal/70 with an enlarge or shrink icon, named by enlarge.",
-        "name": "At the foot: the camera's name at text.xs 450, cut with an ellipsis, padded 8 across, 16 above and 6 below, on a fade from terminal/85 up to nothing.",
-        "wake": "Asleep, the camera's poster at 60 percent with, in the middle, a button on terminal/75 rounded by radius-control, padded 12 across and 6 down, at text.sm: a moon 16 square and words.wake; without onWake, a moon 24 square in terminal-foreground at 60 percent alone.",
-        "fact": "After the name at the tile's foot, the camera's facts (its battery, signal, how far behind live): each a chip on terminal/70 padded 6 across and 2 down, rounded by radius-mini, at text.2xs 450 in tabular figures, its icon 12 square before the value and its label said to a screen reader and shown on hover. They take the room the name leaves, clipped from the end."
+        "container": "A grid of equal columns (parts' Columns, fill), 8 apart, with its rows packed dense. It has as many columns as fit with no tile narrower than min.",
+        "tile": "16:9, on terminal, rounded by radius-surface, in terminal-foreground, with its picture clipped to it. With alert: a ring 2 wide in critical. Focused: first in the grid, and two columns wide and two rows tall when the wall is 42rem wide or more.",
+        "picture": "The feed, contained in the tile. It is the camera's src, played muted and in a loop (playing is on by default). If there is no src, it is the poster. It can also be the app's picture. A player in the app's picture leaves out its own controls, because the tile gives the name and state of the feed itself. Offline: no picture, and a camera-off icon 24 square in terminal-foreground at 50 percent in the middle.",
+        "state": "At the top start, 8 in: a chip on terminal/70, padded 6 across and 2 down, rounded by radius-mini, at text.2xs 450. It has a dot 6 across, then the word of the state. The dot is good for live, critical and breathing for recording, and faint for offline. For connecting, a spinner 12 square replaces the dot.",
+        "detections": "A chip at the top end, if the count is more than none and the camera is not offline. It is like the state's chip, with an eye-scan icon 12 square and the phrase for the count.",
+        "enlarge": "With onFocusChange, on a tile that draws the app's picture: an icon button (extra small) at the top end on terminal/70. It has an enlarge or shrink icon, and enlarge names it.",
+        "name": "At the foot: the camera's name at text.xs 450, cut with an ellipsis, padded 8 across, 16 above and 6 below. It is on a fade from terminal/85 up to nothing.",
+        "wake": "Asleep: the camera's poster at 60 percent, with a button in the middle. The button is on terminal/75, rounded by radius-control, padded 12 across and 6 down, at text.sm, with a moon 16 square and words.wake. Without onWake, only a moon 24 square is there, in terminal-foreground at 60 percent.",
+        "fact": "After the name at the foot of the tile: the camera's facts (its battery, its signal, how far it is behind live). Each is a chip on terminal/70, padded 6 across and 2 down, rounded by radius-mini, at text.2xs 450 in tabular figures. Its icon, 12 square, is before the value. A screen reader reads its label, and the label shows on hover. The facts take the room that the name leaves, and are clipped from the end."
     },
     "standsOn": {
         "default": "background",
@@ -48,20 +48,20 @@
             "type": "rows",
             "does": "Each camera: its id, name, state, and its src, poster or picture, with a detection count, alert, and facts (each an id, a label, a value and an icon)."
         },
-        "focused": {"type": "text", "does": "The camera taken large."},
+        "focused": {"type": "text", "does": "The camera that is shown large."},
         "onFocusChange": {
             "type": "callback",
-            "does": "Makes each tile a button that takes it large, or puts the large one back."
+            "does": "Makes each tile a button. A press makes the tile large, or puts the large one back."
         },
         "playing": {"type": "boolean", "default": true, "does": "Whether the tiles' own videos play."},
         "min": {
             "values": ["xs", "sm", "md", "lg"],
             "default": "sm",
-            "does": "The narrowest a tile gets before a column goes: 7.5, 10, 14 or 18rem."
+            "does": "The narrowest that a tile becomes before the wall removes a column: 7.5, 10, 14 or 18rem."
         },
         "onWake": {
             "type": "callback",
-            "does": "Wakes an asleep camera, by its id: its tile shows a button for it over its last picture."
+            "does": "Wakes an asleep camera, by its id. The camera's tile shows a button for this over its last picture."
         }
     },
     "sizes": {
@@ -72,21 +72,21 @@
     "states": {
         "rest": {"means": "Each camera's tile in its state."},
         "hover": {
-            "means": "The pointer over a tile that is a button: washed in terminal-foreground at 5 percent.",
+            "means": "The pointer is over a tile that is a button. The tile has a wash of terminal-foreground at 5 percent.",
             "reached": "pointer over, with onFocusChange"
         },
         "focused": {
-            "means": "The camera taken large: first, two tiles across and two down where there is the room.",
+            "means": "The camera that is shown large. It is first, and is two tiles across and two down where there is room.",
             "reached": "focused"
         },
-        "alert": {"means": "A camera that calls for a look: ringed in critical.", "reached": "alert on the camera"},
+        "alert": {"means": "A camera that needs a look. It has a ring in critical.", "reached": "alert on the camera"},
         "focus": {
-            "means": "Keyboard focus on a tile's button: the focus outline in ring, focus-ring-width wide, drawn focus-ring-offset inside the tile's edge, which fills it; on the wake, focus-ring-offset outside it.",
+            "means": "Keyboard focus is on a tile's button. The focus outline is in ring, focus-ring-width wide. It is drawn focus-ring-offset inside the edge of the tile, because the button fills the tile. On the wake, it is focus-ring-offset outside the edge.",
             "reached": "Tab, with onFocusChange",
             "on": "keyboard"
         },
         "asleep": {
-            "means": "A camera on a battery resting until someone asks to see it: its last picture dimmed, the state chip's dot faint, and a button that wakes it.",
+            "means": "A camera on a battery that rests until someone asks to see it. It shows its last picture dimmed, a faint dot in the state chip, and a button that wakes it.",
             "reached": "state asleep"
         }
     },
@@ -116,11 +116,11 @@
     "keyboard": [
         {
             "keys": ["Tab"],
-            "does": "Reaches each tile's button in turn when the wall has onFocusChange, and an asleep tile's wake when it has onWake, the tile's enlarge button following the wake where the tile draws the app's picture."
+            "does": "Reaches each tile's button in turn when the wall has onFocusChange, and the wake of an asleep tile when the wall has onWake. Where the tile draws the app's picture, the tile's enlarge button comes after the wake."
         },
         {
             "keys": ["Enter"],
-            "does": "Takes the tile large, or puts the large one back.",
+            "does": "Makes the tile large, or puts the large one back.",
             "when": "a tile's button has focus"
         },
         {"keys": ["Enter"], "does": "Wakes the camera.", "when": "an asleep tile's wake has focus"}
