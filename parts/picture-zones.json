@@ -159,7 +159,7 @@
     "words": {
         "zones": "Zones",
         "point": "Point {place} of {zone}",
-        "drawing": "Click or press Enter to add points; Enter on the last point finishes",
+        "drawing": "Click or press Enter to add points. Enter on the last point finishes",
         "cursor": "Cursor at {across}% across, {down}% down",
         "placed": "Point {place} placed"
     },
@@ -168,7 +168,7 @@
         "point": {"id": "pictureZones.point", "en": "Point {place, number} of {zone}"},
         "drawing": {
             "id": "pictureZones.drawing",
-            "en": "Click or press Enter to add points; Enter on the last point finishes"
+            "en": "Click or press Enter to add points. Enter on the last point finishes"
         },
         "cursor": {"id": "pictureZones.cursor", "en": "Cursor at {across, number}% across, {down, number}% down"},
         "placed": {"id": "pictureZones.placed", "en": "Point {place, number} placed"}
