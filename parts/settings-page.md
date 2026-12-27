@@ -16,7 +16,7 @@ desktop shell.
 | head | Optional: 48 tall under a rule, the title in it. It moves the window and makes room for the window's own buttons |
 | column | The search over the sections under their group titles, 224 wide, as the dialog's |
 | pane | The shown section's heading, lead, rows and foot. It scrolls on its own |
-| card | A section's rows on one quiet card, with rules between them inside it |
+| card | A section's rows on one quiet card, with rules between them inside it. Each part has a card of its own, 8 under its title |
 | row | A dense setting: title, description and error at the start, the control in the middle of the row's height at the end |
 | footer | Reset to defaults for the shown section, the note, and Done where the app gives it |
 
@@ -77,9 +77,9 @@ search is empty, the key is the app's, to close the window.
 
 ## Where sokkel-ui differs today
 
-As of 1c0e458: built. It is `SettingsPage`, with `SettingCard` and `SettingRow`'s `dense` and `error`. The
+As of 7c348f3: built. It is `SettingsPage`, with `SettingCard` and `SettingRow`'s `dense` and `error`. The
 finger's height depends on the window's width (below 768), so a small desktop window has it too.
 
 ## Where sokkel-gpui differs today
 
-As of 2416157: built.
+As of 0d6643c: partial. It does not draw the parts of a section.
