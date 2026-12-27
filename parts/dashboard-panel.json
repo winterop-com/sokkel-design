@@ -256,29 +256,39 @@
         }
     },
     "keyboard": [
-        {"keys": ["Tab"], "does": "Reaches the head's actions and tools, then the content's own controls."},
-        {"keys": ["Enter", "Space"], "does": "Opens the content in its full-screen dialog.", "when": "expand has focus"},
+        {"id": "tab", "keys": ["Tab"], "does": "Reaches the head's actions and tools, then the content's own controls."},
         {
+            "id": "enter-space-expand-focus",
+            "keys": ["Enter", "Space"],
+            "does": "Opens the content in its full-screen dialog.",
+            "when": "expand has focus"
+        },
+        {
+            "id": "enter-space-down-menu-button",
             "keys": ["Enter", "Space", "ArrowDown"],
             "does": "Opens the panel menu, which then takes the keys of parts/dropdown-menu.",
             "when": "the menu's button has focus"
         },
         {
+            "id": "arrows",
             "keys": ["ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown"],
             "does": "Moves the panel a place in the arranged grid (Left and Up earlier, Right and Down later). A screen reader reads the move (dashboardArrange.moved), and the focus stays on the grip.",
             "when": "an arranged grid's grip has focus"
         },
         {
+            "id": "enter-space-arranged-grid",
             "keys": ["Enter", "Space"],
             "does": "Picks the panel up, so that the arrows carry it, and puts it down.",
             "when": "an arranged grid's grip has focus"
         },
         {
+            "id": "enter-space-down-arranged-grid",
             "keys": ["Enter", "Space", "ArrowDown"],
             "does": "Opens the size menu, which then takes the keys of parts/dropdown-menu.",
             "when": "an arranged grid's size tool has focus"
         },
         {
+            "id": "escape",
             "keys": ["Escape"],
             "does": "Closes the menu or the full-screen dialog, and what opened it gets the focus again.",
             "when": "the menu or the expanded content is open"

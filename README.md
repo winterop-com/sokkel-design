@@ -85,6 +85,7 @@ sokkel-design/
     glyphs.json                 each glyph a part draws in cells, Unicode and ASCII, and icons with their Nerd Font form
     sokkel-ui.json              the sokkel-ui commit whose tokens.json and catalogs the contract reads
     messages/en.json            sokkel-ui's English catalogs at that commit, every word's ICU message by its id
+    messages/fil.json, nb.json  its translations at that commit, by the same ids
     schema/part.schema.json     JSON Schema 2020-12 for parts/*.json and patterns/*.json
     schema/paints.schema.json   the resolved paints renderers read
     schema/markdown-tree.schema.json   what a markdown text reads into
@@ -195,13 +196,19 @@ MessageFormat string:
 - A choice is a select.
 - Numbers and dates are `{count, number}` and `{at, date, ::MMMd}`.
 
-The resolver writes the catalogs as one, `messages/en.json`, from the pinned commit. The `messages` of each
+The resolver writes the catalogs as one, `messages/en.json`, from the pinned commit. It writes the
+translations in the same way: `messages/nb.json` (Norwegian) and `messages/fil.json` (Filipino). The
+translations are made in sokkel-ui, and never edited here. The `messages` of each
 spec name the id of each word and its English, as the catalog holds it. `check.py` fails an id that the
 catalog does not have, English that is not the English of the catalog, and a word with no entry.
 
 Renderers key their strings by these ids and read the same catalogs. The translation of an app is spread
 over the English catalog. Thus one translation serves all the renderers (principle 24). A word whose catalog
 entry is missing (`null`) is a phrase that formats rather than says. `open-questions.md` lists these words.
+
+**Keys by name.** Each rule in `keyboard` has an `id`, such as `enter-space-card-control`. No other rule of the
+part has it. The tests of a renderer name the rule by its `id`. Thus better words in `when` or `does` do not
+break a test. Keep the `id` when you change the rule, also when its keys change. A new rule gets a new `id`.
 
 **Rules for writing a spec** (section e of the egui side, made rules):
 1. **Today's behavior, cited.** A spec states what sokkel-ui does now, with file and prop. A change is

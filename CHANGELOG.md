@@ -7,6 +7,11 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 ## Unreleased
 
+- Keys by name: each rule in `keyboard` has an `id` that stays, one of its kind in the part. The tests of a
+  renderer name the rule by it, so new words in `when` do not break them.
+- Translations: messages/nb.json and messages/fil.json have the Norwegian and Filipino texts of sokkel-ui at
+  the pin, by the ids of messages/en.json. Before, a renderer had to read them from sokkel-ui.
+- CI runs the test of sokkel-ui on the specs of each change (`.github/workflows/sokkel-ui.yaml`).
 - table: Shift+F10 or the menu key opens the active row's menu, with `rowActions`. Escape or a choice
   closes the menu, and the table gets the focus again. `label` tells a screen reader what the table is,
   and a screen reader reads the active row each time that it moves. sokkel-gpui builds this.

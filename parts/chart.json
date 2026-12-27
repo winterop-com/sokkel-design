@@ -500,8 +500,14 @@
         }
     },
     "keyboard": [
-        {"keys": ["Tab"], "does": "Moves between the legend's entries, each a button.", "when": "a legend is drawn"},
         {
+            "id": "tab",
+            "keys": ["Tab"],
+            "does": "Moves between the legend's entries, each a button.",
+            "when": "a legend is drawn"
+        },
+        {
+            "id": "enter-space",
             "keys": ["Enter", "Space"],
             "does": "Hides or shows the series of an entry. Focus on an entry emphasizes its series.",
             "when": "a legend entry has focus"

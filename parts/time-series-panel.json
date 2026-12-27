@@ -200,6 +200,7 @@
     },
     "keyboard": [
         {
+            "id": "enter-space",
             "keys": ["Enter", "Space"],
             "does": "Hides or shows a series from its legend entry or its row's toggle in the legend table (parts/chart).",
             "when": "a legend entry has focus"

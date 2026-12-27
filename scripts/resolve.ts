@@ -3,7 +3,8 @@
  * a renderer that reads no CSS draws with: tokens.json read at the sokkel-ui commit sokkel-ui.json
  * pins (scripts/sokkel-ui.ts), and every part and pattern index.json lists. From the same commit it
  * writes messages/en.json, every package's English catalog (`packages/<package>/messages/en.json`)
- * as one: each word's ICU message by its id, which the specs' `messages` name; and
+ * as one: each word's ICU message by its id, which the specs' `messages` name. It writes the
+ * translations, messages/fil.json and messages/nb.json, in the same way. It also writes
  * vendor/json-schema-2020-12.json, the JSON Schema 2020-12 meta-schema flattened into one object as
  * sokkel-ui carries it (`JSON_SCHEMA_2020_12`), so every renderer checks a schema against the same
  * copy (sokkel-tui's proposal c96).
@@ -25,7 +26,9 @@ import { resolveTokens, schemes, unresolved, type TokenSource } from './resolve-
 import { ROOT, sokkelUi } from './sokkel-ui.ts'
 
 const TARGET = join(ROOT, 'tokens', 'tokens.resolved.json')
-const CATALOG = join(ROOT, 'messages', 'en.json')
+/** English first: the specs name its messages. The rest are translations of it. */
+const LANGUAGES = ['en', 'fil', 'nb']
+const catalogFile = (language: string) => join(ROOT, 'messages', `${language}.json`)
 const META_SCHEMA = join(ROOT, 'vendor', 'json-schema-2020-12.json')
 const index = JSON.parse(readFileSync(join(ROOT, 'index.json'), 'utf8')) as {
     tokens: { cssOnly: string[] }
@@ -100,14 +103,14 @@ function written(value: unknown, indent = ''): string {
 }
 const resolved = `${written(result)}\n`
 const count = Object.values(result.paints).reduce((sum, theme) => sum + Object.keys(theme.light).length + Object.keys(theme.dark).length, 0)
-/** Every package's English catalog as one, by id, sorted as sokkel-ui sorts its own. */
-function catalogOf(): string {
+/** Every package's catalog in one language as one, by id, sorted as sokkel-ui sorts its own. */
+function catalogOf(language: string): string {
     const merged: Record<string, string> = {}
     for (const pkg of source.list('packages')) {
         let text: string
         try {
             if (!source.list(`packages/${pkg}`).includes('messages')) continue
-            text = source.read(`packages/${pkg}/messages/en.json`)
+            text = source.read(`packages/${pkg}/messages/${language}.json`)
         } catch {
             continue
         }
@@ -119,7 +122,8 @@ function catalogOf(): string {
     const sorted = Object.fromEntries(Object.entries(merged).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
     return `${JSON.stringify(sorted, null, 4)}\n`
 }
-const catalog = catalogOf()
+const catalogs = LANGUAGES.map((language) => ({ file: catalogFile(language), text: catalogOf(language) }))
+const messageCount = Object.keys(JSON.parse(catalogs[0].text) as object).length
 /** sokkel-ui's `JSON_SCHEMA_2020_12`, a plain object in a TypeScript module, as JSON. */
 function metaSchemaOf(): string {
     const module = new Bun.Transpiler({ loader: 'ts' }).transformSync(source.read('packages/core/src/components/json-schema.ts'))
@@ -136,8 +140,9 @@ if (process.argv.includes('--check')) {
         console.error(`${TARGET} is not what ${said}'s tokens and the specs make: run bun scripts/resolve.ts`)
         process.exit(1)
     }
-    if (!existsSync(CATALOG) || readFileSync(CATALOG, 'utf8') !== catalog) {
-        console.error(`${CATALOG} is not ${said}'s catalogs: run bun scripts/resolve.ts`)
+    for (const { file, text } of catalogs) {
+        if (existsSync(file) && readFileSync(file, 'utf8') === text) continue
+        console.error(`${file} is not ${said}'s catalogs: run bun scripts/resolve.ts`)
         process.exit(1)
     }
     if (!existsSync(META_SCHEMA) || readFileSync(META_SCHEMA, 'utf8') !== metaSchema) {
@@ -145,15 +150,15 @@ if (process.argv.includes('--check')) {
         process.exit(1)
     }
     console.log(
-        `tokens/tokens.resolved.json matches ${said} and the specs: ${String(count)} paints; messages/en.json its catalogs; vendor/json-schema-2020-12.json its meta-schema`,
+        `tokens/tokens.resolved.json matches ${said} and the specs: ${String(count)} paints; messages/ its catalogs; vendor/json-schema-2020-12.json its meta-schema`,
     )
 } else {
     writeFileSync(TARGET, resolved)
-    mkdirSync(dirname(CATALOG), { recursive: true })
-    writeFileSync(CATALOG, catalog)
+    mkdirSync(join(ROOT, 'messages'), { recursive: true })
+    for (const { file, text } of catalogs) writeFileSync(file, text)
     mkdirSync(dirname(META_SCHEMA), { recursive: true })
     writeFileSync(META_SCHEMA, metaSchema)
     console.log(
-        `wrote tokens/tokens.resolved.json from ${said}: ${String(count)} paints; messages/en.json: ${String(Object.keys(JSON.parse(catalog)).length)} messages; vendor/json-schema-2020-12.json`,
+        `wrote tokens/tokens.resolved.json from ${said}: ${String(count)} paints; messages/: ${String(messageCount)} messages in ${LANGUAGES.join(', ')}; vendor/json-schema-2020-12.json`,
     )
 }
