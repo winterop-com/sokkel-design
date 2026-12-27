@@ -34,26 +34,30 @@ Sources: sokkel-ui `packages/core/src/components/SettingsDialog.tsx` (`SettingsD
 | entry | A section: its icon and label, cut short. The shown one is marked. On a phone, it is a finger tall with a chevron, and none is marked |
 | pane | The shown section, which scrolls on its own: its heading, its lead, its rows, its foot. When nothing is left, it shows "No setting matches the search." |
 | row | One setting: its title, and what it does under the title. Its control is at the end while the row is 512 wide, else under its words. A note is under both. The rows have rules between them |
+| part | Optional: a title of its own over more rows of the section, after the section's own rows. The title is a heading one level below the section's |
 | footer | parts/dialog's band: Reset to defaults, the note, Done |
 | reset | Reset to defaults, ghost. It asks once more before it resets the shown section (or every setting with `resetScope="all"`). It is not shown while the shown section has `reset: false` |
 | saved | The note: "Changes are saved as you make them", or the app's own. A screen reader reads it as a status |
 | done | Done, default; it closes the dialog |
 
 **The search** keeps a setting that has every typed word in its title, its description, its keywords, or
-its section's label or heading. Thus a search for a section's name keeps the whole section. A section or
-group that is left empty is dropped. When the chosen section has no match, the first section left is
+its part's title, or its section's label or heading. Thus a search for a section's name keeps the whole
+section, and a search for a part's title keeps the whole part. A part, section or group that is left
+empty is dropped, with its title. When the chosen section has no match, the first section left is
 shown.
 
 ## Options
 
-- `groups`: `[{ id, title?, sections: [{ id, label, icon?, heading?, lead?, foot?, settings, reset? }]
-  }]`, each setting `{ id, title, description?, note?, control, layout?, keywords? }`. This is data, the
+- `groups`: `[{ id, title?, sections: [{ id, label, icon?, heading?, lead?, foot?, settings, parts?, reset? }]
+  }]`, each part `{ id, title, settings }`, each setting `{ id, title, description?, note?, control, layout?, keywords? }`. This is data, the
   same on every target. A setting's words are data beside its control. Thus a renderer can take them as
   data and find the rows that a search keeps without drawing them (sokkel-egui's proposal f6).
 - `active` (the shown section), `search`, `phoneStart` (`list` by default, or `section`), `footer`
   (the app's note), `onReset` with `resetScope` (`section` by default, or `all`).
 - A section's `reset: false` (`sectionReset` in the JSON) leaves out Reset to defaults while the section
   is shown.
+- A section's `parts` divide a long list, such as the plugins of the user and the built-in plugins. A
+  section can have parts and no settings of its own. A part without settings is not drawn.
 - A setting's `layout`: `auto` (default; at the end while the row is 512 wide, else below),
   `trailing` or `below`.
 
@@ -67,6 +71,7 @@ shown.
 | group title | 8 across, 4 under it, `text.badge` |
 | entry | 8 across, 6 down; 10 between the icon (16) and the label; `radius-md`; `text.body`; 2 apart. It is 34 tall from 768. Below 768, where the column is a list, it is a finger tall |
 | pane | 32 across (16 on a phone) and 20 down; the heading `text.detail-title`, 4 under it |
+| part title | `text.badge`, 16 over it (8 where it is the first content under the heading or the lead) |
 | row | 16 down, with 32 between the words and a trailing control. The title is `text.action`, and the description is `text.body` 2 under it. A control below its words is 12 under them. The note is 8 under, padded 10 by 6, `radius-control`, `text.help` |
 | footer | parts/dialog's: 16 all round, 8 between its pieces, 65 tall at regular; the note `text.help` |
 
@@ -74,7 +79,7 @@ shown.
 
 | State | Paint |
 |---|---|
-| rest | box: parts/dialog's (`popover`, a 1px `border-strong` edge, `elevation-dialog` under it; below 768 a sheet with neither). head and column: `border` rules, no ground of their own. group title: `muted-foreground`, `text.badge`. entry: `muted-foreground`, `radius-md`. lead and description: `muted-foreground`. note: `muted` ground, `muted-foreground`. rows: a `border` rule between each two. footer: `muted/50` under a `border` rule. saved: `muted-foreground`, `text.help` |
+| rest | box: parts/dialog's (`popover`, a 1px `border-strong` edge, `elevation-dialog` under it; below 768 a sheet with neither). head and column: `border` rules, no ground of their own. group title: `muted-foreground`, `text.badge`. entry: `muted-foreground`, `radius-md`. lead, description and part title: `muted-foreground`. note: `muted` ground, `muted-foreground`. rows: a `border` rule between each two. footer: `muted/50` under a `border` rule. saved: `muted-foreground`, `text.help` |
 | hover | entry: `hover` ground, `foreground` ink |
 | focus (keyboard) | entry: a 2px `ring` outline |
 | shown | entry: `secondary` ground, `foreground`, `text.action` |
@@ -128,9 +133,13 @@ own back stack goes back to that page (principle 9, sokkel-egui's proposal f49).
     (proposal f6).
   - `theme_settings` draws the appearance rows that every app shares.
 
+## Where sokkel-ui differs today
+
+As of a906774: partial. It does not draw the parts of a section.
+
 ## Where sokkel-egui differs today
 
-As of d501ba6, built. It draws the 896 by 704 box, limited to the window. The head has its close (and
+As of 9b53aef, partial. It does not draw the parts of a section. It draws the 896 by 704 box, limited to the window. The head has its close (and
 Back) at density.control-sm, a finger on a phone. The column has the search, group titles and entries (a
 focus ring, and the foreground under the pointer). The pane has headings, a section's lead and foot, and
 rows (trailing from 512, else below; notes; rules between). It also draws the footer, and the phone list
@@ -144,10 +153,10 @@ names. Settings is open state that the app keeps, not a route, and going back is
 
 ## Where sokkel-tui differs today
 
-As of 64f4b19: built.
+As of 86b0984: partial. It does not draw the parts of a section.
 
 ## Where sokkel-gpui differs today
 
-As of e224d77: built.
+As of 0d6643c: partial. It does not draw the parts of a section.
 
 - The app's state gives the section that is open; there is no route.

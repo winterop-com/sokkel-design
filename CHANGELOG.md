@@ -7,6 +7,8 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 ## Unreleased
 
+- settings-dialog and settings-page: a section can have `parts`, each with a title of its own over its
+  settings. On the page, each part has a card of its own. The search drops a part without a match.
 - Keys by name: each rule in `keyboard` has an `id` that stays, one of its kind in the part. The tests of a
   renderer name the rule by it, so new words in `when` do not break them.
 - Translations: messages/nb.json and messages/fil.json have the Norwegian and Filipino texts of sokkel-ui at
