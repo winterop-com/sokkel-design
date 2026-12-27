@@ -4,7 +4,7 @@
     "kind": "part",
     "status": "preview",
     "renderers": {
-        "sokkel-ui": {"state": "partial", "as_of": "a906774"},
+        "sokkel-ui": {"state": "built", "as_of": "7c348f3"},
         "sokkel-egui": {"state": "missing", "as_of": "ed5558c", "note": "Deprecated: sokkel-egui gets no new parts."},
         "sokkel-tui": {
             "state": "missing",
@@ -230,12 +230,6 @@
         "glyphs": ["rule", "chevron-left", "chevron-right", "search", "focus-mark"]
     },
     "drift": [
-        {
-            "renderer": "sokkel-ui",
-            "what": "the parts of a section",
-            "spec": "anatomy.partTitle, and a card for each part.",
-            "today": "As of a906774, a section has one list of settings."
-        },
         {
             "renderer": "sokkel-gpui",
             "what": "the parts of a section",

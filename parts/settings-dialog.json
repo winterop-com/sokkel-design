@@ -4,7 +4,7 @@
     "kind": "part",
     "status": "stable",
     "renderers": {
-        "sokkel-ui": {"state": "partial", "as_of": "a906774"},
+        "sokkel-ui": {"state": "built", "as_of": "7c348f3"},
         "sokkel-egui": {
             "state": "partial",
             "as_of": "9b53aef",
@@ -384,12 +384,6 @@
         "sokkel-gpui": ["The app's state gives the section that is open; there is no route."]
     },
     "drift": [
-        {
-            "renderer": "sokkel-ui",
-            "what": "the parts of a section",
-            "spec": "options groups: the parts of a section; anatomy.partTitle; layout.partTop.",
-            "today": "As of a906774, a section has one list of settings."
-        },
         {
             "renderer": "sokkel-egui",
             "what": "the parts of a section",

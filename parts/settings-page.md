@@ -77,7 +77,7 @@ search is empty, the key is the app's, to close the window.
 
 ## Where sokkel-ui differs today
 
-As of a906774: partial. It does not draw the parts of a section. It is `SettingsPage`, with `SettingCard` and `SettingRow`'s `dense` and `error`. The
+As of 7c348f3: built. It is `SettingsPage`, with `SettingCard` and `SettingRow`'s `dense` and `error`. The
 finger's height depends on the window's width (below 768), so a small desktop window has it too.
 
 ## Where sokkel-gpui differs today

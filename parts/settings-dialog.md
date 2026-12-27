@@ -133,10 +133,6 @@ own back stack goes back to that page (principle 9, sokkel-egui's proposal f49).
     (proposal f6).
   - `theme_settings` draws the appearance rows that every app shares.
 
-## Where sokkel-ui differs today
-
-As of a906774: partial. It does not draw the parts of a section.
-
 ## Where sokkel-egui differs today
 
 As of 9b53aef, partial. It does not draw the parts of a section. It draws the 896 by 704 box, limited to the window. The head has its close (and
