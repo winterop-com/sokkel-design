@@ -124,16 +124,19 @@
     },
     "keyboard": [
         {
+            "id": "enter",
             "keys": ["Enter"],
             "does": "Submits the value.",
             "when": "the field has focus, and Submit is not disabled or busy"
         },
         {
+            "id": "escape",
             "keys": ["Escape"],
             "does": "Closes the dialog and takes no value, as parts/dialog's Escape does.",
             "when": "not busy, or busy past busy-release"
         },
         {
+            "id": "tab",
             "keys": ["Tab"],
             "does": "Moves through the field (and a secret's reveal), Cancel and Submit, and stays inside the dialog."
         }

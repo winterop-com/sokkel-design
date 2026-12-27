@@ -328,34 +328,49 @@
         "fallback": {"rest": {"ink": "muted-foreground", "text": "text.help"}}
     },
     "keyboard": [
-        {"keys": ["Tab"], "does": "Focuses the control. When there is an issue, the next Tab reaches the issue mark."},
         {
+            "id": "tab",
+            "keys": ["Tab"],
+            "does": "Focuses the control. When there is an issue, the next Tab reaches the issue mark."
+        },
+        {
+            "id": "enter",
             "keys": ["Enter"],
             "does": "Calls onEnter, such as to submit or add. While busy, it does nothing.",
             "when": "a one-line input with onEnter"
         },
         {
+            "id": "escape-one-line",
             "keys": ["Escape"],
             "does": "Calls onEscape, such as to cancel an edit. While busy, it does nothing.",
             "when": "a one-line input with onEscape"
         },
         {
+            "id": "enter-mod-enter",
             "keys": ["Enter", "Mod+Enter"],
             "does": "Sends the text: onSubmit. Shift+Enter starts a line.",
             "when": "a text area with onSubmit, submitKey enter"
         },
         {
+            "id": "mod-enter",
             "keys": ["Mod+Enter"],
             "does": "Sends the text: onSubmit. Enter starts a line.",
             "when": "a text area with onSubmit, submitKey modEnter"
         },
-        {"keys": ["Enter", "Space"], "does": "Opens the issue popover.", "when": "the mark has focus"},
         {
+            "id": "enter-space",
+            "keys": ["Enter", "Space"],
+            "does": "Opens the issue popover.",
+            "when": "the mark has focus"
+        },
+        {
+            "id": "escape-popover-open",
             "keys": ["Escape"],
             "does": "Closes the issue popover. The focus stays where it was.",
             "when": "the popover is open"
         },
         {
+            "id": "click-label",
             "keys": ["Click label"],
             "does": "Focuses the control. This is also true for a control that a label does not focus by itself (an editor drawn as text)."
         }

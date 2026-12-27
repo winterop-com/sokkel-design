@@ -1,0 +1,41 @@
+name: sokkel-ui
+
+# The test that sokkel-ui runs on the specs (its src/parts.test.ts), on the specs of this change and
+# the newest sokkel-ui. A failure means one of two things: the spec is wrong, or sokkel-ui must follow
+# it. In the second case, name the pull request of sokkel-ui in this one, and merge this one first.
+on:
+    workflow_dispatch:
+    push:
+        branches: [main]
+    pull_request:
+
+# Read only: the job installs sokkel-ui and runs its test, so it holds no write token.
+permissions:
+    contents: read
+
+concurrency:
+    group: sokkel-ui-${{ github.head_ref || github.run_id }}
+    cancel-in-progress: true
+
+jobs:
+    specs:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  path: sokkel-design
+                  persist-credentials: false
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  repository: winterop-com/sokkel-ui
+                  path: sokkel-ui
+                  persist-credentials: false
+            - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+              with:
+                  bun-version-file: sokkel-ui/.bun-version
+            - run: bun install --frozen-lockfile
+              working-directory: sokkel-ui
+            - run: bun run design --from ../sokkel-design
+              working-directory: sokkel-ui
+            - run: bun test src/parts.test.ts --timeout=30000
+              working-directory: sokkel-ui

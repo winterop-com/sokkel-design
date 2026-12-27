@@ -27,6 +27,7 @@ glyph_names = {k for k in glyphs['glyphs']} | {k for k in glyphs['icons'] if not
 renderer_ids = [r['id'] for r in index.get('renderers', [])]
 catalog_path = ROOT / 'messages' / 'en.json'
 catalog = json.load(open(catalog_path)) if catalog_path.exists() else None
+translations = {p.stem: json.load(open(p)) for p in sorted((ROOT / 'messages').glob('*.json')) if p.stem != 'en'}
 
 problems = []
 made = RESOLVED.get('sokkelUi', {})
@@ -36,6 +37,12 @@ if not re.match(r'^\d+\.\d+\.\d+$', str(index.get('version', ''))):
     problems.append(f"index.json: version {index.get('version')!r} is not a version X.Y.Z (its minor is the release train's, shared by every renderer)")
 for e in jsonschema.Draft202012Validator(paints_schema).iter_errors(RESOLVED.get('paints', {})):
     problems.append(f'tokens.resolved.json paints: {"/".join(map(str, e.path))}: {e.message[:160]}')
+
+for language in ('fil', 'nb'):
+    if language not in translations: problems.append(f'messages/{language}.json is missing: run bun scripts/resolve.ts')
+for language, texts_of in translations.items():
+    for i in sorted(set(catalog or {}) - set(texts_of)): problems.append(f'messages/{language}.json has no {i}')
+    for i in sorted(set(texts_of) - set(catalog or {})): problems.append(f'messages/{language}.json: {i} is not in messages/en.json')
 
 if renderer_ids != ['sokkel-ui', 'sokkel-egui', 'sokkel-tui', 'sokkel-gpui']:
     problems.append(f'index.json: renderers {renderer_ids} are not sokkel-ui, sokkel-egui, sokkel-tui and sokkel-gpui, the keys every part\'s renderers holds')
@@ -261,6 +268,8 @@ for f in sorted(list((ROOT / 'parts').glob('*.json')) + list((ROOT / 'patterns')
     for k, v in d.get('breakpoints', {}).items():
         at = v['width'].split()[1]
         if not at.isdigit(): length_ok(at, f'{name}: breakpoints.{k}.width')
+    key_ids = [k.get('id') for k in d['keyboard']]
+    for twice in sorted({str(i) for i in key_ids if key_ids.count(i) > 1}): problems.append(f'{name}: keyboard has two rules with the id {twice}')
     messages = d.get('messages', {})
     if catalog is None: problems.append('messages/en.json is missing: run bun scripts/resolve.ts')
     else:

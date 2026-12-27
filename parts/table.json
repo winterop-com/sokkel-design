@@ -478,57 +478,85 @@
     },
     "keyboard": [
         {
+            "id": "tab",
             "keys": ["Tab"],
             "does": "Moves focus onto the table, which is one stop, and the active row is marked. Keys reach the head row and the row boxes, which are never stops of their own."
         },
-        {"keys": ["ArrowDown", "ArrowUp"], "does": "Moves the active row one row (one line of cards in the grid)."},
         {
+            "id": "down-up",
+            "keys": ["ArrowDown", "ArrowUp"],
+            "does": "Moves the active row one row (one line of cards in the grid)."
+        },
+        {
+            "id": "up",
             "keys": ["ArrowUp"],
             "does": "From the first row, enters the head row on the sorted column's head, or else the first sortable head.",
             "when": "the table view, with a sortable head drawn"
         },
         {
+            "id": "left-right",
             "keys": ["ArrowLeft", "ArrowRight"],
             "does": "Goes to the sortable head before or after, and stops at the first and the last.",
             "when": "in the head row"
         },
         {
+            "id": "enter-space",
             "keys": ["Enter", "Space"],
             "does": "Changes the selected head's order: ascending, descending, then as given.",
             "when": "in the head row"
         },
-        {"keys": ["ArrowDown"], "does": "Goes back to the rows, on the first row.", "when": "in the head row"},
-        {"keys": ["PageDown", "PageUp"], "does": "Moves the active row by one view."},
-        {"keys": ["Home", "End"], "does": "To the first or last row."},
         {
+            "id": "down",
+            "keys": ["ArrowDown"],
+            "does": "Goes back to the rows, on the first row.",
+            "when": "in the head row"
+        },
+        {"id": "page-down-page-up", "keys": ["PageDown", "PageUp"], "does": "Moves the active row by one view."},
+        {"id": "home-end", "keys": ["Home", "End"], "does": "To the first or last row."},
+        {
+            "id": "space",
             "keys": ["Space"],
             "does": "Selects the active row (with Shift, a range). Without selection, it picks the row.",
             "when": "selectable, or onOpen"
         },
-        {"keys": ["Enter"], "does": "Picks the active row: onOpen, or opens and closes its detail."},
+        {"id": "enter", "keys": ["Enter"], "does": "Picks the active row: onOpen, or opens and closes its detail."},
         {
+            "id": "shift-f10-contextmenu",
             "keys": ["Shift+F10", "ContextMenu"],
             "does": "Opens the active row's menu. The menu has every action, the inline ones too. Escape or a choice closes the menu, and the table gets the focus again.",
             "when": "rowActions"
         },
-        {"keys": ["ArrowRight"], "does": "Opens the active branch or detail. In the grid, it goes to the next card."},
         {
+            "id": "right",
+            "keys": ["ArrowRight"],
+            "does": "Opens the active branch or detail. In the grid, it goes to the next card."
+        },
+        {
+            "id": "left",
             "keys": ["ArrowLeft"],
             "does": "Closes the active branch, or moves to its parent. In the grid, it goes to the previous card."
         },
         {
+            "id": "alt-up-alt-down",
             "keys": ["Alt+ArrowUp", "Alt+ArrowDown"],
             "does": "Moves the active row a place.",
             "when": "onReorder, rows drawn as given"
         },
-        {"keys": ["Shift+Click"], "does": "Selects a range.", "when": "selectable"},
-        {"keys": ["Mod+Click"], "does": "Selects or clears one row from anywhere on it.", "when": "selectable"},
+        {"id": "shift-click", "keys": ["Shift+Click"], "does": "Selects a range.", "when": "selectable"},
         {
+            "id": "mod-click",
+            "keys": ["Mod+Click"],
+            "does": "Selects or clears one row from anywhere on it.",
+            "when": "selectable"
+        },
+        {
+            "id": "left-right-enter",
             "keys": ["ArrowLeft", "ArrowRight", "Enter"],
             "does": "On a resize handle: moves the edge. Enter (or a double click) puts the width back.",
             "when": "a handle has focus"
         },
         {
+            "id": "enter-f2-a-character",
             "keys": ["Enter", "F2", "a character"],
             "does": "Opens the active cell's editor (a character opens it on that character). Enter saves and moves down, Tab saves and moves on, and Escape drops the edit.",
             "when": "editing"
