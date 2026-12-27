@@ -96,6 +96,7 @@ sokkel-design/
     vendor/     json-schema-2020-12.json (the meta-schema a code editor checks a schema against, sokkel-ui's copy at the pin) and nerd-fonts.json
     scripts/    the resolver, verify-colors, check.py, contrast.py, renderers.py, fmt.py (scripts/README.md)
     .github/workflows/contract.yaml   the checks, against the pinned sokkel-ui
+    .github/workflows/sokkel-ui.yaml  sokkel-ui's own test of the specs, on the specs of a change
     .github/workflows/renderers.yaml  each renderer's recorded state against its default branch
     .github/workflows/pages.yaml      the specs site
     .github/workflows/release.yaml    the tag and the release when index.json's version moves

@@ -22,10 +22,12 @@ For a renderer that cannot blend, each paint has two more forms:
 The paint has the same two forms over each other surface that a spec names in `alsoStandsOn` (`flatOn`, `fadedOn`).
 Every combination that a spec paints is resolved, whether or not its `states` lists it.
 
-From the same commit, the script writes two more files:
+From the same commit, the script writes more files:
 
 - `messages/en.json` is the English catalog of every package (`packages/<package>/messages/en.json`) as one. It has
   the ICU message of each word by its id. The `messages` of the specs name these, and `check.py` compares the two.
+- `messages/nb.json` and `messages/fil.json` are the translations of sokkel-ui, by the same ids. `check.py` fails an
+  id that only one of the files has.
 - `vendor/json-schema-2020-12.json` is the JSON Schema 2020-12 meta-schema, flattened into one object as sokkel-ui
   carries it (`JSON_SCHEMA_2020_12`). The code editor of every renderer checks a schema against this copy
   (`THIRD_PARTY_NOTICES.md`).
@@ -67,7 +69,8 @@ Run it as `uv run --with jsonschema python scripts/check.py`. The full form is
 - each status against `index.json`, and the version of the index
 - the resolved paints against `schema/paints.schema.json`
 - the `renderers` of each part. sokkel-ui must have built a stable part.
-- the message id and the English of each word against `messages/en.json`
+- the message id and the English of each word against `messages/en.json`, and the ids of the translations
+- the `id` of each keyboard rule, which only one rule of a part has
 - the status vocabulary
 - the `standsOn` and `alsoStandsOn` of each part (opaque surfaces in every theme)
 - the `cells` of each part and the glyphs that they name
@@ -171,6 +174,9 @@ columns.
 3. It runs `resolve.ts --check`, `check.py`, `fmt.py` (which fails on any change) and `verify-colors.ts`.
 
 Locally, the same steps run against any checkout with `--from`.
+
+`.github/workflows/sokkel-ui.yaml` runs the test that sokkel-ui has for the specs, on the specs of a change and the
+newest sokkel-ui.
 
 `.github/workflows/renderers.yaml` runs `renderers.py` against sokkel-egui, sokkel-tui, sokkel-ui and sokkel-gpui, at
 the head of their default branch, one commit deep. Each day, on a push to main and by hand, it fails on any record
