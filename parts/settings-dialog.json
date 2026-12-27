@@ -11,7 +11,7 @@
             "note": "It draws the 896 by 704 box, limited to the window. The head has its close (and Back) at density.control-sm, a finger on a phone. The column has the search, group titles and entries (a focus ring, and the foreground under the pointer). The pane has headings, a section's lead and foot, and rows (trailing from 512, else below; notes; rules between). It also draws the footer, and the phone list and section with Back (phone_start). The search narrows the column to the sections with a match and the pane to the shown section's matching rows. The dialog or the app keeps the search (proposal f6). Reset to defaults asks through a ConfirmDialog over a nested shade, for the shown section or every setting (reset_scope). It has every word that the spec names. Settings is open state that the app keeps, not a route, and going back is the app's back stack (proposal f49)."
         },
         "sokkel-tui": {"state": "partial", "as_of": "86b0984"},
-        "sokkel-gpui": {"state": "partial", "as_of": "0d6643c"}
+        "sokkel-gpui": {"state": "built", "as_of": "1602b78"}
     },
     "summary": "An app's preferences as one large dialog over the page that it was opened from, on its own route (principle 9). It has a head with the title and a close. The sections are in a column under their group titles, with a search over every setting at the top. The shown section's rows are beside the column, and scroll on their own. A footer has Reset to defaults for the shown section, a note that changes are kept as they are made, and Done. Below 768, the dialog fills the screen, and the column is a list of sections to go into.",
     "sources": {
@@ -395,12 +395,6 @@
             "what": "the parts of a section",
             "spec": "options groups: the parts of a section; anatomy.partTitle; layout.partTop.",
             "today": "As of 86b0984, a section has one list of settings."
-        },
-        {
-            "renderer": "sokkel-gpui",
-            "what": "the parts of a section",
-            "spec": "options groups: the parts of a section; anatomy.partTitle; layout.partTop.",
-            "today": "As of 0d6643c, a section has one list of settings."
         }
     ]
 }

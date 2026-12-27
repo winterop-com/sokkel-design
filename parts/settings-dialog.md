@@ -153,6 +153,6 @@ As of 86b0984: partial. It does not draw the parts of a section.
 
 ## Where sokkel-gpui differs today
 
-As of 0d6643c: partial. It does not draw the parts of a section.
+As of 1602b78: built.
 
 - The app's state gives the section that is open; there is no route.
