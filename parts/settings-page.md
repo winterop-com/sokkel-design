@@ -82,4 +82,4 @@ finger's height depends on the window's width (below 768), so a small desktop wi
 
 ## Where sokkel-gpui differs today
 
-As of 0d6643c: partial. It does not draw the parts of a section.
+As of 1602b78: built.

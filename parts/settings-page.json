@@ -11,7 +11,7 @@
             "as_of": "86b0984",
             "note": "Settings are drawn as parts/settings-dialog only."
         },
-        "sokkel-gpui": {"state": "partial", "as_of": "0d6643c"}
+        "sokkel-gpui": {"state": "built", "as_of": "1602b78"}
     },
     "summary": "The settings of an app, which fill the room that they are given, such as a window of their own. It has parts/settings-dialog's sections, search, rows and reset, without a box and without a backdrop, and with an optional head and a foot. Its rows are dense and are in a card. A setting, a dense row and the card can each be drawn alone too.",
     "sources": {
@@ -228,13 +228,5 @@
             "footer": {"rows": 2, "note": "A rule row and a row of actions."}
         },
         "glyphs": ["rule", "chevron-left", "chevron-right", "search", "focus-mark"]
-    },
-    "drift": [
-        {
-            "renderer": "sokkel-gpui",
-            "what": "the parts of a section",
-            "spec": "anatomy.partTitle, and a card for each part.",
-            "today": "As of 0d6643c, a section has one list of settings."
-        }
-    ]
+    }
 }
