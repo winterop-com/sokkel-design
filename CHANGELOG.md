@@ -7,6 +7,8 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 ## Unreleased
 
+- qr-code (preview, new): a text as a QR code, for the camera of a phone. The renderer makes the code on
+  the device. The code is dark on light in each theme.
 - settings-dialog and settings-page: a section can have `parts`, each with a title of its own over its
   settings. On the page, each part has a card of its own. The search drops a part without a match.
 - Keys by name: each rule in `keyboard` has an `id` that stays, one of its kind in the part. The tests of a

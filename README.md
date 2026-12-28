@@ -13,7 +13,7 @@ It has the same shape as sokkel-api: one contract, an implementation per stack, 
 them. The contract decides, and each renderer stays idiomatic. When a renderer drifts, a check fails in
 the CI of that renderer before any app sees the drift.
 
-The contract covers 159 parts and three patterns. `index.json` lists each one with its status. The parts
+The contract covers 160 parts and three patterns. `index.json` lists each one with its status. The parts
 are in these families:
 
 - **The button.**
