@@ -154,6 +154,11 @@ A narrow column that scrolls fades 40 at each edge (at most 12 percent of its he
 when the column is 96 from that end. When a place reached by keyboard scrolls into view, the column keeps
 40 clear at either end.
 
+When the place shown changes, also without a press on the rail, the places scroll one time, as little as
+possible, until its entry is in view. This also occurs when the rail is first drawn. If its parent is
+folded, the parent comes into view. An entry in view does not move, so a press never moves it under the
+pointer. After that, the places stay where a person scrolls them.
+
 ## States and tokens
 
 | State | Piece: paint |
@@ -285,6 +290,7 @@ Built since (to ed5558c): the ribbon as Rail::ribbon. Built since (to 82ee4f5): 
 with the head's mark and name and a strip's tile as one link home. For expanded and onExpandedChange
 there is Rail::expanded, which the app keeps.
 
+- **The place shown in view:** as of ed5558c, not built.
 - **Scroll fade:** as of ed5558c, not built. The places scroll in a vertical egui ScrollArea (never
   sideways), with the scroll bar that the app's egui style draws and no edge fade.
 
@@ -312,5 +318,6 @@ With these came the rows' hover ground, the holding parent, and ArrowRight and A
 With the pin at dc8852e, the state of the fold button is told in words: the parent's label and Unfold or
 Fold (`foldingRail.unfold`, `foldingRail.fold`).
 
+- **The place shown in view:** as of ce4d82d, not built.
 - **Scroll fade:** as of ce4d82d, not built. The places do not scroll. Rows that reach the foot
   are not drawn, and nothing shows that there is more below.
