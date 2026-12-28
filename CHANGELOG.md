@@ -7,6 +7,8 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 ## Unreleased
 
+- code-editor: in sokkel-gpui, the pointer is a hand over a `[[link]]` while Mod is held. The links are also
+  underlined when the editor does not have the focus.
 - map-middle: sokkel-ui builds this.
 - street-map: sokkel-ui draws the look made of tokens, from tiles or from the streets of the app. It stays
   partial: the label of a point or a track can cover a part of a name.

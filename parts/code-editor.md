@@ -425,7 +425,7 @@ that offers a bracket.
 
 ## Where sokkel-gpui differs today
 
-As of e224d77: built.
+As of 6544e8f: built.
 
 - The words of the find bar have no message ids: `CodeEditor::phrases` gives them in the language of
   the app.
