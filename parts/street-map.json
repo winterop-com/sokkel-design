@@ -14,9 +14,7 @@
         "sokkel-gpui": {"state": "built", "as_of": "89a9acd"}
     },
     "summary": "A quiet ground of streets for a map, for zoom 10 to 17. It draws water, green areas, roads by class, borders, the names of places, and the names of streets along them. It has one fixed look, made of the theme's card and foreground, light or dark. Thus what is on the map is what the reader sees. There is no style language. The part is drawn from vector tiles or from streets that the app has itself.",
-    "sources": {
-        "sokkel-ui": ["packages/maps/src/street-map.ts", "packages/maps/src/streets.ts"]
-    },
+    "sources": {"sokkel-ui": ["packages/maps/src/street-map.ts", "packages/maps/src/streets.ts"]},
     "anatomy": {
         "ground": "Fills the map: foreground at 6 percent on card; in the dark, card itself.",
         "park": "Parks and grass kept as parks.",
