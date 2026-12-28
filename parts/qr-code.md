@@ -52,5 +52,5 @@ screen reader reads it one character at a time.
 ## Where each renderer stands
 
 - sokkel-ui, as of 8f9a5b2: built (preview).
-- sokkel-gpui, as of 0ec6749: missing. It is next.
+- sokkel-gpui, as of d392ddb: built, as `QrCode`.
 - sokkel-tui and sokkel-egui: missing.
