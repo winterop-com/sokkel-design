@@ -7,6 +7,8 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 ## Unreleased
 
+- rail: when the place shown changes, the places scroll until its entry is in view. After that, they stay
+  where a person scrolls them.
 - qr-code (preview, new): a text as a QR code, for the camera of a phone. The renderer makes the code on
   the device. The code is dark on light in each theme.
 - settings-dialog and settings-page: a section can have `parts`, each with a title of its own over its
