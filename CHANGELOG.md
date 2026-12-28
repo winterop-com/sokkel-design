@@ -7,6 +7,9 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 ## Unreleased
 
+- map-middle: sokkel-ui builds this.
+- street-map: sokkel-ui draws the look made of tokens, from tiles or from the streets of the app. It stays
+  partial: the label of a point or a track can cover a part of a name.
 - rail: when the place shown changes, the places scroll until its entry is in view. After that, they stay
   where a person scrolls them.
 - qr-code (preview, new): a text as a QR code, for the camera of a phone. The renderer makes the code on

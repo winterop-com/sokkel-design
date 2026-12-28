@@ -41,6 +41,7 @@ None of its own: the app gives the button's words, because only the app knows th
 
 ## Where each renderer stands
 
-- sokkel-ui, sokkel-tui: missing.
+- sokkel-ui: built, as of 0f7a73e.
+- sokkel-tui: missing.
 - sokkel-egui: missing. It is deprecated and gets no new parts.
 - sokkel-gpui: built, as of 42d23b6.
