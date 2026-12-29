@@ -28,7 +28,7 @@ Lazy, File tree, Hierarchy, Long labels, Fifty thousand).
 | label | One line, cut with an ellipsis at its end (or before its tail with `cut="middle"`). If it is cut, a tooltip shows its whole text on hover and keyboard focus. The match of the query is marked in `primary/15` under `primary-ink` |
 | reason, meta | On a row that is off, its reason (at most half the row); a short fact at the end in tabular figures. Both are `text.help` in `muted-foreground` |
 | row toggles | `rowToggles`: ghost xs square buttons at the end, with the icon while set and `iconOff` while not set. A toggle that is not set shows on hover or keyboard focus only (always on a coarse pointer) |
-| actions | With `actions`: a ghost xs square more button 4 from the end, named `words.actions`, shown on hover, on keyboard focus or while open. It opens the menu of the row (parts/dropdown-menu, 192 wide), and a right-click opens the same menu. While the button shows, the words of the row fade out under it |
+| actions | With `actions`: a ghost xs square more button 4 from the end, named `words.actions`, shown on hover, on keyboard focus or while open. It opens the menu of the row (parts/dropdown-menu, 192 wide), and a right-click opens the same menu. While the button shows, the row toggles and the meta step to the left of it, and the label is cut before them. A label with nothing after it fades out under the button |
 | rename field | While the row is renamed: the label becomes a field 24 tall, padded 4, on `field` with a `primary` edge, `radius-sm`. Its text is selected, and its name is `words.rename` |
 | refusal | The reason why a name is refused, under the field, over the rows below. It goes from the indent of the row to 4 before its end: `popover` ground, `critical` edge, `critical-ink`, `text.help`, padded 6 by 4, `elevation-pop`. It is an alert that describes the field |
 | drop line, drop ring | During a drag. The line is 2, in `primary`, along the top or bottom edge of a row. The ring is 2, in `ring`, inside a branch (or inside the whole tree, for the top level) |
@@ -179,6 +179,6 @@ rule; proposals c84 and c85).
 
 As of e224d77: built.
 
-- While the actions of a row show, its words are cut before them. They do not fade, because gpui has
-  no mask.
+- While the actions of a row show, a label with nothing after it is cut before them. It does not fade,
+  because gpui has no mask.
 - The app keeps the levels that are loaded.
