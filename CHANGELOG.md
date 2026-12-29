@@ -9,6 +9,8 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 - code-editor: in sokkel-gpui, the pointer is a hand over a `[[link]]` while Mod is held. The links are also
   underlined when the editor does not have the focus.
+- map-area, map-compass, map-layer-toggle and map-ruler: the hover ground of the button is on top of card, so the
+  map does not show through. map-middle already had this rule. sokkel-ui now follows it.
 - map-middle: sokkel-ui builds this. `takenMessage` gives the words that a screen reader says after each
   press. A person who does not see the new point did not know that the place is set.
 - street-map: sokkel-ui draws the look made of tokens, from tiles or from the streets of the app. It stays
