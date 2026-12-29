@@ -42,7 +42,7 @@ None of its own: the app gives the button's words and `takenMessage`, because on
 
 ## Where each renderer stands
 
-- sokkel-ui: built, as of 9f37bc2.
+- sokkel-ui: built, as of 4ebe63d.
 - sokkel-tui: missing.
 - sokkel-egui: missing. It is deprecated and gets no new parts.
 - sokkel-gpui: built, as of 203d6db.
