@@ -2,7 +2,7 @@
 
 Sets a place on a map without a pointer. A cross is in the middle of the map, the reader moves the map under it, and a button takes the position under the cross. It is also the steadier way with a pointer or a finger, because nothing covers the place that is set. The structured spec is [`map-middle.json`](map-middle.json).
 
-It is a `preview` part that starts in sokkel-gpui. sokkel-ui does not draw it yet.
+It is a `preview` part. sokkel-ui and sokkel-gpui build it.
 
 ## Anatomy
 
@@ -15,6 +15,7 @@ It is a `preview` part that starts in sokkel-gpui. sokkel-ui does not draw it ye
 
 - `label`: The words on the button, which tell what it does with the place, such as Moor here.
 - `onTake`: Called with the position in the middle of the map when the button is pressed, with a longitude from -180 to 180. The part keeps nothing and draws no mark there. The app does this, with a point of its own.
+- `takenMessage`: The words that a screen reader says after each press, such as The mooring is set. It says them politely, and also when the same words come again. A person who does not see the new point needs them. They are not on the screen. Without them, the part says nothing.
 - `corner` (`top-left`, `top-right`, `bottom-left`, `bottom-right`): The corner of the button.
 
 ## Sizes
@@ -33,15 +34,15 @@ It is a `preview` part that starts in sokkel-gpui. sokkel-ui does not draw it ye
 - Arrows, with the map in focus: move the map under the cross, as they move any map.
 - `+` and `-`, with the map in focus: zoom in and out round the cross.
 - Tab, with the map in focus: moves the focus from the map to the button, among the map's other controls.
-- Enter or Space, with the button in focus: takes the place.
+- Enter or Space, with the button in focus: takes the place. A screen reader says `takenMessage`, if there is one.
 
 ## Words
 
-None of its own: the app gives the button's words, because only the app knows the purpose of the place.
+None of its own: the app gives the button's words and `takenMessage`, because only the app knows the purpose of the place.
 
 ## Where each renderer stands
 
-- sokkel-ui: built, as of 0f7a73e.
+- sokkel-ui: built, as of 9f37bc2.
 - sokkel-tui: missing.
 - sokkel-egui: missing. It is deprecated and gets no new parts.
-- sokkel-gpui: built, as of 42d23b6.
+- sokkel-gpui: built, as of 203d6db.
