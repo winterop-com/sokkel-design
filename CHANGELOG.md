@@ -7,6 +7,9 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 ## Unreleased
 
+- toast: `place` puts the toasts at the bottom or the top edge, at the end or in the middle. The default stays
+  `bottom-end`. At the top, the stack grows down, and a swipe up closes a toast. sokkel-ui builds this.
+- Words: `videoPlayer.soundTrack` is the name of the menu of sound tracks in a video player.
 - code-editor: in sokkel-gpui, the pointer is a hand over a `[[link]]` while Mod is held. The links are also
   underlined when the editor does not have the focus.
 - map-area, map-compass, map-layer-toggle and map-ruler: the hover ground of the button is on top of card, so the
