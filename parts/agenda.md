@@ -2,7 +2,7 @@
 
 The events of several days as one list, as in the agenda of a calendar. Each day has a head that stays at the top while the day's events scroll under it. The head shows the date, with Today or Tomorrow beside it. Then come the day's events, as a day's list draws them.
 
-The all-day events are first. Then comes each timed event with its times, its calendar's color bar, its title and its detail. On today, a line shows the place of now. Days with no events are left out, or are listed with a line that says so. When no day has an event, one line says so. The structured spec is [`agenda.json`](agenda.json).
+The all-day events are first. Then comes each timed event with its times, its calendar's color bar, its title and its detail. On today, a line shows the place of now. An event that takes no time is on the day in which it starts, also at midnight. Days with no events are left out, or are listed with a line that says so. When no day has an event, one line says so. The structured spec is [`agenda.json`](agenda.json).
 
 Sources: sokkel-ui `packages/core/src/components/calendar/Agenda.tsx`, `packages/core/src/components/calendar/DayAgenda.tsx`.
 

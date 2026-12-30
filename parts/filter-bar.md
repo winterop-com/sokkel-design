@@ -76,6 +76,7 @@ Sources: sokkel-ui `packages/core/src/components/FilterBar.tsx`, `packages/core/
 - ArrowUp, ArrowDown, Enter (a set's editor is open): Move the highlight through a set's values, and tick
   the highlighted one or clear its tick. The typed text goes into the search.
 - Enter (a value's field has focus): Closes the editor. If nothing is filled in, its filter is removed.
+  The Enter that ends a word that an input method composes does not close it.
 - Escape (open): Closes the fields menu or the editor. If it was opened from the keyboard, the focus goes
   back to what opened it. If an editor closes with nothing filled in, its filter is removed.
 - Enter, Space (a chip's remove has focus): Removes that filter.

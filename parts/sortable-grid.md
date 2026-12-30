@@ -75,6 +75,9 @@ grid gives it to the app as a `DragData`, and the app gives that to the part und
 the card is over the grid again, the grid sorts it again. With the keyboard, a card never leaves its
 grid (proposal c93).
 
+For a screen reader, the grid is a list and each card is an item of it. If the whole card is the grip, the grid
+is a group, because a list cannot hold buttons.
+
 ## Where each renderer stands
 
 - sokkel-egui: As of fc9d27e: The placeholder is at 0.5 (spec 0.4).

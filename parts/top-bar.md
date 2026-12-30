@@ -40,10 +40,13 @@ The bar keeps 48 at its end for it. That toggle is the shell's (`patterns/shell`
   - `ancestor` has only the screens above.
   - Every crumb with an `href` is a link, and a chevron is after the last.
   - On a phone, only the last crumb shows. It is the way back, after a back chevron.
+  - In a narrow room, the crumbs before the last one lose their text first. A crumb of up to six letters
+    stays whole.
 - `mark`, `search`, `actions`, and `center` (controls centered on the bar; below 768, a row of
   their own under the rest).
 - `palette` (default true; false leaves the button out, as for a specimen on a page), `onSearch`,
-  and `shortcut` (the keys, shown only when bound).
+  and `shortcut` (the keys, shown only when bound). The name of the button for a screen reader does not
+  include the keys.
 - Context made explicit (rule 2):
   - `inShell`: in a `Shell`, a mounted screen's `useShellTrail` replaces the bar's trail. The
     button opens the shell's palette and shows `shortcutLabel('k')`. That trail can come from the

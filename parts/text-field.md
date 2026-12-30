@@ -104,7 +104,8 @@ The other pieces have these paints:
 ## Keyboard
 
 - Tab focuses the control. When there is an issue, the next Tab reaches the issue mark, a button.
-- Enter calls `onEnter` and Escape calls `onEscape` (one-line input only).
+- Enter calls `onEnter` and Escape calls `onEscape` (one-line input only). The Enter that ends a word that an
+  input method composes calls nothing.
 - In a text area with `onSubmit`, Enter sends the text and Shift+Enter starts a line. Cmd+Enter or
   Ctrl+Enter sends it too. With `submitKey` `modEnter`, only those two send it and Enter starts a line,
   for a text that has paragraphs. On a touch screen, Enter always starts a line, so a button beside the

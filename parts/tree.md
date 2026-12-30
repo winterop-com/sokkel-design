@@ -78,6 +78,7 @@ Lazy, File tree, Hierarchy, Long labels, Fifty thousand).
 - Enter or Space selects. In multiple choice, Space adds or removes a row. Shift with the arrows or
   a press selects a run. Cmd (Ctrl) with a press adds or removes one row.
 - F2 opens the rename field. In the field, Enter keeps the name and Escape drops it.
+  A key that an input method uses to compose a word does not keep or drop the name.
 - With `onMove`: Alt with ArrowUp or ArrowDown moves the row one place in its level. Alt with
   ArrowRight moves it into the branch above it, and Alt with ArrowLeft moves it out beside its
   parent. `words.moved` tells the new place.

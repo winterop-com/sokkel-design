@@ -70,7 +70,7 @@ grows down.
 
 | Keys | Does | When |
 |---|---|---|
-| F6 | Moves the focus into the toasts from anywhere and holds every timer. Tab past the last toast, or Shift Tab before the first, returns the focus | a toast is shown |
+| F6 | Moves the focus into the toasts from anywhere and holds every timer. Tab past the last toast, or Shift Tab before the first, returns the focus. A dialog that an action opens keeps the focus | a toast is shown |
 | Tab | Moves to each toast, then to its action and close, newest first | focus is in the toasts |
 | Escape | Closes the toast that has the focus, or that contains the focus | focus is in a toast |
 | Enter, Space | Presses the action or the close | it has focus |

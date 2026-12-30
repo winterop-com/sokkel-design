@@ -70,7 +70,8 @@ square from the poster that the app gives (f73).
 - With the suggestions open: Down and Up move, and stop at the ends. Enter or Tab puts the person in as
   `@handle` (Enter does not send). Home and End go to the first and the last, and the caret does not move.
   Escape closes the suggestions.
-- Escape cancels a dictation that listens or transcribes, or clears its failure.
+- Escape cancels a dictation that listens or transcribes, or clears its failure. If the transcriber or the
+  microphone fails at once, the dictation shows its failure, and the microphone goes off.
 
 ## Words
 

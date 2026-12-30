@@ -5,7 +5,8 @@ a time on the wall clock with no zone, `HH:mm` (or `HH:mm:ss` with `seconds`), o
 
 `930`, `9.30` and `9:30 pm` all read. Hours, minutes and seconds are split by `:` or `.`, or typed as
 digits in a row. A period word at the end (or its first letter) reads the hour on a 12-hour clock,
-whichever clock the field writes. When the user leaves the field, a time that reads is written again on
+whichever clock the field writes. A period word can be in any script. Its case, dots and spaces have no
+effect. The first letter counts only when the two words start with different letters. When the user leaves the field, a time that reads is written again on
 the field's clock. Text that is not a time makes the value null, and the field shows the issue when the
 user leaves it.
 

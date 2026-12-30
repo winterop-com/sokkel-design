@@ -193,6 +193,12 @@ reads the active row each time that it moves, and `label` tells it what the tabl
 - With `editing`: Enter, F2 or a typed character opens the cell. Enter saves and moves down, Tab
   saves and moves on, and Escape drops the edit.
 
+For a screen reader, the table is a tree grid when its rows open or when it has groups. Otherwise, it is a
+grid. Each control and each text of a row, a card or a stacked row is in a cell. What a drag says is outside
+the grid.
+
+If a part of the table loads late, it does not take the text or the focus of a person who types in a row.
+
 ## In cells
 
 The table's cells note in `table.json` gives its frame, head, rows, grip, stacked cards, foot, and the
