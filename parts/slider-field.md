@@ -62,6 +62,8 @@ Sources: sokkel-ui `packages/core/src/components/SliderField.tsx`, `packages/cor
 - ArrowUp, ArrowDown (the number box has focus): Steps the value by step, or ten steps with Shift, as parts/number-field does.
 - Tab: Gives the focus to the thumb, then to the number box with editable.
 
+For a screen reader, the thumb has the name of the setting.
+
 ## In cells
 
 Stacked: the name and the value are on one row, the slider's row is under it, and the help is under

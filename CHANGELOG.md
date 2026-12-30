@@ -9,7 +9,18 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 - toast: `place` puts the toasts at the bottom or the top edge, at the end or in the middle. The default stays
   `bottom-end`. At the top, the stack grows down, and a swipe up closes a toast. sokkel-ui builds this.
+- Words: `combobox.open`, `combobox.clear` and `combobox.remove` are the names of the icon buttons of a combobox.
 - Words: `videoPlayer.soundTrack` is the name of the menu of sound tracks in a video player.
+- top-bar: in a narrow room, the crumbs before the last one lose their text first. A short crumb stays whole.
+- table: a part that loads late does not take the text of a person who types in a row.
+- table, sortable-grid, rail, sub-nav, slider-field, refresh-control and top-bar: the roles and names for a screen reader.
+- text-field, tree, emoji-picker and filter-bar: the Enter that ends a word that an input method composes does
+  nothing in the part.
+- time-field: a period word can be in any script. Its first letter counts only when the two words start with
+  different letters.
+- agenda: an event that takes no time is on the day in which it starts, also at midnight.
+- composer: a dictation that fails at once shows its failure, and the microphone goes off.
+- toast: a dialog that the action of a toast opens keeps the focus.
 - code-editor: in sokkel-gpui, the pointer is a hand over a `[[link]]` while Mod is held. The links are also
   underlined when the editor does not have the focus.
 - map-area, map-compass, map-layer-toggle and map-ruler: the hover ground of the button is on top of card, so the

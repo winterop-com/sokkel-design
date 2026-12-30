@@ -49,7 +49,8 @@ became due while the page was hidden, it runs at once when the page shows again.
 
 - Tab reaches refresh, then the pause if it is shown, then the interval.
 - Enter or Space on refresh refreshes now. On the pause, it pauses or resumes.
-- Enter, Space or ArrowDown on the interval opens the menu (parts/dropdown-menu's keys).
+- Enter, Space or ArrowDown on the interval opens the menu (parts/dropdown-menu's keys). Its name for a
+  screen reader includes the interval that it shows.
 
 ## In cells
 

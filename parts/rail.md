@@ -197,6 +197,10 @@ pointer. After that, the places stay where a person scrolls them.
 - Escape closes an open flyout. It also closes an entry's menu, and the focus goes back to its more
   button. In the drawer it closes the drawer (the shell's).
 
+For a screen reader, the name of a collapsed entry includes its count or its unread mark. The name of the
+account button includes the person and the detail. The edge of a collapsed rail is a button that opens the
+rail.
+
 ## Words
 
 `RAIL_WORDS`: `collapse` "Collapse the navigation", `expand` "Expand the navigation", `resize`

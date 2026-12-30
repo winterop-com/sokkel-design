@@ -76,6 +76,7 @@ Among equals, shorter names are first.
 ## Keyboard
 
 - Down from the search enters the grid. Enter in the search picks the first emoji found.
+  The Enter that ends a word that an input method composes picks nothing.
 - In the grid, Left and Right move across cells and sections, and Up and Down move by rows in the
   same column. Up from the first row goes back to the search. Home and End go to the ends, and the
   moves stop at the ends. Enter or Space picks.

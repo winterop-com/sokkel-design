@@ -117,8 +117,8 @@ edge folds and opens the column). The app gives the title, the label and the con
   drag follows the pointer on the document. While folding, the drag sets `data-folding` on the box,
   which fades the aside.
 
-  The edge is a separator with its value while the column is open. When folded, it has no value and
-  takes no pointer. Below `from`, the column and its edge are not drawn.
+  The edge is a separator with its value while the column is open. When folded, it is a button without a
+  value, and it takes no pointer. Below `from`, the column and its edge are not drawn.
 - **sokkel-egui:** `SubNav::new(id, &mut width).show(ui, top, body)`. The app keeps the width, and
   the top row is a closure in place of `title`, `search` and `actions`.
 
