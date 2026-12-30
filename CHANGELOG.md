@@ -7,6 +7,10 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 ## Unreleased
 
+- top-bar: the last crumb always shows. In a very narrow room, the crumbs before it are not shown, the first
+  ones first (`leastCrumb`, `leastLast`). Before, they kept a smallest width, and the last one could go out
+  of view.
+
 ## 0.47.0
 
 This is the contract for the 0.47 release train. sokkel-ui and sokkel-gpui each release 0.47.0 against it.

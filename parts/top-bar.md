@@ -41,7 +41,7 @@ The bar keeps 48 at its end for it. That toggle is the shell's (`patterns/shell`
   - Every crumb with an `href` is a link, and a chevron is after the last.
   - On a phone, only the last crumb shows. It is the way back, after a back chevron.
   - In a narrow room, the crumbs before the last one lose their text first. A crumb of up to six letters
-    stays whole.
+    stays whole. The last crumb always shows ("Sizes" gives the order).
 - `mark`, `search`, `actions`, and `center` (controls centered on the bar; below 768, a row of
   their own under the rest).
 - `palette` (default true; false leaves the button out, as for a specimen on a page), `onSearch`,
@@ -69,6 +69,15 @@ The bar keeps 48 at its end for it. That toggle is the shell's (`patterns/shell`
 
 The trail is `text.body`, with crumbs and chevrons 4 apart. The back chevron is 16, 2 before its
 crumb. The mark's tile is 28. The actions are 6 apart.
+
+When the trail has too little room, this is the order:
+
+1. The crumbs before the last lose their text, down to 24 for the words (`leastCrumb`). One of up to six
+   letters stays whole.
+2. The last crumb loses its text, down to 96 (`leastLast`), or its own width if that is less.
+3. The first crumbs are not shown, one after the other. The last crumb by itself takes all the room.
+
+A crumb that is not shown gets no focus, or it shows while it has the focus.
 
 ## States and tokens
 

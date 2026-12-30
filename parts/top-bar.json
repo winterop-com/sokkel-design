@@ -167,6 +167,14 @@
             "value": "breakpoint-md",
             "note": "The md breakpoint. Below it, only the last crumb shows, the palette is an icon, and there is no search field."
         },
+        "leastCrumb": {
+            "value": 24,
+            "note": "The least width of the words of a crumb before the last, in a narrow room. One of up to six letters stays whole."
+        },
+        "leastLast": {
+            "value": 96,
+            "note": "The least width of the last crumb while others show, or its own width if that is less. With no room for it, the first crumbs are not shown."
+        },
         "centerGap": {"value": 6, "note": "Between the center's controls."},
         "centerWrapGap": {
             "value": 4,
