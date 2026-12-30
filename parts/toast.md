@@ -1,8 +1,8 @@
 # Toast
 
 The one toast of the library: a short card that tells what an action just did, and then goes away.
-It is in the bottom corner of the window, over the page. On the popover ground, it has the mark of
-its type, a title, a description, at most one action and a close. It closes itself after a time,
+It is in the bottom corner of the window, or in the place that the app chooses, over the page. On
+the popover ground, it has the mark of its type, a title, a description, at most one action and a close. It closes itself after a time,
 unless the reader is on it. While the pointer is over the toasts, the focus is in them, or the
 window is in the background, every timer is held.
 
@@ -21,7 +21,7 @@ Sources: sokkel-ui `packages/core/src/components/ui/toast.tsx` (`Toaster`, `toas
 
 | Piece | What it is |
 |---|---|
-| region | The bottom end corner of the window, 16 in, at most 384 wide (below 640, the window less 16 at each side). It is named `words.region` and announced politely. F6 moves the focus to it |
+| region | The bottom end corner of the window, 16 in, at most 384 wide (below 640, the window less 16 at each side). `place` puts it in the middle, or at the top. It is named `words.region` and announced politely. F6 moves the focus to it |
 | toast | One card on `popover` in `popover-foreground`, a 1px `border` edge, `radius-surface`, `elevation-pop` |
 | mark | With a type, 16 square, in the ink of its type, as the tones of the banner: a circled check in `good-ink` (success), info in `info-ink` (info), a triangle in `warning-ink` (warning), an octagon with an x in `critical-ink` (error), or the spinner in the ink of the card (loading) |
 | title | The title that the app gives, at weight 450 |
@@ -38,15 +38,21 @@ Sources: sokkel-ui `packages/core/src/components/ui/toast.tsx` (`Toaster`, `toas
 - `priority`: `low` (by default) is announced politely; `high` is announced immediately, as an
   alert. The two priorities have the same look.
 - `limit` (3): a newer toast pushes the oldest toast out of view, where it waits for its turn.
+- `place`: `bottom-end` (by default), `bottom`, `top-end` or `top`. It is one place for all the toasts
+  of a window. Use the top when the bottom has controls that a toast must not cover, such as those of
+  a video.
 - `onOpenChange` tells the app that the toast closed, whatever closed it (sokkel-ui:
   `toast.add({ onClose })`).
 
 ## Layout and motion
 
 In the open column, there is 12 between toasts. In the stack, each toast behind shows 12 above the
-toast in front of it, and is drawn 10 percent smaller. A toast slides in from under the edge of the
+toast in front of it, and is drawn 10 percent smaller. A toast slides in from past the edge of the
 window. It leaves in the same direction, or in the direction of the swipe, over 500 ms. With reduced
 motion, nothing moves.
+
+At the top, the newest toast is at the edge, and the older toasts show 12 below it. The open column
+grows down.
 
 ## States
 
@@ -56,7 +62,7 @@ motion, nothing moves.
 - expanded: the pointer is over the toasts, or the focus is in them. Each toast is shown in full,
   and every timer is held.
 - hover: the pointer is over the close. Its ink changes from quiet to the foreground.
-- swiped: a drag down or toward the end moves a toast. Past the threshold, the toast leaves and
+- swiped: a drag down (up at the top) or toward the end moves a toast. Past the threshold, the toast leaves and
   closes. Before the threshold, it springs back. A drag on the action or the close does not swipe.
 - focus: the focus outline is outside the toast.
 
@@ -126,5 +132,5 @@ title and then its description.
 
 As of e224d77: built.
 
-- The pointer swipes it away, down or toward the end, because gpui does not tell a finger from a
-  pointer.
+- The pointer swipes it away, past the edge or toward the end, because gpui does not tell a finger
+  from a pointer.
