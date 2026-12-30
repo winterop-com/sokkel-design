@@ -7,6 +7,18 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 ## Unreleased
 
+## 0.47.0
+
+This is the contract for the 0.47 release train. sokkel-ui and sokkel-gpui each release 0.47.0 against it.
+sokkel-tui is paused and has no release in this train. sokkel-egui is archived.
+
+The minor version moves because some roles and names for a screen reader changed. The looks, the options and the
+keys of these parts are the same. A test that finds a control by its role or its name can need a change. The
+notes of sokkel-ui 0.47.0 list each one.
+
+New in preview since 0.46: progress-cell (in 0.46.1), no-access, settings-page, hotkey-field, key-caps,
+map-middle, street-map and qr-code. sokkel-gpui is the new native renderer.
+
 - toast: `place` puts the toasts at the bottom or the top edge, at the end or in the middle. The default stays
   `bottom-end`. At the top, the stack grows down, and a swipe up closes a toast. sokkel-ui builds this.
 - Words: `combobox.open`, `combobox.clear` and `combobox.remove` are the names of the icon buttons of a combobox.
