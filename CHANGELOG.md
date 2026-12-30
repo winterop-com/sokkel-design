@@ -7,6 +7,10 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 ## Unreleased
 
+## 0.47.1
+
+This is a patch on the 0.47 train. No option, word or color changes.
+
 - top-bar: the last crumb always shows. In a very narrow room, the crumbs before it are not shown, the first
   ones first (`leastCrumb`, `leastLast`). Before, they kept a smallest width, and the last one could go out
   of view.
