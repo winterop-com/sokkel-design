@@ -497,3 +497,25 @@ The renderers would then mean different things.
 
 **Renderer.** Read the allowance in the text of the part before you call a difference drift. A
 difference that the text does not allow is drift. Record it with what is drawn today.
+
+### 26. The keyboard keeps its place
+
+**Rule.** When the control with the keyboard focus goes away, another control near it gets the focus. A
+control goes away when its press removes it, replaces it, hides it or disables it. A part that knows
+the best place moves the focus itself: a closed tab gives it to the tab shown next, and a closed dialog
+gives it to the control that opened it. If the part does not, the frame of the app does.
+
+- The focus moves only for a person who used a key last. After a press with a pointer it does not move.
+- It moves only after the key is up. Then a held Enter does not press the next Remove button.
+- A control that is disabled for a short time gets the focus back. An example is Save while it saves.
+- The focus never goes from a text field to a button, because the person can still be typing.
+- It stays in the same dialog. When the dialog or menu closes and the control that opened it is gone
+  too, it goes to a control near that one. An example is the next row, after a dialog deletes a row.
+- If nothing is left near it, it goes to the start of the page or to no control.
+
+**Why.** Without this rule the focus goes to nothing. The next key then does nothing, and Tab can start
+again at the top of the page.
+
+**Renderer.** sokkel-ui does this in `useKeepFocus`, which `Shell` and the sign-in pages use. It takes
+the nearest control on the screen in the smallest area that is still there. sokkel-gpui gives the focus
+to the start of the page in its `Shell`, and `parts::keep_focus` names a nearer place.

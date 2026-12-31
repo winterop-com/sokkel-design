@@ -7,6 +7,9 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 ## Unreleased
 
+- principles: a new rule, "The keyboard keeps its place". When the control with the keyboard focus goes away, another
+  control near it gets the focus.
+
 ## 0.47.2
 
 This is a patch on the 0.47 train. No option or color changes. Two words are new.
