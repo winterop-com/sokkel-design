@@ -7,6 +7,10 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 ## Unreleased
 
+## 0.47.2
+
+This is a patch on the 0.47 train. No option or color changes. Two words are new.
+
 - messages: `videoPlayer.previous` and `videoPlayer.next`, the names of the buttons that step a video player
   through a list.
 - pane-tabs: when a key closes a tab, the tab shown next gets the focus. If the app asks a question first,
