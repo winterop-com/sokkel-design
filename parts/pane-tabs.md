@@ -63,6 +63,9 @@ The close button is `muted-foreground`. Under the pointer, it is on `hover` with
 - On a tab: ArrowLeft and ArrowRight move the focus to the tab before or after (wrapping). Home and
   End move it to the first or the last. These keys do not show the tab. Enter or Space shows it.
 - On a closable tab: Delete or Backspace closes it (`onRemove`). A middle click on it does the same.
+  When the closed tab had the focus, the tab shown next gets it. If the app asks a question first, the
+  focus stays in the question.
+- A closable tab tells a screen reader that Delete closes it (`aria-keyshortcuts` on the web).
 
 ## Words
 
