@@ -506,7 +506,8 @@ the best place moves the focus itself: a closed tab gives it to the tab shown ne
 gives it to the control that opened it. If the part does not, the frame of the app does.
 
 - The focus moves only for a person who used a key last. After a press with a pointer it does not move.
-- It moves only after the key is up. Then a held Enter does not press the next Remove button.
+- A held key acts one time. A held Enter does not press the next Remove button, and a held Delete does not
+  remove the next row. The focus moves after the key is up, or the repeats of the key do nothing.
 - A control that is disabled for a short time gets the focus back. An example is Save while it saves.
 - The focus never goes from a text field to a button, because the person can still be typing.
 - It stays in the same dialog. When the dialog or menu closes and the control that opened it is gone
@@ -517,5 +518,6 @@ gives it to the control that opened it. If the part does not, the frame of the a
 again at the top of the page.
 
 **Renderer.** sokkel-ui does this in `useKeepFocus`, which `Shell` and the sign-in pages use. It takes
-the nearest control on the screen in the smallest area that is still there. sokkel-gpui gives the focus
-to the start of the page in its `Shell`, and `parts::keep_focus` names a nearer place.
+the nearest control on the screen in the smallest area that is still there. sokkel-gpui does this in
+`root`, for each window. It takes the next control in the order of Tab, then the one before. A part names
+a better place with `parts::keep_focus`.

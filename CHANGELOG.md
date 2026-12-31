@@ -8,7 +8,7 @@ version of their own (D4). A change to a part is a line here, under the name of 
 ## Unreleased
 
 - principles: a new rule, "The keyboard keeps its place". When the control with the keyboard focus goes away, another
-  control near it gets the focus.
+  control near it gets the focus. A held key acts one time. sokkel-gpui does this in each window.
 
 ## 0.47.2
 
