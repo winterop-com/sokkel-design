@@ -13,6 +13,15 @@ version of their own (D4). A change to a part is a line here, under the name of 
 - top-bar: new option `sidebar`, the same button for a frame without a rail. Two new words.
 - dock-layout: new option `toggleOutside`, for a side whose button is in the top bar.
 - shell: one rule for the start of the window, for apps and editors.
+
+## 0.48.0
+
+This is the contract for the 0.48 release train. sokkel-ui and sokkel-gpui each release 0.48.0 against it. sokkel-tui is
+paused and has no release in this train. sokkel-egui is archived.
+
+The minor version moves because sokkel-gpui takes a new version of its toolkit, gpui-base 1.2.0. An app that uses
+gpui-base itself changes both versions in one step. No option, color or word of the contract changes.
+
 - principles: a new rule, "The keyboard keeps its place". When the control with the keyboard focus goes away, another
   control near it gets the focus. A held key acts one time. sokkel-gpui does this in each window.
 
