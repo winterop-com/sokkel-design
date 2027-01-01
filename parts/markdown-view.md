@@ -146,7 +146,7 @@ dropped with their content (f93).
 `links.label` is drawn by sokkel-ui as of 6cc9f2e, sokkel-tui as of b0432de and sokkel-egui as of
 ed5558c.
 
-sokkel-gpui, as of e224d77, built. It has these properties:
+sokkel-gpui, as of 1b8b3f2, built. It has these properties:
 
 - A diagram is drawn as its source in a code block with its copy. The spec permits this for a renderer
   with no diagram engine (f91). An engine that draws Mermaid diagrams in Rust adds 25 MB to a program.
