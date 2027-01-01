@@ -264,4 +264,4 @@ proposal, sections c53 and c84.
   - It has the form of a phone, and the layout as data. The layout is kept under an id where the app
     keeps its look.
   - The rest follows its cells note (c84).
-- sokkel-gpui, as of e224d77: built.
+- sokkel-gpui, as of 7ef9d91: built.
