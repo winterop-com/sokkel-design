@@ -20,8 +20,9 @@ In order, start to end:
 | Piece | What it is |
 |---|---|
 | bar | `spacing-shell-top` tall, `sidebar` ground, with a `border-strong` rule under it. It has the same height as the rail's head |
-| menu | The shell's menu button. It opens the rail as the drawer, below 768 or at every width while the rail is hidden. It is never there with `railMode="none"`. Its name is the shell's `menu` word. It looks like the rail's collapse control |
-| mark | With `mark`: the app's mark on a 28 tile, for a screen without the rail |
+| menu | The shell's menu button. It opens the rail as the drawer, below 768 or at every width while the rail is hidden. It is never there with `railMode="none"`. Its name is the shell's `menu` word. It looks like the rail's sidebar button |
+| sidebar | With `sidebar`: the sidebar button, for a frame without a rail, such as an editor's. It is at the bar's start, after the window's buttons, at the same place and with the same look as the rail's ([`rail`](rail.md), "The start of the window") |
+| mark | With `mark`: the app's mark on a 28 tile, for a screen without the shell (`AppBar`). An app's frame and an editor do not draw it |
 | search | With `search`: the app's search field (`SearchField`, or `Search` with its results). It is 224 wide (256 from 1024, at most 320), and `/` gives it the focus. Below 768, the palette's button takes its place |
 | trail | The crumbs, which take the room left, named by `words.trail`. A crumb with `href` is a link. The current screen's crumb is plain words at 450, marked as the page. Chevrons (14, `faint`) are between crumbs |
 | palette | The button that opens the command palette. With no search field, it looks like a field and is 224 wide: a magnifier, the word Search and the keys in a key cap. Beside a field, it shows only the keys (as small code text) or the magnifier. Below 768, it is an icon, a finger square, with no edge or ground |
@@ -42,6 +43,8 @@ The bar keeps 48 at its end for it. That toggle is the shell's (`patterns/shell`
   - On a phone, only the last crumb shows. It is the way back, after a back chevron.
   - In a narrow room, the crumbs before the last one lose their text first. A crumb of up to six letters
     stays whole. The last crumb always shows ("Sizes" gives the order).
+- `sidebar` (`{ open, onOpenChange }`): the sidebar button of a frame without a rail. A shell with a rail
+  has the button in the rail. Below 768, the button and its keys are not there.
 - `mark`, `search`, `actions`, and `center` (controls centered on the bar; below 768, a row of
   their own under the rest).
 - `palette` (default true; false leaves the button out, as for a specimen on a page), `onSearch`,
@@ -55,8 +58,9 @@ The bar keeps 48 at its end for it. That toggle is the shell's (`patterns/shell`
     frame shows the old trail (sokkel-egui's proposal f4).
   - `menu`: the shell's menu button.
   - `panelToggle`: the room for a panel's toggle (`pr-12`).
-  - `trafficLights`: the bar leaves `spacing-traffic-lights` where no rail head does. If a
-    collapsed rail or a strip is narrower than that, the bar leaves the rest of the room.
+  - `trafficLights`: the bar leaves `spacing-traffic-lights` where no rail head does. Beside a
+    collapsed rail, it leaves room for the rail's sidebar button: the button, then 8. If a strip is
+    narrower than the window's buttons, the bar leaves the rest of the room.
 
 ## Sizes
 
@@ -84,15 +88,16 @@ A crumb that is not shown gets no focus, or it shows while it has the focus.
 | State | Piece: paint |
 |---|---|
 | rest | Bar: `sidebar`, rule `border-strong`. Crumb: `muted-foreground`. Chevrons: `faint`. Palette: `field`, edge `border`, ink `muted-foreground`. Keys: `muted` / `muted-foreground`. Menu: `muted-foreground` |
-| hover | Crumb link: `foreground`. Palette: edge `border-strong`, ink `foreground`. Menu: ground `hover`, ink `foreground`, as the rail's collapse control |
+| hover | Crumb link: `foreground`. Palette: edge `border-strong`, ink `foreground`. Menu: ground `hover`, ink `foreground`, as the rail's sidebar button. The sidebar button is the same |
 | focus (keyboard) | The menu button, a crumb's link (`radius-sm`) and the palette's button have the button's own focus look. It is a 2px `ring` outline 2 off, as for every control of the frame. Below 768, the menu button and the palette's button are finger squares in a bar that is only a little taller. They draw that outline its offset inside them (`inset` all), where the window's top edge cannot cut it |
 | current | the current crumb: `foreground` at 450 |
 | phone (below 768) | palette: no ground, no edge, a finger square. The crumbs before the last, the chevrons and the search field are not drawn |
 
 ## Keyboard
 
-- Tab reaches the menu button, the search field, each crumb that is a link, the palette's button
+- Tab reaches the menu button or the sidebar button, the search field, each crumb that is a link, the palette's button
   and the actions, in that order.
+- Mod+B presses the sidebar button, as in the rail.
 - `/` gives the search field the focus, if the focus is not in a field (`SearchField`'s shortcut).
 - Enter or Space on the palette's button opens the palette. `Mod+K` is the shell's.
 

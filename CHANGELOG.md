@@ -7,6 +7,13 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 ## Unreleased
 
+- rail: the sidebar button is first in the head, always in view, and at the same place in both states. The
+  name is after it. A `nav` rail draws no mark, in a browser or in a desktop window, and the option
+  `collapseWith` is gone. Mod+B presses the button. A strip is the same as before.
+- top-bar: new option `sidebar`, the same button for a frame without a rail. Two new words.
+- dock-layout: new option `toggleOutside`, for a side whose button is in the top bar.
+- shell: one rule for the start of the window, for apps and editors.
+
 ## 0.48.0
 
 This is the contract for the 0.48 release train. sokkel-ui and sokkel-gpui each release 0.48.0 against it. sokkel-tui is
