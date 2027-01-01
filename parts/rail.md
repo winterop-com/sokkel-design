@@ -46,7 +46,7 @@ sokkel-egui: `crates/core/src/widgets/frame.rs` (`Rail`, `RailGroup`, `RailEntry
 | strip account | The account (`AccountMenu`) in a strip's foot, with or without labels. It has its compact face: only the avatar, centered on a square tile as large as the strip's other foot controls. The library's tooltip shows the person's name. Its menu opens beside the strip, level with its foot. It takes this from the strip (`RailStripFoot`), whatever `collapsed` says |
 
 The places (`groups`) are data (`RailGroup`: `{ id, title?, titleStyle?, entries, onReorder? }`; `RailEntry`:
-`{ id, label, description?, icon?, openIcon?, href?, active?, count?, unread?, dot?, keywords?,
+`{ id, label, description?, icon?, openIcon?, href?, active?, count?, countTone?, unread?, dot?, keywords?,
 entries?, drop? }`),
 the same on every target. The command palette lists them too (`placeCommands`).
 
@@ -56,6 +56,9 @@ the same on every target. The command palette lists them too (`placeCommands`).
 - `labels`: in a strip, whether each entry draws its short label (default `true`). `false` draws
   the strip at the size of the collapsed rail, and keeps its foot and its tile's link home. A `nav` rail
   ignores it.
+- `countTone` on an entry: how its count over the icon looks, in a collapsed rail and a strip. `quiet` (the
+  default) is gray, for a total and for things that wait. `critical` is in the critical color. Use it only
+  for something wrong that a person must look at, such as open alerts.
 - `collapsed` with `onCollapsedChange`. Without the handler there is no sidebar button. Give it in every app
   with a `nav` rail, so that a person finds the button at the same place in each app.
 - `size` with `onSizeChange`. Without them, the rail keeps its own size, from `defaultSize` (240), between
@@ -164,8 +167,8 @@ These are fixed at both densities:
 - **Entries:** expanded entries have `radius-sm` at the start corners and `radius-md` at the end. A child
   row pads its start 38 under a parent with an icon, so that its label is under the parent's label. In a
   rail of text it pads 22. The chevron button is 28, 4 from the row's end.
-- **Marks:** a count over an icon is 16 tall, fully round, 11 text at 500, and 99+ above 99. The unread
-  dot is 8.
+- **Marks:** a count over an icon is 16 tall, fully round, 11 text at 500, and 99+ above 99. It is gray, or in
+  the critical color with `countTone: critical`. The unread dot is 8.
 - **Edge:** it moves 16 for each press.
 - **Flyout and tooltip:** a flyout is at least 176 wide. It is 12 beside a collapsed rail or a strip
   without labels, and 8 beside a labeled strip. A tooltip is the library's one (`parts/tooltip`), 8 away.
@@ -188,7 +191,7 @@ pointer. After that, the places stay where a person scrolls them.
 
 | State | Piece: paint |
 |---|---|
-| rest | frame: `sidebar`, ink `sidebar-foreground`, edge `border-strong`. sidebar button: `muted-foreground`. a strip's mark: `primary` / `primary-foreground`. name: `text.detail-title` tracked -0.025em. group title: `muted-foreground`, `text.badge`. entry: ink `muted-foreground`, no ground. description: `muted-foreground`, `text.help`. count: `foreground` at 500. unread dot: `foreground`. chevron: `muted-foreground`. corner count: `critical` / `critical-foreground` at 500, ringed 2 in `sidebar` |
+| rest | frame: `sidebar`, ink `sidebar-foreground`, edge `border-strong`. sidebar button: `muted-foreground`. a strip's mark: `primary` / `primary-foreground`. name: `text.detail-title` tracked -0.025em. group title: `muted-foreground`, `text.badge`. entry: ink `muted-foreground`, no ground. description: `muted-foreground`, `text.help`. count: `foreground` at 500. unread dot: `foreground`. chevron: `muted-foreground`. corner count: `muted-foreground` / `sidebar` at 500, ringed 2 in `sidebar`. alert count (`countTone: critical`): the same, `critical` / `critical-foreground` |
 | hover | entry, icon entry, sidebar button: ground `hover`, ink `foreground`. chevron button: ground `hover`. strip entry: ink `foreground`, and its tile `hover`. strip account: ground `hover` |
 | focus (keyboard) | every control of the rail (the sidebar button, the home link, a strip's tile, an expanded, icon or strip entry, a parent's chevron or fold button, an entry's more button): the button's own focus look, a 2px `ring` outline 2 off. edge: its line shows |
 | active | entry: ground `sidebar-accent`, ink `sidebar-accent-foreground` at 450, a 2 wide `sidebar-primary` bar at its start. Hover does not change it. Its description: `sidebar-accent-foreground/75`. icon entry and strip tile: `sidebar-accent` / `sidebar-accent-foreground`. In a ribbon, a press while active has this state, and a place never has it |
