@@ -5,7 +5,13 @@ sokkel-tui and sokkel-egui release `x.y.0` against the contract's `x.y` on the s
 change in any of them moves the minor. Patch versions are each repository's own. Parts have no
 version of their own (D4). A change to a part is a line here, under the name of the part.
 
-## Unreleased
+## 0.49.0
+
+This is the contract for the 0.49 release train. sokkel-ui and sokkel-gpui each release 0.49.0 against it. sokkel-tui is
+paused and has no release in this train. sokkel-egui is archived.
+
+The minor version moves because the option `collapseWith` of the rail is gone. An app removes it, and removes the mark
+from each rail that is not a strip.
 
 - rail: the sidebar button is first in the head, always in view, and at the same place in both states. The
   name is after it. A `nav` rail draws no mark, in a browser or in a desktop window, and the option
