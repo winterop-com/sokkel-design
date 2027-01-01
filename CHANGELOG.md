@@ -5,6 +5,11 @@ sokkel-tui and sokkel-egui release `x.y.0` against the contract's `x.y` on the s
 change in any of them moves the minor. Patch versions are each repository's own. Parts have no
 version of their own (D4). A change to a part is a line here, under the name of the part.
 
+## Unreleased
+
+- rail: the default width is 264 in a desktop window with the window's buttons, also in full screen. In a browser it
+  is 240, as before. New layout value `desktopWidth`.
+
 ## 0.49.0
 
 This is the contract for the 0.49 release train. sokkel-ui and sokkel-gpui each release 0.49.0 against it. sokkel-tui is

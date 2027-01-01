@@ -61,8 +61,8 @@ the same on every target. The command palette lists them too (`placeCommands`).
   for something wrong that a person must look at, such as open alerts.
 - `collapsed` with `onCollapsedChange`. Without the handler there is no sidebar button. Give it in every app
   with a `nav` rail, so that a person finds the button at the same place in each app.
-- `size` with `onSizeChange`. Without them, the rail keeps its own size, from `defaultSize` (240), between
-  `minSize` 200 and `maxSize` 360. `resizable={false}` keeps the size fixed.
+- `size` with `onSizeChange`. Without them, the rail keeps its own size, from `defaultSize`, between
+  `minSize` 200 and `maxSize` 360. `defaultSize` is 240, or 264 in a desktop window with the window's buttons. `resizable={false}` keeps the size fixed.
 - `name`, `markHref`, `foot`.
 - `mark`: in a strip, the mark on its tile. A `nav` rail draws no mark ("Why there is no mark", below).
 - `expanded` with `onExpandedChange`, or `defaultExpanded`. A parent that is or holds the active
@@ -158,7 +158,8 @@ variant takes it, but an editor's ribbon is most often a strip without labels.
 
 These are fixed at both densities:
 
-- **Rail:** 240 wide (200 to 360). Collapsed it is 57 (3.5rem and its edge), or 81 under a window's
+- **Rail:** 240 wide (200 to 360). In a desktop window with the window's buttons it is 264, because the buttons
+  come before the name. It is also 264 when that window is in full screen. Collapsed it is 57 (3.5rem and its edge), or 81 under a window's
   buttons. A strip is 72, and a strip without labels is 57 (its tile 32, as the head's).
 - **Groups:** they pad 8 across, with entries 4 apart. A group title has 16 above it, a 20 line and 6
   below. It is 8 in (16 from the rail's start), in `text.badge`, upper case and tracked 0.025em. A
