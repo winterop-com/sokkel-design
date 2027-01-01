@@ -10,9 +10,12 @@ version of their own (D4). A change to a part is a line here, under the name of 
 - rail: the sidebar button is first in the head, always in view, and at the same place in both states. The
   name is after it. A `nav` rail draws no mark, in a browser or in a desktop window, and the option
   `collapseWith` is gone. Mod+B presses the button. A strip is the same as before.
-- top-bar: new option `sidebar`, the same button for a frame without a rail. Two new words.
+- top-bar: new option `sidebar`, the same button for a frame without a rail. Its words are
+  `topBar.hideSidebar` and `topBar.showSidebar`.
 - dock-layout: new option `toggleOutside`, for a side whose button is in the top bar.
 - shell: one rule for the start of the window, for apps and editors.
+- rail: a count over an icon is gray. Before, each count was in the critical color, also a plain total. With the new
+  `countTone: critical` on an entry, it is in the critical color, for something wrong that a person must look at.
 
 ## 0.48.0
 

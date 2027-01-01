@@ -104,8 +104,9 @@ A crumb that is not shown gets no focus, or it shows while it has the focus.
 ## Words
 
 `TOP_BAR_WORDS`: `search` "Search" (the button's word with no field), `palette` "Open the command
-palette" (its name beside a field), `trail` "Where you are". The menu button has the shell's
-`menu`. The app gives every crumb, the keys (as `shortcutLabel` writes them) and the actions. The
+palette" (its name beside a field), `trail` "Where you are". The sidebar button: `hideSidebar` "Hide
+the sidebar" while the sidebar is open, `showSidebar` "Show the sidebar" while it is closed. The menu
+button has the shell's `menu`. The app gives every crumb, the keys (as `shortcutLabel` writes them) and the actions. The
 actions follow their context: on Runs the button is "New", not "New run".
 
 ## Renderer-specific
