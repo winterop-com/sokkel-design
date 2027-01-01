@@ -1,7 +1,7 @@
 # Rail
 
-The app's places, down the start of the window. It has a head with the mark and the name, groups of
-entries, and a foot cell for the account. Expanded, an entry is its icon and label, with a description
+The app's places, down the start of the window. It has a head with the sidebar button and the name, groups
+of entries, and a foot cell for the account. Expanded, an entry is its icon and label, with a description
 under it when it has one. Collapsed, the rail is only its icons, and a tooltip names each one.
 
 As a strip, it is a narrow column of icons over short labels. With `labels={false}`, a strip is icons
@@ -26,7 +26,9 @@ sokkel-egui: `crates/core/src/widgets/frame.rs` (`Rail`, `RailGroup`, `RailEntry
 | Piece | What it is |
 |---|---|
 | frame | The column, as tall as the window: `sidebar` ground, a 1px edge at its end |
-| head | As tall as the top bar (`spacing-shell-top`), so the rule of the top bar ends level with it. It draws no rule of its own, in the frame or in the drawer. Expanded: the mark and the name (one link home with `markHref`), then the collapse control at its end. In the drawer, that control is the one that closes the drawer. With `collapseWith="mark"`, the mark collapses the rail instead, and shows the collapse icon under the pointer. The name alone is then the link home, and the control at the end is not there. In the drawer, and with no mark, the head is as it is without `collapseWith="mark"`. Collapsed: the mark alone, which expands the rail and shows the expand icon under the pointer. When the mark is a toggle, a tooltip beside it shows its name |
+| head | As tall as the top bar (`spacing-shell-top`), so the rule of the top bar ends level with it. It draws no rule of its own, in the frame or in the drawer. In the frame: the sidebar button, then the name (a link home with `markHref`). It has no mark. Collapsed: the button alone. In the drawer: the name, then the control at the end that closes the drawer |
+| sidebar button | The `panel-left` icon in both states, first in the head. It collapses and expands the rail. It is at the same place in both states, and always in view. Its tooltip shows its name and its keys |
+| name | The app's name, cut with an ellipsis. An app with several workspaces can give the name of the workspace |
 | groups | The title of a titled group is in upper case (`GroupLabel`), or with `titleStyle: 'sentence'` as written at the label's size. A group without a title is at the top. Collapsed, a rule replaces each title |
 | sentence title | `titleStyle: 'sentence'`: the title as written (sentence case), `text.label` in `muted-foreground`, 20 from the rail's start, level with the entries' marks. It is for pinned items or projects, not for the app's sections |
 | entry | A mark (an icon, a color `dot`, or nothing in a rail of text), a label and an optional `description` under the label. At its end is a count, an unread dot or a parent's chevron. The active one has a 2 wide bar at its start over a wash. An entry with `onSelect` in place of `href` is a press. It looks the same but is a button, it is pressed while active, and it changes no address. It is marked more quietly than the place shown (pressed). In a ribbon, a press while active is marked as the place shown would be, and no place is marked |
@@ -54,12 +56,11 @@ the same on every target. The command palette lists them too (`placeCommands`).
 - `labels`: in a strip, whether each entry draws its short label (default `true`). `false` draws
   the strip at the size of the collapsed rail, and keeps its foot and its tile's link home. A `nav` rail
   ignores it.
-- `collapsed` with `onCollapsedChange`. Without the handler there is no collapse control.
+- `collapsed` with `onCollapsedChange`. Without the handler there is no sidebar button.
 - `size` with `onSizeChange`. Without them, the rail keeps its own size, from `defaultSize` (240), between
   `minSize` 200 and `maxSize` 360. `resizable={false}` keeps the size fixed.
-- `mark`, `name`, `markHref`, `foot`.
-- `collapseWith`: `button` (the default) is the control at the end of the head. `mark` makes the mark's
-  tile the toggle in both states.
+- `name`, `markHref`, `foot`.
+- `mark`: in a strip, the mark on its tile. A `nav` rail draws no mark ("Why there is no mark", below).
 - `expanded` with `onExpandedChange`, or `defaultExpanded`. A parent that is or holds the active
   entry starts unfolded. If the active entry later moves to a parent or into it, that parent unfolds,
   however the entry was reached. The others stay as the reader left them. If the app keeps `expanded`,
@@ -74,19 +75,40 @@ the same on every target. The command palette lists them too (`placeCommands`).
 - `ribbon`: an editor's ribbon (off by default), below.
 - Context made explicit (rule 2):
   - `narrowed`: the shell's `railMode="collapsed"`, `useRailMode`, or an open panel on a window
-    under 1280 (`ShellRailMode`). The rail draws collapsed, whatever the app sets. Its mark and its
-    edge widen it until this request changes.
+    under 1280 (`ShellRailMode`). The rail draws collapsed, whatever the app sets. Its sidebar
+    button and its edge widen it until this request changes.
   - `inDrawer`: the shell's drawer below 768 (`ShellDrawer`). The rail is drawn expanded, without
     its edge. The head's control closes the drawer, with the shell's `close` word.
   - `docked`: a shell with a foot (`ShellFootCell`). The foot cell is in the shell's foot row, under any
     bottom strip. In a shell with no foot, it stays in the rail.
   - `trafficLights`: a desktop window with its title bar hidden (`ShellDesktop`). The head leaves
     `spacing-traffic-lights` at its start and drags the window.
-    - The mark and the name are in a row 40 tall just below the head. In a rail that collapses, the mark
-      is the toggle in both states, as with `collapseWith="mark"`, and the name alone is the link home.
-      Thus nothing is beside the window's buttons.
-    - The content of the rail is 12 further in, and the collapsed rail is 81 wide. Thus the mark and the
-      icons are centered under the buttons in both states, and the edge runs straight up past them.
+    - The sidebar button is directly after that room in both states, so it never moves. The name is
+      after the button.
+    - The content of the rail is 12 further in, and the collapsed rail is 81 wide. Thus the icons are
+      centered under the window's buttons in both states, and the edge runs straight up past them.
+    - The button is beside the collapsed rail, over the start of the top bar. The top bar leaves room
+      for it: the button, then 8. The button is still the rail's own control, so a press moves no focus.
+    - In a shell with no top bar, the button of a collapsed rail is in a row 40 tall below the head.
+    - In full screen, and on Linux and Windows, no buttons are at the start. The head is then the same as
+      in a browser.
+
+## The start of the window
+
+One rule is the same in a browser and in a desktop window, and in an app and an editor:
+
+1. The window's own buttons, where the system draws them at the start.
+2. The sidebar button.
+3. The name of the app or the workspace while the sidebar is open. In an editor, the trail.
+
+Without the window's buttons, the sidebar button is 12 from the window's start. Its icon is then level
+with the icons of the entries. An editor has no rail. Its top bar draws the button
+([`top-bar`](top-bar.md), `sidebar`), and it folds the start pane ([`dock-layout`](dock-layout.md),
+`toggleOutside`).
+
+**Why there is no mark.** A control that is hidden behind a mark is found only by chance, and never with
+a finger. A mark beside the button takes the room of the name. The system already shows which app it is:
+the Dock, the taskbar or the browser's tab. The sign-in screen keeps the mark.
 
 ## Ribbon
 
@@ -121,7 +143,7 @@ variant takes it, but an editor's ribbon is most often a strip without labels.
 
 | | Regular | Compact | |
 |---|---|---|---|
-| Head | 46 | 46 | `spacing-shell-top`; pad 12, gap 8; mark tile 32 square, `radius-md` |
+| Head | 46 | 46 | `spacing-shell-top`; pad 12, gap 8; the sidebar button 32 square, `radius-md`, icon 16 |
 | Entry | 40 | 34 | `density.row`. A finger (44) tall below 768. Pad 12 both ends, with the 2 wide bar inside the start pad; gap 12; icon 16; `text.body` |
 | Described entry | at least 40 | at least 34 | grows with its description (`text.help`); pad 6 down; the icon and the end are level with the label |
 | Icon entry | 40 x 36 | 34 x 36 | collapsed, and a strip's without labels; icon 16 |
@@ -148,7 +170,8 @@ These are fixed at both densities:
 
 The width eases over `motion-base` (200 ms) as far as motion allows. Meanwhile, the content of the rail
 does not move. It is laid out at the expanded width, and the edge passes over it. The icons replace it
-when the rail is as narrow as they are. The mark and each icon are at the same place in both states.
+when the rail is as narrow as they are. The sidebar button and each icon are at the same place in both
+states.
 
 A narrow column that scrolls fades 40 at each edge (at most 12 percent of its height). Each fade is full
 when the column is 96 from that end. When a place reached by keyboard scrolls into view, the column keeps
@@ -163,9 +186,9 @@ pointer. After that, the places stay where a person scrolls them.
 
 | State | Piece: paint |
 |---|---|
-| rest | frame: `sidebar`, ink `sidebar-foreground`, edge `border-strong`. mark: `primary` / `primary-foreground`. name: `text.detail-title` tracked -0.025em. group title: `muted-foreground`, `text.badge`. entry: ink `muted-foreground`, no ground. description: `muted-foreground`, `text.help`. count: `foreground` at 500. unread dot: `foreground`. chevron: `muted-foreground`. corner count: `critical` / `critical-foreground` at 500, ringed 2 in `sidebar` |
-| hover | entry, icon entry, collapse control: ground `hover`, ink `foreground`. chevron button: ground `hover`. strip entry: ink `foreground`, and its tile `hover`. strip account: ground `hover` |
-| focus (keyboard) | every control of the rail (the home link, the collapse control, the collapsed mark, an expanded, icon or strip entry, a parent's chevron or fold button, an entry's more button): the button's own focus look, a 2px `ring` outline 2 off. edge: its line shows |
+| rest | frame: `sidebar`, ink `sidebar-foreground`, edge `border-strong`. sidebar button: `muted-foreground`. a strip's mark: `primary` / `primary-foreground`. name: `text.detail-title` tracked -0.025em. group title: `muted-foreground`, `text.badge`. entry: ink `muted-foreground`, no ground. description: `muted-foreground`, `text.help`. count: `foreground` at 500. unread dot: `foreground`. chevron: `muted-foreground`. corner count: `critical` / `critical-foreground` at 500, ringed 2 in `sidebar` |
+| hover | entry, icon entry, sidebar button: ground `hover`, ink `foreground`. chevron button: ground `hover`. strip entry: ink `foreground`, and its tile `hover`. strip account: ground `hover` |
+| focus (keyboard) | every control of the rail (the sidebar button, the home link, a strip's tile, an expanded, icon or strip entry, a parent's chevron or fold button, an entry's more button): the button's own focus look, a 2px `ring` outline 2 off. edge: its line shows |
 | active | entry: ground `sidebar-accent`, ink `sidebar-accent-foreground` at 450, a 2 wide `sidebar-primary` bar at its start. Hover does not change it. Its description: `sidebar-accent-foreground/75`. icon entry and strip tile: `sidebar-accent` / `sidebar-accent-foreground`. In a ribbon, a press while active has this state, and a place never has it |
 | pressed | a press entry while active, beside the place shown, outside a ribbon: no wash and no bar. entry and strip entry: ink `foreground` at 450. entry icon: `sidebar-primary`. icon entry and strip tile: ink `sidebar-primary`, no ground |
 | holding | a parent that is unfolded over the active entry, outside a ribbon: ink `foreground` at 450 |
@@ -181,8 +204,10 @@ pointer. After that, the places stay where a person scrolls them.
 
 ## Keyboard
 
-- Tab reaches the home link, the head's control, each entry, each entry's more button after it, and the
+- Tab reaches the sidebar button, the home link, each entry, each entry's more button after it, and the
   edge. For a parent it reaches its row, or its link and its chevron or fold button.
+- Mod+B presses the sidebar button. It is quiet in an editor of rich text, where the keys make text bold.
+  A binding of the app's own comes first.
 - Enter follows an entry's link. On a parent without a page of its own, it folds or unfolds the parent.
   On a collapsed parent, it opens the flyout.
 - In the expanded rail, ArrowRight unfolds the focused parent. ArrowLeft folds it. From one of its

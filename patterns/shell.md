@@ -33,6 +33,7 @@ settings route is `useOverlayRoute` in `hooks/use-overlay-route.ts`. The context
 |---|---|
 | rail | The app's places at the window's start: [`parts/rail`](../parts/rail.md). Its foot cell (the account) is level with the foot. With no foot, the cell stays at the rail's own foot. `railMode` narrows the rail (`collapsed`) or hides it behind the top bar's menu button (`hidden`). `none` draws no rail, no drawer and no menu button at any width. It is for a frame with no places to go, such as an editor's |
 | top bar | Over the content: [`parts/top-bar`](../parts/top-bar.md). It is as tall as the rail's head, so the two look like one strip across the window. Its rule ends at the rail's edge: the rail's head draws none, in the frame or in the drawer |
+| sidebar button | At the window's start, after the window's own buttons, at the same place in every app and editor ([`rail`](../parts/rail.md), "The start of the window"). It collapses and expands the rail. Mod+B presses it |
 | panel toggle | A side panel's toggle in the window's top-right corner. While the panel is closed or a sheet, the toggle is over the top bar's end. While the panel is a column and open, the toggle is in the panel header's corner |
 | banner | A state that lasts (the server does not answer), between the top bar and the content (`banner`). It does not scroll |
 | content | The one scroller. Its bar is `scrollbar-width` (10) wide on a solid track that always keeps its room. The track is `scroll-track` with a `scroll-thumb` (egui's bars float over the content unless set solid) |
@@ -100,8 +101,8 @@ not 6 (sokkel-tui's proposal c25, open questions, decision 14).
   open. Keyboard focus is a `ring` outline `focus-ring-width` (2) wide, `focus-ring-offset` (2)
   off.
 - Focus: one keyboard focus look for every control of the frame, the button's own. It is a `ring` outline `focus-ring-width` wide,
-  `focus-ring-offset` off, on keyboard focus only. These have it: the rail's entries (expanded and collapsed), its mark, home link
-  and collapse control. The top bar's menu button, crumbs and palette's button have it too. The panel toggle and the account
+  `focus-ring-offset` off, on keyboard focus only. These have it: the rail's entries (expanded and collapsed), its sidebar button and
+  home link. The top bar's menu button, crumbs and palette's button have it too. The panel toggle and the account
   control in the rail's foot cell also have it.
 - page: `background`, `foreground`.
 - Dialogs: in [`parts/dialog`](../parts/dialog.md). The drawer and sheets: `sidebar`, with
