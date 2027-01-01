@@ -27,7 +27,7 @@ sokkel-egui: `crates/core/src/widgets/frame.rs` (`Rail`, `RailGroup`, `RailEntry
 |---|---|
 | frame | The column, as tall as the window: `sidebar` ground, a 1px edge at its end |
 | head | As tall as the top bar (`spacing-shell-top`), so the rule of the top bar ends level with it. It draws no rule of its own, in the frame or in the drawer. In the frame: the sidebar button, then the name (a link home with `markHref`). It has no mark. Collapsed: the button alone. In the drawer: the name, then the control at the end that closes the drawer |
-| sidebar button | The `panel-left` icon in both states, first in the head. It collapses and expands the rail. It is at the same place in both states, and always in view. Its tooltip shows its name and its keys |
+| sidebar button | The `panel-left` icon in both states, first in the head. It collapses and expands the rail. It is at the same place in both states, and always in view, above the rail's edge. Its tooltip is below it, with its name and its keys. The keys are not there if the app uses them for something else |
 | name | The app's name, cut with an ellipsis. An app with several workspaces can give the name of the workspace |
 | groups | The title of a titled group is in upper case (`GroupLabel`), or with `titleStyle: 'sentence'` as written at the label's size. A group without a title is at the top. Collapsed, a rule replaces each title |
 | sentence title | `titleStyle: 'sentence'`: the title as written (sentence case), `text.label` in `muted-foreground`, 20 from the rail's start, level with the entries' marks. It is for pinned items or projects, not for the app's sections |
@@ -56,7 +56,8 @@ the same on every target. The command palette lists them too (`placeCommands`).
 - `labels`: in a strip, whether each entry draws its short label (default `true`). `false` draws
   the strip at the size of the collapsed rail, and keeps its foot and its tile's link home. A `nav` rail
   ignores it.
-- `collapsed` with `onCollapsedChange`. Without the handler there is no sidebar button.
+- `collapsed` with `onCollapsedChange`. Without the handler there is no sidebar button. Give it in every app
+  with a `nav` rail, so that a person finds the button at the same place in each app.
 - `size` with `onSizeChange`. Without them, the rail keeps its own size, from `defaultSize` (240), between
   `minSize` 200 and `maxSize` 360. `resizable={false}` keeps the size fixed.
 - `name`, `markHref`, `foot`.
@@ -89,7 +90,8 @@ the same on every target. The command palette lists them too (`placeCommands`).
       centered under the window's buttons in both states, and the edge runs straight up past them.
     - The button is beside the collapsed rail, over the start of the top bar. The top bar leaves room
       for it: the button, then 8. The button is still the rail's own control, so a press moves no focus.
-    - In a shell with no top bar, the button of a collapsed rail is in a row 40 tall below the head.
+    - In a shell with no top bar, the button and the name are in a row 40 tall below the head, in both
+      states.
     - In full screen, and on Linux and Windows, no buttons are at the start. The head is then the same as
       in a browser.
 

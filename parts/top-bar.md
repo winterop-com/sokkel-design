@@ -44,7 +44,7 @@ The bar keeps 48 at its end for it. That toggle is the shell's (`patterns/shell`
   - In a narrow room, the crumbs before the last one lose their text first. A crumb of up to six letters
     stays whole. The last crumb always shows ("Sizes" gives the order).
 - `sidebar` (`{ open, onOpenChange }`): the sidebar button of a frame without a rail. A shell with a rail
-  has the button in the rail.
+  has the button in the rail. Below 768, the button and its keys are not there.
 - `mark`, `search`, `actions`, and `center` (controls centered on the bar; below 768, a row of
   their own under the rest).
 - `palette` (default true; false leaves the button out, as for a specimen on a page), `onSearch`,

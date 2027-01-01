@@ -60,6 +60,8 @@ Actions, Full-width bottom, Full-width bottom folded, Editor workspace). sokkel-
 - `toggleOutside`: the sides whose fold button and open button the app draws in another place. An editor
   gives its start side here, and puts the button in its top bar ([`top-bar`](top-bar.md), `sidebar`). The
   strip of that side keeps a button for each panel, and the pane menu keeps fold.
+  - While another pane is maximized, the side counts as closed. Opening it restores that pane.
+  - A side with no panel has no button. Below 768, the option has no effect on the side panes.
 - `words`: the words below, each with its English default.
 
 A native renderer keeps the layout of an `id` where its toolkit keeps the state of an app between
