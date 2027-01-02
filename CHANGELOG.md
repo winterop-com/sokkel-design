@@ -7,6 +7,8 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 ## Unreleased
 
+- rail: new option `value` on an entry, a short reading at the end of its row, such as `75%`. It is in
+  `muted-foreground` with tabular figures. A collapsed rail and a strip leave it out.
 - chart: new option `onPress`, the category that the user presses. Enter and Space press the category that the arrow
   keys went to. The linked kind and the candlestick draw `marks` through every panel. sokkel-gpui has both, and
   sokkel-ui does not have them yet (`drift`).

@@ -31,11 +31,11 @@ sokkel-egui: `crates/core/src/widgets/frame.rs` (`Rail`, `RailGroup`, `RailEntry
 | name | The app's name, cut with an ellipsis. An app with several workspaces can give the name of the workspace |
 | groups | The title of a titled group is in upper case (`GroupLabel`), or with `titleStyle: 'sentence'` as written at the label's size. A group without a title is at the top. Collapsed, a rule replaces each title |
 | sentence title | `titleStyle: 'sentence'`: the title as written (sentence case), `text.label` in `muted-foreground`, 20 from the rail's start, level with the entries' marks. It is for pinned items or projects, not for the app's sections |
-| entry | A mark (an icon, a color `dot`, or nothing in a rail of text), a label and an optional `description` under the label. At its end is a count, an unread dot or a parent's chevron. The active one has a 2 wide bar at its start over a wash. An entry with `onSelect` in place of `href` is a press. It looks the same but is a button, it is pressed while active, and it changes no address. It is marked more quietly than the place shown (pressed). In a ribbon, a press while active is marked as the place shown would be, and no place is marked |
+| entry | A mark (an icon, a color `dot`, or nothing in a rail of text), a label and an optional `description` under the label. At its end is a count, a value, an unread dot or a parent's chevron. The active one has a 2 wide bar at its start over a wash. An entry with `onSelect` in place of `href` is a press. It looks the same but is a button, it is pressed while active, and it changes no address. It is marked more quietly than the place shown (pressed). In a ribbon, a press while active is marked as the place shown would be, and no place is marked |
 | entryIcon | The mark of an expanded entry: its icon, color dot or nothing, in the row's ink. It is in the accent only while the entry is a press that is on |
 | parent | An entry with `entries`. Expanded, a chevron at its end folds them under it, aligned under its label. A parent with a page of its own has its own chevron button. A parent without one folds on a press anywhere on its row. Collapsed or in a strip, it opens them in a flyout beside the rail |
 | open icon | A parent's `openIcon` (a folder that opens). While the parent is unfolded, it is drawn in the place of its icon, and no chevron is drawn. On a parent with a page of its own, the icon is a button of its own (the fold button). It is 28 square over the icon's place, 6 from the row's start. The parent's label names it, with `aria-expanded`. The link beside it leads to the page |
-| entry menu | A more button, when `actions` gives the entry items. It is parts/button's ghost xs square, the ellipsis, at the row's end, 4 in (32 in, beside a chevron). It shows while the pointer is over the row, while it has keyboard focus or while its menu is open. The row's count or dot is then hidden, and its words fade under the button. It is a Tab stop after the entry, named "Actions for {item}". It opens the items in parts/dropdown-menu, 192 wide, aligned to its end. A right-click anywhere on the row opens the same items at the pointer. Only expanded rows and their children have it |
+| entry menu | A more button, when `actions` gives the entry items. It is parts/button's ghost xs square, the ellipsis, at the row's end, 4 in (32 in, beside a chevron). It shows while the pointer is over the row, while it has keyboard focus or while its menu is open. The row's count, value or dot is then hidden, and its words fade under the button. It is a Tab stop after the entry, named "Actions for {item}". It opens the items in parts/dropdown-menu, 192 wide, aligned to its end. A right-click anywhere on the row opens the same items at the pointer. Only expanded rows and their children have it |
 | wash entry | `activeStyle="wash"`: the place shown is on its wash alone, with no bar (the room for the bar is kept), and every corner is `radius-md` |
 | icon entry | Collapsed, and in a strip without labels: a tile 36 wide and `density.row` tall. It has only its icon, with a count or dot at its corner, and a tooltip beside it names it |
 | edge | `ResizeHandle` along the end edge, with an 8 wide area for presses. A 2 wide `primary` line shows while the pointer is over it, while it has the focus or while it is dragged |
@@ -46,8 +46,8 @@ sokkel-egui: `crates/core/src/widgets/frame.rs` (`Rail`, `RailGroup`, `RailEntry
 | strip account | The account (`AccountMenu`) in a strip's foot, with or without labels. It has its compact face: only the avatar, centered on a square tile as large as the strip's other foot controls. The library's tooltip shows the person's name. Its menu opens beside the strip, level with its foot. It takes this from the strip (`RailStripFoot`), whatever `collapsed` says |
 
 The places (`groups`) are data (`RailGroup`: `{ id, title?, titleStyle?, entries, onReorder? }`; `RailEntry`:
-`{ id, label, description?, icon?, openIcon?, href?, active?, count?, countTone?, unread?, dot?, keywords?,
-entries?, drop? }`),
+`{ id, label, description?, icon?, openIcon?, href?, active?, count?, countTone?, value?, unread?, dot?,
+keywords?, entries?, drop? }`),
 the same on every target. The command palette lists them too (`placeCommands`).
 
 ## Options
@@ -56,6 +56,10 @@ the same on every target. The command palette lists them too (`placeCommands`).
 - `labels`: in a strip, whether each entry draws its short label (default `true`). `false` draws
   the strip at the size of the collapsed rail, and keeps its foot and its tile's link home. A `nav` rail
   ignores it.
+- `value` on an entry: a short reading of the place, already written by the app, such as `75%` or
+  `315 KB/s`. It is at the end of the expanded row, and the label is cut before the value is. An entry
+  shows one thing at its end: its count, or else its value, or else its unread dot. A collapsed rail
+  and a strip leave it out.
 - `countTone` on an entry: how its count over the icon looks, in a collapsed rail and a strip. `quiet` (the
   default) is gray, for a total and for things that wait. `critical` is in the critical color. Use it only
   for something wrong that a person must look at, such as open alerts.
@@ -192,7 +196,7 @@ pointer. After that, the places stay where a person scrolls them.
 
 | State | Piece: paint |
 |---|---|
-| rest | frame: `sidebar`, ink `sidebar-foreground`, edge `border-strong`. sidebar button: `muted-foreground`. a strip's mark: `primary` / `primary-foreground`. name: `text.detail-title` tracked -0.025em. group title: `muted-foreground`, `text.badge`. entry: ink `muted-foreground`, no ground. description: `muted-foreground`, `text.help`. count: `foreground` at 500. unread dot: `foreground`. chevron: `muted-foreground`. corner count: `muted-foreground` / `sidebar` at 500, ringed 2 in `sidebar`. alert count (`countTone: critical`): the same, `critical` / `critical-foreground` |
+| rest | frame: `sidebar`, ink `sidebar-foreground`, edge `border-strong`. sidebar button: `muted-foreground`. a strip's mark: `primary` / `primary-foreground`. name: `text.detail-title` tracked -0.025em. group title: `muted-foreground`, `text.badge`. entry: ink `muted-foreground`, no ground. description: `muted-foreground`, `text.help`. count: `foreground` at 500. value: `muted-foreground` at 400. unread dot: `foreground`. chevron: `muted-foreground`. corner count: `muted-foreground` / `sidebar` at 500, ringed 2 in `sidebar`. alert count (`countTone: critical`): the same, `critical` / `critical-foreground` |
 | hover | entry, icon entry, sidebar button: ground `hover`, ink `foreground`. chevron button: ground `hover`. strip entry: ink `foreground`, and its tile `hover`. strip account: ground `hover` |
 | focus (keyboard) | every control of the rail (the sidebar button, the home link, a strip's tile, an expanded, icon or strip entry, a parent's chevron or fold button, an entry's more button): the button's own focus look, a 2px `ring` outline 2 off. edge: its line shows |
 | active | entry: ground `sidebar-accent`, ink `sidebar-accent-foreground` at 450, a 2 wide `sidebar-primary` bar at its start. Hover does not change it. Its description: `sidebar-accent-foreground/75`. icon entry and strip tile: `sidebar-accent` / `sidebar-accent-foreground`. In a ribbon, a press while active has this state, and a place never has it |
