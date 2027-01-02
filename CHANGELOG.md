@@ -7,6 +7,8 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 ## Unreleased
 
+- rail: new option `value` on an entry, a short reading at the end of its row, such as `75%`. It is in
+  `muted-foreground` with tabular figures. A collapsed rail and a strip leave it out.
 - markdown-view: 20 more languages are built in, among them C, Go, Java, Ruby, Swift and TOML. Each one loads when it
   is first used.
 - progress-cell, no-access, settings-page, key-caps, map-middle and qr-code are no longer in preview. They are stable.
