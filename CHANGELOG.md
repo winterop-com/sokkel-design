@@ -5,7 +5,7 @@ sokkel-tui and sokkel-egui release `x.y.0` against the contract's `x.y` on the s
 change in any of them moves the minor. Patch versions are each repository's own. Parts have no
 version of their own (D4). A change to a part is a line here, under the name of the part.
 
-## Unreleased
+## 0.49.2
 
 - rail: new option `value` on an entry, a short reading at the end of its row, such as `75%`. It is in
   `muted-foreground` with tabular figures. A collapsed rail and a strip leave it out.
