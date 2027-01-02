@@ -95,7 +95,7 @@ what is read.
 
 ## Where each renderer stands
 
-- sokkel-ui, as of 5208266: built (preview), `ProgressCell` with `progressShare`, `progressState` and
+- sokkel-ui, as of 5208266: built, `ProgressCell` with `progressShare`, `progressState` and
   `progressCountChars`.
 - sokkel-egui, as of c65728c: built. ProgressCell is in crates/core/src/widgets/progress.rs.
   - The track is 4 tall and fully round on muted. It fills the room that the count leaves, and is at least

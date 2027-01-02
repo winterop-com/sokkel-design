@@ -103,7 +103,7 @@ The icon, the avatar and the icon of Sign out are left out until `glyphs.json` h
 
 ## Where each renderer stands
 
-- sokkel-ui, as of ae0a646: built (preview), `NoAccess`.
+- sokkel-ui, as of ae0a646: built, `NoAccess`.
 - sokkel-egui, as of 9938192: missing.
 - sokkel-tui, as of 042d86b: missing.
 - sokkel-gpui, as of e224d77: built. The web's `desktop` is set by the window, not by the screen.

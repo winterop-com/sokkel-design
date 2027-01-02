@@ -49,6 +49,7 @@
             "icon": 16,
             "text": "text.action",
             "radius": "radius-control",
+            "radiusMax": 12,
             "phoneMinHeight": "spacing-finger"
         }
     },
