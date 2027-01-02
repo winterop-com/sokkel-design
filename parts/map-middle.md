@@ -2,8 +2,6 @@
 
 Sets a place on a map without a pointer. A cross is in the middle of the map, the reader moves the map under it, and a button takes the position under the cross. It is also the steadier way with a pointer or a finger, because nothing covers the place that is set. The structured spec is [`map-middle.json`](map-middle.json).
 
-It is a `preview` part. sokkel-ui and sokkel-gpui build it.
-
 ## Anatomy
 
 | Piece | What it is |
@@ -21,7 +19,7 @@ It is a `preview` part. sokkel-ui and sokkel-gpui build it.
 ## Sizes
 
 - cross: 28 square. An arm is 10, and the middle is open 4 to each side.
-- button: height `density.control-sm` (a finger's 44 on a phone), padX `10`, gap `6`, icon `16`, text `text.action`, radius `radius-control`.
+- button: height `density.control-sm` (a finger's 44 on a phone), padX `10`, gap `6`, icon `16`, text `text.action`, radius `radius-control` and at most 12.
 
 ## States
 

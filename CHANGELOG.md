@@ -9,6 +9,10 @@ version of their own (D4). A change to a part is a line here, under the name of 
 
 - markdown-view: 20 more languages are built in, among them C, Go, Java, Ruby, Swift and TOML. Each one loads when it
   is first used.
+- progress-cell, no-access, settings-page, key-caps, map-middle and qr-code are no longer in preview. They are stable.
+  sokkel-ui and sokkel-gpui build each one, and sokkel-ui checks their sizes, paints and layout now (its `parts.test`).
+  hotkey-field and street-map stay in preview.
+- map-middle: the corner of its button is at most 12, as the other buttons of the map.
 
 ## 0.49.1
 
