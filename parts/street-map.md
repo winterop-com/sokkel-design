@@ -4,7 +4,7 @@ A quiet ground of streets for a map, for zoom 10 to 17. It draws water, green ar
 
 The part is drawn from vector tiles or from streets that the app has itself. The structured spec is [`street-map.json`](street-map.json).
 
-It is a `preview` part that starts in sokkel-gpui. It looks like sokkel-ui's Positron and Dark, which come from OpenFreeMap.
+An app chooses this ground. It is not the default of sokkel-ui, whose maps open on OpenFreeMap's own Positron and Dark styles.
 
 ## Anatomy
 
@@ -72,7 +72,7 @@ None of its own. Names come from the tiles or the app, in Latin letters where th
 
 ## Where each renderer stands
 
-- sokkel-ui: partial, as of 1b74b30. It is the `streetMap` of a base map. The label of a point or a track can cover a part of a name (see `drift`).
+- sokkel-ui: partial, as of 1b74b30. It is the `streetMap` of a base map, and `QUIET_BASEMAP` is a ready one. The label of a point or a track can cover a part of a name (see `drift`).
 - sokkel-tui: missing; its maps are on outlines.
 - sokkel-egui: missing; it is deprecated and gets no new parts.
 - sokkel-gpui: built, as of 89a9acd.

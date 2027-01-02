@@ -11,7 +11,10 @@ version of their own (D4). A change to a part is a line here, under the name of 
   is first used.
 - progress-cell, no-access, settings-page, key-caps, map-middle and qr-code are no longer in preview. They are stable.
   sokkel-ui and sokkel-gpui build each one, and sokkel-ui checks their sizes, paints and layout now (its `parts.test`).
-  hotkey-field and street-map stay in preview.
+- street-map is stable. It is an option of a map, and not the default of sokkel-ui. sokkel-ui checks its colors, widths and
+  names now. One difference stays in `drift`: the label of a point or a track can cover a part of a name.
+- hotkey-field is stable, and nothing is left in preview. The new key `nativeOnly` says why a browser cannot have a
+  part. Such a part can be stable when a native renderer has built it (README, "Versions and status").
 - map-middle: the corner of its button is at most 12, as the other buttons of the map.
 
 ## 0.49.1
