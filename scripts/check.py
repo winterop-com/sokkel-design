@@ -210,8 +210,12 @@ for f in sorted(list((ROOT / 'parts').glob('*.json')) + list((ROOT / 'patterns')
             if not names(k, page) and not any(text in page for text in ([word] if isinstance(word, str) else word.values())): pages['words'] += 1
         pages['states'] += sum(1 for k in d.get('states', {}) if not names(k, page))
     ren = d.get('renderers', {})
-    # A preview part may start in a native renderer, for what only a program on the desktop does; stable is as sokkel-ui draws it.
-    if d['status'] == 'stable' and ren.get('sokkel-ui', {}).get('state') == 'missing':
+    # A preview part may start in a native renderer. Stable is as sokkel-ui draws it, except a part that no browser can have (nativeOnly).
+    on_web = ren.get('sokkel-ui', {}).get('state') != 'missing'
+    if 'nativeOnly' in d:
+        if on_web: problems.append(f'{name}: nativeOnly, but sokkel-ui has it (renderers)')
+        if not any(r.get('state') == 'built' for who, r in ren.items() if who != 'sokkel-ui'): problems.append(f'{name}: nativeOnly, and no native renderer has built it (renderers)')
+    elif d['status'] == 'stable' and not on_web:
         problems.append(f"{name}: {d['status']}, and sokkel-ui has not built it (renderers)")
     named = set(d['anatomy']) | set(d.get('variants', {})) | set(d.get('pieces', {})) | {'default'}
     for piece, surface in d.get('standsOn', {}).items():

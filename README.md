@@ -114,6 +114,7 @@ Rust constants. This follows the format that the egui side asked for
 | Key | Holds |
 |---|---|
 | `id`, `kind`, `status` | `button`; `part` or `pattern`; `stable` or `preview` (see "Versions and status") |
+| `nativeOnly` | Why a browser cannot have the part, for a part that only a native renderer can draw (see "Versions and status") |
 | `renderers` | For `sokkel-ui`, `sokkel-egui`, `sokkel-tui` and `sokkel-gpui`: `{ state, as_of, note }`. The state is `missing`, `partial` or `built`, as of a commit of that renderer's repository. `built` means that the part is drawn from the spec with nothing left in `drift` |
 | `sources` | The files from which each renderer draws the part today, by repo |
 | `anatomy` | Each named piece and what it is; paint and sizes refer to these names |
@@ -424,6 +425,11 @@ settle. Preview is never a reason to leave any of the spec out.
 A preview part may start in a native renderer, with sokkel-ui recorded `missing`. This is only for what only a
 program on the desktop does (settings in a window of their own, keys heard in every program). The part cannot
 be `stable` before sokkel-ui draws it.
+
+There is one exception: a part that no browser can have. Its `nativeOnly` says why, in one sentence. It can be
+`stable` when a native renderer has built it, and the contract holds it as that renderer draws it. A part that
+sokkel-ui only does not have yet gets no `nativeOnly`. hotkey-field is such a native part, because a browser
+cannot get keys that are pressed in other programs.
 
 The status of a part does not say whether a renderer has built it and compared it side by side. The
 `renderers` and `drift` of the part say what is built and what is not compared yet. Status belongs to the
