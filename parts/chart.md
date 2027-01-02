@@ -65,7 +65,11 @@ writes it:
 
 ## Options
 
-`kind` (the 28 kinds that `KINDS` holds), `label`, `rows` and the fields that a kind reads (`fields` in the JSON), with `fieldNames`, `palette` (the theme's order by default), `colors` (a token for each name, `name/45` with an alpha), `statuses` (`true`: each run state in `status-<state>`; or an app's `StatusMap`), `steps`, `marks`, `targets`, `format` with `unit`, `minStep`, `hidden`, `hovered` and `words`.
+`kind` (the 28 kinds that `KINDS` holds), `label`, `rows` and the fields that a kind reads (`fields` in the JSON), with `fieldNames`, `palette` (the theme's order by default), `colors` (a token for each name, `name/45` with an alpha), `statuses` (`true`: each run state in `status-<state>`; or an app's `StatusMap`), `steps`, `marks`, `targets`, `onPress`, `format` with `unit`, `minStep`, `hidden`, `hovered` and `words`.
+
+`marks` are dashed lines down at categories. The linked kind and the candlestick draw each mark through every panel. Its one label is over the first panel, after the name of that panel, and it stays inside the chart. A mark that is not in view is not drawn.
+
+`onPress` gives the category that the user presses, as `{ index, category }`. It is for the kinds that draw along categories. `index` is the place among all categories, also those that a zoom leaves out of view. A press counts anywhere in the plot. A drag that moves the part in view is not a press. The app keeps the category, and gives it back in `marks` to show it.
 
 `targets` are dashed lines across at values, with their label and value at the end. The value axis reaches each one.
 
@@ -90,6 +94,7 @@ The candlestick reads `ohlc` (`{ open, high, low, close, volume?, style? }`, `st
 
 - Tab moves between the legend's entries.
 - Enter or Space hides or shows the series of an entry. Focus emphasizes that series.
+- With `onPress`, Enter or Space on the chart presses the category that the arrow keys went to.
 
 ## Words
 
